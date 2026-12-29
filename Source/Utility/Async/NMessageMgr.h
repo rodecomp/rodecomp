@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_ASYNC_NMESSAGEMGR_H
 #define RAGNAROK_SOURCE_UTILITY_ASYNC_NMESSAGEMGR_H
 
-#include <cstdint>
 #include <map>
 #include <windows.h>
 

@@ -1,9 +1,7 @@
 #ifndef RAGNAROK_SOURCE_RENDER_DX7_DIRECTDRAWENUMERATION_H
 #define RAGNAROK_SOURCE_RENDER_DX7_DIRECTDRAWENUMERATION_H
 
-#include <cstddef>
 #include <d3d.h>
-#include <ddraw.h>
 
 struct DirectDrawDeviceRecord {
   /* 0000 */ char description[40];

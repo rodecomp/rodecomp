@@ -4,13 +4,6 @@
 #include "Script/LuaInstance.h"
 #include "Utility/Singleton.h"
 
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <map>
-#include <string>
-#include <vector>
-
 struct EnchantPerfectInfo {
   /* 0000 */ uint64_t cost;
   /* 0008 */ std::map<int, unsigned long> materials;

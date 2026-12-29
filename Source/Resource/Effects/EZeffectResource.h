@@ -4,10 +4,6 @@
 #include "File/File.h"
 #include "Resource/Resource.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <string>
-
 class CTexture;
 
 struct EZeffectTransform {

@@ -5,11 +5,6 @@
 #include "UI/Lists/UIScrollWnd.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <string>
-#include <vector>
-
 enum RenewQuestRowId : int {
   RENEWQUEST_ROW_1 = 389,
   RENEWQUEST_ROW_2 = 390,

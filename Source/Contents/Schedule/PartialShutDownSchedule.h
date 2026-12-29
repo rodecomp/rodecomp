@@ -3,8 +3,6 @@
 
 #include "Contents/Schedule/Schedule.h"
 
-#include <ctime>
-
 class Timestamp;
 
 extern double s_partialShutDownNoticeSeconds[6];

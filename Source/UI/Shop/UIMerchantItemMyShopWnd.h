@@ -4,9 +4,6 @@
 #include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Items/UIItemBaseWnd.h"
 
-#include <cstddef>
-#include <cstdint>
-
 class UIBasicButton;
 class UICheckBox;
 class UIStaticText;

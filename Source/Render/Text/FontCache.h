@@ -1,12 +1,8 @@
 #ifndef RAGNAROK_SOURCE_RENDER_TEXT_FONTCACHE_H
 #define RAGNAROK_SOURCE_RENDER_TEXT_FONTCACHE_H
 
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
 #include <string>
 #include <vector>
-#include <windows.h>
 #include <objidl.h>
 
 namespace Gdiplus {

@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 class UIBitmapButton;
 class UITransBalloonText;
 

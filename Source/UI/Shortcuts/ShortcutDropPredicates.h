@@ -3,8 +3,6 @@
 
 #include "UI/Shortcuts/ShortcutCooldowns.h"
 
-#include <algorithm>
-
 namespace {
   struct CooldownIdMatches {
     const int& id;

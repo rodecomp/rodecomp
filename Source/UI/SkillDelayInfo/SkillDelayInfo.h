@@ -3,13 +3,6 @@
 
 #include "UI/Window/FrameSkin.h"
 #include "UI/Lists/UIListBoxTemplate.h"
-#include "UI/Window/UIControl.h"
-#include "Utility/Cipher/XorBytes.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <map>
-#include <vector>
 
 class CUIStaticText;
 

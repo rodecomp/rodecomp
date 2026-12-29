@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <cstdint>
-#include <string>
-
 class UIRadioBtn : public UIWindow {
 public:
   UIRadioBtn();

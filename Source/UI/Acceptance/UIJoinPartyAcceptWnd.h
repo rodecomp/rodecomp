@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UI_ACCEPTANCE_UIJOINPARTYACCEPTWND_H
 #define RAGNAROK_SOURCE_UI_ACCEPTANCE_UIJOINPARTYACCEPTWND_H
 
-#include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
 
 class UITextViewer;

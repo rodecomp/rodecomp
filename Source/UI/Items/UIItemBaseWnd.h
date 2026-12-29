@@ -1,11 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_ITEMS_UIITEMBASEWND_H
 #define RAGNAROK_SOURCE_UI_ITEMS_UIITEMBASEWND_H
 
-#include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
-
-#include <cstddef>
-#include <list>
 
 class UIResizer;
 class UIScrollBar;

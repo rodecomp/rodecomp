@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_TEXT_HEXSTRING_H
 #define RAGNAROK_SOURCE_UTILITY_TEXT_HEXSTRING_H
 
-#include <cstdint>
 #include <span>
 #include <string>
 

@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ACTORS_ACTORPICKNODE_H
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_ACTORPICKNODE_H
 
-#include <cstddef>
-#include <cstdint>
 #include <list>
 
 enum ActorPickQuadrant : int {

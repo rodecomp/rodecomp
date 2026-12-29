@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_NETWORK_PACKETS_ACTORNAMEPACKET_H
 #define RAGNAROK_SOURCE_NETWORK_PACKETS_ACTORNAMEPACKET_H
 
-#include <cstddef>
-#include <cstdint>
 #include <string>
 
 enum PlayerNameUpdateType : std::int16_t {

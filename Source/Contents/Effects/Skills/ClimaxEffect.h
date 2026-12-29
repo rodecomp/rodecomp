@@ -3,8 +3,6 @@
 
 #include "Contents/Effects/Core/Effect.h"
 
-#include <cstddef>
-
 class CEZ2STRParticle;
 
 class CClimaxEffect : public CEffect {

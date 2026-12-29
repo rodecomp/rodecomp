@@ -4,9 +4,6 @@
 #include "UI/Cooldowns/CooldownClock.h"
 #include "UI/Cooldowns/CooldownState.h"
 
-#include <cstddef>
-#include <list>
-
 class CCooltimerMgr;
 
 struct ShortcutCooldownIcon {

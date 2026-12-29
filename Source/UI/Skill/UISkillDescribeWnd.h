@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstddef>
-#include <string>
-
 class UIBitmapButton;
 class UITextViewer;
 

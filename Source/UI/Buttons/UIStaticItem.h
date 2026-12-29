@@ -4,8 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIWindow.h"
 
-#include "UI/Window/WindowManagerWindows.h"
-
 class UIStaticItem : public UIWindow {
 public:
   UIStaticItem();

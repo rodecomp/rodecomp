@@ -4,8 +4,6 @@
 #include "Client/Mode/CLoginMode.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 class UIBitmapButton;
 class UIBitmapEditCtrl;
 

@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CLIENT_MODE_CMODE_H
 #define RAGNAROK_SOURCE_CLIENT_MODE_CMODE_H
 
-#include <cstddef>
-#include <cstdint>
 #include <string>
 
 class CActRes;

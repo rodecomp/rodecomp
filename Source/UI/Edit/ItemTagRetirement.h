@@ -2,8 +2,6 @@
 #define RAGNAROK_SOURCE_UI_EDIT_ITEMTAGRETIREMENT_H
 
 #include <array>
-#include <cstddef>
-#include <list>
 
 class UIWindow;
 

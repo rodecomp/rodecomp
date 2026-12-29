@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-
 class UIBitmapButton;
 class UIEditCtrl;
 class UIStaticText;

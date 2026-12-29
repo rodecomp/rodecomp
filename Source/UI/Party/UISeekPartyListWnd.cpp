@@ -31,6 +31,7 @@
 #include "UI/Dialogs/MessageBoxType.h"
 #include <cstdlib>
 #include <cstring>
+#include "Resource/Bitmap/TextureNames.h"
 
 // OFFSET: 0x00925D70
 // FUNCTION: fn_12649

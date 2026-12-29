@@ -4,11 +4,7 @@
 #include "Render/Primitives/UIRPData.h"
 #include "UI/Layout/WindowGeometry.h"
 
-#include <cstddef>
-#include <list>
-#include <string>
 #include <unordered_set>
-#include <vector>
 
 class UIWindow;
 class UIWindowMgr;

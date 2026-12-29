@@ -7,6 +7,8 @@
 #include "Network/TextEncoding.h"
 
 #include <new>
+#include "Script/LuaScript.h"
+#include <json/value.h>
 
 namespace {
 

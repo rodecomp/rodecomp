@@ -3,8 +3,6 @@
 
 #include "Contents/EntryQueue/EntryQueueMgr.h"
 
-#include <map>
-
 // VTABLE: vt_01823
 class CTableMng {
 public:

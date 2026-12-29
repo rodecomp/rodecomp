@@ -1,16 +1,11 @@
 #ifndef RAGNAROK_SOURCE_ARCHIVE_PAKDECRYPTBODIES_H
 #define RAGNAROK_SOURCE_ARCHIVE_PAKDECRYPTBODIES_H
 
-#include "Archive/GPakEx.h"
 #include "Archive/PakCrypter.h"
 #include "Utility/AES.h"
 #include "Utility/Hash/XxHash3.h"
 
 #include <array>
-#include <bit>
-#include <cstddef>
-#include <cstdint>
-#include <span>
 #include <string_view>
 
 void XorWithKey16(std::span<const std::uint8_t, 16> key, std::span<const std::uint8_t> input, std::span<std::uint8_t> output);

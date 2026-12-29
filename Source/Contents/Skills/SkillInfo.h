@@ -4,13 +4,8 @@
 #include "Utility/Math/Vector3d.h"
 #include "Utility/Singleton.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <functional>
 #include <map>
-#include <new>
-#include <utility>
-#include <vector>
 
 enum SkillElementSelection : int {
   SKILL_ELEMENT_WATER = 1,

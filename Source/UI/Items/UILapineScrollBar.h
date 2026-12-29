@@ -1,17 +1,9 @@
 #ifndef RAGNAROK_SOURCE_UI_ITEMS_UILAPINESCROLLBAR_H
 #define RAGNAROK_SOURCE_UI_ITEMS_UILAPINESCROLLBAR_H
 
-#include "Contents/Items/ItemInfo.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Items/UIIngredientInfoWnd.h"
 #include "UI/Lists/UIScrollWnd.h"
-#include "UI/Window/UIFrameWnd.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <string>
-#include <utility>
-#include <vector>
 
 class UIBitmapButton;
 class UILapineUpgradeBox_IngredientInfoWnd;

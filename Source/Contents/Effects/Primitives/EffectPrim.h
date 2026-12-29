@@ -5,7 +5,7 @@
 #include "Contents/Actors/RenderObject.h"
 #include "Utility/Math/AffineMatrix.h"
 
-#include <list>
+#include "Render/Primitives/RenderPrimitive.h"
 
 class ResourceMgr;
 struct CRagEffect;

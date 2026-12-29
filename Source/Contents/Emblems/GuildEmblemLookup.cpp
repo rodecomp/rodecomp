@@ -17,6 +17,7 @@
 #include <sstream>
 #include <sys/stat.h>
 #include <zlib.h>
+#include "UI/Window/WindowManagerWindows.h"
 
 // OFFSET: 0x0065E450
 // FUNCTION: fn_05174

@@ -2,8 +2,6 @@
 #define RAGNAROK_SOURCE_RENDER_DX9_DEVICEOWNERDX9_H
 
 #include "Render/DX9/DeviceStateDX9.h"
-#include "Render/DX9/SurfaceDX9.h"
-#include "Render/DX9/TextureDX9.h"
 
 #include <utility>
 

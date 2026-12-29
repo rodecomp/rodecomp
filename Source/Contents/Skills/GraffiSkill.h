@@ -3,8 +3,6 @@
 
 #include "Contents/Actors/Skill.h"
 
-#include <cstddef>
-
 class CTexture;
 
 class CGraffiSkill : public CSkill {

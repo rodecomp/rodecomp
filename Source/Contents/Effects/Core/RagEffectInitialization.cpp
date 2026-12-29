@@ -23,6 +23,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include "UI/Window/WindowManagerWindows.h"
 
 // INLINED
 static inline void PlayEffectWaveAt(const CRagEffect& effect, const char* name, float height) {

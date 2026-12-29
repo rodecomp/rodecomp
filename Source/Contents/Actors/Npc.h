@@ -3,9 +3,6 @@
 
 #include "Contents/Actors/GameActor.h"
 
-#include <cstddef>
-#include <cstdint>
-
 class UIPcGage;
 class UIPlayerGage;
 

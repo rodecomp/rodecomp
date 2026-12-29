@@ -2,20 +2,10 @@
 #define RAGNAROK_SOURCE_UI_ACHIEVEMENT_UIACHWND_H
 
 #include "Contents/Achievement/AchievementMgr.h"
-#include "Contents/Jobs/JobInheritance.h"
-#include "Script/LuaScript.h"
 #include "UI/Buttons/UIButton.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UITextViewer.h"
 #include "UI/Window/UIFrameWnd.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/WindowManagerWindows.h"
-
-#include <cstdint>
-#include <map>
-#include <string>
-#include <utility>
-#include <vector>
 
 class CBitmapRes;
 class UIBitmapButton;

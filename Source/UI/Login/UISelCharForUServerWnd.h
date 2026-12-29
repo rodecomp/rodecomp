@@ -1,12 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_LOGIN_UISELCHARFORUSERVERWND_H
 #define RAGNAROK_SOURCE_UI_LOGIN_UISELCHARFORUSERVERWND_H
 
-#include "UI/Window/UIFrameWnd.h"
 #include "UI/Login/UINewSelectCharWnd.h"
-
-#include <cstdint>
-#include <string>
-#include <vector>
 
 class UIBitmapButton;
 class UICheckBox;

@@ -3,8 +3,6 @@
 
 #include <windows.h>
 
-#include <cstddef>
-#include <cstdint>
 #include <span>
 #include <vector>
 

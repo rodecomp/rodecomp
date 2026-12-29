@@ -1,11 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_TEXT_CREATELINEINFO_H
 #define RAGNAROK_SOURCE_UI_TEXT_CREATELINEINFO_H
 
-#include <cstddef>
-#include <cstdint>
 #include <string>
-#include <tuple>
-#include <utility>
 #include <vector>
 
 class FontCache;

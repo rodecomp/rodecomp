@@ -515,6 +515,7 @@ bool CSession::AddShopName(std::string name, int shopId) {
 #include "Contents/Effects/Skills/ClimaxEffect.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
+#include "UI/Navigation/UINavigationV4Wnd.h"
 
 enum FlyingShipRouteType : int {
   FLYING_SHIP_ROUTE_IZLUDE = 0,

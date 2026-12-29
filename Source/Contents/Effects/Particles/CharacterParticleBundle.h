@@ -3,9 +3,6 @@
 
 #include "Contents/Effects/Core/Effect.h"
 
-#include <cstddef>
-#include <vector>
-
 class CEZ2STRParticle;
 struct ScreenPoint;
 

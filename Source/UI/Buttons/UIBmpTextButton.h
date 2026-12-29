@@ -3,8 +3,6 @@
 
 #include "UI/Buttons/UIBitmapButton.h"
 
-#include <cstddef>
-
 struct BitmapButtonTextStyle {
   /* 0000 */ int state;
   /* 0004 */ int x;

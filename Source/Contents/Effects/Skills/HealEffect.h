@@ -2,11 +2,6 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_HEALEFFECT_H
 
 #include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Core/EffectPoint.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
-#include <vector>
 
 class CParticle;
 

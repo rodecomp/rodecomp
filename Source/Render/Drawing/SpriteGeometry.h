@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RENDER_DRAWING_SPRITEGEOMETRY_H
 #define RAGNAROK_SOURCE_RENDER_DRAWING_SPRITEGEOMETRY_H
 
-#include <cstddef>
 #include <cstdint>
 
 struct SpriteColor {

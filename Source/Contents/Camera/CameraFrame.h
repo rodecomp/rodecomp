@@ -1,11 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_CAMERA_CAMERAFRAME_H
 #define RAGNAROK_SOURCE_CONTENTS_CAMERA_CAMERAFRAME_H
 
-#include "Contents/Camera/CameraState.h"
 #include "Utility/Math/AffineMatrix.h"
-
-#include <cstddef>
-#include "Utility/Math/Vector3d.h"
 
 class CRenderer;
 

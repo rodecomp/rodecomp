@@ -3,15 +3,10 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <list>
-#include <string>
-#include <vector>
-
 class CLanguage;
 class CLanguage;
 using InputCharset = CLanguage;
 struct BitmapImage;
-#include "UI/Window/WindowManagerWindows.h"
 class UINaviLinkButton;
 class UIItemTagButton;
 struct ITEM_INFO;

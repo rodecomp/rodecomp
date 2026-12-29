@@ -1,4 +1,5 @@
 #include "Archive/GPakUpdate.h"
+#include <string>
 
 // OFFSET: 0x00AE97D0
 // FUNCTION: fn_18107

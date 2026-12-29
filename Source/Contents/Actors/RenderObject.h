@@ -3,12 +3,12 @@
 
 #include "Contents/Actors/GameObject.h"
 #include "Contents/Actors/RenderObjectState.h"
-#include "Utility/Math/Vector3d.h"
 
 #include <windows.h>
 #include <timeapi.h>
 
-#include <cstddef>
+#include "Contents/InstantVar.h"
+#include "Resource/Sprites/ActionResource.h"
 
 struct SpriteColor;
 struct SpriteFrameCell;

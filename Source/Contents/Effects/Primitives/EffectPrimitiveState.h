@@ -1,15 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_EFFECTS_PRIMITIVES_EFFECTPRIMITIVESTATE_H
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_PRIMITIVES_EFFECTPRIMITIVESTATE_H
 
-#include "Render/Primitives/RenderPrimitive.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <vector>
-
 #include "Contents/Actors/RenderObjectState.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
 struct CRagEffect;
 class CTexture;
 

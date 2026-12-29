@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <cstdint>
-
 class CActRes;
 class CSprRes;
 

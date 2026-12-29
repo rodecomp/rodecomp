@@ -3,9 +3,6 @@
 
 #include "Archive/PakName.h"
 
-#include <cstddef>
-#include <cstdint>
-
 class CRenderSystemBase;
 
 class CRes {

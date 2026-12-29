@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UI_PARTY_UIREQUESTJOINPARTYMGR_H
 #define RAGNAROK_SOURCE_UI_PARTY_UIREQUESTJOINPARTYMGR_H
 
-#include <cstddef>
-#include <cstdint>
 #include <list>
 
 struct PartyJoinRequest {

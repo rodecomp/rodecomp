@@ -4,8 +4,6 @@
 #include "Contents/Models/ModelAnimation.h"
 #include "Contents/Models/ModelRendering.h"
 
-#include <array>
-
 enum ModelShade : int {
   MODEL_SHADE_UNLIT = 0,
   MODEL_SHADE_FLAT = 1,

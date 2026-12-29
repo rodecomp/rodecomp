@@ -3,8 +3,6 @@
 
 #include "UI/Lists/UIListBox.h"
 
-#include <windows.h>
-
 enum TextLinkKind : int {
   TEXT_LINK_ITEM = 0,
   TEXT_LINK_URL = 1,

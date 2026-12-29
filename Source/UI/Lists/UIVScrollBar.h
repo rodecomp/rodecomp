@@ -2,11 +2,6 @@
 #define RAGNAROK_SOURCE_UI_LISTS_UIVSCROLLBAR_H
 
 #include "UI/Lists/UIThumb.h"
-#include "UI/Window/UIControl.h"
-
-#include <cstddef>
-#include <functional>
-#include <string>
 
 class CUIVScrollBar : public CUIControl {
 public:

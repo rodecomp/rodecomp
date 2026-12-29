@@ -3,9 +3,6 @@
 
 #include "Render/Renderer.h"
 
-#include <list>
-#include <string>
-
 class CTextureDX7;
 class ResourceMgr;
 struct IDirect3DDevice7;

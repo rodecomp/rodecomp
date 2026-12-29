@@ -2,10 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_CHARGINGPIERCEEFFECT_H
 
 #include "Contents/Effects/Core/Effect.h"
-#include "Utility/Math/Vector3d.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <list>
 
 class CParticle;

@@ -1,9 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_USERDATA_CHARACTERLINKEDUSERDATAMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_USERDATA_CHARACTERLINKEDUSERDATAMGR_H
 
-#include <cstdint>
-#include <string>
-
 #include "Utility/Async/AsyncDiagnostic.h"
 namespace Json {
   class Value;

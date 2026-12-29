@@ -3,11 +3,6 @@
 
 #include "UI/Items/UIItemBaseWnd.h"
 
-#include <ctime>
-#include <cstdint>
-#include <string>
-#include <vector>
-
 class UIMerchantItemLogWnd : public UIItemBaseWnd {
 public:
   // VTABLE: vt_01196

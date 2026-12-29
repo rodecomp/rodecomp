@@ -2,11 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_TABLES_SIMPLESTRINGMGR_H
 
 #include <any>
-#include <cstddef>
 #include <functional>
-#include <string>
-#include <unordered_map>
-#include <vector>
 
 // VTABLE: vt_00755
 class CSimpleStringMgr {

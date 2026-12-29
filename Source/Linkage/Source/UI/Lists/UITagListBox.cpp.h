@@ -24,6 +24,7 @@
 #include <cstring>
 #include <windows.h>
 #include <vector>
+#include "UI/Text/TextTags.h"
 
 // OFFSET: 0x009B7470
 // FUNCTION: fn_13864

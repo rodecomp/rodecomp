@@ -4,8 +4,6 @@
 #include "UI/Gauges/UIBarGraph.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 class UILoadingWnd : public UIFrameWnd {
 public:
   UILoadingWnd();

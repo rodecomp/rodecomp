@@ -5,8 +5,6 @@
 #include "Contents/Camera/CameraState.h"
 #include "Contents/World/WorldModelView.h"
 
-#include <cstddef>
-
 class CWorld;
 class CSkyBox;
 

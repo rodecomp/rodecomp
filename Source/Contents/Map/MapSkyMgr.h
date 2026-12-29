@@ -5,11 +5,6 @@
 #include "Utility/Math/Vector3d.h"
 #include "Utility/Singleton.h"
 
-#include <new>
-#include <string>
-#include <utility>
-#include <vector>
-
 struct CRagEffect;
 class CAbleToMakeEffect;
 

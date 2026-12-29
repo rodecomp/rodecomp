@@ -1,13 +1,9 @@
 #ifndef RAGNAROK_SOURCE_SCRIPT_LUASCRIPT_H
 #define RAGNAROK_SOURCE_SCRIPT_LUASCRIPT_H
 
-#include <cstdarg>
-#include <cstddef>
-#include <cstdint>
 #include <list>
 #include <map>
 #include <string>
-#include <string_view>
 #include <vector>
 
 struct lua_State;

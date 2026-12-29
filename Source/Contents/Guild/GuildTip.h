@@ -3,10 +3,6 @@
 
 #include "Contents/Tables/TipOfTheDay.h"
 
-#include <cstddef>
-#include <string>
-#include <vector>
-
 class CGuildTip {
 public:
   std::vector<StringList> GetTipList();

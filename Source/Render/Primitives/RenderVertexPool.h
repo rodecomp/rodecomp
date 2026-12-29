@@ -4,7 +4,6 @@
 #include "Render/Primitives/RenderPrimitive.h"
 
 #include <forward_list>
-#include <memory>
 #include <vector>
 
 class RenderVertexPool {

@@ -3,8 +3,6 @@
 
 #include "Render/RenderSystemBase.h"
 
-#include <memory>
-
 struct TextureAllocationDX7;
 
 class DeviceOwnerDX7;

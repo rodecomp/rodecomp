@@ -3,8 +3,6 @@
 
 #include "Resource/Resource.h"
 
-#include <cstdint>
-
 class CPaletteRes : public CRes {
 public:
   CPaletteRes();

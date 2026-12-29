@@ -3,25 +3,14 @@
 
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIBmpRadioBtn.h"
-#include "UI/Buttons/UIBmpTextButton.h"
-#include "UI/Login/UIDescriptRace.h"
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
-#include "UI/Text/UIStaticText.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIFrameWnd.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Client/Mode/CLoginMode.h"
-#include "Contents/Tables/ForbiddenWords.h"
-#include "Contents/Jobs/JobInheritance.h"
-
-#include <mbstring.h>
 
 enum NewMakeCharButtonId : int {
   MAKECHAR_BUTTON_HAIR_STYLE = 524,
   MAKECHAR_BUTTON_GENDER = 525,
 };
-#include <cstdint>
 
 class UIHairBitmap : public UIBitmapButton {
 public:

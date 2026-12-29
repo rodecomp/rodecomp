@@ -1,14 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_WINDOW_FRAMETEXTCACHE_H
 #define RAGNAROK_SOURCE_UI_WINDOW_FRAMETEXTCACHE_H
 
-#include <cstddef>
-#include <cstring>
-#include <cstdint>
-#include <string>
 #include <unordered_map>
-#include <tuple>
-#include <utility>
-#include <vector>
 
 using FrameTextKeyView = std::tuple<const char*, std::uint32_t, std::uint32_t>;
 using FrameTextKey = std::tuple<std::string, std::uint32_t, std::uint32_t>;

@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ACTORS_ACTORSTATEFLAGS_H
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_ACTORSTATEFLAGS_H
 
-#include <cstdint>
 #include <string>
 
 std::string ActorStateName(int state);

@@ -1,11 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_ITEMS_UIITEMPARAMCHANGEDISPLAYWND_H
 #define RAGNAROK_SOURCE_UI_ITEMS_UIITEMPARAMCHANGEDISPLAYWND_H
 
-#include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
-
-#include <cstddef>
-#include <string>
 
 struct WindowPlacement;
 

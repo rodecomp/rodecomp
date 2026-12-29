@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_RESOURCE_BITMAP_BITMAPIMAGE_H
 
 #include <cstdint>
-#include <cstdlib>
 
 struct BitmapImage {
   /* 0110 */ int alpha;

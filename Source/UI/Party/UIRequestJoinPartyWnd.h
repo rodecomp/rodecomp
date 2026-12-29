@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 enum RequestJoinPartyButtonId : int {
   REQUESTJOIN_BUTTON_ACCEPT = 541,
   REQUESTJOIN_BUTTON_REJECT = 542,

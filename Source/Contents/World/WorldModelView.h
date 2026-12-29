@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_WORLD_WORLDMODELVIEW_H
 #define RAGNAROK_SOURCE_CONTENTS_WORLD_WORLDMODELVIEW_H
 
-#include <cstddef>
 #include <list>
 
 #include "Utility/Math/Vector3d.h"

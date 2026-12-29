@@ -4,7 +4,6 @@
 #include "UI/Window/FrameTextCache.h"
 #include "UI/Window/UIWindow.h"
 
-#include "UI/Window/WindowManagerWindows.h"
 class UIBitmapButton;
 class UICheckBox;
 

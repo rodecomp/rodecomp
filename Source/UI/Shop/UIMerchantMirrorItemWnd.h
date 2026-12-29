@@ -4,9 +4,6 @@
 #include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Items/UIItemBaseWnd.h"
 
-#include <cstddef>
-#include <cstdint>
-
 enum MerchantMirrorMode : int {
   MERCHANT_MIRROR_VENDING = 0,
   MERCHANT_MIRROR_BUYING = 1,

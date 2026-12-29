@@ -3,7 +3,6 @@
 
 #include "Network/Connection/PacketQueue.h"
 
-#include <cstddef>
 #include <winsock2.h>
 
 struct ConnectionEndpoint {

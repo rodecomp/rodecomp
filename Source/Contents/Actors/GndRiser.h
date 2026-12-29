@@ -3,8 +3,6 @@
 
 #include "Contents/Effects/Core/EffectActor.h"
 
-#include <cstddef>
-
 class CGndRiser : public CAbleToMakeEffect {
 public:
   CGndRiser();

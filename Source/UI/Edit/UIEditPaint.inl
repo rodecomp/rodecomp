@@ -2,14 +2,6 @@
 #define RAGNAROK_SOURCE_UI_EDIT_UIEDITPAINT_INL
 
 #include "Client/Input/Language.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Window/UIWindowMgr.h"
-
-#include <Windows.h>
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
-#include <string>
 
 // INLINED
 static int SelectedLength(const CLanguage& language) {

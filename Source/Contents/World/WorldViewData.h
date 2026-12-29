@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_WORLD_WORLDVIEWDATA_H
 #define RAGNAROK_SOURCE_CONTENTS_WORLD_WORLDVIEWDATA_H
 
-#include <cstddef>
-#include <cstdint>
 #include <list>
 #include <string>
 #include <vector>

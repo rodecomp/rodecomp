@@ -3,10 +3,6 @@
 
 #include "Contents/Effects/Core/EffectActor.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <string>
-
 enum ItemDropGrade : std::uint16_t {
   ITEM_DROP_GRADE_BLUE = 1,
   ITEM_DROP_GRADE_YELLOW = 2,

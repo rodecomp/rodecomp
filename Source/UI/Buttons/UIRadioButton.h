@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIControl.h"
 
-#include <cstddef>
-#include <functional>
-
 class CUIRadioButton;
 
 template <>

@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIControl.h"
 
-#include <cstddef>
-#include <string>
-
 enum ProgressDirection : int {
   PROGRESS_HORIZONTAL = 0,
   PROGRESS_VERTICAL = 1,

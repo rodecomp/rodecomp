@@ -3,11 +3,6 @@
 
 #include "UI/Lists/UIListBoxID.h"
 
-#include <map>
-#include <string>
-#include <utility>
-#include <vector>
-
 struct lua_State;
 
 struct PetEvolutionRecipe {

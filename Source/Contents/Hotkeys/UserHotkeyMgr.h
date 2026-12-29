@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_HOTKEYS_USERHOTKEYMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_HOTKEYS_USERHOTKEYMGR_H
 
-#include <cstdint>
 #include <list>
 #include <string>
 

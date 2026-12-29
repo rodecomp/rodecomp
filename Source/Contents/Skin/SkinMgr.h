@@ -1,9 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_SKIN_SKINMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_SKIN_SKINMGR_H
 
-#include "Client/Application/Launcher.h"
-
-#include <cstdint>
 #include <string>
 #include <vector>
 

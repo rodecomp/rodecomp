@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <vector>
+#include "UI/Window/WindowManagerWindows.h"
 
 // OFFSET: 0x00AD1BE0
 // FUNCTION: fn_17812

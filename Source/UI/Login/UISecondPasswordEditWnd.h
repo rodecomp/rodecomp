@@ -3,8 +3,6 @@
 
 #include "UI/Login/UIPasswordWnd.h"
 
-#include <cstdint>
-
 class UISecondPasswordEditWnd : public UISecondPasswordInputWnd {
 public:
   // INLINED

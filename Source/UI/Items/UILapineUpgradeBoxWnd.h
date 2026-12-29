@@ -4,9 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-#include <string>
-
 class UIBitmapButton;
 class UILapineUpgradeBox_IngredientListWnd;
 

@@ -3,9 +3,6 @@
 
 #include "Contents/Effects/Core/EffectActor.h"
 
-#include <cstddef>
-#include <string>
-
 class CGameActor;
 
 extern bool g_msgEffectShowSpecial;

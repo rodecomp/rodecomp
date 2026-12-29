@@ -3,8 +3,6 @@
 
 #include "Utility/Hash/GGHash.h"
 
-#include <windows.h>
-
 // VTABLE: vt_00504
 class CGGHashMgr {
 public:

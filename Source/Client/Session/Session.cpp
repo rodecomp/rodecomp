@@ -129,6 +129,7 @@
 #include "Client/Input/InputCharset.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Resource/Bitmap/BitmapResource.h"
+#include <istream>
 
 template <>
 // OFFSET: 0x00B15E70

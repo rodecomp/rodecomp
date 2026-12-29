@@ -4,7 +4,6 @@
 #include "Contents/Effects/Core/RagEffect.h"
 
 #include <chrono>
-#include <cstddef>
 
 class CWhirlwindEffect : public CRagEffect {
 public:

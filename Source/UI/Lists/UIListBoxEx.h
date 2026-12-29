@@ -4,7 +4,6 @@
 #include "UI/Window/UIWindow.h"
 
 #include <map>
-#include <string>
 
 class UIScrollBar;
 

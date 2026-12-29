@@ -1,9 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_USERDATA_ACCOUNTLINKEDUSERDATAMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_USERDATA_ACCOUNTLINKEDUSERDATAMGR_H
 
-#include <cstdint>
-#include <string>
-
 #include "Utility/Async/AsyncDiagnostic.h"
 class CRenderSystemBase;
 class CAsyncWorkMgr;

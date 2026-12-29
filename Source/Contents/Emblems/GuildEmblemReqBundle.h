@@ -1,10 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_EMBLEMS_GUILDEMBLEMREQBUNDLE_H
 #define RAGNAROK_SOURCE_CONTENTS_EMBLEMS_GUILDEMBLEMREQBUNDLE_H
 
-#include <cstdint>
 #include <deque>
-#include <string>
-#include <utility>
 
 enum EmblemReceiveState : std::uint16_t {
   EMBLEM_RECEIVE_BEGIN = 0,

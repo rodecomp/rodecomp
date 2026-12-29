@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_UI_LOGIN_UISELECTSERVERWND_H
 
 #include "UI/Window/UIFrameWnd.h"
-#include <string>
 
 class UIListBox;
 class UIServerListBox;

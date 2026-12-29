@@ -6,6 +6,7 @@
 #include <direct.h>
 #include <io.h>
 #include <process.h>
+#include "Client/Application/Launcher.h"
 
 // OFFSET: 0x007E2130
 // FUNCTION: fn_09690

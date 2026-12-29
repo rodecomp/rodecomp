@@ -1,12 +1,8 @@
 #ifndef RAGNAROK_SOURCE_UI_CHAT_UISUBCHATHISWND_H
 #define RAGNAROK_SOURCE_UI_CHAT_UISUBCHATHISWND_H
 
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Text/BalloonRectangle.h"
 #include "UI/Window/UIFrameWnd.h"
-
-#include <string>
 
 class UIChatHisBox;
 class UIEditCtrl;

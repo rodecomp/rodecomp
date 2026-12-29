@@ -2,8 +2,6 @@
 #define RAGNAROK_SOURCE_UI_PARTY_MINIPARTYGRID_H
 
 #include <cstddef>
-#include <cstdint>
-#include <vector>
 
 struct MiniPartyGridPoint {
   /* 0000 */ int x;

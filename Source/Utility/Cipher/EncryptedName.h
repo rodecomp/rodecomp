@@ -4,8 +4,6 @@
 #include "Utility/Cipher/XorBytes.h"
 
 #include <array>
-#include <cstddef>
-#include <cstdint>
 
 namespace utility {
 

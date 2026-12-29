@@ -3,8 +3,6 @@
 
 #include "UI/Buttons/UIButton.h"
 
-#include <string>
-
 class UISpriteButton : public UIButton {
 public:
   UISpriteButton();

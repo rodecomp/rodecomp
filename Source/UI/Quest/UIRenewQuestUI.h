@@ -3,11 +3,6 @@
 
 #include "UI/Window/FrameSkin.h"
 #include "UI/Lists/UIListBoxTemplate.h"
-#include "UI/Window/UIControl.h"
-#include "UI/Window/UIFrameWnd.h"
-
-#include <string>
-#include <vector>
 
 struct RenewQuestInfo;
 

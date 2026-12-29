@@ -3,7 +3,6 @@
 
 #include "Contents/Models/ModelNode.h"
 #include "Contents/Models/ModelSpatial.h"
-#include "Utility/Math/Vector3d.h"
 
 enum ModelPlayback : int {
   MODEL_PLAYBACK_ONCE = 1,

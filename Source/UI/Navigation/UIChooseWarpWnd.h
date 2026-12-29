@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-#include <vector>
-
 class UIListBox;
 
 class UIChooseWarpWnd : public UIFrameWnd {

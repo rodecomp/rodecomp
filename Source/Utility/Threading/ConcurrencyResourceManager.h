@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_THREADING_CONCURRENCYRESOURCEMANAGER_H
 #define RAGNAROK_SOURCE_UTILITY_THREADING_CONCURRENCYRESOURCEMANAGER_H
 
-#include <cstdint>
 #include <map>
 #include <windows.h>
 #include <mmiscapi2.h>

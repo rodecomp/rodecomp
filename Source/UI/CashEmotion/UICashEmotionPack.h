@@ -2,12 +2,6 @@
 #define RAGNAROK_SOURCE_UI_CASHEMOTION_UICASHEMOTIONPACK_H
 
 #include "UI/CashEmotion/UICashEmotionPiece.h"
-#include "UI/Window/UIWindow.h"
-
-#include <cstdint>
-#include <ctime>
-#include <string>
-#include <vector>
 
 class ICashEmotionAction;
 class Timestamp;

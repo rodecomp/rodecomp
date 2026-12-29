@@ -1,18 +1,10 @@
 #ifndef RAGNAROK_SOURCE_CLIENT_INPUT_LANGUAGE_H
 #define RAGNAROK_SOURCE_CLIENT_INPUT_LANGUAGE_H
 
-#include <cstdint>
-#include <cstring>
-#include <deque>
-#include <string>
-#include <vector>
-#include <windows.h>
-
 class UIWindow;
 #include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
-#include "UI/Window/WindowManagerWindows.h"
 
 // VTABLE: vt_01604
 class CLanguage {

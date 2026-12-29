@@ -3,8 +3,6 @@
 
 #include "UI/Lists/UIListBox.h"
 
-#include <cstdint>
-
 class UIComboBox : public UIListBox {
 public:
   ~UIComboBox() override;

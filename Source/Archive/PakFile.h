@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_ARCHIVE_PAKFILE_H
 #define RAGNAROK_SOURCE_ARCHIVE_PAKFILE_H
 
-#include <cstdint>
 #include <vector>
 #include <windows.h>
 

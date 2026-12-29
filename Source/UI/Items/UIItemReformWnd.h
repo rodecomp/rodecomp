@@ -6,10 +6,6 @@
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-#include <string>
-#include <vector>
-
 class UIBasicButton;
 
 class UIItemReformWnd_List : public UIFrameWnd {

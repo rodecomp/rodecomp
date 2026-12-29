@@ -4,8 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-
 class UILapineBox_IngredientListWnd;
 
 class UIIngredientInfoWnd : public UIFrameWnd {

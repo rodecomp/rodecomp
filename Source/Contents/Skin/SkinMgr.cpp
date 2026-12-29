@@ -3,6 +3,7 @@
 
 #include <cstdio>
 #include <io.h>
+#include "Client/Application/Launcher.h"
 
 // OFFSET: 0x0046F3F0
 // FUNCTION: fn_49228

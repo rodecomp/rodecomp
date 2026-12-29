@@ -20,6 +20,7 @@
 
 #include <cstring>
 #include <string>
+#include "Contents/Configuration/ServiceConfiguration.h"
 
 // OFFSET: 0x009312E0
 // FUNCTION: fn_12700

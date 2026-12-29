@@ -3,8 +3,6 @@
 
 #include "Contents/Effects/Core/EffectActor.h"
 
-#include <cstddef>
-
 class CEffectMaker : public CAbleToMakeEffect {
 public:
   CEffectMaker();

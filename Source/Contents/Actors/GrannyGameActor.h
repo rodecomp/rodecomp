@@ -3,11 +3,6 @@
 
 #include "Contents/Actors/GameActor.h"
 #include "Resource/Models/GrannyModelResource.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstdint>
-#include <vector>
 
 class CTexture;
 struct RenderCommand;

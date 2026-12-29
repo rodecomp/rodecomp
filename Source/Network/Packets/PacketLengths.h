@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_NETWORK_PACKETS_PACKETLENGTHS_H
 #define RAGNAROK_SOURCE_NETWORK_PACKETS_PACKETLENGTHS_H
 
-#include <cstddef>
 #include <map>
 
 struct PacketLengthValue {

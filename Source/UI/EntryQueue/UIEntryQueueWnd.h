@@ -5,10 +5,7 @@
 #include "UI/Lists/UIListBox.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <map>
-#include <string>
 
 class UIBitmapButton;
 class UIStaticText;

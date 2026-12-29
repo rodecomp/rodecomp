@@ -2,11 +2,7 @@
 #define RAGNAROK_SOURCE_RESOURCE_MODELS_GRANNYMODELRESOURCE_H
 
 #include "Resource/Models/ModelResource.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <windows.h>
 
 class CTexture;

@@ -3,8 +3,6 @@
 
 #include "UI/Cooldowns/CooldownState.h"
 
-#include <cstddef>
-#include <map>
 #include <vector>
 
 class CCooltimerMgr {

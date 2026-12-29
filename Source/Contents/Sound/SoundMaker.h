@@ -3,8 +3,6 @@
 
 #include "Contents/Actors/RenderObject.h"
 
-#include <cstddef>
-
 class CSoundMaker : public CRenderObject {
 public:
   CSoundMaker();

@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <vector>
-
 struct ChooseWndInfo;
 class UIBitmapButton;
 class UIListBox;

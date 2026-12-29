@@ -3,7 +3,6 @@
 
 #include "Client/Browser/BrowserCommandTarget.h"
 #include "Client/Browser/BrowserDocumentUI.h"
-#include "Client/Browser/BrowserInPlace.h"
 #include "Client/Browser/BrowserPopupDispatch.h"
 
 class COleClientSiteEx final : public IOleClientSite {

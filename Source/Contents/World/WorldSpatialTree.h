@@ -3,10 +3,6 @@
 
 #include "Contents/Ground/GroundGeometry.h"
 #include "Resource/World/TerrainResource.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstdint>
-#include <vector>
 
 class CFile;
 class C3dAttr;

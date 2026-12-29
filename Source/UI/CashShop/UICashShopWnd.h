@@ -3,14 +3,8 @@
 
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
-#include "UI/Window/UIWindow.h"
 
-#include <cstdint>
-#include <list>
 #include <map>
-#include <string>
-#include <utility>
-#include <vector>
 
 enum CashShopTab : int {
   CASHSHOP_TAB_NEW = 0,

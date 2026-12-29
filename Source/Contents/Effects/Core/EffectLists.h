@@ -3,14 +3,8 @@
 
 #include "Contents/Effects/Core/Effect.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <list>
 #include <map>
-#include <string>
-#include <vector>
-
-#include "Utility/Math/Vector3d.h"
 
 class CGameActor;
 class CRenderObject;

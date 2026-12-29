@@ -4,9 +4,6 @@
 #include "File/File.h"
 #include "Resource/Resource.h"
 
-#include <cstdint>
-#include <vector>
-
 class CTexture;
 
 struct GroundCellRecord {

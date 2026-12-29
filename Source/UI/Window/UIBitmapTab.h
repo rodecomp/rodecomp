@@ -4,8 +4,6 @@
 #include "UI/Window/UIWindow.h"
 
 #include <map>
-#include <string>
-#include <vector>
 
 struct BitmapTabEntry {
   BitmapTabEntry(int height, const char* name)

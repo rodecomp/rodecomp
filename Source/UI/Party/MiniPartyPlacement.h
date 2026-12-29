@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UI_PARTY_MINIPARTYPLACEMENT_H
 #define RAGNAROK_SOURCE_UI_PARTY_MINIPARTYPLACEMENT_H
 
-#include <cstddef>
 #include <list>
 #include <windows.h>
 

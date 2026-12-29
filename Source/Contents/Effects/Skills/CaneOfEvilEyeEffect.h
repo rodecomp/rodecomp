@@ -1,12 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_CANEOFEVILEYEEFFECT_H
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_CANEOFEVILEYEEFFECT_H
 
-#include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Particles/Particle.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <vector>
 
 enum CaneOfEvilEyePhase : signed char {
   CANE_OF_EVIL_EYE_START = 1,

@@ -3,7 +3,6 @@
 
 #include "Render/Primitives/RenderPrimitive.h"
 
-#include <cstddef>
 #include <map>
 
 struct CooldownEdge {

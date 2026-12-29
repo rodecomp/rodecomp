@@ -3,9 +3,6 @@
 
 #include "Contents/Actors/RenderObject.h"
 
-#include <cstddef>
-#include <cstdint>
-
 class CBlowEffect : public CRenderObject {
 public:
   CBlowEffect();

@@ -3,9 +3,6 @@
 
 #include "UI/Lists/UIListBox.h"
 
-#include <cstdint>
-#include <vector>
-
 class UIListBoxNavi : public UIListBox {
 public:
   ~UIListBoxNavi() override;

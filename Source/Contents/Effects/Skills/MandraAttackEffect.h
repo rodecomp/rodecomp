@@ -3,8 +3,6 @@
 
 #include "Contents/Actors/RenderObject.h"
 
-#include <cstddef>
-
 class CMandraAttackEffect : public CRenderObject {
 public:
   CMandraAttackEffect();

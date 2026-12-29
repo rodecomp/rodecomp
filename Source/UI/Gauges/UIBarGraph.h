@@ -3,7 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <cstdint>
 #include <functional>
 
 class UIBarGraph : public UIWindow {

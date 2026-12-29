@@ -6,7 +6,6 @@
 #include "Utility/Async/NRecycleObject.h"
 
 #include <hash_map>
-#include <string>
 
 class NRecycleObjectPoolMgr {
 public:

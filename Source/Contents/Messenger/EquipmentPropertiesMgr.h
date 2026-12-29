@@ -5,14 +5,7 @@
 #include "Script/LuaInstance.h"
 #include "Utility/Singleton.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <list>
-#include <map>
 #include <set>
-#include <string>
-#include <unordered_map>
-#include <vector>
 
 class UIWindow;
 struct ITEM_INFO;

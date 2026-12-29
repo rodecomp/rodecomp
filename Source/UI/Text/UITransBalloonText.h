@@ -4,8 +4,6 @@
 #include "UI/Text/BalloonRectangle.h"
 #include "UI/Text/UIBalloonText.h"
 
-#include <cstddef>
-
 class UITransBalloonText : public UIBalloonText {
   friend class CGameMode;
 

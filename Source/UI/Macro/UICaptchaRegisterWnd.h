@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-
 class UIStaticText;
 class UIComboBoxDefWnd;
 class UIStaticBitmap;

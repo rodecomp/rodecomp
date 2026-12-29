@@ -9,6 +9,7 @@
 #include "Utility/Math/AffineMatrix.h"
 
 #include <cstring>
+#include "UI/Window/WindowManagerWindows.h"
 
 // OFFSET: 0x00B4A9E0
 // FUNCTION: fn_18945

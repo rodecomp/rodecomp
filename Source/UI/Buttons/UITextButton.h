@@ -3,10 +3,6 @@
 
 #include "UI/Buttons/UIButton.h"
 
-#include <cstddef>
-#include <string>
-#include <vector>
-
 class UITextButton : public UIButton {
   friend class UITextViewer;
   friend class UIPetEvolutionWnd;

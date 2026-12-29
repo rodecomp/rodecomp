@@ -3,9 +3,6 @@
 
 #include "UI/Items/UIItemIdentifyWnd.h"
 
-#include <cstdint>
-#include <vector>
-
 class UISpellListWnd : public UIItemIdentifyWnd {
 public:
   UISpellListWnd();

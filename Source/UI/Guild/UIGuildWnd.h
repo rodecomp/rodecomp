@@ -1,37 +1,9 @@
 #ifndef RAGNAROK_SOURCE_UI_GUILD_UIGUILDWND_H
 #define RAGNAROK_SOURCE_UI_GUILD_UIGUILDWND_H
 
-#include "UI/Window/UIFrameWnd.h"
-
-#include "Client/Application/Launcher.h"
-#include "Client/Input/Mouse.h"
-#include "Contents/Emblems/EmblemDataMgr.h"
-#include "Contents/Tables/ForbiddenWords.h"
 #include "Contents/Guild/GuildInfo.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/Skills/SkillInfo.h"
-#include "File/File.h"
-#include "File/FileEnumeration.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/SpritePixels.h"
-#include "Render/Textures/Texture.h"
-#include "Resource/Bitmap/PaletteResource.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/Sprites/SpriteResource.h"
 #include "UI/Party/UIMiniPartyWnd.h"
-#include "UI/Text/UITextViewer.h"
-#include "UI/Window/WindowBorder.h"
-
-#include <algorithm>
-#include <cstdint>
-#include <cstdlib>
-#include <ctime>
-#include <list>
-#include <map>
-#include <string>
-#include <vector>
 
 class UIBitmapButton;
 class UIButton;

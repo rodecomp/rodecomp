@@ -15,6 +15,8 @@
 
 #include <string>
 #include "Resource/MSGSTRINGID.h"
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/ModeMgr.h"
 
 namespace {
 enum EscOptionMode : int {

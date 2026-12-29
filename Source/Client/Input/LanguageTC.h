@@ -3,11 +3,6 @@
 
 #include "Client/Input/Language.h"
 
-#include <array>
-#include <cstdint>
-#include <list>
-#include <string>
-
 struct TraditionalKeyMapping {
   /* 0000 */ std::uint8_t category;
   /* 0001 */ std::uint8_t bytes[3];

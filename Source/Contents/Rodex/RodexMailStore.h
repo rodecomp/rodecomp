@@ -1,12 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_RODEX_RODEXMAILSTORE_H
 #define RAGNAROK_SOURCE_CONTENTS_RODEX_RODEXMAILSTORE_H
 
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <functional>
 #include <map>
-#include <string>
 
 #include "Contents/Items/ItemInfo.h"
 #include "Network/Packets/NoticeEnums.h"

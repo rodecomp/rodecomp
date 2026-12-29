@@ -3,10 +3,6 @@
 
 #include "UI/Buttons/UIButton.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <string>
-
 class UITextureButton : public UIButton {
 public:
   UITextureButton();

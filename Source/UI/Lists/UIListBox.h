@@ -3,13 +3,9 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <string>
-#include <vector>
-
 class ResourceMgr;
 class UIColorTransBalloonText;
 class UIScrollBar;
-#include "UI/Window/WindowManagerWindows.h"
 
 class UIListBox : public UIWindow {
 public:

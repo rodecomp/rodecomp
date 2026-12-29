@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIControl.h"
 
-#include <cstdint>
-
 class CUIPadding : public CUIControl {
 public:
   // INLINED

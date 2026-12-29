@@ -4,9 +4,6 @@
 #include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-#include <vector>
-
 enum NavigationButtonId : int {
   NAVI_BUTTON_DATA = 191,
   NAVI_BUTTON_VIEW_CHANGE = 429,

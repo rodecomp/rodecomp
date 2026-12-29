@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_RESOURCE_MODELS_ANIMATEDMODELRESOURCE_H
 
 #include "Resource/Models/ModelResource.h"
-#include "Utility/Math/Vector3d.h"
 
 enum AnimatedModelShadeType : int { ANIMATED_MODEL_SHADE_NONE = 0, ANIMATED_MODEL_SHADE_FLAT = 1, ANIMATED_MODEL_SHADE_SMOOTH = 2 };
 

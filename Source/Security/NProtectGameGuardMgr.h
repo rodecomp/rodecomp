@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_SECURITY_NPROTECTGAMEGUARDMGR_H
 #define RAGNAROK_SOURCE_SECURITY_NPROTECTGAMEGUARDMGR_H
 
-#include <cstddef>
 #include <string>
 #include <vector>
 #include <windows.h>

@@ -3,10 +3,7 @@
 
 #include "Resource/Effects/EZeffectResource.h"
 
-#include <cstddef>
-#include <list>
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
 
 class CRes;
 struct CEffectPrim;

@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <malloc.h>
+#include "Contents/Emblems/EmblemDataMgr.h"
 
 namespace {
 #pragma pack(push, 1)

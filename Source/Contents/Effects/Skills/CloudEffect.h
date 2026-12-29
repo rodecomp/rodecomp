@@ -3,8 +3,6 @@
 
 #include "Contents/Effects/Core/Effect.h"
 
-#include <cstddef>
-
 class CParticle;
 
 class CCloud : public CEffect {

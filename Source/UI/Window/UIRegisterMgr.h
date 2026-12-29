@@ -3,10 +3,8 @@
 
 #include "Utility/Singleton.h"
 
-#include <cstddef>
 #include <functional>
 #include <map>
-#include <utility>
 #include <windows.h>
 
 class CUIFrameWnd;

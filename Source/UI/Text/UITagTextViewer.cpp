@@ -9,6 +9,7 @@
 #include "UI/Dialogs/UISayDialogWnd.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/CreateLineInfo.h"
+#include "UI/Window/WindowManagerWindows.h"
 
 namespace {
   // INLINED

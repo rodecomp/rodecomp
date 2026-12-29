@@ -1,17 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ACTORS_PC_H
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_PC_H
 
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/GrannyGameActor.h"
-#include "Resource/Models/GrannyModelResource.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <map>
-#include <string>
-#include <utility>
-#include <vector>
 
 class C3dGrannyModelRes;
 class CActRes;

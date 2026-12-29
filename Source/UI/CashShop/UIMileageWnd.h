@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-#include <string>
-
 class UIMileageWnd : public UIFrameWnd {
 public:
   UIMileageWnd();

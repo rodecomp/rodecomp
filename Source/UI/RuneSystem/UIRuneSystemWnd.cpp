@@ -18,6 +18,13 @@
 
 #include "Network/Packets/PacketId.h"
 #include "Resource/MSGSTRINGID.h"
+#include "Render/Textures/Texture.h"
+#include "Client/Session/Session.h"
+#include "Contents/Effects/Core/EffectLists.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Network/Connection/Connection.h"
+#include "Render/Textures/TextureCache.h"
+#include <format>
 
 namespace {
 enum RuneSetRewardState : int {

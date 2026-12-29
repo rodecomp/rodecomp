@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_RENDER_RENDERERBACKBUFFER_H
 
 #include <cstddef>
-#include <windows.h>
 
 struct RendererBackBuffer {
   /* 0250 */ void* pixels;

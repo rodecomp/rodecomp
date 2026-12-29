@@ -1,15 +1,8 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ACTORS_RENDEROBJECTSTATE_H
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_RENDEROBJECTSTATE_H
 
-#include "Contents/InstantVar.h"
 #include "Render/Drawing/SpriteGeometry.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/Sprites/SpriteResource.h"
 #include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <string>
 
 class ResourceMgr;
 class CSprRes;

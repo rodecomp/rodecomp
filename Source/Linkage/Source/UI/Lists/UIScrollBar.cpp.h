@@ -1,5 +1,7 @@
 #pragma once
 #include <list>
+#include "UI/Lists/UIListBoxID.h"
+#include "UI/Text/UIString.h"
 struct UITreeNode;
 template <>
 template <>

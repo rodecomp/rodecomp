@@ -3,10 +3,6 @@
 
 #include "Contents/Ground/GroundSpatial.h"
 #include "Resource/World/GroundResource.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
-#include <array>
 
 class CGndRes;
 class TextureCache;

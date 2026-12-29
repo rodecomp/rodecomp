@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_GUILD_GUILDINFO_H
 #define RAGNAROK_SOURCE_CONTENTS_GUILD_GUILDINFO_H
 
-#include <cstddef>
-#include <cstdint>
 #include <list>
 #include <map>
 #include <string>

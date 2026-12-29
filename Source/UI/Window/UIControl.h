@@ -5,12 +5,8 @@
 #include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Window/UIWindow.h"
 
-#include <cstddef>
 #include <functional>
 #include <map>
-#include <string>
-#include <string_view>
-#include <utility>
 
 template <class T> class CResPtr {
 public:

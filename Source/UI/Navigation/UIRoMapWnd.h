@@ -2,18 +2,7 @@
 #define RAGNAROK_SOURCE_UI_NAVIGATION_UIROMAPWND_H
 
 #include "Contents/Map/FlyingShipRouteInfo.h"
-#include "Contents/World/WorldViewData.h"
 #include "UI/Window/UIFrameWnd.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Navigation/UINavigationV4Wnd.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cstdint>
-#include <list>
-#include <string>
-#include <vector>
-#include <windows.h>
-#include <timeapi.h>
 
 class CTexture;
 class UIBitmapButton;

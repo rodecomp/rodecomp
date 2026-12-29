@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_WORLD_WORLDMODELLOADING_H
 #define RAGNAROK_SOURCE_CONTENTS_WORLD_WORLDMODELLOADING_H
 
-#include <cstddef>
-#include <utility>
 #include <vector>
 #include <windows.h>
 #include "Utility/Math/Vector3d.h"

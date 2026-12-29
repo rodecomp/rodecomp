@@ -1,9 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_TEXT_TEXTTAGS_H
 #define RAGNAROK_SOURCE_UI_TEXT_TEXTTAGS_H
 
-#include <cstddef>
 #include <string>
-#include <utility>
 #include <vector>
 
 // VTABLE: vt_01210

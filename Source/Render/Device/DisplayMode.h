@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RENDER_DEVICE_DISPLAYMODE_H
 #define RAGNAROK_SOURCE_RENDER_DEVICE_DISPLAYMODE_H
 
-#include <cstddef>
 #include <string>
 #include <vector>
 #include <windows.h>

@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ACTORS_ACTORNAMECARD_H
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_ACTORNAMECARD_H
 
-#include <cstdint>
 #include <deque>
 #include <map>
 #include <string>

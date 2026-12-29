@@ -4,9 +4,6 @@
 #include "Utility/Async/AsyncDiagnostic.h"
 #include "Utility/Async/NAsyncWork.h"
 
-#include <cstdint>
-#include <string>
-
 class CEmblemDataDownloadAsyncWork : public NAsyncWork {
 public:
   CEmblemDataDownloadAsyncWork();

@@ -3,9 +3,6 @@
 
 #include "Contents/Effects/Particles/Particle.h"
 
-#include <cstddef>
-#include <utility>
-
 class CActRes;
 class CSprRes;
 

@@ -1,6 +1,4 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_LEXICON_LEXICONMATCHER_H
 #define RAGNAROK_SOURCE_UTILITY_LEXICON_LEXICONMATCHER_H
 
-#include "Utility/Lexicon/LexiconBoundary.h"
-
 #endif

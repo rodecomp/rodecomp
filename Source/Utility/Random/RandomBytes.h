@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_RANDOM_RANDOMBYTES_H
 #define RAGNAROK_SOURCE_UTILITY_RANDOM_RANDOMBYTES_H
 
-#include <cstdint>
 #include <span>
 #include <vector>
 

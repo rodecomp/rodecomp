@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-
 class UIRPImageWnd2 : public UIFrameWnd {
 public:
   UIRPImageWnd2();

@@ -133,6 +133,7 @@
 #include "UI/Edit/UIItemTagCtrl.h"
 #include "UI/Navigation/NavigationLink.h"
 #include "UI/Text/TextWrapping.h"
+#include "UI/Dialogs/UIRPImageWnd2.h"
 
 // INLINED
 static void RaiseWindow(UIWindow* window) {

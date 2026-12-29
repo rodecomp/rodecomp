@@ -3,10 +3,8 @@
 
 #include "Utility/Singleton.h"
 
-#include <cstddef>
 #include <list>
 #include <map>
-#include <new>
 #include <optional>
 #include <set>
 #include <string>

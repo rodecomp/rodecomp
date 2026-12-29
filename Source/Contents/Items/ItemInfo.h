@@ -1,9 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ITEMS_ITEMINFO_H
 #define RAGNAROK_SOURCE_CONTENTS_ITEMS_ITEMINFO_H
 
-#include <cstddef>
-#include <cstdint>
-#include <ctime>
 #include <list>
 #include <string>
 #include <vector>

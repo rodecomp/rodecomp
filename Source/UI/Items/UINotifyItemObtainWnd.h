@@ -4,8 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-
 enum ItemObtainNoticeKind : int {
   ITEM_OBTAIN_NOTICE_ITEM = 0,
   ITEM_OBTAIN_NOTICE_ZENY = 1,

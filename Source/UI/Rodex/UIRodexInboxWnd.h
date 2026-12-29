@@ -3,15 +3,6 @@
 
 #include "Contents/Rodex/RodexMailStore.h"
 #include "UI/Items/UIItemWnd.h"
-#include "Network/Packets/NoticeEnums.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <ctime>
-#include <map>
-#include <string>
-#include <utility>
-#include <vector>
 
 enum RodexInboxButtonId : int {
   RODEX_BUTTON_SENDER = 322,

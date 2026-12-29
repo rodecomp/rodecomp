@@ -3,8 +3,6 @@
 
 #include "Render/DeviceContext/DCBitmap.h"
 
-#include <cstdint>
-
 struct WindowGeometry {
   /* 0014 */ int width;
   /* 0018 */ int height;

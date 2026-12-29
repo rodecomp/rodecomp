@@ -2,11 +2,6 @@
 #define RAGNAROK_SOURCE_UI_LISTS_UITAGLISTBOX_H
 
 #include "UI/Lists/UIListBox.h"
-#include "UI/Text/TextTags.h"
-
-#include <string>
-#include <utility>
-#include <vector>
 
 struct ITEM_INFO;
 struct TextSpan;

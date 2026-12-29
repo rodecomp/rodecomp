@@ -4,10 +4,6 @@
 
 #include <windows.h>
 
-#include <cstddef>
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
 #include <list>
 #include <vector>
 

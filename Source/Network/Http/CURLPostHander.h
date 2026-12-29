@@ -3,9 +3,6 @@
 
 #include "Network/Http/CURLMgr.h"
 
-#include <cstddef>
-#include <string>
-
 class CCURLPostHander {
 public:
   explicit CCURLPostHander(std::string url);

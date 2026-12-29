@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_TEXT_GROUPEDINTEGER_H
 #define RAGNAROK_SOURCE_UTILITY_TEXT_GROUPEDINTEGER_H
 
-#include <cstdint>
 #include <string>
 
 char* FormatGroupedInteger(int value, char* output, int capacity);

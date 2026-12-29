@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_NETWORK_HTTP_CURLMGR_H
 #define RAGNAROK_SOURCE_NETWORK_HTTP_CURLMGR_H
 
-#include <cstddef>
 #include <string>
 #include <windows.h>
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <array>
 
 template <>
 constexpr auto std::vector<std::array<float,3>,std::allocator<std::array<float,3> > >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer;

@@ -1,11 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_MESSENGER_CLIENTMESSENGER_H
 #define RAGNAROK_SOURCE_CONTENTS_MESSENGER_CLIENTMESSENGER_H
 
-#include "Contents/Messenger/MessengerMember.h"
-
-#include <list>
-#include <string>
-
 enum EquipmentLocationIndex : unsigned int {
   EQUIP_LOCATION_HEAD_LOW = 1,
   EQUIP_LOCATION_ARMOR = 2,

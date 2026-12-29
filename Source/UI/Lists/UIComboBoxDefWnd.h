@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_UI_LISTS_UICOMBOBOXDEFWND_H
 
 #include "UI/Lists/UIComboBoxEx.h"
-#include "UI/Window/UIWindow.h"
 
 class UIBitmapButton;
 class UIStaticText;

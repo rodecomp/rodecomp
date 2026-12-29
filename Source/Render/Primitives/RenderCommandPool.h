@@ -4,7 +4,6 @@
 #include "Render/Primitives/RenderPrimitive.h"
 
 #include <deque>
-#include <new>
 
 class RenderCommandPool {
   friend class CRenderer;

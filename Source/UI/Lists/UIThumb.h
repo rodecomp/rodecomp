@@ -3,10 +3,6 @@
 
 #include "UI/Window/UIControl.h"
 
-#include <cstddef>
-#include <functional>
-#include <string>
-
 class CUIThumb : public CUIControl {
 public:
   CUIThumb();

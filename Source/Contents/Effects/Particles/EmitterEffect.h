@@ -3,11 +3,6 @@
 
 #include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Particles/ParticlePool.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
-#include <string>
-#include <vector>
 
 class CParticle;
 

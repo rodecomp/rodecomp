@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_RESOURCE_BITMAP_EMBLEMRESOURCE_H
 
 #include "Resource/Bitmap/GifResource.h"
-#include "Resource/Resource.h"
 
 class CEmblemRes : public CRes {
 public:

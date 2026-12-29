@@ -4,10 +4,6 @@
 #include "UI/Window/FrameSkin.h"
 #include "UI/Lists/UIListBoxTemplate.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <string>
-
 namespace EquipmentPropertiesWnd {
 class CUIItemEquipmentPropertiesLine : public CUIListItem {
 public:

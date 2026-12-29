@@ -3,9 +3,6 @@
 
 #include "UI/Buttons/UIBitmapButton.h"
 
-#include <cstdint>
-#include <string>
-
 enum CreationRace : int {
   CREATION_RACE_HUMAN = 0,
   CREATION_RACE_DORAM = 1,

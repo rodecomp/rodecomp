@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-#include <string>
-
 #pragma pack(push, 1)
 struct MonsterInfo {
   /* 0000 */ short packetType;

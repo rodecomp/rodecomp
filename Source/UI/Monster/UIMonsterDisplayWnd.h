@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-
 class UIMonsterDisplayWnd : public UIFrameWnd {
 public:
   UIMonsterDisplayWnd();

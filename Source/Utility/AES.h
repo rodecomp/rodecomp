@@ -3,7 +3,6 @@
 
 #include <windows.h>
 #include <bcrypt.h>
-#include <VersionHelpers.h>
 #include <span>
 #include <vector>
 

@@ -4,12 +4,8 @@
 #include "Render/Textures/SpritePixels.h"
 
 #include <array>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
 #include <forward_list>
 #include <unordered_map>
-#include <vector>
 
 class CTexture;
 class CRenderSystemBase;

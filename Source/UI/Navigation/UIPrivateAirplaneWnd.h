@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-#include <vector>
-
 enum PrivateAirplaneButtonId : int {
   AIRPLANE_BUTTON_DESTINATION = 500,
 };

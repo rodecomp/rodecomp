@@ -7,7 +7,6 @@
 class CAsyncWorkRecycleObjectPoolMgr;
 class CConnection;
 class CEmblemDataMgr;
-#include "UI/Window/WindowManagerWindows.h"
 
 class CAsyncWorkMgr : public NAsyncWorkMgr {
 public:

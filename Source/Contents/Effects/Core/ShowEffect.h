@@ -5,7 +5,6 @@
 
 #include "Contents/Effects/Core/EffectTypes.h"
 
-#include <cstdint>
 #include <map>
 
 class CRenderObject;

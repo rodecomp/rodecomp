@@ -4,10 +4,6 @@
 #include "Contents/World/WorldViewData.h"
 #include "Render/Projection/ScreenGeometry.h"
 
-#include <cstddef>
-#include <string>
-#include <vector>
-
 class UIRoMapWnd;
 struct WorldViewRecord;
 

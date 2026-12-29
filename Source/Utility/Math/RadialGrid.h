@@ -3,7 +3,6 @@
 
 #include "Render/Projection/ScreenGeometry.h"
 
-#include <utility>
 #include <vector>
 
 std::vector<ScreenPoint> GenerateRadialGrid(const ScreenPoint& center, int radius);

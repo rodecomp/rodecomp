@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_NETWORK_NIPADDR_H
 #define RAGNAROK_SOURCE_NETWORK_NIPADDR_H
 
-#include <cstdint>
 #include <string>
 
 class NIPAddr {

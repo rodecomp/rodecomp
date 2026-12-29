@@ -3,8 +3,6 @@
 
 #include "Client/Replay/Replay.h"
 
-#include <cstdint>
-#include <windows.h>
 #include <timeapi.h>
 
 // INLINED

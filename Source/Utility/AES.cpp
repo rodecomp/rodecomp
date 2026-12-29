@@ -1,6 +1,7 @@
 #include "Utility/AES.h"
 
 #include <cstring>
+#include <VersionHelpers.h>
 
 // OFFSET: 0x0061AD80
 // FUNCTION: fn_51957

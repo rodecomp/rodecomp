@@ -38,6 +38,7 @@
 #include <list>
 #include <string>
 #include <utility>
+#include <format>
 
 // GLOBAL: gl_24926
 int g_nameBalloonFontHeight = 12;

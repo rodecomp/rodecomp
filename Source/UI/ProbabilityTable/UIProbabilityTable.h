@@ -3,11 +3,6 @@
 
 #include "UI/Window/FrameSkin.h"
 #include "UI/Lists/UIListBoxTemplate.h"
-#include "UI/Text/UITextViewerControl.h"
-
-#include <cstdint>
-#include <string>
-#include <string_view>
 
 namespace ProbabilityTable {
 

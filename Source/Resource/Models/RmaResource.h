@@ -3,7 +3,6 @@
 
 #include "Resource/Resource.h"
 
-#include <cstddef>
 #include <string>
 #include <vector>
 

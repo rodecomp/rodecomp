@@ -242,3 +242,4 @@ inline auto std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::
 }
 
 #include "Linkage/Source/UI/Shop/SearchResultVectorClear.h"
+#include "Contents/Configuration/ServiceConfiguration.h"

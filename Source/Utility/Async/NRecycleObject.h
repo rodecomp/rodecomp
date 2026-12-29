@@ -3,14 +3,9 @@
 
 #include "Utility/Threading/NSyncObject.h"
 
-#include <algorithm>
-#include <cstdint>
 #include <deque>
 #include <list>
-#include <new>
 #include <string>
-#include <utility>
-#include <windows.h>
 
 class NRecycleObject {
 public:

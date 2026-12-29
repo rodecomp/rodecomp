@@ -3,10 +3,6 @@
 
 #include "Contents/Effects/Core/Effect.h"
 
-#include <cstddef>
-#include <string>
-#include <vector>
-
 class CParticle;
 
 class CCommonFloorEffect : public CEffect {

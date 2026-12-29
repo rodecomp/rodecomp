@@ -4,10 +4,6 @@
 #include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Core/EffectPoint.h"
 
-#include <cstddef>
-#include <string>
-#include <vector>
-
 class CParticle;
 
 class CLevel99Effect : public CEffect {

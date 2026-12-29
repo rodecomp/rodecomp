@@ -4,7 +4,6 @@
 #include "UI/Window/UIFrameWnd.h"
 
 #include <map>
-#include <vector>
 
 struct TownInfo;
 

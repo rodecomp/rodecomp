@@ -19,6 +19,7 @@
 #include <iterator>
 #include <new>
 #include <vector>
+#include "UI/Window/WindowManagerWindows.h"
 
 // GLOBAL: gl_24882
 template <>

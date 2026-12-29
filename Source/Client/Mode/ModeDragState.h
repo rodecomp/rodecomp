@@ -1,11 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CLIENT_MODE_MODEDRAGSTATE_H
 #define RAGNAROK_SOURCE_CLIENT_MODE_MODEDRAGSTATE_H
 
-#include <cstdint>
-#include <string>
-
 #include "Contents/Items/ItemInfo.h"
-#include "UI/Window/WindowManagerWindows.h"
 class ResourceMgr;
 class UIWindow;
 struct ITEM_INFO;

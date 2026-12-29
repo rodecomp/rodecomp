@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_MATH_AFFINEMATRIX_H
 #define RAGNAROK_SOURCE_UTILITY_MATH_AFFINEMATRIX_H
 
-#include <cstddef>
 #include <cstring>
 
 #include "Utility/Math/Vector3d.h"

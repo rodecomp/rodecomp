@@ -4,8 +4,6 @@
 #include "UI/Window/UIWindow.h"
 
 #include <map>
-#include <utility>
-#include <windows.h>
 
 class CTexture;
 class UIScrollBar;

@@ -3,11 +3,7 @@
 
 #include "Contents/Items/ItemInfo.h"
 
-#include <list>
 #include <map>
-#include <string>
-#include <utility>
-#include <vector>
 
 struct BarterMarketItem {
   /* 0000 */ std::string name;

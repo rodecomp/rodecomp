@@ -4,11 +4,8 @@
 #include "Contents/Items/ItemInfo.h"
 #include "Utility/Singleton.h"
 
-#include <cstddef>
 #include <map>
 #include <optional>
-#include <string>
-#include <vector>
 
 struct lua_State;
 

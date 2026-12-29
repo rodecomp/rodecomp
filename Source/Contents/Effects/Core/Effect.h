@@ -2,9 +2,6 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_CORE_EFFECT_H
 
 #include "Utility/Math/Vector3d.h"
-#include <cstddef>
-#include <cstdint>
-#include <list>
 #include <string>
 #include <vector>
 

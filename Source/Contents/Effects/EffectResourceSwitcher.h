@@ -2,16 +2,8 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_EFFECTRESOURCESWITCHER_H
 
 #include "Contents/Effects/Particles/EZ2STREffectEx.h"
-#include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Math/Vector3d.h"
 #include "Utility/Singleton.h"
-
-#include <cstddef>
-#include <map>
-#include <string>
-#include <utility>
-#include <vector>
 
 struct EZ2STREffectInfo {
   /* 0000 */ int id = 0;

@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_HASH_SHA3_H
 #define RAGNAROK_SOURCE_UTILITY_HASH_SHA3_H
 
-#include <cstddef>
-#include <cstdint>
 #include <string>
 
 struct SHA3 {

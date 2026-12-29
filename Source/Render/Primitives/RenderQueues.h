@@ -2,11 +2,6 @@
 #define RAGNAROK_SOURCE_RENDER_PRIMITIVES_RENDERQUEUES_H
 
 #include "Render/Primitives/LightmappedPrimitive.h"
-#include "Render/Primitives/RenderPrimitive.h"
-
-#include <cstdint>
-#include <utility>
-#include <vector>
 
 enum RenderSubmitFlags : std::uint16_t {
   RSF_ALPHA = 0x1,

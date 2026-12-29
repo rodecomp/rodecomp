@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RESOURCE_AUDIO_MILESRUNTIME_H
 #define RAGNAROK_SOURCE_RESOURCE_AUDIO_MILESRUNTIME_H
 
-#include <cstdint>
 #include <system_error>
 #include <windows.h>
 

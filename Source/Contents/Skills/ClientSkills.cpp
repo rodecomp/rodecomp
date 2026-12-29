@@ -37,6 +37,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
+#include <istream>
 
 // GLOBAL: gl_24650
 char g_decodedPlayerName[64];

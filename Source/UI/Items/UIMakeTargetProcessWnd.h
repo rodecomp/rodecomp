@@ -4,8 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <vector>
-
 class UIMakeTargetProcessWnd : public UIFrameWnd {
 public:
   UIMakeTargetProcessWnd();

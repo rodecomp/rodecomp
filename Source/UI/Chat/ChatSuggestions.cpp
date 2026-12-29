@@ -9,6 +9,7 @@
 #include "Client/Session/Session.h"
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Lists/UITabControl.h"
+#include "UI/Buttons/UIBitmapButton.h"
 
 // OFFSET: 0x0091E7E0
 // FUNCTION: fn_12628

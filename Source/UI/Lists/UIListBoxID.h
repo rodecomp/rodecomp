@@ -3,10 +3,7 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <map>
-#include <string>
 
 class UIScrollBar;
 

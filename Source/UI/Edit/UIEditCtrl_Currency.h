@@ -3,9 +3,6 @@
 
 #include "UI/Edit/UIEditCtrl.h"
 
-#include <cstddef>
-#include <cstdint>
-
 class UIEditCtrl_Custom : public UIEditCtrl2 {
 public:
   UIEditCtrl_Custom();

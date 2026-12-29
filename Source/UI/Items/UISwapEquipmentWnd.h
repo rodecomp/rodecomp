@@ -4,8 +4,6 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 struct ITEM_INFO;
 
 enum SwapEquipmentButtonId : int {

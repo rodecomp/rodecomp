@@ -3,11 +3,6 @@
 
 #include "UI/Window/UIControl.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <string>
-#include <string_view>
-
 class CUIStaticText : public CUIControl {
 public:
   ~CUIStaticText() override;

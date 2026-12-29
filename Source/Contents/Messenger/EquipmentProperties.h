@@ -2,17 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_MESSENGER_EQUIPMENTPROPERTIES_H
 
 #include <windows.h>
-#include "Contents/Messenger/EquipmentPropertyStore.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
-
-#include <cstddef>
-#include <map>
-#include <set>
-#include <list>
-#include <string>
-#include <string_view>
-#include <unordered_map>
-#include <vector>
 
 extern const COLORREF g_equipmentApplyColor;
 

@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_UI_ITEMS_UIITEMSTORECOMBOBOX_H
 
 #include "UI/Lists/UIComboBoxDefWnd.h"
-#include "UI/Lists/UIComboBoxEx.h"
 
 class UIItemStoreComboBox : public UIComboBoxEx {
 public:

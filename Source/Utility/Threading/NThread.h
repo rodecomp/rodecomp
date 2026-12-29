@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_THREADING_NTHREAD_H
 #define RAGNAROK_SOURCE_UTILITY_THREADING_NTHREAD_H
 
-#include <cstdint>
 #include <string>
 #include <windows.h>
 

@@ -3,7 +3,6 @@
 
 #include "UI/Window/FrameSkin.h"
 #include "UI/Lists/UIListBoxTemplate.h"
-#include "UI/Window/UIControl.h"
 
 class CUIStaticText;
 class CUITextViewer;

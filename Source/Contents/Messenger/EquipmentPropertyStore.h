@@ -1,9 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_MESSENGER_EQUIPMENTPROPERTYSTORE_H
 #define RAGNAROK_SOURCE_CONTENTS_MESSENGER_EQUIPMENTPROPERTYSTORE_H
 
-#include <cstddef>
 #include <map>
-#include <string>
 #include <unordered_map>
 
 namespace EquipmentProperties {

@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_TIMESTAMP_H
 #define RAGNAROK_SOURCE_UTILITY_TIMESTAMP_H
 
-#include <ctime>
 #include <windows.h>
 #include <sqltypes.h>
 

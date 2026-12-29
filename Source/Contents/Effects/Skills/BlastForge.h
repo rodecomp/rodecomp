@@ -1,11 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_BLASTFORGE_H
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_BLASTFORGE_H
 
-#include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Particles/Particle.h"
-
-#include <cstddef>
-#include <cstdint>
 
 class CBlastForge : public CEffect {
 public:

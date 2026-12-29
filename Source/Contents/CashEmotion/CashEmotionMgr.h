@@ -4,14 +4,7 @@
 #include "Contents/Items/ItemId.h"
 #include "Utility/Timestamp.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <functional>
-#include <list>
-#include <string>
-#include <unordered_map>
-#include <utility>
-#include <vector>
 
 enum CashEmotionMiniButtonId : int {
   CASH_EMOTION_MINI_PREVIOUS = 1,

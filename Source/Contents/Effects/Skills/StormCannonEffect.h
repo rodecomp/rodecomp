@@ -2,10 +2,6 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_STORMCANNONEFFECT_H
 
 #include "Contents/Effects/Core/Effect.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
-#include <vector>
 
 class CEZ2STRParticle;
 

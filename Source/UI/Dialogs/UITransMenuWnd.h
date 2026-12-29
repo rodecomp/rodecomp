@@ -4,8 +4,6 @@
 #include "UI/Text/UITransBalloonText.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <vector>
-
 struct TransMenuItem {
   /* 0000 */ char text[24];
   /* 0018 */ int command;

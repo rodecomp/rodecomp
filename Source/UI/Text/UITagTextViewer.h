@@ -4,10 +4,7 @@
 #include "UI/Text/CreateLineInfo.h"
 #include "UI/Window/UIWindow.h"
 
-#include <cstdint>
 #include <map>
-#include <string>
-#include <vector>
 
 class UIScrollBar;
 

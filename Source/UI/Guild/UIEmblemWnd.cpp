@@ -13,6 +13,7 @@
 #include "UI/Guild/UIEmblemWnd.h"
 
 #include <string>
+#include "UI/Window/WindowManagerWindows.h"
 
 // OFFSET: 0x00851910
 // FUNCTION: fn_45641

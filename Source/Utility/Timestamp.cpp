@@ -1,4 +1,5 @@
 #include "Utility/Timestamp.h"
+#include <ctime>
 
 // OFFSET: 0x00AE8110
 // FUNCTION: fn_52238

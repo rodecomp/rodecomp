@@ -3,8 +3,6 @@
 
 #include "UI/Text/UIBalloonText.h"
 
-#include <string>
-
 class CActorNameCard;
 
 class UINameBalloonText : public UIBalloonText {

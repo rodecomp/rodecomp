@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_MESSENGER_MESSENGERMEMBER_H
 #define RAGNAROK_SOURCE_CONTENTS_MESSENGER_MESSENGERMEMBER_H
 
-#include <cstdint>
 #include <list>
 #include <string>
 #include <vector>

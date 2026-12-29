@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CLIENT_BROWSER_BROWSERINPLACE_H
 #define RAGNAROK_SOURCE_CLIENT_BROWSER_BROWSERINPLACE_H
 
-#include <windows.h>
 #include <ole2.h>
 
 class COleClientSiteEx;

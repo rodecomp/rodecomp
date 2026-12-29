@@ -4,8 +4,6 @@
 #include "UI/Lists/UIListBox.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 class UIAgitMessageBox : public UIFrameWnd {
 public:
   UIAgitMessageBox();

@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_UI_SKILL_UIGRAFFISTRBOXWND_H
 
 #include "UI/Dialogs/UITalkboxTrapInputWnd.h"
-#include "UI/Window/UIFrameWnd.h"
 
 class UIEditCtrl;
 

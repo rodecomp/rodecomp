@@ -2,10 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_EVENTS_SHOWRANKINGSCHEDULER_H
 
 #include "Contents/Schedule/Schedule.h"
-#include <cstddef>
-#include <cstdint>
 #include <map>
-#include <vector>
 
 struct RankingBoardStyle {
   /* 0000 */ const char* title;

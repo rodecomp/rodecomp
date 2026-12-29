@@ -1,14 +1,9 @@
 #ifndef RAGNAROK_SOURCE_UI_RODEX_UIRODEXCOMPOSEWND_H
 #define RAGNAROK_SOURCE_UI_RODEX_UIRODEXCOMPOSEWND_H
 
-#include "Contents/Items/ItemInfo.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Window/UIFrameWnd.h"
-
-#include <cstdint>
-#include <list>
-#include <string>
 
 class UIEditCtrl_Custom;
 class UIEditCtrl_Currency;

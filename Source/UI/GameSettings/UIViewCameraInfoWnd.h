@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 class UIViewCameraInfoWnd : public UIFrameWnd {
 public:
   UIViewCameraInfoWnd();

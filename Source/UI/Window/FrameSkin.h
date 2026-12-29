@@ -4,8 +4,6 @@
 #include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 class CUIFrameWnd : public UIFrameWnd {
   friend class CUIRegisterMgr;
 

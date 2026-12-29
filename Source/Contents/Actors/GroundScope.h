@@ -3,8 +3,6 @@
 
 #include "Contents/Effects/Core/EffectActor.h"
 
-#include <cstddef>
-
 extern int g_updateTick;
 
 class CGroundScope : public CAbleToMakeEffect {

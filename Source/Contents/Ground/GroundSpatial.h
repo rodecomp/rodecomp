@@ -4,10 +4,6 @@
 #include "Render/Drawing/SpriteGeometry.h"
 #include "Utility/Math/Vector3d.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <vector>
-
 class CTexture;
 struct GroundLightmap;
 

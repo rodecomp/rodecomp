@@ -4,8 +4,6 @@
 #include "Script/LuaInstance.h"
 #include "Utility/Singleton.h"
 
-#include <string>
-
 class CItemDBToIDMgr : public Singleton<CItemDBToIDMgr> {
 public:
   CItemDBToIDMgr();

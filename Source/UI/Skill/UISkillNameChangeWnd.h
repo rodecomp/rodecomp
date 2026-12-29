@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-
 class UIEditCtrl;
 
 class UISkillNameChangeWnd : public UIFrameWnd {

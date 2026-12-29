@@ -3,11 +3,6 @@
 
 #include "UI/Window/FrameSkin.h"
 #include "UI/Lists/UIListBoxTemplate.h"
-#include "UI/Navigation/UINavigationV4Wnd.h"
-#include "UI/Window/UIControl.h"
-#include "UI/Navigation/UINavigationWnd.h"
-
-#include <string>
 
 namespace AdventureGuide {
 enum ItemEquipmentLocation : int {

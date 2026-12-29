@@ -3,13 +3,8 @@
 
 #include "Contents/World/WorldSpatialTree.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <functional>
-#include <list>
 #include <map>
-#include <tuple>
-#include <vector>
 
 class BinkMovies;
 class CItem;

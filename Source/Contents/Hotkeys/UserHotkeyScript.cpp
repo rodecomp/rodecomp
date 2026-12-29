@@ -3,6 +3,7 @@
 #include "Contents/Hotkeys/UserHotkeyScript.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
 #include "Network/TextEncoding.h"
+#include "Script/LuaScript.h"
 
 // OFFSET: 0x005F7D60
 // FUNCTION: fn_04055

@@ -3,15 +3,7 @@
 
 #include "Script/LuaInstance.h"
 
-#include <concepts>
-#include <cstddef>
-#include <cstdint>
 #include <list>
-#include <map>
-#include <string>
-#include <string_view>
-#include <utility>
-#include <vector>
 
 enum AdventureGuideCategory : int {
   ADVENTURE_GUIDE_EPISODE = 1,

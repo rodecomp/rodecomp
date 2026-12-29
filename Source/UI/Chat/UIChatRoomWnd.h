@@ -1,15 +1,11 @@
 #ifndef RAGNAROK_SOURCE_UI_CHAT_UICHATROOMWND_H
 #define RAGNAROK_SOURCE_UI_CHAT_UICHATROOMWND_H
 
-#include "UI/Window/UIFrameWnd.h"
 #include "UI/Chat/UIChatRoomTitle.h"
 #include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Party/UIMiniPartyWnd.h"
 
 #include <map>
-#include <string>
-#include <utility>
-#include <vector>
 
 class UIBitmapButton;
 class UIChatEditCtrl;

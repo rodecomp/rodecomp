@@ -3,10 +3,7 @@
 
 #include "Render/Primitives/RenderPrimitive.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <deque>
-#include <vector>
 
 class CTexture;
 struct IDirect3DDevice7;

@@ -25,6 +25,7 @@
 #include <iterator>
 #include <string>
 #include <string_view>
+#include "UI/Text/UITextViewerControl.h"
 
 // OFFSET: 0x00496D70
 // FUNCTION: fn_48949

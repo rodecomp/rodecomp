@@ -5,12 +5,6 @@
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Lists/UIScrollWnd.h"
 #include "UI/Window/UIFrameWnd.h"
-#include "UI/Window/UIWindow.h"
-
-#include <list>
-#include <map>
-#include <set>
-#include <vector>
 
 enum StylingShopId : int {
   STYLINGSHOP_BUTTON_HEAD_PREV = 450,

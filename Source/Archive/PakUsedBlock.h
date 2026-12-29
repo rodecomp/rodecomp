@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_ARCHIVE_PAKUSEDBLOCK_H
 #define RAGNAROK_SOURCE_ARCHIVE_PAKUSEDBLOCK_H
 
-#include <cstdint>
 #include <utility>
 
 namespace {

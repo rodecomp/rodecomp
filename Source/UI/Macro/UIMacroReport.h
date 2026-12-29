@@ -3,8 +3,6 @@
 
 #include "UI/Window/FrameSkin.h"
 
-#include <string>
-
 class CUIControl;
 class CUIEditBox;
 class CUIImageButton;

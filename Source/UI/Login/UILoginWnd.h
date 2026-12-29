@@ -4,10 +4,6 @@
 #include "UI/Edit/UIEditCtrl_Currency.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Window/UIFrameWnd.h"
-#include "UI/Dialogs/UIRPImageWnd2.h"
-
-#include <string>
-#include <vector>
 
 class UILoginWnd : public UIFrameWnd {
 public:

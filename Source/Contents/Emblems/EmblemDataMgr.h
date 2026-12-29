@@ -1,9 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_EMBLEMS_EMBLEMDATAMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_EMBLEMS_EMBLEMDATAMGR_H
 
-#include <cstdint>
-#include <string>
-
 class CConnection;
 class CAsyncWorkMgr;
 #include "Utility/Async/AsyncDiagnostic.h"

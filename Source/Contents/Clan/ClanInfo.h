@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_CLAN_CLANINFO_H
 #define RAGNAROK_SOURCE_CONTENTS_CLAN_CLANINFO_H
 
-#include <cstddef>
 #include <list>
 #include <string>
 

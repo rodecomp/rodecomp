@@ -1,10 +1,8 @@
 #ifndef RAGNAROK_SOURCE_RENDER_DX7_DEVICEOWNERDX7_H
 #define RAGNAROK_SOURCE_RENDER_DX7_DEVICEOWNERDX7_H
 
-#include <cstddef>
 #include <cstdint>
 #include <d3d.h>
-#include <ddraw.h>
 
 class CDCBitmap;
 class CRenderer;

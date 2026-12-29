@@ -3,8 +3,6 @@
 
 #include "Contents/Items/ItemInfo.h"
 
-#include <cstdint>
-
 struct ItemCardSlots {
   /* 0000 */ std::uint32_t cards[4];
 };

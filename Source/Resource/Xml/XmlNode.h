@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RESOURCE_XML_XMLNODE_H
 #define RAGNAROK_SOURCE_RESOURCE_XML_XMLNODE_H
 
-#include <cstdint>
 #include <string>
 
 struct XmlNode {

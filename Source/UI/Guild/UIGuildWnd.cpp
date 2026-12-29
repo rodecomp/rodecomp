@@ -46,6 +46,18 @@
 #include "Contents/Guild/GuildInfo.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "Client/Application/Launcher.h"
+#include "Render/Textures/Texture.h"
+#include "Client/Input/Mouse.h"
+#include "Contents/Actors/PlayerNameDictionary.h"
+#include "Contents/Emblems/EmblemDataMgr.h"
+#include "Contents/Tables/ForbiddenWords.h"
+#include "File/File.h"
+#include "File/FileEnumeration.h"
+#include "Resource/Bitmap/PaletteResource.h"
+#include "Resource/Sprites/ActionResource.h"
+#include "Resource/Sprites/SpriteResource.h"
+#include "UI/Text/UITextViewer.h"
 // GLOBAL: gl_24999
 int g_guildMemberColumnWidths[6] = {98, 65, 53, 39, 39, 76};
 

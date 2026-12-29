@@ -2,10 +2,7 @@
 #define RAGNAROK_SOURCE_UI_LOGIN_UINEWSELECTCHARWND_H
 
 #include "UI/Window/UIFrameWnd.h"
-#include <windows.h>
 #include <map>
-#include <string>
-#include <vector>
 
 class UIBitmapButton;
 class UIBmpTextButton;

@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-
 class UIMiniBtnWnd : public UIFrameWnd {
 public:
   UIMiniBtnWnd();

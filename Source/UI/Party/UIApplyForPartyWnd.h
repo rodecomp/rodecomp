@@ -3,7 +3,6 @@
 
 #include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Party/UIAdvenPartyBoardWnd.h"
-#include "UI/Window/UIFrameWnd.h"
 
 class UIApplyForPartyWnd : public UIFrameWnd {
 public:

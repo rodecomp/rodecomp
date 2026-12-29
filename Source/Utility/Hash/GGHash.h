@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_HASH_GGHASH_H
 #define RAGNAROK_SOURCE_UTILITY_HASH_GGHASH_H
 
-#include <cstdlib>
 #include <windows.h>
 
 class CGGHash {

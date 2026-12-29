@@ -4,8 +4,6 @@
 #include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 class UIBitmapButton;
 class UIButton;
 class UICheckBox;

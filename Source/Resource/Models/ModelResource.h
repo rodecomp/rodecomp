@@ -4,14 +4,9 @@
 #include "Resource/Models/ModelMesh.h"
 #include "Resource/Resource.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
 
-#include <cstring>
 #include <functional>
-#include <list>
 #include <map>
-#include <memory>
-#include <string>
 
 class ResourceBytes;
 class TextureCache;

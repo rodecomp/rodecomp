@@ -1,13 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_CHAT_UICHATROOMMAKEWND_H
 #define RAGNAROK_SOURCE_UI_CHAT_UICHATROOMMAKEWND_H
 
-#include "UI/Chat/UIChatRoomTitle.h"
 #include "UI/Window/UIFrameWnd.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <string>
-#include <vector>
 
 class UIButton;
 class UIEditCtrl;

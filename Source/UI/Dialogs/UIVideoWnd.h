@@ -2,9 +2,6 @@
 #define RAGNAROK_SOURCE_UI_DIALOGS_UIVIDEOWND_H
 
 #include "UI/Buttons/UIButton.h"
-#include "UI/Window/UIWindow.h"
-
-#include <cstdint>
 
 class BinkMovie;
 class CTexture;

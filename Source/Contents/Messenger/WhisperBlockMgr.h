@@ -1,9 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_MESSENGER_WHISPERBLOCKMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_MESSENGER_WHISPERBLOCKMGR_H
 
-#include <cstdint>
 #include <set>
-#include <string>
 
 #if __has_include(<json/value.h>)
 #include <json/value.h>

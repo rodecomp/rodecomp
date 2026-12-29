@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_FILE_NFILELOG_H
 
 #include <cstddef>
-#include <cstdint>
 #include <windows.h>
 
 class NFileLog {

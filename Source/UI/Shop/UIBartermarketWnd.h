@@ -5,12 +5,6 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Items/UIItemPurchaseWnd.h"
 #include "UI/Items/UIItemShopWnd.h"
-#include "UI/Lists/UIScrollBar.h"
-#include "UI/Window/UIFrameWnd.h"
-
-#include <cstdint>
-#include <list>
-#include <utility>
 
 class UIExpandedBarterPurchaseButton;
 class UIResizer;

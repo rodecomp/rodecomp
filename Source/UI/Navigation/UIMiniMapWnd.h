@@ -5,7 +5,6 @@
 #include "UI/Window/UIFrameWnd.h"
 
 #include <map>
-#include <vector>
 
 class UIBitmapButton;
 class UIButton;

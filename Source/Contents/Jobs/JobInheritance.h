@@ -1,9 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_JOBS_JOBINHERITANCE_H
 #define RAGNAROK_SOURCE_CONTENTS_JOBS_JOBINHERITANCE_H
 
-#include <cstdint>
-#include <string>
-
 enum ShieldViewId : int {
   SHIELD_NONE = 0,
   SHIELD_GUARD = 1,

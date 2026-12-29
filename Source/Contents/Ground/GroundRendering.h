@@ -3,8 +3,6 @@
 
 #include "Render/Renderer.h"
 
-#include <algorithm>
-
 // INLINED
 inline const float& Minimum4(const float& a, const float& b, const float& c, const float& d) {
   return (std::min)((std::min)(a, b), (std::min)(c, d));

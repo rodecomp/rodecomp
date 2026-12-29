@@ -4,10 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Buttons/UITextButton.h"
 
-#include <cstddef>
-#include <string>
-#include <vector>
-
 class UITagButton : public UITextButton {
   friend class UITagListBox;
 

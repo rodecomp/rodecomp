@@ -2,15 +2,9 @@
 #define RAGNAROK_SOURCE_UI_SKILL_UINEWSKILLLISTWND_H
 
 #include "Contents/Skills/SkillInfo.h"
-#include "UI/Text/ColoredText.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <list>
 #include <optional>
-#include <string>
-#include <utility>
 
 struct SkillListWndInfo;
 class UIBitmapButton;

@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CLIENT_BROWSER_WEBEVENTRECEIVER_H
 #define RAGNAROK_SOURCE_CLIENT_BROWSER_WEBEVENTRECEIVER_H
 
-#include <windows.h>
 #include <ole2.h>
 #include <exdisp.h>
 

@@ -4,7 +4,6 @@
 #include "Render/Drawing/SpriteGeometry.h"
 
 #include <cstddef>
-#include <cstdint>
 
 struct RenderPrimitive;
 struct SpriteRleImage;

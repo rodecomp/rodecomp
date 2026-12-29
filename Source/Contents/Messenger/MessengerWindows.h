@@ -1,17 +1,9 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_MESSENGER_MESSENGERWINDOWS_H
 #define RAGNAROK_SOURCE_CONTENTS_MESSENGER_MESSENGERWINDOWS_H
 
-#include "Contents/Messenger/MessengerMember.h"
 #include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Party/UIMiniPartyWnd.h"
-#include "UI/Window/UIFrameWnd.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <list>
-#include <string>
-#include <vector>
 
 class UIButton;
 class UICheckBox;

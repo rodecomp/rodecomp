@@ -3,8 +3,6 @@
 
 #include "Contents/Effects/Core/Effect.h"
 
-#include <cstddef>
-
 struct CEZ2STRParticle;
 
 class CEZ2STREffectEx : public CEffect {

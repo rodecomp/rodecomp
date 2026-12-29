@@ -4,8 +4,6 @@
 #include "UI/Window/UIFrameWnd.h"
 
 #include <map>
-#include <string>
-#include <vector>
 
 struct HotkeyGuideKeyPair {
   /* 0000 */ int first;

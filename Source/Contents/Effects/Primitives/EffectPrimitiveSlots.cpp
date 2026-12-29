@@ -10,6 +10,7 @@
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
 
 #include <cstdlib>
+#include "Client/Mode/CGameMode.h"
 
 // INLINED
 static void TickLiveSlots(EffectPrimitiveSlot* slots) {

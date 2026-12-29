@@ -3,11 +3,6 @@
 
 #include "Resource/Audio/MilesRuntime.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <string>
-#include <windows.h>
-
 class ResourceMgr;
 struct ServiceOptions;
 struct SoundConfiguration;

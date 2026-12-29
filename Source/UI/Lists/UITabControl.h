@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <string>
-#include <vector>
-
 class UIEditCtrl;
 
 class UITabControl : public UIWindow {

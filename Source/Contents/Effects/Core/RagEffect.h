@@ -3,11 +3,8 @@
 
 #include "Contents/Effects/Core/RagEffectState.h"
 #include "Contents/Actors/RenderObject.h"
-#include "Utility/Math/Vector3d.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <string>
+#include <list>
 
 enum TexturedClassChangeKind : char {
   TCC_HAMICASTLE = 0,

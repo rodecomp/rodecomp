@@ -4,10 +4,6 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "UI/Window/UIWindow.h"
 
-#include <cstdint>
-#include <string>
-#include <vector>
-
 struct UIBmpRadioBtnText {
   /* 0000 */ int id;
   /* 0004 */ int x;

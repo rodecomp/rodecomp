@@ -5,12 +5,7 @@
 #include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Movement/MovementRouteInterpolation.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <list>
 #include <set>
-#include <string>
-#include <type_traits>
 
 enum {
   BODYSTATE_NORMAL,

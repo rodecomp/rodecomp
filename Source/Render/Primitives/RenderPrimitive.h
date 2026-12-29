@@ -3,9 +3,7 @@
 
 #include "Render/Drawing/SpriteGeometry.h"
 
-#include <cstddef>
 #include <new>
-#include <cstdint>
 
 class CTexture;
 struct IDirect3DDevice7;

@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_INSTANTVAR_H
 #define RAGNAROK_SOURCE_CONTENTS_INSTANTVAR_H
 
-#include <cstdint>
 #include <map>
 
 class CInstantVar {

@@ -3,10 +3,6 @@
 
 #include "Contents/Effects/Particles/EmitterEffect.h"
 
-#include <cstddef>
-#include <string>
-#include <vector>
-
 class CParticle;
 
 class CAnimatedEmitterEffect : public CEmitterEffect {

@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <vector>
-
 class UIListBox;
 
 class UIWeaponRefineWnd : public UIFrameWnd {

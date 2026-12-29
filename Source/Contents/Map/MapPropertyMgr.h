@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_MAP_MAPPROPERTYMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_MAP_MAPPROPERTYMGR_H
 
-#include <cstddef>
 #include <map>
 
 class CMapProperty {

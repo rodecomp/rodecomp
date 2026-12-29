@@ -6,7 +6,6 @@
 #include <vector>
 
 #include "Utility/Async/AsyncDiagnostic.h"
-#include "UI/Window/WindowManagerWindows.h"
 
 enum AgencyServiceOperation : int {
   AGENCY_SERVICE_REGISTER = 0,

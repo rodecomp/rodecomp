@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_NETWORK_TEXTENCODING_H
 
 #include <string>
-#include <string_view>
 #include <windows.h>
 
 extern UINT g_textCodePage;

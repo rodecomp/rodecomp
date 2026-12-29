@@ -4,9 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIControl.h"
 
-#include <functional>
-#include <string>
-
 class CUIGameItem : public CUIControl {
 public:
   inline CUIGameItem();

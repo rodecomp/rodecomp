@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <cstdint>
-#include <string>
-
 enum ResizeDirection : int {
   RESIZE_LEFT = 0,
   RESIZE_RIGHT = 1,

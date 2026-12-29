@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_FILE_FILE_H
 #define RAGNAROK_SOURCE_FILE_FILE_H
 
-#include <cstdint>
 #include <string>
 #include <vector>
 #include <windows.h>

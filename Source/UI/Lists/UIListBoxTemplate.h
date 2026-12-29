@@ -3,17 +3,8 @@
 
 #include "Contents/AdventureGuide/AdventureGuideMgr.h"
 #include "UI/Lists/UIVScrollBar.h"
-#include "UI/Window/UIControl.h"
 
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-#include <functional>
-#include <list>
-#include <map>
 #include <optional>
-#include <string>
-#include <vector>
 
 class CUIListItem : public CUIControl {
 public:

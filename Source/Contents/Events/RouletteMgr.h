@@ -4,8 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "Render/Primitives/RenderPrimitive.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <map>
 
 struct RouletteSlot {

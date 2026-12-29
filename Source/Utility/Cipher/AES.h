@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_CIPHER_AES_H
 #define RAGNAROK_SOURCE_UTILITY_CIPHER_AES_H
 
-#include <cstddef>
 #include <exception>
 
 class CAES {

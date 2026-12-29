@@ -5,9 +5,6 @@
 
 #include <map>
 #include <string>
-#include <utility>
-
-#include <windows.h>
 
 class CRenderSystemBase;
 class CTexture;

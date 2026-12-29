@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_CLIENT_APPLICATION_UNHANDLEDEXCEPTIONHANDLER_H
 
 #include <windows.h>
-#include <cstdint>
 
 // STATIC: 0x0110c2b4
 // VTABLE: vt_00282

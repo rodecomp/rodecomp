@@ -1,10 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_TABLES_MESSAGETABLE_H
 #define RAGNAROK_SOURCE_CONTENTS_TABLES_MESSAGETABLE_H
 
-#include <string>
-#include <string_view>
 #include <unordered_map>
-#include <windows.h>
 
 struct MessageIdHash {
   std::size_t operator()(int id) const {

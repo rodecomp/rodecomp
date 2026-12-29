@@ -3,7 +3,6 @@
 
 #include "Contents/Effects/Core/Effect.h"
 
-#include <cstddef>
 #include <list>
 
 class CParticle;

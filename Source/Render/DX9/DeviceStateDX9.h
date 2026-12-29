@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RENDER_DX9_DEVICESTATEDX9_H
 #define RAGNAROK_SOURCE_RENDER_DX9_DEVICESTATEDX9_H
 
-#include <cstddef>
 #include <d3d9.h>
 
 struct DeviceStateDX9 {

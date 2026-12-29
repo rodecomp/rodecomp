@@ -1,13 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_EFFECTS_PARTICLES_EZ2STREFFECT_H
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_PARTICLES_EZ2STREFFECT_H
 
-#include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <string>
 
 class CGameActor;
 

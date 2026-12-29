@@ -3,14 +3,7 @@
 
 #include "Contents/Skills/SkillInfo.h"
 
-#include <cstddef>
-#include <functional>
-#include <list>
-#include <map>
 #include <optional>
-#include <unordered_map>
-
-#include "UI/Window/WindowManagerWindows.h"
 
 struct SkillIdHash {
   std::size_t operator()(const int& id) const noexcept;

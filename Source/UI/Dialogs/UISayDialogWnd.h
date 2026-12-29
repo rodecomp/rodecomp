@@ -5,8 +5,6 @@
 
 struct WindowPlacement;
 
-#include <list>
-
 class UITagTextViewer;
 class UIBitmapButton;
 struct SayDialogWndInfo;

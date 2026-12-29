@@ -6,14 +6,8 @@
 #include "UI/GameSettings/TalkType.h"
 #include "Utility/Singleton.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <functional>
-#include <list>
 #include <optional>
-#include <string>
-#include <unordered_map>
-#include <vector>
 
 struct GameSettingsOption {
   // OFFSET: 0x006C00E0

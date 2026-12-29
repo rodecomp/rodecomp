@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UI_PARTY_MINIPARTYWNDAREAMGR_H
 #define RAGNAROK_SOURCE_UI_PARTY_MINIPARTYWNDAREAMGR_H
 
-#include <cstddef>
 #include <vector>
 #include <windows.h>
 

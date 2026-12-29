@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UI_WINDOW_WINDOWBORDER_H
 #define RAGNAROK_SOURCE_UI_WINDOW_WINDOWBORDER_H
 
-#include <cstdint>
-
 class UIWindow;
 
 #endif

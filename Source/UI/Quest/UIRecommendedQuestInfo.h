@@ -3,9 +3,6 @@
 
 #include "UI/Window/FrameSkin.h"
 #include "UI/Text/UITextViewerControl.h"
-#include "UI/Window/UIControl.h"
-
-#include <vector>
 
 class UINpcSprWnd;
 class CUIStaticText;

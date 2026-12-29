@@ -10,6 +10,7 @@
 #include "Utility/Timestamp.h"
 
 #include <new>
+#include <ctime>
 
 // GLOBAL: gl_24854
 double s_shutDownNoticeSeconds[6] = {

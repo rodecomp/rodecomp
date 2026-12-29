@@ -2,18 +2,10 @@
 #define RAGNAROK_SOURCE_UI_CASHEMOTION_UICASHEMOTIONLISTWND_H
 
 #include "Contents/UserData/NormalItemSlots.h"
-#include "UI/CashEmotion/UICashEmotionPack.h"
 #include "UI/CashEmotion/UICashEmotionPackDerived.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Lists/UIScrollWnd.h"
 #include "UI/Window/UIFrameWnd.h"
-
-#include <cstdint>
-#include <list>
-#include <map>
-#include <string>
-#include <utility>
-#include <vector>
 
 class Timestamp;
 class UICashEmotionPack_Search;

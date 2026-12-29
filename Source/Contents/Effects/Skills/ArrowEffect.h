@@ -2,10 +2,6 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_ARROWEFFECT_H
 
 #include "Contents/Actors/RenderObject.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
-#include <cstdint>
 
 class CArrowEffect : public CRenderObject {
 public:

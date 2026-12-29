@@ -2,15 +2,9 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_PARTICLES_PARTICLE_H
 
 #include "Contents/Effects/Core/Effect.h"
-#include "Render/Primitives/RenderPrimitive.h"
 #include "Resource/Effects/EZeffectResource.h"
 #include "UI/Window/UIControl.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <string>
 
 enum EZeffectAnimationType : std::uint32_t {
   EZ_ANIMATION_NONE = 0,

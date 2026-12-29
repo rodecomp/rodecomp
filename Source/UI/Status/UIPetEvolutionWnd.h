@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <utility>
-#include <vector>
-
 class UITextButton;
 
 class UIPetEvolutionWnd : public UIFrameWnd {

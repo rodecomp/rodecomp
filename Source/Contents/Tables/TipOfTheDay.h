@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_TABLES_TIPOFTHEDAY_H
 #define RAGNAROK_SOURCE_CONTENTS_TABLES_TIPOFTHEDAY_H
 
-#include <cstddef>
 #include <string>
 #include <vector>
 

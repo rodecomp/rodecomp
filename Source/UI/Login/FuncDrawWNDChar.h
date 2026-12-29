@@ -3,11 +3,9 @@
 
 #include "Contents/Sprites/SpriteLayerResources.h"
 
-#include <cstdint>
 #include <list>
 #include <map>
 #include <string>
-#include <utility>
 
 class CActRes;
 class CSprRes;

@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-
 class UICandidateWnd : public UIFrameWnd {
 public:
   UICandidateWnd();

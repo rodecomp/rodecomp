@@ -38,6 +38,11 @@
 #include <new>
 #include <string>
 #include <timeapi.h>
+#include "Contents/Tables/ForbiddenWords.h"
+#include "UI/Buttons/UIBmpTextButton.h"
+#include "UI/Login/UIDescriptRace.h"
+#include "UI/Text/UIStaticText.h"
+#include <mbstring.h>
 
 // OFFSET: 0x0046E140
 // FUNCTION: fn_49064

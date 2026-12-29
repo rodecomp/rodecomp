@@ -27,8 +27,6 @@
 #include "Contents/Effects/Skills/Competentia.h"
 #include "Contents/Effects/Skills/CresciveBolt.h"
 #include "Contents/Effects/Particles/EZ2STREffect.h"
-#include "Contents/Effects/Particles/EZ2STREffectEx.h"
-#include "Contents/Effects/Particles/EmitterEffect.h"
 #include "Contents/Effects/Skills/EnergyOrbEffect.h"
 #include "Contents/Effects/Skills/EvilLandEffect.h"
 #include "Contents/Effects/Skills/EvilsPawEffect.h"

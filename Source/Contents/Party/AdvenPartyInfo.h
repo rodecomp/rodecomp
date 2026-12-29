@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_PARTY_ADVENPARTYINFO_H
 #define RAGNAROK_SOURCE_CONTENTS_PARTY_ADVENPARTYINFO_H
 
-#include <cstdint>
 #include <string>
 
 namespace Json {

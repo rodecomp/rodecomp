@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_SCHEDULE_SCHEDULE_H
 #define RAGNAROK_SOURCE_CONTENTS_SCHEDULE_SCHEDULE_H
 
-#include <cstddef>
-#include <cstdint>
 #include <random>
 
 extern std::mt19937 g_scheduleRandomEngine;

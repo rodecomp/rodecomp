@@ -1,12 +1,9 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ACTORS_PLAYERNAMEDICTIONARY_H
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_PLAYERNAMEDICTIONARY_H
 
-#include <cstddef>
-#include <cstdint>
 #include <deque>
 #include <map>
 #include <string>
-#include <windows.h>
 
 class CPlayerNameDictionary {
 public:

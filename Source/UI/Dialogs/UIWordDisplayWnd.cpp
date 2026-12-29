@@ -9,6 +9,7 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Dialogs/UIWordDisplayWnd.h"
 #include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowManagerWindows.h"
 
 // OFFSET: 0x00851FC0
 // FUNCTION: fn_45648

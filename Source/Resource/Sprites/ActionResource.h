@@ -4,7 +4,6 @@
 #include "Render/Textures/SpritePixels.h"
 #include "Resource/Resource.h"
 
-#include <cstddef>
 #include <string>
 #include <vector>
 #include <windows.h>

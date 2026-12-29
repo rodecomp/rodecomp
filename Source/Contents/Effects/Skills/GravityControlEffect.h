@@ -4,8 +4,6 @@
 #include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
-#include <cstddef>
-
 class CEZ2STRParticle;
 
 class CGravityControlEffect : public CEffect {

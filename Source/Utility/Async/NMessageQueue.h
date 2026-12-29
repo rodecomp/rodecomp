@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_ASYNC_NMESSAGEQUEUE_H
 #define RAGNAROK_SOURCE_UTILITY_ASYNC_NMESSAGEQUEUE_H
 
-#include <cstddef>
-#include <cstdint>
 #include <deque>
 #include <windows.h>
 

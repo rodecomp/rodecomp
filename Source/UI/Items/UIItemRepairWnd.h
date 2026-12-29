@@ -3,10 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-#include <list>
-#include <vector>
-
 class UIListBox;
 
 #pragma pack(push, 1)

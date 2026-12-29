@@ -4,13 +4,6 @@
 #include "Contents/Actors/RenderObject.h"
 #include "Contents/Sprites/SpriteLayerResources.h"
 #include "Render/Primitives/SpriteQuad.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <map>
-#include <string>
-#include <utility>
 
 enum SpriteBlendVariant : char {
   SPRITE_BLEND_CUSTOM_WEAPON = 1,

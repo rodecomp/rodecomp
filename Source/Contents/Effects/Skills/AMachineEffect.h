@@ -3,7 +3,6 @@
 
 #include "Contents/Effects/Core/Effect.h"
 
-#include <cstddef>
 #include <map>
 
 class CEZ2STRParticle;

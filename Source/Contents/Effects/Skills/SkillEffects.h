@@ -4,9 +4,7 @@
 #include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
-#include <cstddef>
 #include <list>
-#include <vector>
 
 class CEZ2STRParticle;
 class CParticle;

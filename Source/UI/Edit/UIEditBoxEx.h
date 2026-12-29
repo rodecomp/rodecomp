@@ -5,11 +5,6 @@
 #include "UI/Window/UIControl.h"
 
 #include <chrono>
-#include <cstddef>
-#include <cstdint>
-#include <functional>
-#include <string>
-#include <vector>
 
 struct EditLine {
   /* 0000 */ std::string text;

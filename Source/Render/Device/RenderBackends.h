@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RENDER_DEVICE_RENDERBACKENDS_H
 #define RAGNAROK_SOURCE_RENDER_DEVICE_RENDERBACKENDS_H
 
-#include <cstdint>
 #include <string>
 #include <vector>
 

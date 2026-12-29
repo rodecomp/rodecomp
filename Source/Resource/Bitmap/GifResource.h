@@ -3,8 +3,6 @@
 
 #include "Resource/Bitmap/BitmapResource.h"
 
-#include <cstdint>
-#include <utility>
 #include <vector>
 #include <windows.h>
 

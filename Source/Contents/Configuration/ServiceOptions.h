@@ -2,10 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_CONFIGURATION_SERVICEOPTIONS_H
 
 #include "Contents/Skills/PlayerSkillBundle.h"
-#include "Utility/Singleton.h"
 
-#include <unordered_map>
-#include <utility>
 #include <windows.h>
 
 enum ServiceOption : int { ConfineCursor = 271 };

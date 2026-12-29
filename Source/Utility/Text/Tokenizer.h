@@ -3,8 +3,6 @@
 
 #include "Client/Application/ErrorDialog.h"
 
-#include <istream>
-#include <string>
 #include <vector>
 
 class CTokenizer {

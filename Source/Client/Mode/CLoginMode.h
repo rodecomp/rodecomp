@@ -3,10 +3,7 @@
 
 #include "Client/Mode/CMode.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <list>
-#include <string>
 #include <vector>
 
 class UIWindowMgr;

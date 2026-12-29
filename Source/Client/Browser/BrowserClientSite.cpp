@@ -1,4 +1,5 @@
 #include "Client/Browser/BrowserClientSite.h"
+#include "Client/Browser/BrowserInPlace.h"
 
 // OFFSET: 0x00AB1200
 // FUNCTION: fn_49754

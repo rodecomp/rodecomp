@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_TABLES_TIPBOXTITLES_H
 #define RAGNAROK_SOURCE_CONTENTS_TABLES_TIPBOXTITLES_H
 
-#include <cstddef>
-#include <cstdint>
 #include <map>
 #include <string>
 #include <vector>

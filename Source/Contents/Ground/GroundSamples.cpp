@@ -2,6 +2,7 @@
 #include "Resource/World/TerrainResource.h"
 
 #include <cmath>
+#include <array>
 
 // OFFSET: 0x00AC0180
 // FUNCTION: fn_17562

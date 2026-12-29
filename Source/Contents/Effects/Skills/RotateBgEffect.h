@@ -5,9 +5,6 @@
 
 #include "Contents/Effects/Core/EffectPoint.h"
 
-#include <cstddef>
-#include <vector>
-
 class CParticle;
 
 class CRotateBgEffect : public CEffect {

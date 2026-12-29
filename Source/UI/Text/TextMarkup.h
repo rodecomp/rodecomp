@@ -1,10 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_TEXT_TEXTMARKUP_H
 #define RAGNAROK_SOURCE_UI_TEXT_TEXTMARKUP_H
 
-#include <cstddef>
-#include <cstdint>
 #include <string>
-#include <vector>
 
 struct TextLink {
   /* 0000 */ std::uint32_t position;

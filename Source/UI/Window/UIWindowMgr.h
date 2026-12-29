@@ -6,16 +6,9 @@
 #include "UI/Layout/SnapRectangle.h"
 #include "UI/Window/WindowId.h"
 
-#include <windows.h>
-#include <cstddef>
-#include <cstdint>
-#include <deque>
-#include <list>
 #include <map>
 #include <set>
-#include <string>
 #include <unordered_set>
-#include <vector>
 
 class UIFrameWnd;
 class CUICollectionSystemWnd;

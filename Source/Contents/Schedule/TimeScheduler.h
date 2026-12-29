@@ -3,8 +3,6 @@
 
 #include "Contents/Schedule/Schedule.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <list>
 
 // VTABLE: vt_01790

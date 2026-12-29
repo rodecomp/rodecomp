@@ -4,9 +4,6 @@
 #include "Render/Primitives/RenderPrimitive.h"
 #include "Utility/Math/Vector3d.h"
 
-#include <cstddef>
-#include <cstdint>
-
 class C3dActor;
 class C3dModelRes;
 struct matrix;

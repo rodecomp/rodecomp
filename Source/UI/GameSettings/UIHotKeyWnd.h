@@ -5,7 +5,6 @@
 #include "UI/Window/UIFrameWnd.h"
 
 #include <array>
-#include <cstdint>
 #include <map>
 
 class UIBalloonText;

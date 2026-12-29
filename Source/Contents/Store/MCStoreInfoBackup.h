@@ -3,8 +3,6 @@
 
 #include "Contents/Items/ItemInfo.h"
 
-#include <vector>
-
 class CAsyncWorkMgr;
 #include "Utility/Async/AsyncDiagnostic.h"
 namespace Json {

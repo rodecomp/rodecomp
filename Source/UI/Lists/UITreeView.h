@@ -3,10 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <list>
-#include <string>
-#include <vector>
-
 class UIScrollBar;
 class UIEditCtrl2;
 class UITVBitmapButton;

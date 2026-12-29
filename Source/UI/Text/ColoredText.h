@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_UI_TEXT_COLOREDTEXT_H
 
 #include <cstdint>
-#include <string>
 
 class UIWindow;
 class FontCache;

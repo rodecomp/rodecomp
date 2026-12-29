@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_UTILITY_TEXT_STRINGUTIL_H
 
 #include <string>
-#include <string_view>
 #include <vector>
 #include <windows.h>
 

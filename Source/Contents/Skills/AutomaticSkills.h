@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_SKILLS_AUTOMATICSKILLS_H
 #define RAGNAROK_SOURCE_CONTENTS_SKILLS_AUTOMATICSKILLS_H
 
-#include <cstdint>
 #include <set>
 
 class AutomaticSkills {

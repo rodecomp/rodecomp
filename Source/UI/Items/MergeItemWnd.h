@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-#include <vector>
-
 class UIBitmapButton;
 class UICheckBox;
 class UIResizer;

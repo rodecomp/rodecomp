@@ -3,9 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <cstdint>
-#include <string>
-
 class UIListBoxEx;
 class UIBitmapButton;
 class UIComboBoxEx;

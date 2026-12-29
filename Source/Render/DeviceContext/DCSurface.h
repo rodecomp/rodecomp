@@ -1,13 +1,8 @@
 #ifndef RAGNAROK_SOURCE_RENDER_DEVICECONTEXT_DCSURFACE_H
 #define RAGNAROK_SOURCE_RENDER_DEVICECONTEXT_DCSURFACE_H
 
-#include "Client/Session/Session.h"
-#include "Render/Device/RenderBackends.h"
 #include "Render/DeviceContext/DeviceContext.h"
 #include "Render/DeviceContext/RenderSystemHolder.h"
-#include "Render/RenderSystemBase.h"
-
-#include <memory>
 
 class CTexture;
 

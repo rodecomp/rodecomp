@@ -2,8 +2,6 @@
 #define RAGNAROK_SOURCE_RENDER_DX9_RENDERERDX9_H
 
 #include "Render/Renderer.h"
-#include <list>
-#include <vector>
 #include "Render/DX9/TextureDX9.h"
 
 class DeviceOwnerDX9;

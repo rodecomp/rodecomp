@@ -3,17 +3,10 @@
 
 #include "Render/Device/DisplayMode.h"
 #include "Render/Device/RenderAdapter.h"
-#include "Render/Device/RenderBackends.h"
 #include "UI/Window/FrameSkin.h"
 #include "UI/Lists/UIListBoxTemplate.h"
-#include "UI/Window/UIControl.h"
-#include "UI/Window/UIFrameWnd.h"
 
-#include <functional>
-#include <map>
-#include <new>
-#include <optional>
-#include <string>
+#include "UI/Window/WindowManagerWindows.h"
 
 enum TALKTYPE : int;
 

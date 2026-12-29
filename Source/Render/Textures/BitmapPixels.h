@@ -3,7 +3,6 @@
 
 #include "Render/Textures/SpritePixels.h"
 
-#include <cstdint>
 #include <windows.h>
 
 class CSurface;

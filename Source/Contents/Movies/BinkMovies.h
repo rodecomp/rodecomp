@@ -4,9 +4,7 @@
 #include "Contents/Movies/BinkMovie.h"
 #include "Utility/Math/Vector3d.h"
 
-#include <cstddef>
 #include <list>
-#include <memory>
 #include <string>
 
 class TextureCache;

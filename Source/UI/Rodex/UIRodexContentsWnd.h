@@ -1,12 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_RODEX_UIRODEXCONTENTSWND_H
 #define RAGNAROK_SOURCE_UI_RODEX_UIRODEXCONTENTSWND_H
 
-#include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
-
-#include <cstdint>
-#include <list>
-#include <string>
 
 class UIRodexEditCtrl3;
 class UIBitmapButton;

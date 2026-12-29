@@ -3,9 +3,6 @@
 
 #include "Utility/Async/NAsyncWorkThread.h"
 
-#include <cstdint>
-#include <vector>
-
 class NAsyncWorkMgr {
 public:
   explicit NAsyncWorkMgr(std::uint32_t workers);

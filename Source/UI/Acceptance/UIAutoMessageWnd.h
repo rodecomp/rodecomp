@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 class UIEditCtrl;
 
 class UIAutoMessageWnd : public UIFrameWnd {

@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RENDER_RENDERER_H
 #define RAGNAROK_SOURCE_RENDER_RENDERER_H
 
-#include "Render/Primitives/LightmappedPrimitive.h"
 #include "Render/Primitives/RenderCommandPool.h"
 #include "Render/Primitives/RenderPrimitivePool.h"
 #include "Render/Primitives/RenderQueues.h"
@@ -11,8 +10,7 @@
 #include "Render/Projection/RendererViewport.h"
 #include "Render/Textures/SpriteAtlas.h"
 
-#include <string>
-#include <new>
+#include <windows.h>
 
 class CRenderSystemBase;
 class CBitmapRes;

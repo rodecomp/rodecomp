@@ -5,10 +5,7 @@
 #include "UI/Window/UIFrameWnd.h"
 #include "UI/Window/UIResizer.h"
 
-#include <cstdint>
-#include <list>
 #include <map>
-#include <string>
 
 class UIBitmapButton;
 class UIBasicButton;

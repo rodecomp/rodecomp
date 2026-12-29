@@ -4,8 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <list>
-
 class UIBitmapButton;
 class UISpriteButton;
 class UIStaticText;

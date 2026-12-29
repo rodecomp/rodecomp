@@ -1,5 +1,6 @@
 #include "Contents/Ground/GroundGeometry.h"
 #include "Resource/World/TerrainResource.h"
+#include <array>
 
 // OFFSET: 0x00ABFB10
 // FUNCTION: fn_17558

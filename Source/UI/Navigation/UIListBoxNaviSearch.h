@@ -3,8 +3,6 @@
 
 #include "UI/Lists/UIListBox.h"
 
-#include <vector>
-
 class UIListBox_NaviSearch : public UIListBox {
 public:
   UIListBox_NaviSearch();

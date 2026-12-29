@@ -2,8 +2,6 @@
 #define RAGNAROK_SOURCE_UTILITY_CIPHER_OBFUSCATE_H
 
 #include <array>
-#include <cstddef>
-#include <cstdint>
 
 namespace utility {
 

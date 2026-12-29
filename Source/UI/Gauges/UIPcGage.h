@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <functional>
 
 class UIGage : public UIWindow {

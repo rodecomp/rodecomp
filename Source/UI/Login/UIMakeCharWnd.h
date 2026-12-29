@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_UI_LOGIN_UIMAKECHARWND_H
 
 #include "Client/Mode/CLoginMode.h"
-#include "UI/Window/UIFrameWnd.h"
 #include "UI/Login/UINewSelectCharWnd.h"
 
 class UIBitmapButton;

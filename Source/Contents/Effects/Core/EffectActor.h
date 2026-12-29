@@ -2,9 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_CORE_EFFECTACTOR_H
 
 #include "Contents/Actors/RenderObject.h"
-#include "Utility/Math/Vector3d.h"
 
-#include <cstddef>
 #include <list>
 
 struct CRagEffect;

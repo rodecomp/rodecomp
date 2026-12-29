@@ -4,8 +4,6 @@
 #include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Items/UIItemBaseWnd.h"
 
-#include <cstddef>
-
 class UIBitmapButton;
 class UIStaticText;
 

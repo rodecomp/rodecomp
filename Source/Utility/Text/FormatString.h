@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_TEXT_FORMATSTRING_H
 #define RAGNAROK_SOURCE_UTILITY_TEXT_FORMATSTRING_H
 
-#include <cstddef>
 #include <string>
 
 const char* FormatString(const char* format, ...);

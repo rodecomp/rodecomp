@@ -43,6 +43,7 @@
 #include <format>
 #include <string_view>
 #include <utility>
+#include "Resource/Sprites/SpriteResource.h"
 
 namespace {
 // INLINED

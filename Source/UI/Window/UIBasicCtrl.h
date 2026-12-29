@@ -4,11 +4,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIWindow.h"
 
-#include <cstdint>
-#include <string>
-
-#include "UI/Window/WindowManagerWindows.h"
-
 class UIBasicItemCtrl : public UIWindow {
 public:
   UIBasicItemCtrl();

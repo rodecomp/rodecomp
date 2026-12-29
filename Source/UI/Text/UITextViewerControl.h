@@ -3,12 +3,6 @@
 
 #include "UI/Window/UIControl.h"
 
-#include <cstdint>
-#include <map>
-#include <string>
-#include <utility>
-#include <vector>
-
 class CUIPadding;
 class CUIVScrollBar;
 

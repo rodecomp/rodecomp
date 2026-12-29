@@ -1,11 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_ITEMS_UIEXCHANGEWND_H
 #define RAGNAROK_SOURCE_UI_ITEMS_UIEXCHANGEWND_H
 
-#include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
-
-#include <list>
-#include <string>
 
 class UIBitmapButton;
 class UIEditCtrl;

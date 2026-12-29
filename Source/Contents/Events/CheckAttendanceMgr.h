@@ -3,7 +3,6 @@
 
 #include <map>
 #include <string>
-#include <utility>
 
 struct lua_State;
 

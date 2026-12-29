@@ -3,8 +3,6 @@
 
 #include "Resource/Resource.h"
 
-#include <cstddef>
-
 class ResourceMgr;
 
 class CWave : public CRes {

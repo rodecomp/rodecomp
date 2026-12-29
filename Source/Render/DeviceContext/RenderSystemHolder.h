@@ -5,10 +5,6 @@
 #include "Render/Device/RenderBackends.h"
 #include "Render/RenderSystemBase.h"
 
-#include <cstdint>
-#include <memory>
-#include <windows.h>
-
 struct RenderSystemHolder {
   /* 0000 */ CRenderSystemBase* system;
 

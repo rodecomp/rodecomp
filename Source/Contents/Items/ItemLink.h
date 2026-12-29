@@ -1,9 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ITEMS_ITEMLINK_H
 #define RAGNAROK_SOURCE_CONTENTS_ITEMS_ITEMLINK_H
 
-#include <cstdint>
 #include <string>
-#include <vector>
 
 struct ITEM_INFO;
 

@@ -2,9 +2,6 @@
 #define RAGNAROK_SOURCE_CONTENTS_MODELS_MODELANIMATION_H
 
 #include "Resource/Models/ModelResource.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <vector>
 
 class LegacyScaleTrack : public std::vector<ModelScaleKey> {
 public:

@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-
 class UINoticeMessageBox_LockSellItem : public UIFrameWnd {
 public:
   UINoticeMessageBox_LockSellItem();

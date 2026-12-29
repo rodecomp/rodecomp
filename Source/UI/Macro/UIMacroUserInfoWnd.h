@@ -1,12 +1,9 @@
 #ifndef RAGNAROK_SOURCE_UI_MACRO_UIMACROUSERINFOWND_H
 #define RAGNAROK_SOURCE_UI_MACRO_UIMACROUSERINFOWND_H
 
-#include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-#include <utility>
-#include <vector>
+#include "UI/Window/WindowManagerWindows.h"
 
 class UIBitmapButton;
 class UIButton;

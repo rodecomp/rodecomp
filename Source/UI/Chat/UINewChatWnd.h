@@ -5,9 +5,6 @@
 #include "UI/Window/UIFrameWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 
-#include <cstdint>
-#include <vector>
-
 class UIChatHisBox;
 class UITabControl;
 class UIEditCtrl;

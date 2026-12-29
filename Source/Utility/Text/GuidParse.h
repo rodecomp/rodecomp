@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_TEXT_GUIDPARSE_H
 #define RAGNAROK_SOURCE_UTILITY_TEXT_GUIDPARSE_H
 
-#include <cstddef>
 #include <string>
 #include <windows.h>
 

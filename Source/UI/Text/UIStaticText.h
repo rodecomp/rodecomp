@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <string>
-
 class UIStaticText : public UIWindow {
 public:
   UIStaticText();

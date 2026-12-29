@@ -3,11 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <string>
-#include <windows.h>
-#include <timeapi.h>
-#include <vector>
-
 class UIComboBoxDefWnd;
 class UIListBox;
 

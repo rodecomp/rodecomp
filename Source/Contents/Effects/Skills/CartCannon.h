@@ -1,11 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_CARTCANNON_H
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_CARTCANNON_H
 
-#include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cstddef>
 
 class CCartCannon : public CEffect {
 public:

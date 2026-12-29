@@ -2,10 +2,6 @@
 #define RAGNAROK_SOURCE_UI_CHAT_UIWHISPERWND_H
 
 #include "UI/Party/UIMiniPartyWnd.h"
-#include "UI/Window/UIFrameWnd.h"
-
-#include <string>
-#include <vector>
 
 struct WindowPlacement;
 class UIBitmapButton;

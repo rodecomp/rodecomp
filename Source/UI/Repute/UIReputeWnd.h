@@ -2,11 +2,6 @@
 #define RAGNAROK_SOURCE_UI_REPUTE_UIREPUTEWND_H
 
 #include "UI/Window/UIFrameWnd.h"
-#include "Contents/Repute/ReputeMgr.h"
-
-#include <cstdint>
-#include <string>
-#include <vector>
 
 struct ReputeInfo;
 class UIBitmapButton;

@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RENDER_TEXTURES_TEXTURECACHE_H
 #define RAGNAROK_SOURCE_RENDER_TEXTURES_TEXTURECACHE_H
 
-#include <cstdint>
 #include <map>
 
 class CTexture;

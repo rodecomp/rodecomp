@@ -4,8 +4,6 @@
 #include "Resource/Bitmap/BitmapImage.h"
 #include "Resource/Resource.h"
 
-#include <cstddef>
-
 class ResourceBytes {
 public:
   virtual bool Open(const char* name) = 0;

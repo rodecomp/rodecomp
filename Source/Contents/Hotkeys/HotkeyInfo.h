@@ -3,9 +3,6 @@
 
 #include "Utility/Text/FormatString.h"
 
-#include <cstddef>
-#include <string>
-
 enum UserHotkeyTab : int {
   HOTKEY_TAB_SKILL_BAR_1 = 0,
   HOTKEY_TAB_INTERFACE = 1,

@@ -4,7 +4,6 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <list>
 #include <map>
 
 enum MenuIconId : int {

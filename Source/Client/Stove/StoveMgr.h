@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CLIENT_STOVE_STOVEMGR_H
 #define RAGNAROK_SOURCE_CLIENT_STOVE_STOVEMGR_H
 
-#include <cstddef>
 #include <string>
 #include <vector>
 

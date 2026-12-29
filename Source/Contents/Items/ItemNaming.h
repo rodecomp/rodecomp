@@ -3,10 +3,7 @@
 
 #include "Contents/Items/ItemDescription.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <string>
-#include <windows.h>
 
 struct ITEM_INFO;
 

@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIWindow.h"
 
-#include <vector>
-
 class TableBox : public UIWindow {
 public:
   TableBox();

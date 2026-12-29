@@ -2,16 +2,8 @@
 #define RAGNAROK_SOURCE_ARCHIVE_GPAKUPDATE_H
 
 #include "Archive/GPak.h"
-#include "Archive/PakFile.h"
-#include "Archive/PakName.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <list>
 #include <set>
-#include <string>
-#include <utility>
-#include <vector>
 
 namespace myGPack {
 

@@ -3,8 +3,6 @@
 
 #include "Utility/Math/Vector3d.h"
 
-#include <cstddef>
-#include <cstdint>
 #include <vector>
 
 struct ModelFace {

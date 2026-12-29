@@ -1,9 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ENTRYQUEUE_ENTRYQUEUEMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_ENTRYQUEUE_ENTRYQUEUEMGR_H
 
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
 #include <map>
 
 struct EntryQueueName {

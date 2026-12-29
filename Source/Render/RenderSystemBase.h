@@ -1,7 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RENDER_RENDERSYSTEMBASE_H
 #define RAGNAROK_SOURCE_RENDER_RENDERSYSTEMBASE_H
 
-#include <cstdint>
 #include <memory>
 #include <windows.h>
 

@@ -2,12 +2,8 @@
 #define RAGNAROK_SOURCE_RESOURCE_WORLD_WORLDRESOURCE_H
 
 #include "Contents/World/WorldSpatialTree.h"
-#include "Resource/Resource.h"
 
-#include <cstddef>
 #include <list>
-#include <string>
-#include "Utility/Math/Vector3d.h"
 
 class CFile;
 

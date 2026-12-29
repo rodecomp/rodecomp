@@ -2,33 +2,10 @@
 #define RAGNAROK_SOURCE_UI_RUNESYSTEM_UIRUNESYSTEMWND_H
 
 #include "Client/Input/InputCharset.h"
-#include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UIStaticText.h"
-#include "UI/Window/UIFrameWnd.h"
-#include "UI/Window/UIWindow.h"
-
-#include <algorithm>
-#include <bit>
-#include <cstdlib>
-#include <cstdint>
-#include <format>
-#include <string>
-#include <timeapi.h>
-#include <vector>
 
 enum RuneSystemButtonId : int {
   RUNE_BUTTON_UNEQUIP = 344,

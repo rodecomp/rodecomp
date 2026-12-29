@@ -4,12 +4,6 @@
 #include "Script/LuaInstance.h"
 #include "Utility/Singleton.h"
 
-#include <cstdint>
-#include <map>
-#include <string>
-#include <utility>
-#include <vector>
-
 struct ItemReformInfo {
   // OFFSET: 0x005F92A0
   // FUNCTION: fn_04074

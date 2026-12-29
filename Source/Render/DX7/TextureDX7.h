@@ -4,7 +4,6 @@
 #include "Render/Textures/Texture.h"
 #include "Render/DX7/TextureAllocationDX7.h"
 
-#include <ddraw.h>
 #include <memory>
 
 class DeviceOwnerDX7;

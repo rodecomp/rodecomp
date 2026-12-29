@@ -4,8 +4,6 @@
 #include "UI/Window/UIFrameWnd.h"
 #include "Contents/UserData/NormalItemSlots.h"
 
-#include <string>
-
 class UIBitmapButton;
 class UICheckBox;
 class UIEditCtrl;

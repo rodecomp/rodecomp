@@ -1,9 +1,6 @@
 #ifndef RAGNAROK_SOURCE_UI_GAMESETTINGS_UIESCOPTIONWND_H
 #define RAGNAROK_SOURCE_UI_GAMESETTINGS_UIESCOPTIONWND_H
 
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Contents/Skills/ClientSkills.h"
 #include "UI/Window/UIFrameWnd.h"
 
 class UIBitmapButton;

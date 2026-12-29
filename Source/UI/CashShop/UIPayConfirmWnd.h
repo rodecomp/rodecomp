@@ -3,8 +3,6 @@
 
 #include "UI/Dialogs/UIMessageBox.h"
 
-#include <string>
-
 class CBitmapRes;
 
 class UIPayConfirmWnd : public UIMessageBox {

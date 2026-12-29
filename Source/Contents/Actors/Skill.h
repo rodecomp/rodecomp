@@ -3,10 +3,6 @@
 
 #include "Contents/Actors/GameActor.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <vector>
-
 class C3dActor;
 struct CRagEffect;
 

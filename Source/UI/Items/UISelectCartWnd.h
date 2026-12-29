@@ -3,8 +3,6 @@
 
 #include "UI/Window/UIFrameWnd.h"
 
-#include <vector>
-
 class UISelectCartWnd : public UIFrameWnd {
 public:
   // OFFSET: 0x008CB910

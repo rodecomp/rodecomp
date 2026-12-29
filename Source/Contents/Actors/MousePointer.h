@@ -2,10 +2,6 @@
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_MOUSEPOINTER_H
 
 #include "Contents/Actors/RenderObject.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/SpriteResource.h"
-
-#include <cstddef>
 
 class CMousePointer : public CRenderObject {
 public:

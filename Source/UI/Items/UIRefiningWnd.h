@@ -7,10 +7,6 @@
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIFrameWnd.h"
 
-#include <cstdint>
-#include <string>
-#include <vector>
-
 enum RefiningState : int {
   REFINING_STATE_WAIT = 0,
   REFINING_STATE_READY = 1,

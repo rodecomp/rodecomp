@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_MOVEMENT_MOVEMENTROUTEINTERPOLATION_H
 #define RAGNAROK_SOURCE_CONTENTS_MOVEMENT_MOVEMENTROUTEINTERPOLATION_H
 
-#include <cstddef>
-#include <cstdint>
 #include <vector>
 
 struct PathNode {

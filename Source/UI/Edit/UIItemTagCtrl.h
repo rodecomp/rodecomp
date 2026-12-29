@@ -3,11 +3,6 @@
 
 #include "UI/Edit/ItemTagRetirement.h"
 #include "UI/Edit/UIEditCtrl.h"
-#include "UI/Text/TextTags.h"
-
-#include <list>
-#include <string>
-#include <vector>
 
 struct ITEM_INFO;
 

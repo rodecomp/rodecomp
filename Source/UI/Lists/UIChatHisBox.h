@@ -3,11 +3,6 @@
 
 #include "UI/Lists/UIListBox.h"
 
-#include <cstdint>
-#include <list>
-#include <string>
-#include <vector>
-
 struct ITEM_INFO;
 class UIItemTagButton;
 class UINaviLinkButton;

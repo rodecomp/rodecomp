@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_UI_PARTY_UIREGISTERPARTYWND_H
 
 #include "UI/Party/UIAdvenPartyBoardWnd.h"
-#include "UI/Window/UIFrameWnd.h"
 
 class UIComboBoxDef2Wnd;
 class UIEditCtrl;
