@@ -6,11 +6,6 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
 
 namespace {
   // INLINED

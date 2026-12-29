@@ -1,6 +1,4 @@
-#include "Client/Application/ApplicationWindow.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Application/ApplicationActivation.h"
 #include "Client/Application/Launcher.h"
 #include "Client/Browser/WebBrowser.h"
@@ -8,22 +6,17 @@
 #include "Client/Input/Mouse.h"
 #include "Client/Mode/CLoginMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
 #include "Client/Application/Timer.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Party/AdventurerAgencyMgr.h"
-#include "Contents/Skills/AutomaticSkills.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
 #include "Contents/UserData/CharacterLinkedUserDataMgr.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "UI/Edit/UIEditBoxEx.h"
-#include "UI/Window/UIWindowMgr.h"
 
-#include <cstring>
 #include <shellapi.h>
-#include <string>
 
 // GLOBAL: gl_24399
 HWND hWnd;

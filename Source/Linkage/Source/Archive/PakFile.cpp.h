@@ -9,29 +9,17 @@ std::vector<myGPack::PakEntry, std::allocator<myGPack::PakEntry>>::_Change_array
 namespace myGPack {
   struct PakEntry;
 }
-#include <vector>
 template <>
 constexpr void std::vector<myGPack::PakEntry,std::allocator<myGPack::PakEntry> >::_Umove_if_noexcept(pointer _First, pointer _Last, pointer _Dest);
 namespace myGPack {
   struct PakEntry;
 }
-#include <xmemory>
 template <>
 constexpr myGPack::PakEntry* std::allocator<myGPack::PakEntry>::allocate(const size_t _Count);
 
 #include "Archive/GPakUpdate.h"
-#include "Archive/GPak.h"
-#include <vector>
 #include <map>
 
-#include "Archive/PakUsedBlock.h"
-
-#include <set>
-#include "Archive/PakFile.h"
-#include "Archive/PakCipher.h"
-#include <algorithm>
-#include <cstring>
-#include <zlib.h>
 template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 extern template std::_Tree_find_result<std::_Tree_node<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,void *>*> std::_Tree<std::_Tset_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,0> >::_Find_lower_bound<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >(const std::basic_string<char,std::char_traits<char>,std::allocator<char> >&) const;
 

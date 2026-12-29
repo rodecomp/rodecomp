@@ -4,12 +4,6 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 
 #include "Client/Mode/ModeMgr.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <windows.h>
-#include <timeapi.h>
 
 // OFFSET: 0x00E4A1A0
 // FUNCTION: fn_24250

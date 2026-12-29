@@ -1,8 +1,6 @@
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Session/Session.h"
 #include "Contents/Achievement/AchievementMgr.h"
-#include "Contents/Jobs/JobInheritance.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Contents/Tables/MessageTable.h"
@@ -11,8 +9,6 @@
 #include "Resource/MSGSTRINGID.h"
 #include <algorithm>
 #include <sstream>
-#include <string>
-#include <vector>
 
 struct JobTitleLess {
   bool operator()(int left, int right) const;

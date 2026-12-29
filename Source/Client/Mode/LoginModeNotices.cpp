@@ -10,19 +10,10 @@
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <windows.h>
-#include <timeapi.h>
 
 namespace {
 

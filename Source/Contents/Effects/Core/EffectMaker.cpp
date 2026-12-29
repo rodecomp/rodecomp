@@ -1,5 +1,4 @@
 #include "Contents/Effects/Core/EffectMaker.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
 #include "Client/Mode/CGameMode.h"
@@ -10,7 +9,6 @@
 #include "Resource/World/WorldResource.h"
 
 #include <algorithm>
-#include <cstdlib>
 
 namespace {
   // INLINED

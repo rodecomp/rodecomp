@@ -11,29 +11,7 @@ constexpr std::vector<ReplayCachedPacket>::~vector() noexcept {
   this->_Tidy();
 }
 
-#include "File/CommonObject.h"
 #include "Client/Replay/Replay.h"
-#include "UI/GameSettings/TalkType.h"
-#include "UI/Window/WindowId.h"
-#include "Network/Packets/PacketId.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Skills/SkillInfo.h"
-#include "Client/Session/Session.h"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <list>
-#include <string>
-#include <windows.h>
-#include <timeapi.h>
-#include "Contents/EntryQueue/EntryQueueMgr.h"
-#include "UI/EntryQueue/UIEntryQueueWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Contents/Quest/RenewQuestMgr.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Messenger/MessengerMember.h"
-
-#include <vector>
 
 template <>
 // OFFSET: 0x00B87400
@@ -41,10 +19,6 @@ template <>
 constexpr auto std::vector<ReplayCachedPacket,std::allocator<ReplayCachedPacket> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer {
   return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
 }
-
-#include "Contents/ClientState.h"
-#include "UI/Window/ReplayChunkTag.h"
-#include "Contents/Configuration/ServiceEnums.h"
 
 template <>
 // OFFSET: 0x00B873B0
@@ -142,30 +116,6 @@ constexpr void std::vector<ReplayCachedPacket,std::allocator<ReplayCachedPacket>
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
 
-#include "File/CommonObject.h"
-#include "Client/Replay/Replay.h"
-#include "UI/GameSettings/TalkType.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/ReplayChunkTag.h"
-#include "Network/Packets/PacketId.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Skills/SkillInfo.h"
-#include "Client/Session/Session.h"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <list>
-#include <string>
-#include <windows.h>
-#include <timeapi.h>
-#include "Contents/EntryQueue/EntryQueueMgr.h"
-#include "UI/EntryQueue/UIEntryQueueWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Contents/Quest/RenewQuestMgr.h"
-#include "Contents/ClientState.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Messenger/MessengerMember.h"
 extern template void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
 
 template <>

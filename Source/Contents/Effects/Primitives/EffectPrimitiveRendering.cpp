@@ -1,39 +1,17 @@
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Core/EffectPrimId.h"
-#include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Contents/Actors/RenderObjectState.h"
-#include "Render/Primitives/RenderQueues.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
-#include "Contents/Effects/Core/RagEffectState.h"
-#include "Render/Renderer.h"
 #include "Render/Primitives/TextureQuad.h"
-#include "Utility/Math/AffineMatrix.h"
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/Pc.h"
-#include "Contents/Camera/Camera.h"
 #include "Contents/World/World.h"
-#include "Contents/Ground/GroundGeometry.h"
 #include "Render/Textures/TextureCache.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include "Client/Replay/Replay.h"
 #include "Contents/Skills/ClientSkills.h"
 #include "UI/Cooldowns/CooldownOwner.h"
-#include "UI/Gauges/UIPcGage.h"
-#include "Render/Drawing/SpriteGeometry.h"
 #include "Render/Primitives/SpriteQuad.h"
-#include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
-
-#include <type_traits>
-#include <windows.h>
-#include <timeapi.h>
 
 enum : int { kEffectSlotCount = std::extent_v<decltype(CEffectPrim::slots)> };
 

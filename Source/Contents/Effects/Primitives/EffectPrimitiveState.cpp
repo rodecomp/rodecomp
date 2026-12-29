@@ -1,12 +1,6 @@
 #include "Contents/Actors/ActorEnums.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Actors/RenderObjectState.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cstdlib>
-#include <cstring>
 
 // INLINED
 CEffectPrim::~CEffectPrim() {

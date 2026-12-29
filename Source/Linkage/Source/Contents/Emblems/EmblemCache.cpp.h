@@ -1,30 +1,11 @@
 #pragma once
 
-#include <cstddef>
 #include <string>
 
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
-#include "UI/Window/WindowId.h"
-#include "Client/Application/Launcher.h"
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Emblems/GuildEmblemReqBundle.h"
-#include "Contents/Guild/GuildMgr.h"
-#include "File/FileEnumeration.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Text/FormatString.h"
-#include <cstdio>
-#include <cstring>
-#include <direct.h>
-#include <io.h>
-#include <list>
-#include <memory>
 #include <sstream>
-#include <sys/stat.h>
-#include <windows.h>
-#include <zlib.h>
 
 template <>
 template <>

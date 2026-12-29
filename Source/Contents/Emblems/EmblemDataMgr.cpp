@@ -2,15 +2,9 @@
 #include "Contents/Async/AsyncWorkMgr.h"
 #include "Contents/Emblems/EmblemDataMgr.h"
 #include "Client/Session/Session.h"
-#include "Network/Connection/Connection.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 
 #include "Utility/Cipher/EncryptedName.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <new>
 
 // STATIC: 0x013898D4
 // GLOBAL: gl_24355

@@ -7,10 +7,6 @@
 #include "Client/Input/Mouse.h"
 #include "Contents/Configuration/ServiceOptions.h"
 
-#include <new>
-#include <ocidl.h>
-#include <utility>
-
 // OFFSET: 0x00AB1DE0
 // FUNCTION: fn_17409
 CWebBrowser::CWebBrowser()

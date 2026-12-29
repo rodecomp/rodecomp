@@ -1,16 +1,9 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "UI/GameSettings/TalkType.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Render/Renderer.h"
-#include "Render/Drawing/SpriteGeometry.h"
 #include "Render/Primitives/SpriteQuad.h"
-#include "Render/Textures/SpritePixels.h"
-#include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Contents/Actors/GameActor.h"
 
 // GLOBAL: gl_25995
 float g_fireflyModeFive = 5.0f;

@@ -1,28 +1,16 @@
 #include "Client/Input/InputCharset.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Application/ApplicationWindow.h"
-#include "Client/Input/Language.h"
-#include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Network/TextEncoding.h"
 #include "Utility/Lexicon/LexiconBoundary.h"
 #include "Utility/Text/LanguageCharset.h"
 #include "Utility/Text/TextTokens.h"
-#include "UI/Chat/UINewChatWnd.h"
 #include "UI/Lists/UIMemberListBox.h"
 #include "UI/Text/UIRoundBoxTooltipWnd.h"
-#include "UI/Login/UINewMakeCharWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/WindowManagerWindows.h"
 
-#include <algorithm>
-#include <cstdint>
-#include <cstring>
 #include <fmt/core.h>
-#include <imm.h>
 
 // OFFSET: 0x00ACF2A0
 // FUNCTION: fn_17794

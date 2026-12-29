@@ -5,9 +5,6 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Mode/CGameMode.h"
 
-#include <cstring>
-#include <windows.h>
-
 // OFFSET: 0x00BAE0D0
 // FUNCTION: fn_46546
 EffectPrimitiveRecord::EffectPrimitiveRecord() = default;

@@ -2,8 +2,6 @@
 #include "Client/Application/ApplicationWindow.h"
 #include "Render/DeviceContext/DCSurface.h"
 
-#include <timeapi.h>
-
 // OFFSET: 0x00637100
 // FUNCTION: fn_04726
 void CMouse::Update() {

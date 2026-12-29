@@ -1,6 +1,5 @@
 #pragma once
 
-#include <string>
 #include <unordered_map>
 
 struct CashEmotionData;
@@ -42,83 +41,14 @@ std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::
   this->_Tidy();
 }
 
-#include <vector>
-#include "UI/Window/WindowId.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "Client/Mode/ModeMessage.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/Texture.h"
-#include "Resource/Bitmap/PaletteResource.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/Sprites/SpriteResource.h"
-#include "UI/Buttons/UISpriteButton.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Skills/SkillId.h"
-#include "Contents/Skills/SkillInfo.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "Network/Connection/Connection.h"
-#include "Contents/Tables/SimpleStringMgr.h"
-#include "Network/TextEncoding.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "Script/LuaScript.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIBmpRadioBtn.h"
-#include "UI/CashEmotion/UICashEmotionSprBtn.h"
-#include "UI/CashEmotion/UICashEmotionPack.h"
-#include "UI/CashEmotion/UICashEmotionPiece.h"
-#include "UI/Chat/UINewChatWnd.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "Contents/Tables/MessageTable.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Lists/UIScrollBar.h"
-#include "UI/Text/UIStaticText.h"
-#include "UI/Items/UILapineScrollBar.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIFrameWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Dialogs/UINormalMB.h"
-#include "UI/Window/WindowBorder.h"
-#include "Utility/Text/FormatString.h"
 #include "Contents/Schedule/CheckGDISchedule.h"
-#include "Contents/Schedule/EmotionSchedule.h"
-#include "Contents/Schedule/TimeScheduler.h"
-#include "UI/Emotion/UIEmotionWnd.h"
-#include "Client/Mode/CMode.h"
-#include "Network/Packets/PacketId.h"
-#include "Resource/MSGSTRINGID.h"
 extern "C" {
-#include <lauxlib.h>
-#include <lua.h>
 }
-#include <algorithm>
-#include <array>
-#include <cctype>
-#include <climits>
-#include <cstdlib>
-#include <cstring>
-#include <ctime>
 #include <fmt/core.h>
 #include <format>
-#include <functional>
-#include <iterator>
-#include <map>
-#include <new>
-#include <utility>
-#include <windows.h>
-#include "Contents/CashEmotion/CashEmotionActions.h"
-#include "UI/CashEmotion/UICashEmotionListWnd.h"
-#include "UI/CashEmotion/UICashEmotionMiniWnd.h"
 #include "Contents/Actors/ActorNameCard.h"
 #include "Contents/Navigation/NavigationManager.h"
 using ActorNameCardTree =
@@ -1037,8 +967,6 @@ inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_va
   this->_Tidy();
 }
 
-#include "Linkage/Source/Contents/CashEmotion/IntHashMapConstructor.h"
-
 template <>
 template <>
 // OFFSET: 0x00592D00
@@ -1638,22 +1566,15 @@ inline auto std::_Hash<std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_comp
   }
 }
 
-#include <sstream>
 struct BarterChunk16;
 template <>
 constexpr std::vector<BarterChunk16,std::allocator<BarterChunk16> >::~vector() noexcept;
 
-#include <list>
-#include <list>
 struct BarterMarketItem;
 template <>
 inline void std::list<BarterMarketItem>::push_back(const BarterMarketItem& _Val);
 
 #include "Contents/Items/BarterMarketItemMgr.h"
-#include "Contents/Items/ItemInfo.h"
-#include "UI/Window/UIWindow.h"
-#include <cstddef>
-#include <list>
 
 template <>
 // OFFSET: 0x005DB050
@@ -2022,12 +1943,6 @@ inline auto std::_Tree<std::_Tmap_traits<int,int,std::less<int>,std::allocator<s
   return _Result;
 }
 
-#include "Contents/Items/BarterMarketItemMgr.h"
-#include "Contents/Items/ItemInfo.h"
-#include "UI/Window/UIWindow.h"
-#include <cstddef>
-#include <list>
-
 template <>
 template <>
 // OFFSET: 0x005D8720
@@ -2252,12 +2167,9 @@ constexpr std::vector<BarterChunk16,std::allocator<BarterChunk16> >::~vector() n
 }
 
 
-#include "Linkage/Source/Contents/Effects/Core/IntHashVecGrowth.h"
 template std::unordered_map<int, int>::unordered_map();
 template void std::unordered_map<int, int>::_Mybase::_Forced_rehash(size_type);
 
-
-#include "Linkage/Source/UI/Items/ItemInfoVectorGrowth.h"
 
 template void std::vector<ITEM_INFO>::push_back(const ITEM_INFO&);
 template std::basic_string<char>::~basic_string();

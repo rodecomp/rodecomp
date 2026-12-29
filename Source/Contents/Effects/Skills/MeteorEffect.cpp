@@ -1,5 +1,4 @@
 #include "Contents/Effects/Skills/SkillEffects.h"
-#include "Contents/Effects/Core/EffectTypes.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Camera/Camera.h"
@@ -7,12 +6,7 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
-#include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Effects/Particles/SpriteParticle.h"
-#include "Contents/Map/MapSkyMgr.h"
-
-#include <algorithm>
-#include <cstdlib>
 
 namespace {
 // INLINED

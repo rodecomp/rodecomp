@@ -6,10 +6,7 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Skills/NyanggrassEffect.h"
-#include "Contents/Effects/Particles/Particle.h"
-#include "Contents/Ground/TerrainHeight.h"
 #include "Contents/World/World.h"
-#include "Resource/World/TerrainResource.h"
 
 namespace {
 // INLINED

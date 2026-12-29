@@ -1,8 +1,6 @@
 #include "Resource/Json/JsonCppLoader.h"
 #include "Contents/Clan/ClanInfo.h"
 
-#include <new>
-
 // GLOBAL: gl_24376
 CClanInfoMgr* g_clanInfo;
 

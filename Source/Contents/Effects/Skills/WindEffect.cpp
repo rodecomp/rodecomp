@@ -3,11 +3,8 @@
 
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Math/AffineMatrix.h"
 
 #include <algorithm>
-#include <cmath>
-#include <cstdlib>
 
 namespace {
   enum WindParticleFade : signed char {

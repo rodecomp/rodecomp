@@ -1,9 +1,6 @@
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Particles/SpriteEffect.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 
 #include "Client/Mode/CGameMode.h"
@@ -13,11 +10,7 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/SpriteParticle.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/World/World.h"
-#include "Utility/Cipher/XorBytes.h"
-
-#include <cstdint>
 
 namespace {
 

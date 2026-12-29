@@ -2,8 +2,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Utility/Text/FormatString.h"
 
-#include <string>
-
 // OFFSET: 0x00E09AB0
 // FUNCTION: fn_23788
 std::string CSession::GetMonsterActName(int job) {

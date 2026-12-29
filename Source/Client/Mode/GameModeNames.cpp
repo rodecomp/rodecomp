@@ -1,18 +1,12 @@
 #include "Client/Application/Launcher.h"
-#include "Contents/CombatTypes.h"
 #include "Contents/Jobs/JobId.h"
-#include "Network/Packets/NoticeEnums.h"
 #include "Client/Mode/CGameMode.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/MousePointer.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Guild/GuildMgr.h"
 #include "File/File.h"
-
-#include <cstdio>
-#include <cstring>
 
 struct SelectionTraceText {
   char text[8];

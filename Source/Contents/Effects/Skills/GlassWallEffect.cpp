@@ -4,10 +4,7 @@
 #include "Contents/Effects/Particles/EZ2STREffect.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Effects/Particles/Particle.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/World/World.h"
-#include "Utility/Math/AffineMatrix.h"
 
 // OFFSET: 0x00B445D0
 // FUNCTION: fn_46008

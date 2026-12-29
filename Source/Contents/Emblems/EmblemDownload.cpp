@@ -1,13 +1,7 @@
-#include "Contents/Emblems/EmblemDownload.h"
 #include "Contents/Emblems/GuildEmblemReqBundle.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Utility/Async/AsyncDiagnostic.h"
 
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
-#include <malloc.h>
 #include "Contents/Emblems/EmblemDataMgr.h"
 
 namespace {

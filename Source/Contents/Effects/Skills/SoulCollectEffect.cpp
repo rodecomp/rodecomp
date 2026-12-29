@@ -7,12 +7,6 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Render/Textures/Texture.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <algorithm>
-#include <cmath>
 
 // OFFSET: 0x0072A210
 // FUNCTION: fn_07455

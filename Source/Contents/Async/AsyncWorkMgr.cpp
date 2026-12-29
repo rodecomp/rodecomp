@@ -14,8 +14,6 @@
 #include "Contents/Party/RegisterPartyAsyncWork.h"
 #include "Contents/Party/StopRecruitingAsyncWork.h"
 
-#include <new>
-
 // STATIC: 0x0138968C
 // GLOBAL: gl_24349
 CAsyncWorkMgr* g_asyncWorkMgr;

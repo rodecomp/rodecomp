@@ -1,11 +1,9 @@
 #include "Contents/Effects/Particles/CharacterParticleBundle.h"
 #include "Contents/Effects/Skills/WhirlwindEffect.h"
 #include "Contents/Actors/GameActor.h"
-#include "Contents/Effects/Particles/EZ2STREffectEx.h"
 #include "Contents/Skills/SkillActionForms.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
@@ -14,20 +12,7 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/EffectResourceSwitcher.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
-#include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Math/AffineMatrix.h"
 #include "Utility/Math/RadialGrid.h"
-
-#include <algorithm>
-#include <chrono>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <string>
-#include <unordered_map>
-#include <utility>
-#include <vector>
 
 namespace {
   // INLINED

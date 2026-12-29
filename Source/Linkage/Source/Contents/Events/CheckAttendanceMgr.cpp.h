@@ -1,14 +1,6 @@
 #pragma once
 
-#include <map>
-
 #include "Contents/Events/CheckAttendanceMgr.h"
-#include "Script/NLuaState.h"
-#include "Utility/Text/FormatString.h"
-#include <new>
-#include <string>
-#include <utility>
-#include <windows.h>
 
 template <>
 // OFFSET: 0x00671750

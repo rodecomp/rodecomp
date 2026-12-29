@@ -6,8 +6,6 @@
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Window/UIWindowMgr.h"
 
-#include <new>
-
 namespace {
   constexpr unsigned maximumBrowserCount = 5;
 }

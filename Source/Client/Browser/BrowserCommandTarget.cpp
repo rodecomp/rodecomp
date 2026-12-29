@@ -1,7 +1,4 @@
 #include "Client/Browser/BrowserClientSite.h"
-#include "Client/Browser/BrowserCommandTarget.h"
-
-#include <mshtmhst.h>
 
 // OFFSET: 0x00AB1A80
 // FUNCTION: fn_17379

@@ -2,8 +2,6 @@
 
 #include "Contents/Effects/Particles/ParticlePool.h"
 
-#include <map>
-
 template <>
 // OFFSET: 0x00B40600
 // FUNCTION: fn_18852

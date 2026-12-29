@@ -1,27 +1,16 @@
 #include "Contents/Effects/Skills/PartyMemberEffects.h"
 
-#include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Actors/ActorEnums.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectPrimId.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Skills/WhirlwindEffect.h"
-#include "Client/Application/LaunchInfo.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/GroundScope.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/Textures/TextureCache.h"
-#include "Script/LuaScript.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cstring>
 
 // OFFSET: 0x00611ED0
 // FUNCTION: fn_04336

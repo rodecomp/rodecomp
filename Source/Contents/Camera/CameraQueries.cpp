@@ -2,9 +2,6 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/World/World.h"
-#include "Resource/World/TerrainResource.h"
-
-#include <cmath>
 
 // OFFSET: 0x00ADBAC0
 // FUNCTION: fn_17924

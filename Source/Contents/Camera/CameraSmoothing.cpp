@@ -1,11 +1,7 @@
 #include "Contents/Camera/Camera.h"
 #include "UI/GameSettings/TalkType.h"
-#include "Contents/Camera/CameraState.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Render/Projection/RendererViewport.h"
 #include "Render/Renderer.h"
-#include "Render/Drawing/SpriteGeometry.h"
-#include "Utility/Math/AffineMatrix.h"
 
 // OFFSET: 0x00ADB070
 // FUNCTION: fn_17916

@@ -1,30 +1,20 @@
 #include "Contents/Actors/Pc.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Effects/Particles/EZ2STREffect.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/GameActor.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Skills/ClientSkills.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
-#include "Render/Renderer.h"
 #include "Render/Projection/ScreenGeometry.h"
 #include "Render/Projection/ScreenRectangle.h"
-#include "Render/Primitives/TextureQuad.h"
 #include "Script/LuaScript.h"
-#include "Utility/Math/AffineMatrix.h"
 #include "Utility/Text/FormatString.h"
-#include <cmath>
-#include <cstdlib>
-#include <string>
 
 // OFFSET: 0x00B51810
 // FUNCTION: fn_19030

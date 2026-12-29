@@ -3,10 +3,6 @@
 #include "Client/Replay/ReplayEvent.h"
 #include "Client/Mode/GameModeEnums.h"
 
-#include <cstring>
-
-
-#include <windows.h>
 #include <timeapi.h>
 
 // GLOBAL: gl_24630

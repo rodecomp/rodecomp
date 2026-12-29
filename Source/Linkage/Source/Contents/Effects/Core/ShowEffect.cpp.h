@@ -1,16 +1,6 @@
 #pragma once
 
 #include "Contents/Effects/Core/ShowEffect.h"
-#include "Contents/Actors/ActorEnums.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Effects/Core/EffectActor.h"
-#include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Contents/World/World.h"
-#include <map>
 
 template <>
 // OFFSET: 0x00729650

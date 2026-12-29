@@ -2,9 +2,6 @@
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 
-#include <algorithm>
-#include <cstdint>
-#include <windows.h>
 #include <timeapi.h>
 
 #pragma pack(push, 1)
@@ -93,8 +90,6 @@ void CActorNameCardHolder::ProcessRequests() {
 bool CActorNameCardHolder::Contains(std::uint32_t id) const {
   return this->cards.end() != this->cards.find(id);
 }
-
-#include <cstring>
 
 #pragma pack(push, 1)
 struct ActorNameCardRecord {

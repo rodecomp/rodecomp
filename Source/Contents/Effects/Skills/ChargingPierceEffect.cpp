@@ -8,10 +8,6 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/World/World.h"
-#include "Render/Textures/Texture.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <string>
 
 // GLOBAL: gl_24880
 static vector3d s_chargingPierceNewOffsets[10] = {

@@ -1,9 +1,6 @@
 #include "Client/Browser/BrowserClientSite.h"
 #include "Client/Browser/WebBrowser.h"
 
-#include <new>
-#include <ocidl.h>
-
 // OFFSET: 0x00AB2AB0
 // FUNCTION: fn_17417
 bool CWebBrowser::AttachSite() {

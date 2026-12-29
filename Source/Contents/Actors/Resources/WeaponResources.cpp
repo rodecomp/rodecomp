@@ -1,11 +1,7 @@
 #include "Client/Session/Session.h"
 #include "Contents/Jobs/JobId.h"
 #include "Contents/Actors/Resources/EquipmentResourceMgr.h"
-#include "Resource/ResourceMgr.h"
-#include "Script/LuaScript.h"
 #include "Utility/Text/FormatString.h"
-
-#include <string>
 
 // INLINED
 static std::string SexNameOf(int sex) {

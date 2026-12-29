@@ -2,9 +2,6 @@
 #include "Render/DeviceContext/DCBitmap.h"
 #include "Render/Text/TextContext.h"
 
-#include <cstring>
-#include <new>
-
 // GLOBAL: gl_30453
 CReassemblySerialOutput* g_reassemblySerialOutput;
 

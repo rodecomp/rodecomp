@@ -4,10 +4,7 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Core/EffectPoint.h"
-#include "Contents/Ground/GroundGeometry.h"
 #include "Contents/World/World.h"
-#include "Render/Primitives/AuxiliarySubmission.h"
-#include "Render/Projection/RendererViewport.h"
 #include "Render/Renderer.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 

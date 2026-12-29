@@ -5,10 +5,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Utility/Text/FormatString.h"
 
-#include <cstddef>
-#include <new>
-#include <string>
-
 // INLINED
 static inline const std::string SexNameOf(int sex) {
   return g_session.GetSexName(sex);

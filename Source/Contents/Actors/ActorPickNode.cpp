@@ -1,20 +1,8 @@
 #include "Contents/Actors/ActorPickNode.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Movement/TerrainPathSearch.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/World/SkyBox.h"
-#include "Contents/World/World.h"
-#include "Render/Projection/RendererViewport.h"
-#include "Render/Renderer.h"
-#include "Render/Drawing/SpriteGeometry.h"
-#include "Resource/World/TerrainResource.h"
-
-#include <map>
-#include <string>
 
 // OFFSET: 0x00AD9530
 // FUNCTION: fn_17878

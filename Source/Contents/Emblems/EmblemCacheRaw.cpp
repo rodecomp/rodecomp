@@ -3,12 +3,8 @@
 #include "Contents/Guild/GuildMgr.h"
 #include "File/FileEnumeration.h"
 
-#include <cstdio>
 #include <direct.h>
 #include <io.h>
-#include <list>
-#include <string>
-#include <sys/stat.h>
 #include "Contents/Guild/GuildInfo.h"
 
 // OFFSET: 0x00DFF600

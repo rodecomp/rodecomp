@@ -5,11 +5,6 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
 
 // INLINED
 static void SetIndices(CParticle* particle, int effectId, int row, int column, int group) {

@@ -3,11 +3,8 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
-#include <windows.h>
 #include <timeapi.h>
 
 // INLINED

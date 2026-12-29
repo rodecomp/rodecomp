@@ -1,9 +1,5 @@
 #include "Archive/MemMapPakFile.h"
-#include "Archive/PakFile.h"
 #include "Archive/PakName.h"
-
-#include <cstdlib>
-#include <cstring>
 
 namespace myGPack {
   // OFFSET: 0x00AECE00

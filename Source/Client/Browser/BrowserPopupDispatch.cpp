@@ -1,12 +1,8 @@
 #include "Client/Browser/BrowserClientSite.h"
 #include "Client/Browser/WebBrowser.h"
-#include "Render/Renderer.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Client/Browser/BrowserPopupDispatch.h"
 
 #include <exdispid.h>
-#include <cwchar>
-#include <memory>
 
 // OFFSET: 0x00AB1AA0
 // FUNCTION: fn_17380

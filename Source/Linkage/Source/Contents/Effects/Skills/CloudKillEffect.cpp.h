@@ -1,6 +1,5 @@
 #pragma once
 
-#include <list>
 #include "Contents/Effects/Particles/SpriteParticle.h"
 
 template <>

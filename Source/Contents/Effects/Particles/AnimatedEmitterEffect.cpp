@@ -2,8 +2,6 @@
 
 #include "Contents/Effects/Particles/Particle.h"
 
-#include <cstdlib>
-
 // OFFSET: 0x006F9EC0
 // FUNCTION: fn_06888
 CAnimatedEmitterEffect::CAnimatedEmitterEffect() {

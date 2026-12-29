@@ -1,5 +1,4 @@
 #pragma once
-#include <deque>
 
 #include "Contents/Effects/Core/EffectMemoryPool.h"
 

@@ -1,7 +1,4 @@
 #include "Archive/GPak.h"
-#include "Archive/PakAuxiliary.h"
-
-#include <cstring>
 
 namespace {
 #pragma pack(push, 1)

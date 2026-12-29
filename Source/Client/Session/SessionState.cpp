@@ -1,8 +1,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Events/ShowRankingScheduler.h"
-#include "Contents/Guild/GuildInfo.h"
 #include "Contents/Schedule/TimeScheduler.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/CombatTypes.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Skills/SkillId.h"
@@ -13,36 +11,21 @@
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Pc.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Jobs/JobId.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/Skills/ClientSkills.h"
 #include "Contents/World/World.h"
 #include "Script/LuaScript.h"
 #include "UI/Items/UIEquipWnd.h"
 #include "UI/Status/UIBasicInfoWnd.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include "UI/Chat/UINewChatWnd.h"
 extern "C" {
 #include <lua.h>
 }
-
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
-#include <map>
-#include <string>
-#include <vector>
 
 struct SkillDelayField {
   int type;

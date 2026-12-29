@@ -1,7 +1,6 @@
 #include "Contents/Emblems/EmblemDataMgr.h"
 #include "Contents/Emblems/GuildEmblemReqBundle.h"
 
-#include <algorithm>
 #include <windows.h>
 #include <timeapi.h>
 

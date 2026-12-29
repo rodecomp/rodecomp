@@ -1,19 +1,13 @@
 #include "Contents/Effects/Skills/SkillEffects.h"
-#include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Actors/ActorEnums.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/World/World.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <cmath>
-#include <string>
 
 // OFFSET: 0x00727EF0
 // FUNCTION: fn_07430

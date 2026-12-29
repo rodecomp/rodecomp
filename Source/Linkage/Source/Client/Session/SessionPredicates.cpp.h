@@ -1,17 +1,6 @@
 #pragma once
 
-#include <cstdint>
-#include <map>
-#include <string>
-#include <xtree>
-#include "Client/Mode/CGameMode.h"
-#include "Contents/Skills/SkillId.h"
-#include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/GameActor.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/World/World.h"
-#include <algorithm>
 
 using SummonHpTree =
   std::_Tree<std::_Tmap_traits<std::int64_t, std::int64_t, std::less<std::int64_t>, std::allocator<std::pair<const std::int64_t, std::int64_t>>, false>>;
@@ -21,8 +10,6 @@ extern template std::string::basic_string(const std::string&);
 extern template SessionRecord6178Entry* std::vector<SessionRecord6178Entry>::_Ucopy<SessionRecord6178Entry*>(SessionRecord6178Entry*, SessionRecord6178Entry*, SessionRecord6178Entry*);
 extern template SessionRecord6178Entry* std::allocator<SessionRecord6178Entry>::allocate(std::size_t);
 template std::vector<SessionRecord6178Entry>::~vector() noexcept;
-#include <utility>
-#include <vector>
 
 // OFFSET: 0x00E04030
 // FUNCTION: fn_47474

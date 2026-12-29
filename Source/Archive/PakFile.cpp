@@ -1,10 +1,7 @@
-#include "Archive/PakFile.h"
 #include "Archive/GPakUpdate.h"
 #include "Archive/PakCipher.h"
 #include "Archive/PakUsedBlock.h"
 
-#include <algorithm>
-#include <cstring>
 #include <zlib.h>
 
 namespace {

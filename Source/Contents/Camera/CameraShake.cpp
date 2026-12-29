@@ -1,8 +1,5 @@
 #include "Contents/Camera/Camera.h"
-#include "Contents/Camera/CameraState.h"
-#include "Utility/Math/AffineMatrix.h"
 
-#include <cstdlib>
 #include <windows.h>
 #include <timeapi.h>
 

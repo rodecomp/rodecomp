@@ -5,7 +5,6 @@
 
 class C3dAttr;
 
-#include <cstddef>
 #include <string>
 
 extern template std::string::basic_string(const std::string&);

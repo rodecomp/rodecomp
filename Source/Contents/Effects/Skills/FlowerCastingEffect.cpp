@@ -3,16 +3,11 @@
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/World/World.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <algorithm>
 
 // OFFSET: 0x00B666F0
 // FUNCTION: fn_46001

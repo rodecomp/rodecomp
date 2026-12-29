@@ -7,9 +7,6 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Render/Renderer.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cmath>
 
 // OFFSET: 0x0070AAD0
 // FUNCTION: fn_07106

@@ -2,12 +2,6 @@
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Jobs/JobId.h"
 
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
-
-#include <windows.h>
-#include <timeapi.h>
-
 // OFFSET: 0x00E4A960
 // FUNCTION: fn_49359
 // OFFSET: 0x00E4ACD0

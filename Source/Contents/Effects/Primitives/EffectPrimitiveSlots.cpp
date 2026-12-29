@@ -1,15 +1,8 @@
-#include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Effects/Core/EffectPrimId.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Contents/Effects/Core/RagEffect.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
 
-#include <cstdlib>
 #include "Client/Mode/CGameMode.h"
 
 // INLINED

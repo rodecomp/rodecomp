@@ -11,20 +11,7 @@ template <>
 template <>
 constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord6178Entry> >::_Ucopy<SessionRecord6178Entry *>(SessionRecord6178Entry * _First, SessionRecord6178Entry * _Last, pointer _Dest) -> pointer;
 
-#include <cstddef>
-#include <string>
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Session/Session.h"
-#include "Contents/Achievement/AchievementMgr.h"
-#include "Contents/Jobs/JobInheritance.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <vector>
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
@@ -118,19 +105,6 @@ constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
   return _Newvec + _Whereoff;
 }
 
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Session/Session.h"
-#include "Contents/Achievement/AchievementMgr.h"
-#include "Contents/Jobs/JobInheritance.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <string>
-#include <vector>
 template int* std::allocator<int>::allocate(const std::size_t);
 template void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 

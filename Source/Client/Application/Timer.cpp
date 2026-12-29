@@ -1,5 +1,3 @@
-#include "Client/Application/Timer.h"
-
 #include <windows.h>
 #include <mmsystem.h>
 

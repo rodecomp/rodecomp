@@ -5,8 +5,6 @@
 #include "Client/Mode/CLoginMode.h"
 #include "Contents/Actors/Pc.h"
 
-#include <cstring>
-
 // STATIC: 0x013495b8
 // GLOBAL: gl_24475
 CModeMgr g_modeMgr = {1};

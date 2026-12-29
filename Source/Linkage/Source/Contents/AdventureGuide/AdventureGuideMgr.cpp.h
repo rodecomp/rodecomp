@@ -3,15 +3,6 @@
 #include "Contents/AdventureGuide/AdventureGuideMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/Items/JobCodeForItem.h"
-#include "Script/LuaScript.h"
-#include "Utility/Text/FormatString.h"
-#include <algorithm>
-#include <iterator>
-#include <new>
-#include <optional>
-#include <windows.h>
-
-#include <map>
 
 template <>
 // OFFSET: 0x00663030
@@ -404,18 +395,6 @@ inline void std::_List_node<AdventureGuideEpisode,void *>::_Free_non_head<std::a
     _Freenode(_Al, _Pnode);
   }
 }
-
-#include "Contents/AdventureGuide/AdventureGuideMgr.h"
-#include "Resource/Json/JsonCppLoader.h"
-#include "Client/Session/Session.h"
-#include "Contents/Items/JobCodeForItem.h"
-#include "Script/LuaScript.h"
-#include "Utility/Text/FormatString.h"
-#include <algorithm>
-#include <iterator>
-#include <new>
-#include <optional>
-#include <windows.h>
 
 extern template void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
 

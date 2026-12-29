@@ -2,9 +2,6 @@
 #include "Utility/Text/LanguageCharset.h"
 #include "Utility/Text/TextTokens.h"
 
-#include <cstdio>
-#include <cstring>
-
 // OFFSET: 0x00ACE360
 // FUNCTION: fn_17781
 const char* CLanguage::Prefix(bool alternate) const {

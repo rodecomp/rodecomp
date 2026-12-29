@@ -1,56 +1,8 @@
 #pragma once
 
 #include "Contents/Effects/Skills/MonsterSkillEffects.h"
-#include <map>
 
-#include <cstddef>
-#include <string>
-
-#include <list>
-#include <vector>
-#include "Contents/Jobs/JobId.h"
-#include "UI/GameSettings/TalkType.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Skills/SkillId.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Actors/ActorEnums.h"
-#include "Contents/Actors/GameActor.h"
-#include "Contents/Camera/Camera.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Effects/Core/EffectActor.h"
-#include "Contents/Effects/Core/EffectPoint.h"
-#include "Contents/Effects/Core/EffectMemoryMgr.h"
-#include "Contents/Effects/Skills/GravityControlEffect.h"
-#include "Contents/Effects/Particles/Particle.h"
-#include "Contents/Effects/Skills/SkillEffects.h"
-#include "Contents/Effects/Particles/SpriteParticle.h"
-#include "Contents/Ground/TerrainHeight.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include "Contents/Sound/SoundMgr.h"
-#include "Contents/World/World.h"
-#include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/Texture.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Contents/Models/ModelAnimation.h"
-#include "Utility/Text/FormatString.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Contents/Effects/Particles/EZ2STREffectEx.h"
-#include "Resource/World/TerrainResource.h"
-#include "Script/LuaScript.h"
-#include "Utility/Text/StringUtil.h"
-#include <windows.h>
-#include <cmath>
-#include <cstdlib>
-#include <cstring>
-#include <timeapi.h>
 #include <format>
-#include <string_view>
-#include <utility>
 
 template <>
 // OFFSET: 0x00714000

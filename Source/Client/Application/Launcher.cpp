@@ -1,13 +1,10 @@
 #include "Client/Application/Launcher.h"
 #include "Utility/Cipher/EncryptedName.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "Utility/Text/FormatString.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Client/Stove/StoveMgr.h"
-#include "Contents/AdventureGuide/AdventureGuideMgr.h"
 #include "Contents/Async/AsyncWorkMgr.h"
-#include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "Contents/Monster/ChampionMonsterMgr.h"
 #include "Contents/Clan/ClanInfo.h"
 #include "Contents/Configuration/ConfigMgr.h"
@@ -27,7 +24,6 @@
 #include "Contents/Items/JobCodeForItem.h"
 #include "Contents/Map/MapPropertyMgr.h"
 #include "Contents/Map/MapSkyMgr.h"
-#include "Contents/Messenger/ClientMessenger.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "Contents/Messenger/WhisperBlockMgr.h"
 #include "Contents/Party/AdventurerAgencyMgr.h"
@@ -39,8 +35,6 @@
 #include "Contents/Schedule/TimeScheduler.h"
 #include "Contents/SignBoard/SignBoard.h"
 #include "Contents/Tables/SimpleStringMgr.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "Contents/Skills/SkillInfo.h"
 #include "Contents/Map/TownInfoMgr.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
 #include "Contents/UserData/CharacterLinkedUserDataMgr.h"
@@ -53,8 +47,6 @@
 #include "UI/Party/UIRequestJoinPartyMgr.h"
 #include "UI/Navigation/NavigationLink.h"
 #include "UI/Window/UIRegisterMgr.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Async/NMessageMgr.h"
 #include "Utility/Hash/GGHashMgr.h"
 #include "Archive/GPakUpdate.h"
 #include "Archive/PakRegistry.h"
@@ -64,8 +56,6 @@
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/CLoginMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
-#include "Client/Session/Session.h"
 #include "Client/Application/Timer.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Map/MapInfoMgr.h"
@@ -76,36 +66,17 @@
 #include "Contents/Sound/SoundMgr.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Connection/ConnectionRuntime.h"
-#include "Render/Device/DisplayMode.h"
 #include "Render/DX7/RenderSystemDX7.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Render/Renderer.h"
 #include "Render/Textures/TextureCache.h"
 #include "Resource/Audio/BinkRuntime.h"
 #include "Resource/Models/GrannyModelResource.h"
 #include "Resource/ResourceMgr.h"
 #include "UI/GameSettings/GameSettingsUI.h"
-#include "Utility/Math/AffineMatrix.h"
-#include <cstddef>
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <float.h>
-#include <imm.h>
-#include <array>
 #include <io.h>
-#include <new>
 #include <objbase.h>
 #include <regex>
-#include <string>
-#include <windows.h>
 #include <shellapi.h>
-#include <sys/stat.h>
-#include <timeapi.h>
-#include <tlhelp32.h>
-#include <unordered_set>
-#include <utility>
-#include "Resource/MSGSTRINGID.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 
@@ -1533,5 +1504,3 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   CThemidaMgr::StopThread();
   return 0;
 }
-
-#include <functional>

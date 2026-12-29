@@ -1,20 +1,12 @@
 #include "Contents/Effects/Skills/JupitelThunderStormEffect.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Particles/EZ2STREffectEx.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include "Utility/Math/AffineMatrix.h"
 #include "Utility/Text/FormatString.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
-#include <string>
 
 namespace {
 struct Corners {

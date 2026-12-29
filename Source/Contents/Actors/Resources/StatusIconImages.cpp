@@ -4,8 +4,6 @@
 #include "Contents/Jobs/JobId.h"
 #include "Script/LuaScript.h"
 
-#include <cstring>
-
 // OFFSET: 0x00E166E0
 // FUNCTION: fn_23833
 const char* CSession::GetEFSTImgFileName(int efstId, int type) {

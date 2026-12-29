@@ -1,30 +1,11 @@
-#include "File/CommonObject.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Replay/ReplayEvent.h"
 #include "Network/Packets/PacketLengths.h"
-#include "UI/GameSettings/TalkType.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/ReplayChunkTag.h"
 #include "Network/Packets/PacketId.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Skills/SkillInfo.h"
 #include "Client/Session/Session.h"
-#include <algorithm>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <list>
-#include <string>
-#include <windows.h>
-#include <timeapi.h>
-#include "Contents/EntryQueue/EntryQueueMgr.h"
-#include "UI/EntryQueue/UIEntryQueueWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Contents/Quest/RenewQuestMgr.h"
 #include "Contents/ClientState.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Messenger/MessengerMember.h"
 
 // GLOBAL: gl_24549
 int g_replayAnimationScaling = 0;

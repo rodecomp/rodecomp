@@ -1,16 +1,9 @@
 #include "Contents/Actors/Npc.h"
 #include "Contents/Actors/ActorEntry.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/CharacterRender.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Contents/Actors/GameActor.h"
-#include "Render/Primitives/RenderPrimitive.h"
-#include "Render/Renderer.h"
 #include "Script/LuaScript.h"
-#include <cstdint>
-#include <cstring>
-#include <list>
 
 // OFFSET: 0x005A1280
 // FUNCTION: fn_03042

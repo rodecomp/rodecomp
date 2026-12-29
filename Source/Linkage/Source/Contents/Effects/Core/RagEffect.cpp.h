@@ -1,56 +1,6 @@
 #pragma once
 
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include <new>
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Jobs/JobId.h"
-#include "Render/Primitives/RenderQueues.h"
-#include "UI/GameSettings/TalkType.h"
-#include "Client/Mode/ModeMessage.h"
-#include "Client/Mode/GameModeEnums.h"
-#include "Contents/Actors/ActorEnums.h"
-#include "Contents/Actors/ActorEnums.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "Contents/Effects/Core/EffectActor.h"
-#include "Contents/Effects/Core/EffectPrimId.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Resource/Resource.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Session/Session.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Contents/Camera/Camera.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Contents/Sound/SoundMgr.h"
-#include "Contents/World/World.h"
-#include "Render/Primitives/RenderPrimitive.h"
-#include "Render/Renderer.h"
-#include "Contents/Actors/GroundScope.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
-#include "Resource/Effects/EZeffectResource.h"
-#include "Resource/World/TerrainResource.h"
-#include "Render/Textures/Texture.h"
-#include "Contents/Jobs/JobInheritance.h"
-#include "Contents/Actors/Npc.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Effects/Particles/Particle.h"
-#include "Client/Application/ErrorDialog.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include <algorithm>
-#include <atomic>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <limits>
 
 template <>
 template <>
@@ -102,5 +52,4 @@ inline auto std::list<CEffectPrim *,std::allocator<CEffectPrim *> >::erase(const
   std::_Adl_verify_range(_First, _Last);
   return _Make_iter(_Unchecked_erase(_First._Ptr, _Last._Ptr));
 }
-#include <string>
 template std::basic_string<char>::~basic_string();

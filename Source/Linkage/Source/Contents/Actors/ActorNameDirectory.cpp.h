@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Contents/Actors/ActorNameCard.h"
-#include <algorithm>
 
 using ActorNameCardTree =
   std::_Tree<std::_Tmap_traits<std::uint32_t, CActorNameCard, std::less<std::uint32_t>, std::allocator<std::pair<const std::uint32_t, CActorNameCard>>, false>>;

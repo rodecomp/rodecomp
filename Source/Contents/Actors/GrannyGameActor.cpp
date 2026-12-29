@@ -1,4 +1,3 @@
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/GrannyCorpse.h"
 #include "Contents/Actors/GrannyGameActor.h"
 #include "Client/Mode/ModeMgr.h"
@@ -9,20 +8,10 @@
 #include "Contents/Jobs/JobId.h"
 #include "Contents/World/World.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Render/Primitives/LightmappedPrimitive.h"
-#include "Render/Primitives/RenderPrimitive.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
-#include "Resource/Models/GrannyModelResource.h"
 #include "Resource/Bitmap/EmblemResource.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Resource/ResourceMgr.h"
-#include "Utility/Math/AffineMatrix.h"
-#include <cstdint>
-#include <cstring>
-#include <string>
-#include <vector>
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(C3dGrannyGameActor, model) == 0x414);

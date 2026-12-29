@@ -4,14 +4,8 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Camera/Camera.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Render/Primitives/RenderPrimitive.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/Primitives/TextureQuad.h"
-#include "Render/Projection/RendererViewport.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
-#include "Resource/ResourceMgr.h"
 
 // INLINED
 static float ToRadians(float degrees) {

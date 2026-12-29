@@ -1,14 +1,6 @@
 #pragma once
 
 #include "Contents/Effects/Skills/AMachineEffect.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Contents/Camera/Camera.h"
-#include "Contents/Effects/Core/EffectMemoryMgr.h"
-#include "Contents/Effects/Particles/Particle.h"
-
-#include <map>
 
 template <>
 // OFFSET: 0x006F67E0

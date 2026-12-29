@@ -3,49 +3,14 @@
 namespace myGPack {
   struct PakEntry;
 }
-#include <vector>
 namespace myGPack {
   struct PakEntry;
 }
 template <>
 constexpr std::vector<myGPack::PakEntry>::~vector() noexcept;
 
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <random>
-#include <unordered_map>
-
 #include "Archive/GPak.h"
-#include "Archive/GPakEx.h"
-#include "Archive/PakCrypter.h"
 #include "Archive/PakDecryptBodies.h"
-#include "Utility/AES.h"
-#include <set>
-#include <vector>
-#include "Archive/GPakUpdate.h"
-#include "Archive/PakAuxiliary.h"
-#include "Archive/PakCipher.h"
-#include "Security/ThemidaMgr.h"
-#include "Utility/Cipher/AES.h"
-#include "Utility/Hash/SHA3.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Compression.h"
-#include "Utility/Hash/XxHash32.h"
-#include "Utility/Random/RandomBytes.h"
-#include "Utility/Hash/XxHash3.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include <atomic>
-#include <cmath>
-#include <cstdlib>
-#include <cstring>
-#include <emmintrin.h>
-#include <intrin.h>
-#include <span>
-#include <xhash>
-#include <zlib.h>
 extern template std::vector<unsigned char>::vector(const std::size_t, const std::allocator<unsigned char>&);
 template void std::vector<unsigned char>::_Buy_nonzero(const std::size_t);
 template void std::vector<unsigned char>::_Change_array(unsigned char* const, const std::size_t, const std::size_t);

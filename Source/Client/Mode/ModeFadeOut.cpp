@@ -3,7 +3,6 @@
 #include "Contents/Sound/SoundMgr.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Render/Primitives/AlphaRectangle.h"
-#include "Render/Renderer.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"

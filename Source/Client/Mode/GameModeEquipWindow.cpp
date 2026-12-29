@@ -1,11 +1,6 @@
 #include "Client/Mode/CGameMode.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Session/Session.h"
-#include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIWindowMgr.h"
-
-#include <cstdint>
-#include <cstring>
 
 namespace {
 #pragma pack(push, 1)

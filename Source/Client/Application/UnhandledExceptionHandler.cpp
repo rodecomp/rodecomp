@@ -6,14 +6,9 @@
 #include "Client/Session/Session.h"
 #include "Utility/Text/FormatString.h"
 
-#include <windows.h>
 #include <dbghelp.h>
 #include <psapi.h>
 #include <chrono>
-#include <ctime>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 
 // STATIC: 0x01389c78
 // GLOBAL: gl_24469

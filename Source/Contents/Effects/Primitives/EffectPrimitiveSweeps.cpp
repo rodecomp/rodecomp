@@ -1,9 +1,4 @@
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <algorithm>
 
 // INLINED
 static void SetBladeCorner(vector3d& corner, int angle, const EffectPrimitiveSlot& slot) {

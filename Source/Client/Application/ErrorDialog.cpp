@@ -1,6 +1,4 @@
-#include "Client/Application/ErrorDialog.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Render/RenderSystemBase.h"
 
 // OFFSET: 0x00AD6320
 // FUNCTION: fn_17827

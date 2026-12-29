@@ -6,13 +6,6 @@
 #include "Script/LuaScript.h"
 #include "Utility/Text/FormatString.h"
 
-#include <algorithm>
-#include <cstring>
-#include <iterator>
-#include <new>
-#include <optional>
-#include <windows.h>
-
 // GLOBAL: gl_24502
 CAdventureGuideMgr* g_adventureGuideMgr;
 

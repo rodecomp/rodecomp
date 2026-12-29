@@ -6,9 +6,7 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Math/AffineMatrix.h"
 
-#include <cstring>
 #include "UI/Window/WindowManagerWindows.h"
 
 // OFFSET: 0x00B4A9E0

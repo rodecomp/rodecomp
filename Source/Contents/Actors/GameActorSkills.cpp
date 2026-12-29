@@ -1,34 +1,23 @@
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/CombatTypes.h"
 #include "Contents/Skills/SkillId.h"
 #include "Network/Packets/NoticeEnums.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Effects/Core/MsgEffect.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/GameModeEnums.h"
 #include "Client/Session/Session.h"
 #include "Contents/Camera/Camera.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Actors/Skill.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/RagEffect.h"
 #include "Contents/Jobs/JobId.h"
-#include "Contents/Skills/SkillInfo.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
-#include <cstdint>
-#include <vector>
-#include <windows.h>
-#include <timeapi.h>
 
 // GLOBAL: gl_24798
 int g_multiHitInterval = 200;

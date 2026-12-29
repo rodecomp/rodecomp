@@ -1,7 +1,5 @@
 #include "Network/Connection/Connection.h"
 
-#include <cstdint>
-
 // OFFSET: 0x00D059E0
 // FUNCTION: fn_21572
 void DecodeSrcDst(const unsigned char* packed, int* srcX, int* srcY, int* dstX, int* dstY, int* subX, int* subY) {

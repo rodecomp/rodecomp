@@ -4,11 +4,8 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/SpriteParticle.h"
 #include "Render/Primitives/RenderQueues.h"
-#include "Utility/Math/AffineMatrix.h"
 
 #include <algorithm>
-#include <cstdlib>
-#include <cstring>
 
 // OFFSET: 0x00B763E0
 // FUNCTION: fn_19174

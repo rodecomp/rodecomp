@@ -6,10 +6,6 @@
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
-#include <algorithm>
-#include <cstdlib>
-#include <string>
-
 namespace {
 // INLINED
 int RandomIndex(int range) {

@@ -1,16 +1,7 @@
-#include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/CGameMode.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Session/Session.h"
 #include "Contents/Items/BarterMarketItemMgr.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemResources.h"
-#include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
-
-#include <cstring>
 
 // OFFSET: 0x00CEC930
 // FUNCTION: fn_21357

@@ -1,10 +1,6 @@
-#include "UI/Window/WindowId.h"
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
 #include "Contents/Emblems/GuildEmblemReqBundle.h"
 #include "Contents/Guild/GuildMgr.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
 
 // OFFSET: 0x0065E6F0
 // FUNCTION: fn_05176

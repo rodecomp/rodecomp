@@ -1,4 +1,3 @@
-#include "Client/Input/InputCharset.h"
 #include "Resource/Json/JsonCppLoader.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Client/Input/LanguageTC.h"
@@ -8,33 +7,17 @@
 #include "Client/Application/Registry.h"
 #include "Client/Session/Session.h"
 #include "Contents/Map/MapSkyMgr.h"
-#include "File/CommonObject.h"
 #include "File/File.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "File/ResourcePath.h"
 #include "Network/TextEncoding.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Xml/XmlNode.h"
 #include "UI/Text/UIBalloonText.h"
 #include "Utility/Text/TextTokens.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "Utility/Text/FormatString.h"
 #include "UI/Login/UILoginWnd.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <iterator>
-#include <string>
-#include <vector>
-#include <windows.h>
 
 // GLOBAL: gl_24542
 signed char g_language = LANGUAGE_KOREAN;

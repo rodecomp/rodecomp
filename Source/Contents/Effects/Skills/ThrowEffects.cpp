@@ -7,14 +7,10 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
-#include "Contents/Effects/Core/EffectPoint.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/World/World.h"
-#include "Utility/Math/AffineMatrix.h"
 
 #include <algorithm>
-#include <cstring>
 
 // OFFSET: 0x00B7CB10
 // FUNCTION: fn_19227

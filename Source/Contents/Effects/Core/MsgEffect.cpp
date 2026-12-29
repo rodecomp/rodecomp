@@ -2,13 +2,11 @@
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Client/Mode/GameModeEnums.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/MsgEffect.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/GroundScope.h"
 #include "Contents/Actors/Skill.h"
 #include "Contents/Actors/Pc.h"
@@ -18,19 +16,9 @@
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/World/TerrainResource.h"
-#include "Utility/Math/AffineMatrix.h"
 #include "Utility/Text/FormatString.h"
-
-#include <cstdint>
-#include <cstdlib>
-#include <windows.h>
-#include <timeapi.h>
 
 // GLOBAL: gl_24975
 bool g_msgEffectShowSpecial = true;

@@ -8,9 +8,6 @@
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cmath>
 
 // OFFSET: 0x0072ED00
 // FUNCTION: fn_07521

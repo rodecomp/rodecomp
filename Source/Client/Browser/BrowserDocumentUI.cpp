@@ -1,5 +1,4 @@
 #include "Client/Browser/BrowserClientSite.h"
-#include "Client/Browser/BrowserDocumentUI.h"
 
 // OFFSET: 0x00AB1AC0
 // FUNCTION: fn_17381

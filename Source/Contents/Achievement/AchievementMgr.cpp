@@ -1,25 +1,16 @@
 #include "Contents/Achievement/AchievementMgr.h"
 #include "Client/Session/Session.h"
 #include "Script/NLuaState.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 #include <lualib.h>
 }
 
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-#include <new>
 #include <sstream>
-#include <utility>
-#include <windows.h>
 
 // GLOBAL: gl_24856
 CAchievementMgr* g_achievementMgr;

@@ -4,8 +4,6 @@
 #include "Script/LuaScript.h"
 #include "Utility/Text/FormatString.h"
 
-#include <string>
-
 // INLINED
 static std::string BodyJobNameOf(int job) {
   return g_session.GetBodyJobName(job);

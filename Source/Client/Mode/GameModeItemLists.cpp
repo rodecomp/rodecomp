@@ -1,11 +1,7 @@
 #include "Client/Mode/CGameMode.h"
-#include "UI/Window/WindowId.h"
 #include "Contents/Items/InventoryType.h"
 #include "Client/Session/Session.h"
-#include "Contents/ClientState.h"
 #include "Contents/CombatTypes.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Messenger/ClientMessenger.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "Contents/Pet/PetEvolutionMgr.h"
 #include "UI/Items/UIItemStoreWnd.h"
@@ -14,12 +10,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Items/ItemId.h"
 #include "UI/Window/UIEnums.h"
-
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <new>
-#include <string>
 
 // GLOBAL: gl_25206
 unsigned char g_gameModePacketBuffer[0x10000];

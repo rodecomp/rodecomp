@@ -4,14 +4,11 @@ struct AchievementReward;
 template <>
 constexpr std::vector<AchievementReward,std::allocator<AchievementReward> >::~vector() noexcept;
 
-#include <vector>
 struct AchievementReward;
 template <>
 template <>
 constexpr auto std::vector<AchievementReward,std::allocator<AchievementReward> >::_Ucopy<AchievementReward *>(AchievementReward * _First, AchievementReward * _Last, pointer _Dest) -> pointer;
 
-#include <cstddef>
-#include <string>
 #include <map>
 struct AchievementInfo;
 
@@ -32,17 +29,6 @@ inline std::map<int, AchievementInfo>::_Mybase::~_Tree() noexcept {
 }
 
 #include "Contents/Achievement/AchievementMgr.h"
-#include "Client/Session/Session.h"
-#include "Script/NLuaState.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Text/FormatString.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
-
-#include <map>
-#include <memory>
-#include <vector>
 
 template <>
 // OFFSET: 0x0066CF90
@@ -163,20 +149,6 @@ inline std::_Tree_val<std::_Tree_simple_types<std::pair<int const,AchievementInf
   return _Newnode;
 }
 
-#include "Contents/Achievement/AchievementMgr.h"
-#include "Client/Session/Session.h"
-#include "Script/NLuaState.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Text/FormatString.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-#include <new>
-#include <utility>
-#include <windows.h>
 extern template int* std::allocator<int>::allocate(const std::size_t);
 extern template void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 

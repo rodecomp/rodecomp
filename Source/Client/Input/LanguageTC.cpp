@@ -1,7 +1,5 @@
 #include "Client/Input/LanguageTC.h"
 #include "Network/TextEncoding.h"
-#include <cstring>
-#include <windows.h>
 
 // OFFSET: 0x00ACCD30
 // FUNCTION: fn_17752

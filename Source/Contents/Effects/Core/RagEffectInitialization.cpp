@@ -1,10 +1,6 @@
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Effects/Core/RagEffectState.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Resource/Effects/EZeffectResource.h"
 #include "Resource/ResourceMgr.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/CGameMode.h"
@@ -19,10 +15,6 @@
 #include "Render/Textures/TextureCache.h"
 
 #include <algorithm>
-#include <bit>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 #include "UI/Window/WindowManagerWindows.h"
 
 // INLINED

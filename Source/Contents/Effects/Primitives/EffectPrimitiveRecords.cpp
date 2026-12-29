@@ -1,8 +1,4 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Contents/Actors/RenderObjectState.h"
-
-#include <cstring>
 
 // OFFSET: 0x00BAE670
 // FUNCTION: fn_19768

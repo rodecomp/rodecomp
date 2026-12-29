@@ -1,6 +1,5 @@
 #include "Contents/EntryQueue/EntryQueueMgr.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Network/Packets/NoticeEnums.h"
 #include "Client/Session/Session.h"
@@ -8,14 +7,11 @@
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "UI/EntryQueue/UIEntryQueueWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Script/LuaScript.h"
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/PacketId.h"
-#include <cstring>
-#include <string>
 
 struct EntryQueueAdmissionPacket {
   /* 0000 */ std::int16_t id;

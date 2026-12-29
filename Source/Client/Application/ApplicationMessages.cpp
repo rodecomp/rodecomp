@@ -1,11 +1,7 @@
-#include "Client/Application/ApplicationMessages.h"
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Application/Launcher.h"
 #include "Client/Input/InputCharset.h"
 #include "Contents/Configuration/ServiceOptions.h"
-
-#include <cstdint>
-#include <imm.h>
 
 // OFFSET: 0x00E572D0
 // FUNCTION: fn_48888

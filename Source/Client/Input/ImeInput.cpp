@@ -4,11 +4,6 @@
 #include "Utility/Text/LanguageCharset.h"
 #include "Utility/Text/TextTokens.h"
 
-#include <algorithm>
-#include <cstring>
-#include <imm.h>
-#include <intrin.h>
-
 // OFFSET: 0x00ACE090
 // FUNCTION: fn_51934
 void CLanguage::ReadCompositionCursor() {

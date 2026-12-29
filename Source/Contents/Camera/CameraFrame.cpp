@@ -1,11 +1,9 @@
-#include "Contents/Camera/CameraFrame.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/World/World.h"
 #include "Render/Renderer.h"
-#include "Resource/World/TerrainResource.h"
 
 // OFFSET: 0x00CC3DE0
 // FUNCTION: fn_21155

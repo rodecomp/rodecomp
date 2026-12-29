@@ -4,13 +4,9 @@
 
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 #include <lualib.h>
 }
 
-#include <new>
-#include <string>
-#include <utility>
 #include <windows.h>
 
 template <>

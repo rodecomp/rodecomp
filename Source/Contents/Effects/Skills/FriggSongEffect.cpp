@@ -3,11 +3,6 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Particles/Particle.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <algorithm>
-#include <cstring>
 
 // INLINED
 static void SetIndices(CParticle* particle, int effectId, int column, int row, int group) {

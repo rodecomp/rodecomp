@@ -3,8 +3,6 @@
 #include "Client/Browser/BrowserClientSite.h"
 #include "Client/Input/Mouse.h"
 
-#include <ocidl.h>
-
 // OFFSET: 0x00AB2430
 // FUNCTION: fn_45431
 void CWebBrowser::DetachSite() {

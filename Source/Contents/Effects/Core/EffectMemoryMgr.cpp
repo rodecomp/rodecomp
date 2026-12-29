@@ -1,14 +1,7 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Core/EffectMemoryPool.h"
 #include "Contents/Effects/Skills/NyanggrassEffect.h"
-#include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Effects/Particles/SpriteParticle.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <new>
-#include <vector>
-#include <windows.h>
-
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CEffectMemoryMgr) == 0x14);

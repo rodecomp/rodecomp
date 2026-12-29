@@ -4,9 +4,6 @@
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/RagEffect.h"
 
-#include <windows.h>
-#include <timeapi.h>
-
 // OFFSET: 0x00E4C1C0
 // FUNCTION: fn_24281
 bool CDummyEffectLauncher::OnProcess() {

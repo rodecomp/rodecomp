@@ -1,18 +1,12 @@
 #include "Client/Mode/CGameMode.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Jobs/JobId.h"
 #include "Contents/Skills/SkillId.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/CombatTypes.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/World/World.h"
-
-#include <algorithm>
-#include <cstdint>
-#include <map>
 
 // OFFSET: 0x00E1D6B0
 // FUNCTION: fn_23850

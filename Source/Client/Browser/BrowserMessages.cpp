@@ -2,8 +2,6 @@
 #include "Client/Browser/WebBrowser.h"
 #include "UI/Window/UIWindowMgr.h"
 
-#include <cstdint>
-
 // OFFSET: 0x00AB2D50
 // FUNCTION: fn_17418
 bool CWebBrowser::Navigate(std::string address) {

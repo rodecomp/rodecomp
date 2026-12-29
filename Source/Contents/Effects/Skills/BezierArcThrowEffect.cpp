@@ -7,9 +7,6 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/World/World.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cmath>
 
 // INLINED
 template <int Site>

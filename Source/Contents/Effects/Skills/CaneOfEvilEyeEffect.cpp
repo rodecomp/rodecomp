@@ -6,13 +6,8 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Render/Renderer.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
 
-#include <windows.h>
 #include <timeapi.h>
-
-#include <cmath>
 
 namespace {
 // INLINED

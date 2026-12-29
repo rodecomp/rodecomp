@@ -5,14 +5,7 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/SpriteParticle.h"
-#include "Contents/Ground/TerrainHeight.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/World/World.h"
-#include "Resource/World/TerrainResource.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <algorithm>
-#include <cstdlib>
 
 // OFFSET: 0x00B4CBE0
 // FUNCTION: fn_45992

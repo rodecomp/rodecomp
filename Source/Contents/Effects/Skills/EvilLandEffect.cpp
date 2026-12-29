@@ -5,7 +5,6 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Skills/NyanggrassEffect.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 
 // OFFSET: 0x006FE300

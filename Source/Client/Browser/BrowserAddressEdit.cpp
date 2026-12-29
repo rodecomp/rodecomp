@@ -2,7 +2,6 @@
 #include "UI/Window/UIWindowMgr.h"
 
 #include <atlbase.h>
-#include <oleauto.h>
 
 // GLOBAL: gl_24370
 WNDPROC lpPrevWndFunc;

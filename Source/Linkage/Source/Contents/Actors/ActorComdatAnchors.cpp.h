@@ -6,8 +6,6 @@
 template void std::vector<std::string>::_Tidy() noexcept;
 template std::vector<std::string>::~vector() noexcept;
 
-#include "Linkage/Source/Contents/Tables/StringVectorDestructor.h"
-
 #include <map>
 
 template int std::string::compare(const std::string&) const noexcept;
@@ -25,9 +23,6 @@ extern template void std::vector<BarterChunk16>::_Buy_raw(const std::size_t);
 template std::vector<BarterChunk16>::~vector() noexcept;
 template std::vector<BarterChunk16>::vector(const std::vector<BarterChunk16>&);
 
-#include "Linkage/Source/UI/Shop/BarterChunkVectorCopy.h"
-
-
 #include "Contents/Achievement/AchievementMgr.h"
 
 template std::pair<int, AchievementInfo>::pair(int&, AchievementInfo&);
@@ -39,19 +34,11 @@ template std::map<__int64, RodexMail, std::greater<__int64>>::_Mybase::iterator 
 extern template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::pair<int, int>>>>::_Erase_head<std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>>(std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>&) noexcept;
 template void std::vector<std::map<int, std::pair<int, int>>>::_Tidy() noexcept;
 
-#include "Linkage/Source/Contents/Time/MapPairVectorTidy.h"
-#include "Contents/Party/PartyBookingMgr.h"
-
 template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::vector<SeekPartyMapEntry>>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>>>(std::allocator<std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>>&, std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>*) noexcept;
-
-#include <set>
 
 template std::pair<std::set<int>::iterator, bool> std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false>>::insert<0, 0>(const int&);
 
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
-#include "Contents/Hotkeys/UserHotkeyScript.h"
-
-#include <list>
 
 template std::list<CUserHotkeyMgr::Hotkey>::list(const std::list<CUserHotkeyMgr::Hotkey>&);
 
@@ -67,7 +54,6 @@ template std::string& std::string::operator=(const char* const);
 
 template void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
 
-#include "Render/Primitives/RenderVertexPool.h"
 template void std::wstring::reserve(size_type);
 template std::string::basic_string(const char* const);
 template std::vector<RenderVertexPool::Vertex>::~vector();
@@ -89,8 +75,6 @@ template void std::vector<NaviCell>::_Change_array(NaviCell* const, const std::s
 template void std::vector<NaviCell>::_Umove_if_noexcept(NaviCell*, NaviCell*, NaviCell*);
 template NaviCell* std::vector<NaviCell>::_Umove(NaviCell*, NaviCell*, NaviCell*);
 template std::vector<char>::vector(const std::size_t, const char&, const std::allocator<char>&);
-#include <algorithm>
-#include "UI/Shortcuts/ShortcutDropPredicates.h"
 template std::list<CooldownState>::iterator std::list<CooldownState>::erase(std::list<CooldownState>::const_iterator) noexcept;
 
 #include "UI/GameSettings/GameSettingsUI.h"
@@ -103,10 +87,6 @@ extern template void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::SelectIt
 template int CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddData(const EnchantUI::CEnchantItemData&, bool);
 template EnchantUI::CUIEnchantItem* CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddNewItem();
 template EnchantUI::CUITargetItem* CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::AddNewItem();
-
-#include "Render/Device/RenderAdapter.h"
-#include "Render/Device/DisplayMode.h"
-#include "Render/Device/RenderBackends.h"
 
 template <>
 template <>
@@ -167,7 +147,6 @@ void std::_List_node<ExchangeUI::CItemData,void *>::_Free_non_head<std::allocato
   }
 }
 
-#include <iterator>
 template std::back_insert_iterator<std::vector<int>> std::copy(std::vector<int>::const_iterator, std::vector<int>::const_iterator, std::back_insert_iterator<std::vector<int>>);
 
 #include <regex>
@@ -178,7 +157,6 @@ template std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char
 template int& std::map<int, int>::operator[](const int&);
 
 template decltype(auto) std::list<unsigned int>::emplace_back<unsigned int&>(unsigned int&);
-#include <vector>
 template void std::vector<char>::_Buy_raw(std::vector<char>::size_type);
 
 
@@ -187,8 +165,6 @@ template <>
 inline std::string* std::vector<std::string>::_Ucopy<std::string*>(std::string* _First, std::string* _Last, std::string* _Dest) {
   return std::_Uninitialized_copy(_First, _Last, _Dest, _Getal());
 }
-
-#include "Contents/Movement/TerrainPathSearch.h"
 
 // OFFSET: 0x00AD83D0
 // FUNCTION: fn_17863
@@ -263,7 +239,6 @@ inline auto std::_Tree<std::_Tmap_traits<int,SpriteLayerQuad,std::less<int>,std:
 // FUNCTION: fn_23712
 template void std::vector<std::string>::resize(size_type, const std::string&);
 
-#include <memory>
 #include "Render/DX7/SurfaceDX7.h"
 #include "Contents/UserData/AccountLinkedUserDataLoadAsyncWork.h"
 #include "Contents/UserData/AccountLinkedUserDataSaveAsyncWork.h"
@@ -279,24 +254,6 @@ template void std::vector<std::string>::resize(size_type, const std::string&);
 #include "Contents/Store/MCStoreInfoBackupAsyncWork.h"
 #include "Contents/Party/RegisterPartyAsyncWork.h"
 #include "Contents/Party/StopRecruitingAsyncWork.h"
-#include <utility>
-#include <new>
-#include "Contents/UserData/AccountLinkedUserDataLoadAsyncWork.h"
-#include "Contents/UserData/AccountLinkedUserDataSaveAsyncWork.h"
-#include "Contents/Async/AsyncWorkRecycleObjectPoolMgr.h"
-#include "Contents/Party/ChangePartyMasterAsyncWork.h"
-#include "Contents/UserData/CharacterLinkedUserDataLoadAsyncWork.h"
-#include "Contents/UserData/CharacterLinkedUserDataSaveAsyncWork.h"
-#include "Contents/Emblems/EmblemDataDownloadAsyncWork.h"
-#include "Contents/Emblems/EmblemDataUploadAsyncWork.h"
-#include "Contents/Party/LoadMyPartyAsyncWork.h"
-#include "Contents/Party/LoadPartyInfoAsyncWork.h"
-#include "Contents/Party/LoadPartyListAsyncWork.h"
-#include "Contents/Store/MCStoreInfoBackupAsyncWork.h"
-#include "Contents/Party/RegisterPartyAsyncWork.h"
-#include "Contents/Party/StopRecruitingAsyncWork.h"
-#include <utility>
-#include <new>
 
 template <>
 // OFFSET: 0x0056B3F0
@@ -408,8 +365,6 @@ template std::pair<std::string, std::vector<std::string>>::pair(std::string&, st
 template std::map<unsigned, const char*>::iterator std::map<unsigned, const char*>::_Mybase::find(const unsigned&);
 template std::map<int, EnchantPerfectInfo>::iterator std::map<int, EnchantPerfectInfo>::_Mybase::find(const int&);
 
-#include <deque>
-#include <string_view>
 template void std::deque<std::uint32_t>::pop_front() noexcept;
 template std::list<std::string>::const_iterator std::find<std::list<std::string>::const_iterator, std::string_view>(std::list<std::string>::const_iterator, const std::list<std::string>::const_iterator, const std::string_view&);
 
@@ -420,7 +375,6 @@ template void std::vector<ModelTextureKey>::_Change_array(ModelTextureKey* const
 template std::_Tree_find_result<std::map<std::string, MiniMapPosition>::_Mybase::_Nodeptr> std::map<std::string, MiniMapPosition>::_Mybase::_Find_lower_bound<std::string>(const std::string&) const;
 template MiniMapPosition& std::map<std::string, MiniMapPosition>::operator[](const std::string&);
 
-#include "UI/Cooldowns/CooldownState.h"
 template std::_Tree<std::_Tmap_traits<unsigned, CooldownEdge, std::less<unsigned>, std::allocator<std::pair<const unsigned, CooldownEdge>>, false>>::~_Tree() noexcept;
 
 #include "UI/SkillDelayInfo/SkillDelayInfo.h"
@@ -436,7 +390,6 @@ template <>
 jsoncons::detail::tagged_string_wrapper<unsigned char, std::allocator<char>>::~tagged_string_wrapper() noexcept;
 template jsoncons::json& jsoncons::json::at(const jsoncons::json::string_view_type&);
 
-#include "Contents/Movement/MovementRouteInterpolation.h"
 template <>
 // OFFSET: 0x00ADA340
 // FUNCTION: fn_17897

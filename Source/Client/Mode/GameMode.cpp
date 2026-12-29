@@ -1,34 +1,24 @@
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/EffectActors.h"
 #include "Client/Mode/GameModeResultEnums.h"
-#include "Client/Mode/ModeDragState.h"
-#include "Contents/Ground/TerrainHeight.h"
 #include "Network/Packets/NoticeEnums.h"
 #include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/ReplayChunkTag.h"
-#include "Network/Packets/ActorNamePacket.h"
 #include "Network/Packets/UiOpenPacket.h"
 #include "Client/Mode/CGameMode.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Client/Mode/GameModeEnums.h"
-#include "Contents/Items/ItemId.h"
 #include "Contents/Items/ItemType.h"
 #include "Contents/Jobs/JobId.h"
 #include "Contents/Skills/SkillId.h"
-#include "Contents/Skills/SkillUnitId.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/CLoginMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Replay/ReplayEvent.h"
 #include "Client/Input/InputCharset.h"
 #include "Client/Session/MemorialDungeonState.h"
 #include "Client/Session/Session.h"
 #include "Client/Session/SessionOptionId.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Npc.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Camera/Camera.h"
@@ -38,48 +28,32 @@
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Skills/SkillEffects.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Ground/GroundGeometry.h"
 #include "Contents/Jobs/JobInheritance.h"
 #include "Contents/Guild/GuildInfo.h"
 #include "Contents/Guild/GuildMgr.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Actors/MousePointer.h"
-#include "Contents/Actors/RenderObject.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemDescriptionCopy.h"
 #include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Skills/ClientSkills.h"
-#include "Contents/Skills/SkillInfo.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/ContactNpcPacket.h"
 #include "Network/Packets/InventoryTabPacket.h"
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/ProgressPacket.h"
 #include "Network/Packets/UseSkillPacket.h"
-#include "Render/Renderer.h"
-#include "Resource/World/TerrainResource.h"
-#include "Script/LuaScript.h"
 #include "UI/Text/UIBroadcastBalloon.h"
-#include "UI/Chat/UINewChatWnd.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "Contents/Actors/GrannyGameActor.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Text/TextTokens.h"
 #include "Client/Application/Launcher.h"
 #include "UI/Navigation/NavigationLink.h"
 #include "Contents/Quest/RenewQuestMgr.h"
 #include "Contents/Party/AdventurerAgencyMgr.h"
-#include "Contents/Skills/AutomaticSkills.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "Contents/Map/MapInfoMgr.h"
-#include <timeapi.h>
-#include "File/File.h"
 #include "Client/Stove/StoveMgr.h"
 #include "Contents/Events/ShowRankingScheduler.h"
 #include "Render/Primitives/TextureQuad.h"
@@ -90,41 +64,24 @@
 #include "Contents/Messenger/WhisperBlockMgr.h"
 #include "Contents/Tables/ForbiddenWords.h"
 #include "Contents/Items/BarterMarketItemMgr.h"
-#include "Client/Input/Language.h"
-#include "UI/Chat/UIChatRoomMakeWnd.h"
 #include "UI/Gauges/UIPcGage.h"
-#include "Render/Projection/ScreenGeometry.h"
 #include "UI/Shop/UIMerchantShopMakeWnd.h"
 #include "UI/Items/UIRefiningWnd.h"
 #include "UI/Items/UIGradeEnchantWnd.h"
-#include "UI/Items/UISwapEquipmentWnd.h"
-#include "UI/Monster/UIMonsterInfoWnd.h"
 #include "Contents/Clan/ClanInfo.h"
 #include "Contents/Actors/ActorStateFlags.h"
 #include "Contents/Actors/MercenaryAI.h"
 #include "Contents/Items/SelectPackageItemMgr.h"
-#include "Contents/Jobs/JobNames.h"
 #include "Contents/Navigation/NavigationManager.h"
-#include "UI/Guild/UIGuildWnd.h"
 #include "Contents/CashEmotion/CashEmotionActions.h"
-#include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "Contents/Tables/SimpleStringMgr.h"
-#include "File/ShortcutFilename.h"
 #include "UI/Dialogs/UICntWnd.h"
 #include "UI/Dialogs/UINormalMB.h"
-#include <array>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 #include <fmt/core.h>
 #include <mbstring.h>
-#include <new>
 #include "Client/Application/ApplicationWindow.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "Network/TextEncoding.h"
-#include "Resource/MSGSTRINGID.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 #include "UI/Chat/UIChatRoomWnd.h"
 #include "UI/Dialogs/UIChooseWnd.h"
@@ -6526,20 +6483,15 @@ void CGameMode::InitializeCamera() {
   this->camera->camera.desiredDistance = g_cameraDistance;
 }
 
-#include "Contents/Schedule/Schedule.h"
 #include "UI/Text/UINameBalloonText.h"
 #include "UI/Text/UITransBalloonText.h"
-#include "Contents/Messenger/ClientMessenger.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "Contents/Actors/ActorPickNode.h"
 #include "Client/Application/Registry.h"
 #include "Contents/Schedule/CheckGDISchedule.h"
 #include "Contents/Schedule/TimeScheduler.h"
 #include "Render/Textures/TextureCache.h"
-#include "Security/ReassemblyPacketMgr.h"
-#include "UI/Dialogs/UIWaitWnd.h"
 #include <chrono>
-#include <winsock2.h>
 #include "UI/Dialogs/UIWordDisplayWnd.h"
 
 class CPingLiveSchedule : public CSchedule {
@@ -6580,10 +6532,8 @@ void CPingLiveSchedule::Process(const std::uint64_t& now) {
 }
 
 #include "Render/DeviceContext/DCSurface.h"
-#include "Render/RenderSystemBase.h"
 #include "Resource/ResourceMgr.h"
 #include "Security/NProtectGameGuardMgr.h"
-#include "Utility/Cipher/XorBytes.h"
 
 // OFFSET: 0x00CDEF00
 // FUNCTION: fn_21322
@@ -6850,9 +6800,7 @@ std::vector<unsigned char> CGameMode::SaveNameCardState() {
   return data;
 }
 
-#include "UI/Chat/UIChatRoomTitle.h"
 #include "UI/Shop/UIMerchantShopTitle.h"
-#include "UI/Text/UIStaticText.h"
 
 #pragma pack(push, 1)
 struct ChatRoomEntryPacket {
@@ -7008,8 +6956,6 @@ static_assert(sizeof(ItemEntryPacket) == 0x13);
 static_assert(sizeof(GameModeStoredItemEntry) == 0x19);
 #include "Contents/Items/ItemNaming.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
-#include "UI/Navigation/UINavigationWnd.h"
-#include "Contents/Effects/Core/EffectActor.h"
 
 #pragma pack(push, 1)
 struct GameModeUiMessage {
@@ -8009,17 +7955,9 @@ void CGameMode::PlayItemUseEffect(int itemId, std::uint32_t aid) {
 
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/SignBoard/SignBoard.h"
-#include "Contents/Sound/SoundMaker.h"
-#include "Contents/Movement/TerrainPathSearch.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
-#include "Network/Packets/GameTickPacket.h"
-#include "UI/Buttons/UITextButton.h"
 #include "UI/Macro/UIMacroUserInfoWnd.h"
 #include "UI/Layout/SnapMgr.h"
-#include "UI/CashShop/UIMileageWnd.h"
-#include "UI/Window/UIWindowFactory.h"
-#include <list>
-#include <windows.h>
 
 // GLOBAL: gl_24776
 int g_visibleMinX;
@@ -9134,10 +9072,6 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
   return result;
 }
 
-#include "Contents/World/WorldModelView.h"
-#include "Contents/World/WorldTerrainPicking.h"
-
-
 // OFFSET: 0x00CE0210
 // FUNCTION: fn_21329
 int CGameMode::ProcessGroundClick(int result) {
@@ -9407,17 +9341,11 @@ int CGameMode::ProcessGroundClick(int result) {
 }
 
 #include "UI/Dialogs/UIMenuWnd.h"
-#include "UI/Window/InputFocus.h"
 
 #include "Client/Application/ApplicationMessages.h"
-#include "Client/Mode/ModeFade.h"
-#include "Contents/Actors/ActorNameCard.h"
 #include "Contents/Async/AsyncWorkMgr.h"
-#include "Contents/Emblems/EmblemDataMgr.h"
-#include "Client/Stove/StovePCSDK.h"
 #include "Utility/Hash/GGHashMgr.h"
 #include "Contents/Actors/GroundScope.h"
-#include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
 
 #pragma pack(push, 1)
@@ -9828,7 +9756,6 @@ void CGameMode::UpdateHoverNameBalloon() {
 #include "Client/Browser/WebBrowser.h"
 #include "Contents/Configuration/GameSettingsMgr.h"
 #include <direct.h>
-#include <format>
 #include <io.h>
 
 #pragma pack(push, 1)

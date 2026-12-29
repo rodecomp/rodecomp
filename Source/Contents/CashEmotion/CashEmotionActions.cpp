@@ -1,25 +1,16 @@
 #include "Contents/CashEmotion/CashEmotionActions.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Tables/SimpleStringMgr.h"
 #include "UI/CashEmotion/UICashEmotionListWnd.h"
-#include "UI/CashEmotion/UICashEmotionPack.h"
-#include "UI/CashEmotion/UICashEmotionPackDerived.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include <fmt/core.h>
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
-#include "UI/Emotion/UIEmotionWnd.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowId.h"
 
 #include <algorithm>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
 
 // OFFSET: 0x00591CA0
 // FUNCTION: fn_02839

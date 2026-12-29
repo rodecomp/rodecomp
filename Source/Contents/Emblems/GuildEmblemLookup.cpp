@@ -1,8 +1,6 @@
 #include "Client/Application/Launcher.h"
 #include "Client/Mode/CGameMode.h"
-#include "UI/Window/UIWindow.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
 #include "Contents/Emblems/GuildEmblemReqBundle.h"
 #include "Contents/Guild/GuildMgr.h"
@@ -10,12 +8,9 @@
 #include "Resource/ResourceMgr.h"
 #include "Utility/Text/FormatString.h"
 
-#include <cstdio>
 #include <direct.h>
 #include <io.h>
-#include <list>
 #include <sstream>
-#include <sys/stat.h>
 #include <zlib.h>
 #include "UI/Window/WindowManagerWindows.h"
 

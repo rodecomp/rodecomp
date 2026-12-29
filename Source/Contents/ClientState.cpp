@@ -1,12 +1,9 @@
-#include "Client/Replay/Replay.h"
 #include "Contents/ClientState.h"
 #include "Contents/Jobs/JobId.h"
 #include "Resource/MSGSTRINGID.h"
 #include "UI/GameSettings/TalkType.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/ReplayChunkTag.h"
-#include "Contents/Actors/ActorEnums.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Contents/Configuration/ServiceOptions.h"
@@ -14,26 +11,14 @@
 #include "Client/Session/Session.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/EntryQueue/EntryQueueMgr.h"
-#include "Contents/Messenger/MessengerMember.h"
-#include "Contents/Skills/SkillInfo.h"
 #include "Network/Packets/PacketId.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Quest/RenewQuestMgr.h"
 #include "Contents/World/World.h"
 #include "UI/EntryQueue/UIEntryQueueWnd.h"
-#include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Items/UIEquipWnd.h"
 #include "Contents/Items/ItemType.h"
-
-#include <algorithm>
-#include <cstdint>
-#include <cstring>
-#include <list>
-#include <string>
-#include <vector>
 
 namespace {
 #pragma pack(push, 1)

@@ -1,8 +1,6 @@
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Actors/GameActor.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Effects/Core/RagEffectState.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Client/Mode/CGameMode.h"

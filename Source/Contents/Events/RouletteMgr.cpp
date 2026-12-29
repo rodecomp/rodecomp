@@ -1,16 +1,10 @@
 #include "Resource/Json/JsonCppLoader.h"
 #include "UI/Window/UIEnums.h"
 #include "Contents/Events/RouletteMgr.h"
-#include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
 #include "Render/Textures/TextureCache.h"
 #include "UI/Events/UIRoulletteWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 
-#include <cstring>
-#include <new>
-#include <utility>
-#include <windows.h>
 #include <timeapi.h>
 
 // GLOBAL: gl_24688

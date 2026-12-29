@@ -1,4 +1,3 @@
-#include "Client/Mode/ModeScreenshot.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Client/Application/Launcher.h"
@@ -6,16 +5,11 @@
 #include "Client/Session/Session.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/Renderer.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 
-#include <cstdio>
-#include <cstring>
 #include <direct.h>
 #include <io.h>
-#include <windows.h>
 
 // GLOBAL: gl_24743
 int g_screenshotIndex;

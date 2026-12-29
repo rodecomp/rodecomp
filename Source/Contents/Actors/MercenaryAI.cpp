@@ -1,41 +1,23 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "Contents/Actors/MercenaryAI.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Jobs/JobId.h"
 #include "Network/Packets/NoticeEnums.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Client/Session/SessionOptionId.h"
 #include "Contents/Actors/ActorStateFlags.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Pc.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "Contents/Skills/SkillInfo.h"
 #include "Contents/World/World.h"
-#include "File/File.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Chat/UINewChatWnd.h"
 
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 #include <lualib.h>
 }
-
-#include <cmath>
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <list>
-#include <string>
-#include <windows.h>
-#include <timeapi.h>
 
 namespace {
 

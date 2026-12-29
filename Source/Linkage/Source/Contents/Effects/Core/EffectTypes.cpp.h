@@ -1,9 +1,6 @@
 #pragma once
 
-#include "Contents/Effects/Core/EffectTypes.h"
 #include <unordered_map>
-
-#include "Linkage/Source/Contents/Effects/Core/IntHashVecGrowth.h"
 
 template <>
 // OFFSET: 0x00C40B20

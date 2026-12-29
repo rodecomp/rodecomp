@@ -1,9 +1,5 @@
 #include "Archive/PakRegistry.h"
-#include "File/ResourcePath.h"
 #include "Utility/Hash/GGHashMgr.h"
-
-#include <cstdint>
-#include <vector>
 
 // OFFSET: 0x004AA9F0
 // FUNCTION: fn_48379

@@ -1,26 +1,13 @@
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include <new>
 #include "Contents/Effects/Particles/SpriteParticle.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Actors/GameActor.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Camera/Camera.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/World/World.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Render/Renderer.h"
 #include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/Texture.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cstring>
 
 // INLINED
 static float ToRadians(const float& degrees) {

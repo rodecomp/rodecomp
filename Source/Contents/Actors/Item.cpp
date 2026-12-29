@@ -3,32 +3,18 @@
 #include "Contents/Actors/ActorPickNode.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/GameModeEnums.h"
-#include "Client/Input/InputCharset.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Items/ItemDescription.h"
 #include "Contents/Actors/ActorEntry.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemInfoMgr.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Items/ItemResources.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/World/World.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/World/TerrainResource.h"
-#include "Render/Renderer.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstdlib>
-#include <windows.h>
-#include <timeapi.h>
 
 // INLINED
 static float TerrainHeight(const CGameMode* mode, float x, float z) {

@@ -3,8 +3,6 @@
 #include "Utility/Text/GuidParse.h"
 #include "Utility/Text/StringUtil.h"
 
-#include <cstdio>
-
 // OFFSET: 0x00E26B10
 // FUNCTION: fn_23917
 void CSession::WriteOptionFloat(CFile& file, const char* key, float value) {

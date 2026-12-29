@@ -2,10 +2,7 @@
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Jobs/JobId.h"
 #include "Contents/Actors/Resources/EquipmentResourceMgr.h"
-#include "Resource/ResourceMgr.h"
 #include "Utility/Text/FormatString.h"
-
-#include <string>
 
 // GLOBAL: gl_24703
 CUIResourceMgr* g_equipmentResourceMgr;

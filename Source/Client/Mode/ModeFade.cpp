@@ -1,9 +1,7 @@
-#include "Client/Mode/ModeFade.h"
 #include "Client/Mode/CMode.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Render/Primitives/AlphaRectangle.h"
 #include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
 
 #include <timeapi.h>
 

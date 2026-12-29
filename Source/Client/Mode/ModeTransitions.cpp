@@ -3,7 +3,6 @@
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 
-#include <cstring>
 #include <shellapi.h>
 
 // OFFSET: 0x00AD67E0

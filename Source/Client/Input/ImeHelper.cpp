@@ -8,9 +8,6 @@
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdio>
-#include <cstring>
-#include <windows.h>
 
 typedef int(__cdecl* ImeHelperProc)(HWND window, const char* version);
 typedef ImeHelperProc(__stdcall* QueryImeHelperProc)(DWORD command, const char* version);

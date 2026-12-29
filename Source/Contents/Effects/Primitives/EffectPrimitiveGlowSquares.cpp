@@ -1,6 +1,4 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Utility/Math/AffineMatrix.h"
 
 // INLINED
 static vector3d Sum(const vector3d& left, const vector3d& right) {

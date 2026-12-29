@@ -1,14 +1,7 @@
 #include "Client/Session/Session.h"
 #include "Client/Mode/CMode.h"
-#include "Render/Renderer.h"
 #include "UI/Text/UITransBalloonText.h"
 #include "UI/Window/UIWindowMgr.h"
-
-#include <algorithm>
-#include <cstring>
-#include <string>
-#include <windows.h>
-#include <timeapi.h>
 
 // OFFSET: 0x00AD6510
 // FUNCTION: fn_17834

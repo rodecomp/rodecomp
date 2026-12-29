@@ -1,4 +1,3 @@
-#include "Client/Browser/WebBrowser.h"
 #include "Client/Browser/WebEventReceiver.h"
 #include "UI/Window/UIWindowMgr.h"
 
@@ -7,7 +6,6 @@
 
 #include <mshtml.h>
 #include <atlbase.h>
-#include <ocidl.h>
 
 // OFFSET: 0x00AB3710
 // FUNCTION: fn_17424

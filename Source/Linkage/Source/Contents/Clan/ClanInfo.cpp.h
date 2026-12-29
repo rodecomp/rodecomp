@@ -1,6 +1,5 @@
 #pragma once
 
-#include <list>
 #include "Contents/Clan/ClanInfo.h"
 
 template <>

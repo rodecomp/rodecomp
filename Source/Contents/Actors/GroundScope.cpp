@@ -6,19 +6,9 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Ground/GroundGeometry.h"
-#include "Contents/Skills/SkillInfo.h"
 #include "Contents/World/World.h"
-#include "Render/Primitives/RenderQueues.h"
-#include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
 #include "Render/Textures/TextureCache.h"
 #include "Utility/Math/AffineMatrix.h"
-
-#include <cmath>
-#include <cstdint>
-#include <windows.h>
-#include <mmsystem.h>
 
 // GLOBAL: gl_24678
 int g_updateTick;

@@ -1,44 +1,19 @@
-#include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Client/Mode/ModeMessage.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectPrimId.h"
 #include "Client/Application/ErrorDialog.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
-#include "Client/Session/Session.h"
-#include "Contents/Camera/Camera.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Actors/GroundScope.h"
 #include "Contents/World/World.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Skills/ClientSkills.h"
-#include "Contents/Effects/Core/RagEffectState.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Sound/SoundMgr.h"
-#include "Resource/World/TerrainResource.h"
-#include "Contents/Actors/RenderObjectState.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Render/Renderer.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
-#include "Render/Primitives/RenderPrimitive.h"
 
 #include <algorithm>
-#include <cmath>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <string>
-
-#include <timeapi.h>
 
 namespace {
   // INLINED

@@ -8,8 +8,6 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/World/World.h"
-#include "Render/Textures/Texture.h"
-#include "Utility/Math/AffineMatrix.h"
 
 // INLINED
 static void MatrixMult(vector3d& result, const vector3d& v, const float* m) {

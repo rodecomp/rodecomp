@@ -10,10 +10,6 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/World/World.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cmath>
-#include <string>
 
 // OFFSET: 0x006F5820
 // FUNCTION: fn_06837

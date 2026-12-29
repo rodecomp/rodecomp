@@ -1,30 +1,17 @@
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "UI/GameSettings/TalkType.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Ground/TerrainHeight.h"
-#include "Contents/Jobs/JobInheritance.h"
 #include "Contents/World/World.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Render/Primitives/RenderPrimitive.h"
-#include "Render/Projection/RendererViewport.h"
-#include "Render/Renderer.h"
 #include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/World/TerrainResource.h"
 #include "UI/Window/UIWindowMgr.h"
 
-#include <cstdlib>
-#include <cstring>
 #include <regex>
 
 // INLINED

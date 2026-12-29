@@ -1,9 +1,5 @@
 #include "Client/Application/GitRevisionOutput.h"
-#include "Render/DeviceContext/DCBitmap.h"
 #include "Render/Text/TextContext.h"
-
-#include <cstring>
-#include <new>
 
 // GLOBAL: gl_30462
 CGitRevisionOutput* g_gitRevisionOutput;

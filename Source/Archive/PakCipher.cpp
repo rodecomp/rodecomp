@@ -2,9 +2,6 @@
 
 #include "Archive/GPakUpdate.h"
 
-#include <algorithm>
-#include <cstring>
-
 namespace myGPack {
   namespace {
     // GLOBAL: gl_24709
