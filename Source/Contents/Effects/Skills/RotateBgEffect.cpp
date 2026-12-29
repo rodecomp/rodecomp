@@ -164,95 +164,10 @@ void CRotateBgEffect::UpdateRing(CParticle* particle) {
 }
 
 // INLINED
-static __forceinline void UpdateSegmentVerticesBody(CRotateBgEffect* effect, CParticle* particle) {
-  if (particle) {
-    const int index = particle->columnIndex;
-    const int span = particle->angleParameter;
-    const float rotation = particle->angle;
-    int angle = static_cast<int>(static_cast<int>(span / 21.0f) * index + rotation) % 360;
-    if (span == 360 && index == 20) {
-      angle = static_cast<int>(rotation);
-    }
 
-    const float cosine = g_cosTable[angle];
-    const float sine = g_sinTable[angle];
-    const int tilt = particle->phaseParameter;
-    const float tiltX = g_cosTable[tilt] * cosine;
-    const float tiltZ = g_cosTable[tilt] * sine;
-    const float tiltY = g_sinTable[tilt];
-    EffectPoint edge[2];
-    const float scale = particle->scale;
-    edge[0].x = scale * cosine;
-    edge[0].y = -particle->animationParameter;
-    edge[0].z = scale * sine;
-    edge[1].x = edge[0].x + tiltX;
-    edge[1].y = edge[0].y - tiltY;
-    edge[1].z = edge[0].z + tiltZ;
-    particle->vertices[3].x = scale * cosine;
-    particle->vertices[3].y = -particle->animationParameter;
-    particle->vertices[1].z = edge[0].z + tiltZ;
-    particle->vertices[1].x = edge[0].x + tiltX;
-    particle->vertices[1].y = edge[0].y - tiltY;
-    particle->vertices[3].z = scale * sine;
-    EffectPoint* previous = effect->previousPoints;
-    if (index != 0) {
-      particle->vertices[0].x = previous[1].x;
-      particle->vertices[0].y = previous[1].y;
-      particle->vertices[0].z = previous[1].z;
-      particle->vertices[2].x = previous[0].x;
-      particle->vertices[2].y = previous[0].y;
-      particle->vertices[2].z = previous[0].z;
-    }
-
-    previous[0].x = edge[0].x;
-    previous[0].y = edge[0].y;
-    previous[0].z = edge[0].z;
-    previous[1].x = edge[1].x;
-    previous[1].y = edge[1].y;
-    previous[1].z = edge[1].z;
-  }
-}
 
 // INLINED
-static __forceinline void UpdateSegmentBody(CRotateBgEffect* effect, CParticle* particle) {
-  if (particle) {
-    if (particle->columnIndex == 0) {
-      effect->segmentAngle = static_cast<int>(particle->angle);
-      effect->segmentSpan = particle->angleParameter;
-      effect->segmentAlpha = particle->alpha;
-      effect->segmentScale = particle->scale;
-      effect->segmentReady = 1;
-    } else if (!effect->segmentReady) {
-      return;
-    }
 
-    effect->segmentAngle += 5;
-    particle->angle = static_cast<float>(effect->segmentAngle % 360);
-    effect->segmentSpan += 3;
-    if (effect->segmentSpan > 180) {
-      effect->segmentSpan = 180;
-    }
-
-    particle->angleParameter = effect->segmentSpan;
-    if (particle->elapsedFrames <= 12) {
-      ++effect->segmentAlpha;
-      particle->alpha = effect->segmentAlpha;
-    } else {
-      effect->segmentScale += 0.1f;
-      particle->scale = effect->segmentScale;
-      if (particle->elapsedFrames > 50) {
-        --effect->segmentAlpha;
-        if (effect->segmentAlpha < 0) {
-          effect->segmentAlpha = 0;
-        }
-
-        particle->alpha = effect->segmentAlpha;
-      }
-    }
-
-    UpdateSegmentVerticesBody(effect, particle);
-  }
-}
 
 // OFFSET: 0x00B73690
 // FUNCTION: fn_46068
@@ -356,7 +271,93 @@ void CRotateBgEffect::OnProcess() {
   for (auto it = this->segmentParticles.begin(); it != this->segmentParticles.end(); ++it) {
     CParticle* particle = *it;
     particle->position = this->positionVector;
-    UpdateSegmentBody(this, particle);
+    for (;;) {
+      CRotateBgEffect* effect = this;
+      if (particle) {
+      if (particle->columnIndex == 0) {
+        effect->segmentAngle = static_cast<int>(particle->angle);
+        effect->segmentSpan = particle->angleParameter;
+        effect->segmentAlpha = particle->alpha;
+        effect->segmentScale = particle->scale;
+        effect->segmentReady = 1;
+      } else if (!effect->segmentReady) {
+        break;
+      }
+
+      effect->segmentAngle += 5;
+      particle->angle = static_cast<float>(effect->segmentAngle % 360);
+      effect->segmentSpan += 3;
+      if (effect->segmentSpan > 180) {
+        effect->segmentSpan = 180;
+      }
+
+      particle->angleParameter = effect->segmentSpan;
+      if (particle->elapsedFrames <= 12) {
+        ++effect->segmentAlpha;
+        particle->alpha = effect->segmentAlpha;
+      } else {
+        effect->segmentScale += 0.1f;
+        particle->scale = effect->segmentScale;
+        if (particle->elapsedFrames > 50) {
+          --effect->segmentAlpha;
+          if (effect->segmentAlpha < 0) {
+            effect->segmentAlpha = 0;
+          }
+
+          particle->alpha = effect->segmentAlpha;
+        }
+      }
+
+
+    if (particle) {
+      const int index = particle->columnIndex;
+      const int span = particle->angleParameter;
+      const float rotation = particle->angle;
+      int angle = static_cast<int>(static_cast<int>(span / 21.0f) * index + rotation) % 360;
+      if (span == 360 && index == 20) {
+        angle = static_cast<int>(rotation);
+      }
+
+      const float cosine = g_cosTable[angle];
+      const float sine = g_sinTable[angle];
+      const int tilt = particle->phaseParameter;
+      const float tiltX = g_cosTable[tilt] * cosine;
+      const float tiltZ = g_cosTable[tilt] * sine;
+      const float tiltY = g_sinTable[tilt];
+      EffectPoint edge[2];
+      const float scale = particle->scale;
+      edge[0].x = scale * cosine;
+      edge[0].y = -particle->animationParameter;
+      edge[0].z = scale * sine;
+      edge[1].x = edge[0].x + tiltX;
+      edge[1].y = edge[0].y - tiltY;
+      edge[1].z = edge[0].z + tiltZ;
+      particle->vertices[3].x = scale * cosine;
+      particle->vertices[3].y = -particle->animationParameter;
+      particle->vertices[1].z = edge[0].z + tiltZ;
+      particle->vertices[1].x = edge[0].x + tiltX;
+      particle->vertices[1].y = edge[0].y - tiltY;
+      particle->vertices[3].z = scale * sine;
+      EffectPoint* previous = effect->previousPoints;
+      if (index != 0) {
+        particle->vertices[0].x = previous[1].x;
+        particle->vertices[0].y = previous[1].y;
+        particle->vertices[0].z = previous[1].z;
+        particle->vertices[2].x = previous[0].x;
+        particle->vertices[2].y = previous[0].y;
+        particle->vertices[2].z = previous[0].z;
+      }
+
+      previous[0].x = edge[0].x;
+      previous[0].y = edge[0].y;
+      previous[0].z = edge[0].z;
+      previous[1].x = edge[1].x;
+      previous[1].y = edge[1].y;
+      previous[1].z = edge[1].z;
+      }
+      }
+      break;
+    }
 
     ++particle->elapsedFrames;
   }
