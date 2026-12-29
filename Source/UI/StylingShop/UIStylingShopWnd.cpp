@@ -610,7 +610,8 @@ void UIStylingShopWnd::RefreshFavoriteButton() {
       UIMyStyleWnd* myStyle = static_cast<UIMyStyleWnd*>(it->second);
       UIDisplayCharacter* display = visibleTab->m_display;
       const bool favorite = myStyle->IsSavedStyle(display);
-      visibleTab->UpdateFavoriteButton(favorite);
+      void (UIStylingshopTabParentWnd::*updateFn)(const bool&) = &UIStylingshopTabParentWnd::UpdateFavoriteButton;
+      (visibleTab->*updateFn)(favorite);
     }
   }
 }
@@ -674,7 +675,7 @@ void UIDisplayCharacter::UpdateFavoriteButton(const bool& favorite) {
 
 // OFFSET: 0x00824900
 // FUNCTION: fn_10316
-__declspec(noinline) void UIStylingshopTabParentWnd::UpdateFavoriteButton(const bool& favorite) {
+void UIStylingshopTabParentWnd::UpdateFavoriteButton(const bool& favorite) {
   UIDisplayCharacter* display = this->m_display;
   if (!display) {
     return;
