@@ -9179,7 +9179,7 @@ void CGameMode::ReceivePartyMemberInfo(const unsigned char* data) {
     if (currentMap.size() > 4) {
       currentMap.resize(currentMap.size() - 3);
     }
-    if (memberMap != currentMap) {
+    if (!std::_Traits_equal<std::char_traits<char>>(memberMap.data(), memberMap.size(), currentMap.data(), currentMap.size())) {
       this->SendMsg(MM_DELETEPARTYPOS, packet->accountId, 0, 0, 0);
     }
   }
@@ -18194,7 +18194,7 @@ void CGameMode::UpdatePartyMemberInfo(
     if (currentMap.size() > 4) {
       currentMap.resize(currentMap.size() - 3);
     }
-    if (memberMap != currentMap) {
+    if (!std::_Traits_equal<std::char_traits<char>>(memberMap.data(), memberMap.size(), currentMap.data(), currentMap.size())) {
       this->SendMsg(MM_DELETEPARTYPOS, accountId, 0, 0, 0);
       this->SetActorGroupMemberVisible(accountId, 0);
     } else {

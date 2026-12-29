@@ -238,7 +238,7 @@ std::list<BroadcastBalloonLine>::_Nodeptr std::list<BroadcastBalloonLine>::_Empl
 }
 extern template void std::vector<ActiveSkillEffect>::push_back(const ActiveSkillEffect&);
 template void std::list<BarterMarketItem>::push_back(const BarterMarketItem&);
-template __forceinline bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
+template bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
 template <>
 // OFFSET: 0x00D52A00
 // FUNCTION: fn_21899
