@@ -57,7 +57,7 @@ constexpr void std::vector<UIButton*>::push_back(const value_type& _Val) {
   emplace_back(_Val);
 }
 
-template __forceinline UIButton** std::allocator<UIButton*>::allocate(const std::size_t);
+template UIButton** std::allocator<UIButton*>::allocate(const std::size_t);
 template void std::vector<UIButton*>::_Change_array(UIButton** const, const std::size_t, const std::size_t);
 
 
@@ -79,7 +79,7 @@ constexpr auto std::vector<UIButton *,std::allocator<UIButton *> >::_Emplace_rea
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Newvec = static_cast<UIButton**>(std::_Allocate<std::_New_alignof<UIButton*>>(std::_Get_size_of_n<sizeof(UIButton*)>(_Newcapacity))); // INLINED
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
 
