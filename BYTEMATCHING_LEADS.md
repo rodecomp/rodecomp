@@ -12,15 +12,14 @@ what you tried and the measured result, so nobody repeats it.
 On 2026-12-27 `td improvable` listed no function that still differs, apart from 40 marked
 `// VIRTUALIZED:`, which only maintainers change. There is no open function lead.
 
-One maintainer item is open:
+No maintainer item is open. Three earlier ones are closed:
 
-| item | what is needed |
-|---|---|
-| Unneeded and repeated `#include` lines in sources, headers and linkage preludes | A cleanup batch. An include can change inlining (section 2.7), so compare every affected unit and link the full build. |
-
-Two earlier items are closed. All 44 annotated functions of Lua `lcode.c` were exact on 2026-12-27.
-The server now returns batches that define a function twice (LNK2005) or remove the last definition
-of one still in use (LNK2019).
+- All 44 annotated functions of Lua `lcode.c` were exact on 2026-12-27.
+- The server now returns batches that define a function twice (LNK2005) or remove the last definition
+  of one still in use (LNK2019).
+- Unneeded `#include` lines were removed from headers (`3fab4a6f4`), then from sources and linkage
+  preludes (`2430bb3f7` to `f46870f81`). Some remaining includes look unused but change the generated
+  code (section 2.7): before removing one, compare every affected unit and link the full build.
 
 ## 2. Dead ends
 
