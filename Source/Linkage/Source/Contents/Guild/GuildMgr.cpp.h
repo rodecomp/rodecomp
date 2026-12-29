@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Contents/Guild/GuildMgr.h"
-#include <utility>
 
 template <>
 template <>

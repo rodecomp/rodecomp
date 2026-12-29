@@ -7,9 +7,6 @@
 #include "Resource/Audio/WaveResource.h"
 #include "Utility/Math/AffineMatrix.h"
 
-#include <cstdlib>
-#include <cstring>
-#include <new>
 #include <process.h>
 
 extern "C" __declspec(dllimport) unsigned int __stdcall AIL_stream_status(void* stream);

@@ -1,12 +1,8 @@
 #include "Contents/Items/NeoPackageItemMgr.h"
-#include "Contents/Items/ItemInfoMgr.h"
 #include "Contents/Items/SelectPackageItemMgr.h"
 #include "Script/LuaInstance.h"
 extern "C" {
-#include <lua.h>
 }
-#include <cstdlib>
-#include <windows.h>
 
 // GLOBAL: gl_24960
 template <>

@@ -1,7 +1,5 @@
 #include "Contents/Movement/TerrainPathSearch.h"
 
-#include <algorithm>
-#include <cstdlib>
 namespace {
   enum PathNodeState : int {
     PATH_NODE_UNVISITED = 0,

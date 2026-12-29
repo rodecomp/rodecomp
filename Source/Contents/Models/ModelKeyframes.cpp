@@ -1,8 +1,4 @@
 #include "Contents/Models/ModelAnimation.h"
-#include "Resource/Models/ModelResource.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <vector>
 
 struct ModelVectorKey {
   // INLINED

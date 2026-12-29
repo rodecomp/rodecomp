@@ -4,17 +4,7 @@
 template <>
 constexpr std::vector<std::string>* std::allocator<std::vector<std::string>>::allocate(const std::size_t _Count);
 
-#include <string>
-#include <vector>
-
 extern template void std::vector<std::string>::_Tidy() noexcept;
-#include "Contents/Guild/GuildTip.h"
-#include "Client/Input/InputCharset.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "File/File.h"
-#include "File/ResourcePath.h"
-#include <cstdio>
 
 template <>
 template <>

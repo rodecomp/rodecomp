@@ -1,41 +1,6 @@
 #pragma once
 
-#include "Contents/Skills/ClientSkills.h"
-#include "Contents/Actors/GameActor.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Application/ErrorDialog.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/RenderObject.h"
-#include "Contents/CashEmotion/CashEmotionMgr.h"
-#include "Contents/ClientState.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Jobs/JobId.h"
-#include "Contents/Jobs/JobInheritance.h"
-#include "Contents/Map/MapPropertyMgr.h"
-#include "Contents/World/World.h"
-#include "File/File.h"
-#include "Network/TextEncoding.h"
-#include "Script/LuaScript.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "Utility/Text/Tokenizer.h"
-#include "Contents/Messenger/ClientMessenger.h"
-#include "Contents/Messenger/EquipmentPropertiesMgr.h"
-#include "UI/Rodex/UIRodexComposeWnd.h"
-#include "UI/Shortcuts/UIShortCutWnd.h"
-#include "UI/Skill/UINewSkillListWnd.h"
-#include "UI/Skill/UISkillListWnd.h"
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
-#include "Contents/Items/ItemId.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Skills/SkillId.h"
-#include <vector>
 
 template class std::map<std::int64_t, std::int64_t>;
 

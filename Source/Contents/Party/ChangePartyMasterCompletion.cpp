@@ -1,12 +1,9 @@
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Contents/Party/AdventurerAgencyMgr.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Utility/Async/AsyncDiagnostic.h"
 
 #include <json/reader.h>
-#include <json/value.h>
 
 // OFFSET: 0x005CB520
 // FUNCTION: fn_03658

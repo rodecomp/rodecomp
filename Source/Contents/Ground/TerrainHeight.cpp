@@ -1,7 +1,6 @@
 #include "Resource/World/TerrainResource.h"
 
 #include "Client/Application/ErrorDialog.h"
-#include "Contents/Map/MapSkyMgr.h"
 
 // OFFSET: 0x00748C80
 // FUNCTION: fn_07836

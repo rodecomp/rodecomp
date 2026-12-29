@@ -2,13 +2,10 @@
 #include "Script/NLuaState.h"
 #include "Utility/Text/FormatString.h"
 
-#include <new>
-
 #include <Windows.h>
 
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 #include <lualib.h>
 }
 

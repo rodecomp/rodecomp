@@ -9,38 +9,6 @@ using ClawRingNode = std::_List_node<std::pair<const int, std::vector<ScreenPoin
 extern template void ClawRingNode::_Free_non_head<std::allocator<ClawRingNode>>(std::allocator<ClawRingNode>&, ClawRingNode*) noexcept;
 extern template void std::vector<ScreenPoint>::_Tidy() noexcept;
 
-#include "Client/Mode/CGameMode.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Actors/ActorEnums.h"
-#include "Resource/MSGSTRINGID.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/GameActor.h"
-#include "Contents/Camera/Camera.h"
-#include "Contents/Effects/EffectResourceSwitcher.h"
-#include "Contents/Effects/Skills/BezierArcThrowEffect.h"
-#include "Contents/Effects/Particles/EZ2STREffectEx.h"
-#include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Core/EffectActor.h"
-#include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Effects/Skills/WhirlwindEffect.h"
-#include "Contents/Skills/SkillId.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/Skills/SkillInfo.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Math/Vector3d.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include <algorithm>
-#include <array>
-#include <chrono>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <string>
-#include <windows.h>
-
 template <>
 // OFFSET: 0x005B6D60
 // FUNCTION: fn_03407

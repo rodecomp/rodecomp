@@ -12,29 +12,8 @@ constexpr std::vector<RuneData*>::~vector() noexcept {
 }
 
 #include "Contents/RuneSystem/RuneSystem.h"
-#include "Client/Application/ApplicationWindow.h"
-#include "Client/Session/Session.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Messenger/EquipmentPropertiesMgr.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Script/LuaFileOperations.h"
-#include "Script/LuaScript.h"
-#include "Script/NLuaState.h"
-#include "Utility/Text/FormatString.h"
 extern "C" {
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
 }
-#include <algorithm>
-#include <format>
-#include <new>
-#include <string>
-#include <windows.h>
-
-#include <vector>
 
 template <>
 // OFFSET: 0x007690F0
@@ -495,27 +474,6 @@ constexpr void std::vector<int,std::allocator<int> >::_Resize_reallocate<int>(co
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
-
-#include "Contents/RuneSystem/RuneSystem.h"
-#include "Client/Application/ApplicationWindow.h"
-#include "Client/Session/Session.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Messenger/EquipmentPropertiesMgr.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Script/LuaFileOperations.h"
-#include "Script/LuaScript.h"
-#include "Script/NLuaState.h"
-#include "Utility/Text/FormatString.h"
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
-#include <algorithm>
-#include <format>
-#include <new>
-#include <string>
-#include <windows.h>
 
 template <>
 template <>

@@ -1,7 +1,6 @@
 #include "Contents/Models/ModelActor.h"
 #include "Utility/Math/RayTriangle.h"
 
-#include <cmath>
 // OFFSET: 0x00553850
 // FUNCTION: fn_02019
 int Intersects(const segment3d& ray, const OrientedBounds& bounds) {

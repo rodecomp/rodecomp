@@ -1,10 +1,6 @@
 #include "Contents/Tables/TableMng.h"
 
 #include <windows.h>
-#include <cstdio>
-#include <cstring>
-#include <utility>
-#include <vector>
 
 #include "BasicExcel.hpp"
 

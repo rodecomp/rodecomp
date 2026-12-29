@@ -4,12 +4,7 @@
 #include "UI/Window/UIWindowMgr.h"
 
 #include <atlconv.h>
-#include <atlexcept.h>
-#include <cctype>
-#include <cstring>
-#include <malloc.h>
 #include <mbstring.h>
-#include <windows.h>
 
 // GLOBAL: gl_24641
 ForbiddenWords g_forbiddenWords;

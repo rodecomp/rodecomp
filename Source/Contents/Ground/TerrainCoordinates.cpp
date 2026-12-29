@@ -1,9 +1,5 @@
 #include "Client/Mode/CGameMode.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/World/World.h"
-#include "Resource/World/TerrainResource.h"
-
-#include <cmath>
 
 // OFFSET: 0x00748FD0
 // FUNCTION: fn_45837

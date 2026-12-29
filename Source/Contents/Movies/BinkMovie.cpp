@@ -4,8 +4,6 @@
 #include "Render/DeviceContext/DCSurface.h"
 #include "Render/Textures/Texture.h"
 
-#include <new>
-
 // OFFSET: 0x007AF6D0
 // FUNCTION: fn_09154
 BinkMovie::BinkMovie() : m_handle(nullptr), m_state(BINK_MOVIE_IDLE), m_loop(0), m_file(nullptr) {

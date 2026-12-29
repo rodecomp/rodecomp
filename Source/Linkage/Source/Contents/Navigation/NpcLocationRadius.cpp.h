@@ -1,9 +1,6 @@
 #pragma once
 
 #include "Client/Session/Session.h"
-#include "Contents/Jobs/JobId.h"
-#include "Script/LuaScript.h"
-#include <map>
 
 template <>
 template <>

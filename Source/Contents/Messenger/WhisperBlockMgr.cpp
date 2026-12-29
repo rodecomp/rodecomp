@@ -1,9 +1,4 @@
 #include "Contents/Messenger/WhisperBlockMgr.h"
-#include "Contents/Sprites/SpriteLayerDrawing.h"
-#include "Network/TextEncoding.h"
-
-#include <map>
-#include <new>
 
 // STATIC: 0x01389940
 // GLOBAL: gl_24357

@@ -1,11 +1,8 @@
 #include "Contents/Ground/GroundGeometry.h"
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
-#include "Resource/World/GroundResource.h"
 
 #include "Utility/Math/AffineMatrix.h"
-
-#include <algorithm>
 
 namespace {
   struct GroundVector {

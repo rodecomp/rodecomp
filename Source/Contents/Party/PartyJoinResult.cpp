@@ -8,8 +8,6 @@
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstddef>
-#include <cstdint>
 
 #pragma pack(push, 1)
 struct PACKET_ZC_PARTY_JOIN_REQ_ACK_FROM_MASTER {

@@ -1,16 +1,11 @@
 #include "Client/Session/Session.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Script/LuaScript.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
 #include "Contents/UserData/AccountUserData.h"
 #include "Contents/Async/AsyncWorkMgr.h"
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
-#include "Contents/Hotkeys/UserHotkeyScript.h"
 #include "Contents/Hotkeys/HotkeyInfo.h"
 #include "Contents/Messenger/WhisperBlockMgr.h"
 #include "Network/TextEncoding.h"
-#include "Utility/Async/AsyncDiagnostic.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
@@ -18,8 +13,6 @@
 #include <json/reader.h>
 #include <json/writer.h>
 #include <algorithm>
-#include <cstddef>
-#include <new>
 
 namespace {
   enum AccountDataLoadType : int {

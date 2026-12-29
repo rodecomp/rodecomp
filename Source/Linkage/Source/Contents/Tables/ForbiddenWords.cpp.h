@@ -1,16 +1,8 @@
 #pragma once
 
 #include "Contents/Tables/ForbiddenWords.h"
-#include "File/CommonObject.h"
-#include "Network/TextEncoding.h"
 #include <algorithm>
-#include <atlconv.h>
 #include <atlexcept.h>
-#include <cctype>
-#include <cstring>
-#include <malloc.h>
-#include <mbstring.h>
-#include <windows.h>
 
 template <>
 // OFFSET: 0x00AE5E50

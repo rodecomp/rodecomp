@@ -1,18 +1,9 @@
-#include "Contents/Skills/PlayerSkillBundle.h"
-#include "Contents/Skills/ClientSkills.h"
 #include "UI/Skill/UISkillListWnd.h"
-#include "UI/Skill/UINewSkillListWnd.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
-#include "Contents/Effects/Core/EffectTypes.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Contents/Skills/SkillId.h"
 #include "Client/Session/Session.h"
-#include "UI/Window/UIWindow.h"
 #include "UI/Window/WindowManagerWindows.h"
-#include "UI/Window/UIWindowMgr.h"
-
-#include <algorithm>
 
 bool IsIndexedSkill(int id);
 

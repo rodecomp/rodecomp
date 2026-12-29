@@ -1,10 +1,6 @@
 #include "File/CommonObject.h"
 #include "Client/Input/InputCharset.h"
 #include "File/File.h"
-#include <cstdlib>
-#include <cstring>
-#include <memory>
-#include <new>
 
 // OFFSET: 0x005B7C30
 // FUNCTION: fn_51917

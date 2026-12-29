@@ -5,27 +5,12 @@ template <>
 template <>
 inline auto std::_Tree<std::_Tmap_traits<int,ModelTextureTransform,std::less<int>,std::allocator<std::pair<int const ,ModelTextureTransform> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
 
-#include <map>
-#include "Contents/Models/ModelNode.h"
-#include <cstring>
-#include <memory>
-#include <vector>
 #include "Contents/Models/ModelActor.h"
-#include "Contents/Models/ModelRendering.h"
-#include "Render/Primitives/RenderCommandPool.h"
-#include "Render/Primitives/RenderQueues.h"
-#include "Render/Primitives/RenderVertexPool.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Resource/World/WorldResource.h"
 #include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
-#include "Render/Drawing/SpriteGeometry.h"
 #include "Client/Mode/ModeMgr.h"
-#include <algorithm>
-#include <bit>
 
 // OFFSET: 0x00AB60B0
 // FUNCTION: fn_17467

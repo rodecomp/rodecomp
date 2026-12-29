@@ -1,4 +1,3 @@
-#include <algorithm>
 #include "Resource/World/TerrainResource.h"
 #include "Utility/Math/RayTriangle.h"
 

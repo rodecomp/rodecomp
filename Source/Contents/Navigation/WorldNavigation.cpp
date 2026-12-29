@@ -1,18 +1,11 @@
-#include "Client/Mode/ModeMgr.h"
 #include "Client/Mode/CGameMode.h"
 #include "Contents/Actors/Pc.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include "Contents/Movement/TerrainPathSearch.h"
-#include "Contents/World/World.h"
-
-#include <windows.h>
-#include <mmsystem.h>
 
 // OFFSET: 0x00CCFBD0
 // FUNCTION: fn_51199

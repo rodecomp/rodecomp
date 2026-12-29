@@ -1,33 +1,7 @@
 #pragma once
 
-#include <map>
-
 #include "Contents/Sprites/SpriteLayerDrawing.h"
-#include "Contents/Actors/AccessoryId.h"
-#include "UI/GameSettings/TalkType.h"
-#include "Contents/Actors/ActorEnums.h"
-#include "Contents/Jobs/JobId.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/ActorStateFlags.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Jobs/JobInheritance.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "Contents/Sprites/SpriteLayerOrder.h"
-#include "Contents/Sprites/SpriteRidingOffset.h"
-#include "Contents/Sprites/SpriteRidingPolicy.h"
-#include "Render/Renderer.h"
-#include "Render/Drawing/SpriteGeometry.h"
-#include "Resource/Sprites/ImfResource.h"
-#include "Resource/Bitmap/PaletteResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/Sprites/SpriteResource.h"
-#include "Script/LuaScript.h"
-#include "Utility/Text/FormatString.h"
-#include <cstring>
-#include <tuple>
 
 template <>
 // OFFSET: 0x00642160
@@ -227,15 +201,6 @@ inline auto std::map<int, int, std::less<int>, std::allocator<std::pair<int cons
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 struct SpriteLayerResources;
-
-#include "UI/Login/FuncDrawWNDChar.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/SpritePixels.h"
-#include "Render/Textures/Texture.h"
-#include "UI/Window/UIWindow.h"
 
 using CharacterResourceMap = std::map<int, SpriteLayerResources>;
 template std::_Tree_temp_node<CharacterResourceMap::_Mybase::_Alnode>::_Tree_temp_node(

@@ -4,14 +4,10 @@
 #include "Contents/Actors/GameActor.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/EffectResourceSwitcher.h"
-#include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Particles/EZ2STREffectEx.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Skills/SkillInfo.h"
-#include "Utility/Math/Vector3d.h"
 
 #include "Resource/MSGSTRINGID.h"
 class CSkillAction_TR_ROSEBLOSSOM : public CSkillAction {

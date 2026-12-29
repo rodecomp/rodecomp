@@ -1,5 +1,3 @@
-#include "Contents/Sound/MilesShutdown.h"
-
 #include <cstdlib>
 
 extern "C" void __stdcall AIL_shutdown();

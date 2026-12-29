@@ -1,15 +1,11 @@
 #include "Contents/Actors/GameActor.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Client/Mode/GameModeEnums.h"
 #include "Contents/Effects/EffectResourceSwitcher.h"
-#include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Skills/TalismanMarkEffect.h"
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Skills/SkillInfo.h"
-#include "Utility/Math/Vector3d.h"
 
 class CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS : public CSkillAction {
 public:

@@ -6,27 +6,9 @@ std::_Tree<std::_Tmap_traits<int, unsigned long, std::less<int>, std::allocator<
 
 #include "Contents/Items/EnchantMgr.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Network/Packets/PacketId.h"
 #include "Client/Session/Session.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Items/ItemDBToIDMgr.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "UI/Enchant/EnchantUI.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <new>
-
-#include <map>
-#include <jsoncons/json.hpp>
-#include "Contents/Items/ItemId.h"
-#include <vector>
 
 template <>
 template <>
@@ -309,27 +291,6 @@ constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Clear_a
 
   _Buy_raw(_Newcapacity);
 }
-
-#include "Contents/Items/EnchantMgr.h"
-#include <jsoncons/json.hpp>
-#include "Contents/Items/ItemId.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Network/Packets/PacketId.h"
-#include "Client/Session/Session.h"
-#include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Items/ItemDBToIDMgr.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "UI/Enchant/EnchantUI.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <new>
 
 template CEnchantMgr* Singleton<CEnchantMgr>::GetInstance();
 template void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);

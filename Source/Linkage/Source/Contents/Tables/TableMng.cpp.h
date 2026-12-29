@@ -1,11 +1,6 @@
 #pragma once
 
 #include "Contents/Tables/TableMng.h"
-#include <windows.h>
-#include <cstdio>
-#include <cstring>
-#include <utility>
-#include <vector>
 #include "BasicExcel.hpp"
 
 template <>
@@ -83,7 +78,6 @@ inline std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsi
   _Mybase::operator++();
   return *this;
 }
-#include <map>
 
 // OFFSET: 0x00CA4AE0
 // FUNCTION: fn_20939

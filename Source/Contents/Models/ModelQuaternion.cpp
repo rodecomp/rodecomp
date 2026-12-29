@@ -1,8 +1,5 @@
 #include "Contents/Models/ModelAnimation.h"
 
-#include <bit>
-#include <cmath>
-
 // OFFSET: 0x00554CD0
 // FUNCTION: fn_02030
 // OFFSET: 0x00554B90

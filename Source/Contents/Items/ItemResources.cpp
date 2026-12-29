@@ -1,10 +1,6 @@
 #include "Client/Session/Session.h"
 #include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemResources.h"
 #include "Resource/ResourceMgr.h"
-
-#include <cstdlib>
-#include <string>
 
 // INLINED
 static const char* ItemResourceName(const char* id, int identified) {

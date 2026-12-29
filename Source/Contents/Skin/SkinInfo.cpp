@@ -1,8 +1,6 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "Resource/ResourceMgr.h"
 
-#include <cstdio>
-#include <cstring>
 #include <direct.h>
 #include <io.h>
 #include <process.h>

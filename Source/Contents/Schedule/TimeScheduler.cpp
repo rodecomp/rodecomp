@@ -1,8 +1,6 @@
 #include "Contents/Schedule/TimeScheduler.h"
 #include "Contents/Events/ShowRankingScheduler.h"
 
-#include <new>
-
 extern "C" long long _Xtime_get_ticks();
 
 // GLOBAL: gl_24852

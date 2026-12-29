@@ -5,8 +5,6 @@
 #include "File/File.h"
 #include "File/ResourcePath.h"
 
-#include <cstdio>
-
 // OFFSET: 0x00AE54B0
 // FUNCTION: fn_18052
 std::vector<StringList> CGuildTip::GetTipList() {

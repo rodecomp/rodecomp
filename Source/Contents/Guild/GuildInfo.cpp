@@ -2,16 +2,12 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Session/Session.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/World/World.h"
-#include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-
-#include <cstring>
 
 template <>
 // OFFSET: 0x00AE3B40

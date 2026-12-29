@@ -1,26 +1,18 @@
 #include "Client/Mode/CGameMode.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/EffectResourceSwitcher.h"
-#include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Effects/Particles/EZ2STREffectEx.h"
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Skills/SkillInfo.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
-#include "Utility/Math/Vector3d.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstdlib>
 #include <format>
-#include <string>
 
 class CSkillAction_IG_GUARDIAN_SHIELD : public CSkillAction {
 public:

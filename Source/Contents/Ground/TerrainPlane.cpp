@@ -1,8 +1,5 @@
 #include "Resource/World/TerrainResource.h"
 
-#include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Contents/Map/MapSkyMgr.h"
-
 // OFFSET: 0x00749040
 // FUNCTION: fn_07840
 float C3dAttr::PlaneHeight(float x, float z) const {

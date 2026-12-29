@@ -1,15 +1,9 @@
 #include "Contents/Actors/GameActor.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/EffectResourceSwitcher.h"
-#include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Skills/SkillInfo.h"
-#include "Utility/Math/Vector3d.h"
-
-#include <algorithm>
-#include <cstdlib>
 
 class CSkillObjectAction_SKE_STAR_CANNON : public CSkillObjectAction {
 public:

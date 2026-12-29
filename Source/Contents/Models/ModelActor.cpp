@@ -1,6 +1,5 @@
 #include "Contents/Models/ModelActor.h"
 
-#include <cstring>
 #include <windows.h>
 
 namespace {

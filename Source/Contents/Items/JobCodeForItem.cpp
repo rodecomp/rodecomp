@@ -1,7 +1,4 @@
 #include "Contents/Items/JobCodeForItem.h"
-#include "Contents/Jobs/JobId.h"
-
-#include <new>
 
 // OFFSET: 0x006C7720
 // FUNCTION: fn_06421

@@ -1,7 +1,6 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "File/DirectoryRemoval.h"
 
-#include <cstdio>
 #include <io.h>
 #include "Client/Application/Launcher.h"
 

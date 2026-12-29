@@ -2,20 +2,9 @@
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/Pc.h"
-#include "Contents/Ground/GroundGeometry.h"
 #include "Contents/World/World.h"
-#include "Render/Primitives/RenderQueues.h"
-#include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cmath>
-#include <cstdint>
-#include <cstring>
 
 // OFFSET: 0x00E4B930
 // FUNCTION: fn_24275

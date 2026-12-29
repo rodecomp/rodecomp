@@ -1,5 +1,4 @@
 #include "Contents/Movement/TerrainPathSearch.h"
-#include "Resource/World/TerrainResource.h"
 
 // OFFSET: 0x00AD85A0
 // FUNCTION: fn_17865

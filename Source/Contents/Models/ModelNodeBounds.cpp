@@ -1,7 +1,5 @@
 #include "Contents/Models/ModelNode.h"
 
-#include <cstring>
-
 // OFFSET: 0x00ABB300
 // FUNCTION: fn_17514
 void C3dNode::AccumulateBounds(float* bounds, const matrix& parent) {

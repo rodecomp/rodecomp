@@ -1,4 +1,3 @@
-#include "Contents/Models/ModelAnimation.h"
 #include "Contents/Models/ModelNode.h"
 #include "File/File.h"
 

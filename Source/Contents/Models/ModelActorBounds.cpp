@@ -1,10 +1,4 @@
 #include "Contents/Models/ModelActor.h"
-#include "Contents/Models/ModelAnimation.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <array>
-#include <cmath>
-#include <cstring>
 
 namespace {
   // INLINED

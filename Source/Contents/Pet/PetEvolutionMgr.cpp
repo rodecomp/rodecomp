@@ -5,17 +5,11 @@
 
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 #include <lualib.h>
 }
 
 #include <algorithm>
-#include <new>
 #include <sstream>
-#include <string>
-#include <utility>
-#include <vector>
-#include <windows.h>
 
 // GLOBAL: gl_24877
 CPetEvolutionMgr* g_petEvolutionMgr;

@@ -1,15 +1,6 @@
 #pragma once
 
-#include <map>
-
 #include "Contents/Items/NeoPackageItemMgr.h"
-#include "Contents/Items/ItemInfoMgr.h"
-#include "Contents/Items/SelectPackageItemMgr.h"
-#include "Script/LuaInstance.h"
-#include <cstdlib>
-#include <windows.h>
-
-#include <memory>
 
 template <>
 // OFFSET: 0x006D1800

@@ -1,11 +1,5 @@
 #include "Client/Session/Session.h"
 #include "Contents/Jobs/JobId.h"
-#include "Contents/Jobs/JobInheritance.h"
-
-#include <algorithm>
-#include <cstdlib>
-#include <string>
-#include <vector>
 
 // OFFSET: 0x00DDE3D0
 // FUNCTION: fn_23395

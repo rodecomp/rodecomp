@@ -10,8 +10,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/World/WorldResource.h"
 
-#include <string>
-
 // GLOBAL: gl_25108
 SoundConfiguration g_soundConfiguration;
 

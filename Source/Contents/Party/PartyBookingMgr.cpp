@@ -1,20 +1,14 @@
-#include "UI/Window/WindowId.h"
 #include "Contents/Jobs/JobId.h"
 #include "UI/Window/UIEnums.h"
-#include "Contents/Party/PartyBookingMgr.h"
 
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Script/LuaScript.h"
 #include "UI/Party/UISeekPartyListWnd.h"
-#include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Chat/UINewChatWnd.h"
-#include <cstdio>
-#include <cstring>
-#include <ctime>
 
 template <>
 // OFFSET: 0x00912770

@@ -1,36 +1,7 @@
 #pragma once
 
-#include <list>
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/ModeMessage.h"
-#include "Client/Application/ApplicationMessages.h"
 #include "Contents/Models/ModelActor.h"
-#include "Contents/Ground/TerrainHeight.h"
 #include "Contents/World/WorldModelLoading.h"
-#include "Contents/World/WorldSpatialInitialization.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/World/WorldResource.h"
-#include "Security/ThemidaMgr.h"
-#include "Client/Application/ErrorDialog.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Ground/GroundGeometry.h"
-#include "Contents/Movies/BinkMovies.h"
-#include "Contents/World/World.h"
-#include "Render/Renderer.h"
-#include "Resource/World/GroundResource.h"
-#include "Resource/World/TerrainResource.h"
-#include "UI/Window/UIWindowMgr.h"
-#include <algorithm>
-#include <atomic>
-#include <cmath>
-#include <cstdint>
-#include <cstring>
-#include <timeapi.h>
-#include <windows.h>
-#include <vector>
 
 class CGameObject;
 
@@ -54,37 +25,6 @@ constexpr void std::vector<C3dActor *,std::allocator<C3dActor *> >::_Reallocate_
 
   _Change_array(_Newvec, _Size, _Newcapacity);
 }
-
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/ModeMessage.h"
-#include "Client/Application/ApplicationMessages.h"
-#include "Contents/Models/ModelActor.h"
-#include "Contents/Ground/TerrainHeight.h"
-#include "Contents/World/WorldModelLoading.h"
-#include "Contents/World/WorldSpatialInitialization.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/World/WorldResource.h"
-#include "Security/ThemidaMgr.h"
-#include "Client/Application/ErrorDialog.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Ground/GroundGeometry.h"
-#include "Contents/Movies/BinkMovies.h"
-#include "Contents/World/World.h"
-#include "Render/Renderer.h"
-#include "Resource/World/GroundResource.h"
-#include "Resource/World/TerrainResource.h"
-#include "UI/Window/UIWindowMgr.h"
-#include <algorithm>
-#include <atomic>
-#include <cmath>
-#include <cstdint>
-#include <cstring>
-#include <timeapi.h>
-#include <windows.h>
-
 
 template <>
 template <>

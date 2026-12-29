@@ -3,14 +3,9 @@
 
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 #include <lualib.h>
 }
 #include <algorithm>
-#include <cstdarg>
-#include <cstdio>
-#include <cstring>
-#include <new>
 #include <windows.h>
 
 // GLOBAL: gl_24855

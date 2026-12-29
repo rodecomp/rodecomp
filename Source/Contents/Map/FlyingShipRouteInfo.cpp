@@ -1,21 +1,12 @@
-#include "Contents/Map/FlyingShipRouteInfo.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Actors/Pc.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/RagEffect.h"
 #include "Contents/World/World.h"
-#include "Render/Renderer.h"
-#include "Render/Projection/ScreenGeometry.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "UI/Navigation/UIRoMapWnd.h"
-
-#include <cstring>
-#include <map>
 
 // OFFSET: 0x009105F0
 // FUNCTION: fn_12503

@@ -4,17 +4,10 @@
 
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 #include <lualib.h>
 }
 
 #include <windows.h>
-
-#include <cstdarg>
-#include <cstdio>
-#include <cstring>
-#include <new>
-#include <utility>
 
 // GLOBAL: gl_24817
 CTownInfoMgr* g_townInfoMgr;
@@ -435,8 +428,6 @@ void BinkMovies::DeleteMovies() {
   });
 }
 
-#include "Contents/Items/ItemInfo.h"
-
 // OFFSET: 0x006D54C0
 // FUNCTION: fn_06571
 bool ITEM_INFO::operator<(const ITEM_INFO& other) const {
@@ -472,34 +463,13 @@ bool CSession::AddShopName(std::string name, int shopId) {
   return false;
 }
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Navigation/UIRoMapWnd.h"
 #include "UI/EntryQueue/UIEntryQueueWnd.h"
 #include "UI/Window/UIEnums.h"
-#include "Script/LuaScript.h"
 #include "Script/MiniMapPosition.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "Render/Primitives/AlphaRectangle.h"
-#include "Render/Renderer.h"
-#include "Render/Projection/ScreenGeometry.h"
 #include "Render/Projection/ScreenRectangle.h"
-#include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Navigation/UINavigationWnd.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "Contents/Messenger/ClientMessenger.h"
-#include "Client/Replay/Replay.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
@@ -507,11 +477,6 @@ bool CSession::AddShopName(std::string name, int shopId) {
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <new>
-#include <vector>
 #include "Contents/Effects/Skills/ClimaxEffect.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"

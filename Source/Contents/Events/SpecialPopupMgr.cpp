@@ -3,14 +3,9 @@
 #include "Script/NLuaState.h"
 
 extern "C" {
-#include <lua.h>
 #include <lualib.h>
 }
 
-#include <cstdarg>
-#include <cstdio>
-#include <cstring>
-#include <new>
 #include <windows.h>
 
 // GLOBAL: gl_24839

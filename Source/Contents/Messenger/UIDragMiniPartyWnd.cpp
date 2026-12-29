@@ -3,18 +3,10 @@
 #include "Client/Session/Session.h"
 #include "Contents/Messenger/MessengerWindows.h"
 #include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "Resource/ResourceMgr.h"
-#include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Gauges/UIPcGage.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowId.h"
-
-#include <cstdio>
-#include <cstring>
-#include <string>
-#include <vector>
 
 template <>
 template <>

@@ -1,4 +1,3 @@
-#include "Contents/UserData/AccountUserData.h"
 #include "Contents/Messenger/WhisperBlockMgr.h"
 #include "Network/TextEncoding.h"
 

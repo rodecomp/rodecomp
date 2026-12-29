@@ -1,30 +1,17 @@
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Skills/SkillId.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Client/Mode/CGameMode.h"
 #include "Contents/CombatTypes.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Actors/GameActor.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Effects/EffectResourceSwitcher.h"
-#include "Contents/Effects/Particles/EZ2STREffectEx.h"
-#include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Skills/SkillInfo.h"
-#include "Utility/Math/Vector3d.h"
 #include "Utility/Text/FormatString.h"
 
-#include <algorithm>
-#include <array>
-#include <cstdlib>
 #include <random>
-#include <string>
-#include <vector>
 
 namespace {
 

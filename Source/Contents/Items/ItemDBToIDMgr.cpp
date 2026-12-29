@@ -1,7 +1,5 @@
 #include "Contents/Items/ItemDBToIDMgr.h"
 
-#include <new>
-
 // GLOBAL: gl_24498
 template <>
 CItemDBToIDMgr* Singleton<CItemDBToIDMgr>::s_instance = nullptr;

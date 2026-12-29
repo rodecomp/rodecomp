@@ -1,10 +1,6 @@
-#include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Party/AdventurerAgencyMgr.h"
-#include "Script/LuaScript.h"
 
 #include <json/value.h>
-#include <new>
 
 // INLINED
 std::uint32_t CAdventurerAgencyMgr::Id(double value) {

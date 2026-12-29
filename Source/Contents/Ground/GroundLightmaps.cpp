@@ -1,7 +1,6 @@
 #include "Contents/Ground/GroundGeometry.h"
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
-#include "Resource/World/GroundResource.h"
 
 // OFFSET: 0x00AC0360
 // FUNCTION: fn_17565

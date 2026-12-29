@@ -1,19 +1,12 @@
 #include "Contents/Tables/TipOfTheDay.h"
-#include "Contents/Tables/TipBoxTitles.h"
 #include "Client/Input/InputCharset.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "File/File.h"
 #include "File/ResourcePath.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Text/TextWrapping.h"
 
 #include "Network/TextEncoding.h"
-
-#include <cctype>
-#include <cstdio>
-#include <cstring>
-#include <windows.h>
 
 // GLOBAL: gl_24741
 CTipOfTheDay g_tipOfTheDay;

@@ -6,42 +6,13 @@ template <>
 inline auto std::_Tree<std::_Tmap_traits<int,RobeAlpha,std::less<int>,std::allocator<std::pair<int const ,RobeAlpha> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
 
 #include <vector>
-#include <map>
 
 extern template std::_Tree_node<std::pair<int const ,std::pair<int,int> >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::pair<int,int> > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::pair<int,int> >,void *> *>,std::_Tree_node<std::pair<int const ,std::pair<int,int> >,void *> * const) noexcept;
 template <>
 constexpr auto std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > > >,std::allocator<std::map<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > > > > >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
 
-#include <cstddef>
-#include <string>
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Application/ApplicationWindow.h"
 #include "Client/Session/Session.h"
 #include "Contents/Achievement/AchievementMgr.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Map/MapInfoMgr.h"
-#include "Contents/Navigation/NavigationManager.h"
-#include "File/CommonObject.h"
-#include "File/File.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Script/LuaScript.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Text/FormatString.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include <algorithm>
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <timeapi.h>
-#include <windows.h>
-#include <map>
-#include "Contents/Configuration/ServiceEnums.h"
-#include <vector>
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 extern template std::pair<std::string, std::vector<std::string>>::pair(std::string&, std::vector<std::string>&);
@@ -172,36 +143,6 @@ constexpr void std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::a
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
-
-#include "Linkage/Source/Contents/Time/MapPairVectorTidy.h"
-
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Application/ApplicationWindow.h"
-#include "Client/Session/Session.h"
-#include "Contents/Achievement/AchievementMgr.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Map/MapInfoMgr.h"
-#include "Contents/Navigation/NavigationManager.h"
-#include "File/CommonObject.h"
-#include "File/File.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Script/LuaScript.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Text/FormatString.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <timeapi.h>
-#include <windows.h>
 
 template <>
 // OFFSET: 0x00E03520

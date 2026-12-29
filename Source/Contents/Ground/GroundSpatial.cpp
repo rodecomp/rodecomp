@@ -1,7 +1,5 @@
 #include "Contents/Ground/GroundGeometry.h"
 
-#include <cmath>
-
 // OFFSET: 0x00ABD8F0
 // FUNCTION: fn_17548
 GroundQuad::GroundQuad() {

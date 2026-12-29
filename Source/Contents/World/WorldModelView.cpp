@@ -2,19 +2,10 @@
 #include "Contents/Actors/GroundScope.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Ground/GroundGeometry.h"
-#include "Contents/Ground/GroundRendering.h"
 #include "Contents/Models/ModelActor.h"
 #include "Contents/Navigation/NavigationManager.h"
-#include "Contents/Sound/SoundMaker.h"
 #include "Contents/World/World.h"
 #include "Contents/World/WorldModelLoading.h"
-#include "Contents/World/WorldModelView.h"
-#include "Contents/World/WorldSpatialTree.h"
-#include "Render/Renderer.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cmath>
 
 // GLOBAL: gl_24780
 int g_groundOverlayA;

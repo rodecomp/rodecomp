@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cstdint>
 #include <map>
 
 template <>
@@ -20,15 +19,7 @@ inline std::map<std::uint64_t, ItemReformInfo>::_Mybase::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
-#include <string>
 #include "Contents/Items/ItemReformMgr.h"
-#include <map>
-#include "Client/Application/ErrorDialog.h"
-#include "Contents/Items/ItemDBToIDMgr.h"
-#include "Utility/Text/FormatString.h"
-#include <new>
-#include <utility>
-#include <vector>
 
 // OFFSET: 0x005F9870
 // FUNCTION: fn_49383

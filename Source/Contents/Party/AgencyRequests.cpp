@@ -4,18 +4,12 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Utility/Async/AsyncDiagnostic.h"
 #include "Contents/Tables/MessageTable.h"
-#include "UI/Party/UIAdvenPartyBoardWnd.h"
 #include "UI/Party/UIApplyForPartyWnd.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include <json/reader.h>
-#include <json/value.h>
 
 // OFFSET: 0x005CAA50
 // FUNCTION: fn_03655

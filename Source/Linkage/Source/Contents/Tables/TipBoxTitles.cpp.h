@@ -6,32 +6,8 @@ inline TipBoxEntry& std::map<int, TipBoxEntry>::operator[](const int& _Keyval);
 
 #include "Contents/Tables/TipBoxTitles.h"
 #include "Client/Input/InputCharset.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/SpriteResource.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "Script/NLuaState.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
 extern "C" {
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
 }
-#include <algorithm>
-#include <cctype>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <mbstring.h>
-#include <new>
-#include <windows.h>
-
-#include <memory>
-#include <vector>
-#include "UI/Dialogs/TipBoxImageKind.h"
 
 template <>
 // OFFSET: 0x007AE440
@@ -120,30 +96,6 @@ constexpr void std::vector<TipBoxImage,std::allocator<TipBoxImage> >::_Clear_and
 
   _Buy_raw(_Newcapacity);
 }
-
-#include "Contents/Tables/TipBoxTitles.h"
-#include "Client/Input/InputCharset.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/SpriteResource.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "Script/NLuaState.h"
-#include "UI/Dialogs/TipBoxImageKind.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
-#include <algorithm>
-#include <cctype>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <mbstring.h>
-#include <new>
-#include <windows.h>
 
 template <>
 template <>

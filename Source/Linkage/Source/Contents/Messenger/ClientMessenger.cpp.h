@@ -15,9 +15,7 @@ inline void std::_Hash<std::_Umap_traits<unsigned int,unsigned int,std::_Uhash_c
 template <>
 inline void std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentCombiitem *> >,false> >::_Forced_rehash(size_type _Buckets);
 
-#include <list>
 #include <map>
-#include <unordered_map>
 struct EquipmentValueC;
 template <>
 template <>
@@ -27,8 +25,6 @@ inline std::unordered_map<int, EquipmentValueC, std::hash<int>, std::equal_to<in
 template <>
 inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const ,EquipmentValueC> > > > > >::~_Hash_vec();
 
-#include <string>
-#include <unordered_map>
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 
 template <>
@@ -52,77 +48,11 @@ std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::
   this->_Tidy();
 }
 
-#include "Network/Packets/NoticeEnums.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Contents/Items/ItemType.h"
-#include "Contents/CombatTypes.h"
-#include "Contents/Messenger/ClientMessenger.h"
 #include "Contents/Messenger/EquipmentProperties.h"
-#include "Utility/Cipher/EncryptedName.h"
-#include "Contents/Effects/Core/EffectActor.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Mode/CGameMode.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/ActorStateFlags.h"
-#include "Contents/Actors/GameActor.h"
-#include "Contents/ClientState.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Jobs/JobId.h"
-#include "Script/LuaInstance.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Buttons/UITextButton.h"
-#include "Resource/World/TerrainResource.h"
-#include "Contents/Actors/Pc.h"
-#include "Client/Application/ErrorDialog.h"
-#include "UI/CashShop/UIMileageWnd.h"
-#include "Network/TextEncoding.h"
-#include "Utility/Text/StringUtil.h"
-#include "Contents/World/World.h"
-#include "Contents/RuneSystem/RuneSystem.h"
-#include "Contents/Skills/SkillInfo.h"
-#include "Contents/Tables/SimpleStringMgr.h"
-#include "Contents/Configuration/GameSettingsMgr.h"
-#include "Contents/CashEmotion/CashEmotionMgr.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Items/ItemInfoMgr.h"
-#include "Contents/Map/MapInfoMgr.h"
-#include "Contents/Events/SpecialPopupMgr.h"
-#include "Contents/Tables/TipBoxTitles.h"
-#include "Render/Text/EmbedFont.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Cipher/CryptName.h"
-#include <algorithm>
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
-#include <cstdlib>
-#include <ctime>
 #include <format>
-#include <list>
-#include <map>
-#include <new>
-#include <set>
-#include <string>
-#include <string_view>
-#include <unordered_map>
-#include <utility>
-#include <vector>
 extern "C" {
-#include <lualib.h>
 }
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "UI/Party/UIMiniPartyWnd.h"
-#include "UI/Gauges/UIPcGage.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include "Contents/Messenger/MessengerWindows.h"
-#include "Contents/Messenger/EquipmentPropertyStore.h"
-#include "Contents/Messenger/EquipmentPropertiesMgr.h"
-#include <fmt/format.h>
 #include <fmt/xchar.h>
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;

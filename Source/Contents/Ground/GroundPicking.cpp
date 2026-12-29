@@ -2,8 +2,6 @@
 #include "Resource/World/TerrainResource.h"
 #include "Utility/Math/RayTriangle.h"
 
-#include <cstring>
-
 // OFFSET: 0x00AC1010
 // FUNCTION: fn_17574
 void C3dGround15::CellBounds(int column, int row, float& minimum, float& maximum) const {

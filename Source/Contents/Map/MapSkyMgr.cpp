@@ -6,22 +6,13 @@
 #include "Client/Session/Session.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/Effects/Skills/CloudEffect.h"
 #include "Contents/World/World.h"
 #include "File/MapName.h"
-#include "Render/Renderer.h"
-#include "Resource/World/TerrainResource.h"
-#include "Utility/Math/AffineMatrix.h"
 
 #include <algorithm>
-#include <cctype>
-#include <cstdlib>
-#include <new>
-#include <sstream>
 
 // GLOBAL: gl_24482
 CWeatherEffect g_weatherEffect;
@@ -499,12 +490,7 @@ extern "C" void RegisterLowercaseName(const char* name) {
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Render/DeviceContext/DCBitmap.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Renderer.h"
 #include "Render/Text/TextContext.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "Script/NLuaState.h"
 #include "Utility/Text/FormatString.h"
@@ -512,16 +498,8 @@ extern "C" void RegisterLowercaseName(const char* name) {
 #include "Resource/MSGSTRINGID.h"
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 #include <lualib.h>
 }
-
-#include <timeapi.h>
-
-#include <algorithm>
-#include <cstring>
-#include <new>
-#include <utility>
 
 template <>
 // OFFSET: 0x006CE200

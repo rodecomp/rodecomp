@@ -6,12 +6,8 @@
 #include "Contents/Actors/Resources/EquipmentResourceMgr.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/Skills/SkillId.h"
-#include "Contents/Skills/SkillInfo.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-
-#include <string>
-#include <utility>
 
 // OFFSET: 0x00E1DF80
 // FUNCTION: fn_49007

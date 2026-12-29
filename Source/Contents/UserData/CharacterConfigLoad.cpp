@@ -5,10 +5,8 @@
 #include "Contents/Configuration/ServiceOptions.h"
 #include "UI/GameSettings/TalkType.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Utility/Async/AsyncDiagnostic.h"
 
 #include <json/reader.h>
-#include <json/value.h>
 
 namespace {
   enum CharacterConfigLoadResult : int {

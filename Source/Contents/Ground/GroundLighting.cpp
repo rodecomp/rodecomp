@@ -6,16 +6,7 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Render/Primitives/LightmappedPrimitive.h"
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include "Render/Primitives/RenderQueues.h"
-#include "Render/Renderer.h"
-#include "Render/Drawing/SpriteGeometry.h"
 #include "Render/Primitives/TextureQuad.h"
-#include "Resource/World/WorldResource.h"
-
-#include <bit>
-#include <cstring>
 
 namespace {
   struct LitGroundVertex : RenderVertex {

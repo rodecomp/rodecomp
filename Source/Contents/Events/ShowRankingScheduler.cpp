@@ -1,21 +1,12 @@
 #include "UI/Window/UIEnums.h"
 #include "Contents/Events/ShowRankingScheduler.h"
 #include "Client/Session/Session.h"
-#include "Contents/Schedule/CheckGDISchedule.h"
-#include "Contents/Schedule/TimeScheduler.h"
 
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Actors/PlayerNameDictionary.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 #include "Resource/MSGSTRINGID.h"
-#include <cerrno>
-#include <compare>
-#include <cstdint>
-#include <cstring>
-#include <crtdbg.h>
-#include <string>
-#include <xtimec.h>
 
 // GLOBAL: gl_24719
 int g_schedulerSerial;

@@ -1,20 +1,8 @@
 #include "Client/Session/Session.h"
 #include "Contents/Map/MapInfoMgr.h"
-#include "File/CommonObject.h"
 #include "File/File.h"
-#include "Render/Renderer.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
-
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-#include <cstdlib>
-#include <string>
-#include <vector>
 
 // OFFSET: 0x00DE8740
 // FUNCTION: fn_23498

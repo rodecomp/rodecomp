@@ -3,10 +3,6 @@
 #include "File/CommonObject.h"
 #include "Utility/Text/StringUtil.h"
 
-#include <cstring>
-#include <new>
-#include <utility>
-
 // GLOBAL: gl_24840
 CSimpleStringMgr* g_simpleStringMgr = nullptr;
 

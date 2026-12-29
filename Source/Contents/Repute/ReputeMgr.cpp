@@ -1,8 +1,6 @@
 #include "Contents/Repute/ReputeMgr.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Application/ErrorDialog.h"
-#include "Render/DeviceContext/DCSurface.h"
 #include "Contents/Tables/MessageTable.h"
 #include "File/File.h"
 #include "Network/TextEncoding.h"
@@ -11,9 +9,6 @@
 #include "Resource/Json/JsonCppLoader.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
-#include <utility>
 
 template <>
 // OFFSET: 0x0060C750

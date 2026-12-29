@@ -1,7 +1,5 @@
 #include "Contents/Map/MapPropertyMgr.h"
 
-#include <new>
-
 // GLOBAL: gl_24816
 CMapPropertyMgr* g_mapPropertyMgr;
 

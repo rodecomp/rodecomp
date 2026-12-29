@@ -1,13 +1,8 @@
 #include "Client/Session/Session.h"
-#include "Contents/Skills/PlayerSkillBundle.h"
-#include "Contents/Skills/SkillTreeScript.h"
 
 extern "C" {
 #include <lauxlib.h>
 }
-
-#include <cstdint>
-#include <cstring>
 
 // OFFSET: 0x00AFEE00
 // FUNCTION: fn_18349

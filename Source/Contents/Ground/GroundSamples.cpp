@@ -1,5 +1,4 @@
 #include "Contents/Ground/GroundGeometry.h"
-#include "Resource/World/TerrainResource.h"
 
 #include <cmath>
 #include <array>

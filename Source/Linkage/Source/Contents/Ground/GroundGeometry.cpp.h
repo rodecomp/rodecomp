@@ -6,8 +6,6 @@
 template <>
 constexpr auto std::vector<std::array<float,3>,std::allocator<std::array<float,3> > >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer;
 
-#include <vector>
-
 struct GroundLightmap;
 
 template <>
@@ -18,10 +16,6 @@ constexpr std::vector<GroundLightmap>::~vector() noexcept {
 }
 
 #include "Contents/Ground/GroundGeometry.h"
-#include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/World/GroundResource.h"
-#include "Utility/Math/AffineMatrix.h"
 
 template <>
 template <>
@@ -115,12 +109,6 @@ constexpr void std::vector<GroundQuad,std::allocator<GroundQuad> >::_Resize_real
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
-
-#include "Contents/Ground/GroundGeometry.h"
-#include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/World/GroundResource.h"
-#include "Utility/Math/AffineMatrix.h"
 
 template <>
 // OFFSET: 0x00AC3B10

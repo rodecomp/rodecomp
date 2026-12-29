@@ -5,8 +5,6 @@
 #include "Network/TextEncoding.h"
 #include "Render/DeviceContext/DCSurface.h"
 
-#include <cstring>
-
 // OFFSET: 0x0057C030
 // FUNCTION: fn_02597
 bool CFile::Open(const char* path, int mode, bool resourcePath, bool option) {

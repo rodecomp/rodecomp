@@ -1,21 +1,11 @@
-#include "Contents/World/WorldProximity.h"
 #include "Contents/World/World.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/ActorEnums.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Pc.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Resource/World/TerrainResource.h"
 
-#include <algorithm>
-#include <cmath>
-#include <cstring>
-#include <functional>
 #include "Contents/Guild/GuildInfo.h"
 
 #pragma pack(push, 1)

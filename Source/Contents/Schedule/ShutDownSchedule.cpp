@@ -7,9 +7,7 @@
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include "Utility/Timestamp.h"
 
-#include <new>
 #include <ctime>
 
 // GLOBAL: gl_24854

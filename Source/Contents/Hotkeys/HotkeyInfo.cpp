@@ -2,7 +2,6 @@
 #include "Client/Session/Session.h"
 #include "Contents/Skills/SkillId.h"
 #include "Script/LuaScript.h"
-#include "UI/Window/UIBasicCtrl.h"
 
 // OFFSET: 0x009109E0
 // FUNCTION: fn_12506

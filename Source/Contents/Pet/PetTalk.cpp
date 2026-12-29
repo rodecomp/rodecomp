@@ -2,12 +2,6 @@
 #include "Contents/Pet/PetEnums.h"
 #include "Contents/Tables/MessageTable.h"
 
-#include <cstdlib>
-#include <cstring>
-#include <vector>
-
-
-
 // OFFSET: 0x00E12470
 // FUNCTION: fn_23815
 void CSession::GetPetTalkText(int job, int hungerState, int action, char* text) {

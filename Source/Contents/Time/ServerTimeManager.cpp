@@ -4,10 +4,6 @@
 
 #undef GetCurrentTime
 
-#include <cstdlib>
-#include <cstring>
-#include <ctime>
-
 // OFFSET: 0x0053E4A0
 // FUNCTION: fn_49220
 ServerTimeManager::ServerTimeManager()

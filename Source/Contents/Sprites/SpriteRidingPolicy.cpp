@@ -1,7 +1,5 @@
-#include "Contents/Sprites/SpriteRidingPolicy.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/ActorEnums.h"
-#include "Contents/Jobs/JobNames.h"
 #include "Script/LuaScript.h"
 
 // OFFSET: 0x00DAB2C0

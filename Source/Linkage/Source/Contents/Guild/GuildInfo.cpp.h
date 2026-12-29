@@ -1,9 +1,6 @@
 #pragma once
 
 #include "Contents/Guild/GuildInfo.h"
-#include <list>
-#include <map>
-#include <utility>
 
 // OFFSET: 0x00AE3650
 // FUNCTION: fn_18021

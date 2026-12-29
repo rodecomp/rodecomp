@@ -1,12 +1,9 @@
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
-#include "Contents/Hotkeys/UserHotkeyScript.h"
 #include "Client/Session/Session.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
 #include "Contents/Hotkeys/HotkeyInfo.h"
 #include "Contents/Hotkeys/InterfaceHotkey.h"
-#include "Network/TextEncoding.h"
 
-#include <new>
 #include "Script/LuaScript.h"
 #include <json/value.h>
 

@@ -1,14 +1,11 @@
 #include "Contents/Party/AdventurerAgencyMgr.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Utility/Async/AsyncDiagnostic.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include <json/reader.h>
-#include <json/value.h>
 
 // OFFSET: 0x005CCD20
 // FUNCTION: fn_03666

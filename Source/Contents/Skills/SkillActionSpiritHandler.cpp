@@ -4,18 +4,12 @@
 #include "Contents/Actors/GameActor.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Effects/EffectResourceSwitcher.h"
-#include "Contents/Effects/Particles/EZ2STREffectEx.h"
-#include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Skills/SkillInfo.h"
 #include "Utility/Text/FormatString.h"
 
 #include <array>
-#include <cstddef>
-#include <cstdint>
-#include <string>
 
 class CSkillAction_SH_CHUL_HO_SONIC_CLAW : public CSkillAction {
 public:

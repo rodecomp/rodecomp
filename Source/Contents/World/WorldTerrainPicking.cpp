@@ -3,11 +3,7 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/World/World.h"
 #include "Contents/World/WorldRayQuery.h"
-#include "Contents/World/WorldSpatialTree.h"
 #include "Render/Renderer.h"
-#include "UI/Buttons/UITextButton.h"
-#include "Contents/World/WorldTerrainPicking.h"
-#include "Resource/World/TerrainResource.h"
 
 struct TerrainPickRay {
   // INLINED

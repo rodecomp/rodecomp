@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Contents/Movement/TerrainPathSearch.h"
-#include "Resource/World/TerrainResource.h"
 
 extern template std::map<int, PathNode*>::_Mybase::~_Tree() noexcept; 
 

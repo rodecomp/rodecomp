@@ -2,11 +2,6 @@
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Monster/EnemyMonsterTalk.h"
 
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <vector>
-
 // OFFSET: 0x00E09E60
 // FUNCTION: fn_23791
 void CSession::GetMonsterTalkText(int job, int event, int skill, char* text, std::uint32_t aid) {

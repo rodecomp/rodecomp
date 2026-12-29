@@ -1,5 +1,3 @@
-#include "Contents/InstantVar.h"
-
 #include "Contents/Actors/RenderObject.h"
 
 // OFFSET: 0x00D559B0

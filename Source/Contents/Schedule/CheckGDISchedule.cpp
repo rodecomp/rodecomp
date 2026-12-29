@@ -7,13 +7,10 @@
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Events/ShowRankingScheduler.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Connection/ConnectionRuntime.h"
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdlib>
-#include <windows.h>
 
 // OFFSET: 0x00BA7FE0
 // FUNCTION: fn_19716

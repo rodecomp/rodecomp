@@ -3,10 +3,6 @@
 #include "Network/TextEncoding.h"
 #include "Utility/Text/GroupedInteger.h"
 
-#include <cstring>
-#include <string>
-#include <windows.h>
-
 // GLOBAL: gl_24533
 const char* g_skinDirectoryPrefix = "..\\..\\skin\\";
 // GLOBAL: gl_24534

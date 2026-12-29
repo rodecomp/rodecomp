@@ -2,7 +2,6 @@
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Sound/SoundMaker.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Jobs/JobId.h"
 #include "Network/Packets/NoticeEnums.h"
 #include "Client/Mode/GameModeEnums.h"
@@ -14,8 +13,6 @@
 #include "Contents/Actors/Npc.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Effects/Core/MsgEffect.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Contents/Ground/GroundGeometry.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Pet/PetEnums.h"
@@ -27,24 +24,11 @@
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Jobs/JobInheritance.h"
 #include "Contents/Skills/ClientSkills.h"
 #include "Contents/World/World.h"
 #include "UI/Gauges/UIPcGage.h"
-#include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
 #include "Resource/World/WorldResource.h"
-#include "Render/Renderer.h"
-#include "Render/Drawing/SpriteGeometry.h"
-#include "Utility/Math/AffineMatrix.h"
-#include <cstring>
-#include <cmath>
-#include <cstdio>
-#include <cstdlib>
-#include <windows.h>
-#include <timeapi.h>
 
 namespace {
   enum PetSpriteActionBase : int {

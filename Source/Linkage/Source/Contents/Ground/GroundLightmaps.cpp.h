@@ -1,13 +1,6 @@
 #pragma once
 
 #include "Contents/Ground/GroundGeometry.h"
-#include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/World/GroundResource.h"
-#include <algorithm>
-#include <array>
-#include <functional>
-#include <vector>
 
 template <>
 template <>

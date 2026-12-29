@@ -3,8 +3,6 @@
 
 #include <json/value.h>
 
-#include <cstdint>
-
 // OFFSET: 0x005E6A10
 // FUNCTION: fn_03930
 void CCharacterLinkedUserDataMgr::LoadUseSkillLevels(Json::Value& data) {

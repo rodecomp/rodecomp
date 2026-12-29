@@ -2,11 +2,6 @@
 #include "UI/Dialogs/MessageBoxType.h"
 #include "Contents/Tables/MessageTable.h"
 
-#include <algorithm>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <vector>
 #include "UI/Window/WindowManagerWindows.h"
 
 // OFFSET: 0x00AD1BE0

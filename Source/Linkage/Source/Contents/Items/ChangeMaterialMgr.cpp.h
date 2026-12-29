@@ -1,22 +1,8 @@
 #pragma once
 
-#include <string>
 #include "Contents/Items/ChangeMaterialMgr.h"
-#include "Script/NLuaState.h"
 extern "C" {
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
 }
-#include <algorithm>
-#include <cstdarg>
-#include <cstdio>
-#include <cstring>
-#include <new>
-#include <windows.h>
-
-#include <memory>
-#include <vector>
 
 template <>
 // OFFSET: 0x005DDBC0

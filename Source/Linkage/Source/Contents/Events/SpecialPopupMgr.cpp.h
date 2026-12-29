@@ -1,19 +1,8 @@
 #pragma once
 
 #include "Contents/Events/SpecialPopupMgr.h"
-#include "Script/LuaFileOperations.h"
-#include "Script/NLuaState.h"
 extern "C" {
-#include <lua.h>
-#include <lualib.h>
 }
-#include <cstdarg>
-#include <cstdio>
-#include <cstring>
-#include <new>
-#include <windows.h>
-
-#include <map>
 
 template <>
 // OFFSET: 0x007A7660

@@ -1,9 +1,6 @@
 #include "Contents/Items/ItemInfo.h"
 #include "Client/Replay/Replay.h"
 
-#include <cstdlib>
-#include <vector>
-
 // INLINED
 static void AppendReplayRecord(std::vector<unsigned char>& records, const std::vector<unsigned char>& record) {
   records.insert(records.end(), record.begin(), record.end());

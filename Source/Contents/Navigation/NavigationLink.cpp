@@ -1,16 +1,8 @@
 #include "Contents/Navigation/NavigationManager.h"
 
-#include "Contents/Tables/MessageTable.h"
-#include "Resource/MSGSTRINGID.h"
 #include "Client/Mode/CGameMode.h"
-#include "Contents/World/World.h"
-#include "Resource/ResourceMgr.h"
 
 #include <algorithm>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <windows.h>
 #include <shlwapi.h>
 
 // OFFSET: 0x00B8C870

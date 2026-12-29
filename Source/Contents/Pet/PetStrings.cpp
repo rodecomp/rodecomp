@@ -2,8 +2,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Script/LuaScript.h"
 
-#include <cstdio>
-
 // OFFSET: 0x00E0AC40
 // FUNCTION: fn_23804
 const char* CSession::GetPetAccActName(int id) {

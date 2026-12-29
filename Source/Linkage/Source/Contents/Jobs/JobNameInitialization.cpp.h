@@ -1,14 +1,6 @@
 #pragma once
 
-#include <map>
-
 #include "Client/Session/Session.h"
-#include "Contents/Jobs/JobNames.h"
-#include "Contents/Jobs/JobId.h"
-#include "Script/LuaScript.h"
-#include <cstring>
-#include <list>
-#include <vector>
 template int* std::allocator<int>::allocate(const std::size_t);
 template void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 

@@ -1,7 +1,5 @@
 #include "Contents/Rodex/RodexMailStore.h"
 
-#include <new>
-
 // GLOBAL: gl_24911
 CRodexSystemMgr* g_rodexMailStore;
 

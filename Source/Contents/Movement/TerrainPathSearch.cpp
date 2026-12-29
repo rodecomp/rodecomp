@@ -1,8 +1,6 @@
 #include "Contents/Movement/TerrainPathSearch.h"
-#include "Resource/World/TerrainResource.h"
 #include "Utility/Math/AffineMatrix.h"
 #include <algorithm>
-#include <cstdlib>
 
 namespace {
   enum PathNodeState : int {

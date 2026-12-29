@@ -1,8 +1,6 @@
 #include "Contents/Guild/GuildMgr.h"
 #include "Contents/Emblems/GuildEmblemReqBundle.h"
 
-#include <new>
-
 // GLOBAL: gl_24555
 CGuildMgr* g_guildMgr = nullptr;
 

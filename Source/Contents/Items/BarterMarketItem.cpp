@@ -1,9 +1,5 @@
 #include "Contents/Items/BarterMarketItemMgr.h"
 
-#include "Contents/Items/ItemInfo.h"
-
-#include <cstdint>
-
 // OFFSET: 0x00AE73A0
 // FUNCTION: fn_18072
 BarterMarketItem::BarterMarketItem() {}

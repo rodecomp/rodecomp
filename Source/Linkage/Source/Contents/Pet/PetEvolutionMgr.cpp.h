@@ -1,22 +1,11 @@
 #pragma once
 
-#include <utility>
 #include <vector>
 template <>
 template <>
 constexpr auto std::vector<std::pair<int,int>,std::allocator<std::pair<int,int>> >::_Emplace_reallocate<std::pair<int,int> &>(const pointer _Whereptr, std::pair<int,int> & _Val0) -> pointer;
 
-#include <map>
-
 #include "Contents/Pet/PetEvolutionMgr.h"
-#include "Client/Session/Session.h"
-#include "Script/NLuaState.h"
-#include "Utility/Text/FormatString.h"
-#include <new>
-#include <string>
-#include <utility>
-#include <vector>
-#include <windows.h>
 
 template <>
 // OFFSET: 0x00673850
@@ -120,16 +109,6 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::vec
     std::allocator<std::_Tree_node<std::pair<int const ,std::vector<PetEvolutionRecipe,std::allocator<PetEvolutionRecipe> > >,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
-
-#include "Contents/Pet/PetEvolutionMgr.h"
-#include "Client/Session/Session.h"
-#include "Script/NLuaState.h"
-#include "Utility/Text/FormatString.h"
-#include <new>
-#include <string>
-#include <utility>
-#include <vector>
-#include <windows.h>
 
 template <>
 template <>

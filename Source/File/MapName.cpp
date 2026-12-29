@@ -1,8 +1,6 @@
 #include "File/MapName.h"
 
 #include <array>
-#include <cstdint>
-#include <cstdio>
 #include <map>
 #include <windows.h>
 

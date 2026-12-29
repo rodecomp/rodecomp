@@ -1,20 +1,12 @@
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include <new>
 #include "Contents/World/SkyBox.h"
 
 #include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Models/ModelActor.h"
 #include "Contents/World/WorldModelView.h"
 #include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
 #include "Render/Textures/TextureCache.h"
-#include "Resource/Models/ModelResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Utility/Math/AffineMatrix.h"
 #include "Utility/Math/Plane3d.h"
-
-#include <cmath>
-#include <cstdio>
 
 namespace {
 struct SkyLightVector : vector3d {

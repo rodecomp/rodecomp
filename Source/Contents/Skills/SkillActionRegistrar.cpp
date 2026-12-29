@@ -1,7 +1,5 @@
 #include "Contents/Skills/SkillInfo.h"
 
-#include <functional>
-
 // OFFSET: 0x005AFB60
 // FUNCTION: fn_03336
 EfstActionRegistrar::EfstActionRegistrar(int efstId, std::function<CEfstAction*()> factory) {

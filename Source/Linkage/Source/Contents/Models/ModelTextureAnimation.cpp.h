@@ -1,10 +1,6 @@
 #pragma once
 
-#include <map>
-
 #include "Contents/Models/ModelNode.h"
-#include "File/File.h"
-#include <vector>
 
 template <>
 // OFFSET: 0x005422E0

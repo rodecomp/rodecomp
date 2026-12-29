@@ -1,68 +1,41 @@
 #include "Network/Packets/NoticeEnums.h"
 #include "Client/Mode/GameModeEnums.h"
-#include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Contents/Items/ItemType.h"
 #include "Contents/CombatTypes.h"
 #include "Contents/Messenger/ClientMessenger.h"
 #include "Utility/Cipher/EncryptedName.h"
-#include "Contents/Effects/Core/EffectActor.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/ActorStateFlags.h"
-#include "Contents/Actors/GameActor.h"
-#include "Contents/ClientState.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Jobs/JobId.h"
-#include "Script/LuaInstance.h"
-#include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Party/UIMiniPartyWnd.h"
-#include "UI/Buttons/UITextButton.h"
-#include "Resource/World/TerrainResource.h"
 #include "Contents/Actors/Pc.h"
 #include "Client/Application/ErrorDialog.h"
-#include "UI/CashShop/UIMileageWnd.h"
 #include "UI/Gauges/UIPcGage.h"
 #include "Network/TextEncoding.h"
 #include "Utility/Text/StringUtil.h"
 #include "Contents/World/World.h"
 #include "Contents/RuneSystem/RuneSystem.h"
-#include "Contents/Skills/SkillInfo.h"
 #include "Contents/Tables/SimpleStringMgr.h"
 #include "Contents/Configuration/GameSettingsMgr.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Items/ItemInfoMgr.h"
 #include "Contents/Map/MapInfoMgr.h"
 #include "Contents/Events/SpecialPopupMgr.h"
 #include "Contents/Tables/TipBoxTitles.h"
 #include "Render/Text/EmbedFont.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 #include "Contents/Messenger/MessengerWindows.h"
-#include "Contents/Messenger/EquipmentPropertyStore.h"
-#include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "Contents/Messenger/EquipmentProperties.h"
 
-#include <algorithm>
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
-#include <cstdlib>
-#include <ctime>
-#include <format>
 #define FMT_HEADER_ONLY
 #include <fmt/format.h>
-#include <fmt/xchar.h>
 namespace fmt {
 namespace v9 {
 namespace detail {
@@ -89,16 +62,6 @@ template auto thousands_sep_impl<wchar_t>(locale_ref) -> thousands_sep_result<wc
 }
 }
 }
-
-#include <list>
-#include <map>
-#include <new>
-#include <set>
-#include <string>
-#include <string_view>
-#include <unordered_map>
-#include <utility>
-#include <vector>
 
 extern "C" {
 #include <lualib.h>

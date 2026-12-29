@@ -2,7 +2,6 @@
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
 #include "File/File.h"
-#include "File/ShortcutFilename.h"
 #include "Network/TextEncoding.h"
 #include "Script/LuaInstance.h"
 #include "Resource/MSGSTRINGID.h"

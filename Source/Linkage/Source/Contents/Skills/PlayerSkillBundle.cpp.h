@@ -1,16 +1,6 @@
 #pragma once
 
 #include "Contents/Skills/PlayerSkillBundle.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Contents/Skills/SkillId.h"
-#include "Client/Session/Session.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include <algorithm>
-
-#include <list>
-#include <map>
 
 template <>
 // OFFSET: 0x00770A40

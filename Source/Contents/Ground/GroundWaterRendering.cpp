@@ -1,14 +1,6 @@
 #include "Contents/Ground/GroundGeometry.h"
 #include "Contents/Ground/GroundRendering.h"
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <algorithm>
-#include <cstring>
 
 struct WaterVertex : RenderVertex {
   // INLINED

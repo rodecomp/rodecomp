@@ -1,16 +1,7 @@
 #pragma once
 
-#include "Client/Session/Session.h"
-#include "Contents/Ground/GroundGeometry.h"
-#include "Contents/Ground/GroundGeometry.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Models/ModelActor.h"
 #include "Contents/Movies/BinkMovies.h"
-#include "Contents/World/World.h"
-#include "Contents/World/WorldSpatialTree.h"
-#include "File/File.h"
-#include "Resource/World/TerrainResource.h"
-#include <vector>
 
 // OFFSET: 0x00AC6F20
 // FUNCTION: fn_17653

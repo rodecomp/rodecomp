@@ -1,9 +1,6 @@
 #pragma once
 
 #include "Contents/Models/ModelAnimation.h"
-#include "Resource/Models/ModelResource.h"
-#include "Utility/Math/AffineMatrix.h"
-#include <vector>
 
 extern template ModelPositionKey* std::allocator<ModelPositionKey>::allocate(const std::size_t);
 extern template void std::vector<ModelPositionKey>::_Change_array(ModelPositionKey* const, const std::size_t, const std::size_t);
@@ -98,12 +95,6 @@ constexpr auto std::vector<ModelScaleKey,std::allocator<ModelScaleKey> >::_Empla
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
-#include "Contents/Models/ModelAnimation.h"
-#include "Resource/Models/ModelResource.h"
-#include "Utility/Math/AffineMatrix.h"
-#include <vector>
-
 
 template <>
 template <>

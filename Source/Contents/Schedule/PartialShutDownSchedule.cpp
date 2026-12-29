@@ -9,9 +9,6 @@
 
 #include "Resource/MSGSTRINGID.h"
 #include <chrono>
-#include <cstdio>
-#include <cstring>
-#include <new>
 
 // GLOBAL: gl_24853
 double s_partialShutDownNoticeSeconds[6] = {1800.0, 900.0, 600.0, 300.0, 180.0, 60.0};

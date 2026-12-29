@@ -1,14 +1,8 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Ground/GroundGeometry.h"
 #include "Contents/Models/ModelActor.h"
-#include "Contents/Models/ModelNode.h"
 #include "Contents/World/World.h"
 #include "Render/Renderer.h"
-#include "Render/Textures/Texture.h"
-
-#include <cmath>
-#include <cstring>
 
 union ModelColor {
   std::uint32_t value;

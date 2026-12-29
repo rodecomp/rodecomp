@@ -1,11 +1,7 @@
 #include "Contents/Ground/GroundGeometry.h"
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
-#include "Resource/World/GroundResource.h"
 #include "Utility/Text/FormatString.h"
-
-#include <algorithm>
-#include <cstring>
 
 // OFFSET: 0x00AC3320
 // FUNCTION: fn_17600

@@ -1,13 +1,6 @@
-#include "Contents/Skills/SkillInfo.h"
 #include "Client/Application/Registry.h"
 #include "Client/Session/Session.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Script/LuaScript.h"
-
-#include <cstdio>
-#include <cstring>
-#include <string>
-#include <windows.h>
 
 // GLOBAL: gl_25596
 const char* g_skillUseLevelInfoKeySuffix = "\\SkillUseLevelInfo";

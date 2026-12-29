@@ -1,8 +1,6 @@
 #include "Client/Application/Registry.h"
 #include "Contents/Movies/OpeningMovie.h"
 
-#include <cstdint>
-
 // GLOBAL: gl_30463
 static std::uint64_t g_waitFrequency = 1000;
 // GLOBAL: gl_30464

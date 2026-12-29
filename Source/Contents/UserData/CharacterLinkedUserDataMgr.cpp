@@ -1,12 +1,7 @@
 #include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/UserData/CharacterLinkedUserDataMgr.h"
-#include "Script/LuaScript.h"
 #include "Utility/Cipher/EncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
-
-#include <new>
 
 // STATIC: 0x013898BC
 // GLOBAL: gl_24353

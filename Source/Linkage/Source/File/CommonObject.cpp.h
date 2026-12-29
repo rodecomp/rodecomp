@@ -1,13 +1,6 @@
 #pragma once
 
 #include "File/CommonObject.h"
-#include "Client/Input/InputCharset.h"
-#include "File/File.h"
-#include <cstdlib>
-#include <cstring>
-#include <memory>
-#include <new>
-#include <vector>
 
 template __forceinline char** std::allocator<char*>::allocate(const std::size_t);
 template __forceinline void std::vector<char*>::_Change_array(char** const, const std::size_t, const std::size_t);
@@ -53,14 +46,6 @@ constexpr auto std::vector<char *,std::allocator<char *> >::_Emplace_reallocate<
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
-#include "File/CommonObject.h"
-#include "Client/Input/InputCharset.h"
-#include "File/File.h"
-#include <cstdlib>
-#include <cstring>
-#include <memory>
-#include <new>
 
 template <>
 template <>

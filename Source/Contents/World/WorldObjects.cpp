@@ -5,17 +5,13 @@
 #include "Network/Packets/NoticeEnums.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Actors/ActorEnums.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Mode/GameModeEnums.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/EffectActors.h"
 #include "Resource/ResourceMgr.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Actors/Skill.h"
 #include "Contents/Actors/Item.h"
-#include "Contents/Actors/GameActor.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/World/World.h"
 #include "Contents/Effects/Skills/ArrowEffect.h"
@@ -25,44 +21,30 @@
 #include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "Contents/Effects/Skills/MandraAttackEffect.h"
 #include "Contents/Effects/Core/MsgEffect.h"
-#include "Render/Renderer.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "UI/Guild/UIEmblemWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Text/HexString.h"
 #include "Contents/World/WorldModelLoading.h"
-#include "Contents/Ground/GroundGeometry.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Models/ModelActor.h"
 #include "Render/Textures/TextureCache.h"
 #include "Contents/Movies/BinkMovies.h"
-#include "Contents/Sound/SoundMgr.h"
 #include "Contents/Actors/MousePointer.h"
 #include "Contents/Actors/Npc.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Actors/ActorPickNode.h"
 #include "Client/Input/Mouse.h"
-#include "Client/Replay/Replay.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Guild/GuildMgr.h"
-#include "Contents/Jobs/JobInheritance.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Messenger/WhisperBlockMgr.h"
-#include "File/ShortcutFilename.h"
 #include "Contents/Clan/ClanInfo.h"
 #include "Contents/Tables/ForbiddenWords.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "UI/Text/UINameBalloonText.h"
 
-#include <algorithm>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <new>
-#include <string>
-#include <vector>
 #include "Contents/Guild/GuildInfo.h"
 
 #include "Resource/MSGSTRINGID.h"
@@ -83,12 +65,6 @@ static CGameActor* FindActorByAid(const std::list<CGameActor*>& actors, std::uin
 
   return nullptr;
 }
-
-#include "Contents/World/WorldSpatialTree.h"
-#include "Contents/Models/ModelSpatial.h"
-#include <cmath>
-#include <atomic>
-#include "Contents/World/WorldSpatialInitialization.h"
 
 static bool IntersectsBounds(const OrientedBounds& obb, const float* aabb);
 

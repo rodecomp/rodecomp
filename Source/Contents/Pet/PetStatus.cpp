@@ -1,7 +1,6 @@
 #include "Client/Session/Session.h"
 #include "Script/LuaScript.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
-#include <cstring>
 
 // OFFSET: 0x00E0ADC0
 // FUNCTION: fn_23806

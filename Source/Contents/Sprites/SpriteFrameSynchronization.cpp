@@ -1,9 +1,6 @@
 #include "Client/Session/Session.h"
 #include "Resource/Sprites/ActionResource.h"
 
-#include <windows.h>
-#include <timeapi.h>
-
 // OFFSET: 0x00E12D70
 // FUNCTION: fn_23819
 const ActionFrame* CSession::GetSyncedFrame(CActRes* baseAct, CActRes* act, unsigned action, int baseFrame, std::uint32_t startTime, int* frame) {

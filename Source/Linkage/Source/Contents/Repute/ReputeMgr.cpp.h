@@ -1,24 +1,8 @@
 #pragma once
 
-#include <map>
 #include "Contents/Repute/ReputeMgr.h"
-#include <vector>
-#include "Contents/Repute/ReputeMgr.h"
-#include <map>
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Application/ErrorDialog.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Contents/Tables/MessageTable.h"
-#include "File/File.h"
-#include "Network/TextEncoding.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Resource/Json/JsonCppLoader.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
-#include <utility>
 
 extern template std::vector<int>::vector(const std::vector<int>&);
 template <>
@@ -306,22 +290,6 @@ constexpr void std::vector<unsigned __int64,std::allocator<unsigned __int64> >::
 
   _Buy_raw(_Newcapacity);
 }
-
-#include "Contents/Repute/ReputeMgr.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Application/ErrorDialog.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Contents/Tables/MessageTable.h"
-#include "File/File.h"
-#include "Network/TextEncoding.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Resource/Json/JsonCppLoader.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
-#include <utility>
 
 template <>
 template <>

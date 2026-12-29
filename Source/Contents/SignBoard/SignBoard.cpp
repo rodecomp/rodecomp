@@ -2,26 +2,11 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Resource/World/TerrainResource.h"
 #include "Contents/World/World.h"
 #include "Network/TextEncoding.h"
-#include "Render/Renderer.h"
-#include "Render/Drawing/SpriteGeometry.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/Bitmap/TextureNames.h"
 #include "Script/LuaScript.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Text/UIStaticText.h"
-#include "UI/Window/UIWindowMgr.h"
 
-#include <cstdlib>
-#include <cstring>
 #include <mbstring.h>
-#include <new>
-#include <windows.h>
-#include <timeapi.h>
 
 // GLOBAL: gl_24892
 CSignBoardMgr* s_signBoardMgr = nullptr;

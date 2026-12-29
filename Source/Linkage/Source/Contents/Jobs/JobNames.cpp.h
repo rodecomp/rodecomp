@@ -2,17 +2,10 @@
 
 #include <map>
 
-#include "Client/Session/Session.h"
-
 extern template std::_Tree_find_result<std::map<unsigned, const char*>::_Mybase::_Nodeptr>
 std::map<unsigned, const char*>::_Mybase::_Find_lower_bound<unsigned>(const unsigned&) const;
 extern template std::map<unsigned, const char*>::iterator std::map<unsigned, const char*>::_Mybase::find(const unsigned&);
-#include "Contents/Jobs/JobNames.h"
-#include "Contents/Jobs/JobId.h"
 #include "Script/LuaScript.h"
-#include <cstring>
-#include <list>
-#include <vector>
 template int* std::allocator<int>::allocate(const std::size_t);
 template void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 extern template const char** std::allocator<const char*>::allocate(const std::size_t);

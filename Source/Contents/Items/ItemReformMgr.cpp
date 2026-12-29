@@ -5,14 +5,9 @@
 #include "Utility/Text/FormatString.h"
 
 extern "C" {
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
 }
 
-#include <new>
 #include <sstream>
-#include <utility>
 
 // GLOBAL: gl_24923
 template <>

@@ -1,9 +1,6 @@
 #pragma once
 
-#include <map>
-
 #include "Contents/Map/MapPropertyMgr.h"
-#include <new>
 
 template <>
 // OFFSET: 0x00CA8000

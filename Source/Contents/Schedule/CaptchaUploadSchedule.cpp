@@ -4,10 +4,6 @@
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-
 struct CaptchaUploadHeader {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::int16_t length;

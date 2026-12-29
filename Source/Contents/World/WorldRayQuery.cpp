@@ -1,6 +1,5 @@
 #include "Contents/World/WorldRayQuery.h"
 #include "Contents/World/WorldSpatialTree.h"
-#include "Utility/Math/Vector3d.h"
 
 #include <cmath>
 

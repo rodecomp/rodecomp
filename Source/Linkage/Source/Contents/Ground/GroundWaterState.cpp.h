@@ -1,12 +1,6 @@
 #pragma once
 
 #include "Contents/Ground/GroundGeometry.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/World/GroundResource.h"
-#include "Utility/Text/FormatString.h"
-#include <algorithm>
-#include <cstring>
-#include <vector>
 template void std::vector<GroundWater>::_Change_array(GroundWater* const, const std::size_t, const std::size_t);
 
 template <>

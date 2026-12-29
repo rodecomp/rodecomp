@@ -1,8 +1,6 @@
 #pragma once
 
 #include "Contents/Items/JobCodeForItem.h"
-#include "Contents/Jobs/JobId.h"
-#include <new>
 
 template void CJobCodeForItem::AddJobCodeFromGroups(unsigned long, int, int, int, int, int, int, int, int, int, int, int);
 template void CJobCodeForItem::AddJobCodeFromGroups(unsigned long, int, int, int, int, int, int, int, int, int);

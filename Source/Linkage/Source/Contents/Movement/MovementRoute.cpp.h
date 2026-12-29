@@ -27,10 +27,6 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
   return *this;
 }
 extern template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PathNode *>>>,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PathNode *>>>,std::_Iterator_base0>::operator++() noexcept; 
-#include <map>
-#include "Contents/Movement/TerrainPathSearch.h"
-#include "Utility/Math/AffineMatrix.h"
-#include <vector>
 
 template <>
 // OFFSET: 0x00AD8080
@@ -71,8 +67,3 @@ constexpr void std::vector<PathCell,std::allocator<PathCell> >::_Resize_realloca
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
-
-#include "Contents/Movement/MovementRouteInterpolation.h"
-#include "Contents/Movement/TerrainPathSearch.h"
-#include "Utility/Math/AffineMatrix.h"
-

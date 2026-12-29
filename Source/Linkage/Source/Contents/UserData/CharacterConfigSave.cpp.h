@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cstdint>
 #include <map>
 #include <string>
 #include <vector>
@@ -9,20 +8,14 @@ extern template std::string& std::string::assign(const char*, std::string::size_
 extern template std::vector<std::string>::~vector();
 template __declspec(noinline) std::_Tree_find_result<std::map<int, std::int64_t>::_Mybase::_Nodeptr> std::map<int, std::int64_t>::_Mybase::_Find_lower_bound<int>(const int&) const;
 
-#include <functional>
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Actors/ActorStateFlags.h"
 #include "Contents/Actors/GameActor.h"
 #include "Contents/World/World.h"
-#include "Network/Packets/PacketLengths.h"
-#include <windows.h>
-#include <timeapi.h>
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 }
-#include "Contents/Skills/AutomaticSkills.h"
 #include "Contents/Skills/SkillId.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
@@ -38,47 +31,7 @@ inline std::_Func_class<bool, const CSkillInfo&>::~_Func_class() noexcept {
 
 #pragma once
 
-#include "Client/Mode/ModeMessage.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/CLoginMode.h"
-#include "Client/Mode/ModeDragState.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Application/Registry.h"
-#include "Client/Replay/Replay.h"
-#include "Client/Session/Session.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Messenger/ClientMessenger.h"
-#include "Contents/Messenger/MessengerMember.h"
-#include "Contents/Navigation/NavigationManager.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "Contents/World/World.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/Surface.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "UI/Login/UIEmailAddressWnd.h"
-#include "UI/Navigation/UIMemorialDunWnd.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/GameSettings/GameSettingsUI.h"
-#include "UI/Navigation/UINavigationV4Wnd.h"
-#include "UI/Party/UIMiniPartyWnd.h"
-#include "UI/Party/MiniPartyWndAreaMgr.h"
-#include "UI/Dialogs/UIMessageBox.h"
-#include "UI/Navigation/UINavigationWnd.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "UI/Events/UIRoulletteWnd.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <new>
-#include <windows.h>
 
 extern template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, UIFrameWnd*>>>, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, UIFrameWnd*>>>, std::_Iterator_base0>::operator++() noexcept;

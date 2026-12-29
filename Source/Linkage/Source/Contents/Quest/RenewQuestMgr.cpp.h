@@ -3,7 +3,6 @@
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(std::_String_constructor_concat_tag, basic_string& _Left, basic_string& _Right);
 
-#include <string>
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::erase(const size_type _Off, const size_type _Count);
 
@@ -11,39 +10,9 @@ constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& 
 template <>
 inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<unsigned int> >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<unsigned int> >,std::_Iterator_base0>::operator++() noexcept;
 
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "Contents/Quest/RenewQuestMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "File/File.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketId.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Script/LuaInstance.h"
-#include "Script/LuaScript.h"
-#include "Utility/Text/FormatString.h"
-#include "Utility/Text/TextEscapes.h"
-#include "UI/Quest/UIOngoingQuestInfo.h"
-#include "UI/Quest/UIRenewQuestUI.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Client/Session/Session.h"
-#include "Resource/MSGSTRINGID.h"
-#include "UI/Quest/UIQuestDisplay.h"
-#include "UI/Status/UIBasicInfoWnd.h"
 extern "C" {
-#include <lua.h>
-#include <lauxlib.h>
 }
-#include <algorithm>
-#include <cstdint>
-#include <cstring>
-#include <format>
-#include <new>
-#include <utility>
-
-#include <map>
-#include <vector>
 
 template <>
 // OFFSET: 0x006774C0
@@ -419,34 +388,6 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const
   }
 }
 
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Contents/Quest/RenewQuestMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "File/File.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketId.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Script/LuaInstance.h"
-#include "Script/LuaScript.h"
-#include "Utility/Text/FormatString.h"
-#include "Utility/Text/TextEscapes.h"
-#include "UI/Quest/UIOngoingQuestInfo.h"
-#include "UI/Quest/UIRenewQuestUI.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Client/Session/Session.h"
-#include "Resource/MSGSTRINGID.h"
-#include "UI/Quest/UIQuestDisplay.h"
-#include "UI/Status/UIBasicInfoWnd.h"
-#include <lua.h>
-#include <lauxlib.h>
-#include <algorithm>
-#include <cstdint>
-#include <cstring>
-#include <format>
-#include <new>
-#include <utility>
 template <>
 template <>
 std::string* std::vector<std::string>::_Ucopy<std::string*>(std::string* _First, std::string* _Last, std::string* _Dest);
@@ -1094,5 +1035,3 @@ inline std::basic_string<char,std::char_traits<char>,std::allocator<char> > std:
 }
 #include "UI/Edit/UIItemTagCtrl.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include <string>

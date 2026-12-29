@@ -3,16 +3,9 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/World/World.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/Projection/RendererViewport.h"
-#include "Render/Renderer.h"
 #include "Render/Primitives/SpriteQuad.h"
-#include "Render/Textures/SpritePixels.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
-#include "Resource/World/TerrainResource.h"
-#include "Utility/Math/Vector3d.h"
 
 // OFFSET: 0x00811C10
 // FUNCTION: fn_10109
