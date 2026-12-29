@@ -109,3 +109,37 @@ void NThread::Suspend() {
     this->m_state = NTHREAD_STATE_SUSPENDED;
   }
 }
+
+#include "Utility/Threading/ConcurrencyResourceManager.h"
+
+// OFFSET: 0x00E93D70
+// FUNCTION: fn_25557
+char* DecodeNarrowText(char* text) {
+  TimerLock* lock = GetTextLock();
+  if (lock->initialized != 0) {
+    EnterCriticalSection(lock);
+  }
+  if (text != nullptr && *text == 1) {
+    {
+    int key = text[1];
+    key *= 3;
+    text[2] = static_cast<char>((key + 0x65) ^ text[2]);
+    ++key;
+    key *= 3;
+    text[3] = static_cast<char>((key + 0x65) ^ text[3]);
+    ++key;
+    const int length = (static_cast<unsigned char>(text[2]) << 8) | static_cast<unsigned char>(text[3]);
+
+    for (int index = 0; index < length; ++index) {
+      key *= 3;
+      text[index] = static_cast<char>((key + 0x65) ^ text[index + 4]);
+      ++key;
+    }
+    text[length] = '\0';
+    }
+  }
+  if (lock->initialized != 0) {
+    LeaveCriticalSection(lock);
+  }
+  return text;
+}

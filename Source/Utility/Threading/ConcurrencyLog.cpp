@@ -157,38 +157,6 @@ char* DecodeThreadText(char* text) {
   return text;
 }
 
-// OFFSET: 0x00E93D70
-// FUNCTION: fn_25557
-__declspec(noinline) char* DecodeNarrowText(char* text) {
-  TimerLock* lock = GetTextLock();
-  if (lock->initialized != 0) {
-    EnterCriticalSection(lock);
-  }
-  if (text != nullptr && *text == 1) {
-    {
-    int key = text[1];
-    key *= 3;
-    text[2] = static_cast<char>((key + 0x65) ^ text[2]);
-    ++key;
-    key *= 3;
-    text[3] = static_cast<char>((key + 0x65) ^ text[3]);
-    ++key;
-    const int length = (static_cast<unsigned char>(text[2]) << 8) | static_cast<unsigned char>(text[3]);
-
-    for (int index = 0; index < length; ++index) {
-      key *= 3;
-      text[index] = static_cast<char>((key + 0x65) ^ text[index + 4]);
-      ++key;
-    }
-    text[length] = '\0';
-    }
-  }
-  if (lock->initialized != 0) {
-    LeaveCriticalSection(lock);
-  }
-  return text;
-}
-
 // OFFSET: 0x00E93EF0
 // FUNCTION: fn_52944
 char* DecodeHexText(char* text) {

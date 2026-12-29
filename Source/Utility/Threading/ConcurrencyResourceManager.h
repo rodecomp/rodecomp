@@ -124,7 +124,7 @@ void CALLBACK fptc(UINT timerId, UINT message, DWORD_PTR user, DWORD_PTR reserve
 
 TimerLock* GetTextLock();
 char* DecodeThreadText(char* text);
-char* DecodeNarrowText(char* text);
+__declspec(nothrow) char* DecodeNarrowText(char* text);
 wchar_t* DecodeWideText(wchar_t* text);
 wchar_t* EncodeWideText(const wchar_t* text);
 bool WriteLogLine(LogWriter* writer, const char* format, ...);
