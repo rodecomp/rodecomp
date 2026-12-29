@@ -27,7 +27,7 @@
 #include <algorithm>
 #include <cstring>
 
-template __declspec(noinline)
+template
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned long, RenewQuestOngoingInfo>>>, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned long, RenewQuestOngoingInfo>>>, std::_Iterator_base0>::operator++() noexcept;
 #include "UI/Quest/UIRenewQuestUI.h"

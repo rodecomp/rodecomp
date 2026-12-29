@@ -47,7 +47,7 @@ void UIQuestDisplay::Paint() {
   int none = 0;
   int multiple = 0;
   int single = 0;
-  for (auto it = manager->m_ongoingQuests.begin(); manager->m_ongoingQuests.end() != it; ++it) {
+  for (auto it = manager->m_ongoingQuests.begin(); manager->m_ongoingQuests.end() != it; it++) {
     const unsigned int questId = it->first;
     const RenewQuestOngoingInfo& info = it->second;
     if (info.m_state != true || info.m_simpleView != true) {
@@ -153,7 +153,7 @@ void UIQuestDisplay::SelectQuestAt(int x, int y) {
   int single = 0;
   int index = 0;
   const auto end = g_renewQuestMgr->m_ongoingQuests.cend();
-  for (auto it = g_renewQuestMgr->m_ongoingQuests.cbegin(); end != it; ++it, ++index) {
+  for (auto it = g_renewQuestMgr->m_ongoingQuests.cbegin(); end != it; it++, ++index) {
     if (single + multiple + none >= 5) {
       break;
     }
@@ -217,7 +217,7 @@ int UIQuestDisplay::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
   case UM_MENU_SELECTED: {
     int index = 0;
     const auto end = g_renewQuestMgr->m_ongoingQuests.end();
-    for (auto it = g_renewQuestMgr->m_ongoingQuests.begin(); end != it; ++it, ++index) {
+    for (auto it = g_renewQuestMgr->m_ongoingQuests.begin(); end != it; it++, ++index) {
       if (index == this->m_selectedIndex) {
         switch (this->m_menuItems[argument1].value) {
         case MENUID_TOGGLE_QUEST_ACTIVE: {
