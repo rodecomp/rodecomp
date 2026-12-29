@@ -291,7 +291,8 @@ template __declspec(noinline) std::_Tree_find_result<std::map<int, std::function
 std::map<int, std::function<CUIFrameWnd*()>>::_Mybase::_Find_lower_bound<int>(const int&) const;
 template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND const, CWebBrowser*>>>, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND const, CWebBrowser*>>>, std::_Iterator_base0>::operator++() noexcept;
-template __declspec(noinline) void std::map<UIWindow*, SnapRectangle>::_Mybase::clear() noexcept;
+template <>
+void std::map<UIWindow*, SnapRectangle>::_Mybase::clear() noexcept;
 template void std::vector<unsigned char>::_Buy_nonzero(const std::size_t);
 template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SavedWindowRectangle*>>>, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SavedWindowRectangle*>>>, std::_Iterator_base0>::operator++() noexcept;
@@ -1665,20 +1666,6 @@ inline auto std::list<UIWindow *,std::allocator<UIWindow *> >::erase(const const
   const auto _Result = _Where._Ptr->_Next;
   _Node::_Freenode(_Getal(), _Mypair._Myval2._Unlinknode(_Where._Ptr));
   return _Make_iter(_Result);
-}
-
-template <>
-// OFFSET: 0x00AB0D00
-// FUNCTION: fn_17324
-inline void std::_Tree<std::_Tmap_traits<UIWindow *,SnapRectangle,std::less<UIWindow *>,std::allocator<std::pair<UIWindow * const,SnapRectangle> >,0> >::clear() noexcept {
-  const auto _Scary = _Get_scary();
-  _Scary->_Orphan_ptr(nullptr);
-  auto _Head = _Scary->_Myhead;
-  _Scary->_Erase_tree(_Getal(), _Head->_Parent);
-  _Head->_Parent = _Head;
-  _Head->_Left = _Head;
-  _Head->_Right = _Head;
-  _Scary->_Mysize = 0;
 }
 
 template <>

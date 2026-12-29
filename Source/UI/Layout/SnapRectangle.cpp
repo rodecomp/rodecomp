@@ -91,3 +91,21 @@ void SnapRectangle::Snap(const SnapRectangle& other, int& dx, int& dy) const {
     }
   }
 }
+
+#include <map>
+
+class UIWindow;
+
+template <>
+// OFFSET: 0x00AB0D00
+// FUNCTION: fn_17324
+void std::_Tree<std::_Tmap_traits<UIWindow*, SnapRectangle, std::less<UIWindow*>, std::allocator<std::pair<UIWindow* const, SnapRectangle>>, false>>::clear() noexcept {
+  const auto _Scary = _Get_scary();
+  _Scary->_Orphan_ptr(nullptr);
+  auto _Head = _Scary->_Myhead;
+  _Scary->_Erase_tree(_Getal(), _Head->_Parent);
+  _Head->_Parent = _Head;
+  _Head->_Left = _Head;
+  _Head->_Right = _Head;
+  _Scary->_Mysize = 0;
+}
