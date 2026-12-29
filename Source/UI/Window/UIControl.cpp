@@ -1,43 +1,23 @@
-#include "Client/Mode/CMode.h"
 #include "Client/Session/Session.h"
-#include "Contents/Items/ItemType.h"
-#include "UI/Window/UIControl.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Buttons/UIRadioButton.h"
-#include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Lists/UIListBoxTemplate.h"
-#include "UI/Lists/UIThumb.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIPadding.h"
 #include "UI/Window/UIProgressBar.h"
 #include "UI/Text/UIStaticTextControl.h"
 #include "UI/Text/UITextViewerControl.h"
-#include "UI/Lists/UIVScrollBar.h"
 #include "Render/Text/FontCache.h"
 #include "Script/LuaScript.h"
-#include "UI/Text/ColoredText.h"
 #include "UI/Layout/SnapMgr.h"
-#include "Client/Input/InputCharset.h"
-#include "Render/Text/TextContext.h"
-#include "Render/Renderer.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include "UI/AdventureGuide/UIAdventureGuide.h"
-#include "UI/Window/FrameSkin.h"
 #include "UI/Text/CreateLineInfo.h"
 
 #include <algorithm>
-#include <cmath>
-#include <cstdio>
-#include <new>
-#include <windows.h>
 
 namespace {
   constexpr int grayscaleAuxiliaryMode = 1;

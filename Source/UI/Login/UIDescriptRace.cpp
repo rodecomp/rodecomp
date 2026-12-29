@@ -3,9 +3,6 @@
 #include "UI/Login/UIDescriptRace.h"
 #include "UI/Buttons/ButtonState.h"
 
-#include <windows.h>
-#include <mmsystem.h>
-
 // OFFSET: 0x00871FD0
 // FUNCTION: fn_11112
 UIDescriptRaceText::~UIDescriptRaceText() {

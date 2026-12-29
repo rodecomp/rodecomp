@@ -2,9 +2,6 @@
 #include "UI/Window/UIControl.h"
 #include "UI/Window/UIWindowMgr.h"
 
-#include <string>
-#include <windows.h>
-
 // OFFSET: 0x009ED4B0
 // FUNCTION: fn_45741
 CUIEditCtrl::~CUIEditCtrl() = default;

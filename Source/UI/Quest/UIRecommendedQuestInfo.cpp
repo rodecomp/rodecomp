@@ -1,18 +1,14 @@
 #include "UI/Quest/UIRecommendedQuestInfo.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include "UI/Window/WindowId.h"
 
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Quest/RenewQuestMgr.h"
-#include "Render/Renderer.h"
 #include "UI/Quest/UIRenewQuestWnd.h"
 #include "UI/Text/UIStaticTextControl.h"
 #include "UI/Window/UIRegisterMgr.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
 #include <format>
 
 // OFFSET: 0x00A58910

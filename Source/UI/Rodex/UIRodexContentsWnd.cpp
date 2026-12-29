@@ -1,24 +1,14 @@
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
 #include "Render/Text/FontCache.h"
 #include "UI/Window/UIEnums.h"
-#include "Render/Text/TextContext.h"
 #include "UI/Rodex/UIRodexContentsWnd.h"
-#include "Client/Mode/CMode.h"
 
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "Contents/Rodex/RodexMailStore.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Network/Packets/NoticeEnums.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
@@ -28,23 +18,14 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
 #include "UI/Rodex/UIRodexInboxWnd.h"
-#include "UI/Shop/ItemDrawing.h"
 #include "UI/Navigation/NavigationLink.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Text/GroupedInteger.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/PacketId.h"
-#include "UI/Rodex/UIRodexInboxWnd.h"
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <map>
 
 // OFFSET: 0x004763F0
 // FUNCTION: fn_48958

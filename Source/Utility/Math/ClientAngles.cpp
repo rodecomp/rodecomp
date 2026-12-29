@@ -1,16 +1,7 @@
-#include "Utility/Math/AffineMatrix.h"
 #include "Utility/Math/RayTriangle.h"
-#include "Utility/Math/Vector3d.h"
 
 #include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Resource/Models/GrannyModelResource.h"
-#include "Resource/Models/ModelResource.h"
-
-#include <algorithm>
-#include <bit>
-#include <cmath>
-#include <cstring>
 
 // STATIC: 0x01312438
 // GLOBAL: gl_21913

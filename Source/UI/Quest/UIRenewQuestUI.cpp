@@ -1,14 +1,9 @@
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Quest/UIRenewQuestUI.h"
 #include "Utility/Cipher/EncryptedName.h"
-#include "Client/Replay/Replay.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Quest/RenewQuestMgr.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Network/TextEncoding.h"
-#include "Render/Renderer.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIRadioButton.h"
@@ -18,33 +13,13 @@
 #include "UI/Quest/UIRecommendedQuestInfo.h"
 #include "UI/Text/UIStaticTextControl.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "UI/Window/UIRegisterMgr.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
-#include "Client/Input/InputCharset.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "UI/Items/UIGameItem.h"
-#include "UI/Lists/UIVScrollBar.h"
 #include "UI/Quest/UIRenewQuestWnd.h"
-#include "UI/Text/UITextViewerControl.h"
-#include "Utility/Text/FormatString.h"
-#include <algorithm>
-#include <string>
 
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/ActiveQuestPacket.h"
 #include "Network/Packets/PacketId.h"
-#include <cmath>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
-#include <format>
-
 
 template <>
 int CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::AddData(const unsigned long& value, bool refresh);

@@ -1,14 +1,6 @@
 #pragma once
 
-#include "UI/Window/FrameSkin.h"
 #include "Resource/ResourceMgr.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Window/UIRegisterMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include <new>
-#include <utility>
-#include <map>
 
 template
 std::_Tree_find_result<std::map<int, POINT>::_Mybase::_Nodeptr>

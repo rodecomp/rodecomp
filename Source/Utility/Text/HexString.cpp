@@ -1,7 +1,5 @@
 #include "Utility/Text/HexString.h"
 
-#include <cstring>
-
 // OFFSET: 0x00AF9F80
 // FUNCTION: fn_18285
 int ParseHexString(const char* text) {

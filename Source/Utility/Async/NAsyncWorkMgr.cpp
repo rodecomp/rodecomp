@@ -1,7 +1,5 @@
 #include "Utility/Async/NAsyncWorkMgr.h"
 
-#include <new>
-
 // OFFSET: 0x007313C0
 // FUNCTION: fn_07547
 NAsyncWorkMgr::NAsyncWorkMgr(std::uint32_t workers) : m_workerCount(workers), m_requests(nullptr), m_responses(nullptr) {

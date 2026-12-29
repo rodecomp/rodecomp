@@ -1,6 +1,5 @@
 #include "UI/Rodex/UIRodexInboxWnd.h"
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Contents/Tables/MessageTable.h"
@@ -8,10 +7,7 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Network/Packets/NoticeEnums.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBasicButton.h"
@@ -24,13 +20,10 @@
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Navigation/NavigationLink.h"
 #include "UI/Edit/UIEditCtrl.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include <algorithm>
-#include <cstring>
-#include <list>
 
 namespace {
 #pragma pack(push, 1)

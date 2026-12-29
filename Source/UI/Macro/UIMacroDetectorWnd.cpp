@@ -1,21 +1,13 @@
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Input/InputCharset.h"
 #include "UI/Macro/UIMacroDetectorWnd.h"
-#include "Client/Input/Language.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Macro/UICaptchaPreviewWnd.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/PacketId.h"
-#include <cstdlib>
-#include <cstring>
-#include <windows.h>
 #include <timeapi.h>
 
 namespace {

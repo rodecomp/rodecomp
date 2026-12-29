@@ -1,9 +1,5 @@
 #include "Client/Session/Session.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Render/Primitives/AlphaRectangle.h"
-#include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
@@ -12,12 +8,6 @@
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "UI/Skill/UISkillDescribeWnd.h"
 #include "Utility/Text/FormatString.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
-#include <string>
-#include <vector>
 
 // OFFSET: 0x008D0D80
 // FUNCTION: fn_12090

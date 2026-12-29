@@ -1,12 +1,8 @@
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Client/Mode/ModeEvents.h"
 #include "Client/Session/Session.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Text/TextContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
@@ -19,10 +15,8 @@
 #include "UI/Party/UIRequestJoinPartyWnd.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Text/UITextViewer.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdio>
 
 // INLINED
 static void SetViewerBackground(UITextViewer* viewer, std::uint32_t color) {

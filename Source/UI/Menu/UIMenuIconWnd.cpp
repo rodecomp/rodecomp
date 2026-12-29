@@ -1,34 +1,21 @@
-#include "Render/Renderer.h"
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Menu/UIMenuIconWnd.h"
 
 #include "Client/Application/ApplicationWindow.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
-#include "Contents/EntryQueue/EntryQueueMgr.h"
-#include "Contents/Guild/GuildMgr.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/UiOpenPacket.h"
 #include "Script/LuaScript.h"
-#include "UI/Navigation/UINavigationWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 
-#include <windows.h>
 #include <shellapi.h>
 
-#include <algorithm>
-#include <cstdint>
-#include <cstring>
-#include <string>
 #include "Contents/Guild/GuildInfo.h"
 
 #include "Resource/MSGSTRINGID.h"

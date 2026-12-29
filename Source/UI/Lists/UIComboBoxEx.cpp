@@ -1,18 +1,7 @@
 #include "UI/Window/UIWindowMgr.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Lists/UIComboBoxEx.h"
-#include "UI/Lists/UIListBox.h"
-#include "UI/Lists/UIScrollBar.h"
 #include "UI/Navigation/UIScrollBarNavi.h"
-#include "UI/Window/WindowManagerWindows.h"
-
-#include <algorithm>
 
 // OFFSET: 0x0087B5A0
 // FUNCTION: fn_11243

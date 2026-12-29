@@ -1,21 +1,15 @@
-#include "Client/Mode/CMode.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/UIEnums.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Tables/ForbiddenWords.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Shop/UIMerchantShopTitle.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
 #include "UI/Text/UIStaticText.h"
-#include "UI/Text/ColoredText.h"
 
 // OFFSET: 0x008519B0
 // FUNCTION: fn_45642

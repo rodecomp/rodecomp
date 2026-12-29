@@ -1,7 +1,6 @@
 #include "Utility/Hash/MD5.h"
 
 #include <cstring>
-#include <cwchar>
 #include <windows.h>
 
 namespace {

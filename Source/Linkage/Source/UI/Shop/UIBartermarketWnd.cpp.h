@@ -1,39 +1,8 @@
 #pragma once
 
 #include "UI/Shop/UIBartermarketWnd.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "Client/Mode/ModeMessage.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/ModeDragState.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Tables/MessageTable.h"
 #include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Shop/ItemDrawing.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Window/UIResizer.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
-#include <fmt/core.h>
 #include <format>
-#include <map>
-#include <new>
-#include <string>
 
 extern template std::vector<int>::vector(const std::vector<int>&);
 extern template std::vector<const char*>::vector(const std::vector<const char*>&);
@@ -47,46 +16,7 @@ template __forceinline std::pair<bool, BarterMarketItem> std::make_pair<bool, Ba
 template std::pair<bool, BarterMarketEntry> std::make_pair<bool, BarterMarketEntry&>(bool&&, BarterMarketEntry&);
 
 
-#include "UI/Shop/UIBartermarketWnd.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "Client/Mode/ModeMessage.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Edit/ItemDropCountMode.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/ModeDragState.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Items/ItemDescriptionCopy.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemType.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Shop/ItemDrawing.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Window/UIResizer.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
-#include <fmt/core.h>
-#include <format>
-#include <map>
-#include <new>
-#include <string>
-
 template void std::vector<BarterChunk16>::_Buy_raw(const std::size_t);
-
-#include "Linkage/Source/UI/Shop/BarterChunkVectorCopy.h"
 
 template <>
 template <>
@@ -126,7 +56,6 @@ inline std::list<BarterMarketItem,std::allocator<BarterMarketItem> >::list(const
     : _Mypair(std::_One_then_variadic_args_t{}, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {
   _Construct_range_unchecked(_Right._Unchecked_begin(), _Right._Unchecked_end());
 }
-#include <utility>
 
 // OFFSET: 0x008402A0
 // FUNCTION: fn_47698

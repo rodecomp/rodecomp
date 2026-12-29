@@ -1,13 +1,10 @@
 #include "UI/Items/UIMakeTargetProcessWnd.h"
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/ReplayChunkTag.h"
 
-#include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemId.h"
@@ -15,16 +12,10 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Shop/ItemDrawing.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Items/UIItemWnd.h"
-#include <cstdint>
-#include <cstring>
-#include <vector>
 
 // INLINED
 static void AppendReplayRecord(std::vector<unsigned char>& records, const std::vector<unsigned char>& record) {

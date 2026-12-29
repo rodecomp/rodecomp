@@ -1,7 +1,4 @@
 #include "Utility/Async/NAsyncWorkQueue.h"
-#include "Utility/Threading/NSyncObject.h"
-
-#include <algorithm>
 
 // OFFSET: 0x00731D70
 // FUNCTION: fn_07565

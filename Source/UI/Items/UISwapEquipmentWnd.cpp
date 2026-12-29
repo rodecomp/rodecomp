@@ -1,48 +1,27 @@
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Items/UISwapEquipmentWnd.h"
 #include "UI/Window/UIEnums.h"
 #include "Contents/Items/ItemType.h"
 
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/Pc.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/World/World.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Script/LuaScript.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/ButtonState.h"
-#include "UI/Chat/UINewChatWnd.h"
 #include "UI/Dialogs/UINpcEditDialogWnd.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
-#include "UI/Shop/ItemDrawing.h"
 #include "UI/Login/FuncDrawWNDChar.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Items/UIEquipWnd.h"
-#include <windows.h>
-#include <timeapi.h>
-
-#include <cstdint>
-#include <cstring>
-#include <map>
-#include <new>
-#include <string>
 
 // OFFSET: 0x0082F560
 // FUNCTION: fn_10387

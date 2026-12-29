@@ -1,11 +1,5 @@
 #include "UI/Layout/SnapRectangle.h"
 
-#include "Utility/Text/TextTokens.h"
-
-#include <cstdlib>
-#include <cstring>
-#include <utility>
-
 namespace {
   constexpr int snapTolerance = 10;
 

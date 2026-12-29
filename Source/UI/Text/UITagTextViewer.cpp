@@ -1,14 +1,10 @@
 #include "UI/Text/UITagTextViewer.h"
 #include "UI/Window/UIEnums.h"
 
-#include <algorithm>
-
-#include "Contents/Map/MapSkyMgr.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Dialogs/UISayDialogWnd.h"
 #include "UI/Lists/UIScrollBar.h"
-#include "UI/Text/CreateLineInfo.h"
 #include "UI/Window/WindowManagerWindows.h"
 
 namespace {

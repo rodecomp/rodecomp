@@ -2,31 +2,19 @@
 #include "UI/Login/UISelCharForUServerWnd.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/CLoginMode.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Session/Session.h"
-#include "Contents/Actors/Pc.h"
-#include "Contents/Actors/Resources/EquipmentResourceMgr.h"
-#include "Contents/Sprites/SpriteRidingOffset.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Render/Renderer.h"
 #include "UI/Text/UICharInfoBalloonText.h"
-#include "UI/Text/UITextViewer.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <string>
-#include <timeapi.h>
 
 #pragma pack(push, 1)
 struct PACKET_CZ_SELECT_CHARACTERS {

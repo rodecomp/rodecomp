@@ -2,41 +2,22 @@
 #include "UI/Party/UIPartyInfoWnd.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Input/Mouse.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Map/MapInfoMgr.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/World/World.h"
-#include "File/ShortcutFilename.h"
-#include "Render/Renderer.h"
 #include "Resource/Bitmap/BitmapResource.h"
-#include "UI/Buttons/UITextButton.h"
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Messenger/ClientMessenger.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Gauges/UIPcGage.h"
-#include "UI/Party/MiniPartyGrid.h"
-#include "UI/Layout/SnapMgr.h"
-#include "UI/Party/MiniPartyWndAreaMgr.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Client/Mode/CMode.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Party/UIPartySettingWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include <windows.h>
-#include <timeapi.h>
-#include <new>
-
-#include <cstdio>
-#include <cstring>
-#include <list>
-#include <string>
 
 // OFFSET: 0x00740B80
 // FUNCTION: fn_07731

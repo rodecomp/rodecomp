@@ -1,9 +1,4 @@
 #include "Utility/Text/TextEscapes.h"
-#include "Client/Application/ApplicationWindow.h"
-#include "Utility/Text/FormatString.h"
-
-#include <cstring>
-#include <windows.h>
 
 // OFFSET: 0x00AFA170
 // FUNCTION: fn_52234

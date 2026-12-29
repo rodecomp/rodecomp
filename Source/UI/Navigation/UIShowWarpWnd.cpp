@@ -1,19 +1,13 @@
 #include "UI/Navigation/UIShowWarpWnd.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Lists/UIListBox.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
-#include <string>
-#include <string_view>
 
 // OFFSET: 0x00947BD0
 // FUNCTION: fn_51291

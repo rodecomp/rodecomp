@@ -1,35 +1,24 @@
 #include "UI/Macro/UICaptchaRegisterWnd.h"
 #include "Resource/Json/JsonCppLoader.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Client/Application/Launcher.h"
 #include "Client/Input/InputCharset.h"
-#include "Client/Input/Language.h"
 #include "Contents/Tables/MessageTable.h"
 #include "File/File.h"
 #include "File/FileEnumeration.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Buttons/UIStaticBitmap.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/PacketId.h"
-#include <cstdlib>
-#include <cstring>
-#include <list>
-#include <string>
 #include <zlib.h>
 
 namespace {

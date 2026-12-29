@@ -1,8 +1,6 @@
 #define UITREEVIEW_NODE_DESTRUCTOR
 #include "UI/Lists/UITreeView.h"
 
-#include <cstring>
-
 // OFFSET: 0x0086F180
 // FUNCTION: fn_11087
 UITreeView::UITreeView() : UIWindow(0) {

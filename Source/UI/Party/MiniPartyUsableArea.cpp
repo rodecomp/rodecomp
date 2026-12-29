@@ -1,5 +1,3 @@
-#include "UI/Window/WindowId.h"
-#include "UI/Party/MiniPartyGrid.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Party/MiniPartyWndAreaMgr.h"

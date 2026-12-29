@@ -1,17 +1,13 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Navigation/UINavigationHelpWnd.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
 #include "Contents/Navigation/NavigationManager.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Navigation/UIRoMapWnd.h"
 #include "UI/Navigation/UIListBoxNaviSearch.h"
 
 #include "Contents/Tables/MessageTable.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Text/UITextViewer.h"
-#include "UI/Window/WindowManagerWindows.h"
 
 #include "Resource/MSGSTRINGID.h"
 // OFFSET: 0x00921530

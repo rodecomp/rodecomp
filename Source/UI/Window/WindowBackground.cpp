@@ -1,25 +1,11 @@
 #include "Client/Session/Session.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/SpritePixels.h"
-#include "Render/Textures/Texture.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Window/UIWindow.h"
-#include "UI/Window/WindowBorder.h"
-
-#include <cstring>
-#include <string>
-#include <windows.h>
 
 namespace {
   constexpr int panelOutlinePaletteX = 14;

@@ -1,13 +1,6 @@
-#include "UI/Window/FrameSkin.h"
-#include "Resource/ResourceMgr.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
 #include "UI/Window/UIRegisterMgr.h"
 #include "UI/Exchange/UIExchangeUI.h"
-#include "UI/Window/WindowBorder.h"
-
-#include <new>
-#include <utility>
 
 template <>
 // OFFSET: 0x009E67F0

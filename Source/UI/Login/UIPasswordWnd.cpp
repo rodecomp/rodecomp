@@ -1,17 +1,11 @@
 #include "UI/Login/UIPasswordWnd.h"
-#include "UI/Window/UIEnums.h"
 
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Security/SecondPwdRandom.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Buttons/ButtonState.h"
 #include "UI/Text/UIStaticText.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <string>
 
 // OFFSET: 0x008C89F0
 // FUNCTION: fn_11965

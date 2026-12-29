@@ -1,14 +1,9 @@
 #include "Client/Session/Session.h"
-#include "Contents/Store/MCStoreInfoBackup.h"
 #include "UI/Shop/PriceColor.h"
 #include "UI/Shop/UIMerchantShopMakeWnd.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Edit/UIEditCtrl.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/GroupedInteger.h"
-
-#include <cstdlib>
-#include <cstring>
 
 // OFFSET: 0x00970E60
 // FUNCTION: fn_13262

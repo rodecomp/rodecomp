@@ -1,10 +1,8 @@
 #include "UI/Login/UIWaitDBSaveWnd.h"
-#include "UI/Window/WindowId.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 
-#include "Render/Textures/SpritePixels.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
@@ -12,13 +10,7 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIButton.h"
 #include "UI/Window/WindowManagerWindows.h"
-#include "Utility/Cipher/XorBytes.h"
 
-#include <cstddef>
-#include <cstdint>
-#include <new>
-
-#include <windows.h>
 #include <timeapi.h>
 
 namespace {

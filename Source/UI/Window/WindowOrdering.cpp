@@ -1,26 +1,17 @@
 #include "UI/Events/UIRoulletteWnd.h"
 #include "UI/GameSettings/TalkType.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Session/Session.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Messenger/MessengerMember.h"
 #include "Contents/Messenger/MessengerWindows.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/UIWindowMgr.inl"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "UI/Clan/UIClanWnd.h"
 #include "UI/Dialogs/UIMenuWnd.h"
 #include "UI/Guild/UIGuildWnd.h"
 #include "UI/Login/UIChangeNameWnd.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Login/UISelCharForUServerWnd.h"
 #include "UI/Login/UIWaitDBSaveWnd.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
-#include "UI/Party/UIMiniPartyWnd.h"
-
-#include <algorithm>
 
 template <>
 // OFFSET: 0x00A88C10

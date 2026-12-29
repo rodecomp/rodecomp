@@ -1,13 +1,8 @@
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UIBmpTextButton.h"
 #include "UI/Text/UIStaticText.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
 
 #include <atlconv.h>
-#include <cstdio>
 
 // OFFSET: 0x00851E10
 // FUNCTION: fn_10699

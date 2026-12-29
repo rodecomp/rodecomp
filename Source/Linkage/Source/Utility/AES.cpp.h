@@ -1,8 +1,6 @@
 #pragma once
 
 #include "Utility/AES.h"
-#include <cstring>
-#include <vector>
 
 template <>
 // OFFSET: 0x0057C8D0

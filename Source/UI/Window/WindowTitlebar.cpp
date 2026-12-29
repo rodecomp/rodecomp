@@ -3,7 +3,6 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Text/UIStaticText.h"
-#include "UI/Window/UIWindow.h"
 
 // OFFSET: 0x008D2CE0
 // FUNCTION: fn_12098

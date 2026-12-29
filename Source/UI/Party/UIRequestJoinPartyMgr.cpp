@@ -1,13 +1,8 @@
 #include "UI/Party/UIRequestJoinPartyMgr.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
-
-#include <algorithm>
-#include <cstdio>
-#include <new>
 
 // STATIC: 0x01450CEC
 // GLOBAL: gl_24363

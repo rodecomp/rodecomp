@@ -2,8 +2,6 @@
 #include "UI/Buttons/ButtonState.h"
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
-#include "File/ShortcutFilename.h"
-#include "Render/DeviceContext/DeviceContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"

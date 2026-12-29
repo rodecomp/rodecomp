@@ -1,11 +1,6 @@
 #include "Utility/Threading/ConcurrencyResourceManager.h"
 
-#include <cstdarg>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 #include <mbstring.h>
-#include <new>
 
 // GLOBAL: gl_26237
 char g_logLineFormat[31] = "\x01\xC8\xBD\x6A\xAC\xE4\x87\x3C\x7B\xD9\x1D\xF2\x1D\x9E\x00\x98\x03\xA8\xA7\x35\x59\x47\xF1\xD8\x01\xBC\x28\x13\x54\x4E";

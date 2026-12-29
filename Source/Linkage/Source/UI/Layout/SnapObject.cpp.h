@@ -1,7 +1,6 @@
 #pragma once
 
 #include "UI/Layout/SnapObject.h"
-#include "UI/Window/UIWindow.h"
 
 // OFFSET: 0x007E2360
 // FUNCTION: fn_09696

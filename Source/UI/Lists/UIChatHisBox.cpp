@@ -1,23 +1,12 @@
-#include "Render/Text/FontCache.h"
-#include "Client/Input/InputCharset.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemLink.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Actors/PlayerNameDictionary.h"
-#include "Contents/Tables/TipBoxTitles.h"
-#include "Network/TextEncoding.h"
 #include "UI/Buttons/UIItemTagButton.h"
 #include "UI/Buttons/UINaviLinkButton.h"
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstring>
-#include <new>
-#include <string>
 
 // INLINED
 static const std::string ButtonLabel(const UIItemTagButton* button) {

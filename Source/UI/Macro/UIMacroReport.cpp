@@ -1,28 +1,16 @@
 #include "UI/Macro/UIMacroReport.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Render/Renderer.h"
 #include "UI/Buttons/UIRadioButton.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Text/UIStaticTextControl.h"
-#include "UI/Window/UIControl.h"
 #include "UI/Window/WindowManagerWindows.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "UI/Window/UIRegisterMgr.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
-
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
-#include <functional>
-#include <string>
 
 // INLINED
 inline std::string EditBoxText(CUIEditBox* editBox) {

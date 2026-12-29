@@ -1,11 +1,4 @@
-#include "Render/DeviceContext/DeviceContext.h"
 #include "UI/Lists/UIDropDownBox.h"
-#include "UI/Navigation/UINavigationV4Wnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/WindowBorder.h"
-
-#include <algorithm>
 
 // OFFSET: 0x009E3300
 // FUNCTION: fn_45427

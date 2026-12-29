@@ -1,18 +1,7 @@
-#include <new>
 #include "Render/DeviceContext/DCSurface.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Lists/UIScrollWnd.h"
-#include "Render/DeviceContext/DCBitmap.h"
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/Texture.h"
 #include "UI/Lists/UIScrollBar.h"
-
-#include <bit>
-#include <cstdint>
-#include <cstdlib>
-#include <list>
-#include <utility>
 
 // OFFSET: 0x009AC800
 // FUNCTION: fn_45752

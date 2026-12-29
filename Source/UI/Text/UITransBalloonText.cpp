@@ -1,10 +1,5 @@
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Text/TextContext.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Text/UITransBalloonText.h"
-#include "UI/Window/WindowBorder.h"
-
-#include <cstring>
 
 // OFFSET: 0x00850810
 // FUNCTION: fn_10680

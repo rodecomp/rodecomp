@@ -1,13 +1,7 @@
-#include <cstdio>
-#include <cstring>
 #include "Client/Replay/Replay.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Resource/MSGSTRINGID.h"
-#include <string>
-#include "UI/Window/UIEnums.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/ButtonState.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Replay/UIReplayListBox.h"
 #include "UI/Replay/UISelectReplayDataWnd.h"

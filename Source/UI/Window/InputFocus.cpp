@@ -1,6 +1,5 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIWindow.h"
-#include "UI/Window/WindowId.h"
 
 // OFFSET: 0x00AA9B40
 // FUNCTION: fn_17256

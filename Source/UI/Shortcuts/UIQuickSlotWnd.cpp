@@ -1,39 +1,17 @@
-#include "UI/Window/WindowId.h"
-#include "Client/Mode/ModeMessage.h"
-#include "Contents/CombatTypes.h"
-#include "Contents/Items/ItemId.h"
 #include "UI/Shortcuts/UIQuickSlotWnd.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include "Contents/Skills/ClientSkills.h"
 #include "Render/DX7/RenderSystemDX7.h"
-#include "Resource/ResourceMgr.h"
 #include "UI/Window/WindowManagerWindows.h"
-#include "Client/Input/InputCharset.h"
 #include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Hotkeys/HotkeyInfo.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "UI/Window/UIBasicCtrl.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Skill/UISkillDescribeWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <list>
-#include <string>
 
 // OFFSET: 0x00930EB0
 // FUNCTION: fn_12696

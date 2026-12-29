@@ -15,21 +15,7 @@ std::map<UIWindow*, TagTextViewer::Position>::_Mybase::~_Tree() noexcept {
   scary->_Erase_head(this->_Getal());
 }
 
-#include <string>
 #include "UI/Text/UITagTextViewer.h"
-#include <map>
-
-#include <map>
-#include "UI/Text/UITagTextViewer.h"
-#include "UI/Window/UIEnums.h"
-#include <algorithm>
-#include "Contents/Map/MapSkyMgr.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UITextButton.h"
-#include "UI/Dialogs/UISayDialogWnd.h"
-#include "UI/Lists/UIScrollBar.h"
-#include "UI/Text/CreateLineInfo.h"
-#include <vector>
 
 extern template std::string::basic_string(const char*);
 template <>
@@ -138,16 +124,6 @@ constexpr void std::vector<LineWindows,std::allocator<LineWindows> >::_Tidy() no
     _Myend = nullptr;
   }
 }
-
-#include "UI/Text/UITagTextViewer.h"
-#include "UI/Window/UIEnums.h"
-#include <algorithm>
-#include "Contents/Map/MapSkyMgr.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UITextButton.h"
-#include "UI/Dialogs/UISayDialogWnd.h"
-#include "UI/Lists/UIScrollBar.h"
-#include "UI/Text/CreateLineInfo.h"
 
 template <>
 // OFFSET: 0x0083DFD0

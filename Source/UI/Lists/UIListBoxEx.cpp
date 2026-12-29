@@ -1,17 +1,10 @@
-#include "Render/DeviceContext/DeviceContext.h"
 #include "UI/Window/UIEnums.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/SkinPalette.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Lists/UIListBox.h"
 #include "UI/Lists/UIComboBoxEx.h"
-#include "UI/Lists/UIListBoxEx.h"
 #include "UI/Lists/UIScrollBar.h"
-
-#include <algorithm>
-#include <utility>
 
 // OFFSET: 0x0086CD40
 // FUNCTION: fn_11037

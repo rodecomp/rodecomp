@@ -1,30 +1,19 @@
 #include "UI/Chat/UINewChatWnd.h"
 #include "Resource/Json/JsonCppLoader.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Quest/UIQuestDisplay.h"
 #include "UI/Quest/UIRenewQuestUI.h"
 #include "UI/Quest/UIRenewQuestWnd.h"
 #include "Client/Input/Mouse.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Quest/RenewQuestMgr.h"
-#include "Contents/UserData/NormalItemSlots.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Render/Renderer.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "UI/Text/ColoredText.h"
 #include "UI/Navigation/NavigationLink.h"
-#include "UI/Text/TextMarkup.h"
-#include "UI/Text/UITextViewer.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/ActiveQuestPacket.h"
 #include "Network/Packets/PacketId.h"
-#include <algorithm>
-#include <cstring>
 
 // OFFSET: 0x00948D10
 // FUNCTION: fn_12881

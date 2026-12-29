@@ -1,7 +1,5 @@
 #include "Utility/Text/Base64.h"
 
-#include <algorithm>
-
 namespace {
   // STRING: st_01143
   const char standardAlphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";

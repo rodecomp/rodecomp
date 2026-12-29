@@ -1,9 +1,7 @@
 #include "UI/Status/UIPetEvolutionWnd.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Client/Session/Session.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Pet/PetEvolutionMgr.h"
 #include "Network/Connection/Connection.h"
@@ -12,17 +10,11 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <string>
 
 // OFFSET: 0x009AAF30
 // FUNCTION: fn_13761

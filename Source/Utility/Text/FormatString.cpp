@@ -1,17 +1,11 @@
 #include <winsock2.h>
 
 #include "Network/NIPAddr.h"
-#include "Utility/Text/FormatString.h"
 #include "Utility/Text/SourceMessage.h"
 #include "Utility/Threading/NSyncObject.h"
 
 #include <array>
-#include <cstdarg>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 #include <map>
-#include <windows.h>
 
 // GLOBAL: gl_24365
 static char s_numberBuffer[1024];

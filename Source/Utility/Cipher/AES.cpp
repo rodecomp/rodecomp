@@ -1,7 +1,6 @@
 #include "Utility/Cipher/AES.h"
 
 #include <cstring>
-#include <exception>
 #include <windows.h>
 
 // GLOBAL: gl_24955

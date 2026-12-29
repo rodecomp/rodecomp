@@ -1,20 +1,6 @@
 #pragma once
 
-#include <new>
-#include "Render/DeviceContext/DCSurface.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Lists/UIScrollWnd.h"
-#include "Render/DeviceContext/DCBitmap.h"
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/Texture.h"
-#include "UI/Lists/UIScrollBar.h"
-#include <bit>
-#include <cstdint>
-#include <cstdlib>
-#include <list>
-#include <utility>
-#include <map>
 
 extern template std::_Tree_node<std::pair<UIWindow * const,tagPOINT>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,tagPOINT> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<UIWindow * const,tagPOINT>,void *> *>,std::_Tree_node<std::pair<UIWindow * const,tagPOINT>,void *> * const) noexcept;
 template <>

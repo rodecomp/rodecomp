@@ -1,32 +1,16 @@
-#include "UI/Window/WindowId.h"
-#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Quest/UIOngoingQuestInfo.h"
 #include "UI/Quest/UIRecommendedQuestInfo.h"
 #include "UI/Quest/UIRenewQuestUI.h"
 
 #include "Client/Input/InputCharset.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "Contents/Quest/RenewQuestMgr.h"
-#include "Render/Renderer.h"
 #include "UI/Items/UIGameItem.h"
-#include "UI/Lists/UIVScrollBar.h"
 #include "UI/Quest/UIRenewQuestWnd.h"
 #include "UI/Text/UIStaticTextControl.h"
-#include "UI/Text/UITextViewerControl.h"
 #include "UI/Window/UIRegisterMgr.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
-#include <format>
-#include <string>
 
 // OFFSET: 0x00A55140
 // FUNCTION: fn_49365

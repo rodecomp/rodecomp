@@ -1,8 +1,6 @@
 #include "UI/Window/UIWindow.h"
 #include "UI/Layout/WindowCoordinates.h"
 
-#include <cstdint>
-
 // OFFSET: 0x00859050
 // FUNCTION: fn_45622
 bool WindowsOverlap(const UIWindow* first, const UIWindow* second) {

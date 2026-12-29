@@ -1,5 +1,4 @@
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Repute/UIReputeWnd.h"
 #include "Contents/Tables/MessageTable.h"
@@ -12,17 +11,9 @@
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
-#include "UI/Lists/UIComboBoxEx.h"
-#include "UI/Window/WindowBorder.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "Resource/Json/JsonCppLoader.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <new>
-#include <string>
-#include <vector>
 
 // GLOBAL: gl_25000
 template <>

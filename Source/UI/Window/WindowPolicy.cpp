@@ -1,10 +1,8 @@
-#include "Client/Replay/Replay.h"
 #include "Render/DeviceContext/RenderSystemHolder.h"
 #include "Render/Textures/Surface.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Contents/Hotkeys/InterfaceHotkey.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowPolicy.h"
 
 // OFFSET: 0x00A970E0
 // FUNCTION: fn_17200

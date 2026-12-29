@@ -1,40 +1,18 @@
 #include "Client/Application/ApplicationWindow.h"
-#include "Client/Application/ErrorDialog.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "File/DirectoryRemoval.h"
-#include "File/FileCreation.h"
-#include "File/FileEnumeration.h"
 #include "Network/TextEncoding.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "UI/Layout/WindowCoordinates.h"
 #include "Utility/Math/RadialGrid.h"
 #include "Utility/Text/FormatString.h"
-#include "Utility/Text/GroupedInteger.h"
 #include "Utility/Text/GuidParse.h"
-#include "Utility/Text/TextEscapes.h"
 #include "Utility/Text/Tokenizer.h"
 
-#include <algorithm>
 #include <atlconv.h>
-#include <cctype>
 #include <chrono>
-#include <cstdarg>
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 #include <cwctype>
 #include <direct.h>
 #include <fstream>
 #include <io.h>
-#include <list>
-#include <malloc.h>
-#include <share.h>
-#include <string>
-#include <string_view>
-#include <sys/stat.h>
-#include <thread>
-#include <windows.h>
 
 namespace {
   // OFFSET: 0x00AF8730

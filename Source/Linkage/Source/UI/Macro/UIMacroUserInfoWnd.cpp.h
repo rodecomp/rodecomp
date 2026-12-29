@@ -13,40 +13,8 @@ constexpr auto std::vector<MacroReporterEntry,std::allocator<MacroReporterEntry>
 template <>
 constexpr auto std::vector<MacroReporterRecord,std::allocator<MacroReporterRecord> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
 
-#include <vector>
 #include "UI/Macro/UIMacroUserInfoWnd.h"
-#include "Contents/Actors/ActorPickNode.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Actors/GameActor.h"
 #include "Contents/Map/MapInfoMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/World/World.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Buttons/UICheckBox.h"
-#include "UI/Buttons/UIRadioBtn.h"
-#include "UI/Buttons/UITextButton.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Layout/SnapMgr.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "UI/Lists/UIScrollBar.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include "Network/Packets/PacketId.h"
-#include <algorithm>
-#include <atlconv.h>
-#include <cstdlib>
-#include <cstring>
-#include <timeapi.h>
 
 class UIButton;
 
@@ -163,48 +131,6 @@ template <>
 constexpr void std::vector<MacroReporterEntry,std::allocator<MacroReporterEntry> >::push_back(value_type&& _Val) {
   emplace_back(std::move(_Val));
 }
-
-#include "UI/Macro/UIMacroUserInfoWnd.h"
-#include "Contents/Actors/ActorPickNode.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Actors/GameActor.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Actors/GameActor.h"
-#include "Contents/Map/MapInfoMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/World/World.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Contents/World/World.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Buttons/UICheckBox.h"
-#include "UI/Buttons/UIRadioBtn.h"
-#include "UI/Buttons/UITextButton.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Layout/SnapMgr.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "UI/Lists/UIScrollBar.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include "Network/Packets/PacketId.h"
-#include <algorithm>
-#include <atlconv.h>
-#include <cstdlib>
-#include <cstring>
-#include <timeapi.h>
-#include <vector>
 
 template <>
 template <>

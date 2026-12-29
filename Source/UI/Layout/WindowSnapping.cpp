@@ -1,11 +1,8 @@
 #include "UI/Layout/SnapMgr.h"
 #include "UI/GameSettings/TalkType.h"
-#include "UI/Window/UIWindow.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIFrameWnd.h"
-
-#include <algorithm>
 
 // OFFSET: 0x00AAB0D0
 // FUNCTION: fn_17280

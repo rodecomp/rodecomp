@@ -4,9 +4,6 @@
 #include "UI/Window/UIWindow.h"
 #include "Utility/Text/FormatString.h"
 
-#include <cstring>
-#include <string>
-
 // OFFSET: 0x008D0BE0
 // FUNCTION: fn_12089
 int UIWindow::DrawButtonBarAt(int style, int x, int width, int rows) {

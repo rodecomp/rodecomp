@@ -1,7 +1,6 @@
 #include "Utility/Hash/CRC32.h"
 
 #include <cstring>
-#include <cwchar>
 
 // OFFSET: 0x00403140
 // FUNCTION: fn_00142

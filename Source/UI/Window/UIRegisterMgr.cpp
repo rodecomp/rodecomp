@@ -6,12 +6,7 @@
 #include "Utility/Text/Base64.h"
 #include "Utility/Threading/NSyncObject.h"
 
-#include <cstdio>
 #include <format>
-#include <functional>
-#include <map>
-#include <string>
-#include <windows.h>
 
 // GLOBAL: gl_25174
 const char* g_uiInfoTempPath = "savedata\\UIInfo.temp";

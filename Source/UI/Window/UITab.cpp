@@ -4,8 +4,6 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Window/UITab.h"
 
-#include <cstdio>
-
 // OFFSET: 0x0085DFC0
 // FUNCTION: fn_10821
 void UITab::Paint() {

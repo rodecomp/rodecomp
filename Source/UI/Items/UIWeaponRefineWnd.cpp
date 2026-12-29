@@ -1,5 +1,4 @@
 #include "UI/Items/UIWeaponRefineWnd.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/ReplayChunkTag.h"
@@ -7,20 +6,11 @@
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Replay/Replay.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Lists/UIListBox.h"
-#include "UI/Window/WindowManagerWindows.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <cstring>
-#include <vector>
 
 // INLINED
 static void AppendReplayRecord(std::vector<unsigned char>& records, const std::vector<unsigned char>& record) {

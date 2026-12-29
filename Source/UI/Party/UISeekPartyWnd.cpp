@@ -9,10 +9,6 @@
 #include "UI/Window/UIEnums.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdio>
-#include <cstdlib>
-#include <string>
-#include <utility>
 
 // OFFSET: 0x00912010
 // FUNCTION: fn_12525

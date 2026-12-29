@@ -1,53 +1,30 @@
-#include "Render/Text/FontCache.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Edit/ItemDropCountMode.h"
-#include "UI/Window/WindowId.h"
 #include "Contents/Items/ItemType.h"
-#include "Render/Text/TextContext.h"
 #include "UI/Items/UIParaItemShopWnd.h"
 
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "Render/Renderer.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "Client/Mode/CLoginMode.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Shop/ItemDrawing.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Login/UIPasswordWnd.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UIStaticText.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "UI/Window/ReplayChunkTag.h"
 #include "UI/Window/UIResizer.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Text/GroupedInteger.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <string>
 
 // OFFSET: 0x009A7D30
 // FUNCTION: fn_13739

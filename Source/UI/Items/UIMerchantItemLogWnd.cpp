@@ -1,37 +1,24 @@
-#include "UI/Window/WindowId.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "Render/Text/FontCache.h"
 #include "UI/Window/UIEnums.h"
-#include "Render/Text/TextContext.h"
 #include "UI/Items/UIMerchantItemLogWnd.h"
 
 #include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Actors/PlayerNameDictionary.h"
 #include "Client/Mode/ModeMgr.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Client/Input/InputCharset.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIResizer.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Text/GroupedInteger.h"
-#include "Utility/Timestamp.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Shop/ItemDrawing.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 
 // OFFSET: 0x0099E0E0
 // FUNCTION: fn_13571

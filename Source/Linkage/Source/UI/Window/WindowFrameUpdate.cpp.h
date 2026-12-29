@@ -1,7 +1,5 @@
 #pragma once
 
-#include "Client/Browser/WebBrowser.h"
-#include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 
 extern template

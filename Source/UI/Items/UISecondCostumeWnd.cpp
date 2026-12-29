@@ -1,4 +1,3 @@
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -15,8 +14,6 @@
 #include "UI/Navigation/UIListBoxNavi.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Lists/UIListBox.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Client/Session/Session.h"
 #include "Script/LuaScript.h"
 #include "Resource/MSGSTRINGID.h"

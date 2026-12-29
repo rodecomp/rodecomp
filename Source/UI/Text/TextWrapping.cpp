@@ -1,17 +1,9 @@
 #include "Client/Input/InputCharset.h"
-#include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Render/Text/TextContext.h"
-#include "UI/Text/TextWrapping.h"
 #include "Utility/Text/TextTokens.h"
 
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <intrin.h>
 #include <mbstring.h>
-#include <windows.h>
 
 // OFFSET: 0x009B43C0
 // FUNCTION: fn_13830

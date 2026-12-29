@@ -2,8 +2,6 @@
 
 #include "UI/Window/UIControl.h"
 
-#include <map>
-
 // OFFSET: 0x009EC3E0
 // FUNCTION: fn_14558
 template <>

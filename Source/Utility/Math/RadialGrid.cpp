@@ -1,9 +1,6 @@
 #include "Utility/Math/RadialGrid.h"
-#include "UI/Layout/WindowCoordinates.h"
 
 #include <algorithm>
-#include <cstdint>
-#include <cstdlib>
 
 // OFFSET: 0x0057D6B0
 // FUNCTION: fn_52204

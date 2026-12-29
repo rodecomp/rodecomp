@@ -5,7 +5,6 @@
 template <>
 template <>
 constexpr void std::vector<int,std::allocator<int> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, const std::_Value_init_tag& _Val);
-#include <vector>
 
 template <>
 template <>

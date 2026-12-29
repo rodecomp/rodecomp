@@ -1,41 +1,28 @@
 #include "UI/Macro/UIMacroUserInfoWnd.h"
 #include "Contents/Actors/ActorPickNode.h"
 #include "UI/Buttons/ButtonState.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/GameActor.h"
-#include "Contents/Map/MapInfoMgr.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/World/World.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Layout/SnapMgr.h"
-#include "Contents/UserData/NormalItemSlots.h"
 #include "UI/Lists/UIScrollBar.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/PacketId.h"
-#include <algorithm>
 #include <atlconv.h>
-#include <cstdlib>
-#include <cstring>
-#include <timeapi.h>
-#include <vector>
 
 // OFFSET: 0x007EE980
 // FUNCTION: fn_09831

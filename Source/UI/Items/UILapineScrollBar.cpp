@@ -1,36 +1,22 @@
-#include "Render/Text/FontCache.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/ModeMessage.h"
-#include "Render/Text/TextContext.h"
-#include "UI/Items/UIIngredientInfoWnd.h"
 #include "UI/Items/UILapineScrollBar.h"
 #include "UI/Lists/ScrollBarState.h"
-#include "UI/Lists/UIScrollBar.h"
 
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Items/ItemDescription.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
-#include "UI/Shop/ItemDrawing.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
-#include <windows.h>
-#include <timeapi.h>
 
 // OFFSET: 0x005FF7D0
 // FUNCTION: fn_51953

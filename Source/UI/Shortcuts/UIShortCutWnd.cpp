@@ -1,7 +1,6 @@
 #include "Resource/Json/JsonCppLoader.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "UI/Shop/UISerachStoreInfoWnd.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Network/Packets/NoticeEnums.h"
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
@@ -11,19 +10,11 @@
 #include "Contents/Items/ItemType.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Session/MemorialDungeonState.h"
 #include "Client/Session/Session.h"
 #include "Client/Input/Mouse.h"
-#include "Client/Mode/ModeDragState.h"
-#include "Client/Mode/ModeEvents.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "UI/Shortcuts/ShortcutActivation.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "UI/Shortcuts/ShortcutCooldowns.h"
-#include "UI/Window/UIWindowMgr.inl"
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "UI/Shortcuts/UIQuickSlotWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
@@ -32,35 +23,21 @@
 #include "UI/Navigation/UIMemorialDunWnd.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Lists/UITabControl.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Buttons/UIWindowCallBtnWnd.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Navigation/UIRoMapWnd.h"
 #include "UI/Navigation/UINavigationWnd.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
 #include "Contents/Navigation/NavigationManager.h"
-#include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Client/Application/Launcher.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Session/SessionOptionId.h"
 #include "Utility/Text/FormatString.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Text/PixelTextWrapping.h"
-#include "Network/TextEncoding.h"
 #include "File/File.h"
-#include "Render/Renderer.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
@@ -71,16 +48,6 @@
 
 #include <direct.h>
 #include <io.h>
-#include <stdio.h>
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
-#include <ctime>
-#include <list>
-#include <map>
-#include <new>
-#include <string>
-#include <vector>
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/PacketId.h"
 
@@ -1281,8 +1248,6 @@ void UISubChatHisWnd::Resize(int width, int height) {
   g_session.m_subChatWnds[this->m_index].width = this->geometry.width;
   g_session.m_subChatWnds[this->m_index].height = this->geometry.height;
 }
-
-#include <mbstring.h>
 
 // OFFSET: 0x009230A0
 // FUNCTION: fn_12644

@@ -1,28 +1,13 @@
 #include "UI/ProbabilityTable/UIProbabilityTable.h"
 
-#include "Client/Input/InputCharset.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Items/NeoPackageItemMgr.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Network/TextEncoding.h"
 #include "UI/Edit/UIEditBoxEx.h"
 #include "UI/Text/UIStaticTextControl.h"
 #include "UI/Window/UIEnums.h"
 
-#include <algorithm>
 #include <atlconv.h>
-#include <cmath>
-#include <iterator>
-#include <list>
-#include <map>
-#include <optional>
-#include <string>
-#include <string_view>
-#include <utility>
-#include <windows.h>
 
 // OFFSET: 0x00A4DF90
 // FUNCTION: fn_52428

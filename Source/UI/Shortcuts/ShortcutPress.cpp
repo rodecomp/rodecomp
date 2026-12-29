@@ -1,13 +1,8 @@
 #include "Client/Session/Session.h"
-#include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
 #include "Contents/Items/ItemId.h"
-#include "Resource/ResourceMgr.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/UIFrameWnd.h"
 
 // OFFSET: 0x009310E0
 // FUNCTION: fn_12699

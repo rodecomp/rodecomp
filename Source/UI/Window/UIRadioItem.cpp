@@ -1,10 +1,6 @@
-#include "UI/Window/UIControl.h"
 #include "UI/Buttons/UIRadioButton.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/Obfuscate.h"
-
-#include <functional>
-#include <string>
 
 // OFFSET: 0x009E8430
 // FUNCTION: fn_14492

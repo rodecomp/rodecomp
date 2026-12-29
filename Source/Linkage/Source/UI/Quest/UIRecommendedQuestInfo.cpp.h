@@ -1,22 +1,7 @@
 #pragma once
 
 #include "Contents/Quest/RenewQuestMgr.h"
-#include <cstddef>
-#include <map>
-#include <string>
 #include "UI/Quest/UIRecommendedQuestInfo.h"
-#include "UI/Window/WindowId.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Render/Renderer.h"
-#include "UI/Quest/UIRenewQuestWnd.h"
-#include "UI/Text/UIStaticTextControl.h"
-#include "UI/Window/UIRegisterMgr.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
-#include <format>
-#include <vector>
 
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 using RenewQuestRecommendedTree = std::_Tree<std::_Tmap_traits<

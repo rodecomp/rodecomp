@@ -1,5 +1,4 @@
 #include "UI/Items/UIPreviewEquipWnd.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Client/Mode/CGameMode.h"
@@ -7,12 +6,8 @@
 #include "Client/Session/Session.h"
 #include "Contents/Actors/CharacterRender.h"
 #include "Contents/Actors/Pc.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Models/ModelAnimation.h"
 #include "Contents/CombatTypes.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "Render/Renderer.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
@@ -20,8 +15,6 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "Contents/World/World.h"
 #include "UI/Login/FuncDrawWNDChar.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/Vector3d.h"
 
 #include "Resource/MSGSTRINGID.h"
 // OFFSET: 0x007F2F90

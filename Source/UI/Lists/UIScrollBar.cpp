@@ -1,38 +1,25 @@
 #include "Contents/Navigation/NavigationManager.h"
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
-#include "Network/TextEncoding.h"
 #include "UI/Window/UIEnums.h"
-#include "Render/Text/FontCache.h"
 #include "UI/Text/ColoredText.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Render/DeviceContext/DeviceContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Lists/UIScrollBar.h"
 #include "UI/Lists/UIScrollBarVariants.h"
 #include "UI/Lists/ScrollBarState.h"
-#include "Contents/Items/ItemDescription.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Window/UIBasicCtrl.h"
 #include "Utility/Text/FormatString.h"
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Lists/UIImgMenu.h"
 #include "UI/Lists/UIComboBox.h"
 #include "UI/Lists/UIComboBoxEx.h"
-#include "UI/Lists/UIComboBoxWnd.h"
-#include "UI/Lists/UIListBoxEx.h"
 #include "UI/Lists/UIListBoxID.h"
 #include "UI/Lists/UITabControl.h"
 #include "UI/Lists/UITreeView.h"
 #include "UI/Buttons/UITVTextButton.h"
 #include "UI/Buttons/UITVBitmapButton.h"
 #include "UI/Buttons/UISlotBmpButton.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Edit/UIEditCtrl_Currency.h"
 #include "UI/Text/UITextViewer.h"
 #include "Render/Text/TextContext.h"
@@ -42,26 +29,11 @@
 #include "UI/Dialogs/MessageBoxType.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Tables/TipOfTheDay.h"
 #include "Contents/Tables/MessageTable.h"
-#include <algorithm>
-#include <cstdio>
-#include <cstring>
 #include "UI/Gauges/UIPcGage.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeDragState.h"
 #include "Client/Session/Session.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "Contents/Skills/SkillInfo.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "Client/Input/InputCharset.h"
-#include "Client/Input/Language.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include <cstdlib>
-#include <windows.h>
-#include <timeapi.h>
-#include "UI/Edit/UIItemTagCtrl.h"
-#include "UI/Rodex/UIRodexComposeWnd.h"
 #include "Resource/MSGSTRINGID.h"
 
 namespace {
@@ -2159,10 +2131,6 @@ void UITabControl::Configure(
   this->AddChild(this->edit);
 }
 
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemLink.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/Tables/TipBoxTitles.h"
 #include "UI/Navigation/NavigationLink.h"
 

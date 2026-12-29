@@ -1,11 +1,5 @@
 #include "Utility/Threading/ConcurrencyResourceManager.h"
 
-#include <cstdarg>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <new>
-
 // GLOBAL: gl_24423
 Concurrency::details::ResourceManager* g_resourceState;
 

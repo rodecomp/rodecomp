@@ -1,8 +1,6 @@
 #pragma once
 
-#include <string>
 #include "UI/Menu/UIMenuIconWnd.h"
-#include <map>
 
 class UIButton;
 template <>

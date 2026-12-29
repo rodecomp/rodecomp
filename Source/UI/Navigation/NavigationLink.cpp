@@ -1,64 +1,33 @@
 #include <atlbase.h>
-#include <statreg.h>
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Navigation/NavigationLink.h"
-#include "Utility/Text/TextTokens.h"
 
 unsigned char IsValidIdentChar(char value);
-#include "Client/Mode/CMode.h"
 
-#include <algorithm>
-#include <cctype>
-#include <cstdint>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <mbstring.h>
-#include <new>
 #include <regex>
-#include <vector>
-#include <windows.h>
 #include <shellapi.h>
-#include <timeapi.h>
 
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/CashEmotion/CashEmotionMgr.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemLink.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Navigation/NavigationManager.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/Tables/TipBoxTitles.h"
 #include "Network/TextEncoding.h"
-#include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Dialogs/UITipboxWnd.h"
-#include "UI/Text/ColoredText.h"
 #include "UI/Text/CreateLineInfo.h"
-#include "UI/Text/TextMarkup.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/StringUtil.h"
 #include "Utility/Text/TextEscapes.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <string>
 
 namespace LineCutter {
   class UIText : public UIWindow {

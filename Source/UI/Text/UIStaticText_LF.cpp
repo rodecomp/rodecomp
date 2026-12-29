@@ -1,9 +1,6 @@
 #include "UI/Text/UIStaticText_LF.h"
 #include "UI/Text/UIStaticText.h"
 
-#include <cstdint>
-#include <string>
-
 // OFFSET: 0x00947120
 // FUNCTION: fn_45704
 UIStaticText_LF::UIStaticText_LF()

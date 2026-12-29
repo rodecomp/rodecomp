@@ -7,37 +7,20 @@
 #include "UI/Login/UINewMakeCharWnd.h"
 
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Sprites/SpriteRidingOffset.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/SpritePixels.h"
-#include "Render/Textures/Texture.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/Sprites/ImfResource.h"
 #include "Resource/Bitmap/PaletteResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "Utility/Timestamp.h"
-#include "Client/Mode/CLoginMode.h"
-#include "UI/Buttons/UIButton.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include <cstdio>
-#include <cstring>
-#include <new>
-#include <string>
-#include <timeapi.h>
 #include "Contents/Tables/ForbiddenWords.h"
 #include "UI/Buttons/UIBmpTextButton.h"
 #include "UI/Login/UIDescriptRace.h"

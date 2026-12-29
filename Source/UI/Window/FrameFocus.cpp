@@ -1,24 +1,15 @@
-#include "UI/Window/WindowId.h"
 #include "Contents/Actors/GameActor.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Lists/UIDropDownBox.h"
-#include "UI/Party/UIMiniPartyWnd.h"
-#include <algorithm>
 #include "Client/Session/Session.h"
 #include "Contents/Messenger/MessengerWindows.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/World/World.h"
-#include "Resource/World/TerrainResource.h"
-#include "UI/Chat/UIChatRoomTitle.h"
 #include "UI/Shop/UIMerchantShopTitle.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Dialogs/UIBookWnd.h"
 #include "UI/Login/UIChangeNameWnd.h"
-#include <typeinfo>
 
 // OFFSET: 0x00AA9B30
 // FUNCTION: fn_17255

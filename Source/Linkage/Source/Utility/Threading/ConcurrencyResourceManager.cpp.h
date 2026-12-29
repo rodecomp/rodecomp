@@ -2,8 +2,6 @@
 
 #include "Utility/Threading/ConcurrencyResourceManager.h"
 
-#include <map>
-
 using ResourceMap = std::map<unsigned int, Concurrency::details::Resource*>;
 using ResourceMapNode = std::_Tree_node<ResourceMap::value_type, void*>;
 using ResourceMapVal = std::_Tree_val<std::_Tree_simple_types<ResourceMap::value_type>>;

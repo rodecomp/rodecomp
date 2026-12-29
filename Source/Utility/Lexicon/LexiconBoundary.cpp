@@ -1,11 +1,7 @@
 #include "Utility/Lexicon/LexiconBoundary.h"
 
-#include "Utility/Lexicon/LexiconMatcher.h"
 #include "Utility/Lexicon/LexiconSerializer.h"
 #include "File/File.h"
-
-#include <cstdio>
-#include <cstring>
 
 // GLOBAL: gl_30412
 static std::uint32_t thaiUnicodeTypes[96] = {

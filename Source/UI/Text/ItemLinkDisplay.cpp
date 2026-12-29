@@ -1,7 +1,3 @@
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemLink.h"
-#include "UI/Navigation/NavigationLink.h"
-#include "Contents/Items/ItemNaming.h"
 #include "UI/Lists/UIChatHisBox.h"
 
 // OFFSET: 0x00884460

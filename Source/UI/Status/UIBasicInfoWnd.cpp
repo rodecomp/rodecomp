@@ -1,28 +1,21 @@
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "UI/Acceptance/AcceptanceEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Status/UIBasicInfoWnd.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
 
-#include "Client/Mode/CGameMode.h"
 #include "Client/Session/Session.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Jobs/JobId.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Gauges/UIBarGraph.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Items/UIEquipWnd.h"
 #include "UI/Layout/SnapMgr.h"
@@ -31,11 +24,6 @@
 #include "Utility/Text/GroupedInteger.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <functional>
-#include <windows.h>
 
 namespace {
 

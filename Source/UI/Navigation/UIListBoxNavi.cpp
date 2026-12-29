@@ -1,9 +1,6 @@
 #include "UI/Navigation/UIListBoxNavi.h"
 #include "Utility/Text/TextTokens.h"
 
-#include <algorithm>
-#include <string>
-
 // OFFSET: 0x0086DD10
 // FUNCTION: fn_11058
 UIListBoxNavi::UIListBoxNavi() : UIListBox(), lineColors(), lineOffset(-1) {

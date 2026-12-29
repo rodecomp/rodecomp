@@ -1,8 +1,5 @@
 #include "UI/Party/MiniPartyPlacement.h"
-#include "UI/Party/MiniPartyGrid.h"
 #include "UI/Party/MiniPartyWndAreaMgr.h"
-#include "UI/Party/UIMiniPartyWnd.h"
-#include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 
 // INLINED

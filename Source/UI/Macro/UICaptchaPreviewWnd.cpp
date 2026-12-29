@@ -4,21 +4,14 @@
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Macro/UIMacroDetectorWnd.h"
-#include "UI/Window/InputFocus.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdlib>
-#include <cstring>
-#include <new>
-#include <windows.h>
 #include <timeapi.h>
 #include <zlib.h>
 

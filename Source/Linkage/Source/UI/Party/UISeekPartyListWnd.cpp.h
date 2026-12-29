@@ -6,34 +6,7 @@ template <>
 template <>
 inline auto std::_Tree<std::_Tmap_traits<int,std::vector<SeekPartyMapEntry,std::allocator<SeekPartyMapEntry> >,std::less<int>,std::allocator<std::pair<int const ,std::vector<SeekPartyMapEntry,std::allocator<SeekPartyMapEntry> > > >,0> >::_Emplace<std::pair<int const ,std::vector<SeekPartyMapEntry,std::allocator<SeekPartyMapEntry> > >>(std::pair<int const ,std::vector<SeekPartyMapEntry,std::allocator<SeekPartyMapEntry> > >&& _Val) -> std::pair<_Nodeptr, bool>;
 
-#include "UI/Party/UISeekPartyListWnd.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Session/Session.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/Party/PartyBookingMgr.h"
-#include "Contents/Sound/SoundMgr.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Script/LuaScript.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UICheckBox.h"
-#include "UI/Buttons/UITextButton.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Lists/UIComboBoxDefWnd.h"
-#include "UI/Lists/UIScrollBar.h"
-#include "UI/Text/UIStaticText.h"
-#include "UI/Party/UISeekPartyWnd.h"
 #include "UI/Party/UISeekPartyMBWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include <cstdlib>
-#include <cstring>
-
-
 
 template <>
 std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned short,UICheckBox *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned short,UICheckBox *>>>::_Insert_node(const std::_Tree_id<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned short,UICheckBox *>>>::_Nodeptr> _Loc, const std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned short,UICheckBox *>>>::_Nodeptr _Newnode) noexcept;

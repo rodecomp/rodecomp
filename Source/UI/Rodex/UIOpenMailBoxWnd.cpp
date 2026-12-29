@@ -1,11 +1,9 @@
 #include "UI/Rodex/UIOpenMailBoxWnd.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
 
 #include "Resource/MSGSTRINGID.h"
 // OFFSET: 0x0094F020

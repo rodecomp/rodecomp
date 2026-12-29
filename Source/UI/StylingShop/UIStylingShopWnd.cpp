@@ -1,12 +1,7 @@
-#include "Client/Replay/Replay.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/WindowPolicy.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "Client/Mode/ModeMgr.h"
 #include "UI/StylingShop/UIStylingShopWnd.h"
-#include "Client/Mode/ModeEvents.h"
 #include "Client/Session/Session.h"
 #include "Network/Packets/PacketId.h"
 #include "Contents/Jobs/JobId.h"
@@ -20,15 +15,10 @@
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIWindowMgr.h"
-#include <cstring>
 #include <mbstring.h>
 #include "Resource/MSGSTRINGID.h"
-#include "Client/Mode/CMode.h"
-#include "UI/GameSettings/TalkType.h"
-#include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Tables/ForbiddenWords.h"
 #include "UI/Shop/UIMerchantShopTitle.h"
-#include "UI/Window/WindowBorder.h"
 #include "UI/Text/ColoredText.h"
 
 // OFFSET: 0x008238A0
@@ -865,7 +855,6 @@ void UIDisplayCharacter::LoadCostumes() {
 }
 
 #include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemDescriptionCopy.h"
 
 // OFFSET: 0x0082E0B0
 // FUNCTION: fn_10377
@@ -1498,7 +1487,6 @@ UIStylingShopWnd::UIStylingShopWnd()
     : UIFrameWnd(0) {
 }
 
-#include "Contents/Items/ItemInfo.h"
 #include "UI/Buttons/UIStaticBitmap.h"
 
 // OFFSET: 0x0082CDA0
@@ -1682,9 +1670,6 @@ struct StyleChangeItem {
 #include "UI/Text/UIStaticText.h"
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "Utility/Text/GroupedInteger.h"
-#include <new>
-#include <string>
-#include <timeapi.h>
 
 // OFFSET: 0x00827AE0
 // FUNCTION: fn_10331
@@ -1820,11 +1805,7 @@ void UIDisplayCharacter::Paint() {
   this->DrawCharacter();
 }
 
-#include "Render/Text/TextContext.h"
-#include "UI/Text/PixelTextWrapping.h"
 #include "Utility/Text/FormatString.h"
-#include <cstdio>
-#include <vector>
 
 // OFFSET: 0x0082E6D0
 // FUNCTION: fn_48916
@@ -2870,31 +2851,9 @@ int UIMerchantShopTitle::SendMsg(UIWindow* sender, int message, std::intptr_t a,
 
 #include "UI/Guild/UIGuildHelperWnd.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "UI/Text/UIStaticText.h"
 #include "Contents/Guild/GuildTip.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Text/UITextViewer.h"
-#include "Resource/MSGSTRINGID.h"
-#include <mbstring.h>
-#include <string>
-#include <windows.h>
-#include <timeapi.h>
 
 // OFFSET: 0x0095DB20
 // FUNCTION: fn_13071

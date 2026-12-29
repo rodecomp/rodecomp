@@ -11,48 +11,7 @@ class CUIListItem;
 template <>
 inline std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const function& _Right);
 
-#include "Client/Mode/CMode.h"
-#include "Client/Session/Session.h"
-#include "UI/Window/UIControl.h"
-#include "UI/Buttons/UIRadioButton.h"
-#include "UI/Buttons/UITextButton.h"
 #include "UI/Lists/UIListBoxTemplate.h"
-#include "UI/Lists/UIThumb.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/UIPadding.h"
-#include "UI/Text/UIStaticTextControl.h"
-#include "UI/Text/UITextViewerControl.h"
-#include "UI/Lists/UIVScrollBar.h"
-#include "Render/Text/FontCache.h"
-#include "Script/LuaScript.h"
-#include "UI/Text/ColoredText.h"
-#include "Client/Input/InputCharset.h"
-#include "Render/Text/TextContext.h"
-#include "Render/Renderer.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include "UI/AdventureGuide/UIAdventureGuide.h"
-#include "UI/Window/FrameSkin.h"
-#include "UI/Text/CreateLineInfo.h"
-#include <algorithm>
-#include <cmath>
-#include <new>
-#include <windows.h>
-
-#include <functional>
-#include <map>
-#include <memory>
-#include "Contents/Items/ItemType.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Buttons/ButtonState.h"
-#include "UI/Layout/SnapMgr.h"
-#include <vector>
 
 extern template std::_Tree_node<std::pair<UIWindow * const,tagPOINT>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,tagPOINT> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<UIWindow * const,tagPOINT>,void *> *>,std::_Tree_node<std::pair<UIWindow * const,tagPOINT>,void *> * const) noexcept;
 extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;

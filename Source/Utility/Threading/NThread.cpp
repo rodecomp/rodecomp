@@ -1,7 +1,6 @@
 #include "Utility/Threading/NThread.h"
 
 #include <process.h>
-#include <utility>
 
 namespace {
   struct ThreadNameInfo {

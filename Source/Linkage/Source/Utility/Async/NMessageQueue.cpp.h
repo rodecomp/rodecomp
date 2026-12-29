@@ -1,6 +1,5 @@
 #pragma once
 
-#include <deque>
 #include "Utility/Async/NMessageQueue.h"
 
 template <>

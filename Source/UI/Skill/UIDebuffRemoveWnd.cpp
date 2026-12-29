@@ -1,11 +1,7 @@
 #include "UI/Skill/UIDebuffRemoveWnd.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
 #include "UI/Window/UIEnums.h"
-
-#include <cstdint>
 
 namespace {
 #pragma pack(push, 1)

@@ -7,10 +7,6 @@
 #include "Utility/Text/FormatString.h"
 #include "Utility/Threading/NSyncObject.h"
 
-#include <new>
-#include <string>
-#include <vector>
-
 // GLOBAL: gl_24843
 CGGHashMgr* g_ggHashMgr = nullptr;
 

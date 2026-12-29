@@ -1,9 +1,6 @@
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIControl.h"
 
-#include <map>
-#include <string>
-
 // OFFSET: 0x009E7D60
 // FUNCTION: fn_14486
 CUIImageTextButton::CUIImageTextButton() : CUITextButton(), images(), disabledImage(), imageNames(), disabledName() {

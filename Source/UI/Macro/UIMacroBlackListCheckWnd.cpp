@@ -7,20 +7,12 @@
 #include "UI/Buttons/ButtonState.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
 #include <random>
-#include <string>
 
-#include <windows.h>
 #include <timeapi.h>
 
 namespace {

@@ -1,14 +1,7 @@
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Skills/SkillInfo.h"
-
-#include <windows.h>
-#include <timeapi.h>
-
-#include <algorithm>
 
 // OFFSET: 0x00E12FC0
 // FUNCTION: fn_23821

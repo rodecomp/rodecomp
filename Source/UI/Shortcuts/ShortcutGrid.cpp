@@ -1,9 +1,6 @@
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "Client/Session/Session.h"
 
-#include <bit>
-#include <cstdint>
-
 // OFFSET: 0x0091C540
 // FUNCTION: fn_12616
 int UIShortCutWnd::HitTestSlot(int x, int y) {

@@ -1,8 +1,6 @@
 #pragma once
 
 #include "Utility/Async/NAsyncWorkMgr.h"
-#include <new>
-#include <vector>
 
 // OFFSET: 0x007314A0
 // FUNCTION: fn_07548

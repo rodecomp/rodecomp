@@ -1,7 +1,6 @@
 #include "UI/Login/UILoginWnd.h"
 #include "Client/Application/ApplicationWindow.h"
 
-#include <windows.h>
 #include <shellapi.h>
 
 // GLOBAL: gl_21920

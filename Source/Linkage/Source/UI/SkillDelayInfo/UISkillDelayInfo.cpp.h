@@ -5,34 +5,7 @@
 template <>
 inline std::map<int, long>::_Mybase::~_Tree() noexcept;
 
-#include <string>
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/SkillDelayInfo/SkillDelayInfo.h"
-#include "Client/Session/Session.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Resource/ResourceMgr.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "Script/LuaScript.h"
-#include "Utility/Text/StringUtil.h"
-#include "UI/Lists/UIVScrollBar.h"
-#include "UI/Text/UIStaticTextControl.h"
-#include "UI/Text/UITextViewerControl.h"
-#include "UI/Window/WindowBorder.h"
-#include "UI/Window/UIRegisterMgr.h"
-#include "UI/Window/UIWindowMgr.h"
-#include <algorithm>
-#include <cstring>
-#include <iterator>
-#include <vector>
-#include "Resource/MSGSTRINGID.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
-
-#include <functional>
-#include "Contents/Skills/SkillId.h"
 
 extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 template <>

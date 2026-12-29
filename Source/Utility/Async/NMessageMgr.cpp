@@ -1,8 +1,6 @@
 #include "Utility/Async/NMessageMgr.h"
 #include "Utility/Threading/NSyncObject.h"
 
-#include <new>
-
 // STATIC: 0x0138D3EC
 // GLOBAL: gl_24361
 NMessageMgr* g_messageMgr;

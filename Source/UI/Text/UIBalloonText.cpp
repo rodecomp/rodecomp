@@ -1,43 +1,15 @@
 #include "UI/Text/ColoredText.h"
-#include "Contents/Items/ItemDescription.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Actors/ActorNameCard.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Tables/ForbiddenWords.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Text/TextContext.h"
 #include "Resource/Bitmap/EmblemResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Text/TextWrapping.h"
-#include "UI/Text/UIBalloonText.h"
-#include "UI/Items/UIEquipmentPropertiesWnd.h"
-#include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "UI/Text/UINameBalloonText.h"
-#include "Utility/Text/FormatString.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Buttons/ButtonState.h"
-#include "UI/Dialogs/MessageBoxType.h"
-#include "Contents/Items/ItemId.h"
-#include "UI/Window/WindowId.h"
-#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include "Contents/RuneSystem/RuneSystem.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "UI/RuneSystem/UIRuneSystemWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Client/Mode/CMode.h"
-#include "Network/Packets/PacketId.h"
-#include "Resource/MSGSTRINGID.h"
 
-#include <algorithm>
-#include <cstdio>
-#include <cstring>
-#include <list>
-#include <string>
-#include <utility>
 #include <format>
 
 // GLOBAL: gl_24926

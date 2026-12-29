@@ -1,8 +1,6 @@
 #pragma once
 #include "UI/Window/UIControl.h"
 
-#include <map>
-
 template <>
 std::_Tree_val<std::_Tree_simple_types<std::pair<int const,unsigned int>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,unsigned int>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept;
 

@@ -1,11 +1,7 @@
 #include "UI/Window/UIControl.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
-
-#include <functional>
-#include <string>
 
 // OFFSET: 0x009E1730
 // FUNCTION: fn_14395

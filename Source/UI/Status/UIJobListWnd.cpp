@@ -1,17 +1,11 @@
-#include "UI/Window/WindowId.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "UI/Status/UIJobListWnd.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/UserData/NormalItemSlots.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Dialogs/MessageBoxType.h"
@@ -20,11 +14,6 @@
 #include "UI/Window/UIResizer.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstring>
-#include <windows.h>
-
-#include <cstdio>
-#include <string>
 
 // OFFSET: 0x0047FBE0
 // FUNCTION: fn_49054

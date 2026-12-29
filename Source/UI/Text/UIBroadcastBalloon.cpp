@@ -1,12 +1,6 @@
 #include "UI/Text/UIBroadcastBalloon.h"
 #include "UI/Text/ColoredText.h"
 #include "Render/Primitives/AlphaRectangle.h"
-#include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Window/WindowBorder.h"
-
-#include <windows.h>
 
 // OFFSET: 0x007C27B0
 // FUNCTION: fn_09330

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Utility/Text/TextTokens.h"
-#include <cstring>
 
 template <>
 // INLINED

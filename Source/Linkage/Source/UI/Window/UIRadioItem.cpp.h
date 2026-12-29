@@ -1,8 +1,6 @@
 #pragma once
 #include "UI/Buttons/UIRadioButton.h"
 
-#include <functional>
-
 template <>
 // OFFSET: 0x009E9290
 // FUNCTION: fn_14501

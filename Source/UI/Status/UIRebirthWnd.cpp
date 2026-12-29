@@ -1,17 +1,12 @@
 #include "UI/Status/UIRebirthWnd.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIWindowMgr.h"
-
-#include <windows.h>
-
-#include <string>
 
 // OFFSET: 0x00924A60
 // FUNCTION: fn_12647

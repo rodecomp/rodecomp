@@ -3,13 +3,8 @@
 #include "Contents/Hotkeys/HotkeyInfo.h"
 #include "Contents/Items/ItemId.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "Contents/Skills/PlayerSkillBundle.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Window/UIWindow.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
 // OFFSET: 0x00932050

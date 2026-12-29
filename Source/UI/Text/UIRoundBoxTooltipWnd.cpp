@@ -1,26 +1,15 @@
 #include "UI/Window/UIEnums.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Text/UIRoundBoxTooltipWnd.h"
 
 #include "Client/Input/Mouse.h"
-#include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "UI/Buttons/UITextButton.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Text/TextWrapping.h"
-#include "UI/Window/WindowBorder.h"
 #include "UI/Window/WindowManagerWindows.h"
-#include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
-#include <string>
-#include <vector>
 
 // OFFSET: 0x00999FF0
 // FUNCTION: fn_13536

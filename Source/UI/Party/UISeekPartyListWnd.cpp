@@ -1,14 +1,10 @@
 #include "UI/Party/UISeekPartyListWnd.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Party/PartyBookingMgr.h"
 #include "Contents/Sound/SoundMgr.h"
-#include "Contents/UserData/NormalItemSlots.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Script/LuaScript.h"
@@ -21,16 +17,12 @@
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UIStaticText.h"
-#include "UI/Party/UISeekPartyWnd.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIResizer.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include <cstdlib>
-#include <cstring>
 #include "Resource/Bitmap/TextureNames.h"
 
 // OFFSET: 0x00925D70

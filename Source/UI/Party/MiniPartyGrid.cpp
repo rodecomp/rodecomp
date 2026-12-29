@@ -1,8 +1,5 @@
-#include "UI/Party/MiniPartyGrid.h"
 #include "UI/Party/MiniPartyPlacement.h"
 #include "UI/Party/MiniPartyWndAreaMgr.h"
-
-#include <algorithm>
 
 // GLOBAL: gl_24518
 int g_miniPartyCellWidth = 177;

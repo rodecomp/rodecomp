@@ -1,39 +1,8 @@
 #pragma once
 
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Quest/UIRenewQuestUI.h"
-#include "UI/Window/UIEnums.h"
 #include "Utility/Cipher/EncryptedName.h"
-#include "Client/Replay/Replay.h"
-#include "Contents/Tables/MessageTable.h"
 #include "Contents/Quest/RenewQuestMgr.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Network/TextEncoding.h"
-#include "Render/Renderer.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIRadioButton.h"
-#include "UI/Edit/UIEditBoxEx.h"
-#include "UI/Quest/UIOngoingQuestInfo.h"
-#include "UI/Quest/UIRecommendedQuestInfo.h"
-#include "UI/Text/UIStaticTextControl.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "UI/Window/UIRegisterMgr.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Resource/MSGSTRINGID.h"
-#include "Network/Packets/PacketId.h"
-#include <cmath>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
-#include <format>
-#include "Utility/Cipher/Obfuscate.h"
-
-#include <functional>
-#include <vector>
 
 extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 template <>

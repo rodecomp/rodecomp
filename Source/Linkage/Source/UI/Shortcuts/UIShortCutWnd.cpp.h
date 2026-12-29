@@ -5,85 +5,28 @@ template <>
 template <>
 inline auto std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::allocator<std::pair<int const ,SubChatWndInfo> >,0> >::erase<std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::allocator<std::pair<int const ,SubChatWndInfo> >,0> >::iterator, 0>(iterator _Where) noexcept -> iterator;
 
-#include <string>
-#include <xutility>
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Items/ItemType.h"
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Session/Session.h"
 #include "Client/Input/Mouse.h"
 #include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeEvents.h"
 #include "Client/Mode/CMode.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "UI/Shortcuts/ShortcutActivation.h"
 #include "Contents/Skills/ClientSkills.h"
-#include "UI/Shortcuts/ShortcutCooldowns.h"
-#include "UI/Window/UIWindowMgr.inl"
 #include "UI/Shortcuts/UIShortCutWnd.h"
-#include "UI/Chat/UINewChatWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Chat/UISubChatHisWnd.h"
 #include "UI/Chat/UISubChatMiniWnd.h"
 #include "UI/Navigation/UIMemorialDunWnd.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Buttons/UICheckBox.h"
 #include "UI/Lists/UIChatHisBox.h"
-#include "UI/Lists/UITabControl.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Login/UINewSelectCharWnd.h"
-#include "UI/Buttons/UIWindowCallBtnWnd.h"
 #include "UI/Navigation/UIRoMapWnd.h"
-#include "UI/Navigation/UINavigationWnd.h"
-#include "UI/Navigation/UINavigationV4Wnd.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Client/Application/Launcher.h"
-#include "Client/Replay/Replay.h"
-#include "Contents/Navigation/NavigationManager.h"
-#include "UI/Navigation/UINavigationWnd.h"
-#include "Utility/Text/FormatString.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Text/PixelTextWrapping.h"
-#include "Network/TextEncoding.h"
-#include "File/File.h"
-#include "Render/Renderer.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Window/UIResizer.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/CashEmotion/UICashEmotionMiniWnd.h"
-#include <direct.h>
-#include <io.h>
-#include <stdio.h>
-#include <algorithm>
-#include <cstdlib>
-#include <cstring>
-#include <ctime>
-#include <map>
-#include <new>
-#include <vector>
-#include "Resource/MSGSTRINGID.h"
-#include "Network/Packets/PacketId.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include <mbstring.h>
-#include "Contents/CombatTypes.h"
-#include "Contents/Items/ItemId.h"
-#include "Client/Session/MemorialDungeonState.h"
 
 extern template std::string* std::_Move_unchecked<std::string*, std::string*>(std::string*, std::string*, std::string*);
 template char* std::allocator<char>::allocate(const std::size_t);
@@ -196,8 +139,6 @@ constexpr void std::vector<SkillInfoEntry,std::allocator<SkillInfoEntry> >::_Ass
   }
 }
 
-#include "Linkage/Source/UI/Shortcuts/WindowMapIndex.h"
-
 template <>
 // OFFSET: 0x00913590
 // FUNCTION: fn_12533
@@ -241,5 +182,4 @@ inline auto std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::
   return iterator(_Erase_unchecked(_Where._Unwrapped()), _Scary);
 }
 
-#include "Linkage/Source/UI/Shop/SearchResultVectorClear.h"
 #include "Contents/Configuration/ServiceConfiguration.h"

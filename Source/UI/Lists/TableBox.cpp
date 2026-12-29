@@ -1,11 +1,9 @@
 #include "UI/Lists/TableBox.h"
-#include "UI/Lists/UIThumb.h"
 #include "Resource/ResourceMgr.h"
 #include "UI/Lists/UIVScrollBar.h"
 
 #include <algorithm>
 #include "Contents/Skin/SkinMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Lists/UIListBox.h"
 
 // OFFSET: 0x0086C120

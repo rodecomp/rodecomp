@@ -3,11 +3,6 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-
-#include <cstdint>
-#include <string>
-#include <vector>
 
 // OFFSET: 0x005C4640
 // FUNCTION: fn_03570

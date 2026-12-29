@@ -4,8 +4,6 @@
 #include "Utility/Hash/CRC32.h"
 #include "Utility/Hash/MD5.h"
 
-#include <cstdlib>
-
 struct GGHashEntry {
   unsigned int nameHash;
   unsigned int fileHash;

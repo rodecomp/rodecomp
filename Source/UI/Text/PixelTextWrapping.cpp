@@ -1,12 +1,5 @@
 #include "Client/Input/InputCharset.h"
-#include "Render/Text/TextContext.h"
-#include "UI/Text/ColoredText.h"
 #include "UI/Text/PixelTextWrapping.h"
-#include "UI/Window/UIWindow.h"
-#include "Network/TextEncoding.h"
-
-#include <cstring>
-#include <mbstring.h>
 
 // OFFSET: 0x008932D0
 // FUNCTION: fn_11504

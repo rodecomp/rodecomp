@@ -1,8 +1,5 @@
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Text/UITextViewer.h"
-#include "UI/Window/UIWindow.h"
-
-#include <string>
 
 // OFFSET: 0x00877650
 // FUNCTION: fn_11210

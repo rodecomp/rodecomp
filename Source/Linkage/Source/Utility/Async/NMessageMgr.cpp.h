@@ -1,9 +1,6 @@
 #pragma once
 
 #include "Utility/Async/NMessageMgr.h"
-#include "Utility/Threading/NSyncObject.h"
-#include <new>
-#include <map>
 
 // OFFSET: 0x007356E0
 // FUNCTION: fn_07607

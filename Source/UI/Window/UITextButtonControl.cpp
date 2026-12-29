@@ -1,11 +1,7 @@
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Render/Text/FontCache.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIControl.h"
-
-#include <string>
-#include <windows.h>
 
 // OFFSET: 0x009EC430
 // FUNCTION: fn_14559

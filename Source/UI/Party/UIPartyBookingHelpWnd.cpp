@@ -1,18 +1,13 @@
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Party/UIPartyBookingHelpWnd.h"
 #include "Client/Session/Session.h"
 
 #include "Client/Input/InputCharset.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Script/LuaScript.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Text/UITextViewer.h"
-#include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdio>
-#include <string>
 
 // OFFSET: 0x00924810
 // FUNCTION: fn_12645

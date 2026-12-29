@@ -1,7 +1,5 @@
 #include "Utility/Async/NAsyncWork.h"
 
-#include <utility>
-
 // OFFSET: 0x005BAEE0
 // FUNCTION: fn_03450
 bool NAsyncWork::Execute() {

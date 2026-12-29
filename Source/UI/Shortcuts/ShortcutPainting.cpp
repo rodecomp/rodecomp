@@ -1,27 +1,13 @@
 #include "Client/Session/Session.h"
 #include "Contents/Items/ItemId.h"
-#include "Render/Text/TextContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Shop/ItemDrawing.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "Contents/Skills/PlayerSkillBundle.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "UI/Shortcuts/ShortcutCooldowns.h"
-#include "UI/Shortcuts/ShortcutGrid.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "UI/Cooldowns/CooldownOwner.h"
-#include "UI/Window/UIWindow.h"
 #include "Utility/Text/FormatString.h"
-
-#include <algorithm>
-#include <cstdio>
-#include <cstring>
 
 namespace {
   // INLINED
