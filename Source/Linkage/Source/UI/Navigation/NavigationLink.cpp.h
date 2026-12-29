@@ -8,8 +8,30 @@ constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::
 #include <string>
 #include <vector>
 
-template __declspec(noinline) std::string::size_type
-std::string::find(const std::string&, std::string::size_type) const noexcept;
+template <>
+// INLINED
+constexpr std::string::size_type std::string::find(const std::string& _Right, std::string::size_type _Off) const noexcept {
+  const auto _Haystack = _Mypair._Myval2._Myptr();
+  const auto _Hay_size = _Mypair._Myval2._Mysize;
+  const auto _Needle = _Right._Mypair._Myval2._Myptr();
+  const auto _Needle_size = _Right._Mypair._Myval2._Mysize;
+  if (_Needle_size > _Hay_size || _Off > _Hay_size - _Needle_size) {
+    return static_cast<std::size_t>(-1);
+  }
+  if (_Needle_size == 0) {
+    return _Off;
+  }
+  const auto _Possible_matches_end = _Haystack + (_Hay_size - _Needle_size) + 1;
+  for (auto _Match_try = _Haystack + _Off;; ++_Match_try) {
+    _Match_try = std::char_traits<char>::find(_Match_try, static_cast<std::size_t>(_Possible_matches_end - _Match_try), *_Needle);
+    if (!_Match_try) {
+      return static_cast<std::size_t>(-1);
+    }
+    if (std::char_traits<char>::compare(_Match_try, _Needle, _Needle_size) == 0) {
+      return static_cast<std::size_t>(_Match_try - _Haystack);
+    }
+  }
+}
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 template __forceinline std::regex::~basic_regex() noexcept;
 template __forceinline std::smatch::const_reference std::smatch::operator[](std::smatch::size_type) const noexcept;
