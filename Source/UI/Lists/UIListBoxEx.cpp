@@ -332,3 +332,74 @@ void UIComboBoxEx2::Paint() {
     this->parent->Invalidate();
   }
 }
+
+// OFFSET: 0x0088B120
+// FUNCTION: fn_11362
+void UIItemStoreComboBox::Paint() {
+  char path[260];
+  const int first = this->topLine;
+  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first),
+    this->lines.size());
+
+  for (int index = first; index < static_cast<int>(end); ++index) {
+    if (index == this->selected) {
+      if (!this->pink) {
+        std::sprintf(path, "유저인터페이스\\basic_interface\\combobox_blue%d.bmp", this->selected);
+      } else if (this->pink == true) {
+        std::sprintf(path, "유저인터페이스\\basic_interface\\combobox_pink%d.bmp", this->selected);
+      }
+
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+      this->DrawBitmap(0, 0, bitmap, false);
+    }
+  }
+
+  for (int index = first; index < static_cast<int>(end); ++index) {
+    this->DrawTextAt(3 - this->horizontalOffset, (index - first) * this->lineHeight + 2, this->lines[index].text.c_str(), 0,
+      0, 12, this->lines[index].color, 0, 0
+    );
+  }
+
+  this->Invalidate();
+}
+
+// OFFSET: 0x0088A360
+// FUNCTION: fn_11354
+void UIComboBoxEx::Paint() {
+  unsigned red, green, blue;
+  g_skinInfo.PaletteChannels(6, 6, red, green, blue);
+  this->ClearSurface(RGB(red, green, blue));
+  g_skinInfo.PaletteChannels(2, 2, red, green, blue);
+  this->FillRegion(1, 1, (this->geometry.width - 2), (this->geometry.height - 2), RGB(red, green, blue));
+
+  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
+  this->DrawBitmap(0, 0, leftUp, false);
+  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
+  this->DrawBitmap(0, (this->geometry.height - leftDown->image.height), leftDown, false);
+  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
+  this->DrawBitmap((this->geometry.width - rightUp->image.width), 0, rightUp, false);
+  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
+  this->DrawBitmap(
+    (this->geometry.width - rightDown->image.width), (this->geometry.height - rightDown->image.height), rightDown, false
+  );
+
+  const int top = this->topLine;
+  const int end = static_cast<int>(std::min(
+    static_cast<unsigned>((top + (this->geometry.height / this->lineHeight - this->bottomMargin))), this->lines.size()
+  ));
+
+  for (int row = top; row < end; ++row) {
+    if (row == this->selected) {
+      g_skinInfo.PaletteChannels(6, 2, red, green, blue);
+      this->FillRegion(3, ((this->lineHeight * (row - top)) + 1), (this->geometry.width - 6), (this->lineHeight - 2), RGB(red, green, blue));
+    }
+    this->DrawTextAt(3 - this->horizontalOffset, this->lineHeight * (row - top) + 2, this->lines[row].text.c_str(), 0, 0, 12, this->lines[row].color, 0, 0);
+  }
+
+  if (this->verticalOverflow != 0) {
+    g_skinInfo.PaletteChannels(2, 2, red, green, blue);
+    this->FillRegion((this->geometry.width - 16), 0, 16, this->geometry.height, RGB(red, green, blue));
+  }
+
+  this->parent->Invalidate();
+}

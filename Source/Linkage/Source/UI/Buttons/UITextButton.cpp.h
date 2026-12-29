@@ -121,8 +121,6 @@ extern template std::string std::format<const std::string&>(const std::_Fmt_stri
 template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 template std::_Tree_find_result<std::_Tree_node<std::pair<const int, int>, void*>*>
 IntIntTree::_Find_lower_bound<int>(const int&) const;
-template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, ExtendedListLine>, void*>*>
-ExtendedListLineTree::_Find_lower_bound<int>(const int&) const;
 template <>
 template <>
 // OFFSET: 0x0086B2B0
