@@ -401,7 +401,7 @@ public:
   void ReceivePartyBookingDelete(const unsigned char* packet);
   void ReceivePartyBookingInsert(const unsigned char* packet);
   void ReceivePartyBookingUpdate(const unsigned char* packet);
-  void ReceivePartyBookingUpdateResult(const unsigned char* packet);
+  void ReceivePartyBookingRegisterResult(const unsigned char* packet);
   void ReceiveCashPointItemList(const unsigned char* packet);
   void ReceivePcPurchaseItemList2(const unsigned char* packet);
   void ReceivePcPurchaseResult(const unsigned char* packet);
@@ -1232,14 +1232,14 @@ public:
   void ApplyRefiningMaterial(short itemId, unsigned char count, const RefiningMaterial* materials, unsigned char catalystCount);
   void ReceiveAddRelatedGuild(const unsigned char* data);
   void ReceiveSwapEquipItemAddResult(const unsigned char* packet);
-  void ReceiveGuildMemberAdd4(const unsigned char* data);
+  void ReceiveGuildMemberAdd2(const unsigned char* data);
   void ReceiveActorNewEntryNamedOld(const unsigned char* data);
   void ReceiveActorNewEntryOld(const unsigned char* data);
   void ReceiveActorNewEntryOld2(const unsigned char* data);
   void ReceiveActorNewEntryOld3(const unsigned char* data);
   void ReceiveActorNewEntryOld0(const unsigned char* data);
-  void ReceiveActorStateEntryNamedOld(const unsigned char* data);
-  void ReceiveActorStateEntryOld(const unsigned char* data);
+  void ReceiveActorStandEntryNamedOld(const unsigned char* data);
+  void ReceiveActorStandEntryOld(const unsigned char* data);
   void SpawnStoreAssistant(
     std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, std::int64_t weaponLook, short accessory, short accessory2,
     short accessory3, short headPalette, short bodyPalette, short robe, std::string name
@@ -1257,7 +1257,7 @@ public:
   void ReceiveOpenedVendingItemList3(const unsigned char* packet);
   void ReceiveActorStandEntry(const unsigned char* data);
   void ReceiveActorStandEntryFont(const unsigned char* data);
-  void ReceiveActorTypedEntry(const unsigned char* data);
+  void ReceiveActorStandEntryOld0(const unsigned char* data);
   void ReceiveNpcStandEntry(const unsigned char* data);
   void ReceiveActorMoveEntry(const unsigned char* data);
   void ReceiveActorMoveEntryBody(const unsigned char* data);
@@ -1277,9 +1277,9 @@ public:
     short guildVersion, short honor, int virtue, unsigned char pkMode, unsigned char sex, const unsigned char* posDir, unsigned char xSize, unsigned char ySize,
     short level, short font, int maxHp, int hp, unsigned char isBoss, std::string name, short body
   );
-  void ReceiveActorStateEntryNamed(const unsigned char* data);
-  void ReceiveActorStateEntryNamedBody(const unsigned char* data);
-  void ReceiveActorStateEntryLegacy(const unsigned char* data);
+  void ReceiveActorStandEntryNamed(const unsigned char* data);
+  void ReceiveActorStandEntryNamedBody(const unsigned char* data);
+  void ReceiveActorStandEntryLegacy(const unsigned char* data);
   void SpawnStandingActor(
     unsigned char objectType, std::uint32_t aid, std::uint32_t gid, short speed, short bodyState, short healthState, int effectState, short job, short head,
     std::int64_t weapon, short accessory, short accessory2, short accessory3, short headPalette, short bodyPalette, short headDir, short robe, int guildId,

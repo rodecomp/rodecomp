@@ -482,7 +482,7 @@ void CRijndael::MakeKey(const char* key, const char* chain, int keyLength, int b
 
 // OFFSET: 0x006188D0
 // FUNCTION: fn_04407
-void CRijndael::DefEncryptBlockPending(const char* in, char* result) {
+void CRijndael::DefEncryptBlock(const char* in, char* result) {
   if (!this->m_bKeyInit) {
     throw std::exception(sm_szErrorMsg1);
   }
@@ -554,7 +554,7 @@ void CRijndael::DefEncryptBlockPending(const char* in, char* result) {
 
 // OFFSET: 0x00618530
 // FUNCTION: fn_04406
-void CRijndael::DefDecryptBlockPending(const char* in, char* result) {
+void CRijndael::DefDecryptBlock(const char* in, char* result) {
   if (!this->m_bKeyInit) {
     throw std::exception(sm_szErrorMsg1);
   }
@@ -641,14 +641,14 @@ void CRijndael::Encrypt(const char* in, char* result, std::size_t n, int iMode) 
   if (iMode == CBC) {
     for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
       this->Xor(reinterpret_cast<unsigned char*>(this->m_chain), reinterpret_cast<const unsigned char*>(pin));
-      this->EncryptBlockPending(this->m_chain, presult);
+      this->EncryptBlock(this->m_chain, presult);
       std::memcpy(this->m_chain, presult, this->m_blockSize);
       pin += this->m_blockSize;
       presult += this->m_blockSize;
     }
   } else if (iMode == CFB) {
     for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
-      this->EncryptBlockPending(this->m_chain, presult);
+      this->EncryptBlock(this->m_chain, presult);
       this->Xor(reinterpret_cast<unsigned char*>(presult), reinterpret_cast<const unsigned char*>(pin));
       std::memcpy(this->m_chain, presult, this->m_blockSize);
       pin += this->m_blockSize;
@@ -656,7 +656,7 @@ void CRijndael::Encrypt(const char* in, char* result, std::size_t n, int iMode) 
     }
   } else {
     for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
-      this->EncryptBlockPending(pin, presult);
+      this->EncryptBlock(pin, presult);
       pin += this->m_blockSize;
       presult += this->m_blockSize;
     }
@@ -679,7 +679,7 @@ void CRijndael::Decrypt(const char* in, char* result, std::size_t n, int iMode) 
   char* presult;
   if (iMode == CBC) {
     for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
-      this->DecryptBlockPending(pin, presult);
+      this->DecryptBlock(pin, presult);
       this->Xor(reinterpret_cast<unsigned char*>(presult), reinterpret_cast<const unsigned char*>(this->m_chain));
       std::memcpy(this->m_chain, pin, this->m_blockSize);
       pin += this->m_blockSize;
@@ -687,7 +687,7 @@ void CRijndael::Decrypt(const char* in, char* result, std::size_t n, int iMode) 
     }
   } else if (iMode == CFB) {
     for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
-      this->EncryptBlockPending(this->m_chain, presult);
+      this->EncryptBlock(this->m_chain, presult);
       this->Xor(reinterpret_cast<unsigned char*>(presult), reinterpret_cast<const unsigned char*>(pin));
       std::memcpy(this->m_chain, pin, this->m_blockSize);
       pin += this->m_blockSize;
@@ -695,7 +695,7 @@ void CRijndael::Decrypt(const char* in, char* result, std::size_t n, int iMode) 
     }
   } else {
     for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
-      this->DecryptBlockPending(pin, presult);
+      this->DecryptBlock(pin, presult);
       pin += this->m_blockSize;
       presult += this->m_blockSize;
     }
@@ -704,13 +704,13 @@ void CRijndael::Decrypt(const char* in, char* result, std::size_t n, int iMode) 
 
 // OFFSET: 0x00618E00
 // FUNCTION: fn_04408
-void CRijndael::EncryptBlockPending(const char* in, char* result) {
+void CRijndael::EncryptBlock(const char* in, char* result) {
   if (!this->m_bKeyInit) {
     throw std::exception(sm_szErrorMsg1);
   }
 
   if (this->m_blockSize == DEFAULT_BLOCK_SIZE) {
-    this->DefEncryptBlockPending(in, result);
+    this->DefEncryptBlock(in, result);
     return;
   }
 
@@ -753,13 +753,13 @@ void CRijndael::EncryptBlockPending(const char* in, char* result) {
 
 // OFFSET: 0x00618230
 // FUNCTION: fn_04405
-void CRijndael::DecryptBlockPending(const char* in, char* result) {
+void CRijndael::DecryptBlock(const char* in, char* result) {
   if (!this->m_bKeyInit) {
     throw std::exception(sm_szErrorMsg1);
   }
 
   if (this->m_blockSize == DEFAULT_BLOCK_SIZE) {
-    this->DefDecryptBlockPending(in, result);
+    this->DefDecryptBlock(in, result);
     return;
   }
 

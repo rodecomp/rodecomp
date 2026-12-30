@@ -88,8 +88,8 @@ public:
   void OnHoldTabClick();
   void OnWaitTabClick();
   void OnClose();
-  void OnSearchButtonPending();
-  void OnSearchSubmitPending();
+  void OnSearchButton();
+  void OnSearchSubmit();
   void OnFilterButton(UIWindow* button);
   void OnSubFilterClick();
   void OnTitleIconClick();

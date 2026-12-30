@@ -479,7 +479,7 @@ CAES::~CAES() {
 
 // OFFSET: 0x00B0A630
 // FUNCTION: fn_48486
-void DecryptAESBlocks(const char* input, char* output, unsigned int length) {
+void DecryptAES(const char* input, char* output, unsigned int length) {
   CAES cipher(length, length);
   char buffer[128];
   std::memset(buffer, 0, sizeof(buffer));

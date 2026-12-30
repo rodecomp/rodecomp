@@ -14,32 +14,32 @@ static const unsigned char s_defaultAesChain[32] = {
 
 // OFFSET: 0x00617D60
 // FUNCTION: fn_51375
-void DecryptRijndael192Pending(const char* input, char* output) {
+void DecryptRijndael192(const char* input, char* output) {
   CRijndael cipher;
   cipher.MakeKey(reinterpret_cast<const char*>(s_defaultAesKey), reinterpret_cast<const char*>(s_defaultAesChain), 24, 24);
-  cipher.DecryptBlockPending(input, output);
+  cipher.DecryptBlock(input, output);
 }
 
 // OFFSET: 0x00617E00
 // FUNCTION: fn_51376
-void DecryptRijndael256Pending(const char* input, char* output) {
+void DecryptRijndael256(const char* input, char* output) {
   CRijndael cipher;
   cipher.MakeKey(reinterpret_cast<const char*>(s_defaultAesKey), reinterpret_cast<const char*>(s_defaultAesChain), 32, 32);
-  cipher.DecryptBlockPending(input, output);
+  cipher.DecryptBlock(input, output);
 }
 
 // OFFSET: 0x00617EA0
 // FUNCTION: fn_04399
-void EncryptRijndael192Pending(const char* input, char* output) {
+void EncryptRijndael192(const char* input, char* output) {
   CRijndael cipher;
   cipher.MakeKey(reinterpret_cast<const char*>(s_defaultAesKey), reinterpret_cast<const char*>(s_defaultAesChain), 24, 24);
-  cipher.EncryptBlockPending(input, output);
+  cipher.EncryptBlock(input, output);
 }
 
 // OFFSET: 0x00617F40
 // FUNCTION: fn_04400
-void EncryptRijndael256Pending(const char* input, char* output) {
+void EncryptRijndael256(const char* input, char* output) {
   CRijndael cipher;
   cipher.MakeKey(reinterpret_cast<const char*>(s_defaultAesKey), reinterpret_cast<const char*>(s_defaultAesChain), 32, 32);
-  cipher.EncryptBlockPending(input, output);
+  cipher.EncryptBlock(input, output);
 }

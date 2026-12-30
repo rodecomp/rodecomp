@@ -7778,7 +7778,7 @@ bool CEffectPrim::PrimTripleAttack() {
 
 // OFFSET: 0x00BC4E30
 // FUNCTION: fn_48791
-void CEffectPrim::PrimWaterFallTicks() {
+void CEffectPrim::PrimWaterFall() {
   for (int index = 0; index < 4; index++) {
     if (this->slots[index].life > 0) {
       this->slots[index].process++;
@@ -8302,7 +8302,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimCircleLight();
       break;
     case PP_WATERFALL:
-      this->PrimWaterFallTicks();
+      this->PrimWaterFall();
       break;
     case PP_WATERFALL_ANI:
       this->PrimWaterFallAni();

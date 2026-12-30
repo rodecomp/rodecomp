@@ -390,7 +390,7 @@ public:
   void PrepareZoneServerConnection(std::uint32_t gid, std::string mapName, std::uint32_t ip, int port, std::string host);
   void ReceiveNotifyZoneServer(const NotifyZoneServerPacket* packet);
   void ReceiveNotifyZoneServer2(const NotifyZoneServer2Packet* packet);
-  void Zc_Accept_Enter3(const AcceptEnterPositionPacket* packet);
+  void Zc_Accept_Enter2(const AcceptEnterPositionPacket* packet);
   void Zc_Accept_Enter(const AcceptEnterPositionPacket* packet);
   void ShowLoginError(int code, int argument);
   void ReceiveAcceptLogin(const AcceptLoginPacket* packet, int version);

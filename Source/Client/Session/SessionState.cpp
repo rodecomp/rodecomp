@@ -209,7 +209,7 @@ bool CSession::EquipSwapEquippedItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00E3D8A0
 // FUNCTION: fn_24192
-__declspec(safebuffers) void CSession::UnequipSwapCostumeItemPending(const ITEM_INFO& item) {
+__declspec(safebuffers) void CSession::UnequipSwapCostumeItem(const ITEM_INFO& item) {
   const int location = static_cast<int>(item.wearLocation);
   if (location == EQP_AMMO) {
     this->SetSwapArrowIndex(0);
@@ -238,7 +238,7 @@ __declspec(safebuffers) void CSession::UnequipSwapCostumeItemPending(const ITEM_
 
 // OFFSET: 0x00E3D960
 // FUNCTION: fn_24193
-void CSession::UnequipSwapEquippedItemPending(const ITEM_INFO& item) {
+void CSession::UnequipSwapEquippedItem(const ITEM_INFO& item) {
   const int location = static_cast<int>(item.wearLocation);
   if (location == EQP_AMMO) {
     ITEM_INFO equipped = g_session.FindItemByIdentity(item.itemIndex, location);
@@ -868,7 +868,7 @@ void CSession::InitSkillEffectIds() {
 // OFFSET: 0x00E49F40
 // FUNCTION: fn_24247
 void CSession::SetMerchantMirrorItems(int count, const short* ids) {
-  this->ClearMerchantMyShopItems();
+  this->ClearMerchantMirrorItems();
   for (int i = 0; i < count; ++i) {
     const ITEM_INFO item = g_session.LookupClientItemByIdentity(ids[i]);
     if (item.itemIndex > 0) {

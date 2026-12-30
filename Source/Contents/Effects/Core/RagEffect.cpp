@@ -9721,7 +9721,7 @@ bool CRagEffect::OnProcess2() {
     this->Entry2();
     break;
   case EF_SAINTWING:
-    this->TexturedPair("effect\\wing003.bmp");
+    this->SaintWing("effect\\wing003.bmp");
     break;
   case EF_SPHEREWIND:
     for (int angle = 0; angle < 45; angle += 9) {
@@ -22381,7 +22381,7 @@ void CRagEffect::PoisonHit() {
 
 // OFFSET: 0x00C36670
 // FUNCTION: fn_48845
-bool CRagEffect::Potion_() {
+bool CRagEffect::Potion_Awakening() {
   this->placement.position = this->parent->placement.position;
   if (this->stateCnt == 30) {
     g_soundMgr->PlayWave("effect\\ac_concentration.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -24575,7 +24575,7 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_POTION_:
-      if (!this->Potion_()) {
+      if (!this->Potion_Awakening()) {
         return false;
       }
       break;
@@ -24834,7 +24834,7 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_SHIELDCHARGE:
-      if (!this->ProcessEZ2STRC65300()) {
+      if (!this->ShieldCharge()) {
         return false;
       }
       break;

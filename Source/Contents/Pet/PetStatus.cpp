@@ -4,7 +4,7 @@
 
 // OFFSET: 0x00E0ADC0
 // FUNCTION: fn_23806
-int CSession::GetPetActionNumber(int hungerLevel, int friendlyLevel, int action) {
+int CSession::GetPetEmotionNumber(int hungerLevel, int friendlyLevel, int action) {
   int number = this->m_petActionTable[hungerLevel][friendlyLevel][action];
   if (number == -1) {
     return -1;

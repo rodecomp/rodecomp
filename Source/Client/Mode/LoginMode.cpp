@@ -2327,7 +2327,7 @@ std::list<std::uint32_t> g_pingLogTicks;
 
 // OFFSET: 0x00D9DC50
 // FUNCTION: fn_22317
-void CLoginMode::Zc_Accept_Enter3(const AcceptEnterPositionPacket* packet) {
+void CLoginMode::Zc_Accept_Enter2(const AcceptEnterPositionPacket* packet) {
   g_session.m_startTimeTicks = std::chrono::system_clock::now().time_since_epoch().count();
   g_session.m_loginTimeTicks = std::chrono::system_clock::now().time_since_epoch().count();
   g_session.SetServerTime(packet->startTime);
@@ -2983,7 +2983,7 @@ void CLoginMode::ProcessIncomingPackets() {
       this->ReceiveRefuseSelectCharacter(reinterpret_cast<const ResultPacket*>(g_gameModePacketBuffer));
       break;
     case ID_ZC_ACCEPT_ENTER2:
-      this->Zc_Accept_Enter3(reinterpret_cast<const AcceptEnterPositionPacket*>(g_gameModePacketBuffer));
+      this->Zc_Accept_Enter2(reinterpret_cast<const AcceptEnterPositionPacket*>(g_gameModePacketBuffer));
       return;
     case ID_HC_CHARACTER_LIST:
       this->ReceiveCharacterList(reinterpret_cast<const CharacterListPacket*>(g_gameModePacketBuffer));
@@ -3699,7 +3699,7 @@ void CLoginMode::OnChangeState(int value) {
       StringFormat(packet.name, sizeof(packet.name), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x234977DDB54BC71DULL), this->m_accountId);
       char password[33] = {};
       StringFormat(password, sizeof(password), static_cast<std::size_t>(-1), OBFUSCATE_ARRAY("%s", 0xEF6D1D893F2B2DC5ULL, char).Text(), this->m_password);
-      EncryptRijndael256Pending(password, packet.password);
+      EncryptRijndael256(password, packet.password);
       StringFormat(
         packet.extra, sizeof(packet.extra), static_cast<std::size_t>(-1),
         [] {
@@ -3844,9 +3844,9 @@ void CLoginMode::OnChangeState(int value) {
     g_session.ClearInventory();
     g_session.ResetEquipment();
     g_session.ResetCostumeItems();
-    g_session.ClearMerchantShopItems();
-    g_session.ResetSwapEquippedItemsPending();
-    g_session.ResetSwapCostumeItemsPending();
+    g_session.ClearCartItems();
+    g_session.ResetSwapEquippedItems();
+    g_session.ResetSwapCostumeItems();
     switch (g_session.m_passwordWndMode) {
     case PASSWORDWND_MODE_ASK:
       g_session.m_passwordInputAlternate = false;
@@ -3917,7 +3917,7 @@ void CLoginMode::OnChangeState(int value) {
           EncryptAES(this->m_password, password, sizeof(password));
           std::memcpy(packet.password, password, sizeof(packet.password));
         } else if (g_serviceType == ServiceTaiwan) {
-          EncryptRijndael192Pending(this->m_password, packet.password);
+          EncryptRijndael192(this->m_password, packet.password);
         } else {
           std::memcpy(packet.password, this->m_password, sizeof(packet.password));
         }
@@ -4204,9 +4204,9 @@ void CLoginMode::OnChangeState(int value) {
     g_session.ClearInventory();
     g_session.ResetEquipment();
     g_session.ResetCostumeItems();
-    g_session.ClearMerchantShopItems();
-    g_session.ResetSwapEquippedItemsPending();
-    g_session.ResetSwapCostumeItemsPending();
+    g_session.ClearCartItems();
+    g_session.ResetSwapEquippedItems();
+    g_session.ResetSwapCostumeItems();
     Replay::Instance().SetState(REPLAY_STATE_PLAYBACK_PAUSED);
     alignas(8) ReplayHeader header = Replay::Instance().header;
     g_session.SetPlayerName(reinterpret_cast<const unsigned char*>(header.characterName));

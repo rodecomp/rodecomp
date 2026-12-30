@@ -850,7 +850,7 @@ int CSession::GetShopMakeItemNum(std::uint32_t id) const {
 
 // OFFSET: 0x00DDE9F0
 // FUNCTION: fn_23405
-ITEM_INFO CSession::FindMerchantShopItem(std::uint32_t id) const {
+ITEM_INFO CSession::FindCartItem(std::uint32_t id) const {
   for (auto item = this->m_cartItems.begin(); item != this->m_cartItems.end(); ++item) {
     if (item->itemIndex == id) {
       return *item;
@@ -862,7 +862,7 @@ ITEM_INFO CSession::FindMerchantShopItem(std::uint32_t id) const {
 
 // OFFSET: 0x00DDEA80
 // FUNCTION: fn_23406
-ITEM_INFO CSession::GetMerchantShopItemInfoBySequence(int index) const {
+ITEM_INFO CSession::GetCartItemInfoBySequence(int index) const {
   if (this->m_cartItems.empty()) {
     return ITEM_INFO(0);
   }
@@ -882,7 +882,7 @@ ITEM_INFO CSession::GetMerchantShopItemInfoBySequence(int index) const {
 
 // OFFSET: 0x00DDEB20
 // FUNCTION: fn_23407
-int CSession::GetMerchantShopItemNum(std::uint32_t id) const {
+int CSession::GetCartItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_cartItems) {
     if (item.itemIndex == id) {
       return item.quantity;
@@ -906,7 +906,7 @@ ITEM_INFO CSession::FindMerchantMirrorItem(std::uint32_t id) const {
 
 // OFFSET: 0x00DDEBE0
 // FUNCTION: fn_23409
-ITEM_INFO CSession::GetMerchantMyShopItemInfoBySequence(int index) const {
+ITEM_INFO CSession::GetMerchantMirrorItemInfoBySequence(int index) const {
   if (this->m_merchantMirrorItems.empty()) {
     return ITEM_INFO(0);
   }
@@ -926,7 +926,7 @@ ITEM_INFO CSession::GetMerchantMyShopItemInfoBySequence(int index) const {
 
 // OFFSET: 0x00DDEC80
 // FUNCTION: fn_23410
-int CSession::GetMerchantMyShopItemNum(std::uint32_t id) const {
+int CSession::GetMerchantMirrorItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_merchantMirrorItems) {
     if (item.itemIndex == id) {
       return item.quantity;
@@ -2496,7 +2496,7 @@ void CSession::ItemBitmapPath(const char* name, char* output) {
 
 // OFFSET: 0x00DE0EB0
 // FUNCTION: fn_23475
-ITEM_INFO CSession::FindStorageItemPending(std::uint32_t id) const {
+ITEM_INFO CSession::FindStorageItem(std::uint32_t id) const {
   for (auto item = this->m_storageItems.begin(); item != this->m_storageItems.end(); ++item) {
     if (item->itemIndex == id) {
       return *item;
@@ -2508,7 +2508,7 @@ ITEM_INFO CSession::FindStorageItemPending(std::uint32_t id) const {
 
 // OFFSET: 0x00DE0F40
 // FUNCTION: fn_23476
-ITEM_INFO CSession::GetStorageItemInfoBySequencePending(int index) const {
+ITEM_INFO CSession::GetStorageItemInfoBySequence(int index) const {
   if (this->m_storageItems.empty()) {
     return ITEM_INFO(0);
   }
@@ -2528,7 +2528,7 @@ ITEM_INFO CSession::GetStorageItemInfoBySequencePending(int index) const {
 
 // OFFSET: 0x00DE0FE0
 // FUNCTION: fn_23477
-int CSession::GetStorageItemNumPending(std::uint32_t id) const {
+int CSession::GetStorageItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_storageItems) {
     if (item.itemIndex == id) {
       return item.quantity;
@@ -2736,7 +2736,7 @@ void CSession::ClearNormalItemSlots() {
 
 // OFFSET: 0x00E2F540
 // FUNCTION: fn_24155
-void CSession::ResetSwapCostumeItemsPending() {
+void CSession::ResetSwapCostumeItems() {
   for (int index = 0; index < 10; ++index) {
     this->swapCostumeItems[index].Reset();
   }
@@ -2746,7 +2746,7 @@ void CSession::ResetSwapCostumeItemsPending() {
 
 // OFFSET: 0x00E2F570
 // FUNCTION: fn_24156
-void CSession::ResetSwapEquippedItemsPending() {
+void CSession::ResetSwapEquippedItems() {
   for (int index = 0; index < 10; ++index) {
     this->swapEquippedItems[index].Reset();
   }
@@ -3258,7 +3258,7 @@ void CSession::SetHotkeyDescription(const char* description, int index) {
 
 // OFFSET: 0x00E31B20
 // FUNCTION: fn_24174
-ITEM_INFO CSession::GetSwapCostumeItemPending(int index) const {
+ITEM_INFO CSession::GetSwapCostumeItem(int index) const {
   if (index == 15) {
     return ITEM_INFO(0);
   }
@@ -3272,7 +3272,7 @@ ITEM_INFO CSession::GetSwapCostumeItemPending(int index) const {
 
 // OFFSET: 0x00E31BB0
 // FUNCTION: fn_24175
-ITEM_INFO CSession::GetSwapEquippedItemPending(int index) const {
+ITEM_INFO CSession::GetSwapEquippedItem(int index) const {
   if (index == 15) {
     return this->LookupClientItemByIdentity(this->swapArrowIndex);
   }

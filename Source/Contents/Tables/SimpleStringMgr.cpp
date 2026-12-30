@@ -691,13 +691,13 @@ void CSession::ClearShopMakeItems() {
 
 // OFFSET: 0x00DD8920
 // FUNCTION: fn_23316
-void CSession::ClearMerchantShopItems() {
+void CSession::ClearCartItems() {
   this->m_cartItems.erase(this->m_cartItems.begin(), this->m_cartItems.end());
 }
 
 // OFFSET: 0x00DD8940
 // FUNCTION: fn_23317
-void CSession::ClearMerchantMyShopItems() {
+void CSession::ClearMerchantMirrorItems() {
   this->m_merchantMirrorItems.erase(this->m_merchantMirrorItems.begin(), this->m_merchantMirrorItems.end());
 }
 
@@ -809,7 +809,7 @@ void CSession::ResetHotkeyDescriptions() {
 
 // OFFSET: 0x00DD8CA0
 // FUNCTION: fn_23329
-void CSession::ClearStorageItemsPending() {
+void CSession::ClearStorageItems() {
   this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
 }
 
@@ -1023,7 +1023,7 @@ bool CSession::RemoveShopMakeItem(const ITEM_INFO& item, unsigned char alternate
 
 // OFFSET: 0x00DDA690
 // FUNCTION: fn_23341
-bool CSession::RemoveMerchantShopItem(const ITEM_INFO& item) {
+bool CSession::RemoveCartItem(const ITEM_INFO& item) {
   for (auto it = this->m_cartItems.begin(); it != this->m_cartItems.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
@@ -1197,7 +1197,7 @@ bool CSession::RemoveStorageItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00E2EC10
 // FUNCTION: fn_24149
-bool CSession::EquipSwapEquipmentItem(const ITEM_INFO& item) {
+bool CSession::EquipSwapCostumeItem(const ITEM_INFO& item) {
   const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
   const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
 

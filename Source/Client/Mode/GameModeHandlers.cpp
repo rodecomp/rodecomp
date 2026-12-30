@@ -734,7 +734,7 @@ void CGameMode::ReceivePartyBookingDeleteResult(const unsigned char* packet) {
 
 // OFFSET: 0x00D3B730
 // FUNCTION: fn_21782
-void CGameMode::ReceivePartyBookingUpdateResult(const unsigned char* packet) {
+void CGameMode::ReceivePartyBookingRegisterResult(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PARTY_BOOKING_ACK_REGISTER*>(packet);
   const std::int16_t result = value->result;
   if (result == PARTY_BOOKING_REGISTER_SUCCESS) {
@@ -3376,8 +3376,8 @@ void CGameMode::ReceiveOverweightThreshold(const unsigned char* packet) {
 // OFFSET: 0x00D89CA0
 // FUNCTION: fn_22213
 void CGameMode::ClearSwapEquipItemLists(const unsigned char*) {
-  g_session.ResetSwapEquippedItemsPending();
-  g_session.ResetSwapCostumeItemsPending();
+  g_session.ResetSwapEquippedItems();
+  g_session.ResetSwapCostumeItems();
 }
 
 // OFFSET: 0x00D7AEE0

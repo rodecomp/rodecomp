@@ -747,7 +747,7 @@ void CGameMode::ReceiveInventoryStart(const unsigned char* data) {
     g_session.ResetCostumeItems();
     break;
   case INVTYPE_CART:
-    g_session.ClearMerchantShopItems();
+    g_session.ClearCartItems();
     break;
   }
 }

@@ -1925,7 +1925,7 @@ void CGameMode::ReceiveGuildStorageClose(const AchievementStatePacket* packet) {
     g_windowMgr.CloseWindow(WID_ITEMSTOREWND);
   }
 
-  g_session.ClearStorageItemsPending();
+  g_session.ClearStorageItems();
   g_session.m_guildStorageOpen = 0;
   g_session.m_guildStoragePermission = 0;
   g_session.m_guildStorageInUse = 0;

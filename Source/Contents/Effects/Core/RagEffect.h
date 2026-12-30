@@ -155,7 +155,7 @@ struct CRagEffect : CRenderObject {
   bool FireWall();
   bool StoneCurse();
   bool ProcessEZ2STRAtFeet();
-  bool ProcessEZ2STRC65300();
+  bool ShieldCharge();
   bool Freeze();
   bool Freezed();
   bool FireWall2();
@@ -254,7 +254,7 @@ struct CRagEffect : CRenderObject {
   void Level99GroundGlow(const char* name, char level);
   void WaterBall();
   void Guard2(const char* name);
-  void TexturedPair(const char* name);
+  void SaintWing(const char* name);
   void SoulBreaker2(int angle);
   void BottomReverb(const char* name, char flag);
   void WaterFade(const char* first, const char* second, int unused);
@@ -435,7 +435,7 @@ struct CRagEffect : CRenderObject {
   void Party();
   void PoisonHit();
   bool Potion_Con();
-  bool Potion_();
+  bool Potion_Awakening();
   bool Quagmire();
   void ReadyPortal();
   bool RepairWeapon();

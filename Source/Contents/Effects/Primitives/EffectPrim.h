@@ -184,7 +184,7 @@ struct CEffectPrim : CRenderObject {
   void PrimGI5();
   void PrimGroundRing();
   void PrimMapPillar();
-  void PrimWaterFallTicks();
+  void PrimWaterFall();
   void PrimRainbow();
   void PrimTeleportation2();
   void PrimGrandCross2();

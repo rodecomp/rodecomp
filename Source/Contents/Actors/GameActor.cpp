@@ -8989,7 +8989,7 @@ bool CGameActor::ProcessState() {
       if (rand() % 100 < 25) {
         const int hungry = g_session.GetPetHungryState(g_session.petHunger);
         const int friendly = g_session.GetPetFriendlyState(g_session.m_petFriendly);
-        const int action = g_session.GetPetActionNumber(hungry, friendly, 4);
+        const int action = g_session.GetPetEmotionNumber(hungry, friendly, 4);
         const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 4, hungry);
         mode->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
         mode->SendMsg(MM_PET_ACT, action, 0, 0, 0);

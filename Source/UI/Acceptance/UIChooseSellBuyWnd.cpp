@@ -2539,11 +2539,11 @@ void UIEquipWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     break;
   case DRAG_SWAP_EQUIP:
     fromStorage = true;
-    item = g_session.GetSwapEquippedItemPending(drag->slot);
+    item = g_session.GetSwapEquippedItem(drag->slot);
     break;
   case DRAG_SWAP_EQUIP_COSTUME:
     fromStorage = true;
-    item = g_session.GetSwapCostumeItemPending(drag->slot);
+    item = g_session.GetSwapCostumeItem(drag->slot);
     break;
   }
 

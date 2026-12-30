@@ -5281,8 +5281,8 @@ void CGameMode::ReceiveCoupleStatus(const unsigned char* data) {
 // OFFSET: 0x00D8A600
 // FUNCTION: fn_22220
 void CGameMode::ReceiveSwapEquipmentList(const unsigned char* data) {
-  g_session.ResetSwapEquippedItemsPending();
-  g_session.ResetSwapCostumeItemsPending();
+  g_session.ResetSwapEquippedItems();
+  g_session.ResetSwapCostumeItems();
 
   const PacketLengthHeader* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(SwapEquipmentRecord);
@@ -5296,7 +5296,7 @@ void CGameMode::ReceiveSwapEquipmentList(const unsigned char* data) {
     }
 
     if (g_session.IsCostumeLocation(record->location)) {
-      g_session.EquipSwapEquipmentItem(item);
+      g_session.EquipSwapCostumeItem(item);
     } else {
       g_session.EquipSwapEquippedItem(item);
     }
@@ -5618,7 +5618,7 @@ void CGameMode::ReceiveParChange(unsigned char* data) {
       const int friendlyLevel = g_session.GetPetFriendlyState(g_session.m_petFriendly);
       const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 2, hungerLevel);
       this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
-      this->SendMsg(MM_PET_ACT, g_session.GetPetActionNumber(hungerLevel, friendlyLevel, 2), 0, 0, 0);
+      this->SendMsg(MM_PET_ACT, g_session.GetPetEmotionNumber(hungerLevel, friendlyLevel, 2), 0, 0, 0);
     }
     if (g_session.hp != packet->value) {
       g_session.hp = packet->value;
@@ -5701,7 +5701,7 @@ void CGameMode::ReceiveParChange(unsigned char* data) {
       const int friendlyLevel = g_session.GetPetFriendlyState(g_session.m_petFriendly);
       const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 6, hungerLevel);
       this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
-      this->SendMsg(MM_PET_ACT, g_session.GetPetActionNumber(hungerLevel, friendlyLevel, 6), 0, 0, 0);
+      this->SendMsg(MM_PET_ACT, g_session.GetPetEmotionNumber(hungerLevel, friendlyLevel, 6), 0, 0, 0);
     }
     if (g_replayAnimationScaling == 0) {
       if (g_windowMgr.basicInfoWnd) {
@@ -8397,9 +8397,9 @@ void CGameMode::ReceiveSwapEquipItemRemoveResult(const unsigned char* packet) {
   switch (p->result) {
   case SWAP_EQUIPITEM_SUCCESS: {
     if (g_session.IsCostumeLocation(p->wearLocation)) {
-      g_session.UnequipSwapCostumeItemPending(item);
+      g_session.UnequipSwapCostumeItem(item);
     } else {
-      g_session.UnequipSwapEquippedItemPending(item);
+      g_session.UnequipSwapEquippedItem(item);
     }
     const char* suffix = LookupMessage(MSI_ITEM_IS_SWAP_REMOVED);
     g_windowMgr.SendNotice(
@@ -8410,9 +8410,9 @@ void CGameMode::ReceiveSwapEquipItemRemoveResult(const unsigned char* packet) {
   case SWAP_EQUIPITEM_NO_ITEM:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_NO_ITEM)), 0xFF, 0, 0, 0);
     if (g_session.IsCostumeLocation(p->wearLocation)) {
-      g_session.UnequipSwapCostumeItemPending(item);
+      g_session.UnequipSwapCostumeItem(item);
     } else {
-      g_session.UnequipSwapEquippedItemPending(item);
+      g_session.UnequipSwapEquippedItem(item);
     }
     break;
   }
@@ -11030,7 +11030,7 @@ void CGameMode::ReceiveFeedResult(const unsigned char* data) {
       const int friendlyLevel = g_session.GetPetFriendlyState(g_session.m_petFriendly);
       const int hungerLevel = g_session.GetPetHungryState(g_session.petPreviousHunger);
       const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 0, hungerLevel);
-      const int action = g_session.GetPetActionNumber(hungerLevel, friendlyLevel, 0);
+      const int action = g_session.GetPetEmotionNumber(hungerLevel, friendlyLevel, 0);
       this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
       this->SendMsg(MM_PET_ACT, action, 0, 0, 0);
 
@@ -12550,7 +12550,7 @@ void CGameMode::ReceiveActorAction(
       if (pet != nullptr) {
         const int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
         const int friendlyState = g_session.GetPetFriendlyState(g_session.m_petFriendly);
-        const int action = g_session.GetPetActionNumber(hungerLevel, friendlyState, 1);
+        const int action = g_session.GetPetEmotionNumber(hungerLevel, friendlyState, 1);
         if (rand() % 100 < 25 && g_session.CheckInterval(60000) == true) {
           const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 1, hungerLevel);
           this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
@@ -12661,7 +12661,7 @@ void CGameMode::ReceiveActorDisappear(const unsigned char* data) {
     if (this->scene->GetGameActorByAID(g_session.petGid)) {
       const int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
       const int friendly = g_session.GetPetFriendlyState(g_session.m_petFriendly);
-      const int action = g_session.GetPetActionNumber(hungerLevel, friendly, 3);
+      const int action = g_session.GetPetEmotionNumber(hungerLevel, friendly, 3);
       const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 3, hungerLevel);
       this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
       this->SendMsg(MM_PET_ACT, action, 0, 0, 0);
@@ -14139,7 +14139,7 @@ void CGameMode::ReceiveSwapEquipItemAddResult(const unsigned char* packet) {
   ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(std::atoi(item.itemId.c_str())));
   item.sprite = description.viewId;
   if (g_session.IsCostumeLocation(p->position)) {
-    g_session.EquipSwapEquipmentItem(item);
+    g_session.EquipSwapCostumeItem(item);
   } else {
     g_session.EquipSwapEquippedItem(item);
   }
@@ -14171,7 +14171,7 @@ static_assert(sizeof(GuildMemberAddV4Packet) == 0x24);
 
 // OFFSET: 0x00D89CC0
 // FUNCTION: fn_22214
-void CGameMode::ReceiveGuildMemberAdd4(const unsigned char* data) {
+void CGameMode::ReceiveGuildMemberAdd2(const unsigned char* data) {
   const GuildMemberAddV4Packet* packet = reinterpret_cast<const GuildMemberAddV4Packet*>(data);
   GuildInfo* guildInfo = &g_guildInfo;
   if (guildInfo->membersRequested == 0) {
@@ -14837,7 +14837,7 @@ static void ApplyNpcGuild(CGameActor* actor, std::uint32_t guildId, int guildVer
 
 // OFFSET: 0x00D38C40
 // FUNCTION: fn_21769
-void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
+void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
   const ActorStandEntryOld0Packet* packet = reinterpret_cast<const ActorStandEntryOld0Packet*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
@@ -16896,7 +16896,7 @@ void CGameMode::ReceiveActorNewEntryOld0(const unsigned char* data) {
 
 // OFFSET: 0x00D37A10
 // FUNCTION: fn_21765
-void CGameMode::ReceiveActorStateEntryNamedOld(const unsigned char* data) {
+void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
   const ActorStandEntryNamedOldPacket* packet = reinterpret_cast<const ActorStandEntryNamedOldPacket*>(data);
   ActorStandEntry entry;
   entry.robe = packet->robe;
@@ -17037,7 +17037,7 @@ static_assert(sizeof(ActorStandEntryOldPacket) == 0x3A);
 
 // OFFSET: 0x00D37EA0
 // FUNCTION: fn_21766
-void CGameMode::ReceiveActorStateEntryOld(const unsigned char* data) {
+void CGameMode::ReceiveActorStandEntryOld(const unsigned char* data) {
   const ActorStandEntryOldPacket* packet = reinterpret_cast<const ActorStandEntryOldPacket*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
@@ -17274,7 +17274,7 @@ void CGameMode::SpawnNewActor(
 
 // OFFSET: 0x00D63720
 // FUNCTION: fn_21990
-void CGameMode::ReceiveActorStateEntryNamed(const unsigned char* data) {
+void CGameMode::ReceiveActorStandEntryNamed(const unsigned char* data) {
   const ActorStandEntryNamedPacket* packet = reinterpret_cast<const ActorStandEntryNamedPacket*>(data);
   const char* nameBegin = reinterpret_cast<const char*>(packet + 1);
   const std::string name(nameBegin, reinterpret_cast<const char*>(packet) + packet->packetLength);
@@ -17288,7 +17288,7 @@ void CGameMode::ReceiveActorStateEntryNamed(const unsigned char* data) {
 
 // OFFSET: 0x00D63A40
 // FUNCTION: fn_21991
-void CGameMode::ReceiveActorStateEntryNamedBody(const unsigned char* data) {
+void CGameMode::ReceiveActorStandEntryNamedBody(const unsigned char* data) {
   const ActorStandEntryNamedBodyPacket* packet = reinterpret_cast<const ActorStandEntryNamedBodyPacket*>(data);
   const char* nameBegin = reinterpret_cast<const char*>(packet + 1);
   const std::string name(nameBegin, reinterpret_cast<const char*>(packet) + packet->packetLength);
@@ -17906,7 +17906,7 @@ void CGameMode::ReceiveItemObtainBroadcast(const unsigned char* data, bool packa
 
 // OFFSET: 0x00D63D70
 // FUNCTION: fn_21992
-void CGameMode::ReceiveActorStateEntryLegacy(const unsigned char* data) {
+void CGameMode::ReceiveActorStandEntryLegacy(const unsigned char* data) {
   const ActorStandEntryLegacyPacket* packet = reinterpret_cast<const ActorStandEntryLegacyPacket*>(data);
   ActorStandEntry entry;
   const int nameLength = packet->packetLength - static_cast<int>(sizeof(ActorStandEntryLegacyPacket));
@@ -25203,7 +25203,7 @@ void CGameMode::ReceiveCartItemRemoved(const unsigned char* data) {
   ITEM_INFO item;
   item.itemIndex = packet->index;
   item.quantity = packet->amount;
-  g_session.RemoveMerchantShopItem(item);
+  g_session.RemoveCartItem(item);
   this->inventoryChanged = 1;
 }
 
@@ -26427,7 +26427,7 @@ void CGameMode::ReceiveActorStateChange3(const unsigned char* data) {
       g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
     if (g_session.cartType <= 0) {
-      g_session.ClearMerchantShopItems();
+      g_session.ClearCartItems();
       g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
     }
   } else {
@@ -26459,7 +26459,7 @@ void CGameMode::ReceiveActorStateChange(const unsigned char* data) {
       g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
     if (g_session.cartType <= 0) {
-      g_session.ClearMerchantShopItems();
+      g_session.ClearCartItems();
       g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
     }
   } else {
@@ -27186,7 +27186,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     }
     case ID_ZC_NOTIFY_STANDENTRY:
-      this->ReceiveActorTypedEntry(&g_gameModePacketBuffer[0]);
+      this->ReceiveActorStandEntryOld0(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_REASSEMBLY_AUTH45: {
       std::uint16_t packet[1] = {0};
@@ -28503,7 +28503,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveSpriteChange2Mirrored(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_STANDENTRY2:
-      this->ReceiveActorStateEntryOld(&g_gameModePacketBuffer[0]);
+      this->ReceiveActorStandEntryOld(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_STANDENTRY3:
       this->ReceiveActorStandEntry(&g_gameModePacketBuffer[0]);
@@ -28767,7 +28767,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_NOTIFY_STANDENTRY5:
     case ID_ZC_NOTIFY_STANDENTRY7:
-      this->ReceiveActorStateEntryNamedOld(&g_gameModePacketBuffer[0]);
+      this->ReceiveActorStandEntryNamedOld(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_DELETE_ITEM_FROM_BODY:
       this->ReceiveInventoryItemRemoved(&g_gameModePacketBuffer[0]);
@@ -28809,7 +28809,7 @@ void CGameMode::ProcessIncomingPackets() {
       SendPacketHeader2(ID_CZ_REASSEMBLY_AUTH10);
       break;
     case ID_ZC_PARTY_BOOKING_ACK_REGISTER:
-      this->ReceivePartyBookingUpdateResult(&g_gameModePacketBuffer[0]);
+      this->ReceivePartyBookingRegisterResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PARTY_BOOKING_NOTIFY_INSERT:
       this->ReceivePartyBookingInsert(&g_gameModePacketBuffer[0]);
@@ -29104,7 +29104,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveActorNewEntryNamedBody(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_STANDENTRY11:
-      this->ReceiveActorStateEntryNamedBody(&g_gameModePacketBuffer[0]);
+      this->ReceiveActorStandEntryNamedBody(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_MOVEENTRY10:
       this->ReceiveActorMoveEntry(&g_gameModePacketBuffer[0]);
@@ -29113,7 +29113,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveActorNewEntryNamed(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_STANDENTRY10:
-      this->ReceiveActorStateEntryNamed(&g_gameModePacketBuffer[0]);
+      this->ReceiveActorStandEntryNamed(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_MOVEENTRY9:
       this->ReceiveActorMoveEntryLegacy(&g_gameModePacketBuffer[0]);
@@ -29122,7 +29122,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveActorNewEntryLegacy(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_STANDENTRY8:
-      this->ReceiveActorStateEntryLegacy(&g_gameModePacketBuffer[0]);
+      this->ReceiveActorStandEntryLegacy(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_HP_INFO:
       this->ReceiveMonsterHp(&g_gameModePacketBuffer[0]);
@@ -29589,7 +29589,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     }
     case ID_ZC_MEMBER_ADD2:
-      this->ReceiveGuildMemberAdd4(&g_gameModePacketBuffer[0]);
+      this->ReceiveGuildMemberAdd2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_MEMBERMGR_INFO2:
       this->ReceiveGuildMemberList(&g_gameModePacketBuffer[0]);
@@ -30764,7 +30764,7 @@ void CGameMode::ReceiveEncryptionAck(const unsigned char*) {
 // OFFSET: 0x00D25830
 // FUNCTION: fn_51511
 void CGameMode::ReceiveCartOff(const unsigned char*) {
-  g_session.ClearMerchantShopItems();
+  g_session.ClearCartItems();
   g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
 }
 
@@ -30772,7 +30772,7 @@ void CGameMode::ReceiveCartOff(const unsigned char*) {
 // FUNCTION: fn_51512
 void CGameMode::ReceiveStorageClosed(const unsigned char*) {
   g_windowMgr.CloseWindow(WID_ITEMSTOREWND);
-  g_session.ClearStorageItemsPending();
+  g_session.ClearStorageItems();
 }
 
 // OFFSET: 0x00D29970

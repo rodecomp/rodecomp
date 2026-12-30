@@ -1188,7 +1188,7 @@ void CUIRenewQuestUI::OnWaitTabClick() {
 
 // OFFSET: 0x00A66230
 // FUNCTION: fn_45521
-void CUIRenewQuestUI::OnSearchButtonPending() {
+void CUIRenewQuestUI::OnSearchButton() {
   this->searchText = this->searchEdit->edit->Text();
   this->UpdateQuestLists(RENEW_QUEST_LIST_ALL);
 }
@@ -1201,8 +1201,8 @@ void CUIRenewQuestUI::OnClose() {
 
 // OFFSET: 0x00A66370
 // FUNCTION: fn_45520
-void CUIRenewQuestUI::OnSearchSubmitPending() {
-  this->OnSearchButtonPending();
+void CUIRenewQuestUI::OnSearchSubmit() {
+  this->OnSearchButton();
 }
 
 // INLINED

@@ -3347,13 +3347,13 @@ int CSession::GetNumShopMakeItems() const {
 
 // OFFSET: 0x00DDF8D0
 // FUNCTION: fn_23430
-int CSession::GetNumMerchantShopItems() const {
+int CSession::GetNumCartItems() const {
   return static_cast<int>(this->m_cartItems.size());
 }
 
 // OFFSET: 0x00DDF8E0
 // FUNCTION: fn_23431
-int CSession::GetNumMerchantMyShopItems() const {
+int CSession::GetNumMerchantMirrorItems() const {
   return static_cast<int>(this->m_merchantMirrorItems.size());
 }
 
@@ -3404,7 +3404,7 @@ int CSession::GetNumShopItems() const {
 
 // OFFSET: 0x00DDFA10
 // FUNCTION: fn_23440
-int CSession::GetNumStorageItemsPending() const {
+int CSession::GetNumStorageItems() const {
   return static_cast<int>(this->m_storageItems.size());
 }
 

@@ -389,10 +389,10 @@ ITEM_INFO UISwapEquipmentWnd::GetSlotItem(int slot) {
   }
 
   if (this->equipmentPage == 2) {
-    ITEM_INFO item = g_session.GetSwapCostumeItemPending(slot);
+    ITEM_INFO item = g_session.GetSwapCostumeItem(slot);
     return item.itemIndex > 0 ? item : ITEM_INFO(0);
   } else {
-    ITEM_INFO item = g_session.GetSwapEquippedItemPending(slot);
+    ITEM_INFO item = g_session.GetSwapEquippedItem(slot);
     return item.itemIndex > 0 ? item : ITEM_INFO(0);
   }
 }

@@ -5452,9 +5452,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         for (int index = 0; index < 3; ++index) {
           ITEM_INFO equipped;
           if (g_session.IsCostumeLocation(argument2)) {
-            equipped = g_session.GetSwapCostumeItemPending(order[index]);
+            equipped = g_session.GetSwapCostumeItem(order[index]);
           } else {
-            equipped = g_session.GetSwapEquippedItemPending(order[index]);
+            equipped = g_session.GetSwapEquippedItem(order[index]);
           }
           if (static_cast<std::uint32_t>(argument1) == equipped.itemIndex) {
             return 0;
@@ -5498,9 +5498,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     }
     ITEM_INFO item(0);
     if (argument2) {
-      item = g_session.GetSwapCostumeItemPending(argument1);
+      item = g_session.GetSwapCostumeItem(argument1);
     } else {
-      item = g_session.GetSwapEquippedItemPending(argument1);
+      item = g_session.GetSwapEquippedItem(argument1);
     }
     if (!item.itemIndex) {
       break;
@@ -6100,7 +6100,7 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
       case REPLAY_CHUNK_ACTORS_STAND_ENTRY_NAMED_OLD:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        this->ReceiveActorStateEntryNamedOld(record.data());
+        this->ReceiveActorStandEntryNamedOld(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_MOVE_ENTRY_LEGACY:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
@@ -6110,7 +6110,7 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
       case REPLAY_CHUNK_ACTORS_STAND_ENTRY_LEGACY:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        this->ReceiveActorStateEntryLegacy(record.data());
+        this->ReceiveActorStandEntryLegacy(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_MOVE_ENTRY:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
@@ -6120,7 +6120,7 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
       case REPLAY_CHUNK_ACTORS_STAND_ENTRY_NAMED:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        this->ReceiveActorStateEntryNamed(record.data());
+        this->ReceiveActorStandEntryNamed(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_MOVE_ENTRY_BODY:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
@@ -6130,7 +6130,7 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
       case REPLAY_CHUNK_ACTORS_STAND_ENTRY_NAMED_BODY:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        this->ReceiveActorStateEntryNamedBody(record.data());
+        this->ReceiveActorStandEntryNamedBody(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STANDING_PC: {
         std::memcpy(record.data(), data.data() + offset, header.bytes);
@@ -8183,11 +8183,11 @@ void CGameMode::InitializeState() {
 
   g_session.ResetStatBonuses();
   g_session.UpdateRandomStats();
-  g_session.ClearStorageItemsPending();
+  g_session.ClearStorageItems();
   g_session.ClearNpcShopLists();
   g_session.ClearShopMakeItems();
   g_session.ClearMyShopItems();
-  g_session.ClearMerchantMyShopItems();
+  g_session.ClearMerchantMirrorItems();
   // GLOBAL: gl_25334
   static int s_window315Checked;
   if (!g_replayAnimationScaling && !s_window315Checked) {

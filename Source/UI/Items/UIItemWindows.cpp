@@ -1130,15 +1130,15 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       }
       if (mode->drag.source == DRAG_ITEM_STORAGE) {
-        if (g_session.GetStorageItemNumPending(mode->drag.id) != 0) {
-          owned = g_session.FindStorageItemPending(mode->drag.id).quantity;
+        if (g_session.GetStorageItemNum(mode->drag.id) != 0) {
+          owned = g_session.FindStorageItem(mode->drag.id).quantity;
         }
       } else if (mode->drag.source == DRAG_ITEM_MERCHANT_INVENTORY) {
         if (g_windowMgr.merchantShopMakeWnd) {
           break;
         }
-        if (g_session.GetMerchantShopItemNum(mode->drag.id) != 0) {
-          owned = g_session.FindMerchantShopItem(mode->drag.id).quantity;
+        if (g_session.GetCartItemNum(mode->drag.id) != 0) {
+          owned = g_session.FindCartItem(mode->drag.id).quantity;
         }
       } else if (mode->drag.source == DRAG_RODEX_COMPOSE) {
         owned = mode->drag.quantity;
@@ -1155,7 +1155,7 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     case ITEM_DROP_COUNT_STORAGE: {
       int owned = 0;
       if (mode->drag.source == DRAG_ITEM_MERCHANT_INVENTORY) {
-        const ITEM_INFO item = g_session.FindMerchantShopItem(mode->drag.id);
+        const ITEM_INFO item = g_session.FindCartItem(mode->drag.id);
         if (item.itemIndex > 0) {
           owned = item.quantity;
         }
@@ -1189,7 +1189,7 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
         break;
       }
       case DRAG_ITEM_STORAGE: {
-        const ITEM_INFO item = g_session.FindStorageItemPending(mode->drag.id);
+        const ITEM_INFO item = g_session.FindStorageItem(mode->drag.id);
         if (item.itemIndex > 0) {
           owned = item.quantity;
         }
@@ -5015,9 +5015,9 @@ int UIMerchantItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     break;
   case UM_REFRESHITEM: {
     this->items.erase(this->items.begin(), this->items.end());
-    const int size = g_session.GetNumMerchantShopItems();
+    const int size = g_session.GetNumCartItems();
     for (int i = 0; i < size; ++i) {
-      ITEM_INFO item = g_session.GetMerchantShopItemInfoBySequence(i);
+      ITEM_INFO item = g_session.GetCartItemInfoBySequence(i);
       if (item.itemIndex > 0) {
         this->items.push_back(item);
       }
@@ -5112,9 +5112,9 @@ int UIMerchantMirrorItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     break;
   case UM_REFRESHITEM: {
     this->items.erase(this->items.begin(), this->items.end());
-    const int size = g_session.GetNumMerchantMyShopItems();
+    const int size = g_session.GetNumMerchantMirrorItems();
     for (int i = 0; i < size; ++i) {
-      ITEM_INFO item = g_session.GetMerchantMyShopItemInfoBySequence(i);
+      ITEM_INFO item = g_session.GetMerchantMirrorItemInfoBySequence(i);
       if (item.itemIndex > 0) {
         this->items.push_back(item);
       }
@@ -5982,7 +5982,7 @@ void UIItemStoreFindWnd::OnLBtnDown(int x, int y) {
 
   if (item.itemIndex > 0 && item.flagged == 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    item = g_session.FindStorageItemPending(item.itemIndex);
+    item = g_session.FindStorageItem(item.itemIndex);
     mode->BeginDragItem(DRAG_ITEM_STORAGE, item, item.quantity, -1);
   }
 }
@@ -5998,7 +5998,7 @@ void UIItemStoreSubWnd::OnLBtnDown(int x, int y) {
 
   if (item.itemIndex > 0 && item.flagged == 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    item = g_session.FindStorageItemPending(item.itemIndex);
+    item = g_session.FindStorageItem(item.itemIndex);
     mode->BeginDragItem(DRAG_ITEM_STORAGE, item, item.quantity, -1);
   }
 }
@@ -6018,7 +6018,7 @@ void UIItemStoreWnd::OnLBtnDown(int x, int y) {
 
   if (item.itemIndex > 0 && item.flagged == 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    item = g_session.FindStorageItemPending(item.itemIndex);
+    item = g_session.FindStorageItem(item.itemIndex);
     mode->BeginDragItem(DRAG_ITEM_STORAGE, item, item.quantity, -1);
   }
 }
@@ -7309,9 +7309,9 @@ int UIItemStoreSubWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   }
   case UM_REFRESHITEM: {
     this->items.erase(this->items.begin(), this->items.end());
-    const int size = g_session.GetNumStorageItemsPending();
+    const int size = g_session.GetNumStorageItems();
     for (int i = 0; i < size; ++i) {
-      ITEM_INFO item = g_session.GetStorageItemInfoBySequencePending(i);
+      ITEM_INFO item = g_session.GetStorageItemInfoBySequence(i);
       if (item.itemIndex > 0 && this->FilterItem(item)) {
         this->items.push_back(item);
       }
@@ -7625,9 +7625,9 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     return 0;
   case UM_REFRESHITEM: {
     this->items.erase(this->items.begin(), this->items.end());
-    const int size = g_session.GetNumStorageItemsPending();
+    const int size = g_session.GetNumStorageItems();
     for (int i = 0; i < size; ++i) {
-      ITEM_INFO item = g_session.GetStorageItemInfoBySequencePending(i);
+      ITEM_INFO item = g_session.GetStorageItemInfoBySequence(i);
       if (item.itemIndex > 0 && this->FilterItem(item)) {
         this->items.push_back(item);
       }
@@ -9374,7 +9374,7 @@ void UIMerchantItemWnd::OnLBtnDown(int x, int y) {
 
   if (item.itemIndex > 0 && !g_windowMgr.merchantShopMakeWnd && item.flagged == 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    item = g_session.FindMerchantShopItem(item.itemIndex);
+    item = g_session.FindCartItem(item.itemIndex);
     mode->BeginDragItem(DRAG_ITEM_MERCHANT_INVENTORY, item, item.quantity, -1);
 
     if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
@@ -10016,9 +10016,9 @@ int UIItemStoreFindWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
     return 0;
   case UM_REFRESHITEM: {
     this->items.erase(this->items.begin(), this->items.end());
-    const int size = g_session.GetNumStorageItemsPending();
+    const int size = g_session.GetNumStorageItems();
     for (int i = 0; i < size; ++i) {
-      ITEM_INFO item = g_session.GetStorageItemInfoBySequencePending(i);
+      ITEM_INFO item = g_session.GetStorageItemInfoBySequence(i);
       if (item.itemIndex > 0) {
         this->items.push_back(item);
       }
@@ -10257,11 +10257,11 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       if (item.quantity != 0) {
         const bool full = this->slotCount <= g_session.GetNumShopMakeItems();
         if (!full) {
-          if (g_session.GetMerchantMyShopItemNum(drag.id) != 0) {
+          if (g_session.GetMerchantMirrorItemNum(drag.id) != 0) {
             g_session.AddShopMakeItem(item, 0, 1);
             g_session.RemoveMerchantMirrorItem(item, 0, 1);
           }
-        } else if (g_session.GetMerchantMyShopItemNum(drag.id) != 0 && g_session.GetShopMakeItemNum(drag.id) != 0) {
+        } else if (g_session.GetMerchantMirrorItemNum(drag.id) != 0 && g_session.GetShopMakeItemNum(drag.id) != 0) {
           g_session.AddShopMakeItem(item, 0, 1);
           g_session.RemoveMerchantMirrorItem(item, 0, 1);
         }

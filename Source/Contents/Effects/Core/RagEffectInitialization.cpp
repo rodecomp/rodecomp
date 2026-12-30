@@ -1242,7 +1242,7 @@ bool CRagEffect::FireWall2() {
 
 // OFFSET: 0x00C65300
 // FUNCTION: fn_20267
-bool CRagEffect::ProcessEZ2STRC65300() {
+bool CRagEffect::ShieldCharge() {
   return this->ProcessEZ2STR(0.0f, 0.0f, 0.0f) ? true : false;
 }
 
@@ -1928,7 +1928,7 @@ void CRagEffect::SoulBreaker2(int angle) {
 
 // OFFSET: 0x00C647D0
 // FUNCTION: fn_20262
-void CRagEffect::TexturedPair(const char* name) {
+void CRagEffect::SaintWing(const char* name) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
