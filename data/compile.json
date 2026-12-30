@@ -1147,6 +1147,8 @@
   "Source/Utility/Text/TextEscapes.cpp": 0,
   "Source/Resource/Xml/XmlNode.cpp": 3,
   "Source/Client/Input/KeyboardSecurity.cpp": 0,
+  "Source/Client/Input/SecureGamePack.cpp": 0,
+  "Source/Client/Input/VietnameseIme.cpp": 0,
   "Source/Client/Input/ImeHelper.cpp": 0,
   "Source/Client/Input/VietnameseInput.cpp": 0,
   "Source/Script/LuaScript.cpp": 5,
