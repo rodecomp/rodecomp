@@ -85,7 +85,7 @@ void CSession::UppercaseAndPrint(std::string& text) {
 
 // OFFSET: 0x00E08750
 // FUNCTION: fn_23766
-SessionRecord6144 CSession::FindAchievementRecord(int key) const {
+AchievementRecord CSession::FindAchievementRecord(int key) const {
   auto found = this->achievements.find(key);
   if (found != this->achievements.end()) {
     return found->second;
@@ -97,9 +97,9 @@ SessionRecord6144 CSession::FindAchievementRecord(int key) const {
 // OFFSET: 0x00E265C0
 // FUNCTION: fn_23916
 void CSession::RefreshTrackedAchievement(int id) {
-  auto found = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [&](SessionRecord6178 record) { return id == record.id; });
+  auto found = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [&](TrackedAchievement record) { return id == record.id; });
   if (found != this->trackedAchievements.end()) {
-    const SessionRecord6144 progress = g_session.FindAchievementRecord(id);
+    const AchievementRecord progress = g_session.FindAchievementRecord(id);
     AchievementInfo info;
     g_achievementMgr->GetAchievement(info, id);
     found->completed = progress.completed;

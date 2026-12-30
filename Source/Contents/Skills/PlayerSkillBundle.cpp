@@ -493,7 +493,7 @@ CSkillInfo* CSession::FindGroupedSkill(std::uint32_t id) {
 
 // OFFSET: 0x00E09080
 // FUNCTION: fn_23775
-void SessionRecord6144::SplitDate(__time32_t time, std::int16_t& year, std::int16_t& month, std::int16_t& day) const {
+void AchievementRecord::SplitDate(__time32_t time, std::int16_t& year, std::int16_t& month, std::int16_t& day) const {
   __time32_t clamped = time > 0 ? time : 0;
   const std::tm local = *_localtime32(&clamped);
   year = static_cast<std::int16_t>(local.tm_year + 1900);

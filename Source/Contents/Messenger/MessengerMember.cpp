@@ -350,7 +350,7 @@ void UIMessengerGroupWnd::DropMember(int x, int y, int index) {
   }
 
   MessengerMember member = this->MemberAtIndex(index);
-  SessionRecord0734 record = g_session.FindMiniPartyRecord(member.accountId);
+  MiniPartyRecord record = g_session.FindMiniPartyRecord(member.accountId);
   UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND);
   if (record.active != 1) {
     int top = static_cast<int>(static_cast<float>(g_renderer->viewport.height) * 0.3f);
@@ -659,7 +659,7 @@ void UIMessengerGroupWnd::Paint() {
 
     if (this->mode == MESSENGER_TAB_PARTY) {
       MessengerMember entry = this->MemberAtIndex(index);
-      SessionRecord0734 record = g_session.FindMiniPartyRecord(entry.accountId);
+      MiniPartyRecord record = g_session.FindMiniPartyRecord(entry.accountId);
       if (record.active == 1) {
         this->FillRegion(0, top + 2, this->geometry.width, this->rowHeight, 0xFFE8DD);
       }
@@ -1380,7 +1380,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       case MENUID_OPEN_MINIPARTY: {
         const MessengerMember& target = this->MemberAtIndex(this->selected);
         if (target.valid) {
-          SessionRecord0734 record = g_session.FindMiniPartyRecord(target.accountId);
+          MiniPartyRecord record = g_session.FindMiniPartyRecord(target.accountId);
           if (record.active != 1) {
             const int cell = g_windowMgr.FindMiniPartyCell();
             this->OpenMiniPartyWnd(cell, target);

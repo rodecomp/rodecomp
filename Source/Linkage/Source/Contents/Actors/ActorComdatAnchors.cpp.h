@@ -13,8 +13,8 @@ template std::pair<std::_Tree_node<std::pair<const std::string, int>, void*>*, b
 
 #include "Client/Session/Session.h"
 
-extern template void std::vector<SessionRecord6178Entry>::_Tidy() noexcept;
-template void std::_Destroy_range<std::allocator<SessionRecord6178>>(SessionRecord6178*, SessionRecord6178* const, std::allocator<SessionRecord6178>&) noexcept;
+extern template void std::vector<TrackedAchievementObjective>::_Tidy() noexcept;
+template void std::_Destroy_range<std::allocator<TrackedAchievement>>(TrackedAchievement*, TrackedAchievement* const, std::allocator<TrackedAchievement>&) noexcept;
 template void std::vector<SearchStoreResult>::_Destroy(SearchStoreResult*, SearchStoreResult*);
 
 #include "Contents/Items/BarterMarketItemMgr.h"

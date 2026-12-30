@@ -501,7 +501,7 @@ void UIWindowMgr::RestoreMiniPartyWindows() {
       continue;
     }
 
-    SessionRecord0734 record;
+    MiniPartyRecord record;
     record = g_session.FindMiniPartyRecord(member.accountId);
     UIMiniPartyWnd* window = new UIMiniPartyWnd();
     window->CreateWithSize(174, 52);

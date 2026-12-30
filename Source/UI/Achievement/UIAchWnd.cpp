@@ -373,7 +373,7 @@ void UIAchListWnd::Paint() {
     }
 
     const AchievementInfo& info = found->second;
-    const SessionRecord6144 record = g_session.FindAchievementRecord(found->first);
+    const AchievementRecord record = g_session.FindAchievementRecord(found->first);
     if (this->selectedIndex == this->firstRow + row) {
       if (record.completed == 1) {
         this->DrawBitmap(0, this->rowHeight * row, AchievementBitmap("유저인터페이스\\achievement_re\\list_complete_press.bmp"), false);
@@ -546,7 +546,7 @@ void UIAchSummaryWnd::Paint() {
     this->DrawTextAt(offset + 283, 325, FormatOwnedString("%d", g_achievementMgr->GetPoints(it->first)).c_str(), 0, 0, 12, 0xA55239, 1, 0);
     this->DrawTextAt(offset + 19, 365, g_achievementMgr->GetSummaryText(it->first).c_str(), 0, 0, 12, 0xC9977D, 0, 0);
 
-    SessionRecord6144 record = g_session.FindAchievementRecord(it->first);
+    AchievementRecord record = g_session.FindAchievementRecord(it->first);
     if (g_achievementMgr->HasReward(it->first) == 1 && record.rewarded == 0) {
       this->DrawBitmap(offset + 272, 360, AchievementBitmap("유저인터페이스\\achievement_re\\list_rewardbox_not_receive.bmp"), true);
     }
@@ -951,7 +951,7 @@ void UIAchListWnd::SetAchievements(std::map<int, AchievementInfo>* achievements,
     }
   } else if (mode == 1) {
     for (auto it = achievements->begin(); it != achievements->end(); ++it) {
-      SessionRecord6144 record = g_session.FindAchievementRecord(it->first);
+      AchievementRecord record = g_session.FindAchievementRecord(it->first);
       if (record.completed == 1 && g_achievementMgr->HasReward(it->first) == 1 && record.rewarded == 0) {
         this->ids.push_back(it->first);
       }
@@ -1060,7 +1060,7 @@ UIAchTracingWnd::UIAchTracingWnd() : UIFrameWnd(0) {
 // OFFSET: 0x007BA2C0
 // FUNCTION: fn_52806
 template <>
-constexpr std::_Tidy_guard<std::vector<SessionRecord6178Entry>>::~_Tidy_guard() {
+constexpr std::_Tidy_guard<std::vector<TrackedAchievementObjective>>::~_Tidy_guard() {
   if (_Target) {
     _Target->_Tidy();
   }
@@ -1173,7 +1173,7 @@ int UIAchTracingWnd::SendMsg(
   case UM_TEXT_LBTN_UP:
     switch (argument1) {
     case ID_TOGGLE_TRACKED_ACHIEVEMENT: {
-      auto it = std::find_if(g_session.trackedAchievements.begin(), g_session.trackedAchievements.end(), [argument2](SessionRecord6178 entry) {
+      auto it = std::find_if(g_session.trackedAchievements.begin(), g_session.trackedAchievements.end(), [argument2](TrackedAchievement entry) {
         return argument2 == entry.id;
       });
       if (it != g_session.trackedAchievements.end()) {
@@ -1440,7 +1440,7 @@ void UIAchViewWnd::UpdateInfo() {
   this->receiveButton->Enable(0);
 
   if (this->info) {
-    const SessionRecord6144 record = g_session.FindAchievementRecord(this->achievementId);
+    const AchievementRecord record = g_session.FindAchievementRecord(this->achievementId);
     this->description->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(this->info->description.c_str()), 50, 0, 0);
 
     if (HasReward(this->info->reward) == true && record.rewarded == 0) {

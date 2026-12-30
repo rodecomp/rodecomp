@@ -16,7 +16,7 @@
 template <>
 // OFFSET: 0x00A88C10
 // FUNCTION: fn_52808
-constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<SessionRecord0734, void*>>>::~_Alloc_construct_ptr() {
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<MiniPartyRecord, void*>>>::~_Alloc_construct_ptr() {
   if (this->_Ptr) {
     this->_Al.deallocate(this->_Ptr, 1);
   }
@@ -60,14 +60,14 @@ void UIWindowMgr::RebuildMiniPartyWindows() {
   this->RetireMiniPartyWindows();
 
   const int count = g_session.PartyCount();
-  std::list<SessionRecord0734> records;
+  std::list<MiniPartyRecord> records;
   for (int index = 0; index < count; ++index) {
     MessengerMember member = g_session.PartyAt(index);
     if (member.valid == 0) {
       continue;
     }
 
-    const SessionRecord0734 record = g_session.FindMiniPartyRecord(member.accountId);
+    const MiniPartyRecord record = g_session.FindMiniPartyRecord(member.accountId);
     if (record.active == 0) {
       continue;
     }
@@ -78,7 +78,7 @@ void UIWindowMgr::RebuildMiniPartyWindows() {
   g_session.ClearMiniPartyRecords();
 
   for (auto recordIt = records.begin(); recordIt != records.end(); ++recordIt) {
-    const SessionRecord0734& record = *recordIt;
+    const MiniPartyRecord& record = *recordIt;
     MessengerMember member = g_session.PartyByAccount(record.id);
     if (member.valid == 0) {
       continue;

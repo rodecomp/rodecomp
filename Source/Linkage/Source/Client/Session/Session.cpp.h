@@ -31,7 +31,7 @@ template std::_Tree_find_result<std::_Tree_node<std::uint32_t, void*>*>
 PendingActorNameTree::_Find_lower_bound<std::uint32_t>(const std::uint32_t&) const;
 template void std::vector<SearchStoreResult>::_Destroy(SearchStoreResult*, SearchStoreResult*);
 template void std::_Tree<std::_Tmap_traits<
-  int, SessionRecord6144, std::less<int>, std::allocator<std::pair<const int, SessionRecord6144>>, false>>::clear() noexcept;
+  int, AchievementRecord, std::less<int>, std::allocator<std::pair<const int, AchievementRecord>>, false>>::clear() noexcept;
 extern template std::pair<std::string, std::vector<std::string>>::pair(std::string&, std::vector<std::string>&);
 template __declspec(noinline) std::_Tree_node<std::pair<const int, float>, void*>*
 std::allocator<std::_Tree_node<std::pair<const int, float>, void*>>::allocate(const std::size_t);
@@ -300,7 +300,7 @@ template char* EncryptedName<14, 0x5FFD7FABB5D1EF57ULL>::Text();
 template <>
 // OFFSET: 0x00E02180
 // FUNCTION: fn_23656
-constexpr void std::vector<SessionRecord6178,std::allocator<SessionRecord6178> >::_Destroy(pointer _First, pointer _Last) {
+constexpr void std::vector<TrackedAchievement,std::allocator<TrackedAchievement> >::_Destroy(pointer _First, pointer _Last) {
   std::_Destroy_range(_First, _Last, _Getal());
 }
 
@@ -588,7 +588,7 @@ constexpr auto std::vector<unsigned char,std::allocator<unsigned char> >::insert
 template <>
 // OFFSET: 0x00E03F20
 // FUNCTION: fn_23708
-inline auto std::list<SessionRecord0734,std::allocator<SessionRecord0734> >::push_back(const value_type& _Val) -> void {
+inline auto std::list<MiniPartyRecord,std::allocator<MiniPartyRecord> >::push_back(const value_type& _Val) -> void {
   _Emplace(_Mypair._Myval2._Myhead, _Val);
 }
 

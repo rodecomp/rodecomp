@@ -1166,14 +1166,14 @@ int CSession::GetOtherShopItemNum(std::uint32_t id) const {
 
 // OFFSET: 0x00DDF2D0
 // FUNCTION: fn_23422
-SessionRecord0734 CSession::FindMiniPartyRecord(int id) const {
-  for (const SessionRecord0734& record : this->miniPartyRecords) {
+MiniPartyRecord CSession::FindMiniPartyRecord(int id) const {
+  for (const MiniPartyRecord& record : this->miniPartyRecords) {
     if (id == record.id) {
       return record;
     }
   }
 
-  return SessionRecord0734();
+  return MiniPartyRecord();
 }
 
 // OFFSET: 0x00DDF320
@@ -3098,7 +3098,7 @@ void CSession::SetShopMakeItemPrice(int index, std::uint32_t value) {
 // OFFSET: 0x00DFFC80
 // FUNCTION: fn_23631
 void CSession::AddMiniPartyRecord(int id, std::uint32_t value) {
-  SessionRecord0734 record;
+  MiniPartyRecord record;
   record.active = 1;
   record.id = id;
   record.cell = value;
@@ -3232,7 +3232,7 @@ void CSession::SetPlayerPosition(int x, int y, int direction) {
 // OFFSET: 0x00E00100
 // FUNCTION: fn_23636
 void CSession::SetMiniPartyCell(int id, std::uint32_t value) {
-  for (SessionRecord0734& record : this->miniPartyRecords) {
+  for (MiniPartyRecord& record : this->miniPartyRecords) {
     if (id == record.id) {
       record.cell = value;
       return;
@@ -3739,7 +3739,7 @@ void CSession::LoadMiniPartyInfo() {
   };
   int state = MINI_PARTY_PARSE_ACTIVE;
   char name[24] = {0};
-  SessionRecord0734 record;
+  MiniPartyRecord record;
   for (int i = 0; i < size; ++i) {
     record.active = 1;
     switch (data[i]) {

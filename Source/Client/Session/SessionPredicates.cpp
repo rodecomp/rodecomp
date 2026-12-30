@@ -33,7 +33,7 @@ int CSession::IsAbracadabraSpecialSkill(int state) const {
 // OFFSET: 0x00E1D700
 // FUNCTION: fn_23851
 bool CSession::HasTrackedAchievement(int id) const {
-  const auto it = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [id](SessionRecord6178 record) { return id == record.id; });
+  const auto it = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [id](TrackedAchievement record) { return id == record.id; });
   return this->trackedAchievements.end() != it;
 }
 

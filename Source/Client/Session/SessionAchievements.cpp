@@ -81,13 +81,13 @@ int CSession::AddAchievementTitle(int id) {
 
 // OFFSET: 0x00E25A70
 // FUNCTION: fn_51586
-SessionRecord6144* CSession::FindOrRegisterAchievement(int id) {
+AchievementRecord* CSession::FindOrRegisterAchievement(int id) {
   auto record = this->achievements.find(id);
   if (record != this->achievements.end()) {
     return &record->second;
   }
 
-  SessionRecord6144 initial;
+  AchievementRecord initial;
   this->achievements.insert(std::make_pair(id, initial));
   this->achievements[id].registered = 1;
   return &this->achievements[id];
@@ -96,8 +96,8 @@ SessionRecord6144* CSession::FindOrRegisterAchievement(int id) {
 // OFFSET: 0x00E06580
 // FUNCTION: fn_23737
 bool CSession::ToggleTrackedAchievement(int id) {
-  auto found = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [id](SessionRecord6178 record) { return id == record.id; });
-  SessionRecord6144* progress = this->FindOrRegisterAchievement(id);
+  auto found = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [id](TrackedAchievement record) { return id == record.id; });
+  AchievementRecord* progress = this->FindOrRegisterAchievement(id);
   if (!progress) {
     return false;
   }
@@ -112,13 +112,13 @@ bool CSession::ToggleTrackedAchievement(int id) {
 
     AchievementInfo info;
     g_achievementMgr->GetAchievement(info, id);
-    SessionRecord6178 entry;
+    TrackedAchievement entry;
     entry.id = id;
     entry.completed = progress->completed;
     entry.title = info.title;
 
     for (unsigned int i = 0; i < info.rewards.size(); ++i) {
-      SessionRecord6178Entry objective;
+      TrackedAchievementObjective objective;
 
       if (info.progressMode == 0) {
         if (info.rewards[i].text.size() > 40) {
@@ -175,7 +175,7 @@ void CSession::UpdateAchievementRecord(const AchievementRecordPacket& packet) {
     return;
   }
 
-  SessionRecord6144 record(packet);
+  AchievementRecord record(packet);
   __time32_t time = record.completedAt > 0 ? record.completedAt : 0;
   ::SplitDate(time, record.year, record.month, record.day);
   this->achievements.insert(std::make_pair(packet.id, record));

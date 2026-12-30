@@ -73,13 +73,13 @@ struct GuildStorageLogEntry {
   GuildStorageLogEntry& operator=(GuildStorageLogEntry&& other) = default;
 };
 
-struct SessionRecord6144 {
+struct AchievementRecord {
   // INLINED
-  SessionRecord6144() : registered(0), completed(0), completedAt(0), rewarded(0) {
+  AchievementRecord() : registered(0), completed(0), completedAt(0), rewarded(0) {
     std::memset(this->objectives, 0, sizeof(this->objectives));
   }
 
-  SessionRecord6144(const struct AchievementRecordPacket& packet);
+  AchievementRecord(const struct AchievementRecordPacket& packet);
   /* 0000 */ unsigned char registered;
   /* 0001 */ unsigned char completed;
   /* 0004 */ int objectives[10];
@@ -104,7 +104,7 @@ struct AchievementRecordPacket {
 #pragma pack(pop)
 
 // INLINED
-inline SessionRecord6144::SessionRecord6144(const AchievementRecordPacket& packet) {
+inline AchievementRecord::AchievementRecord(const AchievementRecordPacket& packet) {
   std::memcpy(this->objectives, packet.objectives, sizeof(this->objectives));
   this->registered = 1;
   this->completed = packet.completed;
@@ -127,23 +127,23 @@ struct MapPosEntry {
   /* 0010 */ int valid;
 };
 
-struct SessionRecord6178Entry {
+struct TrackedAchievementObjective {
   /* 0000 */ std::string text;
   /* 0018 */ bool completed = false;
 };
 
-struct SessionRecord6178 {
+struct TrackedAchievement {
   /* 0000 */ unsigned char expanded = 0;
   /* 0001 */ unsigned char completed = 0;
   /* 0004 */ int id = -1;
   /* 0008 */ std::string title;
-  /* 0020 */ std::vector<SessionRecord6178Entry> objectives;
+  /* 0020 */ std::vector<TrackedAchievementObjective> objectives;
 
-  SessionRecord6178& operator=(const SessionRecord6178&) = default;
+  TrackedAchievement& operator=(const TrackedAchievement&) = default;
 
   // OFFSET: 0x007BA340
   // FUNCTION: fn_48595
-  ~SessionRecord6178() = default;
+  ~TrackedAchievement() = default;
 };
 
 struct MiniMapEffectMarker {
@@ -168,8 +168,8 @@ struct ProhibitionLogEntry {
   /* 0034 */ char serverName[32];
 };
 
-struct SessionRecord0734 {
-  SessionRecord0734() : active(0) {
+struct MiniPartyRecord {
+  MiniPartyRecord() : active(0) {
   }
 
   /* 0000 */ std::uint32_t active;
@@ -300,7 +300,7 @@ public:
   /* 0710 */ std::vector<int> guildSkillUseLevels;
   /* 071C */ std::vector<int> m_homunSkillLevels;
   /* 0728 */ std::vector<int> m_mercSkillLevels;
-  /* 0734 */ std::list<SessionRecord0734> miniPartyRecords;
+  /* 0734 */ std::list<MiniPartyRecord> miniPartyRecords;
   /* 073C */ std::map<int, SubChatWndInfo> m_noSubChatWnds;
   /* 0744 */ std::map<int, SubChatWndInfo> m_subChatWnds;
   /* 074C */ bool m_canDragWnd;
@@ -723,7 +723,7 @@ public:
   /* 5C64 */ unsigned char padding_5C64[0x04];
   /* 5C68 */ ITEM_INFO mailAttachments[5];
   /* 6140 */ std::int16_t rodexAttachedWeight;
-  /* 6144 */ std::map<int, SessionRecord6144> achievements;
+  /* 6144 */ std::map<int, AchievementRecord> achievements;
   /* 614C */ int achievementScore;
   /* 6150 */ std::int16_t achievementLevel;
   /* 6154 */ int achievementCompleted;
@@ -731,7 +731,7 @@ public:
   /* 615C */ int jobTitle;
   /* 6160 */ std::vector<int> jobTitles;
   /* 616C */ std::vector<int> newTitleIds;
-  /* 6178 */ std::vector<SessionRecord6178> trackedAchievements;
+  /* 6178 */ std::vector<TrackedAchievement> trackedAchievements;
   /* 6184 */ int dressUpState;
   /* 6188 */ int m_lastIntervalTime;
   /* 618C */ std::vector<const char*> m_doramMaleHeadNames;
@@ -1007,7 +1007,7 @@ public:
   int GetPetJobByEggItem(int eggItemId);
   const char* GetPetString(int id);
   int AddAchievementTitle(int id);
-  SessionRecord6144* FindOrRegisterAchievement(int id);
+  AchievementRecord* FindOrRegisterAchievement(int id);
   bool ToggleTrackedAchievement(int id);
   void RefreshTrackedAchievement(int id);
   const char* GetPetTalkName(int job);
@@ -1042,7 +1042,7 @@ public:
   void EraseSummonHp(std::int64_t key);
   std::int64_t FindSummonHp(std::int64_t key) const;
   std::int64_t FindSummonMaxHp(std::int64_t key) const;
-  SessionRecord6144 FindAchievementRecord(int key) const;
+  AchievementRecord FindAchievementRecord(int key) const;
   void UpdateAchievementRecord(const AchievementRecordPacket& packet);
   void FindLatestCompletedAchievements(int* second, int* first);
   int GetBeginEffectId(int skillId) const;
@@ -1077,7 +1077,7 @@ public:
   ITEM_INFO FindLastShopPurchaseItem(std::uint32_t id) const;
   ITEM_INFO GetShopPurchaseItemInfoByItemId(const char* itemId) const;
   int GetShopPurchaseItemNumByItemId(const char* itemId) const;
-  SessionRecord0734 FindMiniPartyRecord(int id) const;
+  MiniPartyRecord FindMiniPartyRecord(int id) const;
   const char* GatName2RswName(const char* gatName);
   const char* GetBgmFileName(const char* rswName);
   const char* GetMapDisplayName(const char* mapName);
@@ -1564,8 +1564,8 @@ void ClearSpecialHidingFlag(std::uint32_t* flags);
 std::vector<unsigned char> SerializeMessengerMembers(const std::list<MessengerMember>& members);
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(BlockedCharacter) == 0x18);
-static_assert(sizeof(SessionRecord6144) == 0x38);
-static_assert(sizeof(SessionRecord6178) == 0x2C);
+static_assert(sizeof(AchievementRecord) == 0x38);
+static_assert(sizeof(TrackedAchievement) == 0x2C);
 static_assert(sizeof(ProhibitionLogEntry) == 0x54);
 static_assert(sizeof(SubChatWndInfo) == 0x44);
 static_assert(sizeof(SkillTreePosition) == 0x30);
@@ -1588,11 +1588,11 @@ static_assert(offsetof(CSession, m_mapObjectLights) == 0x5288);
 static_assert(offsetof(CSession, m_bodyJobNames) == 0x5294);
 static_assert(offsetof(CSession, m_mapPositions) == 0x5310);
 static_assert(offsetof(CSession, m_mapPosListCount) == 0x5328);
-static_assert(offsetof(SessionRecord6144, registered) == 0x0);
-static_assert(offsetof(SessionRecord6144, completed) == 0x1);
-static_assert(offsetof(SessionRecord6144, objectives) == 0x4);
-static_assert(offsetof(SessionRecord6144, completedAt) == 0x2C);
-static_assert(offsetof(SessionRecord6144, rewarded) == 0x30);
+static_assert(offsetof(AchievementRecord, registered) == 0x0);
+static_assert(offsetof(AchievementRecord, completed) == 0x1);
+static_assert(offsetof(AchievementRecord, objectives) == 0x4);
+static_assert(offsetof(AchievementRecord, completedAt) == 0x2C);
+static_assert(offsetof(AchievementRecord, rewarded) == 0x30);
 static_assert(offsetof(CSession, m_guildSkills) == 0x4);
 static_assert(offsetof(CSession, m_maxLevelEffect4th) == 0x7F6C);
 static_assert(offsetof(CSession, m_homunculusAutoFeed) == 0x7F7C);

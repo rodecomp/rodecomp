@@ -7,9 +7,9 @@ using SummonHpTree =
 extern template std::_Tree_find_result<std::_Tree_node<std::pair<const std::int64_t, std::int64_t>, void*>*>
 SummonHpTree::_Find_lower_bound<std::int64_t>(const std::int64_t&) const;
 extern template std::string::basic_string(const std::string&);
-extern template SessionRecord6178Entry* std::vector<SessionRecord6178Entry>::_Ucopy<SessionRecord6178Entry*>(SessionRecord6178Entry*, SessionRecord6178Entry*, SessionRecord6178Entry*);
-extern template SessionRecord6178Entry* std::allocator<SessionRecord6178Entry>::allocate(std::size_t);
-template std::vector<SessionRecord6178Entry>::~vector() noexcept;
+extern template TrackedAchievementObjective* std::vector<TrackedAchievementObjective>::_Ucopy<TrackedAchievementObjective*>(TrackedAchievementObjective*, TrackedAchievementObjective*, TrackedAchievementObjective*);
+extern template TrackedAchievementObjective* std::allocator<TrackedAchievementObjective>::allocate(std::size_t);
+template std::vector<TrackedAchievementObjective>::~vector() noexcept;
 
 // OFFSET: 0x00E04030
 // FUNCTION: fn_47474

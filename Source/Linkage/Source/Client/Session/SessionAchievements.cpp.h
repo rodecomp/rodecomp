@@ -1,29 +1,29 @@
 #pragma once
 #include <map>
-struct SessionRecord6144;
+struct AchievementRecord;
 template <>
 template <>
-inline auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0> >::_Emplace<std::pair<int,SessionRecord6144>>(std::pair<int,SessionRecord6144>&& _Val) -> std::pair<_Nodeptr, bool>;
+inline auto std::_Tree<std::_Tmap_traits<int,AchievementRecord,std::less<int>,std::allocator<std::pair<int const ,AchievementRecord> >,0> >::_Emplace<std::pair<int,AchievementRecord>>(std::pair<int,AchievementRecord>&& _Val) -> std::pair<_Nodeptr, bool>;
 
 #include <vector>
-struct SessionRecord6178Entry;
+struct TrackedAchievementObjective;
 template <>
 template <>
-constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord6178Entry> >::_Ucopy<SessionRecord6178Entry *>(SessionRecord6178Entry * _First, SessionRecord6178Entry * _Last, pointer _Dest) -> pointer;
+constexpr auto std::vector<TrackedAchievementObjective,std::allocator<TrackedAchievementObjective> >::_Ucopy<TrackedAchievementObjective *>(TrackedAchievementObjective * _First, TrackedAchievementObjective * _Last, pointer _Dest) -> pointer;
 
 #include "Client/Session/Session.h"
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template std::string& std::string::assign(const char*, const std::size_t);
-template std::vector<SessionRecord6178Entry>::~vector() noexcept;
-template std::pair<std::_Tree_node<std::pair<const int, SessionRecord6144>, void*>*, bool> std::map<int, SessionRecord6144>::_Mybase::_Emplace<std::pair<int, SessionRecord6144>>(std::pair<int, SessionRecord6144>&&);
+template std::vector<TrackedAchievementObjective>::~vector() noexcept;
+template std::pair<std::_Tree_node<std::pair<const int, AchievementRecord>, void*>*, bool> std::map<int, AchievementRecord>::_Mybase::_Emplace<std::pair<int, AchievementRecord>>(std::pair<int, AchievementRecord>&&);
 
 template <>
 template <>
 // OFFSET: 0x00E04420
 // FUNCTION: fn_23716
-constexpr auto std::vector<SessionRecord6178,std::allocator<SessionRecord6178> >::_Emplace_reallocate<SessionRecord6178 const &>(const pointer _Whereptr, SessionRecord6178 const & _Val) -> pointer {
+constexpr auto std::vector<TrackedAchievement,std::allocator<TrackedAchievement> >::_Emplace_reallocate<TrackedAchievement const &>(const pointer _Whereptr, TrackedAchievement const & _Val) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -42,7 +42,7 @@ constexpr auto std::vector<SessionRecord6178,std::allocator<SessionRecord6178> >
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<SessionRecord6178 const &>(_Val));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<TrackedAchievement const &>(_Val));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {
@@ -66,7 +66,7 @@ template <>
 template <>
 // OFFSET: 0x00E04640
 // FUNCTION: fn_23717
-constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord6178Entry> >::_Emplace_reallocate<SessionRecord6178Entry const &>(const pointer _Whereptr, SessionRecord6178Entry const & _Val) -> pointer {
+constexpr auto std::vector<TrackedAchievementObjective,std::allocator<TrackedAchievementObjective> >::_Emplace_reallocate<TrackedAchievementObjective const &>(const pointer _Whereptr, TrackedAchievementObjective const & _Val) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -85,7 +85,7 @@ constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<SessionRecord6178Entry const &>(_Val));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<TrackedAchievementObjective const &>(_Val));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {
@@ -112,7 +112,7 @@ template <>
 template <>
 // OFFSET: 0x00E04170
 // FUNCTION: fn_23713
-constexpr void std::vector<SessionRecord6178Entry,std::allocator<SessionRecord6178Entry> >::_Assign_range<SessionRecord6178Entry *>(SessionRecord6178Entry * _First, SessionRecord6178Entry * _Last, std::forward_iterator_tag) {
+constexpr void std::vector<TrackedAchievementObjective,std::allocator<TrackedAchievementObjective> >::_Assign_range<TrackedAchievementObjective *>(TrackedAchievementObjective * _First, TrackedAchievementObjective * _Last, std::forward_iterator_tag) {
   const auto _Newsize = _Convert_size<size_type>(static_cast<size_t>(std::distance(_First, _Last)));
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -120,9 +120,9 @@ constexpr void std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-  if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<SessionRecord6178Entry *, SessionRecord6178Entry*>::_Trivially_copyable>,
-                    std::_Uses_default_construct<_Alty, SessionRecord6178Entry*, decltype(*_First)>,
-                    std::_Uses_default_destroy<_Alty, SessionRecord6178Entry*>>) {
+  if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<TrackedAchievementObjective *, TrackedAchievementObjective*>::_Trivially_copyable>,
+                    std::_Uses_default_construct<_Alty, TrackedAchievementObjective*, decltype(*_First)>,
+                    std::_Uses_default_destroy<_Alty, TrackedAchievementObjective*>>) {
     const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
     if (_Newsize > _Oldcapacity) {
       _Clear_and_reserve_geometric(_Newsize);
@@ -139,7 +139,7 @@ constexpr void std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
       _Oldsize = 0;
     }
 
-    SessionRecord6178Entry * const _Mid = std::next(_First, static_cast<difference_type>(_Oldsize));
+    TrackedAchievementObjective * const _Mid = std::next(_First, static_cast<difference_type>(_Oldsize));
     std::_Copy_unchecked(_First, _Mid, _Myfirst);
     _Mylast = _Ucopy(_Mid, _Last, _Mylast);
   } else {
@@ -154,13 +154,13 @@ template <>
 template <>
 // OFFSET: 0x00E04C50
 // FUNCTION: fn_23720
-inline auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+inline auto std::_Tree<std::_Tmap_traits<int,AchievementRecord,std::less<int>,std::allocator<std::pair<int const ,AchievementRecord> >,0> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
   const auto _Scary = _Get_scary();
   std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
   _Nodeptr _Trynode = _Result._Location._Parent;
   while (!_Trynode->_Isnil) {
     _Result._Location._Parent = _Trynode;
-    if (_Getcomp()(std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+    if (_Getcomp()(std::_Tmap_traits<int,AchievementRecord,std::less<int>,std::allocator<std::pair<int const ,AchievementRecord> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
       _Result._Location._Child = std::_Tree_child::_Right;
       _Trynode = _Trynode->_Right;
     } else {
@@ -177,14 +177,14 @@ template <>
 template <>
 // OFFSET: 0x00E05D00
 // FUNCTION: fn_23727
-constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord6178Entry> >::_Ucopy<SessionRecord6178Entry *>(SessionRecord6178Entry * _First, SessionRecord6178Entry * _Last, pointer _Dest) -> pointer {
+constexpr auto std::vector<TrackedAchievementObjective,std::allocator<TrackedAchievementObjective> >::_Ucopy<TrackedAchievementObjective *>(TrackedAchievementObjective * _First, TrackedAchievementObjective * _Last, pointer _Dest) -> pointer {
   return std::_Uninitialized_copy(_First, _Last, _Dest, _Getal());
 }
 
 template <>
 // OFFSET: 0x00E06290
 // FUNCTION: fn_23733
-inline auto std::map<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+inline auto std::map<int,AchievementRecord,std::less<int>,std::allocator<std::pair<int const ,AchievementRecord> > >::operator[](const key_type& _Keyval) -> mapped_type& {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
@@ -192,11 +192,11 @@ template <>
 template <>
 // OFFSET: 0x00E05F20
 // FUNCTION: fn_23731
-auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0> >::_Emplace<std::pair<int,SessionRecord6144>>(std::pair<int,SessionRecord6144>&& _Val) -> std::pair<_Nodeptr, bool> {
+auto std::_Tree<std::_Tmap_traits<int,AchievementRecord,std::less<int>,std::allocator<std::pair<int const ,AchievementRecord> >,0> >::_Emplace<std::pair<int,AchievementRecord>>(std::pair<int,AchievementRecord>&& _Val) -> std::pair<_Nodeptr, bool> {
   const auto _Scary = _Get_scary();
   std::_Tree_find_result<_Nodeptr> _Loc;
   _Nodeptr _Inserted;
-  const auto& _Keyval = std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0>::_Kfn(_Val);
+  const auto& _Keyval = std::_Tmap_traits<int,AchievementRecord,std::less<int>,std::allocator<std::pair<int const ,AchievementRecord> >,0>::_Kfn(_Val);
   _Loc = _Find_lower_bound(_Keyval);
   _Nodeptr _Where;
   bool _Ok;
@@ -205,7 +205,7 @@ auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allo
     _Ok = false;
   } else {
     _Check_grow_by_1();
-    _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<int,SessionRecord6144>>(_Val))._Release();
+    _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<int,AchievementRecord>>(_Val))._Release();
     _Where = _Scary->_Insert_node(_Loc._Location, _Inserted);
     _Ok = true;
   }
@@ -213,4 +213,4 @@ auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allo
 }
 template std::basic_string<char>::~basic_string();
 
-template void std::vector<SessionRecord6178Entry>::_Tidy() noexcept;
+template void std::vector<TrackedAchievementObjective>::_Tidy() noexcept;
