@@ -16,7 +16,7 @@ namespace {
 
 // OFFSET: 0x00ADCAC0
 // FUNCTION: fn_17932
-void CView::Start(int enabled, unsigned duration, float horizontal, float distance, float pitch) {
+void CView::StartShake(int enabled, unsigned duration, float horizontal, float distance, float pitch) {
   this->shake.enabled = enabled;
   const unsigned time = timeGetTime();
   this->shake.distance = distance;
@@ -46,7 +46,7 @@ void CView::SetAmplitudes(float horizontal, float distance, float pitch) {
 
 // OFFSET: 0x00ADC7A0
 // FUNCTION: fn_17931
-void CView::Apply() {
+void CView::ApplyShake() {
   if (!this->shake.enabled) {
     return;
   }

@@ -66,13 +66,13 @@ void CLanguageTC::ProcessKey(unsigned char key) {
 
 // OFFSET: 0x00ACE270
 // FUNCTION: fn_17777
-const char* CLanguage::DisplayText() const {
+const char* CLanguage::KeyStrokeText() const {
   return this->composition.c_str();
 }
 
 // OFFSET: 0x00ACE280
 // FUNCTION: fn_17778
-const char* CLanguageTC::DisplayText() const {
+const char* CLanguageTC::KeyStrokeText() const {
   char bytes[9];
   const std::uint32_t zero = 0;
   std::memcpy(&bytes[0], &zero, 4);
@@ -93,13 +93,13 @@ const char* CLanguageTC::DisplayText() const {
 
 // OFFSET: 0x00ACE320
 // FUNCTION: fn_17779
-int CLanguage::DisplayLength() const {
+int CLanguage::KeyStrokeLength() const {
   return static_cast<int>(this->composition.size());
 }
 
 // OFFSET: 0x00ACE330
 // FUNCTION: fn_17780
-int CLanguageTC::DisplayLength() const {
+int CLanguageTC::KeyStrokeLength() const {
   if (this->keys.size() == 1 && this->mappings[this->keys.back()].category == 4) {
     return 0;
   }
@@ -132,17 +132,17 @@ void CLanguageTC::EndComposition() {
 
 // OFFSET: 0x00ACD4A0
 // FUNCTION: fn_17761
-void CLanguage::ResetState() {
+void CLanguage::StartComposition() {
 }
 
 // OFFSET: 0x00ACD4E0
 // FUNCTION: fn_17762
-void CLanguage::ResetCandidate() {
+void CLanguage::KeepLastKeyStroke() {
 }
 
 // OFFSET: 0x00ACD4F0
 // FUNCTION: fn_17763
-void CLanguageTC::ResetCandidate() {
+void CLanguageTC::KeepLastKeyStroke() {
   if (!this->keys.empty()) {
     const auto key = this->keys.back();
     this->keys.clear();

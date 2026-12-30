@@ -4,14 +4,14 @@
 
 // OFFSET: 0x00AA26C0
 // FUNCTION: fn_17215
-void UIWindowMgr::UpdateFrameWindows() {
+void UIWindowMgr::ProcessWindows() {
   for (auto window = this->rendered.begin(); window != this->rendered.end(); ++window) {
     (*window)->OnProcess();
   }
 
   PollBrowserWindows(this->browsers);
 
-  for (auto window = this->overlays.begin(); window != this->overlays.end(); ++window) {
+  for (auto window = this->bottomWindows.begin(); window != this->bottomWindows.end(); ++window) {
     window->second->OnProcess();
   }
 }

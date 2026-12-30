@@ -21,7 +21,7 @@ public:
   const TerrainHeightCell* CellAt(int column, int row) const;
   bool Walkable(int column, int row) const;
   std::uint32_t CellType(float x, float z) const;
-  void SpatialCell(float x, float z, int& column, int& row) const;
+  void WorldToCell(float x, float z, int& column, int& row) const;
   void HeightBounds(const int* rectangle, float& minimum, float& maximum) const;
   float RayDistance(const float* ray, int column, int row) const;
 

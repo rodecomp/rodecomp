@@ -6,7 +6,7 @@
 namespace myGPack {
   // OFFSET: 0x00AEA5C0
   // FUNCTION: fn_18121
-  int DecryptPakData(const BYTE* secret, DWORD secretSize, const BYTE* input, BYTE* output, DWORD dataSize) {
+  int DecryptRc4(const BYTE* secret, DWORD secretSize, const BYTE* input, BYTE* output, DWORD dataSize) {
     HCRYPTPROV provider = 0;
     HCRYPTKEY key = 0;
     HCRYPTHASH hash = 0;

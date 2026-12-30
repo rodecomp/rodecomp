@@ -60,7 +60,7 @@ public:
   virtual std::uint32_t GetStateFlags() {
     return 0;
   }
-  bool EffectVisible() const;
+  bool IsVisible() const;
   float Heading(float x, float z, float targetX, float targetZ);
   void Face(float x, float z);
   float CalcDist(float x, float z) const;
@@ -80,7 +80,7 @@ public:
   void DrawFlippedQuad(SpriteQuad& quad, const std::uint32_t* palette, int blend, float x, float y, int depthOffset);
   void DrawStatusOverlays(SpriteQuad quad, const std::uint32_t* palette);
   void DrawTintedQuad(SpriteQuad& quad, short red, short green, short blue, const std::uint32_t* palette);
-  void SendValueMessage(int value, CGameObject* target);
+  void SendAttackRequest(int value, CGameObject* target);
   void SetActionName(const char* name);
   void SetSpriteName(const char* name);
   void SetColor(int alpha, int red, int green, int blue);
@@ -98,12 +98,12 @@ public:
     int timed, std::uint32_t duration, int loop
   );
   int HoverHeight();
-  void ScaleByPulse(float& scale) const;
+  void ScaleByShrinkAndGrow(float& scale) const;
   void ApplySpinAngle(float& angle) const;
-  void ApplyStretch(float& top, float& bottom, float& left, float& right) const;
+  void ApplyLiftAndSquash(float& top, float& bottom, float& left, float& right) const;
   void UpdateDirectionalAnimation();
   void ConvertPaletteToGray(class CPaletteRes* palette);
-  void ScaleByFadePulse(float& scale) const;
+  void ScaleByShrink(float& scale) const;
   void DrawPulseOutline(
     const SpriteFrameCell& cell, const tagRECT* box, float offset, float bottomRhw, float topRhw,
     const std::uint32_t* palette, const SpriteRleImage* image, std::uint32_t color

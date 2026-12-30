@@ -46,7 +46,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   void SetWaiting(unsigned char value);
   UILapineUpgradeBox_IngredientInfoWnd* FindSelected();
-  void SetIngredient(int id);
+  void SetBoxItem(int id);
   void AddMaterial(int id);
   __forceinline bool SelectItem(std::uint32_t identity);
   bool RemoveItem(int itemIndex);

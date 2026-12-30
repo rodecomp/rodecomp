@@ -6,7 +6,7 @@
 
 // OFFSET: 0x00A970E0
 // FUNCTION: fn_17200
-int UIWindowMgr::WindowPolicy(int action, int id) const {
+int UIWindowMgr::GetReplayPolicy(int action, int id) const {
   if (action == 3) {
     if (g_replayAnimationScaling == 0) {
       return 1;
@@ -28,8 +28,8 @@ int UIWindowMgr::WindowPolicy(int action, int id) const {
 }
 
 // INLINED
-int WindowPolicy(const int* table, bool restricted, unsigned action, unsigned id) {
-  return g_windowMgr.WindowPolicy(static_cast<int>(action), id);
+int ReplayPolicy(const int* table, bool restricted, unsigned action, unsigned id) {
+  return g_windowMgr.GetReplayPolicy(static_cast<int>(action), id);
 }
 
 // OFFSET: 0x00A97130

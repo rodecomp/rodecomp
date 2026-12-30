@@ -9,7 +9,7 @@ CUIEditCtrl::~CUIEditCtrl() = default;
 // OFFSET: 0x009ED570
 // FUNCTION: fn_14578
 void CUIEditCtrl::DrawBlinkingCaret(const std::uint32_t& color) {
-  if (this == g_windowMgr.GetHoverWindow()) {
+  if (this == g_windowMgr.GetFocusWindow()) {
     this->UIEditCtrl3::DrawBlinkingCaret(color);
   }
 }
@@ -29,7 +29,7 @@ void CUIEditCtrl::Invalidate() {
 // FUNCTION: fn_14580
 void CUIEditBox::OnCreate(int width, int height) {
   this->edit = new CUIEditCtrl;
-  this->edit->SetSize(width, height);
+  this->edit->CreateWithSize(width, height);
   this->edit->invalidatesParent = 1;
   this->edit->multiline = 1;
   this->AddChild(this->edit);

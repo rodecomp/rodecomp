@@ -52,15 +52,15 @@ std::string CGameMode::ActorName(std::uint32_t id) {
 // OFFSET: 0x00CD34D0
 // FUNCTION: fn_21265
 std::uint32_t CGameMode::ActorNameColor(int job, std::uint32_t aid) {
-  if (IsMonsterJob(aid)) {
+  if (IsYellowNameAccount(aid)) {
     return 0xFFFF;
   }
 
-  if (MonsterJobColor(aid)) {
-    return MonsterJobColor(aid);
+  if (SpecialNameColor(aid)) {
+    return SpecialNameColor(aid);
   }
 
-  if (g_session.IsAllyActor(aid, job) == 1) {
+  if (g_session.IsNpcActor(aid, job) == 1) {
     return 0xF7B895;
   }
 
@@ -86,7 +86,7 @@ const CActorNameCard& CGameMode::LookupNameCard(std::uint32_t id) {
 
 // OFFSET: 0x00CD3A30
 // FUNCTION: fn_21272
-const char* CGameMode::DragItemName() {
+const char* CGameMode::DragItemId() {
   switch (this->drag.source) {
   case DRAG_ITEM_EQUIP:
   case DRAG_ITEM_EQUIP_COSTUME: {
@@ -104,7 +104,7 @@ const char* CGameMode::DragItemName() {
 
 // OFFSET: 0x00CD3B10
 // FUNCTION: fn_21273
-bool CGameMode::AppendGuildEmblem(std::vector<char>& output, std::vector<std::string>& names, int guildId, int) {
+bool CGameMode::PackGuildEmblem(std::vector<char>& output, std::vector<std::string>& names, int guildId, int) {
   if (guildId <= 0) {
     return false;
   }
@@ -149,7 +149,7 @@ void CGameMode::CompleteGuildMemberStatusLookup(std::uint32_t id, const std::str
 
 // OFFSET: 0x00CD5CD0
 // FUNCTION: fn_21287
-void CGameMode::SendMousePointerState(int value) {
+void CGameMode::HideMousePointer(int value) {
   if (this->mousePointer) {
     this->mousePointer->SendMsg(nullptr, AM_HIDEMOUSE, value, 0, 0, 0, 0, 0);
   }
@@ -157,13 +157,13 @@ void CGameMode::SendMousePointerState(int value) {
 
 // OFFSET: 0x00D07720
 // FUNCTION: fn_21582
-int CGameMode::IsExcludedSkillEffectId(std::uint32_t id) {
+int CGameMode::IsInfiniteHasteEffectId(std::uint32_t id) {
   return id == 0x28 || id == 0x2A;
 }
 
 // OFFSET: 0x00CED2E0
 // FUNCTION: fn_21365
-void CGameMode::SendMousePointerPosition(float x, float y, int value) {
+void CGameMode::ShowMousePointer(float x, float y, int value) {
   float position[2];
   position[0] = x;
   position[1] = y;

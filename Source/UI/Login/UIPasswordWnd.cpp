@@ -26,11 +26,11 @@ void UISecondPasswordInputWnd::SetInputMode(int value) {
 
 // OFFSET: 0x0090C9B0
 // FUNCTION: fn_12452
-void UIPasswordWnd::sub_90C9B0(int) {}
+void UIPasswordWnd::IgnoreValue(int) {}
 
 // OFFSET: 0x0090DE10
 // FUNCTION: fn_12454
-void UISecondPasswordInputWnd::EnableKeypad() {
+void UISecondPasswordInputWnd::EnableButtons() {
   UIBitmapButton** slot = this->keypadButtons;
   for (int remaining = 11; remaining != 0; --remaining) {
     UIButton* button = *slot;

@@ -215,7 +215,7 @@ void UITextViewer::Paint() {
     const char* last = current + this->lines[index].size();
 
     while (current < last) {
-      current = ParseColorCode(SegmentEnd(current, last), color);
+      current = ParseColorCode(FindNextColorCode(current, last), color);
     }
   }
 
@@ -245,7 +245,7 @@ void UITextViewEX::OnCreate(int width, int height) {
 // OFFSET: 0x00874DF0
 // FUNCTION: fn_11194
 void UIItemTagCtrl::AddTagButton(UIWindow* button) {
-  UIWindow* window = g_windowMgr.GetHoverWindow();
+  UIWindow* window = g_windowMgr.GetFocusWindow();
   if (window) {
     window->AddChild(button);
   }
@@ -335,11 +335,11 @@ int UITextViewEX::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 
 // OFFSET: 0x00874A40
 // FUNCTION: fn_11193
-std::string UIItemTagCtrl::AddSkillTag(int tagId, unsigned int color) {
+std::string UIItemTagCtrl::AddTipTag(int tagId, unsigned int color) {
   std::string label;
   const std::string title = g_itemTagOwner->Title(tagId, &label, 17);
 
-  UIItemTagButton* button = this->CreateItemTagButton(title, label, tagId, nullptr, 0x7F00E4);
+  UIItemTagButton* button = this->CreateTipTagButton(title, label, tagId, nullptr, 0x7F00E4);
   if (button) {
     this->AddTagButton(button);
 

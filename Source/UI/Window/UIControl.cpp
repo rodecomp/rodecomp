@@ -71,21 +71,21 @@ void CUIControl::DrawSkinFrame(int x, int y, int width, int height, unsigned sho
   int top = y + 14;
   const int bottom = y + frameHeight - 14;
   for (; top < bottom; top += 14) {
-    this->DrawBitmap(x, top, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "lm.bmp").c_str()))), true);
-    this->DrawBitmap(x + frameWidth - 14, top, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "rm.bmp").c_str()))), true);
+    this->DrawBitmap(x, top, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((prefix + "lm.bmp").c_str()))), true);
+    this->DrawBitmap(x + frameWidth - 14, top, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((prefix + "rm.bmp").c_str()))), true);
   }
 
   int left = x + 14;
   const int right = x + frameWidth - 14;
   for (; left < right; left += 14) {
-    this->DrawBitmap(left, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "mu.bmp").c_str()))), true);
-    this->DrawBitmap(left, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "md.bmp").c_str()))), true);
+    this->DrawBitmap(left, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((prefix + "mu.bmp").c_str()))), true);
+    this->DrawBitmap(left, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((prefix + "md.bmp").c_str()))), true);
   }
 
-  this->DrawBitmap(x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "lu.bmp").c_str()))), true);
-  this->DrawBitmap(x, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "ld.bmp").c_str()))), true);
-  this->DrawBitmap(right, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "ru.bmp").c_str()))), true);
-  this->DrawBitmap(right, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "rd.bmp").c_str()))), true);
+  this->DrawBitmap(x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((prefix + "lu.bmp").c_str()))), true);
+  this->DrawBitmap(x, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((prefix + "ld.bmp").c_str()))), true);
+  this->DrawBitmap(right, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((prefix + "ru.bmp").c_str()))), true);
+  this->DrawBitmap(right, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((prefix + "rd.bmp").c_str()))), true);
 
   std::uint32_t color = g_skinInfo.PaletteColor({0, 0}, true) & 0xFFFFFF;
   color |= alpha << 24;
@@ -100,7 +100,7 @@ CBitmapRes* CUIControl::LoadBitmapResource(const std::string& name, bool resolve
   }
 
   if (resolveSkin) {
-    return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name.c_str())));
+    return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name.c_str())));
   }
 
   return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(name));
@@ -290,7 +290,7 @@ void CUIHThumb::Paint() {
     const int end = this->geometry.width - (this->bottom ? this->bottom->image.width : 0);
     if (this->top) {
       if (this->transparent) {
-        this->DrawAuxiliary(grayscaleAuxiliaryMode, 0, 0, this->top, true, false);
+        this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, 0, this->top, true, false);
       } else {
         this->DrawBitmap(0, 0, this->top, false);
       }
@@ -300,7 +300,7 @@ void CUIHThumb::Paint() {
     if (this->middle) {
       while (x < end) {
         if (this->transparent) {
-          this->DrawAuxiliary(grayscaleAuxiliaryMode, x, 0, this->middle, true, false);
+          this->DrawTintedBitmap(grayscaleAuxiliaryMode, x, 0, this->middle, true, false);
         } else {
           this->DrawBitmap(x, 0, this->middle, false);
         }
@@ -310,14 +310,14 @@ void CUIHThumb::Paint() {
 
     if (this->bottom) {
       if (this->transparent) {
-        this->DrawAuxiliary(grayscaleAuxiliaryMode, this->geometry.width - this->bottom->image.width, 0, this->bottom, true, false);
+        this->DrawTintedBitmap(grayscaleAuxiliaryMode, this->geometry.width - this->bottom->image.width, 0, this->bottom, true, false);
       } else {
         this->DrawBitmap(this->geometry.width - this->bottom->image.width, 0, this->bottom, false);
       }
     }
   } else if (this->middle) {
     if (this->transparent) {
-      this->DrawAuxiliary(grayscaleAuxiliaryMode, 0, 0, this->middle, true, false);
+      this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, 0, this->middle, true, false);
     } else {
       this->DrawBitmap(0, 0, this->middle, false);
     }
@@ -406,9 +406,9 @@ void CUIVScrollBar::Paint() {
 
   if (this->transparent) {
     for (int y = 0; y < this->trackLength - this->background->image.height; y += this->background->image.height) {
-      this->DrawAuxiliary(grayscaleAuxiliaryMode, 0, this->upButton->geometry.height + y, this->background, true, false);
+      this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, this->upButton->geometry.height + y, this->background, true, false);
     }
-    this->DrawAuxiliary(
+    this->DrawTintedBitmap(
       grayscaleAuxiliaryMode, 0, this->geometry.height - this->downButton->geometry.height - this->background->image.height, this->background, true, false
     );
     return;
@@ -436,7 +436,7 @@ void CUIVScrollBar::Resize(int width, int height) {
 
 // OFFSET: 0x009F2A50
 // FUNCTION: fn_14723
-void CUIVScrollBar::SetTransparent(bool transparent) {
+void CUIVScrollBar::SetGrayscale(bool transparent) {
   this->transparent = transparent;
   this->upButton->transparent = transparent;
   this->downButton->transparent = transparent;
@@ -459,7 +459,7 @@ void CUIVThumb::Paint() {
     const int end = this->geometry.height - (this->bottom ? this->bottom->image.height : 0);
     if (this->top) {
       if (this->transparent) {
-        this->DrawAuxiliary(grayscaleAuxiliaryMode, 0, 0, this->top, true, false);
+        this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, 0, this->top, true, false);
       } else {
         this->DrawBitmap(0, 0, this->top, false);
       }
@@ -469,7 +469,7 @@ void CUIVThumb::Paint() {
     if (this->middle) {
       while (y < end) {
         if (this->transparent) {
-          this->DrawAuxiliary(grayscaleAuxiliaryMode, 0, y, this->middle, true, false);
+          this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, y, this->middle, true, false);
         } else {
           this->DrawBitmap(0, y, this->middle, false);
         }
@@ -479,14 +479,14 @@ void CUIVThumb::Paint() {
 
     if (this->bottom) {
       if (this->transparent) {
-        this->DrawAuxiliary(grayscaleAuxiliaryMode, 0, this->geometry.height - this->bottom->image.height, this->bottom, true, false);
+        this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, this->geometry.height - this->bottom->image.height, this->bottom, true, false);
       } else {
         this->DrawBitmap(0, this->geometry.height - this->bottom->image.height, this->bottom, false);
       }
     }
   } else if (this->middle) {
     if (this->transparent) {
-      this->DrawAuxiliary(grayscaleAuxiliaryMode, 0, 0, this->middle, true, false);
+      this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, 0, this->middle, true, false);
     } else {
       this->DrawBitmap(0, 0, this->middle, false);
     }
@@ -656,7 +656,7 @@ void CUIStaticImage::Paint() {
 
   if (100 != this->scale) {
     if (this->transparent) {
-      this->DrawAuxiliaryScaled(
+      this->DrawTintedBitmapScaled(
         1, 0, 0, static_cast<int>(this->image->image.width * (this->scale / 100.0f)),
         static_cast<int>(this->image->image.height * (this->scale / 100.0f)), this->image, 1, false
       );
@@ -668,7 +668,7 @@ void CUIStaticImage::Paint() {
     }
   } else {
     if (this->transparent) {
-      this->DrawAuxiliary(1, 0, 0, this->image, true, false);
+      this->DrawTintedBitmap(1, 0, 0, this->image, true, false);
     } else {
       this->DrawBitmap(0, 0, this->image, false);
     }
@@ -747,8 +747,8 @@ void CUITitleBar::Resize(int width, int height) {
   if (this->firstButton) {
     this->firstButton->Move(this->firstButton->geometry.x + delta, this->firstButton->geometry.y);
   }
-  if (this->secondButton) {
-    this->secondButton->Move(this->secondButton->geometry.x + delta, this->secondButton->geometry.y);
+  if (this->closeButton) {
+    this->closeButton->Move(this->closeButton->geometry.x + delta, this->closeButton->geometry.y);
   }
 }
 
@@ -790,13 +790,13 @@ void CUITitleBar::LoadSkin(bool resolveSkin) {
 
 // OFFSET: 0x009F17A0
 // FUNCTION: fn_14697
-void CUITitleBar::SetSecondButton(CUIButton* button) {
-  this->secondButton = button;
+void CUITitleBar::SetCloseButton(CUIButton* button) {
+  this->closeButton = button;
   this->AddChild(button);
 
   const char* behavior = nullptr;
   if (g_session.m_hotkeyScript->Call("GetBeHaviorOfWindow", "d>s", this->parent->geometry.id, &behavior) && behavior) {
-    CUIButton* second = this->secondButton;
+    CUIButton* second = this->closeButton;
     const std::string text = behavior;
     second->tooltip = text;
   }
@@ -951,9 +951,9 @@ void CUIHScrollBar::Paint() {
 
   if (this->transparent) {
     for (int x = 0; x < this->trackLength - this->background->image.width; x += this->background->image.width) {
-      this->DrawAuxiliary(grayscaleAuxiliaryMode, this->upButton->geometry.width + x, 0, this->background, true, false);
+      this->DrawTintedBitmap(grayscaleAuxiliaryMode, this->upButton->geometry.width + x, 0, this->background, true, false);
     }
-    this->DrawAuxiliary(
+    this->DrawTintedBitmap(
       grayscaleAuxiliaryMode, this->geometry.width - this->downButton->geometry.width - this->background->image.width, 0, this->background, true, false
     );
     return;
@@ -970,9 +970,9 @@ void CUIHScrollBar::Paint() {
 void CUIHScrollBar::OnLBtnDown(int x, int) {
   const int left = this->thumb->geometry.x;
   if (x < left) {
-    this->PageUp();
+    this->StepUp();
   } else if (x > this->thumb->geometry.width + left) {
-    this->PageDown();
+    this->StepDown();
   }
 }
 
@@ -980,9 +980,9 @@ void CUIHScrollBar::OnLBtnDown(int x, int) {
 // FUNCTION: fn_14603
 void CUIHScrollBar::OnWheel(int value) {
   if (value > 0) {
-    this->PageDown();
+    this->StepDown();
   } else {
-    this->PageUp();
+    this->StepUp();
   }
 }
 
@@ -1195,7 +1195,7 @@ int CUITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       OpenTextButtonNavigation(static_cast<UITextButton*>(sender));
       break;
     case LINE_SEGMENT_QUEST:
-      RequestTextButtonService(static_cast<UITextButton*>(sender));
+      ShowTextButtonQuest(static_cast<UITextButton*>(sender));
       break;
     case LINE_SEGMENT_TIPBOX:
       ShowTextButtonTip(static_cast<UITextButton*>(sender));
@@ -1207,7 +1207,7 @@ int CUITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 
 // OFFSET: 0x009EA7A0
 // FUNCTION: fn_14521
-void CUITextViewer::SetTextOffset(int x, int y) {
+void CUITextViewer::SetAlign(int x, int y) {
   this->textX = x;
   this->textY = y;
 }
@@ -1248,7 +1248,7 @@ void CUITextViewer::SetFontHeight(int value) {
 // OFFSET: 0x009EA840
 // FUNCTION: fn_14526
 void CUITextViewer::SetFont(const std::string& name) {
-  this->font = FallbackFontIndex(name);
+  this->font = FontIndexByName(name);
 }
 
 // OFFSET: 0x009EA860
@@ -1293,7 +1293,7 @@ void CUITextViewer::SetScrollStep(int value) {
 // OFFSET: 0x009EA930
 // FUNCTION: fn_14532
 void CUITextViewer::SetScrollBarSize(int width, int height) {
-  this->scrollBar->SetSize(width, height);
+  this->scrollBar->CreateWithSize(width, height);
 }
 
 // OFFSET: 0x009EA900
@@ -1736,7 +1736,7 @@ void CUIStaticText::SetFontHeight(int height) {
 // OFFSET: 0x009F0DE0
 // FUNCTION: fn_14677
 void CUIStaticText::SetFont(const std::string& name) {
-  this->fontIndex = FallbackFontIndex(name);
+  this->fontIndex = FontIndexByName(name);
   this->UpdateText();
 }
 
@@ -1857,7 +1857,7 @@ void CUITabButton::Paint() {
 // FUNCTION: fn_14513
 void CUITextViewer::OnCreate(int width, int height) {
   this->padding = new CUIPadding();
-  this->padding->SetSize(width, height);
+  this->padding->CreateWithSize(width, height);
   this->AddChild(this->padding);
 
   this->scrollBar = new CUIVScrollBar();
@@ -1902,13 +1902,13 @@ void CUIHScrollBar::OnCreate(int, int) {
   if (!this->upButton) {
     this->upButton = new CUIImageButton();
     this->upButton->Show(WINDOW_HIDDEN);
-    this->upButton->SetOnClick([this]() { this->PageUp(); });
+    this->upButton->SetOnClick([this]() { this->StepUp(); });
     this->AddChild(this->upButton);
   }
   if (!this->downButton) {
     this->downButton = new CUIImageButton();
     this->downButton->Show(WINDOW_HIDDEN);
-    this->downButton->SetOnClick([this]() { this->PageDown(); });
+    this->downButton->SetOnClick([this]() { this->StepDown(); });
     this->AddChild(this->downButton);
   }
   if (!this->thumb) {

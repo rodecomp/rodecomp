@@ -78,7 +78,7 @@ void DestroySignBoardMgr() {
 // FUNCTION: fn_10246
 void CSignBoardMgr::Load() {
   this->LoadList();
-  this->Initialize();
+  this->CreateMapSigns();
 }
 
 // INLINED
@@ -88,7 +88,7 @@ static const std::string GetMapName(CGameMode* mode) {
 
 // OFFSET: 0x0081FE60
 // FUNCTION: fn_10247
-void CSignBoardMgr::Initialize() {
+void CSignBoardMgr::CreateMapSigns() {
   std::string mapName;
   if (g_modeMgr.GetGameMode() != nullptr) {
     mapName = GetMapName(g_modeMgr.GetGameMode());

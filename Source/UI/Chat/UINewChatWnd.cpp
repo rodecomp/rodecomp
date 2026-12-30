@@ -98,7 +98,7 @@ int UISubChatHisWnd::SendMsg(
       std::strcpy(detail, reinterpret_cast<const char*>(argument3));
     }
     const char* text = reinterpret_cast<const char*>(argument1);
-    this->m_chatBox->AddLinkRecord(text, argument2, detail);
+    this->m_chatBox->AddMessageRecord(text, argument2, detail);
     if (_mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>(s_chatItemLinkOpening.c_str())) != nullptr) {
       this->m_chatBox->AddText(text, argument2, detail);
     } else {
@@ -177,7 +177,7 @@ int UISubChatHisWnd::SendMsg(
           names[index] = it->second;
         }
       }
-      g_windowMgr.ReleaseRetainedWindow(this->m_index);
+      g_windowMgr.CloseSubChatWindow(this->m_index);
       if (UIWindow* window = g_windowMgr.LookupWindow(WID_BATTLEMSGOPTIONWND)) {
         window->SendMsg(this, UM_COMMAND, ID_OPTION, this->m_index, 0, 1);
       }
@@ -369,7 +369,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     this->AddChild(box);
     box->CopyHistory(*static_cast<UISubChatHisWnd*>(g_windowMgr.retainedWindows[index])->ChatBox());
     this->m_tabs.push_back(box);
-    g_windowMgr.ReleaseRetainedWindow(index);
+    g_windowMgr.CloseSubChatWindow(index);
     if (index != g_windowMgr.retainedWindows.size()) {
       std::map<int, UIWindow*> saved(g_windowMgr.retainedWindows);
       g_windowMgr.retainedWindows.clear();
@@ -556,7 +556,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       int index = 0;
       for (std::map<int, SubChatWndInfo>::iterator it = g_session.m_noSubChatWnds.begin(); it != g_session.m_noSubChatWnds.end(); ++it, ++index) {
         if ((it->second.options[c] || everyTab) && this->m_tabs[index] != nullptr) {
-          static_cast<UIChatHisBox*>(this->m_tabs[index])->AddLinkRecord(reinterpret_cast<const char*>(a), b, name);
+          static_cast<UIChatHisBox*>(this->m_tabs[index])->AddMessageRecord(reinterpret_cast<const char*>(a), b, name);
           for (unsigned int line = 0; line < lines.size(); ++line) {
             if (this->m_tabs[index]->geometry.width - 20 >= this->TextWidth(lines[line].c_str(), 0, 0, 12, 0, 0) || hasLink) {
               static_cast<UIChatHisBox*>(this->m_tabs[index])->AddText(lines[line].c_str(), b, name);
@@ -716,7 +716,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         return 0;
       }
 
-      if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(buffer)) {
+      if (g_serviceType == ServiceAmerica && !g_session.IsAsciiText(buffer)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENGLISHONLY)), 0xFF, 0, 0, 0);
         break;
       }

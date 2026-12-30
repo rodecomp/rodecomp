@@ -38,7 +38,7 @@ void UIPetEvolutionWnd::OnCreate(int width, int height) {
   okButton->SetBitmap("유저인터페이스\\btn_big_ok.bmp", BUTTON_STATE_NORMAL, 0);
   okButton->SetBitmap("유저인터페이스\\btn_big_ok_a.bmp", BUTTON_STATE_HOVER, 0);
   okButton->SetBitmap("유저인터페이스\\btn_big_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
-  okButton->SetSize(okButton->BitmapWidth(), okButton->BitmapHeight());
+  okButton->CreateWithSize(okButton->BitmapWidth(), okButton->BitmapHeight());
   okButton->Move(this->geometry.width - (okButton->BitmapWidth() * 2 + 20), this->geometry.height - okButton->BitmapHeight() - 10);
   okButton->SetId(ID_OK);
   this->AddChild(okButton);
@@ -47,7 +47,7 @@ void UIPetEvolutionWnd::OnCreate(int width, int height) {
   cancelButton->SetBitmap("유저인터페이스\\btn_big_cancel.bmp", BUTTON_STATE_NORMAL, 0);
   cancelButton->SetBitmap("유저인터페이스\\btn_big_cancel_a.bmp", BUTTON_STATE_HOVER, 0);
   cancelButton->SetBitmap("유저인터페이스\\btn_big_cancel_b.bmp", BUTTON_STATE_PRESSED, 0);
-  cancelButton->SetSize(cancelButton->BitmapWidth(), cancelButton->BitmapHeight());
+  cancelButton->CreateWithSize(cancelButton->BitmapWidth(), cancelButton->BitmapHeight());
   cancelButton->Move(this->geometry.width - cancelButton->BitmapWidth() - 10, this->geometry.height - cancelButton->BitmapHeight() - 10);
   cancelButton->SetId(ID_CANCEL);
   this->AddChild(cancelButton);
@@ -67,9 +67,9 @@ void UIPetEvolutionWnd::Paint() {
     int job = g_session.GetPetJobByEggItem(this->m_petEggId);
     if (job != -1) {
       g_session.GetPetIllustName(job, g_session.petAccessory, text);
-      CBitmapRes* illust = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+      CBitmapRes* illust = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
       if (!illust) {
-        illust = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("userinterface\\illust\\pet_noimage.bmp")));
+        illust = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("userinterface\\illust\\pet_noimage.bmp")));
       }
       if (illust) {
         this->FillRegion(12, 29, illust->image.width, illust->image.height, 0x9B9B9B);
@@ -78,7 +78,7 @@ void UIPetEvolutionWnd::Paint() {
       }
     }
 
-    CBitmapRes* arrow = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\img_next.bmp")));
+    CBitmapRes* arrow = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\img_next.bmp")));
     if (arrow) {
       this->DrawBitmap(
         static_cast<int>((this->geometry.width - arrow->image.width) * 0.5), static_cast<int>((134 - arrow->image.height) * 0.5 + 27.0),
@@ -89,9 +89,9 @@ void UIPetEvolutionWnd::Paint() {
     job = g_session.GetPetJobByEggItem(this->m_evolvedEggId);
     if (job != -1) {
       g_session.GetPetIllustName(job, g_session.petAccessory, text);
-      CBitmapRes* illust = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+      CBitmapRes* illust = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
       if (!illust) {
-        illust = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("userinterface\\illust\\pet_noimage.bmp")));
+        illust = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("userinterface\\illust\\pet_noimage.bmp")));
       }
       if (illust) {
         this->FillRegion(this->geometry.width - illust->image.width - 8, 29, illust->image.width, illust->image.height, 0x9B9B9B);
@@ -181,7 +181,7 @@ int UIPetEvolutionWnd::SendMsg(
     if (result.first) {
       this->m_materials = result.second;
     }
-    this->RebuildButtons();
+    this->CreateNameButtons();
   } break;
 
   case UM_TEXT_LBTN_UP: {
@@ -202,7 +202,7 @@ int UIPetEvolutionWnd::SendMsg(
 
 // OFFSET: 0x009ABC20
 // FUNCTION: fn_13766
-void UIPetEvolutionWnd::RebuildButtons() {
+void UIPetEvolutionWnd::CreateNameButtons() {
   const char* name = g_session.GetPetString(g_session.GetPetJobByEggItem(this->m_petEggId));
   if (name) {
     UITextButton* button = new UITextButton();

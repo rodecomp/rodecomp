@@ -44,7 +44,7 @@ public:
   bool IsAlive() override;
   void SetColor(short red, short green, short blue) override;
   void SetDestinationBlend(int blend) override;
-  void Init();
+  void AddShocks();
 
   /* 00CC */ std::vector<CParticle*> particles;
 

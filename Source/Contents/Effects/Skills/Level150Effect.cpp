@@ -436,7 +436,7 @@ void CLevel150SubEffect::SetColor(short red, short green, short blue) {
 
 // OFFSET: 0x00B47850
 // FUNCTION: fn_18921
-void CLevel150SubEffect::Init() {
+void CLevel150SubEffect::AddShocks() {
   const int colors[12][3] = {{105, 105, 255}, {5, 5, 255},     {55, 55, 255},   {155, 155, 255}, {255, 255, 105}, {255, 255, 5},
                              {255, 255, 55},  {255, 255, 155}, {255, 105, 105}, {255, 5, 5},     {255, 55, 55},   {255, 155, 155}};
   const int effectId = this->id;
@@ -485,7 +485,7 @@ void CLevel150SubEffect::Close() {
 // OFFSET: 0x00B47AD0
 // FUNCTION: fn_18923
 void CLevel150SubEffect::Open() {
-  this->Init();
+  this->AddShocks();
 }
 
 // OFFSET: 0x00B47AE0

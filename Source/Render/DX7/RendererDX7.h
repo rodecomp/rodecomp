@@ -32,7 +32,7 @@ public:
 
   void SetTextureFormat(unsigned format);
   void SetLighting(const float* direction, const float* diffuse, const float* ambient);
-  void ClearDepth(int clearColor);
+  void Clear(int clearColor);
   void ClearWorld() override;
   void DrawPrimitive(RenderCommand* primitive);
   void DrawLightmappedPrimitive(LightmappedPrimitive* primitive);
@@ -40,23 +40,23 @@ public:
   bool RenderToTexture(int width, int height, const std::list<RenderCommand*>& primitives, CTexture*& texture);
   int SaveBitmap(const char* filename, CBitmapRes* overlay) override;
   int SaveJpeg(const char* filename, CBitmapRes* overlay) override;
-  bool SaveLogo(std::string filename) override;
+  bool SaveScreenshotWithLogo(std::string filename) override;
   void SetTexture(unsigned stage, CTextureDX7* texture);
   void Present(bool option) override;
   float FPS() const override;
   void ResetFrameRate();
   void CaptureBackBuffer() override;
   void RestoreBackBuffer() override;
-  void DrawAuxiliaryPrimitive(LightmappedCommand* primitive) override;
-  void CleanupTextures() override;
+  void DrawMultiTexturePrimitive(LightmappedCommand* primitive) override;
+  void DrawFPS() override;
   void DrawDepthSortedQueue();
   void DrawAlphaQueues();
   void DrawOpaqueQueues();
   void DrawGroundBaseQueue();
-  void DrawAuxiliaryQueue();
+  void DrawMultiTextureQueue();
   void ApplyFog();
-  void DrawTopmostQueue();
-  void DrawTopmostCustomBlendQueue();
+  void DrawFloorAlphaQueue();
+  void DrawFloorCustomBlendQueue();
   void DrawHighAlphaRefQueue();
   void DrawNoDepthCustomBlendQueue();
   void DrawNoDepthAlphaQueue();
@@ -64,7 +64,7 @@ public:
   void DrawDepthSortedAdditiveQueue();
   void DrawAdditiveQueue();
   void DrawNoDepthAdditiveQueue();
-  void DrawPostOpaqueQueue();
+  void DrawLightmapOverlayQueue();
   void DrawLightmappedQueue();
   void DrawCustomBlendQueue();
   void FlushRenderList();

@@ -61,7 +61,7 @@ public:
   void SetCursorAction(int action);
   void TakeScreenshot();
   void DrawCursor();
-  void DrawQuitBlockedIcon();
+  void DrawBattleModeIcon();
   void DrawFadeIn();
   void DrawTexture(const tagRECT& rect, int angle, float rhw, std::uint32_t color, CTexture* texture, TextureRegion region);
   void DrawActionSprite(

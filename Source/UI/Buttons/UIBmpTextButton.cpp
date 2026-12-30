@@ -35,7 +35,7 @@ void UIBmpTextButton::Paint() {
   }
 
   if (this->m_disabled == 1) {
-    this->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_disabledName.c_str()))), false);
+    this->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_disabledName.c_str()))), false);
 
     if (this->text.size() > 0) {
       if (found) {
@@ -54,7 +54,7 @@ void UIBmpTextButton::Paint() {
   } else {
     switch (this->geometry.state) {
     case BUTTON_STATE_NORMAL: {
-      this->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_normalName.c_str()))), false);
+      this->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_normalName.c_str()))), false);
 
       if (this->text.size() > 0) {
         if (found) {
@@ -73,7 +73,7 @@ void UIBmpTextButton::Paint() {
       break;
     }
     case BUTTON_STATE_HOVER: {
-      this->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_hoverName.c_str()))), false);
+      this->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_hoverName.c_str()))), false);
 
       if (this->text.size() > 0) {
         if (found) {
@@ -92,7 +92,7 @@ void UIBmpTextButton::Paint() {
       break;
     }
     case BUTTON_STATE_PRESSED: {
-      this->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_pressedName.c_str()))), false);
+      this->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_pressedName.c_str()))), false);
 
       if (this->text.size() > 0) {
         if (found) {

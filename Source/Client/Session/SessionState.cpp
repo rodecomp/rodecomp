@@ -138,7 +138,7 @@ void CSession::LoadSkillDelayList(int skillId, std::vector<std::map<int, long>>&
 // OFFSET: 0x00E3D3D0
 // FUNCTION: fn_24190
 bool CSession::IsThirdJobOrHigher(int job) {
-  if (g_session.IsTreeGroupThree(job) == true || g_session.IsTreeGroupTwo(job) == 1) {
+  if (g_session.IsFourthJob(job) == true || g_session.IsThirdJob(job) == 1) {
     return true;
   }
 
@@ -181,7 +181,7 @@ bool CSession::IsThirdJobOrHigher(int job) {
 
 // OFFSET: 0x00E2ECD0
 // FUNCTION: fn_24150
-bool CSession::EquipSwapCostumeItem(const ITEM_INFO& item) {
+bool CSession::EquipSwapEquippedItem(const ITEM_INFO& item) {
   const EquipSlots slots = g_session.GetEquipSlots(static_cast<int>(item.wearLocation));
   int order[3];
   order[0] = std::get<0>(slots);
@@ -196,12 +196,12 @@ bool CSession::EquipSwapCostumeItem(const ITEM_INFO& item) {
     if (slot == -1 || slot >= 10) {
       break;
     }
-    this->swapCostumeItems[slot] = item;
-    this->swapCostumeItems[slot].quantity = 1;
+    this->swapEquippedItems[slot] = item;
+    this->swapEquippedItems[slot].quantity = 1;
   }
 
   if (g_windowMgr.equipWnd) {
-    g_windowMgr.equipWnd->NotifyEquipmentChanged();
+    g_windowMgr.equipWnd->RefreshSwapWindow();
   }
   g_windowMgr.RefreshItemWindows();
   return true;
@@ -209,46 +209,9 @@ bool CSession::EquipSwapCostumeItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00E3D8A0
 // FUNCTION: fn_24192
-__declspec(safebuffers) void CSession::UnequipSwapEquippedItem(const ITEM_INFO& item) {
+__declspec(safebuffers) void CSession::UnequipSwapCostumeItemPending(const ITEM_INFO& item) {
   const int location = static_cast<int>(item.wearLocation);
   if (location == EQP_AMMO) {
-    this->SetSwapArrowIndex(0);
-  } else {
-    const EquipSlots slots = g_session.GetEquipSlots(location);
-    if (std::get<0>(slots) < 10) {
-      if (std::get<0>(slots) != -1) {
-        const int index = std::get<0>(slots);
-        this->swapEquippedItems[index].wearLocation = 0;
-        this->swapEquippedItems[index].Reset();
-      }
-      if (std::get<1>(slots) != -1 && std::get<1>(slots) < 10) {
-        this->swapEquippedItems[std::get<1>(slots)].Reset();
-      }
-      if (std::get<2>(slots) != -1 && std::get<2>(slots) < 10) {
-        this->swapEquippedItems[std::get<2>(slots)].Reset();
-      }
-    }
-  }
-
-  if (g_windowMgr.equipWnd) {
-    g_windowMgr.equipWnd->NotifyEquipmentChanged();
-  }
-  g_windowMgr.RefreshItemWindows();
-}
-
-// OFFSET: 0x00E3D960
-// FUNCTION: fn_24193
-void CSession::UnequipSwapCostumeItem(const ITEM_INFO& item) {
-  const int location = static_cast<int>(item.wearLocation);
-  if (location == EQP_AMMO) {
-    ITEM_INFO equipped = g_session.FindItemByIdentity(item.itemIndex, location);
-    if (equipped.itemIndex > 0) {
-      const char* message = LookupMessage(MSI_ITEM_IS_REMOVED);
-      g_windowMgr.SendNotice(
-        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", equipped.DisplayName(0).c_str(), message).c_str()), 0xFF,
-        CHAT_MESSAGE_EQUIP, 0, 0
-      );
-    }
     this->SetSwapArrowIndex(0);
   } else {
     const EquipSlots slots = g_session.GetEquipSlots(location);
@@ -268,7 +231,44 @@ void CSession::UnequipSwapCostumeItem(const ITEM_INFO& item) {
   }
 
   if (g_windowMgr.equipWnd) {
-    g_windowMgr.equipWnd->NotifyEquipmentChanged();
+    g_windowMgr.equipWnd->RefreshSwapWindow();
+  }
+  g_windowMgr.RefreshItemWindows();
+}
+
+// OFFSET: 0x00E3D960
+// FUNCTION: fn_24193
+void CSession::UnequipSwapEquippedItemPending(const ITEM_INFO& item) {
+  const int location = static_cast<int>(item.wearLocation);
+  if (location == EQP_AMMO) {
+    ITEM_INFO equipped = g_session.FindItemByIdentity(item.itemIndex, location);
+    if (equipped.itemIndex > 0) {
+      const char* message = LookupMessage(MSI_ITEM_IS_REMOVED);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", equipped.DisplayName(0).c_str(), message).c_str()), 0xFF,
+        CHAT_MESSAGE_EQUIP, 0, 0
+      );
+    }
+    this->SetSwapArrowIndex(0);
+  } else {
+    const EquipSlots slots = g_session.GetEquipSlots(location);
+    if (std::get<0>(slots) < 10) {
+      if (std::get<0>(slots) != -1) {
+        const int index = std::get<0>(slots);
+        this->swapEquippedItems[index].wearLocation = 0;
+        this->swapEquippedItems[index].Reset();
+      }
+      if (std::get<1>(slots) != -1 && std::get<1>(slots) < 10) {
+        this->swapEquippedItems[std::get<1>(slots)].Reset();
+      }
+      if (std::get<2>(slots) != -1 && std::get<2>(slots) < 10) {
+        this->swapEquippedItems[std::get<2>(slots)].Reset();
+      }
+    }
+  }
+
+  if (g_windowMgr.equipWnd) {
+    g_windowMgr.equipWnd->RefreshSwapWindow();
   }
   g_windowMgr.RefreshItemWindows();
 }
@@ -278,7 +278,7 @@ void CSession::UnequipSwapCostumeItem(const ITEM_INFO& item) {
 void CSession::SetJob(int job) {
   const int previous = this->m_job;
   this->m_job = job;
-  if (this->IsTreeGroupThree(previous) != this->IsTreeGroupThree(job)) {
+  if (this->IsFourthJob(previous) != this->IsFourthJob(job)) {
     if (g_windowMgr.basicInfoWnd) {
       g_windowMgr.basicInfoWnd->RefreshLayout();
     }
@@ -867,12 +867,12 @@ void CSession::InitSkillEffectIds() {
 
 // OFFSET: 0x00E49F40
 // FUNCTION: fn_24247
-void CSession::SetMerchantMyShopItems(int count, const short* ids) {
+void CSession::SetMerchantMirrorItems(int count, const short* ids) {
   this->ClearMerchantMyShopItems();
   for (int i = 0; i < count; ++i) {
     const ITEM_INFO item = g_session.LookupClientItemByIdentity(ids[i]);
     if (item.itemIndex > 0) {
-      this->m_merchantMyShopItems.push_back(item);
+      this->m_merchantMirrorItems.push_back(item);
     }
   }
 }

@@ -18,7 +18,7 @@ void EquipmentProperties::CEquipment::AddProperty(const std::string& name, const
 
   EquipmentPropertyDefinition* definition = CEquipmentPropertiesMgr::GetInstance()->FindDefinition(nameKey);
   if (definition == nullptr) {
-    CEquipmentPropertiesMgr::GetInstance()->HasFunctionPair(nameKey);
+    CEquipmentPropertiesMgr::GetInstance()->IsIgnoredProperty(nameKey);
     return;
   }
 
@@ -132,7 +132,7 @@ void EquipmentProperties::CEquipmentWearable::Load(bool force) {
     this->m_properties += attachable.m_properties;
   }
 
-  this->m_properties.RemoveDuplicateNames();
+  this->m_properties.RemoveUniqueGroupDuplicates();
   if (force == true) {
     this->NotifyProperties(g_equipmentApplyColor, false, "");
   }

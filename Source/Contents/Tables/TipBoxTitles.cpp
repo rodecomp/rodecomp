@@ -45,7 +45,7 @@ CTipBoxMgr::~CTipBoxMgr() = default;
 
 // OFFSET: 0x007AC710
 // FUNCTION: fn_09122
-void CTipBoxMgr::AddParagraph(int id, std::string text) {
+void CTipBoxMgr::AddTipPage(int id, std::string text) {
   this->ReplaceAll(text, "\\n", "\n");
   this->m_entries[id].paragraphs.push_back(text);
 }
@@ -165,7 +165,7 @@ void CTipBoxMgr::UpdateImage() {
     this->m_image.y = static_cast<float>(this->m_maximumId) + cellHeight * 0.5f + static_cast<float>(row) * cellHeight;
     this->m_image.path = this->m_currentEntry.bitmapName + ".bmp";
 
-    const auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_image.path.c_str())));
+    const auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_image.path.c_str())));
     if (!bitmap) {
       return;
     }
@@ -237,7 +237,7 @@ int AddIsTag(lua_State* state);
 
 // OFFSET: 0x007AD480
 // FUNCTION: fn_09129
-bool CTipBoxMgr::RegisterLuaFunctions() {
+bool CTipBoxMgr::LoadScript() {
   NLuaState state;
   if (!state.IsValid()) {
     return false;
@@ -283,13 +283,13 @@ bool CTipBoxMgr::RegisterLuaFunctions() {
 
 // OFFSET: 0x007AD890
 // FUNCTION: fn_09130
-bool CTipBoxMgr::IsLastTip() const {
+bool CTipBoxMgr::IsLastPage() const {
   return this->paragraphIndex == static_cast<int>(this->m_currentEntry.paragraphs.size()) - 1;
 }
 
 // OFFSET: 0x007AD8C0
 // FUNCTION: fn_09131
-bool CTipBoxMgr::HasImages() const {
+bool CTipBoxMgr::HasAnimations() const {
   return !this->m_currentEntry.images.empty();
 }
 
@@ -366,7 +366,7 @@ int AddPage(lua_State* state) {
   const int id = static_cast<int>(lua_tonumber(state, -2));
   const char* text = lua_tostring(state, -1);
   CTipBoxMgr* owner = g_itemTagOwner;
-  owner->AddParagraph(id, text);
+  owner->AddTipPage(id, text);
   lua_pushboolean(state, 1);
   lua_pushstring(state, "good");
   return 2;
@@ -396,7 +396,7 @@ int AddIsTag(lua_State* state) {
 
   const int id = static_cast<int>(lua_tonumber(state, -2));
   const int searchable = static_cast<int>(lua_tonumber(state, -1));
-  g_itemTagOwner->SetSearchable(id, searchable);
+  g_itemTagOwner->SetIsTag(id, searchable);
   lua_pushboolean(state, 1);
   lua_pushstring(state, "good");
   return 2;
@@ -490,7 +490,7 @@ int AddPageEx(lua_State* state) {
   const double clipX = lua_tonumber(state, -2);
   const float scale = static_cast<float>(lua_tonumber(state, -1));
   if (kind != -1 && id > 0) {
-    g_itemTagOwner->AddImage(id, kind, static_cast<int>(x), static_cast<int>(y), static_cast<int>(width),
+    g_itemTagOwner->AddAnimation(id, kind, static_cast<int>(x), static_cast<int>(y), static_cast<int>(width),
                              static_cast<int>(height), static_cast<int>(clipX), scale);
   }
 

@@ -23,7 +23,7 @@ public:
   virtual void Configure(int x, int y, int width, int height, unsigned char transparent);
   virtual void AddLine(const char* text);
   virtual void Clear();
-  virtual void Refresh();
+  virtual void UpdateScrollBar();
   void SetScrollPosition(int value);
   int LineAt(int x, int y) const;
   int LineCount() const;

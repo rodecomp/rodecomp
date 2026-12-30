@@ -43,9 +43,9 @@ public:
   ITEM_INFO ItemAtPoint(int x, int y);
   ITEM_INFO GetSlotItem(int slot);
   int SlotAtPoint(int x, int y);
-  int SlotFlagAtPoint(int x, int y);
-  void SetSlotValue(int index, int value);
-  void SetSpriteNames(std::string* actNames, std::string* sprNames, bool* robeOnTop);
+  int RowFlagAtPoint(int x, int y);
+  void SetSlotSprite(int index, int value);
+  void GetSpriteNames(std::string* actNames, std::string* sprNames, bool* robeOnTop);
   void DrawCharacter();
   void GetLayerOrder(int* order);
   void DrawSlotIcon(int x, int y, const char* id, unsigned char identified);

@@ -18,7 +18,7 @@ public:
   CTexture* Create(const char* name, int option, bool fullSize, bool dynamic, bool renderTarget);
   CTexture* CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool dynamic, bool renderTarget);
   CTexture*
-  Upload(int width, int height, const std::uint32_t* pixels, int format, int option, bool fullSize, bool dynamic, bool renderTarget);
+  CreateFromPixels(int width, int height, const std::uint32_t* pixels, int format, int option, bool fullSize, bool dynamic, bool renderTarget);
   void Remove(CTexture* texture);
   void Clear();
   void ClearUnused();

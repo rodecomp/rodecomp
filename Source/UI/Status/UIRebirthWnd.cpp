@@ -27,7 +27,7 @@ void UIRebirthWnd::OnCreate(int width, int height) {
     button->SetBitmap((path + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((path + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((path + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index].left, positions[index].top);
     button->SetId(ids[index]);
     this->AddChild(button);

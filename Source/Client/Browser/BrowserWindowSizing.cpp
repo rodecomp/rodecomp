@@ -2,7 +2,7 @@
 
 // INLINED
 int CWebBrowser::AuxiliaryHeight() {
-  if (this->rebar && this->auxiliaryVisible != 0) {
+  if (this->rebar && this->addressBarVisible != 0) {
     RECT rectangle;
     GetClientRect(this->rebar, &rectangle);
     return rectangle.bottom - rectangle.top + 4;
@@ -13,18 +13,18 @@ int CWebBrowser::AuxiliaryHeight() {
 
 // OFFSET: 0x00AB3120
 // FUNCTION: fn_17422
-void CWebBrowser::ShowAuxiliary(unsigned char value) {
+void CWebBrowser::ShowAddressBar(unsigned char value) {
   if (!this->browser) {
     return;
   }
 
-  this->auxiliaryVisible = value;
+  this->addressBarVisible = value;
   if (!this->rebar) {
     return;
   }
 
   this->browser->put_Visible(VARIANT_FALSE);
-  ShowWindow(this->rebar, this->auxiliaryVisible != 0 ? SW_SHOW : SW_HIDE);
+  ShowWindow(this->rebar, this->addressBarVisible != 0 ? SW_SHOW : SW_HIDE);
 
   if (this->externalEvents) {
     RECT rectangle;

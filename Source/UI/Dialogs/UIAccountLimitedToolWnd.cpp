@@ -65,7 +65,7 @@ void UIAccountLimitedToolWnd::OnCreate(int, int) {
 
     switch (i) {
     case 0: {
-      this->m_edits[i]->SetSize(200, 17);
+      this->m_edits[i]->CreateWithSize(200, 17);
       this->m_edits[i]->flat = 0;
       UIEditCtrl* nameEdit = this->m_edits[i];
       nameEdit->disabled = 0;
@@ -73,7 +73,7 @@ void UIAccountLimitedToolWnd::OnCreate(int, int) {
       break;
     }
     case 1:
-      this->m_edits[i]->SetSize(60, 17);
+      this->m_edits[i]->CreateWithSize(60, 17);
       break;
     case 2:
     case 3:
@@ -85,14 +85,14 @@ void UIAccountLimitedToolWnd::OnCreate(int, int) {
     case 9:
     case 10:
     case 11:
-      this->m_edits[i]->SetSize(25, 17);
+      this->m_edits[i]->CreateWithSize(25, 17);
       break;
     case 12:
-      this->m_edits[i]->SetSize(80, 17);
+      this->m_edits[i]->CreateWithSize(80, 17);
       break;
     case 13:
     case 14:
-      this->m_edits[i]->SetSize(35, 17);
+      this->m_edits[i]->CreateWithSize(35, 17);
       break;
     }
 
@@ -103,7 +103,7 @@ void UIAccountLimitedToolWnd::OnCreate(int, int) {
   }
 
   this->m_accountIdText = new UIStaticText();
-  this->m_accountIdText->SetSize(200, 17);
+  this->m_accountIdText->CreateWithSize(200, 17);
   this->m_accountIdText->Move(90, 47);
   UIStaticText* accountIdText = this->m_accountIdText;
   accountIdText->background = 0xFF969696;
@@ -126,7 +126,7 @@ void UIAccountLimitedToolWnd::OnCreate(int, int) {
       this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][3] + ".bmp").c_str(), BUTTON_STATE_DISABLED, 0);
-      this->m_buttons[i]->SetSize(this->m_buttons[i]->BitmapWidth(), this->m_buttons[i]->BitmapHeight());
+      this->m_buttons[i]->CreateWithSize(this->m_buttons[i]->BitmapWidth(), this->m_buttons[i]->BitmapHeight());
       this->m_buttons[i]->Move(buttonPositions[i][0], buttonPositions[i][1]);
       this->m_buttons[i]->SetId(buttonIds[i]);
       this->m_buttons[i]->Enable(1);

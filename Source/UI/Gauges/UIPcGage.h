@@ -10,7 +10,7 @@ public:
   UIGage();
   ~UIGage() override;
   bool CanHitTest() override;
-  void SetColor(std::uint32_t color);
+  void SetEmptyColor(std::uint32_t color);
 
   /* 007C */ std::uint32_t colors[8];
 };
@@ -21,7 +21,7 @@ public:
   ~UIPcGage() override;
   void Paint() override;
   void SetValues(int current, int maximum);
-  void SetLimits(int first, int second);
+  void SetSecondaryValues(int first, int second);
 
   /* 009C */ int displayMode;
   /* 00A0 */ int current;
@@ -53,10 +53,10 @@ public:
   bool NeedsFrameRefresh() override;
   void Paint() override;
   void SetWarningColor(std::uint32_t color);
-  void SetFirstValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
-  void SetSecondValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
-  void SetThirdValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
-  void SetFourthValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
+  void SetHpValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
+  void SetSpValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
+  void SetHungerValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
+  void SetApValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
 
   /* 009C */ int actorKind;
   /* 00A0 */ std::function<std::int64_t()> m_firstCurrent;
@@ -74,7 +74,7 @@ public:
   UIMonsterGage();
   ~UIMonsterGage() override;
   void Paint() override;
-  void SetMode(int mode);
+  void SetDisplayEnabled(int mode);
 
   /* 00B0 */ int m_threshold;
 };

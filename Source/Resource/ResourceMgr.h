@@ -45,7 +45,7 @@ public:
   void ClearUnused(const char* extension);
   void ClearUnused();
   void ClearExpired();
-  void UpdateTransient();
+  void UpdateAnimated();
   void MissingFile(const char* name);
   void WriteNames(const char* path) const;
   const char* Resolve(const char* name) const;

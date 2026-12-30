@@ -26,7 +26,7 @@ UIChatRoomTitle::~UIChatRoomTitle() = default;
 // FUNCTION: fn_10785
 void UIChatRoomTitle::OnCreate(int, int) {
   this->label = new UIStaticText();
-  this->label->SetSize(this->geometry.width - 34, 15);
+  this->label->CreateWithSize(this->geometry.width - 34, 15);
   this->label->Move(31, 8);
   this->label->SetTextFitted("");
   auto* const label = this->label;
@@ -55,33 +55,33 @@ void UIChatRoomTitle::OnLBtnDblClk(int, int) {
 void UIChatRoomTitle::Paint() {
   this->ClearSurface(0xFFFF00FF);
 
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_lu.bmp")));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sysbox_lu.bmp")));
   this->DrawBitmap(0, 0, bitmap, false);
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_ru.bmp")));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sysbox_ru.bmp")));
   this->DrawBitmap(this->geometry.width - bitmap->image.width, 0, bitmap, false);
 
   int segments = (this->geometry.width - 24) / 12 + ((this->geometry.width - 24) % 12 != 0);
   for (int index = 0; index < segments; ++index) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_mu.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sysbox_mu.bmp")));
     this->DrawBitmap((index + 1) * 12, 0, bitmap, false);
   }
 
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_ld.bmp")));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sysbox_ld.bmp")));
   this->DrawBitmap(0, this->geometry.height - bitmap->image.height - 6, bitmap, false);
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_rd.bmp")));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sysbox_rd.bmp")));
   this->DrawBitmap(this->geometry.width - bitmap->image.width, this->geometry.height - bitmap->image.height - 6, bitmap, false);
 
   segments = (this->geometry.width - 24) / 12 + ((this->geometry.width - 24) % 12 != 0);
   for (int index = 0; index < segments; ++index) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_md.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sysbox_md.bmp")));
     this->DrawBitmap((index + 1) * 12, this->geometry.height - bitmap->image.height - 6, bitmap, false);
   }
 
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_arr_l.bmp")));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sysbox_arr_l.bmp")));
   this->DrawBitmap(this->geometry.width / 2 - bitmap->image.width / 2, this->geometry.height - bitmap->image.height, bitmap, false);
 
   const char* icon = this->info.type == CHAT_ROOM_TYPE_PRIVATE ? "유저인터페이스\\chat_close.bmp" : "유저인터페이스\\chat_open.bmp";
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(icon)));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(icon)));
   this->DrawBitmap(3, 3, bitmap, true);
 }
 

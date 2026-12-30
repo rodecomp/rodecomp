@@ -14,7 +14,7 @@
 // OFFSET: 0x005CAA50
 // FUNCTION: fn_03655
 std::string CAdventurerAgencyMgr::ServiceUrl(int operation) const {
-  std::string url = g_session.ResolveAccountServiceBase();
+  std::string url = g_session.GetWebServiceUrl();
 
   if (url.empty()) {
     return "";
@@ -101,7 +101,7 @@ void CAdventurerAgencyMgr::CompleteMyParty(AsyncDiagnostic diagnostic, std::stri
     auto* board = static_cast<UIAdvenPartyBoardWnd*>(g_windowMgr.EnsureWindow(WID_ADVENPARTYBOARDWND));
 
     if (board) {
-      board->Registration(false);
+      board->UpdateRegistrationState(false);
     }
 
     return;

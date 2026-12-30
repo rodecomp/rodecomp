@@ -42,7 +42,7 @@ void UIShowWarpWnd::OnCreate(int width, int height) {
   close->SetBitmap((prefix + "btn_close" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   close->SetBitmap((prefix + "btn_close_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   close->SetBitmap((prefix + "btn_close_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  close->SetSize(close->BitmapWidth(), close->BitmapHeight());
+  close->CreateWithSize(close->BitmapWidth(), close->BitmapHeight());
   close->Move(closeX, closeY);
   close->SetId(ID_CLOSE);
   this->AddChild(close);
@@ -52,7 +52,7 @@ void UIShowWarpWnd::OnCreate(int width, int height) {
 // OFFSET: 0x0094ECE0
 // FUNCTION: fn_12914
 void UIShowWarpWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
 }
 
 // OFFSET: 0x00951210

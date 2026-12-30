@@ -36,7 +36,7 @@ public:
   void RefreshList(int tab);
   void DrawCharacterPreview(int x, int y);
   void LoadLists();
-  void SelectSavedEntries();
+  void SelectCurrentLook();
   int SelectedEntryValue(int tab) const;
   int FindEntryIndex(int tab, int value) const;
 

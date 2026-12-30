@@ -40,7 +40,7 @@ UIMerchantItemLogWnd::~UIMerchantItemLogWnd() {
 // FUNCTION: fn_13575
 void UIMerchantItemLogWnd::OnCreate(int width, int height) {
   UIStaticText* title = new UIStaticText();
-  title->SetSize(160, 15);
+  title->CreateWithSize(160, 15);
   const char* text = LookupMessage(MSI_MERCHANT_SOLD_ITEM_LOG + (this->mode != 0));
   title->SetText(text, 0);
   title->Move(16, 2);
@@ -48,7 +48,7 @@ void UIMerchantItemLogWnd::OnCreate(int width, int height) {
   this->AddChild(title);
 
   this->resizer = new UIResizer();
-  this->resizer->SetSize(16, 16);
+  this->resizer->CreateWithSize(16, 16);
   this->resizer->SetDirection(RESIZE_BOTTOM);
   this->resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -63,7 +63,7 @@ void UIMerchantItemLogWnd::OnCreate(int width, int height) {
   this->buttons[0]->SetBitmap("유저인터페이스\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
   this->buttons[0]->SetBitmap("유저인터페이스\\btn_close_a.bmp", BUTTON_STATE_HOVER, 0);
   this->buttons[0]->SetBitmap("유저인터페이스\\btn_close_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->buttons[0]->SetSize(this->buttons[0]->BitmapWidth(), this->buttons[0]->BitmapHeight());
+  this->buttons[0]->CreateWithSize(this->buttons[0]->BitmapWidth(), this->buttons[0]->BitmapHeight());
   this->buttons[0]->Move(this->geometry.width - 61, this->geometry.height - 24);
   this->buttons[0]->SetId(ID_CLOSE);
   this->AddChild(this->buttons[0]);
@@ -88,13 +88,13 @@ void UIMerchantItemLogWnd::Paint() {
 
     int rows = (this->geometry.height - 38) / 8 + ((this->geometry.height - 38) % 8 != 0);
     for (int i = 0; i < rows; ++i) {
-      auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+      auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
       this->DrawBitmap(0, i * 8 + 17, left, false);
     }
 
     rows = (this->geometry.height - 38) / 8 + ((this->geometry.height - 38) % 8 != 0);
     for (int i = 0; i < rows; ++i) {
-      auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+      auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
       this->DrawBitmap(this->geometry.width - right->image.width, i * 8 + 17, right, false);
     }
   }
@@ -127,7 +127,7 @@ void UIMerchantItemLogWnd::Paint() {
             this->DrawBitmap(
               x + 4, y + 16,
               static_cast<CBitmapRes*>(
-                ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))
+                ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))
               ),
               true
             );

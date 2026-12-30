@@ -60,7 +60,7 @@ std::uint32_t* MovementRouteInterpolation::EndTick(std::uint32_t* tick) const {
 
 // OFFSET: 0x00AD8D90
 // FUNCTION: fn_17871
-int MovementRouteInterpolation::EndMetadata() const {
+int MovementRouteInterpolation::EndDirection() const {
   if (!this->points.empty()) {
     return this->points[this->points.size() - 1].metadata;
   }

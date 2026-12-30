@@ -32,7 +32,7 @@ public:
   virtual int GetSkillCastMotion();
   virtual int GetSkillAttackMotion();
   virtual bool KeepSkillAttackMotion(int argument);
-  virtual bool IsSkillWithoutMotion();
+  virtual bool PlaysMotionOnSplashHit();
   virtual bool KeepSkillAttackSpeed();
   virtual bool SuppressSupportSkillArrow();
   virtual bool SuppressAttackSkillArrow();
@@ -42,8 +42,8 @@ public:
   virtual void OnSkillEffect(int level, CGameActor* source, CGameActor* target);
   virtual void OnGroundSkillEffect(vector3d position, int argument2, int argument3);
   virtual bool UseGroundSkillLastFrame();
-  virtual int GetSkillScopeType();
-  virtual void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill);
+  virtual int GetSkillScopeSize();
+  virtual void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill);
   virtual void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex);
 };
 
@@ -51,7 +51,7 @@ class CEfstAction {
 public:
   virtual void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6);
   virtual void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor);
-  virtual void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor);
+  virtual void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor);
   virtual EfstActionMessage GetEfstBeginMessage();
   virtual EfstActionMessage GetEfstEndMessage();
 };
@@ -740,9 +740,9 @@ public:
   bool IsSupportAction(int skillId);
   std::pair<bool, int> GetSkillCastMotion(int skillId);
   std::pair<bool, int> GetSkillAttackMotion(int skillId);
-  int GetSkillScopeType(int skillId);
+  int GetSkillScopeSize(int skillId);
   bool KeepSkillAttackMotion(int skillId, int skillMessageType);
-  bool IsSkillWithoutMotion(int skillId);
+  bool PlaysMotionOnSplashHit(int skillId);
   EfstActionMessage GetEfstBeginMessage(int efstId);
   EfstActionMessage GetEfstEndMessage(int efstId);
   bool HasEfstAction(int efstId);
@@ -757,8 +757,8 @@ public:
   bool OnGroundSkillCast(int skillId, int castDelay, CGameActor* target, short column, short row);
   bool OnEfstEnd(int efstId, int value1, int value2, int value3, CRenderObject* actor);
   bool OnGroundSkillEffect(int skillId, int column, int row, int level, int actor);
-  bool OnSkillHit(int skillId, CGameActor* source, CGameActor* target, CRenderObject* targetSkill);
-  bool OnEfstUpdate(int efstId, int value, int statusValue2, int statusValue3, CRenderObject* actor);
+  bool OnNotifySkill(int skillId, CGameActor* source, CGameActor* target, CRenderObject* targetSkill);
+  bool OnEfstReapply(int efstId, int value, int statusValue2, int statusValue3, CRenderObject* actor);
   bool OnSkillObjectRemove(int skillId, CRenderObject* object);
   bool OnSkillObjectCreate(int skillId, int level, CRenderObject* object, CGameActor* source);
   bool OnSkillEffect(int skillId, int level, CGameActor* source, CGameActor* target);
@@ -770,7 +770,7 @@ public:
 extern CSkillActionMgr* g_skillActionMgr;
 
 void Sub7739F0();
-bool IsOptionalSelfTargetSkill(int skillId);
+bool IsShiftTargetableSkill(int skillId);
 bool HidesUseFailureMessage(int skillId);
 bool IsSupportSkill(int skillId);
 bool ShowsCastEffect(int skillId);

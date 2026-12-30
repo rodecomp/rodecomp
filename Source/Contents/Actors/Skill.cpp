@@ -62,7 +62,7 @@ void CSkill::Init(std::uint32_t aid) {
 // FUNCTION: fn_51403
 void CSkill::Clear() {
   if (this->actorWindows[0] != 0) {
-    g_windowMgr.Schedule(this->actorWindows[0]);
+    g_windowMgr.RetireWindow(this->actorWindows[0]);
     this->actorWindows[0] = 0;
   }
 
@@ -175,7 +175,7 @@ void CSkill::Render(int argument) {
     float reciprocalDepth;
     g_renderer->ProjectViewport(&this->placement.position.x, reinterpret_cast<const float*>(argument), &x, &y, &reciprocalDepth);
     CRenderer* renderer = g_renderer;
-    float scale = renderer->ScaleDistance(reciprocalDepth);
+    float scale = renderer->SpriteScaleFromRhw(reciprocalDepth);
     scale /= g_heightScale;
     this->render.distanceScale = scale;
 
@@ -228,7 +228,7 @@ __declspec(safebuffers) void CSkill::LaunchGroundEffects(int effectId, int, int 
 void CSkill::SetRenderInfo(const float* box, float x, float y) {
   if (this->render.trackBounds != 0) {
     // GLOBAL: gl_25171
-    static int minimum = static_cast<int>(g_renderer->UiScaleX() * 34.0f);
+    static int minimum = static_cast<int>(g_renderer->ScreenScaleX() * 34.0f);
     ActorPickInfo* info = new ActorPickInfo;
     info->corners[0].x = box[0] < box[2] ? box[0] : box[2];
     info->corners[0].y = box[1];
@@ -287,8 +287,8 @@ void CSkill::ShowModel(const char* modelName) {
   this->m_model->Animate(3.0);
   this->m_model->occlusionEnabled = 0;
   this->m_model->playback = 0;
-  this->m_model->Prepare(&diffuse.x, &white.x, &ambient.x);
-  g_modeMgr.GetGameMode()->scene->spatial.InsertModelAfter(this->m_model, 0);
+  this->m_model->UpdateFaceColors(&diffuse.x, &white.x, &ambient.x);
+  g_modeMgr.GetGameMode()->scene->spatial.InsertDynamicModel(this->m_model, 0);
 }
 
 // OFFSET: 0x00E51BD0
@@ -528,7 +528,7 @@ void CSkill::SendMsg(
       this->m_effectId = EF_CLAYMORE;
       this->render.trackBounds = 0;
       ShowModel(this->GetTrapModelName());
-      if (!this->HasId(EF_SHOCKWAVE)) {
+      if (!this->HasEffect(EF_SHOCKWAVE)) {
         this->LaunchEffect(EF_SHOCKWAVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -601,7 +601,7 @@ void CSkill::SendMsg(
     case UNT_SHOCKWAVE:
       this->render.trackBounds = 1;
       ShowModel(this->GetTrapModelName());
-      if (this->render.enabled && !this->HasId(EF_SHOCKWAVE)) {
+      if (this->render.enabled && !this->HasEffect(EF_SHOCKWAVE)) {
         this->LaunchEffect(EF_SHOCKWAVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -873,7 +873,7 @@ void CSkill::SendMsg(
 
     this->render.enabled = 1;
     this->ShowModel(this->GetTrapModelName());
-    if (this->GetEffectiveJob(-1) == UNT_SHOCKWAVE && !this->HasId(EF_SHOCKWAVE)) {
+    if (this->GetEffectiveJob(-1) == UNT_SHOCKWAVE && !this->HasEffect(EF_SHOCKWAVE)) {
       this->LaunchEffect(EF_SHOCKWAVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
 
@@ -903,8 +903,8 @@ void CSkill::SendMsg(
     this->chatTick = now;
     if (balloon == nullptr) {
       this->actorWindows[0] = new UITransBalloonText();
-      this->actorWindows[0]->SetSize(8, 8);
-      g_windowMgr.AddRenderedFront(this->actorWindows[0]);
+      this->actorWindows[0]->CreateWithSize(8, 8);
+      g_windowMgr.AddRenderedAtBack(this->actorWindows[0]);
     }
 
     static_cast<UITransBalloonText*>(this->actorWindows[0])->SetText(text, 35);

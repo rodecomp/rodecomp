@@ -112,7 +112,7 @@ void CWorld::OnExitFrame() {
 
   g_deferredWorldModels.clear();
   this->pending = 0;
-  this->ClearChildren();
+  this->ClearSpatialChildren();
   this->Clear();
 
   for (auto model = this->models.begin(); model != this->models.end(); ++model) {
@@ -205,7 +205,7 @@ void WorldSpatialTree::RefreshBounds(int depth) {
 // OFFSET: 0x00AC79C0
 // FUNCTION: fn_17660
 void CWorld::InitializeSpatial() {
-  this->ClearChildren();
+  this->ClearSpatialChildren();
   const int halfWidth = this->ground->width / 2;
   const int halfHeight = this->ground->height / 2;
   this->spatial.minimum.x = static_cast<float>(-halfWidth) * this->ground->cellSize;
@@ -252,7 +252,7 @@ void WorldSpatialTree::InsertModel(C3dActor* model, int depth) {
 
 // OFFSET: 0x00AC86B0
 // FUNCTION: fn_17676
-void WorldSpatialTree::InsertModelAfter(C3dActor* model, int depth) {
+void WorldSpatialTree::InsertDynamicModel(C3dActor* model, int depth) {
   if (depth == 5) {
     this->objects.push_back(model);
 
@@ -502,7 +502,7 @@ static bool IntersectsBounds(const OrientedBounds& obb, const float* aabb) {
 
 // OFFSET: 0x00ACA200
 // FUNCTION: fn_17690
-bool CWorld::RemoveItem(std::uint32_t aid) {
+bool CWorld::RemoveGameActorByAID(std::uint32_t aid) {
   auto actorEntry = std::find_if(this->actors.begin(), this->actors.end(), [aid](CGameActor* actor) {
     return actor->render.accountId == aid;
   });
@@ -744,7 +744,7 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
   } else {
     bool stripHash = true;
     if (actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 1) {
-      if (!g_session.IsAllyActor(actor->render.accountId, actor->GetEffectiveJob(-1))) {
+      if (!g_session.IsNpcActor(actor->render.accountId, actor->GetEffectiveJob(-1))) {
         stripHash = false;
       }
     }
@@ -754,7 +754,7 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
   const unsigned char showEmblem = g_serviceOptions.Get(TT_SHOW_EMBLEM_ON_OFF);
   if ((g_session.IsNpcJob(actor->GetEffectiveJob(-1)) || g_session.IsMonsterActor(actor)) && card.groupIconId) {
     this->nameBalloon->SetIcon(FormatOwnedString("유저인터페이스\\group\\group_%d.bmp", card.groupIconId).c_str(), 0);
-  } else if (g_session.IsAllyActor(actor->render.accountId, actor->GetEffectiveJob(-1)) && card.groupIconId) {
+  } else if (g_session.IsNpcActor(actor->render.accountId, actor->GetEffectiveJob(-1)) && card.groupIconId) {
     this->nameBalloon->SetIcon(FormatOwnedString("유저인터페이스\\group\\group_%d.bmp", card.groupIconId).c_str(), 0);
   } else if (actor->GetGdid() && showEmblem) {
     const unsigned char framedEmblem = g_serviceOptions.Get(TT_EMBLEM_FRAME_ON_OFF);
@@ -852,9 +852,9 @@ void CGameMode::ShowGuildEmblem(CGameActor* actor, int guildId, int unused) {
 
   UIEmblemWnd* window = new UIEmblemWnd;
   window->SendMsg(nullptr, UM_SETINFO, actor->render.accountId, guildId, 0, 0);
-  g_windowMgr.AddRenderedFront(window);
+  g_windowMgr.AddRenderedAtBack(window);
   actor->sceneNameWindow = window;
-  this->AddNotificationWindow(window);
+  this->AddGuildEmblemWindow(window);
 }
 
 // OFFSET: 0x00CD8950
@@ -870,7 +870,7 @@ CMsgEffect* CGameMode::SpawnCashEmotion(const vector3d* position, int packId, in
     std::string action;
   } names;
   names.sprite = g_cashEmotionMgr->GetSprFileName(data->actId);
-  names.action = g_cashEmotionMgr->GetPackName(data->sprId);
+  names.action = g_cashEmotionMgr->GetActFileName(data->sprId);
 
   CMsgEffect* effect = new (std::nothrow) CMsgEffect;
   if (effect) {
@@ -1040,7 +1040,7 @@ void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
   if (pick->accountId == g_session.m_aid || (!g_session.IsPlayerJob(pick->job) && !isAdmin)) {
     return;
   }
-  if (g_session.IsAllyActor(pick->accountId, pick->job) == 1 || (!this->nameCard.Contains(pick->accountId) && !isAdmin)) {
+  if (g_session.IsNpcActor(pick->accountId, pick->job) == 1 || (!this->nameCard.Contains(pick->accountId) && !isAdmin)) {
     return;
   }
   if (this->ActorName(pick->accountId).empty() && !isAdmin) {
@@ -1117,7 +1117,7 @@ void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
     menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
   }
 
-  if (g_session.IsPartyRecommendTarget(pick->accountId) == true) {
+  if (g_session.CanAdopt(pick->accountId) == true) {
     this->actorMenuIds.push_back(MENUID_INVITE_IN_BABY);
     sprintf(line, LookupMessage(MSI_REQ_JOIN_BABY), name.c_str());
     menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
@@ -1185,7 +1185,7 @@ void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
   menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
 
   if (CPc* pc = dynamic_cast<CPc*>(this->scene->GetGameActorByAID(pick->accountId))) {
-    const std::string code = std::string("[C-Code] : ") + g_session.ShortcutFilename(pc->GetGid());
+    const std::string code = std::string("[C-Code] : ") + g_session.GetCharacterCode(pc->GetGid());
     this->actorMenuIds.push_back(MENUID_COPY_CCODE);
     menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(code.c_str()), 0, 0, 0);
   }
@@ -1244,7 +1244,7 @@ bool CWorld::RemoveSkill(std::uint32_t aid) {
 
 // OFFSET: 0x00CDA2F0
 // FUNCTION: fn_21308
-CMsgEffect* CGameMode::SpawnDamageMsgEffect(const vector3d* position, std::uint32_t color, std::uint32_t accountId) {
+CMsgEffect* CGameMode::SpawnMissMsgEffect(const vector3d* position, std::uint32_t color, std::uint32_t accountId) {
   struct {
     std::string sprite;
     std::string action;
@@ -1721,7 +1721,7 @@ CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, st
   }
 
   CMsgEffect* effect = nullptr;
-  if (CMsgEffect::UsesMsgEffect(type)) {
+  if (CMsgEffect::UsesSummonActorEffect(type)) {
     effect = new CSummonActorEffect;
   } else {
     effect = new CMsgEffect;

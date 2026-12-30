@@ -59,7 +59,7 @@ UIParaItemShopWnd::~UIParaItemShopWnd() = default;
 // OFFSET: 0x009A7F30
 // FUNCTION: fn_45719
 UIParaResultWnd::~UIParaResultWnd() {
-  g_session.ClearTradeItems();
+  g_session.ClearNpcShopLists();
 }
 
 // OFFSET: 0x009A80F0
@@ -213,19 +213,19 @@ void UIParaResultWnd::OnLBtnDblClk(int, int) {
 // FUNCTION: fn_13750
 void UIParaResultWnd::OnCreate(int width, int height) {
   this->total = new UIStaticText();
-  this->total->SetSize(160, 15);
+  this->total->CreateWithSize(160, 15);
   this->total->Move(12, this->geometry.height - 21);
   this->AddChild(this->total);
 
   this->title = new UIStaticText();
-  this->title->SetSize(70, 15);
+  this->title->CreateWithSize(70, 15);
   this->title->SetText(LookupMessage(MSI_PARA_RESULT_TITLE), 0);
   this->title->Move(16, 2);
   this->title->shadow = 1;
   this->AddChild(this->title);
 
   this->resizer = new UIResizer();
-  this->resizer->SetSize(16, 16);
+  this->resizer->CreateWithSize(16, 16);
   this->resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -244,7 +244,7 @@ void UIParaResultWnd::OnCreate(int width, int height) {
     this->buttons[0]->SetBitmap((prefix + "btn_ok.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->buttons[0]->SetBitmap((prefix + "btn_ok_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->buttons[0]->SetBitmap((prefix + "btn_ok_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->buttons[0]->SetSize(this->buttons[0]->BitmapWidth(), this->buttons[0]->BitmapHeight());
+    this->buttons[0]->CreateWithSize(this->buttons[0]->BitmapWidth(), this->buttons[0]->BitmapHeight());
     this->buttons[0]->Move(x, y);
     this->buttons[0]->SetId(ID_OK);
     this->AddChild(this->buttons[0]);
@@ -268,7 +268,7 @@ int UIParaResultWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     if (a == ID_OK) {
       mode->SendMsg(MM_NPC_MARKET_CLOSE, 0, 0, 0, 0);
       mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
-      g_session.ClearTradeItems();
+      g_session.ClearNpcShopLists();
       return 0;
     }
     break;
@@ -347,7 +347,7 @@ void UIParaItemShopWnd::Paint() {
   const int height = this->geometry.height - barHeight - titleHeight;
   this->FillRegion(0, titleHeight, this->geometry.width, height, RGB(red, green, blue));
 
-  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
   if (left) {
     for (int i = 0; i < height / left->image.height; ++i) {
       this->DrawBitmap(0, left->image.height * i + titleHeight, left, false);
@@ -358,7 +358,7 @@ void UIParaItemShopWnd::Paint() {
     }
   }
 
-  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
   if (right) {
     for (int i = 0; i < height / right->image.height; ++i) {
       this->DrawBitmap(this->geometry.width - right->image.width, right->image.height * i + titleHeight, right, false);
@@ -399,7 +399,7 @@ void UIParaItemShopWnd::Paint() {
     if (this->sellMode == 1 || it->quantity != 0) {
       this->DrawItemAndQuantity(34, iconY, item, 0, 0);
     } else {
-      this->DrawItemAndQuantityAuxiliary(1, 34, iconY, item, 0, 0);
+      this->DrawTintedItemAndQuantity(1, 34, iconY, item, 0, 0);
     }
 
     this->DrawWrappedItemName(70, top + 12, 120, &*it, 0, 0, 12);
@@ -408,7 +408,7 @@ void UIParaItemShopWnd::Paint() {
       this->DrawBitmap(
         34, top + 16,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
         ),
         true
       );
@@ -475,12 +475,12 @@ void UIParaResultWnd::Paint() {
 
   const int rows = (this->geometry.height - this->footerHeight - 17) / 8 + ((this->geometry.height - this->footerHeight - 17) % 8 != 0);
   for (int i = 0, y = 17; i < rows; ++i, y += 8) {
-    auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+    auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
     this->DrawBitmap(0, y, left, false);
   }
 
   for (int i = 0, y = 17; i < rows; ++i, y += 8) {
-    auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+    auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
     this->DrawBitmap(this->geometry.width - right->image.width, y, right, false);
   }
 
@@ -535,7 +535,7 @@ void UIParaResultWnd::Paint() {
       this->DrawBitmap(
         x, top + 33,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
         ),
         true
       );

@@ -73,8 +73,8 @@ void CView::Smooth() {
 
   float tangent = ClientSine(static_cast<int>(-this->camera.pitch)) / ClientCosine(static_cast<int>(-this->camera.pitch));
   float cotangent = ClientCosine(static_cast<int>(-this->camera.pitch)) / ClientSine(static_cast<int>(-this->camera.pitch));
-  g_tangent = tangent * g_projectionScale / g_renderer->UiScaleY();
-  g_cotangent = cotangent * g_projectionScale / g_renderer->UiScaleY();
+  g_tangent = tangent * g_projectionScale / g_renderer->ScreenScaleY();
+  g_cotangent = cotangent * g_projectionScale / g_renderer->ScreenScaleY();
 
   g_cameraScaleY = 0.000009f * (ClientSine(static_cast<int>(-this->camera.pitch)) / ClientSine(45)) * (g_cameraBaseDistance / this->camera.distance);
   g_cameraScaleX = (g_cameraBaseDistance / this->camera.distance) * 0.000036f;

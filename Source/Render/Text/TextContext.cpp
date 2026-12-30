@@ -171,7 +171,7 @@ unsigned TextContext::CodePage(unsigned charset) {
 
 // OFFSET: 0x0054F2E0
 // FUNCTION: fn_01957
-unsigned TextContext::Marker(const char* text, unsigned bytes) {
+unsigned TextContext::FindCharsetMarker(const char* text, unsigned bytes) {
   if (!g_inlineCharset) {
     return bytes;
   }
@@ -262,7 +262,7 @@ void TextContext::DrawPart(int x, int y, const char* text, int bytes, unsigned c
 // FUNCTION: fn_01961
 void TextContext::Measure(const char* text, int bytes, SIZE* size) {
   constexpr int inlineCharsetMarkerBytes = 3;
-  const int first = Marker(text, bytes);
+  const int first = FindCharsetMarker(text, bytes);
   *size = this->MeasurePart(text, first, this->m_charset);
   if (first < bytes) {
     SIZE second = this->MeasurePart(text + first + inlineCharsetMarkerBytes, bytes - first - inlineCharsetMarkerBytes, InlineCharset(text + first));
@@ -275,7 +275,7 @@ void TextContext::Measure(const char* text, int bytes, SIZE* size) {
 // FUNCTION: fn_01970
 void TextContext::DrawPair(int x, int y, const char* text, int bytes) {
   constexpr int inlineCharsetMarkerBytes = 3;
-  const int first = Marker(text, bytes);
+  const int first = FindCharsetMarker(text, bytes);
   this->DrawPart(x, y, text, first, this->m_charset);
   if (first < bytes) {
     const SIZE size = this->MeasurePart(text, first, this->m_charset);
@@ -295,14 +295,14 @@ void TextContext::Draw(int x, int y, const char* text, int bytes) {
     int remaining = bytes;
 
     while (scanned < bytes) {
-      scanned += Marker(text + scanned, remaining);
+      scanned += FindCharsetMarker(text + scanned, remaining);
       if (scanned >= bytes) {
         this->DrawPair(left, y, current, scanned);
       } else {
         if (remaining <= inlineCharsetMarkerBytes) {
           break;
         }
-        const int segment = Marker(text + scanned + inlineCharsetMarkerBytes, remaining - inlineCharsetMarkerBytes) + inlineCharsetMarkerBytes;
+        const int segment = FindCharsetMarker(text + scanned + inlineCharsetMarkerBytes, remaining - inlineCharsetMarkerBytes) + inlineCharsetMarkerBytes;
         this->DrawPair(left, y, current, segment);
         this->Measure(current, segment, &size);
         left += size.cx;

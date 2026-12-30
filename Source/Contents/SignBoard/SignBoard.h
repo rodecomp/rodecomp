@@ -86,7 +86,7 @@ public:
   ~CSignBoardMgr() { this->ShrinkEntries(); }
 
   void Load();
-  void Initialize();
+  void CreateMapSigns();
   void LoadList();
   void ApplyDefaults(const SignBoardInfo& defaults, SignBoardInfo& info);
   void ShrinkEntries();

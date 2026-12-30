@@ -4,7 +4,7 @@
 
 // OFFSET: 0x00DDBB60
 // FUNCTION: fn_23360
-std::string CSession::ResolveAccountServiceBase() {
+std::string CSession::GetWebServiceUrl() {
   std::string address = g_session.m_hotkeyScript->GlobalString("AssistAddr");
   if (!address.empty()) {
     return address;

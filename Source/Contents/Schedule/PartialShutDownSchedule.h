@@ -14,7 +14,7 @@ public:
   void Process(const std::uint64_t& now) override;
 
   void SetPeriod(__time32_t endTime, __time32_t startTime);
-  void UpdateNotice();
+  void ScheduleNextNotice();
   bool IsPeriodEmpty() const;
 
   /* 0030 */ Timestamp* startTime;

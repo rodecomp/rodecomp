@@ -39,7 +39,7 @@ int CMCStoreInfoBackup::Restore(unsigned char wholeItem, int maximum) {
   auto saved = this->items.begin();
 
   for (; saved != this->items.end() && maximum > examined; ++examined) {
-    std::pair<bool, ITEM_INFO> found = g_session.FindMerchantMyShopItem(*saved, wholeItem);
+    std::pair<bool, ITEM_INFO> found = g_session.FindMerchantMirrorItem(*saved, wholeItem);
 
     if (!found.first) {
       saved = this->items.erase(saved);
@@ -51,8 +51,8 @@ int CMCStoreInfoBackup::Restore(unsigned char wholeItem, int maximum) {
     }
 
     if (found.second.itemIndex != 0) {
-      g_session.AddMerchantPurchaseSavedItem(found.second, wholeItem, 0);
-      g_session.RemoveMerchantMyShopItem(found.second, wholeItem, 0);
+      g_session.AddShopMakeItem(found.second, wholeItem, 0);
+      g_session.RemoveMerchantMirrorItem(found.second, wholeItem, 0);
     }
 
     ++saved;
@@ -76,7 +76,7 @@ std::string CMCStoreInfoBackup::SaveUrl() const {
 // OFFSET: 0x00606A70
 // FUNCTION: fn_46719
 void CMCStoreInfoBackup::InitializeServiceUrls() {
-  const std::string base = g_session.ResolveAccountServiceBase();
+  const std::string base = g_session.GetWebServiceUrl();
 
   if (!base.empty()) {
     this->saveUrl = base + "/MerchantStore/save";

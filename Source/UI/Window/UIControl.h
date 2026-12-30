@@ -334,7 +334,7 @@ public:
   // INLINED
   explicit CUITitleBar()
       : CUIControl(), resizable(1), left(), middle(), right(), leftName(), middleName(), rightName(), savedParentHeight(), titleText(nullptr),
-        firstButton(nullptr), secondButton(nullptr) {
+        firstButton(nullptr), closeButton(nullptr) {
   }
 
   void Resize(int width, int height) override;
@@ -343,7 +343,7 @@ public:
 
   void SetImages(const std::string& left, const std::string& middle, const std::string& right);
   void SetImage(const std::string& name);
-  void SetSecondButton(CUIButton* button);
+  void SetCloseButton(CUIButton* button);
   void CloseParent();
   void ToggleParentHeight();
   void SetTitle(std::string_view title);
@@ -362,7 +362,7 @@ public:
   /* 00D8 */ unsigned char savedParentHeight[0x04];
   /* 00DC */ class CUIStaticText* titleText;
   /* 00E0 */ UIWindow* firstButton;
-  /* 00E4 */ CUIButton* secondButton;
+  /* 00E4 */ CUIButton* closeButton;
 };
 
 class CUIEditCtrl;

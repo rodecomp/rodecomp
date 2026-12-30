@@ -18,7 +18,7 @@ void UIOpenMailBoxWnd::OnCreate(int width, int height) {
   button->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_noti_gotmail.bmp", BUTTON_STATE_NORMAL, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_noti_gotmail.bmp", BUTTON_STATE_HOVER, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_noti_gotmail.bmp", BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->SetId(ID_STATUS);
   this->AddChild(button);
 }

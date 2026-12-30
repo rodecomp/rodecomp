@@ -257,7 +257,7 @@ void CHealEffect::AddCone(int kind) {
 
 // OFFSET: 0x00B67F90
 // FUNCTION: fn_19070
-void CHealEffect::UpdateParticleVertices(CParticle* particle) {
+void CHealEffect::UpdateSparkVertices(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -613,7 +613,7 @@ void CHealEffect::ProcessSpark(CParticle* particle) {
 
     particle->offset = Subtract(particle->offset, vector3d{0.0f, particle->animationParameter, 0.0f});
   }
-  this->UpdateParticleVertices(particle);
+  this->UpdateSparkVertices(particle);
 }
 
 // OFFSET: 0x00B69160

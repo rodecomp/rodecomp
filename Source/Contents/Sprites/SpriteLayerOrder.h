@@ -16,6 +16,6 @@ enum SpriteLayerId : int {
 
 class CImfRes;
 
-int GetSpriteLayerOrder(CImfRes* imfRes, int layer, int baseAction, int action, int motion);
+int GetSpriteLayerByOrder(CImfRes* imfRes, int layer, int baseAction, int action, int motion);
 
 #endif

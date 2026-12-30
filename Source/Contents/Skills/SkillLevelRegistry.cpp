@@ -42,12 +42,12 @@ void UIWindowMgr::LoadSkillUseLevelRegistry() {
   for (int id = 1; id < 7999; ++id) {
     if (read(id)) {
       if (CSkillInfo::UsesLevel(id)) {
-        g_session.m_skillBundle.SetSkillValue(id, value);
+        g_session.m_skillBundle.SetUseLevel(id, value);
       } else {
-        g_session.m_skillBundle.SetSkillValue(id, 0);
+        g_session.m_skillBundle.SetUseLevel(id, 0);
       }
     } else {
-      g_session.m_skillBundle.SetSkillValue(id, 0);
+      g_session.m_skillBundle.SetUseLevel(id, 0);
     }
   }
 

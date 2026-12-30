@@ -12,7 +12,7 @@ namespace {
 
 // OFFSET: 0x00DDFB50
 // FUNCTION: fn_23444
-float CSession::AttackMotionLength(int job, int appearance, int equipment, int attackMode) const {
+float CSession::GetAttackHitFrame(int job, int appearance, int equipment, int attackMode) const {
   switch (attackMode) {
   case ATTACK_MOTION_PRIMARY:
     switch (job) {
@@ -60,5 +60,5 @@ float CSession::AttackMotionLength(int job, int appearance, int equipment, int a
 
 // INLINED
 float AttackMotionLength(int job, int appearance, int equipment, int attackMode) {
-  return g_session.AttackMotionLength(job, appearance, equipment, attackMode);
+  return g_session.GetAttackHitFrame(job, appearance, equipment, attackMode);
 }

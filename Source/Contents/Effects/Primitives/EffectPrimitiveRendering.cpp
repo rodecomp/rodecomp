@@ -32,7 +32,7 @@ static RenderVertex ProjectedVertex(const matrix& wtm, const vector3d& vec) {
 
 // OFFSET: 0x00BCD960
 // FUNCTION: fn_19865
-void CEffectPrim::DrawEffectPrimitive15(matrix& wtm) {
+void CEffectPrim::Render3DTexture(matrix& wtm) {
   vector3d vert[4];
   vector3d tvert[4];
 
@@ -217,7 +217,7 @@ void CEffectPrim::Render3DTextureNoMaster(matrix& wtm) {
   float y;
   float reciprocalDepth;
   g_renderer->ProjectViewport(&this->placement.position.x, wtm.values, &x, &y, &reciprocalDepth);
-  const float scale = g_renderer->ScaleDistance(reciprocalDepth);
+  const float scale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
   const float width = this->widthSize * scale;
   const float height = this->heightSize * scale;
   this->triangles[0].vertices[0].x = x;
@@ -270,7 +270,7 @@ void CEffectPrim::Render3DTextureNoMaster(matrix& wtm) {
 
 // OFFSET: 0x00BD3B50
 // FUNCTION: fn_48874
-void CEffectPrim::RenderBobbing(matrix& wtm) {
+void CEffectPrim::RenderCircleLight(matrix& wtm) {
   vector3d vec1;
   vector3d vec2;
   vector3d vec3;
@@ -351,14 +351,14 @@ void CEffectPrim::RenderColoredFlash(matrix& wtm) {
 // FUNCTION: fn_19866
 void CEffectPrim::Render(int argument) {
   matrix& wtm = *reinterpret_cast<matrix*>(argument);
-  if (!g_session.IsEffectRenderEnabled() || !this->IsPartyVisible()) {
+  if (!g_session.IsEffectRenderEnabled() || !this->IsEffectVisible()) {
     return;
   }
 
   switch (this->count) {
     case PP_2DTEXTURE:
     case PP_2DTEXTUREORBIT:
-      this->Render2DPrimitive();
+      this->Render2DTexture();
       break;
     case PP_2DQUAD:
       this->Render2DDiamond();
@@ -380,7 +380,7 @@ void CEffectPrim::Render(int argument) {
     case PP_GHOST:
     case PP_SUPERANGEL:
     case PP_KOUENKA:
-      this->RenderSegmentSprites2(wtm);
+      this->Render3DParticle(wtm);
       break;
     case PP_3D_SLOT_PARTICLE:
       this->RenderSegmentSprites(wtm);
@@ -399,7 +399,7 @@ void CEffectPrim::Render(int argument) {
       this->RenderPyramid(wtm);
       break;
     case PP_3DTEXTURE:
-      this->DrawEffectPrimitive15(wtm);
+      this->Render3DTexture(wtm);
       break;
     case PP_3DTEXTURE_NOMASTER:
       this->Render3DTextureNoMaster(wtm);
@@ -408,10 +408,10 @@ void CEffectPrim::Render(int argument) {
       this->RenderCrossPlanes(wtm);
       break;
     case PP_3DCIRCLE:
-      this->RenderRecordRings(wtm);
+      this->Render3DCircle(wtm);
       break;
     case PP_3DCYLINDER:
-      this->RenderArcBand(wtm);
+      this->Render3DCylinder(wtm);
       break;
     case PP_HALFSPHERE:
       this->RenderHalfSphere(wtm);
@@ -419,20 +419,20 @@ void CEffectPrim::Render(int argument) {
     case PP_DRIFTING_RINGS:
       this->RenderTrailingArc(wtm);
       break;
-    case PP_GROUND_ARC_STEP:
+    case PP_BEGINSPELL_N1:
       this->RenderGroundArcStep(wtm);
       break;
     case PP_WAVE_HEIGHTS:
       this->RenderGroundArcGlow(wtm);
       break;
-    case PP_GROUND_ARC:
+    case PP_BEGINSPELL_150:
       this->RenderGroundArc(wtm);
       break;
     case PP_WAVE_HEIGHTS_SLOW:
-      this->RenderGroundArc2(wtm);
+      this->RenderSevereRainstormCylinder(wtm);
       break;
     case PP_HEIGHT_RAMP:
-      this->RenderArcWalls(wtm);
+      this->RenderSquareWalls(wtm);
       break;
     case PP_SMA2:
       this->RenderSMA2(wtm);
@@ -441,7 +441,7 @@ void CEffectPrim::Render(int argument) {
       this->RenderMagnum2(wtm);
       break;
     case PP_GUARD:
-      this->RenderSphereCage(wtm);
+      this->RenderGuard(wtm);
       break;
     case PP_ATTACKENERGY:
       this->RenderCone(wtm);
@@ -473,18 +473,18 @@ void CEffectPrim::Render(int argument) {
     case PP_TEXTURE_SPIN:
       this->RenderGroundSquare(wtm);
       break;
-    case PP_GROUND_SQUARE_BLEND:
+    case PP_WATER_FADE:
       this->RenderGroundSquareBlend(wtm);
       break;
     case PP_HERMODE:
       this->RenderHermode(wtm);
       break;
     case PP_ASURACASTING:
-    case PP_RISING_FAN:
+    case PP_HALO_LAYERS:
       this->RenderHaloLayers(wtm);
       break;
-    case PP_RISING_FAN2:
-      this->RenderRipple(wtm);
+    case PP_FROSTMYSTY:
+      this->RenderFrostMysty(wtm);
       break;
     case PP_HITLINE:
       this->RenderHitLine(wtm);
@@ -498,8 +498,8 @@ void CEffectPrim::Render(int argument) {
     case PP_ELECTRIC:
       this->RenderLightningArc(wtm);
       break;
-    case PP_TRAIL_SHIFT:
-      this->RenderJitterSweeps(wtm);
+    case PP_INFRAREDSCAN:
+      this->RenderInfraredScan(wtm);
       break;
     case PP_ELECTRIC2:
       this->RenderLightningTube(wtm);
@@ -508,10 +508,10 @@ void CEffectPrim::Render(int argument) {
       this->RenderGroundBubbles(wtm);
       break;
     case PP_3DAURA_2:
-    case PP_FALLING_PETALS:
-      this->RenderGroundFog(wtm);
+    case PP_WATERFALL_SPRAY:
+      this->RenderFloatingMotes(wtm);
       break;
-    case PP_FALLING_PETALS2:
+    case PP_WATER_SMOKE:
       this->RenderHoverSquares(wtm);
       break;
     case PP_DRIFTING_SQUARES:
@@ -521,18 +521,18 @@ void CEffectPrim::Render(int argument) {
     case PP_3DAURA_3:
       this->RenderSoulParticle(wtm);
       break;
-    case PP_WANDERING_FLAMES:
-    case PP_WANDERING_FLAMES2:
+    case PP_FLYING_NOTES:
+    case PP_SWARMING_NOTES:
       this->RenderTwinGlowSquares(wtm);
       break;
-    case PP_ORBIT_FADE:
+    case PP_RAIN_PARTICLE:
       this->RenderGlowSquare(wtm);
       break;
     case PP_SOULLINK:
       this->RenderSoulLink(wtm);
       break;
     case PP_SPIRAL_FADE:
-      this->RenderLaunchEffects(wtm);
+      this->LaunchSoulLightTrail(wtm);
       break;
     case PP_PEONGUP:
       this->RenderPeongUp(wtm);
@@ -541,7 +541,7 @@ void CEffectPrim::Render(int argument) {
       this->RenderPeong(wtm);
       break;
     case PP_GUMGANG: {
-      this->RenderOrbitIcons(wtm, 1.0f, 100, 100, 255);
+      this->RenderGumGang(wtm, 1.0f, 100, 100, 255);
       break;
     }
     case PP_DOUBLEGUMGANG:
@@ -571,7 +571,7 @@ void CEffectPrim::Render(int argument) {
       this->Render3DCasting_LowPolygon(wtm);
       break;
     case PP_GI_3:
-      this->Render3DCasting2(wtm);
+      this->RenderGI3(wtm);
       break;
     case PP_GRANDCROSS2:
       this->RenderGrandCross2(wtm);
@@ -589,7 +589,7 @@ void CEffectPrim::Render(int argument) {
       this->RenderColorPanel(wtm);
       break;
     case PP_INTIMIDATE:
-      this->RenderOrbitSquare(wtm);
+      this->RenderIntimidate(wtm);
       break;
     case PP_TEIHIT1:
       this->RenderRotatedPlate(wtm);
@@ -601,22 +601,22 @@ void CEffectPrim::Render(int argument) {
     case PP_STIN:
     case PP_STIN2:
     case PP_STIN4:
-      this->RenderFloorSquare2(wtm);
+      this->RenderSTIN(wtm);
       break;
     case PP_STIN5:
-      this->RenderRotatedRing(wtm);
+      this->RenderSTIN5(wtm);
       break;
     case PP_SMA:
-      this->RenderSMA3(wtm);
+      this->RenderSMA(wtm);
       break;
     case PP_AIRTEXTURE:
-      this->RenderRing(wtm);
+      this->RenderAirTexture(wtm);
       break;
     case PP_CHOOKGI:
       this->RenderLayeredGlow(wtm);
       break;
-    case PP_DRIFTING_SPARKS:
-      this->RenderPillarSquares(wtm);
+    case PP_DUPLELIGHT:
+      this->RenderDupleLight(wtm);
       break;
     case PP_TWIN_FACING_SQUARES:
       this->RenderTwinFacingSquares(wtm);
@@ -634,12 +634,12 @@ void CEffectPrim::Render(int argument) {
     case PP_SHIELDBOOMERANG3:
     case PP_TWILIGHT:
     case PP_BUBBLE_DROP:
-      this->RenderFieldPanel(wtm);
+      this->RenderFacingSquares(wtm);
       break;
     case PP_HOVER_FOLLOW:
       this->RenderJitterQuads(wtm);
       break;
-    case PP_RANDOM_SPIN:
+    case PP_SPIN_SQUARES:
       this->RenderSpinSquares(wtm);
       break;
     case PP_EFFECTTEXTURE:
@@ -649,16 +649,16 @@ void CEffectPrim::Render(int argument) {
       this->RenderTeiFacingSlots(wtm);
       break;
     case PP_GLOW_FOLLOW:
-      this->RenderPolygonFrames(wtm);
+      this->RenderStandingGlow(wtm);
       break;
-    case PP_RISE_FOLLOW:
-      this->RenderTaperedQuad(wtm);
+    case PP_STRETCH:
+      this->RenderStretch(wtm);
       break;
-    case PP_ANIMATED_FLASH:
-      this->RenderSpiralBlades(wtm);
+    case PP_FIRETHROW:
+      this->RenderFireThrow(wtm);
       break;
-    case PP_BLADE_TRAIL:
-      this->RenderBladeTrail(wtm);
+    case PP_COLDTHROW:
+      this->RenderColdThrow(wtm);
       break;
     case PP_CHEMICALPROTECTION:
       this->RenderChemical(wtm);
@@ -691,19 +691,19 @@ void CEffectPrim::Render(int argument) {
       this->RenderGroundBar(wtm);
       break;
     case PP_BLADE_FINS:
-      this->RenderBladeFins(wtm);
+      this->RenderVBeams(wtm);
       break;
     case PP_GROUNDSAMPLE:
       this->RenderMagicTarget(wtm);
       break;
     case PP_CALLZONE:
-      this->RenderHalfSphere2(wtm);
+      this->RenderCallZone(wtm);
       break;
     case PP_BLIND:
       this->RenderBlind(wtm);
       break;
     case PP_POISON:
-      this->RenderGrid(wtm);
+      this->RenderPoison(wtm);
       break;
     case PP_COLORED_FLASH:
       this->RenderColoredFlash(wtm);
@@ -715,19 +715,19 @@ void CEffectPrim::Render(int argument) {
       this->RenderTube(wtm);
       break;
     case PP_TRIPLEATTACK:
-      this->RenderPentaRing(wtm);
+      this->RenderTripleAttack(wtm);
       break;
     case PP_FOREST:
-      this->RenderPentagon(wtm);
+      this->RenderForest(wtm);
       break;
-    case PP_BOBBING:
-      this->RenderBobbing(wtm);
+    case PP_CIRCLELIGHT:
+      this->RenderCircleLight(wtm);
       break;
     case PP_WATERFALL:
-      this->RenderScrollColumn(wtm);
+      this->RenderWaterFall(wtm);
       break;
-    case PP_WATERFALL_PANELS:
-      this->RenderStandingPanels(wtm);
+    case PP_WATERFALL_ANI:
+      this->RenderWaterFallAni(wtm);
       break;
     case PP_RAINBOW:
       this->RenderRainbow(wtm);
@@ -1470,7 +1470,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
 
 // OFFSET: 0x00BE5BB0
 // FUNCTION: fn_19926
-void CEffectPrim::RenderPentaRing(matrix& wtm) {
+void CEffectPrim::RenderTripleAttack(matrix& wtm) {
   vector3d vec1;
   vector3d vec3;
   vector3d vec2;
@@ -1564,7 +1564,7 @@ void CEffectPrim::RenderPentaRing(matrix& wtm) {
 
 // OFFSET: 0x00BE60C0
 // FUNCTION: fn_19927
-void CEffectPrim::RenderScrollColumn(matrix& wtm) {
+void CEffectPrim::RenderWaterFall(matrix& wtm) {
   vector3d vec1 = {0.0f, 0.0f, 0.0f};
   vector3d vec2 = {0.0f, 0.0f, 0.0f};
   vector3d vec3 = {0.0f, 0.0f, 0.0f};
@@ -1873,7 +1873,7 @@ __declspec(safebuffers) void CEffectPrim::RenderFacingQuads(matrix& wtm) {
 
 // OFFSET: 0x00BD2AB0
 // FUNCTION: fn_19875
-void CEffectPrim::RenderHalfSphere2(matrix& wtm) {
+void CEffectPrim::RenderCallZone(matrix& wtm) {
   float cs1;
   float sn1;
   int rpCnt = 0;
@@ -2411,7 +2411,7 @@ void CEffectPrim::RenderMagnum2(matrix& wtm) {
 
 // OFFSET: 0x00BD8870
 // FUNCTION: fn_19889
-__declspec(safebuffers) void CEffectPrim::RenderRipple(matrix& wtm) {
+__declspec(safebuffers) void CEffectPrim::RenderFrostMysty(matrix& wtm) {
   vector3d vec1 = {0.0f, 0.0f, 0.0f};
   vector3d vec2 = {0.0f, 0.0f, 0.0f};
   vector3d vec3 = {0.0f, 0.0f, 0.0f};
@@ -2550,7 +2550,7 @@ void CEffectPrim::RenderPeongUp(matrix& wtm) {
 
 // OFFSET: 0x00BDEA00
 // FUNCTION: fn_19906
-__declspec(safebuffers) void CEffectPrim::RenderGrid(matrix& wtm) {
+__declspec(safebuffers) void CEffectPrim::RenderPoison(matrix& wtm) {
   vector3d vec1 = {0.0f, 0.0f, 0.0f};
   vector3d vec2 = {0.0f, 0.0f, 0.0f};
   vector3d vec3 = {0.0f, 0.0f, 0.0f};
@@ -2597,7 +2597,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGrid(matrix& wtm) {
 
 // OFFSET: 0x00BCFC00
 // FUNCTION: fn_19867
-void CEffectPrim::RenderRing(matrix& wtm) {
+void CEffectPrim::RenderAirTexture(matrix& wtm) {
   float cs1;
   float sn1;
   vector3d vec[4];
@@ -2646,7 +2646,7 @@ void CEffectPrim::RenderRing(matrix& wtm) {
 
 // OFFSET: 0x00BD85F0
 // FUNCTION: fn_19888
-void CEffectPrim::RenderPentagon(matrix& wtm) {
+void CEffectPrim::RenderForest(matrix& wtm) {
   vector3d vec1 = {0.0f, 0.0f, 0.0f};
   vector3d vec2 = {0.0f, 0.0f, 0.0f};
   vector3d vec3 = {0.0f, 0.0f, 0.0f};
@@ -2697,7 +2697,7 @@ void CEffectPrim::RenderPentagon(matrix& wtm) {
 
 // OFFSET: 0x00BE0990
 // FUNCTION: fn_19912
-__declspec(safebuffers) void CEffectPrim::RenderSMA3(matrix&) {
+__declspec(safebuffers) void CEffectPrim::RenderSMA(matrix&) {
   const EffectPrimitiveSlot& slot = this->slots[0];
   if (slot.life != 1) {
     return;
@@ -3002,7 +3002,7 @@ void CEffectPrim::RenderFloorRect(matrix& wtm) {
 
 // OFFSET: 0x00BE0B40
 // FUNCTION: fn_19913
-void CEffectPrim::RenderRotatedRing(matrix& wtm) {
+void CEffectPrim::RenderSTIN5(matrix& wtm) {
   vector3d corners[4];
   int rpCnt = 0;
 
@@ -3073,7 +3073,7 @@ void CEffectPrim::RenderFloorSquare(matrix& wtm) {
 
 // OFFSET: 0x00BE0E30
 // FUNCTION: fn_19914
-void CEffectPrim::RenderFloorSquare2(matrix& wtm) {
+void CEffectPrim::RenderSTIN(matrix& wtm) {
   vector3d corners[4];
   int rpCnt = 0;
 
@@ -3654,7 +3654,7 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
 
 // OFFSET: 0x00BD8080
 // FUNCTION: fn_19887
-__declspec(safebuffers) void CEffectPrim::RenderSpiralBlades(matrix& wtm) {
+__declspec(safebuffers) void CEffectPrim::RenderFireThrow(matrix& wtm) {
   vector3d vec1;
   vector3d vec2;
   vector3d vec3;
@@ -3753,13 +3753,13 @@ __declspec(safebuffers) void CEffectPrim::RenderSpiralBlades(matrix& wtm) {
       const vector3d p4 = base + vec4;
 
       switch (this->slots[0].flag1[2]) {
-      case SPIRAL_BLADE_UNKNOWN_0:
-      case SPIRAL_BLADE_UNKNOWN_3:
+      case FIRE_THROW_UNKNOWN_0:
+      case FIRE_THROW_UNKNOWN_3:
         this->RenderTeiRect(
           &rpCnt, slot.alphaB, p1, p2, p3, p4, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
         );
         break;
-      case SPIRAL_BLADE_TORCH_RED:
+      case FIRE_THROW_TORCH_RED:
         this->RenderTeiRect(
           &rpCnt, slot.alphaB, p2, p1, p4, p3, wtm, 0, static_cast<short>(i + slot.flag1[0]) % this->totalTexture, 1, 255, 150, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0
         );
@@ -3871,7 +3871,7 @@ void CEffectPrim::RenderTube(matrix& wtm) {
 
 // OFFSET: 0x00BD4360
 // FUNCTION: fn_19880
-void CEffectPrim::RenderFieldPanel(matrix& wtm) {
+void CEffectPrim::RenderFacingSquares(matrix& wtm) {
   float cs1;
   float sn1;
   vector3d vec1;
@@ -4110,7 +4110,7 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
 
 // OFFSET: 0x00BD4E40
 // FUNCTION: fn_19881
-__declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
+__declspec(safebuffers) void CEffectPrim::RenderColdThrow(matrix& wtm) {
   vector3d vec1;
   vector3d vec2;
   vector3d vec3;
@@ -4218,16 +4218,16 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
       }
 
       switch (this->slots[0].flag1[2]) {
-      case BLADE_TRAIL_BLUE:
+      case COLD_THROW_BLUE:
         this->RenderTeiRect(&rpCnt, alpha, p2, p1, p4, p3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 55, 55, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
-      case BLADE_TRAIL_PALEST_BLUE:
+      case COLD_THROW_PALEST_BLUE:
         this->RenderTeiRect(&rpCnt, alpha, p2, p1, p4, p3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 105, 105, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
-      case BLADE_TRAIL_SOFT_BLUE:
+      case COLD_THROW_SOFT_BLUE:
         this->RenderTeiRect(&rpCnt, alpha, p2, p1, p4, p3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 75, 75, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
-      case BLADE_TRAIL_PALE_BLUE:
+      case COLD_THROW_PALE_BLUE:
         this->RenderTeiRect(&rpCnt, alpha, p2, p1, p4, p3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 85, 85, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       }
@@ -4627,7 +4627,7 @@ void CEffectPrim::RenderLightningTube(matrix& wtm) {
 
 // OFFSET: 0x00BDC3E0
 // FUNCTION: fn_19898
-__declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
+__declspec(safebuffers) void CEffectPrim::RenderIntimidate(matrix& wtm) {
   float    cs1, sn1;
   vector3d vec1 = {0.0f, 0.0f, 0.0f};
   vector3d vec2 = {0.0f, 0.0f, 0.0f};
@@ -5422,7 +5422,7 @@ void CEffectPrim::GuardPoint(int Rx, int Ry, float sn2, float cs2, float sn1, fl
 
 // OFFSET: 0x00BD95A0
 // FUNCTION: fn_19892
-void CEffectPrim::RenderSphereCage(matrix& wtm) {
+void CEffectPrim::RenderGuard(matrix& wtm) {
   float cs1;
   float sn1;
   float cs2;
@@ -5876,7 +5876,7 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
 
 // OFFSET: 0x00BD9FC0
 // FUNCTION: fn_19893
-void CEffectPrim::RenderOrbitIcons(matrix& wtm, float scale, unsigned char red, unsigned char green, unsigned char blue) {
+void CEffectPrim::RenderGumGang(matrix& wtm, float scale, unsigned char red, unsigned char green, unsigned char blue) {
   float cs1;
   float sn1;
   vector3d vec1;
@@ -7233,7 +7233,7 @@ __declspec(safebuffers) void CEffectPrim::RenderRecordQuads(matrix& wtm) {
 
 // OFFSET: 0x00BC97E0
 // FUNCTION: fn_19858
-__declspec(safebuffers) void CEffectPrim::RenderRecordRings(matrix& wtm) {
+__declspec(safebuffers) void CEffectPrim::Render3DCircle(matrix& wtm) {
   float innerSize;
   float maxAngle;
   float i;
@@ -7494,7 +7494,7 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm)
 
 // OFFSET: 0x00BCAAC0
 // FUNCTION: fn_19860
-__declspec(safebuffers) void CEffectPrim::RenderArcBand(matrix& wtm) {
+__declspec(safebuffers) void CEffectPrim::Render3DCylinder(matrix& wtm) {
   float i;
   float maxAngle;
   float cs1;
@@ -7673,7 +7673,7 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
 
 // OFFSET: 0x00BCC2F0
 // FUNCTION: fn_48570
-void CEffectPrim::RenderPyramid2(matrix& wtm) {
+void CEffectPrim::RenderPlainPyramid(matrix& wtm) {
   vector3d vec[4][3];
   vector3d rotVec[4][3];
   int rpCnt = 0;
@@ -7813,7 +7813,7 @@ void CEffectPrim::RenderCrossPlanes(matrix& wtm) {
 
 // OFFSET: 0x00BC7580
 // FUNCTION: fn_19854
-void CEffectPrim::RenderGroundFog(matrix& wtm) {
+void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
   vector3d vec1;
   vector3d vec2;
   vector3d vec3;
@@ -8088,7 +8088,7 @@ void CEffectPrim::RenderGroundFog(matrix& wtm) {
 
 // OFFSET: 0x00BC8E00
 // FUNCTION: fn_19855
-void CEffectPrim::Render3DCasting2(matrix& wtm) {
+void CEffectPrim::RenderGI3(matrix& wtm) {
   vector3d vec1;
   vector3d vec2;
   vector3d vec3;
@@ -9190,7 +9190,7 @@ void CEffectPrim::RenderMagicTarget(matrix& wtm) {
 
 // OFFSET: 0x00BC69A0
 // FUNCTION: fn_19852
-void CEffectPrim::Render2DPrimitive() {
+void CEffectPrim::Render2DTexture() {
   if (this->slots[0].life == 'b') {
     this->render.curMotion = 0;
   }
@@ -9307,7 +9307,7 @@ void CEffectPrim::Render2DPrimitive() {
 
 // OFFSET: 0x00BCB660
 // FUNCTION: fn_19861
-void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
+void CEffectPrim::Render3DParticle(matrix& wtm) {
   CSprRes* sprite = this->GetSprite();
   CActRes* action = this->GetActRes();
 
@@ -9318,7 +9318,7 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
     float screenY;
     float reciprocalDepth;
     g_renderer->ProjectViewport(&position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
-    float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+    float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
     this->ScaleByMaster(distanceScale);
 
     const ActionFrame& frame = action->Frame(this->render.previousAnimation, this->render.curMotion);
@@ -9697,7 +9697,7 @@ static inline void RotatePairY(vector3d& point, int angle) {
 
 // OFFSET: 0x00BE7270
 // FUNCTION: fn_51929
-void CEffectPrim::Tei_TowardScreen2(vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, short rot0, short rot1) {
+void CEffectPrim::Tei_Tilt(vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, short rot0, short rot1) {
   vec1.y = vec1.y * g_cosTable[rot1] + vec1.z * g_sinTable[rot1];
   vec2.y = vec2.y * g_cosTable[rot1] + vec2.z * g_sinTable[rot1];
   vec3.y = vec3.y * g_cosTable[rot1] + vec3.z * g_sinTable[rot1];

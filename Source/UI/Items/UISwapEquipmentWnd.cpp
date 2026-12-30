@@ -118,9 +118,9 @@ void UISwapEquipmentWnd::DrawCharacter() {
 void UISwapEquipmentWnd::DrawSlotIcon(int x, int y, const char* id, unsigned char identified) {
   char path[128] = {};
   g_session.IconPath(id, path, identified);
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
   if (bitmap) {
-    this->DrawAuxiliary(1, x, y, bitmap, true, false);
+    this->DrawTintedBitmap(1, x, y, bitmap, true, false);
   }
 }
 
@@ -153,7 +153,7 @@ void UISwapEquipmentWnd::DrawEquipmentSlots() {
     int yCoords[4] = {54, 80, 106, 132};
 
     if (fromSwap == true) {
-      this->SetSlotValue(slot, item.sprite);
+      this->SetSlotSprite(slot, item.sprite);
       const int row = slot & 3;
       if (slot < 8) {
         const int iconY = row * 26 + 48;
@@ -162,7 +162,7 @@ void UISwapEquipmentWnd::DrawEquipmentSlots() {
         if (0 < item.grade) {
           this->DrawBitmap(
             iconColumns[slot / 4], iconY + 12,
-            static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))),
+            static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))),
             true
           );
         }
@@ -184,22 +184,22 @@ void UISwapEquipmentWnd::DrawEquipmentSlots() {
       }
       {
         char path[128];
-        this->SetSlotValue(slot, item.sprite);
+        this->SetSlotSprite(slot, item.sprite);
         if (slot < 8) {
           const char* id = item.itemId.c_str();
           const int iconX = iconColumns[slot / 4];
           std::memset(path, 0, sizeof(path));
           g_session.IconPath(id, path, 1);
-          CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+          CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
           const int row = slot & 3;
           if (bitmap) {
-            this->DrawAuxiliary(1, iconX, row * 26 + 48, bitmap, true, false);
+            this->DrawTintedBitmap(1, iconX, row * 26 + 48, bitmap, true, false);
           }
           this->DrawItemName(nameColumns[slot / 4], yCoords[row], 70, &item, 0, 0, 12);
           if (0 < item.grade) {
             DrawGradeIcon(
               this, iconX, row * 26 + 60,
-              static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str())))
+              static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str())))
             );
           }
         } else {
@@ -207,9 +207,9 @@ void UISwapEquipmentWnd::DrawEquipmentSlots() {
           const int iconX = iconColumns[slot & 3];
           std::memset(path, 0, sizeof(path));
           g_session.IconPath(id, path, 1);
-          CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+          CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
           if (bitmap) {
-            this->DrawAuxiliary(1, iconX, 22, bitmap, true, false);
+            this->DrawTintedBitmap(1, iconX, 22, bitmap, true, false);
           }
           this->DrawItemName(nameColumns[slot - 8], 30, 70, &item, 0, 0, 12);
         }
@@ -287,7 +287,7 @@ int UISwapEquipmentWnd::SendMsg(
 
 // OFFSET: 0x00831860
 // FUNCTION: fn_10402
-void UISwapEquipmentWnd::SetSlotValue(int index, int value) {
+void UISwapEquipmentWnd::SetSlotSprite(int index, int value) {
   switch (index) {
   case SWAPEQUIP_SLOT_HEAD_TOP:
     this->topAccessory = value;
@@ -306,7 +306,7 @@ void UISwapEquipmentWnd::SetSlotValue(int index, int value) {
 
 // OFFSET: 0x008318D0
 // FUNCTION: fn_51440
-void UISwapEquipmentWnd::SetSpriteNames(std::string* actNames, std::string* sprNames, bool* robeOnTop) {
+void UISwapEquipmentWnd::GetSpriteNames(std::string* actNames, std::string* sprNames, bool* robeOnTop) {
   const int job = g_session.m_job;
   const int sex = g_session.GetCurrentSex();
   const int robe = this->robe;
@@ -389,10 +389,10 @@ ITEM_INFO UISwapEquipmentWnd::GetSlotItem(int slot) {
   }
 
   if (this->equipmentPage == 2) {
-    ITEM_INFO item = g_session.GetSwapEquippedItem(slot);
+    ITEM_INFO item = g_session.GetSwapCostumeItemPending(slot);
     return item.itemIndex > 0 ? item : ITEM_INFO(0);
   } else {
-    ITEM_INFO item = g_session.GetSwapCostumeItem(slot);
+    ITEM_INFO item = g_session.GetSwapEquippedItemPending(slot);
     return item.itemIndex > 0 ? item : ITEM_INFO(0);
   }
 }
@@ -404,7 +404,7 @@ void UISwapEquipmentWnd::OnCreate(int width, int height) {
   this->m_swapButton->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_swapButton->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_swapButton->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_swapButton->SetSize(this->m_swapButton->BitmapWidth(), this->m_swapButton->BitmapHeight());
+  this->m_swapButton->CreateWithSize(this->m_swapButton->BitmapWidth(), this->m_swapButton->BitmapHeight());
   this->m_swapButton->SetLabel(LookupMessage(MSI_SWAP_EQUIPITEM_CHANGE));
   this->m_swapButton->m_textColor = 0x172842;
   this->m_swapButton->Move(81, 155);
@@ -420,7 +420,7 @@ void UISwapEquipmentWnd::OnCreate(int width, int height) {
 
 // OFFSET: 0x00831DD0
 // FUNCTION: fn_52276
-int UISwapEquipmentWnd::SlotFlagAtPoint(int x, int y) {
+int UISwapEquipmentWnd::RowFlagAtPoint(int x, int y) {
   if (x >= 251) {
     return 1;
   }
@@ -487,7 +487,7 @@ void UISwapEquipmentWnd::Paint() {
     background = "유저인터페이스\\swap_equipment\\equipwin_special_change.bmp";
   }
 
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(background.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(background.c_str())));
   if (bitmap) {
     this->DrawBitmap(0, 0, bitmap, false);
   }
@@ -541,17 +541,17 @@ void UISwapEquipmentWnd::OnLBtnDown(int x, int y) {
   }
 
   if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
-    if (g_windowMgr.GetHoverWindow() && item.identified != 0) {
-      if (g_windowMgr.GetHoverWindow()->geometry.id == ID_NPC_TEXT_EDIT) {
+    if (g_windowMgr.GetFocusWindow() && item.identified != 0) {
+      if (g_windowMgr.GetFocusWindow()->geometry.id == ID_NPC_TEXT_EDIT) {
         g_windowMgr.npcTextEditDialogWnd->InsertItemTag(item);
-      } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_WHISPER_EDIT) {
-        static_cast<UIChatEditCtrl*>(g_windowMgr.GetHoverWindow())->InsertItemLink(item);
-      } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_CHAT_EDIT) {
+      } else if (g_windowMgr.GetFocusWindow()->geometry.id == ID_WHISPER_EDIT) {
+        static_cast<UIChatEditCtrl*>(g_windowMgr.GetFocusWindow())->InsertItemLink(item);
+      } else if (g_windowMgr.GetFocusWindow()->geometry.id == ID_CHAT_EDIT) {
         ChatWindow()->m_chatEdit->InsertItemLink(item);
-      } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_RODEX_COMPOSE_EDIT) {
+      } else if (g_windowMgr.GetFocusWindow()->geometry.id == ID_RODEX_COMPOSE_EDIT) {
         g_windowMgr.rodexComposeWnd->InsertItemTag(item);
-      } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_CHATROOM_EDIT) {
-        static_cast<UIChatEditCtrl*>(g_windowMgr.GetHoverWindow())->InsertItemLink(item);
+      } else if (g_windowMgr.GetFocusWindow()->geometry.id == ID_CHATROOM_EDIT) {
+        static_cast<UIChatEditCtrl*>(g_windowMgr.GetFocusWindow())->InsertItemLink(item);
       }
     }
   }

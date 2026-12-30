@@ -232,7 +232,7 @@ SurfaceLock CTextureDX9::Lock() {
 
 // OFFSET: 0x00572D50
 // FUNCTION: fn_02482
-void CTextureDX9::Filter() {
+void CTextureDX9::GenerateMipmaps() {
   if (!this->m_dynamic && !this->m_renderTarget && this->m_texture && static_cast<int>(this->m_texture->GetLevelCount()) > 1) {
     constexpr UINT defaultSourceLevel = UINT(-1);
     constexpr DWORD defaultMipFilter = DWORD(-1);
@@ -244,7 +244,7 @@ void CTextureDX9::Filter() {
 // FUNCTION: fn_02489
 void CTextureDX9::Unlock() {
   if (this->m_surface && SUCCEEDED(this->m_surface->UnlockRect())) {
-    this->Filter();
+    this->GenerateMipmaps();
   }
 }
 
@@ -259,14 +259,14 @@ bool CTextureDX9::GetDC(HDC* output) {
 void CTextureDX9::ReleaseDC(HDC dc) {
   if (this->m_surface) {
     this->m_surface->ReleaseDC(dc);
-    this->Filter();
+    this->GenerateMipmaps();
   }
 }
 
 // OFFSET: 0x005737A0
 // FUNCTION: fn_02492
-void CTextureDX9::Update(const RECT*) {
-  this->Filter();
+void CTextureDX9::UpdateMipmaps(const RECT*) {
+  this->GenerateMipmaps();
 }
 
 // OFFSET: 0x00572940
@@ -275,7 +275,7 @@ void CTextureDX9::Fill(const RECT* rectangle, std::uint32_t color) {
   if (this->m_surface) {
     const RECT pixel{0, 0, 1, 1};
     if (SUCCEEDED(D3DXLoadSurfaceFromMemory(this->m_surface, nullptr, rectangle, &color, D3DFMT_A8R8G8B8, 4, nullptr, &pixel, 2, 0))) {
-      this->Filter();
+      this->GenerateMipmaps();
     }
   }
 }
@@ -491,7 +491,7 @@ void CTextureDX9::Upload(int x, int y, int width, int height, const std::uint32_
 
     device->UpdateTexture(temporary, this->m_texture);
   } else {
-    this->Filter();
+    this->GenerateMipmaps();
   }
 }
 
@@ -520,7 +520,7 @@ void CTextureDX9::UploadSprite(int x, int y, int width, int height, const Sprite
 
   DecodeSprite(*rawImage, palette, locked.pBits, locked.Pitch);
   if (SUCCEEDED(this->m_surface->UnlockRect())) {
-    this->Filter();
+    this->GenerateMipmaps();
   }
 }
 
@@ -539,7 +539,7 @@ bool CTextureDX9::CopyTexture(CTexture* source, int sourceX, int sourceY, int so
     return false;
   }
 
-  this->Filter();
+  this->GenerateMipmaps();
   return true;
 }
 

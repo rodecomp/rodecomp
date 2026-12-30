@@ -40,7 +40,7 @@ void UITextureButton::OnLBtnUp(int x, int y) {
 
     this->geometry.state = BUTTON_STATE_HOVER;
     if (this->parent) {
-      if (g_windowMgr.WindowPolicy(3, this->parent->geometry.id) > 0) {
+      if (g_windowMgr.GetReplayPolicy(3, this->parent->geometry.id) > 0) {
         int id = this->geometry.id;
         if (id == ID_OK || id == ID_SEARCH) {
           this->parent->RecordEditTexts();

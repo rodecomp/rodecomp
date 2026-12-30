@@ -52,11 +52,11 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
 
     if (before.find("<") != std::string::npos && after.find(">") == std::string::npos) {
       atCursor = (!g_windowMgr.rodexComposeWnd ||
-                  g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) &&
+                  g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetFocusWindow()) &&
                  position + bytes == g_serverLanguage->cursor;
     } else if (before.find("<") == std::string::npos && after.find(">") != std::string::npos) {
       atCursor = (!g_windowMgr.rodexComposeWnd ||
-                  g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) &&
+                  g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetFocusWindow()) &&
                  position == g_serverLanguage->cursor;
     } else if (before.find("<") != std::string::npos && after.find(">") != std::string::npos) {
       return false;
@@ -105,7 +105,7 @@ void UIEditCtrl::SetCursor(std::size_t position) {
 // OFFSET: 0x00855150
 // FUNCTION: fn_10751
 void UIEditCtrl::MoveCursorToEnd() {
-  if (g_windowMgr.GetHoverWindow() == this) {
+  if (g_windowMgr.GetFocusWindow() == this) {
     g_serverLanguage->Select(static_cast<int>(g_serverLanguage->text.size()), static_cast<int>(g_serverLanguage->text.size()));
     return;
   }
@@ -116,7 +116,7 @@ void UIEditCtrl::MoveCursorToEnd() {
 // OFFSET: 0x008550E0
 // FUNCTION: fn_10750
 void UIEditCtrl::SnapLinkSelection(const std::string& prefix, const int& bytes) {
-  if (g_windowMgr.rodexComposeWnd && g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetHoverWindow()) {
+  if (g_windowMgr.rodexComposeWnd && g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetFocusWindow()) {
     return;
   }
 
@@ -292,7 +292,7 @@ std::string UIEditCtrl::BracketFittedText(const std::string& name) {
 
 // OFFSET: 0x0085A870
 // FUNCTION: fn_10780
-void UIChatEditCtrl::InsertItemTag(int tagId) {
+void UIChatEditCtrl::InsertTipTag(int tagId) {
   if (!this->itemTags) {
     this->itemTags = new (std::nothrow) UIItemTagOnChat();
     if (!this->itemTags) {
@@ -304,7 +304,7 @@ void UIChatEditCtrl::InsertItemTag(int tagId) {
     return;
   }
 
-  const std::string tag = this->itemTags->AddSkillTag(tagId, 0x7F00E4);
+  const std::string tag = this->itemTags->AddTipTag(tagId, 0x7F00E4);
   g_serverLanguage->ReplaceInput((this->text + tag).c_str());
   UIItemTagOnChat* const tags = this->itemTags;
   tags->taggedText = this->text;

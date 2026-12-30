@@ -36,9 +36,9 @@ CSpriteParticle::~CSpriteParticle() {
 
 // OFFSET: 0x00B40D60
 // FUNCTION: fn_45984
-void CSpriteParticle::ScaleByActorFadePulse(float& scale) const {
+void CSpriteParticle::ScaleByActorShrink(float& scale) const {
   if (CRenderObject* actor = FindRenderObject(this->actorId)) {
-    actor->ScaleByFadePulse(scale);
+    actor->ScaleByShrink(scale);
   }
 }
 
@@ -144,8 +144,8 @@ void CSpriteParticle::Draw(char mode) {
   float screenY;
   float distance;
   g_renderer->ProjectViewport(&this->position.x, view, &screenX, &screenY, &distance);
-  float scaleDistance = g_renderer->ScaleDistance(distance);
-  this->ScaleByActorFadePulse(scaleDistance);
+  float scaleDistance = g_renderer->SpriteScaleFromRhw(distance);
+  this->ScaleByActorShrink(scaleDistance);
 
   const ActionFrame& frame = action->Frame(this->animation, this->frame);
   for (int i = 0; i < frame.cellCount; ++i) {
@@ -176,9 +176,9 @@ void CSpriteParticle::Draw(char mode) {
     }
 
     if ((cell.mirrored & 1) != 0) {
-      this->SetQuad(this->vertices, record.v1, record.v0, record.u1, record.u0);
+      this->SetColorAndUv(this->vertices, record.v1, record.v0, record.u1, record.u0);
     } else {
-      this->SetQuad(this->vertices, record.v1, record.v0, record.u0, record.u1);
+      this->SetColorAndUv(this->vertices, record.v1, record.v0, record.u0, record.u1);
     }
 
     RenderPrimitive* primitive = g_renderer->primitives.Acquire();
@@ -257,7 +257,7 @@ void CSpriteParticle::Draw(char mode) {
       if (actor->GetMonsterTransformJob() <= 0) {
         if (this->applyActorExtentLift.first) {
           float extent[2];
-          float* p = actor->GetExtent(extent);
+          float* p = actor->GetHeadDisplacement(extent);
           offsetX += p[0];
           offsetY += p[1];
         }

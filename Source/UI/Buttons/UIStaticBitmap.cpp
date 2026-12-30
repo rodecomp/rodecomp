@@ -29,7 +29,7 @@ UISlotBitmap::~UISlotBitmap() = default;
 // FUNCTION: fn_10930
 void UIStaticBitmap::SetBitmap(const char* name) {
   this->bitmap = name;
-  const auto* resource = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->bitmap.c_str())));
+  const auto* resource = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->bitmap.c_str())));
   this->geometry.width = resource->image.width;
   this->geometry.height = resource->image.height;
 }
@@ -58,7 +58,7 @@ void UIStaticBitmap::Paint() {
 
   switch (this->geometry.state) {
   case STATIC_BITMAP_DRAW_IMAGE: {
-    CBitmapRes* resource = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->bitmap.c_str())));
+    CBitmapRes* resource = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->bitmap.c_str())));
     this->DrawBitmap(0, 0, resource, false);
     break;
   }

@@ -35,7 +35,7 @@ UIBalloonOpenBtn::UIBalloonOpenBtn()
 // FUNCTION: fn_45789
 UIBalloonOpenBtn::~UIBalloonOpenBtn() {
   if (this->m_balloon) {
-    g_windowMgr.Schedule(this->m_balloon);
+    g_windowMgr.RetireWindow(this->m_balloon);
     this->m_balloon = nullptr;
   }
 }
@@ -52,8 +52,8 @@ int UIBalloonOpenBtn::SendMsg(
 
     if (this->m_balloon == nullptr) {
       this->m_balloon = new UITransBalloonText();
-      this->m_balloon->SetSize(8, 8);
-      g_windowMgr.AddRenderedFront(this->m_balloon);
+      this->m_balloon->CreateWithSize(8, 8);
+      g_windowMgr.AddRenderedAtBack(this->m_balloon);
     }
 
     if (this->m_balloon != nullptr) {

@@ -88,9 +88,9 @@ void UINavigationV4Wnd::SelectRouteNode(int node) {
   }
 
   g_navigationManager.selectedPathNode = node;
-  if (!g_navigationManager.SelectNodeState()) {
+  if (!g_navigationManager.SelectGroupResult()) {
     g_navigationManager.selectedPathNode = 0;
-    g_navigationManager.SelectNodeState();
+    g_navigationManager.SelectGroupResult();
   }
 
   UIListBox_NaviSearch* list = this->searchList;

@@ -94,7 +94,7 @@ vector2d& vector2d::Normalize() {
 
 // OFFSET: 0x00E4B630
 // FUNCTION: fn_24270
-bool CMsgEffect::UsesMsgEffect(int type) {
+bool CMsgEffect::UsesSummonActorEffect(int type) {
   switch (type) {
     case MET_CART:
     case MET_BIRD:
@@ -515,7 +515,7 @@ bool CMsgEffect::OnProcess() {
         if (this->render.angle < 0.0f) {
           this->render.angle += 360.0f;
         }
-        this->render.previousAnimation = this->Get8Dir2(this->render.angle, 1) + 8;
+        this->render.previousAnimation = this->Get8DirRounded(this->render.angle, 1) + 8;
         this->placement.position.x = this->m_velocity.x + this->placement.position.x;
         if (this->processTick <= 10 || this->processTick >= 25) {
           this->placement.position.y = this->m_velocity.y + this->placement.position.y;
@@ -576,7 +576,7 @@ bool CMsgEffect::OnProcess() {
 // OFFSET: 0x00E4D6A0
 // FUNCTION: fn_24287
 bool CSkill::OnProcess() {
-  this->UpdateGaugePositions();
+  this->UpdateActorWindows();
   this->ProcessDamageMessages();
 
   switch (this->GetEffectiveJob(-1)) {
@@ -1452,7 +1452,7 @@ void CMsgEffect::FollowOwner() {
       if (this->m_owner != nullptr) {
         CWorld* scene = g_modeMgr.GetGameMode()->scene;
         const float dist = this->m_owner->CalcDist(this->placement.position.x, this->placement.position.z);
-        const int dir = this->Get8Dir2(this->render.angle, 1);
+        const int dir = this->Get8DirRounded(this->render.angle, 1);
         CRenderObject* owner = this->m_owner;
         if (this->activeMotion == 1) {
           this->render.previousAnimation = this->render.animation + dir + 12 + ((dir + 4 < 8) ? 8 : 0);
@@ -1495,7 +1495,7 @@ void CMsgEffect::FollowOwner() {
       if (this->m_owner != nullptr) {
         CWorld* scene = g_modeMgr.GetGameMode()->scene;
         const float dist = this->m_owner->CalcDist(this->placement.position.x, this->placement.position.z);
-        const int dir = this->Get8Dir2(this->render.angle, 1);
+        const int dir = this->Get8DirRounded(this->render.angle, 1);
         CRenderObject* owner = this->m_owner;
         this->render.previousAnimation = this->render.animation + dir;
         if (dist > 5.0f) {
@@ -1522,7 +1522,7 @@ void CMsgEffect::FollowOwner() {
       if (this->m_owner != nullptr && this->activeMotion == 0) {
         CWorld* scene = g_modeMgr.GetGameMode()->scene;
         const float dist = this->m_owner->CalcDist(this->placement.position.x, this->placement.position.z);
-        const int dir = this->Get8Dir2(this->render.angle, 1);
+        const int dir = this->Get8DirRounded(this->render.angle, 1);
         CRenderObject* owner = this->m_owner;
         this->render.previousAnimation = this->render.animation + dir;
         float movedX;

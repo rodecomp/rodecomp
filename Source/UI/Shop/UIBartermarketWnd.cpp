@@ -31,7 +31,7 @@ void UIBarterItemPurchaseWnd::DragAndDrop(int x, int y, std::intptr_t value) {
 
   const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(value);
   if (drag->source == DRAG_BARTER_MARKET) {
-    if (g_session.IsEquipItemType(drag->type) == true || g_session.IsShadowItemType(drag->type) == true) {
+    if (g_session.IsEquipItemType(drag->type) == true || g_session.IsCashPointItemType(drag->type) == true) {
       this->SendMsg(nullptr, UM_DROP, 0, 0, 0, 0);
       return;
     }
@@ -105,7 +105,7 @@ std::pair<bool, BarterMarketItem> UIBarterItemPurchaseWnd::GetBarterItemOrPriceA
   int index = 0;
   const int column = (x - 40) / 32;
   const int row = (y - 17) / 32;
-  std::list<BarterMarketItem> items = *g_barterMarketItemMgr->GetAllItems();
+  std::list<BarterMarketItem> items = *g_barterMarketItemMgr->GetPurchaseItems();
   for (std::list<BarterMarketItem>::iterator it = items.begin(); it != items.end(); ++it, ++index) {
     if (index >= this->scroll * this->columns) {
       if (visible == this->columns * row) {
@@ -168,7 +168,7 @@ std::pair<bool, BarterMarketItem> UIBarterItemPurchaseWnd::GetBarterItemAt(int x
   int visible = 0;
   int index = 0;
   const int row = (y - 17) / 32;
-  std::list<BarterMarketItem> items = *g_barterMarketItemMgr->GetAllItems();
+  std::list<BarterMarketItem> items = *g_barterMarketItemMgr->GetPurchaseItems();
   for (std::list<BarterMarketItem>::const_iterator it = items.begin(); it != items.end(); ++it, ++index) {
     if (index >= this->scroll * this->columns) {
       if (visible == this->columns * row) {
@@ -364,7 +364,7 @@ void UIBartermarketWnd::OnMouseHover(int x, int y) {
 // FUNCTION: fn_10560
 void UIPurchaseButton::OnMouseHover(int x, int y) {
   std::string text;
-  std::map<int, int> totals = *g_barterMarketItemMgr->GetTotals();
+  std::map<int, int> totals = *g_barterMarketItemMgr->GetRequiredItems();
   int count = 0;
   std::map<int, int>::iterator it = totals.begin();
   while (it != totals.end()) {
@@ -395,9 +395,9 @@ void UIPurchaseButton::OnMouseHover(int x, int y) {
 
 // OFFSET: 0x00840530
 // FUNCTION: fn_10544
-bool UIBarterItemPurchaseWnd::Purchase() {
+bool UIBarterItemPurchaseWnd::ValidatePurchase() {
   std::map<std::string, int> totals;
-  std::list<BarterMarketItem> items = *g_barterMarketItemMgr->GetAllItems();
+  std::list<BarterMarketItem> items = *g_barterMarketItemMgr->GetPurchaseItems();
 
   int count = g_session.GetNumInventoryItems() + g_session.CountDistinctEquippedItems() + g_session.CountDistinctCostumeItems();
 
@@ -410,7 +410,7 @@ bool UIBarterItemPurchaseWnd::Purchase() {
     }
 
     const unsigned char type = static_cast<unsigned char>(it->itemType);
-    if (g_session.IsEquipItemType(type) == true || g_session.IsShadowItemType(type) == true ||
+    if (g_session.IsEquipItemType(type) == true || g_session.IsCashPointItemType(type) == true ||
         this->GetInventoryItemCount(std::atoi(it->name.c_str())) == 0) {
       ++count;
     }
@@ -423,7 +423,7 @@ bool UIBarterItemPurchaseWnd::Purchase() {
     return false;
   }
 
-  std::map<int, int> required = *g_barterMarketItemMgr->GetTotals();
+  std::map<int, int> required = *g_barterMarketItemMgr->GetRequiredItems();
   for (std::map<int, int>::iterator it = required.begin(); it != required.end(); ++it) {
     const int amount = it->second;
     if (amount > this->GetInventoryItemCount(it->first)) {
@@ -452,7 +452,7 @@ bool UIBarterItemPurchaseWnd::Purchase() {
 // FUNCTION: fn_10552
 void UIBarterItemPurchaseWnd::OnCreate(int width, int height) {
   this->resizer = new UIResizer();
-  this->resizer->SetSize(16, 16);
+  this->resizer->CreateWithSize(16, 16);
   this->resizer->SetDirection(RESIZE_BOTTOM);
   this->resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -480,7 +480,7 @@ void UIBarterItemPurchaseWnd::OnCreate(int width, int height) {
     this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
+    this->buttons[index]->CreateWithSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(positions[index][0], positions[index][1]);
     this->buttons[index]->SetId(ids[index]);
     this->AddChild(this->buttons[index]);
@@ -523,7 +523,7 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     }
 
     found.second.value = mode->drag.quantity;
-    if (g_session.HasItemId(found.second.currencyItemId) == true) {
+    if (g_session.IsWearingItem(found.second.currencyItemId) == true) {
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_EXCHANGE_ITEMS)), 255, 0, 0, 0);
       mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
@@ -531,13 +531,13 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     }
 
     CBarterMarketItemMgr* itemMgr = g_barterMarketItemMgr;
-    if (itemMgr->HasItemByName(mode->drag.name) == true) {
+    if (itemMgr->HasPurchaseItemByName(mode->drag.name) == true) {
       if (g_session.IsEquipItemType(mode->drag.type) == true) {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_EQUIPITEM_OLNY_ONE)), 255, 0, 0, 0);
         return 0;
-      } else if (g_session.IsShadowItemType(mode->drag.type) == true) {
+      } else if (g_session.IsCashPointItemType(mode->drag.type) == true) {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_ONE_AT_A_TIME)), 255, 0, 0, 0);
@@ -546,7 +546,7 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     }
 
     itemMgr = g_barterMarketItemMgr;
-    if (mode->drag.quantity + itemMgr->GetAllItemValueByName(mode->drag.name) > 30000) {
+    if (mode->drag.quantity + itemMgr->GetPurchaseQuantityByName(mode->drag.name) > 30000) {
       char buffer[200];
       std::memset(buffer, 0, sizeof(buffer));
       StringFormat(buffer, 200, static_cast<std::size_t>(-1), LookupMessage(MSI_LIMIT_BUY_ITEM2), 30000);
@@ -572,7 +572,7 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       }
     }
 
-    g_barterMarketItemMgr->AddItem(found.second);
+    g_barterMarketItemMgr->AddPurchaseItem(found.second);
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     if (UIWindow* window = g_windowMgr.LookupWindow(WID_BARTERMARKETWND)) {
       window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -588,7 +588,7 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
 
     switch (a) {
     case ID_OK:
-      if (!this->Purchase()) {
+      if (!this->ValidatePurchase()) {
         break;
       }
       mode->SendMsg(MM_NPC_BARTER_MARKET_PURCHASE, 0, 0, 0, 0);
@@ -649,7 +649,7 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
 
   case UM_REFRESHITEM: {
     this->items.erase(this->items.begin(), this->items.end());
-    std::list<BarterMarketItem>* items = g_barterMarketItemMgr->GetAllItems();
+    std::list<BarterMarketItem>* items = g_barterMarketItemMgr->GetPurchaseItems();
     for (std::list<BarterMarketItem>::iterator it = items->begin(); it != items->end(); ++it) {
       this->items.push_back(it->ToItemInfo());
     }
@@ -688,7 +688,7 @@ int UIBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       break;
     }
 
-    std::pair<bool, BarterMarketItem> found = g_barterMarketItemMgr->FindAllItem(mode->drag.barterId);
+    std::pair<bool, BarterMarketItem> found = g_barterMarketItemMgr->FindPurchaseItem(mode->drag.barterId);
     if (found.first == false) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_EXCHANGED_FAILED)), 255, 0, 0, 0);
       mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
@@ -696,7 +696,7 @@ int UIBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
 
     found.second.value = mode->drag.quantity;
-    g_barterMarketItemMgr->RemoveItem(found.second);
+    g_barterMarketItemMgr->RemovePurchaseItem(found.second);
     if (UIWindow* window = g_windowMgr.LookupWindow(WID_BARTERITEMPURCHASEWND)) {
       window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     }
@@ -754,7 +754,7 @@ int UIBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 // FUNCTION: fn_10553
 void UIBartermarketWnd::OnCreate(int width, int height) {
   this->resizer = new UIResizer();
-  this->resizer->SetSize(16, 16);
+  this->resizer->CreateWithSize(16, 16);
   this->resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -782,13 +782,13 @@ void UIBarterItemPurchaseWnd::Paint() {
   const int leftHeight = this->geometry.height - 38;
   const int leftTiles = leftHeight / 8 + (leftHeight % 8 != 0);
   for (int tile = 0; tile < leftTiles; ++tile) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
     this->DrawBitmap(0, tile * 8 + 17, bitmap, false);
   }
   const int rightHeight = this->geometry.height - 38;
   const int rightTiles = rightHeight / 8 + (rightHeight % 8 != 0);
   for (int tile = 0; tile < rightTiles; ++tile) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
     this->DrawBitmap(this->geometry.width - bitmap->image.width, tile * 8 + 17, bitmap, false);
   }
 
@@ -813,7 +813,7 @@ void UIBarterItemPurchaseWnd::Paint() {
 
   int visible = 0;
   int index = 0;
-  std::list<BarterMarketItem>* items = g_barterMarketItemMgr->GetAllItems();
+  std::list<BarterMarketItem>* items = g_barterMarketItemMgr->GetPurchaseItems();
   for (std::list<BarterMarketItem>::iterator it = items->begin(); it != items->end(); ++it, ++index) {
     if (index < this->scroll * this->columns) {
       continue;
@@ -864,12 +864,12 @@ void UIBartermarketWnd::Paint() {
 
   int tiles = (this->geometry.height - this->bottomPadding - 17) / 8 + ((this->geometry.height - this->bottomPadding - 17) % 8 != 0);
   for (int tile = 0; tile < tiles; ++tile) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
     this->DrawBitmap(0, tile * 8 + 17, bitmap, false);
   }
   tiles = (this->geometry.height - this->bottomPadding - 17) / 8 + ((this->geometry.height - this->bottomPadding - 17) % 8 != 0);
   for (int tile = 0; tile < tiles; ++tile) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
     this->DrawBitmap(this->geometry.width - bitmap->image.width, tile * 8 + 17, bitmap, false);
   }
 

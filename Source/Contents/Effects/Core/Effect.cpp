@@ -85,7 +85,7 @@ bool CEffect::IsVisible() {
     }
   }
 
-  return actor->EffectVisible();
+  return actor->IsVisible();
 }
 
 // OFFSET: 0x00B4E150
@@ -107,7 +107,7 @@ void CEffect::SetEventFrame(int kind, int frame) {
 
 // OFFSET: 0x00B4E290
 // FUNCTION: fn_18989
-void CEffect::UpdateVisibility() {
+void CEffect::RenderIfVisible() {
   if ((g_serviceOptions.Get(TT_EFFECT_ON_OFF) || this->forceRender) && this->IsVisible() && !this->outsideRange) {
     this->Render();
   }
@@ -243,6 +243,6 @@ void CEffectMgr::ClearRetired() {
 // FUNCTION: fn_18795
 void ReadEffectScriptV1(std::string name) {
   g_session.m_hotkeyScript->Call("ReadEmitterInfoz_ver_1_0", "s", EmitterInfoKey(name).c_str());
-  g_session.m_hotkeyScript->Call("ReadEffectInfoz", "s", EffectFunctionName(name).c_str());
+  g_session.m_hotkeyScript->Call("ReadEffectInfoz", "s", EffectInfoKey(name).c_str());
 }
 

@@ -16,12 +16,12 @@ struct CTagMgr {
   int DecodeNavigationNumber(std::string value);
   bool ParseNavigationLink(std::string value, std::string& name, int& x, int& y);
   const std::string ExtractNavigationLink(std::string value);
-  std::pair<bool, std::string> RemoveLineBreakTag(std::string value);
+  std::pair<bool, std::string> RemoveNoReplyTag(std::string value);
   void SplitMessageArguments(const char* text, std::vector<std::string>& arguments);
   std::string FormatMessageArguments(std::string value, int messageId);
   std::string FormatNavigationLink(std::string value, bool brackets);
   std::string DisplayNavigationLink(std::string value);
-  int ItemLinkMessageId(const std::string& text);
+  int GetLinkedItemId(const std::string& text);
 
   /* 0000 */ bool m_ready;
 };

@@ -131,12 +131,12 @@ void UISecondCostumeWnd::LoadLists() {
     this->m_entries[3].push_back(SecondCostumeEntry(name, value));
   }
 
-  this->SelectSavedEntries();
+  this->SelectCurrentLook();
 }
 
 // OFFSET: 0x0094A2D0
 // FUNCTION: fn_12886
-void UISecondCostumeWnd::SelectSavedEntries() {
+void UISecondCostumeWnd::SelectCurrentLook() {
   this->m_selected[0] = this->FindEntryIndex(0, g_session.m_headPalette);
   this->m_selected[1] = this->FindEntryIndex(1, g_session.m_head);
   this->m_selected[2] = this->FindEntryIndex(2, g_session.m_bodyStyle);
@@ -150,7 +150,7 @@ void UISecondCostumeWnd::OnCreate(int width, int height) {
   this->AddCloseButton("Close", 0);
 
   this->m_list = new UIListBoxNavi();
-  this->m_list->SetSize(width - 212, 160);
+  this->m_list->CreateWithSize(width - 212, 160);
   this->m_list->backgroundRed = 210;
   this->m_list->backgroundGreen = 210;
   this->m_list->backgroundBlue = 210;
@@ -161,7 +161,7 @@ void UISecondCostumeWnd::OnCreate(int width, int height) {
 
   this->m_typeCombo = new UIComboBoxDefWnd();
   this->m_typeCombo->dropdownHeight = 67;
-  this->m_typeCombo->SetSize(width - 212, 18);
+  this->m_typeCombo->CreateWithSize(width - 212, 18);
   this->m_typeCombo->Move(4, 20);
   this->m_typeCombo->SetBorderColor(100, 100, 100);
   this->m_typeCombo->SetColor(232, 232, 232);
@@ -176,7 +176,7 @@ void UISecondCostumeWnd::OnCreate(int width, int height) {
   previous->SetBitmap("유저인터페이스\\scroll1left.bmp", BUTTON_STATE_NORMAL, 0);
   previous->SetBitmap("유저인터페이스\\scroll1left.bmp", BUTTON_STATE_HOVER, 0);
   previous->SetBitmap("유저인터페이스\\scroll1left.bmp", BUTTON_STATE_PRESSED, 0);
-  previous->SetSize(previous->BitmapWidth(), previous->BitmapHeight());
+  previous->CreateWithSize(previous->BitmapWidth(), previous->BitmapHeight());
   previous->Move(width - 202, 110);
   previous->SetId(ID_LEFT);
   this->AddChild(previous);
@@ -185,7 +185,7 @@ void UISecondCostumeWnd::OnCreate(int width, int height) {
   next->SetBitmap("유저인터페이스\\scroll1right.bmp", BUTTON_STATE_NORMAL, 0);
   next->SetBitmap("유저인터페이스\\scroll1right.bmp", BUTTON_STATE_HOVER, 0);
   next->SetBitmap("유저인터페이스\\scroll1right.bmp", BUTTON_STATE_PRESSED, 0);
-  next->SetSize(next->BitmapWidth(), next->BitmapHeight());
+  next->CreateWithSize(next->BitmapWidth(), next->BitmapHeight());
   next->Move(width - 19, 110);
   next->SetId(ID_RIGHT);
   this->AddChild(next);
@@ -197,7 +197,7 @@ void UISecondCostumeWnd::Paint() {
   int titleHeight = this->DrawTitleBar(true, "Dress Room", 0);
   this->DrawPanelBackground(17, 0, "");
   int x = this->geometry.width - 204;
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\dressroomback.bmp")));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\dressroomback.bmp")));
   if (bitmap != nullptr) {
     this->DrawBitmap(x, titleHeight + 3, bitmap, false);
   }

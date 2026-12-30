@@ -22,7 +22,7 @@ public:
   bool CanAutoGenerateMipmaps(D3DFORMAT format) const;
   HRESULT Close();
   void UpdateMipmapFiltering();
-  void RestoreDisplayMode();
+  void EvictManagedTextures();
   HRESULT Present(unsigned char unused);
   HRESULT ClipFullscreenCursor();
   void ConfineFullscreenCursor();

@@ -31,7 +31,7 @@ public:
   const char* GetAccessToken();
   void FetchUser();
   void WaitForCallback();
-  void FetchCategoryProducts();
+  void FetchLimitedSaleProducts();
   void FetchAllProducts();
   void FetchStoveTermsAgreement();
   void RunCallback();

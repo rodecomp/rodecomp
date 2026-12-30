@@ -27,7 +27,7 @@ int AddSkill(lua_State* state) {
     skill.id = static_cast<int>(id);
     skill.apCost = 0;
     skill.canPlanLevel = static_cast<int>(last);
-    g_session.m_skillBundle.AddGrouped(static_cast<int>(group), skill);
+    g_session.m_skillBundle.AddTreeSkill(static_cast<int>(group), skill);
   }
 
   return 1;

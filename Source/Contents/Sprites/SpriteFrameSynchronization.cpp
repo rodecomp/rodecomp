@@ -15,7 +15,7 @@ const ActionFrame* CSession::GetSyncedFrame(CActRes* baseAct, CActRes* act, unsi
   }
 
   int ratio = count / baseCount;
-  int speed = static_cast<int>(act->Speed(action));
+  int speed = static_cast<int>(act->FrameDelay(action));
   float elapsed = (timeGetTime() - startTime) / 24.0;
   if (speed == 0) {
     speed = 4;

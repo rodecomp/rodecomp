@@ -615,9 +615,9 @@ namespace myGPack {
 
   // OFFSET: 0x005F5350
   // FUNCTION: fn_51435
-  void CGPakUpdate::CollectAuxiliary(std::vector<std::uint8_t>& output) {
+  void CGPakUpdate::SelectKeyBlock(std::vector<std::uint8_t>& output) {
     for (auto source = this->m_sources.begin(); source != this->m_sources.end(); ++source) {
-      (*source)->ReadAuxiliary(output);
+      (*source)->ReadArchiveKeyBlock(output);
       if (output.size() != 0) {
         break;
       }
@@ -681,7 +681,7 @@ namespace myGPack {
     }
 
     std::vector<std::uint8_t> auxiliary;
-    this->CollectAuxiliary(auxiliary);
+    this->SelectKeyBlock(auxiliary);
 
     const std::uint32_t auxiliarySize = auxiliary.size();
     PakTableHeader header;
@@ -713,7 +713,7 @@ namespace myGPack {
       return false;
     }
 
-    this->ReadAuxiliary(this->m_auxiliary);
+    this->ReadArchiveKeyBlock(this->m_auxiliary);
     return true;
   }
 
@@ -794,7 +794,7 @@ namespace myGPack {
     }
 
     std::vector<std::uint8_t> auxiliary;
-    this->CollectAuxiliary(auxiliary);
+    this->SelectKeyBlock(auxiliary);
 
     const std::uint32_t auxiliarySize = auxiliary.size();
     PakTableHeader header;

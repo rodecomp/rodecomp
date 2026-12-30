@@ -15,10 +15,10 @@ const char* GetMessageName(int id);
 int FindMessageId(const char* name);
 int FindMessageId(const std::string& name);
 int FindMessageName(const char* name);
-char* DecodeMessageRot(char* str);
+char* DecodeMirroredText(char* str);
 void ClearMessageTable();
 void ImportMessageTable();
-bool IsObfuscatedMessage(int id);
+bool IsSecondGameMasterSpriteAccount(int id);
 const char* GetMessageString(int id);
 
 #endif

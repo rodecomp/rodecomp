@@ -71,7 +71,7 @@ public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_SS_HITOUAKUMU : public CSkillAction {
@@ -88,7 +88,7 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_SS_FOUR_CHARM : public CSkillAction {
@@ -267,7 +267,7 @@ void CSkillAction_SS_KAGEAKUMU::OnSkillCast(int level, CGameActor* source) {
 
 // OFFSET: 0x00795F60
 // FUNCTION: fn_08803
-void CSkillAction_SS_KAGEAKUMU::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_SS_KAGEAKUMU::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("kageakumu"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -355,7 +355,7 @@ void CSkillAction_SS_ANKOKURYUUAKUMU::OnSkillEffect(int level, CGameActor* sourc
 
 // OFFSET: 0x00796690
 // FUNCTION: fn_08812
-void CSkillAction_SS_ANKOKURYUUAKUMU::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_SS_ANKOKURYUUAKUMU::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ankokuryuuakumu_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -416,14 +416,14 @@ class CEfstAction_NIGHTMARE : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_SHADOW_CLOCK : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillObjectAction_SS_SBUNSHIN : public CSkillObjectAction {
@@ -497,7 +497,7 @@ public:
 
 class CSkillAction_SS_FUUMASHOUAKU_HIT : public CSkillAction {
 public:
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_SS_KUNAIWAIKYOKU : public CSkillAction {
@@ -735,7 +735,7 @@ void CEfstAction_NIGHTMARE::OnEfstEnd(int efstId, int argument2, int argument3, 
 
 // OFFSET: 0x00792790
 // FUNCTION: fn_08740
-void CEfstAction_NIGHTMARE::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_NIGHTMARE::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -751,7 +751,7 @@ void CEfstAction_SHADOW_CLOCK::OnEfstBegin(int efstId, int value, int argument3,
 // FUNCTION: fn_08742
 void CEfstAction_SHADOW_CLOCK::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    while (static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_GRAYBODY)) {
+    while (static_cast<CAbleToMakeEffect*>(actor)->HasEffect(EF_GRAYBODY)) {
       actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GRAYBODY, 0, 0, 0, 0, 0);
     }
   }
@@ -759,7 +759,7 @@ void CEfstAction_SHADOW_CLOCK::OnEfstEnd(int efstId, int argument2, int argument
 
 // OFFSET: 0x00792990
 // FUNCTION: fn_08743
-void CEfstAction_SHADOW_CLOCK::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_SHADOW_CLOCK::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(EF_GRAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   }
@@ -982,7 +982,7 @@ void CSkillAction_SS_FUUMAKOUCHIKU::OnGroundSkillEffect(vector3d position, int a
 
 // OFFSET: 0x00794350
 // FUNCTION: fn_08769
-void CSkillAction_SS_FUUMASHOUAKU_HIT::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_SS_FUUMASHOUAKU_HIT::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (targetSkill) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("fuumakouchiku_blasting"), targetSkill->placement.position, 0, -1, 0, 0);

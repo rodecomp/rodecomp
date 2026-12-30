@@ -21,12 +21,12 @@ public:
   // OFFSET: 0x00ACD260
   // FUNCTION: fn_17758
   ~CLanguageTC() override = default;
-  const char* DisplayText() const override;
-  int DisplayLength() const override;
+  const char* KeyStrokeText() const override;
+  int KeyStrokeLength() const override;
   void ProcessKey(unsigned char virtualKey) override;
   void RefreshComposition() override;
   void EndComposition() override;
-  void ResetCandidate() override;
+  void KeepLastKeyStroke() override;
 
   int GetKeyStrokeSize() const;
 };

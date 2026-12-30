@@ -31,7 +31,7 @@ namespace {
 
 // OFFSET: 0x0074A680
 // FUNCTION: fn_07866
-bool CBitmapRes::CreateAuxiliary(int mode) {
+bool CBitmapRes::CreateTintedCopy(int mode) {
   if (!this->image.pixels || this->image.auxiliary) {
     return false;
   }
@@ -82,7 +82,7 @@ std::uint32_t CBitmapRes::Pixel(int x, int y) const {
 
 // OFFSET: 0x0074C540
 // FUNCTION: fn_07874
-void CBitmapRes::ClearAuxiliary() {
+void CBitmapRes::ClearTintedCopy() {
   if (this->image.auxiliary) {
     delete[] this->image.auxiliary;
     this->image.auxiliary = nullptr;

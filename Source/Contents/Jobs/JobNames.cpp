@@ -4,7 +4,7 @@
 
 // OFFSET: 0x00E2FE80
 // FUNCTION: fn_24165
-unsigned CSession::BaseJob(unsigned job) const {
+unsigned CSession::GetUnmountedJob(unsigned job) const {
   switch (static_cast<JobId>(job)) {
   case JT_FROG_NINJA:
     return JT_NINJA;
@@ -339,7 +339,7 @@ const char* CSession::GetJobName(unsigned job, int sex) {
     return this->m_jobNameTable[job];
   }
 
-  const int base = this->BaseJob(job);
+  const int base = this->GetUnmountedJob(job);
 
   if (sex == -1) {
     sex = this->GetCurrentSex();
@@ -457,8 +457,8 @@ void CSession::InitJobNameTable() {
   this->m_sexLabels.resize(2, "F");
   this->m_sexLabels[0] = "F";
   this->m_sexLabels[1] = "M";
-  this->extendedSkillLevels.resize(20, 0);
-  this->m_skillBundle.skillValues.resize(7999, 0);
+  this->guildSkillUseLevels.resize(20, 0);
+  this->m_skillBundle.useLevels.resize(7999, 0);
   this->m_mercSkillLevels.resize(258, 0);
   this->m_homunSkillLevels.resize(61, 0);
 }

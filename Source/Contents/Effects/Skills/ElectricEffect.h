@@ -16,11 +16,11 @@ public:
   bool IsAlive() override;
 
   void AddBolt(int tilt);
-  void SetHeadingFromVector(float x, float z, short* heading);
-  void UpdateParticle(CParticle* particle);
+  void GetHeadingFromVector(float x, float z, short* heading);
+  void UpdateBoltVertices(CParticle* particle);
   void UpdateParticleState(CParticle* particle);
   void RenderParticle(CParticle* particle);
-  void UpdateTick();
+  void SpawnBolts();
 
   /* 00CC */ short angle;
   /* 00CE */ unsigned char padding_00CE[2];

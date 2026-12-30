@@ -83,7 +83,7 @@ void UINpcSprWnd::SetSprite(int width, int height, std::string name) {
     }
   }
 
-  this->SetSize(width, height);
+  this->CreateWithSize(width, height);
 }
 
 // OFFSET: 0x007F95D0
@@ -276,21 +276,21 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   UIStaticBitmap* bitmap = new UIStaticBitmap();
   bitmap->SetBitmap("유저인터페이스\\renew_questui\\img_poring.bmp");
-  bitmap->SetSize(bitmap->geometry.width, bitmap->geometry.height);
+  bitmap->CreateWithSize(bitmap->geometry.width, bitmap->geometry.height);
   bitmap->Move(9, 9);
   this->AddScrollChild(bitmap);
 
   UIStaticText* label = new UIStaticText();
   context.SetFont(0, 12, 1, 0);
   context.Measure(LookupMessage(MSI_RENEW_QUEST_DETAIL_DESCRIPTION), static_cast<int>(std::strlen(LookupMessage(MSI_RENEW_QUEST_DETAIL_DESCRIPTION))), &size);
-  label->SetSize(size.cx + 4, 12);
+  label->CreateWithSize(size.cx + 4, 12);
   const char* expText = LookupMessage(MSI_RENEW_QUEST_DETAIL_DESCRIPTION);
   label->SetText(expText, 0);
   label->Move(24, 9);
   this->AddScrollChild(label);
 
   UITagTextViewer* viewer = new UITagTextViewer();
-  viewer->SetSize(290, 200);
+  viewer->CreateWithSize(290, 200);
   viewer->Move(32, 30);
   viewer->m_font = {0x38302E, 12, false, false};
   this->AddScrollChild(viewer);
@@ -309,20 +309,20 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   bitmap = new UIStaticBitmap();
   bitmap->SetBitmap("유저인터페이스\\renew_questui\\img_line.bmp");
-  bitmap->SetSize(bitmap->geometry.width, bitmap->geometry.height);
+  bitmap->CreateWithSize(bitmap->geometry.width, bitmap->geometry.height);
   bitmap->Move(-1, y);
   this->AddScrollChild(bitmap);
   y += bitmap->geometry.height + 8;
 
   bitmap = new UIStaticBitmap();
   bitmap->SetBitmap("유저인터페이스\\renew_questui\\img_poring.bmp");
-  bitmap->SetSize(bitmap->geometry.width, bitmap->geometry.height);
+  bitmap->CreateWithSize(bitmap->geometry.width, bitmap->geometry.height);
   bitmap->Move(9, y);
   this->AddScrollChild(bitmap);
 
   label = new UIStaticText();
   context.Measure(LookupMessage(MSI_RENEW_QUEST_DETAIL_MONSTER), static_cast<int>(std::strlen(LookupMessage(MSI_RENEW_QUEST_DETAIL_MONSTER))), &size);
-  label->SetSize(size.cx + 4, 12);
+  label->CreateWithSize(size.cx + 4, 12);
   const char* jobExpText = LookupMessage(MSI_RENEW_QUEST_DETAIL_MONSTER);
   label->SetText(jobExpText, 0);
   label->Move(24, y);
@@ -331,7 +331,7 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   for (int index = 0; index < quest.m_huntCount; ++index) {
     UIStaticText* hunt = new UIStaticText();
-    hunt->SetSize(10, 14);
+    hunt->CreateWithSize(10, 14);
     hunt->Move(32, y);
     this->AddScrollChild(hunt);
     this->m_huntTexts.push_back(hunt);
@@ -341,7 +341,7 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   bitmap = new UIStaticBitmap();
   bitmap->SetBitmap("유저인터페이스\\renew_questui\\img_line.bmp");
-  bitmap->SetSize(bitmap->geometry.width, bitmap->geometry.height);
+  bitmap->CreateWithSize(bitmap->geometry.width, bitmap->geometry.height);
   bitmap->Move(-1, y);
   this->AddScrollChild(bitmap);
   y += bitmap->geometry.height + 8;
@@ -358,13 +358,13 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   bitmap = new UIStaticBitmap();
   bitmap->SetBitmap("유저인터페이스\\renew_questui\\img_poring.bmp");
-  bitmap->SetSize(bitmap->geometry.width, bitmap->geometry.height);
+  bitmap->CreateWithSize(bitmap->geometry.width, bitmap->geometry.height);
   bitmap->Move(9, y);
   this->AddScrollChild(bitmap);
 
   label = new UIStaticText();
   context.Measure(LookupMessage(MSI_RENEW_QUEST_DETAIL_REWARD), static_cast<int>(std::strlen(LookupMessage(MSI_RENEW_QUEST_DETAIL_REWARD))), &size);
-  label->SetSize(size.cx + 4, 12);
+  label->CreateWithSize(size.cx + 4, 12);
   const char* itemText = LookupMessage(MSI_RENEW_QUEST_DETAIL_REWARD);
   label->SetText(itemText, 0);
   label->Move(24, y);
@@ -373,7 +373,7 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   label = new UIStaticText();
   context.Measure(LookupMessage(MSI_RENEW_QUEST_DETAIL_EXP), static_cast<int>(std::strlen(LookupMessage(MSI_RENEW_QUEST_DETAIL_EXP))), &size);
-  label->SetSize(size.cx + 4, 12);
+  label->CreateWithSize(size.cx + 4, 12);
   const char* baseRewardText = LookupMessage(MSI_RENEW_QUEST_DETAIL_EXP);
   label->SetText(baseRewardText, 0);
   label->Move(32, y);
@@ -381,7 +381,7 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   label = new UIStaticText();
   context.Measure(quest.baseExpReward.c_str(), static_cast<int>(quest.baseExpReward.size()), &size);
-  label->SetSize(size.cx + 4, 12);
+  label->CreateWithSize(size.cx + 4, 12);
   label->SetText(quest.baseExpReward.c_str(), 0);
   label->SetColor(29, 85, 160);
   label->Move(109, y);
@@ -390,7 +390,7 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   label = new UIStaticText();
   context.Measure(LookupMessage(MSI_RENEW_QUEST_DETAIL_JEXP), static_cast<int>(std::strlen(LookupMessage(MSI_RENEW_QUEST_DETAIL_JEXP))), &size);
-  label->SetSize(size.cx + 4, 12);
+  label->CreateWithSize(size.cx + 4, 12);
   const char* jobRewardText = LookupMessage(MSI_RENEW_QUEST_DETAIL_JEXP);
   label->SetText(jobRewardText, 0);
   label->Move(32, y);
@@ -398,7 +398,7 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   label = new UIStaticText();
   context.Measure(quest.jobExpReward.c_str(), static_cast<int>(quest.jobExpReward.size()), &size);
-  label->SetSize(size.cx + 4, 12);
+  label->CreateWithSize(size.cx + 4, 12);
   label->SetText(quest.jobExpReward.c_str(), 0);
   label->SetColor(29, 85, 160);
   label->Move(109, y);
@@ -407,7 +407,7 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
 
   label = new UIStaticText();
   context.Measure(LookupMessage(MSI_RENEW_QUEST_DETAIL_ITEM), static_cast<int>(std::strlen(LookupMessage(MSI_RENEW_QUEST_DETAIL_ITEM))), &size);
-  label->SetSize(size.cx + 4, 12);
+  label->CreateWithSize(size.cx + 4, 12);
   const char* itemRewardText = LookupMessage(MSI_RENEW_QUEST_DETAIL_ITEM);
   label->SetText(itemRewardText, 0);
   label->Move(32, y);
@@ -416,7 +416,7 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
   for (unsigned int index = 0; index < quest.m_rewards.size(); ++index) {
     UIStaticBitmap* icon = new UIStaticBitmap();
     icon->SetBitmap("유저인터페이스\\renew_questui\\img_questIocn.bmp");
-    icon->SetSize(icon->geometry.width, icon->geometry.height);
+    icon->CreateWithSize(icon->geometry.width, icon->geometry.height);
     icon->Move(109, y);
     this->AddScrollChild(icon);
     const int rowHeight = icon->geometry.height;
@@ -426,13 +426,13 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
       const std::string path = FormatOwnedString("유저인터페이스\\item\\%s.bmp", description.identifiedResource ? description.identifiedResource : "사과");
       UIStaticBitmap* item = new UIStaticBitmap();
       item->SetBitmap(path.c_str());
-      item->SetSize(item->geometry.width, item->geometry.height);
+      item->CreateWithSize(item->geometry.width, item->geometry.height);
       item->Move(116, y + 7);
       this->AddScrollChild(item);
 
       UIStaticText* name = new UIStaticText();
       context.Measure(description.identifiedName, static_cast<int>(std::strlen(description.identifiedName)), &size);
-      name->SetSize(size.cx + 4, 12);
+      name->CreateWithSize(size.cx + 4, 12);
       name->SetText(description.identifiedName, 0);
       name->SetColor(0, 0, 0);
       name->Move(154, y + 5);
@@ -441,7 +441,7 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
       UIStaticText* count = new UIStaticText();
       const std::string countText = FormatOwnedString(LookupMessage(MSI_EA), quest.m_rewards[index].second);
       context.Measure(countText.c_str(), static_cast<int>(countText.size()), &size);
-      count->SetSize(size.cx + 4, 12);
+      count->CreateWithSize(size.cx + 4, 12);
       count->SetText(countText.c_str(), 0);
       count->SetColor(29, 85, 160);
       count->Move(154, y + 20);
@@ -546,13 +546,13 @@ void UIRecommededQuestScrollWnd::SetQuest(unsigned long questId) {
 
   UITagTextViewer* viewers[3];
   viewers[0] = new UITagTextViewer();
-  viewers[0]->SetSize(306, 121);
+  viewers[0]->CreateWithSize(306, 121);
   viewers[0]->Move(18, 12);
   SetViewerBackground(viewers[0], 0xFFFF00FF);
   this->AddScrollChild(viewers[0]);
 
   viewers[1] = new UITagTextViewer();
-  viewers[1]->SetSize(213, 60);
+  viewers[1]->CreateWithSize(213, 60);
   viewers[1]->Move(16, 157);
   SetViewerBackground(viewers[1], 0xFFFF00FF);
   viewers[1]->m_font = {0x2A2A2A, 12, true, false};
@@ -562,7 +562,7 @@ void UIRecommededQuestScrollWnd::SetQuest(unsigned long questId) {
   this->AddScrollChild(viewers[1]);
 
   viewers[2] = new UITagTextViewer();
-  viewers[2]->SetSize(199, 83);
+  viewers[2]->CreateWithSize(199, 83);
   viewers[2]->Move(18, 225);
   SetViewerBackground(viewers[2], 0xFFFF00FF);
   this->AddScrollChild(viewers[2]);
@@ -611,7 +611,7 @@ void UIRenewDetailQuestInfoWnd::Paint() {
       static_cast<int>(g_renewQuestMgr->GetRecommendedQuest(this->m_questId).m_title.size()), 0, 12, 0x55321D, 1
     );
     if (!this->m_imageName.empty()) {
-      this->DrawBitmap(3, 64, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_imageName.c_str()))), false);
+      this->DrawBitmap(3, 64, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_imageName.c_str()))), false);
     }
 
     CTexture* texture = g_texMgr.Load("유저인터페이스\\renew_questui\\bg_quest01.bmp", 0, false, true, false);
@@ -730,7 +730,7 @@ UIRenewQuestWnd::~UIRenewQuestWnd() {
 // FUNCTION: fn_09972
 void UIRenewQuestWnd::OnCreate(int, int) {
   this->m_tabs = new UITab();
-  this->m_tabs->SetSize(29, 404);
+  this->m_tabs->CreateWithSize(29, 404);
   this->m_tabs->tabCount = 4;
   this->m_tabs->Move(0, 17);
   this->m_tabs->style = -1;
@@ -749,7 +749,7 @@ void UIRenewQuestWnd::OnCreate(int, int) {
   this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_closeButton->SetSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
+  this->m_closeButton->CreateWithSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
   this->m_closeButton->Move(327, 442);
   this->m_closeButton->SetId(ID_CLOSE);
   this->AddChild(this->m_closeButton);
@@ -779,7 +779,7 @@ void UIRenewQuestWnd::OnCreate(int, int) {
 
     this->m_rows.icons[index] = new UIStaticBitmap();
     this->m_rows.icons[index]->SetBitmap("유저인터페이스\\renew_questui\\ico_nq.bmp");
-    this->m_rows.icons[index]->SetSize(this->m_rows.icons[index]->geometry.width, this->m_rows.icons[index]->geometry.height);
+    this->m_rows.icons[index]->CreateWithSize(this->m_rows.icons[index]->geometry.width, this->m_rows.icons[index]->geometry.height);
     this->m_rows.icons[index]->Move(46, index * 46 + 31);
     this->m_rows.icons[index]->Show(WINDOW_HIDDEN);
     this->AddChild(this->m_rows.icons[index]);
@@ -796,19 +796,19 @@ void UIRenewQuestScrollBar::Paint() {
     return;
   }
 
-  this->DrawBitmap(1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\renew_questui\\bt_scrollbar_arrow_upper.bmp"))), true);
+  this->DrawBitmap(1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\renew_questui\\bt_scrollbar_arrow_upper.bmp"))), true);
   this->DrawBitmap(
     1, this->geometry.height - this->arrowLength - 1,
-    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\renew_questui\\bt_scrollbar_arrow_down.bmp"))), true
+    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\renew_questui\\bt_scrollbar_arrow_down.bmp"))), true
   );
 
   const int top = this->ThumbOffset() + this->arrowLength;
-  this->DrawBitmap(0, top, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\renew_questui\\bt_scrollBar_up.bmp"))), true);
+  this->DrawBitmap(0, top, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\renew_questui\\bt_scrollBar_up.bmp"))), true);
   const int bottom = this->ThumbLength() - 4 + top;
   for (int y = top + 4; y < bottom; y += 4) {
-    this->DrawBitmap(0, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\renew_questui\\bt_scrollBar_up.bmp"))), true);
+    this->DrawBitmap(0, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\renew_questui\\bt_scrollBar_up.bmp"))), true);
   }
-  this->DrawBitmap(0, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\renew_questui\\bt_scrollBar_down.bmp"))), true);
+  this->DrawBitmap(0, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\renew_questui\\bt_scrollBar_down.bmp"))), true);
 }
 
 // OFFSET: 0x007FC9B0
@@ -841,7 +841,7 @@ void UIRenewQuestWnd::Paint() {
     int summaryY;
     if (row == static_cast<unsigned int>(this->m_selected)) {
       const char* background = this->m_pressed ? "유저인터페이스\\renew_questui\\bg_questList_press.bmp" : "유저인터페이스\\renew_questui\\bg_questList_check.bmp";
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(background)));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(background)));
       this->DrawBitmap(38, this->m_pressed + 24 + y, bitmap, true);
       this->m_rows.icons[index]->Move(46, this->m_pressed + 31 + y);
       this->DrawTextAt(80, this->m_pressed + 30 + y, quest->m_title.empty() ? "" : quest->m_title.c_str(), 0, 0, 12,
@@ -850,7 +850,7 @@ void UIRenewQuestWnd::Paint() {
       summary = quest->summary.empty() ? "" : quest->summary.c_str();
       summaryY = this->m_pressed + y;
     } else {
-      this->DrawBitmap(38, y + 24, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\renew_questui\\bg_questList.bmp"))), true);
+      this->DrawBitmap(38, y + 24, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\renew_questui\\bg_questList.bmp"))), true);
       this->m_rows.icons[index]->Move(46, y + 31);
       this->DrawTextAt(80, y + 30, quest->m_title.empty() ? "" : quest->m_title.c_str(), 0, 0, 12, 0x955322, 1, 0
       );

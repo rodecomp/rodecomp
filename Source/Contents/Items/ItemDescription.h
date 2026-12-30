@@ -41,7 +41,7 @@ ITEM_DESC& FindItemDescription(int id, std::map<int, ITEM_DESC>& values);
 ITEM_DESC& EnsureItemDescription(int id, std::map<int, ITEM_DESC>& values);
 ITEM_DESC& FindItemDescription(int id);
 ItemCardName& EnsureItemCardName(int id, std::map<int, ItemCardName>& values);
-std::vector<const char*>& EnsureItemDescriptionLines(int id, std::map<int, std::vector<const char*>>& values);
+std::vector<const char*>& EnsureItemTextLines(int id, std::map<int, std::vector<const char*>>& values);
 const std::vector<const char*>& FindMetalProcessItems(int id);
 bool IsBookItem(int id);
 

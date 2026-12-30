@@ -28,7 +28,7 @@ class CEfstAction_CALAMITYGALE : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
   EfstActionMessage GetEfstBeginMessage() override;
   EfstActionMessage GetEfstEndMessage() override;
 };
@@ -40,7 +40,7 @@ public:
   bool SuppressSupportSkillArrow() override;
   bool SuppressAttackSkillArrow() override;
   void OnSkillCast(int level, CGameActor* source) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
@@ -127,7 +127,7 @@ void CEfstAction_CALAMITYGALE::OnEfstEnd(int efstId, int argument2, int argument
 
 // OFFSET: 0x007A6350
 // FUNCTION: fn_09030
-void CEfstAction_CALAMITYGALE::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_CALAMITYGALE::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -183,7 +183,7 @@ void CSkillAction_WH_CRESCIVE_BOLT::OnSkillCast(int level, CGameActor* source) {
 
 // OFFSET: 0x007A65A0
 // FUNCTION: fn_45492
-void CSkillAction_WH_CRESCIVE_BOLT::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_WH_CRESCIVE_BOLT::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (source && target) {
     CEffectMgr* effects = g_effectMgr;
     if (

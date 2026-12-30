@@ -53,7 +53,7 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
     this->confirmButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->confirmButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->confirmButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->confirmButton->SetSize(this->confirmButton->BitmapWidth(), this->confirmButton->BitmapHeight());
+    this->confirmButton->CreateWithSize(this->confirmButton->BitmapWidth(), this->confirmButton->BitmapHeight());
     this->confirmButton->Move(this->geometry.width - 46, this->geometry.height - 24);
     this->confirmButton->SetId(ID_OK);
     this->AddChild(this->confirmButton);
@@ -63,7 +63,7 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
 
   for (int index = 0; index < g_session.characterCount; ++index) {
     this->m_checkBoxes[index] = new UICheckBox();
-    this->m_checkBoxes[index]->SetSize(10, 10);
+    this->m_checkBoxes[index]->CreateWithSize(10, 10);
     this->m_checkBoxes[index]->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", "");
     this->m_checkBoxes[index]->Move(-100, -100);
     this->AddChild(this->m_checkBoxes[index]);
@@ -108,7 +108,7 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
         static_cast<const std::string&>(g_session.GetAccessorySprName(info->job, g_session.GetCurrentSex(), head, info->accessory));
 
       if (info->bodyCostume <= 0) {
-        this->m_slots[slotIndex].bodyPalette = g_session.GetBodyStyle(info->job, info->bodyStyle, info->bodyCostume);
+        this->m_slots[slotIndex].bodyPalette = g_session.GetBodyPalette(info->job, info->bodyStyle, info->bodyCostume);
       } else {
         this->m_slots[slotIndex].bodyPalette = info->bodyStyle;
       }
@@ -162,7 +162,7 @@ int UISelCharForUServerWnd::SendMsg(
       packet.count = count;
       std::memcpy(packet.characterIds, characterIds, sizeof(packet.characterIds));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
-      g_windowMgr.Schedule(this);
+      g_windowMgr.RetireWindow(this);
       return 0;
     }
 
@@ -211,7 +211,7 @@ void UISelCharForUServerWnd::UpdateCharInfoBalloon(int x, int y, std::uint32_t c
   rgb[2] = static_cast<std::uint8_t>(color);
   if (!this->characterInfoBalloon) {
     this->characterInfoBalloon = new UICharInfoBalloonText();
-    this->characterInfoBalloon->SetSize(140, 200);
+    this->characterInfoBalloon->CreateWithSize(140, 200);
     g_windowMgr.AddRendered(this->characterInfoBalloon);
   }
 
@@ -284,7 +284,7 @@ void UISelCharForUServerWnd::UpdateCharInfoBalloon(int x, int y, std::uint32_t c
     return;
   }
 
-  g_windowMgr.Schedule(this->characterInfoBalloon);
+  g_windowMgr.RetireWindow(this->characterInfoBalloon);
   this->characterInfoBalloon = nullptr;
 }
 

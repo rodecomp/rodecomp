@@ -58,7 +58,7 @@ void CStoveMgr::FetchAllProducts() {
   allParam.SetPageSize(0x7FFFFFFF);
   IAP_FetchProducts(&allParam, OnStoveAllProductsFetched);
   this->WaitForCallback();
-  this->FetchCategoryProducts();
+  this->FetchLimitedSaleProducts();
 }
 
 // OFFSET: 0x0063F030
@@ -78,8 +78,8 @@ void CStoveMgr::RunCallback() {
 
 // OFFSET: 0x0063E910
 // FUNCTION: fn_45460
-void CStoveMgr::FetchCategoryProducts() {
-  g_session.ClearInventoryCategoryItems(9);
+void CStoveMgr::FetchLimitedSaleProducts() {
+  g_session.ClearCashShopList(9);
   Stove::PCSDK::IAP::StovePCFetchProductParam param;
   if (this->m_environment == 2) {
     param.SetCategoryId(g_stoveCategoryIdA);
@@ -300,7 +300,7 @@ void FetchProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackResu
       item.endTime = static_cast<__time32_t>(
         std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate())))
       );
-      g_session.AddInventoryCategoryItem(item, 9);
+      g_session.AddCashShopItem(item, 9);
     }
   } else {
     const char* caption = OBFUSCATE_KEY_TEXT("메시지", 0x8B3FEB5B8BD5C3C3ULL);
@@ -335,7 +335,7 @@ void CategoryProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackR
                                           unsigned int count) const {
   g_stoveWaitingCallback = false;
   if (callbackResult.GetResult().IsSuccessful()) {
-    g_session.ClearAllInventoryCategories();
+    g_session.ClearCashShopLists();
     for (unsigned int index = 0; index < count; ++index, ++products) {
       const Stove::PCSDK::IAP::StovePCProduct& product = *products;
       std::string categoryId = EncodeText(CP_ACP, std::wstring(product.GetCategoryId()));
@@ -421,13 +421,13 @@ void CategoryProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackR
         item.endTime = static_cast<__time32_t>(
           std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate())))
         );
-        g_session.AddInventoryCategoryItem(item, 9);
+        g_session.AddCashShopItem(item, 9);
       } else {
         if (product.GetPurchaseLimitCount() != 0 || 0 != product.GetSaleBeginDate() || 0 != product.GetSaleEndDate()) {
           continue;
         }
         item.bindOnEquip = static_cast<std::uint16_t>(list);
-        g_session.AddInventoryCategoryItem(item, list);
+        g_session.AddCashShopItem(item, list);
       }
     }
   } else {
@@ -505,9 +505,9 @@ void ConfirmPurchaseCallback::operator()(Stove::PCSDK::CallbackResult callbackRe
 
 // OFFSET: 0x0063DB80
 // FUNCTION: fn_04794
-void CSession::AddInventoryCategoryItem(const ITEM_INFO& item, int list) {
+void CSession::AddCashShopItem(const ITEM_INFO& item, int list) {
   if (static_cast<unsigned int>(list) <= 10) {
-    this->inventoryCategories[list].push_back(item);
+    this->cashShopItems[list].push_back(item);
   }
 }
 

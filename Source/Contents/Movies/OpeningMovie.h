@@ -7,7 +7,7 @@ class COpeningMovie {
 public:
   COpeningMovie();
   void WaitMicroseconds(int microseconds);
-  int HandleCommand(unsigned short command);
+  int HandleKey(unsigned short command);
   int Close();
   int Open();
   void Play(int skipSeen);

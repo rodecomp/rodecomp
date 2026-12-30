@@ -37,7 +37,7 @@ inline void UIClanInfoManageWnd::CreateTitle() {
   if (!this->m_title) {
     const char* title = LookupMessage(MSI_CLAN_INFOMANAGE);
     this->m_title = new UIStaticText();
-    this->m_title->SetSize(62, 15);
+    this->m_title->CreateWithSize(62, 15);
     this->m_title->SetTextFitted(title);
     this->m_title->Move(3, 22);
     this->AddChild(this->m_title);
@@ -74,7 +74,7 @@ void UIClanInfoManageWnd::Paint() {
   std::sprintf(text, "%s : ", LookupMessage(MSI_CLAN_NUM_MEMBER));
   this->DrawTextAt(8, 97, text, 0, 0, 12, 0, 0, 0);
   std::sprintf(text, "%s", "유저인터페이스\\basic_interface\\grp_online.bmp");
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
   this->DrawBitmap(128, 95, bitmap, true);
   std::sprintf(text, "   %d", g_clanInfo->m_connectedMembers);
   this->DrawTextAt(138, 97, text, 0, 0, 12, 0, 0, 0);
@@ -93,13 +93,13 @@ void UIClanInfoManageWnd::Paint() {
     char path[256];
     std::memset(path, 0, sizeof(path));
     std::sprintf(path, "유저인터페이스\\clan_system\\clan_illust%02d.bmp", g_clanInfo->m_clanId);
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
     if (!bitmap) {
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\illust\\펫_포포링.bmp")));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\illust\\펫_포포링.bmp")));
     }
     this->DrawBitmap(8, 145, bitmap, true);
   } else {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\illust\\펫_포포링.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\illust\\펫_포포링.bmp")));
     this->DrawBitmap(50, 145, bitmap, true);
   }
 
@@ -231,9 +231,9 @@ void UIClanInfoManageWnd::LoadEmblem() {
   if (g_clanInfo->m_hasClan == true) {
     char path[256] = {};
     std::sprintf(path, "유저인터페이스\\clan_system\\clan_emblem%02d.bmp", g_clanInfo->m_clanId);
-    this->m_emblem = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    this->m_emblem = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
     if (!this->m_emblem) {
-      this->m_emblem = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\clan_system\\clan_emblem01.bmp")));
+      this->m_emblem = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\clan_system\\clan_emblem01.bmp")));
     }
   }
 }

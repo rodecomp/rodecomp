@@ -267,7 +267,7 @@ const SpriteFrameCell& ActionFrame::Cell(unsigned index) const {
 
 // OFFSET: 0x00747090
 // FUNCTION: fn_07785
-float CActRes::Speed(unsigned index) const {
+float CActRes::FrameDelay(unsigned index) const {
   if (index < this->speeds.size()) {
     return this->speeds[index];
   }

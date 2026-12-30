@@ -37,7 +37,7 @@ public:
   int ApplyEffects(int id, CGameActor* actor, int aid);
   void AddItem(int id, float value);
   void AddEffect(int id, int effect);
-  float GetValue(int id);
+  float GetSizeFactor(int id);
   bool IsChampion(int id);
 
   /* 0004 */ bool m_isValid;

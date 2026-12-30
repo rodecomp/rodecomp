@@ -57,12 +57,12 @@ void CActorNameCardHolder::SetName(std::uint32_t id, std::string name) {
 
 // OFFSET: 0x005C0F00
 // FUNCTION: fn_03508
-void CActorNameCardHolder::SetValue3(std::uint32_t id, std::string value) {
+void CActorNameCardHolder::SetClanName(std::uint32_t id, std::string value) {
   this->cards[id].SetClanName(value);
 }
 
 // OFFSET: 0x005C0FA0
 // FUNCTION: fn_03509
-void CActorNameCardHolder::SetValue4(std::uint32_t id, std::string value) {
+void CActorNameCardHolder::SetTitle(std::uint32_t id, std::string value) {
   this->cards[id].SetTitle(value);
 }

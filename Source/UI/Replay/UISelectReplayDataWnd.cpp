@@ -68,7 +68,7 @@ bool UISelectReplayDataWnd::UpdateInfo() {
       std::sprintf(buffer, recordTimeFormat, year, month, day, hour, minute, second);
       this->m_texts[3]->SetTextFitted(buffer);
 
-      const std::uint32_t duration = Replay::Instance().Duration();
+      const std::uint32_t duration = Replay::Instance().PackedDuration();
       const int seconds = static_cast<char>(duration >> 24);
       const int minutes = static_cast<char>(duration >> 16);
       const int hours = duration & 0xFFFF;

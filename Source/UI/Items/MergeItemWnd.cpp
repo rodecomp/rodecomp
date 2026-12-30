@@ -110,7 +110,7 @@ void CMergeItemWnd::CreateControls() {
   this->m_mergeButton->SetBitmap("유저인터페이스\\btn_ok.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_mergeButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_mergeButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_mergeButton->SetSize(this->m_mergeButton->BitmapWidth(), this->m_mergeButton->BitmapHeight());
+  this->m_mergeButton->CreateWithSize(this->m_mergeButton->BitmapWidth(), this->m_mergeButton->BitmapHeight());
   this->m_mergeButton->SetId(ID_OK);
   this->AddChild(this->m_mergeButton);
 
@@ -118,14 +118,14 @@ void CMergeItemWnd::CreateControls() {
   this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_cancelButton->SetSize(this->m_cancelButton->BitmapWidth(), this->m_cancelButton->BitmapHeight());
+  this->m_cancelButton->CreateWithSize(this->m_cancelButton->BitmapWidth(), this->m_cancelButton->BitmapHeight());
   this->m_cancelButton->SetId(ID_CANCEL);
   this->AddChild(this->m_cancelButton);
 
   this->m_closeButton = this->AddCloseButton("", 240);
 
   this->m_resizer = new UIResizer();
-  this->m_resizer->SetSize(16, 16);
+  this->m_resizer->CreateWithSize(16, 16);
   this->m_resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->m_resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->m_resizer->SetColors(0xFFFF00FF, 0xFFFF00FF);
@@ -415,7 +415,7 @@ void CMergeItemWnd::SetItems(const std::int16_t* ids, int count) {
   this->m_itemCount = count;
   for (int index = 0; index < this->m_itemCount; ++index) {
     UICheckBox* box = new UICheckBox();
-    box->SetSize(120, 12);
+    box->CreateWithSize(120, 12);
     box->SetBitmaps("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp");
     box->m_message = ids[index];
     box->SetHidden(true);

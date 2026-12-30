@@ -23,7 +23,7 @@ class CGameSettingsMgr;
 
 const char* GetServiceOptionName(int id);
 int FindServiceOptionId(const char* name);
-bool IsServiceOption(int id);
+bool IsInvertedServiceOption(int id);
 std::pair<int, bool> FindServiceOption(const char* name);
 int SetOption(const char* name, bool value);
 

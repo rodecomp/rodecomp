@@ -94,14 +94,14 @@ ITEM_INFO UIRodexContentsWnd::GetItemAtPoint(int x, int y) {
 
 // OFFSET: 0x00802050
 // FUNCTION: fn_10018
-void UIRodexContentsWnd::DisableItemButton() {
+void UIRodexContentsWnd::HideItemButton() {
   this->m_itemButton->Enable(0);
   this->Invalidate();
 }
 
 // OFFSET: 0x00802070
 // FUNCTION: fn_10019
-void UIRodexContentsWnd::DisableZenyButton() {
+void UIRodexContentsWnd::HideZenyButton() {
   this->m_zenyButton->Enable(0);
   this->m_zeny = 0;
   this->Invalidate();
@@ -109,7 +109,7 @@ void UIRodexContentsWnd::DisableZenyButton() {
 
 // OFFSET: 0x008037C0
 // FUNCTION: fn_46600
-void UIRodexContentsWnd::CreateReportButton() {
+void UIRodexContentsWnd::CreateReturnButton() {
   UIBasicButton* report = new UIBasicButton();
   report->Configure(70, LookupMessage(MSI_RODEX_TAB_RETURN));
   report->Move(224, 29);
@@ -136,7 +136,7 @@ void UIRodexContentsWnd::OnCreate(int, int) {
                             mail->second.type);
 
       if ((mail->second.type & MAIL_TYPE_NPC) == 0 && mail->second.isKnownSender == 0) {
-        this->CreateReportButton();
+        this->CreateReturnButton();
       }
     }
     break;
@@ -176,14 +176,14 @@ void UIRodexContentsWnd::Paint() {
   this->ClearSurface(0xFF00FF);
 
   this->DrawBitmap(
-    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_rodex_read.bmp"))), false
+    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_rodex_read.bmp"))), false
   );
   this->DrawTitleBar(true, LookupMessage(MSI_RODEX_WND), 0);
   this->DrawTextAt(8, 29, this->m_title.c_str(), 0, 0, 12, 0x95330F, 1, 0);
   this->DrawTextAt(9, 52, this->m_sender.c_str(), 0, 0, 12, 0x313131, 0, 0);
 
   this->DrawBitmap(
-    19, 342, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))), true
+    19, 342, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))), true
   );
 
   if (this->m_zeny > 0) {
@@ -195,7 +195,7 @@ void UIRodexContentsWnd::Paint() {
 
   for (int x = 26; x < 196; x += 34) {
     this->DrawBitmap(
-      x, 319, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_off.bmp"))), true
+      x, 319, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_off.bmp"))), true
     );
   }
 
@@ -203,14 +203,14 @@ void UIRodexContentsWnd::Paint() {
   for (auto item = this->m_items.begin(); item != this->m_items.end(); ++item) {
     const int x = index * 34 + 30;
     this->DrawBitmap(
-      x - 4, 319, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true
+      x - 4, 319, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true
     );
     this->DrawItemAndQuantity(x, 309, *item, 0, 0);
     if (0 < item->grade) {
       this->DrawBitmap(
         x, 321,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item->grade).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item->grade).c_str()))
         ),
         true
       );
@@ -274,7 +274,7 @@ int UIRodexContentsWnd::SendMsg(
       break;
     case ID_BUTTON1:
       if (this->m_items.size() != 0) {
-        if (g_modeMgr.GetGameMode() && g_modeMgr.GetGameMode()->IsMenuWindowOpen() == 1) {
+        if (g_modeMgr.GetGameMode() && g_modeMgr.GetGameMode()->IsItemWorkWindowOpen() == 1) {
           break;
         }
         RodexMailAttachmentRequestPacket packet;
@@ -290,7 +290,7 @@ int UIRodexContentsWnd::SendMsg(
       break;
     case ID_BUTTON2:
       if (this->m_zeny > 0) {
-        if (g_modeMgr.GetGameMode() && g_modeMgr.GetGameMode()->IsMenuWindowOpen() == 1) {
+        if (g_modeMgr.GetGameMode() && g_modeMgr.GetGameMode()->IsItemWorkWindowOpen() == 1) {
           break;
         }
         RodexMailAttachmentRequestPacket packet;
@@ -370,7 +370,7 @@ int UIRodexContentsWnd::SendMsg(
   case UM_REFRESHITEM:
     this->m_items.clear();
     for (int i = 0; i < 5; ++i) {
-      ITEM_INFO item = g_session.GetSelectionItemAt(i);
+      ITEM_INFO item = g_session.GetMailAttachmentAt(i);
       if (item.quantity > 0) {
         this->m_items.push_back(item);
       }
@@ -400,7 +400,7 @@ void UIRodexContentsWnd::SetMailContents(
   this->m_sender = sender;
   std::string text = body;
 
-  std::pair<bool, std::string> lineBreak = GetNavigationLinkParser()->RemoveLineBreakTag(this->m_sender);
+  std::pair<bool, std::string> lineBreak = GetNavigationLinkParser()->RemoveNoReplyTag(this->m_sender);
   this->m_hasLineBreak = lineBreak.first;
   this->m_sender = lineBreak.second;
 
@@ -409,7 +409,7 @@ void UIRodexContentsWnd::SetMailContents(
   text = GetNavigationLinkParser()->ExpandMessages(text);
 
   this->m_contents = new UIRodexEditCtrl3();
-  this->m_contents->SetSize(267, 192);
+  this->m_contents->CreateWithSize(267, 192);
   this->m_contents->invalidatesParent = 1;
   this->m_contents->Move(15, 81);
   this->m_contents->maximum = 1000;
@@ -436,7 +436,7 @@ void UIRodexContentsWnd::SetMailContents(
     this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_out.bmp", BUTTON_STATE_NORMAL, 0);
     this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_over.bmp", BUTTON_STATE_HOVER, 0);
     this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_press.bmp", BUTTON_STATE_PRESSED, 0);
-    this->m_itemButton->SetSize(this->m_itemButton->BitmapWidth(), this->m_itemButton->BitmapHeight());
+    this->m_itemButton->CreateWithSize(this->m_itemButton->BitmapWidth(), this->m_itemButton->BitmapHeight());
     this->m_itemButton->Move(252, 312);
     this->m_itemButton->SetId(ID_BUTTON1);
     this->AddChild(this->m_itemButton);
@@ -448,7 +448,7 @@ void UIRodexContentsWnd::SetMailContents(
     this->m_zenyButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_out.bmp", BUTTON_STATE_NORMAL, 0);
     this->m_zenyButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_over.bmp", BUTTON_STATE_HOVER, 0);
     this->m_zenyButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_press.bmp", BUTTON_STATE_PRESSED, 0);
-    this->m_zenyButton->SetSize(this->m_zenyButton->BitmapWidth(), this->m_zenyButton->BitmapHeight());
+    this->m_zenyButton->CreateWithSize(this->m_zenyButton->BitmapWidth(), this->m_zenyButton->BitmapHeight());
     this->m_zenyButton->Move(252, 345);
     this->m_zenyButton->SetId(ID_BUTTON2);
     this->AddChild(this->m_zenyButton);
@@ -490,7 +490,7 @@ void UIRodexContentsWnd::SetZenyButtonDisabled(unsigned char disabled) {
 
 // OFFSET: 0x008054D0
 // FUNCTION: fn_10043
-bool UIRodexInboxWnd::RequestMailAction(int type, std::int64_t mailId) {
+bool UIRodexInboxWnd::RequestDeleteMail(int type, std::int64_t mailId) {
   RodexMailMap* mails = RodexMailsOfType(type);
   if (mails == nullptr) {
     return false;

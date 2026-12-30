@@ -29,7 +29,7 @@ CEZ2STREffect::~CEZ2STREffect() {
 
 // OFFSET: 0x00B51D60
 // FUNCTION: fn_19036
-float GetHatEffectOffsetX(int id, const char* name) {
+float GetStrEffectOffsetX(int id, const char* name) {
   float result = 0.0f;
   float offset = 0.0f;
 
@@ -100,7 +100,7 @@ float GetHatEffectOffsetX(int id, const char* name) {
 
 // OFFSET: 0x00B52060
 // FUNCTION: fn_19037
-int GetHatEffectOffsetY(int id, CGameActor* actor) {
+int GetStrEffectOffsetY(int id, CGameActor* actor) {
   bool ignored = false;
   if (id >= EF_HAT_EFFECT_BASE) {
     g_session.m_hotkeyScript->Call("IsIgnoredRidingState_Include_AttachedToHead", "d>b", id - EF_HAT_EFFECT_BASE, &ignored);
@@ -1599,16 +1599,16 @@ bool CEZ2STREffect::ApplyHeadOffset(CEZ2STRParticle* particle) {
       return false;
     }
 
-    float offsetX = GetHatEffectOffsetX(this->id, particle->m_name.c_str());
-    float offsetY = static_cast<float>(GetHatEffectOffsetY(this->id, actor));
+    float offsetX = GetStrEffectOffsetX(this->id, particle->m_name.c_str());
+    float offsetY = static_cast<float>(GetStrEffectOffsetY(this->id, actor));
     if (this->jobScaled == 1 && g_session.IsDoramJob(actor->GetEffectiveJob(-1)) == true) {
       offsetY -= 3.0f;
     }
 
-    float factor = g_session.GetSkillFactor(actor->GetEffectiveJob(-1));
+    float factor = g_session.GetBabyScale(actor->GetEffectiveJob(-1));
     if (static_cast<bool>((actor->render.flags >> 4) & 1) && this->fadePulse == 1) {
       float scale = 1.0f;
-      actor->ScaleByFadePulse(scale);
+      actor->ScaleByShrink(scale);
       factor = scale * factor;
     }
 
@@ -1674,7 +1674,7 @@ bool CEZ2STREffect::IsVisible() {
   }
 
   if (actor->isBoss > 0) {
-    return actor->EffectVisible();
+    return actor->IsVisible();
   }
 
   return true;
@@ -5412,7 +5412,7 @@ void CEZ2STREffect::InitParticle(CEZ2STRParticle* particle, int id) {
 
 // OFFSET: 0x00B663D0
 // FUNCTION: fn_46000
-void CEZ2STREffect::UpdateCameraAngle() {
+void CEZ2STREffect::CompensateCameraYaw() {
   if (this->particle) {
     double yaw = g_modeMgr.GetGameMode()->camera->camera.yaw;
     if (yaw != this->cameraAngle) {
@@ -5445,7 +5445,7 @@ void CEZ2STREffect::ProcessParticle(CEZ2STRParticle* particle) {
 // FUNCTION: fn_19044
 void CEZ2STREffect::OnProcess() {
   if (this->followCamera == 1 && this->particle) {
-    this->UpdateCameraAngle();
+    this->CompensateCameraYaw();
   }
 
   CEZ2STRParticle* target = this->particle;
@@ -5471,13 +5471,13 @@ void CEZ2STREffect::OnProcess() {
   }
 
   if (this->jobScaled == 1 && actor->GetMonsterTransformJob() <= 0) {
-    float factor = g_session.GetSkillFactor(actor->GetEffectiveJob(-1));
+    float factor = g_session.GetBabyScale(actor->GetEffectiveJob(-1));
     if (this->fadePulse == 1) {
-      actor->ScaleByFadePulse(factor);
+      actor->ScaleByShrink(factor);
     }
     CEZ2STRParticle* particle = this->particle;
     float extent[2];
-    const float* shift = actor->GetExtent(extent);
+    const float* shift = actor->GetHeadDisplacement(extent);
     const float scaled[2] = {factor * shift[0], factor * shift[1]};
     particle->m_shiftX = scaled[0];
     particle->m_shiftY = scaled[1];
@@ -5636,9 +5636,9 @@ void CEZ2STREffect::SetScale(float scale) {
 
 // OFFSET: 0x00B66650
 // FUNCTION: fn_19055
-void CEZ2STREffect::AdvanceFrame(float speed) {
+void CEZ2STREffect::AdvanceByFraction(float speed) {
   if (this->particle) {
-    this->particle->Advance(speed);
+    this->particle->AdvanceByFraction(speed);
   }
 }
 

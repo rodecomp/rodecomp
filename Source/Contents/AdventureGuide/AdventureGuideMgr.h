@@ -184,13 +184,13 @@ public:
   bool IsAvailable(int type, int id);
   void Init();
   bool Load();
-  void GetEpisodeList(std::list<AdventureGuideEpisode>& out);
+  void GetMonsterList(std::list<AdventureGuideEpisode>& out);
   void GetContentsList(std::list<std::pair<int, AdventureGuideContents>>& out, int type, int id);
-  void GetEntryList(std::list<std::pair<int, AdventureGuideEntry>>& out, int type, int id);
+  void GetGearList(std::list<std::pair<int, AdventureGuideEntry>>& out, int type, int id);
 
   // OFFSET: 0x006664B0
   // FUNCTION: fn_46609
-  std::pair<bool, std::string> SetIntroTitle(std::string_view title) {
+  std::pair<bool, std::string> SetIntroImage(std::string_view title) {
     introPage.title = title;
     return std::make_pair(true, "good");
   }
@@ -209,9 +209,9 @@ public:
   std::pair<bool, std::string>
   InsertDungeonContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second);
   std::pair<bool, std::string> InsertDungeonReward(int id, std::string_view text);
-  std::pair<bool, std::string> InsertEntrySubMenu(int type, int id, int minLevel, int maxLevel, std::string_view text);
+  std::pair<bool, std::string> InsertGearSubMenu(int type, int id, int minLevel, int maxLevel, std::string_view text);
   std::pair<bool, std::string>
-  InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text);
+  InsertGearContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text);
   std::pair<bool, std::string> InsertObtainGuide(int type, int id, std::string_view text);
   std::pair<bool, std::string> InsertMonsterContents(std::string_view name, int minLevel, int maxLevel);
   std::pair<bool, std::string> InsertMonsterReward(std::string_view name, std::string_view text);

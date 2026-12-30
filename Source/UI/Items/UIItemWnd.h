@@ -30,11 +30,11 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
   ITEM_INFO GetItemAt(int x, int y);
-  void ReleaseSelection(unsigned char keep);
+  void ClearNewItemMarks(unsigned char keep);
   void DrawNewItemMark(int x, int y);
-  void RefreshOptionBox();
+  void RefreshCompareBox();
   void RefreshSortButton();
-  void RefreshItems();
+  void RefreshPrivateTab();
   bool FilterItem(ITEM_INFO& item);
 
   /* 00F0 */ ItemWndInfo* saved;

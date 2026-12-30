@@ -32,9 +32,9 @@ public:
   void RefreshPlaceholder();
   void SetPlaceholder(const std::string& value, std::uint32_t color);
   void HandleKeyDown(int key, std::intptr_t lparam);
-  void ResetSelection();
+  void ClearHighlight();
   int TextAreaWidth() const;
-  void ResetDragState();
+  void ResetVerticalMove();
   void DrawCaret(int x, int y);
   void PaintText() override;
   int LeadingBytesFitting(const std::string& text, int width);
@@ -81,7 +81,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
   void Create(int width, int height, bool withScrollBar);
-  void ResetSelection();
+  void ClearHighlight();
   void SetCursor(std::size_t position);
   int Length();
   void SetAlignment(int value);
@@ -97,7 +97,7 @@ public:
   void SetText(const std::string& text);
   void SetFocus();
   void SetDisabled(bool value);
-  void SetTextAlignment(int value);
+  void SetInputFilter(int value);
   void SetOnSubmit(std::function<void()> handler);
 
   /* 0080 */ std::uint32_t backgroundColor;

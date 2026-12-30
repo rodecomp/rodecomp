@@ -272,7 +272,7 @@ void PartyBookingMgr::LoadMapList() {
     int blue;
   };
 
-  g_session.m_hotkeyScript->HasTable("map_list");
+  g_session.m_hotkeyScript->PushGlobalTable("map_list");
   std::string regionName;
 
   int region = 2;
@@ -287,7 +287,7 @@ void PartyBookingMgr::LoadMapList() {
     }
   }
 
-  g_session.m_hotkeyScript->HasTable("map_list");
+  g_session.m_hotkeyScript->PushGlobalTable("map_list");
   for (int current = 2; current < region; ++current) {
     MapInfo info = {};
     std::vector<SeekPartyMapEntry> maps;

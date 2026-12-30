@@ -33,7 +33,7 @@ void CSpecialPopupMgr::AddDescription(int id, std::string description) {
 
 // OFFSET: 0x007A7900
 // FUNCTION: fn_46429
-void CSpecialPopupMgr::SetMessage(int id, int messageId, unsigned int color) {
+void CSpecialPopupMgr::SetDisplayStyle(int id, int messageId, unsigned int color) {
   this->m_popups[id].m_messageId = messageId;
   this->m_popups[id].m_color = color;
 }
@@ -183,7 +183,7 @@ int CSpecialPopupMgr::LuaAddMsg(lua_State* state) {
 
   const int messageId = static_cast<int>(lua_tonumber(state, -2));
   const unsigned int color = static_cast<unsigned int>(lua_tonumber(state, -1));
-  g_specialPopupMgr->SetMessage(id, messageId, RGB(color >> 16, color >> 8, color));
+  g_specialPopupMgr->SetDisplayStyle(id, messageId, RGB(color >> 16, color >> 8, color));
   lua_pushboolean(state, 1);
   lua_pushstring(state, FormatPopupString("good").c_str());
   return 2;

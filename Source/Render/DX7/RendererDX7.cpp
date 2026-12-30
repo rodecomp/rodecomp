@@ -74,17 +74,17 @@ CRendererDX7::CRendererDX7() {
   if (this->lightmappedSecond.capacity() < initialQueueCapacity) {
     this->lightmappedSecond.reserve(initialQueueCapacity);
   }
-  if (this->topmostCustomBlendQueue.capacity() < initialQueueCapacity) {
-    this->topmostCustomBlendQueue.reserve(initialQueueCapacity);
+  if (this->floorCustomBlendQueue.capacity() < initialQueueCapacity) {
+    this->floorCustomBlendQueue.reserve(initialQueueCapacity);
   }
-  if (this->topmostAlphaQueue.capacity() < initialQueueCapacity) {
-    this->topmostAlphaQueue.reserve(initialQueueCapacity);
+  if (this->floorAlphaQueue.capacity() < initialQueueCapacity) {
+    this->floorAlphaQueue.reserve(initialQueueCapacity);
   }
   if (this->highAlphaRefQueue.capacity() < initialQueueCapacity) {
     this->highAlphaRefQueue.reserve(initialQueueCapacity);
   }
-  if (this->auxiliaryQueue.capacity() < initialQueueCapacity) {
-    this->auxiliaryQueue.reserve(initialQueueCapacity);
+  if (this->multiTextureQueue.capacity() < initialQueueCapacity) {
+    this->multiTextureQueue.reserve(initialQueueCapacity);
   }
   this->twoPass = 0;
   if (this->noDepthCustomBlendQueue.capacity() < initialQueueCapacity) {

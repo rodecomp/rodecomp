@@ -68,13 +68,13 @@ public:
   const char* GetName() const;
   const char* GetResName() const;
   int GetTagId() const;
-  int GetActiveType() const;
+  int GetActivationItemListId() const;
   void SetActive(std::uint8_t active);
   void SetName(const std::string& name);
   void SetId(std::int64_t id);
   void SetResName(const std::string& resName);
   void SetTagId(int tagId);
-  void SetActiveType(int activeType);
+  void SetActivationItemListId(int activeType);
 };
 
 #pragma pack(push, 1)
@@ -109,8 +109,8 @@ public:
   int FindLastReward(int count) const;
   int CountSlots() const;
   int CountActiveSlots() const;
-  int GetGradeValue() const;
-  bool IsRewardStep(int step) const;
+  int GetGradeItemListId() const;
+  bool IsNextRewardStep(int step) const;
 };
 
 // VTABLE: vt_00502
@@ -174,30 +174,30 @@ public:
   void InsertTag(int tagId, std::string name) { this->m_tags.push_back(new CTagData(tagId, name)); }
   // OFFSET: 0x00766690
   // FUNCTION: fn_46510
-  void InsertDecomItem(int itemId) { this->m_decomItems.push_back(itemId); }
+  void InsertDecomCount(int itemId) { this->m_decomItems.push_back(itemId); }
   void InsertItemDecom(int itemId, int firstType, int secondType);
   void InsertDecomType(int type, int itemId, int minCount, int maxCount, int percent);
   void InsertGradeType(int gradeId, int index, int value);
   void InsertGradeFailType(int gradeId, int index, int value);
   void InsertItemList(int listId, int itemId, int count);
   void InsertRuneDescription(int tagId, std::int64_t runeSetId, int index, std::string description);
-  void InsertRuneGrade(int tagId, std::int64_t runeSetId, int grade, int count);
+  void InsertRuneGradeItemList(int tagId, std::int64_t runeSetId, int grade, int count);
   void InsertRuneSlot(int tagId, std::int64_t runeSetId, int runeId);
   void SetRuneName(int tagId, int type, std::int64_t runeId, const std::string& name);
-  void SetRuneUpGrade(int tagId, std::int64_t runeSetId, int gradeType, int gradeFailType);
+  void SetRuneSetGradeTypes(int tagId, std::int64_t runeSetId, int gradeType, int gradeFailType);
   int GetTagCount() const;
   int GetOwnedDecomItemCount() const;
   CTagData* GetTag(int tagId);
   CTagData* GetTagByIndex(int index);
-  int GetDecomItem(unsigned int index) const;
+  int GetDecomCount(unsigned int index) const;
   int GetOwnedDecomItem(unsigned int index) const;
   RuneSetData* GetCurRuneSet() const;
   int GetCurSlotCount() const;
   int GetGradeFailValue(RuneSetData* runeSet);
   const std::pair<int, int>& GetItemListEntry(int listId, unsigned int index);
   int GetItemListCount(int listId);
-  RuneData* GetCurrentRune(int type, int index);
-  int GetGradeValue(RuneSetData* runeSet);
+  RuneData* GetSelectedTagRune(int type, int index);
+  int GetGradeChance(RuneSetData* runeSet);
   RuneData* FindRune(int tagId, int type, std::int64_t id, unsigned int* index);
   RuneSetData* GetRuneSet(int tagId, int runeSetId);
   RuneSetReward* GetRuneSetReward(int tagId, int runeSetId);

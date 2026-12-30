@@ -83,7 +83,7 @@ int(WSAAPI* g_connectionSend)(SOCKET, const char*, int, int);
 int(WSAAPI* g_connectionReceive)(SOCKET, char*, int, int);
 // OFFSET: 0x00C7C400
 // FUNCTION: fn_20387
-bool CRagConnection::CheckConnectionRuntime() {
+bool CRagConnection::AreSocketFunctionsIntact() {
   const char* names[] = {"connect", "closesocket", "send", "select"};
   HMODULE library = LoadLibraryA("ws2_32.dll");
   if (library) {
@@ -400,7 +400,7 @@ bool InitializeConnections() {
     g_connectionReceive = recv;
   }
 
-  GetRagConnection().CheckConnectionRuntime();
+  GetRagConnection().AreSocketFunctionsIntact();
   return true;
 }
 

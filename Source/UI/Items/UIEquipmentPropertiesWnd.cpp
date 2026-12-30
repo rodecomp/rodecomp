@@ -128,7 +128,7 @@ void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::s
 // FUNCTION: fn_15035
 void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->titleBar = new CUITitleBar();
-  this->titleBar->SetSize(300, 17);
+  this->titleBar->CreateWithSize(300, 17);
   this->titleBar->Move(0, 0);
   {
     CUITitleBar* titleBar = this->titleBar;
@@ -143,7 +143,7 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(100, 18);
+  title->CreateWithSize(100, 18);
   title->Move(18, 0);
   title->SetText(LookupMessage(MSI_EQUIPMENT_PROPERTIES));
   title->SetFitText(0);
@@ -162,9 +162,9 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   titleBar->AddChild(title);
 
   CUIImageButton* baseButton = new CUIImageButton();
-  baseButton->SetSize(11, 11);
+  baseButton->CreateWithSize(11, 11);
   baseButton->Move(3, 3);
-  baseButton->SetOnClick([this]() { this->OnClickButton1(); });
+  baseButton->SetOnClick([this]() { this->OnClickTitleIcon(); });
   baseButton->disabled = 0;
   baseButton->Invalidate();
   {
@@ -181,7 +181,7 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->titleBar->AddChild(baseButton);
 
   CUIImageButton* closeButton = new CUIImageButton();
-  closeButton->SetSize(11, 11);
+  closeButton->CreateWithSize(11, 11);
   closeButton->Move(286, 3);
   closeButton->SetOnClick([this]() { this->OnClickClose(); });
   closeButton->disabled = 0;
@@ -197,13 +197,13 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
     const std::string normal(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xED796785D1DF137FULL, char));
     closeButton->SetImages(normal, hover, pressed, inactive);
   }
-  this->titleBar->SetSecondButton(closeButton);
+  this->titleBar->SetCloseButton(closeButton);
 
   auto* listBox = new CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>();
   this->list = listBox;
   listBox->itemWidth = 265;
   listBox->rowHeight = 18;
-  listBox->SetSize(278, 270);
+  listBox->CreateWithSize(278, 270);
   this->list->Move(21, 17);
   this->list->SetOnSelect([this](EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* line, const std::string& text) { this->OnSelectLine(line, text); });
   this->list->SetBinder([this](EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* line, const std::string& text) { this->BindLine(line, text); });
@@ -213,7 +213,7 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
     list->itemX = 0;
     list->itemY = 0;
   }
-  this->list->scrollBar->SetSize(13, 270);
+  this->list->scrollBar->CreateWithSize(13, 270);
   this->list->scrollBar->Move(265, 0);
   this->list->scrollBar->step = 18;
   {
@@ -244,15 +244,15 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->AddChild(this->list);
 
   this->tabs = new CUITab();
-  this->tabs->SetSize(18, 265);
+  this->tabs->CreateWithSize(18, 265);
   this->tabs->Move(3, 18);
   this->tabs->SetOnChange([this](CUITabButton* button) { this->OnChangeTab(button); });
   this->AddChild(this->tabs);
 
   CUITabButton* allButton = new CUITabButton();
-  allButton->SetSize(18, 34);
+  allButton->CreateWithSize(18, 34);
   allButton->Move(0, 0);
-  allButton->SetOnClick([this]() { this->OnClickButton2(); });
+  allButton->SetOnClick([this]() { this->OnClickAllTab(); });
   allButton->disabled = 0;
   allButton->Invalidate();
   allButton->SetId(0);
@@ -278,9 +278,9 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->tabs->AddChild(allButton);
 
   CUITabButton* statButton = new CUITabButton();
-  statButton->SetSize(18, 34);
+  statButton->CreateWithSize(18, 34);
   statButton->Move(0, 33);
-  statButton->SetOnClick([this]() { this->OnClickButton3(); });
+  statButton->SetOnClick([this]() { this->OnClickStatTab(); });
   statButton->disabled = 0;
   statButton->Invalidate();
   statButton->SetId(1);
@@ -306,9 +306,9 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->tabs->AddChild(statButton);
 
   CUITabButton* abilityButton = new CUITabButton();
-  abilityButton->SetSize(18, 34);
+  abilityButton->CreateWithSize(18, 34);
   abilityButton->Move(0, 66);
-  abilityButton->SetOnClick([this]() { this->OnClickButton4(); });
+  abilityButton->SetOnClick([this]() { this->OnClickAbilityTab(); });
   abilityButton->disabled = 0;
   abilityButton->Invalidate();
   abilityButton->SetId(2);
@@ -334,9 +334,9 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->tabs->AddChild(abilityButton);
 
   CUITabButton* battleButton = new CUITabButton();
-  battleButton->SetSize(18, 34);
+  battleButton->CreateWithSize(18, 34);
   battleButton->Move(0, 99);
-  battleButton->SetOnClick([this]() { this->OnClickButton5(); });
+  battleButton->SetOnClick([this]() { this->OnClickBattleTab(); });
   battleButton->disabled = 0;
   battleButton->Invalidate();
   battleButton->SetId(3);
@@ -362,9 +362,9 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->tabs->AddChild(battleButton);
 
   CUITabButton* elementButton = new CUITabButton();
-  elementButton->SetSize(18, 34);
+  elementButton->CreateWithSize(18, 34);
   elementButton->Move(0, 132);
-  elementButton->SetOnClick([this]() { this->OnClickButton6(); });
+  elementButton->SetOnClick([this]() { this->OnClickElementTab(); });
   elementButton->disabled = 0;
   elementButton->Invalidate();
   elementButton->SetId(4);
@@ -390,9 +390,9 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->tabs->AddChild(elementButton);
 
   CUITabButton* raceButton = new CUITabButton();
-  raceButton->SetSize(18, 34);
+  raceButton->CreateWithSize(18, 34);
   raceButton->Move(0, 165);
-  raceButton->SetOnClick([this]() { this->OnClickButton7(); });
+  raceButton->SetOnClick([this]() { this->OnClickRaceTab(); });
   raceButton->disabled = 0;
   raceButton->Invalidate();
   raceButton->SetId(5);
@@ -418,9 +418,9 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->tabs->AddChild(raceButton);
 
   CUITabButton* skillButton = new CUITabButton();
-  skillButton->SetSize(18, 34);
+  skillButton->CreateWithSize(18, 34);
   skillButton->Move(0, 198);
-  skillButton->SetOnClick([this]() { this->OnClickButton8(); });
+  skillButton->SetOnClick([this]() { this->OnClickSkillTab(); });
   skillButton->disabled = 0;
   skillButton->Invalidate();
   skillButton->SetId(6);
@@ -446,9 +446,9 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->tabs->AddChild(skillButton);
 
   CUITabButton* specialButton = new CUITabButton();
-  specialButton->SetSize(18, 34);
+  specialButton->CreateWithSize(18, 34);
   specialButton->Move(0, 231);
-  specialButton->SetOnClick([this]() { this->OnClickButton9(); });
+  specialButton->SetOnClick([this]() { this->OnClickSpecialTab(); });
   specialButton->disabled = 0;
   specialButton->Invalidate();
   specialButton->SetId(7);
@@ -474,7 +474,7 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   this->tabs->AddChild(specialButton);
 
   this->resizer = new CUIResizer();
-  this->resizer->SetSize(13, 13);
+  this->resizer->CreateWithSize(13, 13);
   this->resizer->Move(286, 294);
   {
     CUIResizer* resizer = this->resizer;
@@ -506,7 +506,7 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_15036
 void EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::OnCreate(int width, int height) {
   this->labelText = new CUIStaticText();
-  this->labelText->SetSize(44, 12);
+  this->labelText->CreateWithSize(44, 12);
   this->labelText->Move(0, 4);
   this->labelText->SetText("");
   this->labelText->SetFitText(0);
@@ -521,7 +521,7 @@ void EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::OnCreate(int width,
   this->AddChild(this->labelText);
 
   this->valueText = new CUIStaticText();
-  this->valueText->SetSize(216, 12);
+  this->valueText->CreateWithSize(216, 12);
   this->valueText->Move(49, 4);
   this->valueText->SetText("");
   this->valueText->SetFitText(1);
@@ -538,42 +538,42 @@ void EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::OnCreate(int width,
 
 // OFFSET: 0x00A0EE90
 // FUNCTION: fn_15155
-void CUIEquipmentPropertiesWnd::OnClickButton1() {
+void CUIEquipmentPropertiesWnd::OnClickTitleIcon() {
 }
 
 // OFFSET: 0x00A0EEA0
 // FUNCTION: fn_15156
-void CUIEquipmentPropertiesWnd::OnClickButton3() {
+void CUIEquipmentPropertiesWnd::OnClickStatTab() {
 }
 
 // OFFSET: 0x00A0EEB0
 // FUNCTION: fn_15157
-void CUIEquipmentPropertiesWnd::OnClickButton4() {
+void CUIEquipmentPropertiesWnd::OnClickAbilityTab() {
 }
 
 // OFFSET: 0x00A0EEC0
 // FUNCTION: fn_15158
-void CUIEquipmentPropertiesWnd::OnClickButton5() {
+void CUIEquipmentPropertiesWnd::OnClickBattleTab() {
 }
 
 // OFFSET: 0x00A0EED0
 // FUNCTION: fn_15159
-void CUIEquipmentPropertiesWnd::OnClickButton6() {
+void CUIEquipmentPropertiesWnd::OnClickElementTab() {
 }
 
 // OFFSET: 0x00A0EEE0
 // FUNCTION: fn_15160
-void CUIEquipmentPropertiesWnd::OnClickButton7() {
+void CUIEquipmentPropertiesWnd::OnClickRaceTab() {
 }
 
 // OFFSET: 0x00A0EEF0
 // FUNCTION: fn_15161
-void CUIEquipmentPropertiesWnd::OnClickButton8() {
+void CUIEquipmentPropertiesWnd::OnClickSkillTab() {
 }
 
 // OFFSET: 0x00A0EF00
 // FUNCTION: fn_15162
-void CUIEquipmentPropertiesWnd::OnClickButton9() {
+void CUIEquipmentPropertiesWnd::OnClickSpecialTab() {
 }
 
 // OFFSET: 0x00A0EF10
@@ -617,7 +617,7 @@ void CUIEquipmentPropertiesWnd::BindLine(EquipmentPropertiesWnd::CUIItemEquipmen
 // FUNCTION: fn_15165
 void CUIEquipmentPropertiesWnd::Paint() {
   CUIFrameWnd::Paint();
-  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
   if (left) {
     const int bottom = this->list->geometry.height + 1;
     for (int y = 0; y < bottom; y += left->image.height) {
@@ -690,7 +690,7 @@ void CUIEquipmentPropertiesWnd::OnChangeTab(CUITabButton* button) {
 
 // OFFSET: 0x00A0F5A0
 // FUNCTION: fn_15174
-void CUIEquipmentPropertiesWnd::OnClickButton2() {
+void CUIEquipmentPropertiesWnd::OnClickAllTab() {
 }
 
 // OFFSET: 0x00A0EC70

@@ -5,7 +5,7 @@
 
 // OFFSET: 0x00AC0180
 // FUNCTION: fn_17562
-void C3dGround::SpatialCell(float x, float z, int& column, int& row) const {
+void C3dGround::WorldToCell(float x, float z, int& column, int& row) const {
   column = static_cast<int>(std::floor(x / this->cellSize)) + this->width / 2;
   row = static_cast<int>(std::floor(z / this->cellSize)) + this->height / 2;
 }
@@ -15,7 +15,7 @@ void C3dGround::SpatialCell(float x, float z, int& column, int& row) const {
 void C3dGround15::WorldColor(vector3d position, std::uint32_t* output) const {
   int column;
   int row;
-  this->SpatialCell(position.x, position.z, column, row);
+  this->WorldToCell(position.x, position.z, column, row);
 
   if (column < 0 || row < 0 || column >= this->width || row >= this->height) {
     constexpr std::uint32_t fullColorChannel = 255;

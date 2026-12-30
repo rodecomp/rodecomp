@@ -95,7 +95,7 @@ void CStormKickEffect::CreateStorms(int layer) {
 
     particle->InitParticleQuad(particle->vertices);
     this->storms.push_back(particle);
-    this->UpdateStorm(particle);
+    this->UpdateStormVertices(particle);
   }
 }
 
@@ -138,7 +138,7 @@ void CStormKickEffect::CreateClouds(int layer) {
 
 // OFFSET: 0x00B7B8D0
 // FUNCTION: fn_19220
-void CStormKickEffect::UpdateStorm(CParticle* particle) {
+void CStormKickEffect::UpdateStormVertices(CParticle* particle) {
   if (!particle) {
     return;
   }

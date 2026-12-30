@@ -332,8 +332,8 @@ std::vector<char> CGameMode::BuildLegacyActorEntryPacket(CGameActor* actor) {
 
     packet.insert(packet.end(), name.begin(), name.end());
   } else {
-    packet.resize(sizeof(ActorStateEntryNamedOldPacket), 0);
-    ActorStateEntryNamedOldPacket& entry = *reinterpret_cast<ActorStateEntryNamedOldPacket*>(packet.data());
+    packet.resize(sizeof(ActorStandEntryNamedOldPacket), 0);
+    ActorStandEntryNamedOldPacket& entry = *reinterpret_cast<ActorStandEntryNamedOldPacket*>(packet.data());
     FillLegacyActorEntry(entry, actor, ID_ZC_NOTIFY_STANDENTRY7, name);
     const int direction = (static_cast<int>(actor->render.angle) + 180) / 45 % 8;
     const int cellX = actor->destinationCellX;

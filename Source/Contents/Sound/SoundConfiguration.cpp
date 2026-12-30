@@ -112,13 +112,13 @@ GameSettingsUI::CUIOptionItem::CUIOptionItem()
 
 // OFFSET: 0x00A40240
 // FUNCTION: fn_15967
-bool CUIGameSettingsUI::IsTab4Selected() {
+bool CUIGameSettingsUI::IsEtcTabSelected() {
   const int id = this->m_tab->current ? this->m_tab->current->geometry.id : -1;
   return id == 4;
 }
 
 // OFFSET: 0x00A41E10
 // FUNCTION: fn_45466
-void CUIGameSettingsUI::SelectTab4() {
+void CUIGameSettingsUI::SelectEtcTab() {
   this->m_tab->Select(static_cast<CUITabButton*>(this->m_tab->FindChildById(4)));
 }

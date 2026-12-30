@@ -4,7 +4,7 @@
 #include <windows.h>
 
 namespace myGPack {
-  int DecryptPakData(const BYTE* secret, DWORD secretSize, const BYTE* input, BYTE* output, DWORD dataSize);
+  int DecryptRc4(const BYTE* secret, DWORD secretSize, const BYTE* input, BYTE* output, DWORD dataSize);
 }
 
 #endif

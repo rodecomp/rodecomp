@@ -131,8 +131,8 @@ std::string CUIResourceMgr::GetNamedAccessoryResourceName(int type, int sex, std
 // OFFSET: 0x00BAA2E0
 // FUNCTION: fn_19748
 std::string CUIResourceMgr::GetBodyPalName(int job, int sex, int palette, int costumeJob, int costume, int) {
-  const int style = g_session.GetBodyStyle(job, palette, costumeJob);
-  const bool secondJob = g_session.IsSecondJob(costumeJob);
+  const int style = g_session.GetBodyPalette(job, palette, costumeJob);
+  const bool secondJob = g_session.IsSecondBodyCostume(costumeJob);
   int spriteJob = g_session.GetSpriteJob(job, costumeJob, false);
   if (spriteJob > JOB_SPRITE_INDEX_OFFSET) {
     spriteJob -= JOB_SPRITE_INDEX_OFFSET;
@@ -186,7 +186,7 @@ std::string CUIResourceMgr::GetRaceBodyResourceName(int type, int raceJob, int j
   std::string jobName;
 
   sexName = SexNameOf(sex);
-  const bool secondJob = g_session.IsSecondJob(costumeJob);
+  const bool secondJob = g_session.IsSecondBodyCostume(costumeJob);
   const int spriteJob = g_session.GetSpriteJob(job, costumeJob, true);
   jobName = BodyJobNameOf(spriteJob);
 

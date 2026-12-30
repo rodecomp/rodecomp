@@ -50,7 +50,7 @@ bool UIVideoWnd::IsFrameWnd() {
 // FUNCTION: fn_17441
 void UIVideoWnd::OnCreate(int width, int height) {
   UISkipButton* button = new UISkipButton();
-  button->SetSize(127, 43);
+  button->CreateWithSize(127, 43);
   button->Move(width - button->geometry.width - 33, height - button->geometry.height - 110);
   button->SetId(ID_CLOSE_VIDEO);
   this->AddChild(button);

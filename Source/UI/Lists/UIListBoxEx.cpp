@@ -85,7 +85,7 @@ void UIListBoxEx::Resize(int width, int height) {
   this->verticalBar->Move((width - scrollbarInset), 0);
   this->horizontalBar->Resize((width - scrollbarInset), scrollbarThickness);
   this->horizontalBar->Move(0, (height - scrollbarInset));
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x00875BE0
@@ -94,7 +94,7 @@ void UIListBoxEx::AddLine(const char* text, std::uint32_t color) {
   this->lines.insert(std::pair<const int, ExtendedListLine>(static_cast<int>(this->lines.size()), std::make_pair(text, color)));
   const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   this->contentWidth = std::max(this->contentWidth, width);
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x0087A010
@@ -288,7 +288,7 @@ int UIListBoxEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
   }
 
   this->Invalidate();
-  this->Refresh();
+  this->UpdateScrollBar();
   return 0;
 }
 
@@ -342,7 +342,7 @@ void UIItemStoreComboBox::Paint() {
         std::sprintf(path, "유저인터페이스\\basic_interface\\combobox_pink%d.bmp", this->selected);
       }
 
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
       this->DrawBitmap(0, 0, bitmap, false);
     }
   }
@@ -365,13 +365,13 @@ void UIComboBoxEx::Paint() {
   g_skinInfo.PaletteChannels(2, 2, red, green, blue);
   this->FillRegion(1, 1, (this->geometry.width - 2), (this->geometry.height - 2), RGB(red, green, blue));
 
-  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
+  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
   this->DrawBitmap(0, 0, leftUp, false);
-  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
+  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
   this->DrawBitmap(0, (this->geometry.height - leftDown->image.height), leftDown, false);
-  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
+  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
   this->DrawBitmap((this->geometry.width - rightUp->image.width), 0, rightUp, false);
-  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
+  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
   this->DrawBitmap(
     (this->geometry.width - rightDown->image.width), (this->geometry.height - rightDown->image.height), rightDown, false
   );

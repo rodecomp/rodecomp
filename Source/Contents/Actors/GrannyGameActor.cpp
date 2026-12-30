@@ -132,7 +132,7 @@ void C3dGrannyGameActor::SetSprAct(int job, int value, int) {
 
 // OFFSET: 0x00CC5650
 // FUNCTION: fn_21176
-int C3dGrannyGameActor::GetAttackMotion() {
+int C3dGrannyGameActor::GetAttackHitFrame() {
   return 0;
 }
 
@@ -505,7 +505,7 @@ void C3dGrannyGameActor::Render(int argument) {
   this->UpdateAnimation();
 
   GrannyActorLight light;
-  light.direction = g_weatherEffect.GetWindDirection();
+  light.direction = g_weatherEffect.GetSunDirection();
   light.red = 200;
   light.green = 200;
   light.blue = 200;
@@ -517,7 +517,7 @@ void C3dGrannyGameActor::Render(int argument) {
   }
 
   if (this->actorType == GRANNY_ACTOR_GUILD_FLAG) {
-    this->RenderShadowed(argument);
+    this->RenderGuildFlag(argument);
   } else {
     this->RenderLit(argument, light);
   }
@@ -661,7 +661,7 @@ CTexture* C3dGrannyGameActor::UpdateEmblemTexture() {
   CEmblemRes* emblem = static_cast<CEmblemRes*>(ResourceMgr::Instance().Load(name));
   if (emblem != nullptr) {
     if (this->emblemTexture == nullptr) {
-      this->emblemTexture = g_texMgr.Upload(24, 24, emblem->gif.image.pixels, TextureFormat::A1R5G5B5, 0, false, false, false);
+      this->emblemTexture = g_texMgr.CreateFromPixels(24, 24, emblem->gif.image.pixels, TextureFormat::A1R5G5B5, 0, false, false, false);
     } else {
       this->emblemTexture->Upload(0, 0, 24, 24, emblem->gif.image.pixels, 0, 0);
     }
@@ -748,7 +748,7 @@ void C3dGrannyGameActor::RenderCached(const matrix& view) {
 
 // OFFSET: 0x00CC68F0
 // FUNCTION: fn_21185
-void C3dGrannyGameActor::RenderShadowed(int argument) {
+void C3dGrannyGameActor::RenderGuildFlag(int argument) {
   const matrix& view = *reinterpret_cast<const matrix*>(argument);
   CTexture* texture = nullptr;
   std::uint16_t* indices = nullptr;

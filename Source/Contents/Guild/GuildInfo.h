@@ -149,7 +149,7 @@ public:
   int GetAgitCount();
   void Init();
   void ResetGuildDetails();
-  bool HasRelatedGuild(int guildId);
+  bool IsAlliedGuild(int guildId);
   void UpdateMemberExpRatios();
   int DeleteMember(const char* name);
   void UpdateMemberStatus(int accountId, int online, int characterId, short sex, short head, short headPalette);

@@ -145,7 +145,7 @@ void CLanguage::CutSelection() {
 // FUNCTION: fn_17764
 void CLanguage::Paste() {
   if (
-    g_windowMgr.macroDetectorEditWnd == g_windowMgr.GetHoverWindow() || g_windowMgr.LookupWindow(WID_NEWMAKECHARWND) ||
+    g_windowMgr.macroDetectorEditWnd == g_windowMgr.GetFocusWindow() || g_windowMgr.LookupWindow(WID_NEWMAKECHARWND) ||
     g_windowMgr.LookupWindow(WID_CHANGENAMEWND)
   ) {
     return;

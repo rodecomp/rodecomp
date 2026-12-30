@@ -137,7 +137,7 @@ void
 CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::SetListSize(int width, int height, int itemWidth, int rowHeight) {
   this->itemWidth = itemWidth;
   this->rowHeight = rowHeight;
-  this->SetSize(width, height);
+  this->CreateWithSize(width, height);
 }
 
 // OFFSET: 0x00A71B50
@@ -156,7 +156,7 @@ namespace SkillDelayInfo {
 // FUNCTION: fn_45782
 CUITime* CUIDelayItem::AddTime() {
   CUITime* time = new CUITime();
-  time->SetSize(70, 21);
+  time->CreateWithSize(70, 21);
   this->AddChild(time);
   this->times.push_back(time);
   return time;
@@ -166,7 +166,7 @@ CUITime* CUIDelayItem::AddTime() {
 // FUNCTION: fn_16809
 void CUIDelayItem::OnCreate(int width, int height) {
   this->level = new CUIStaticText();
-  this->level->SetSize(44, 21);
+  this->level->CreateWithSize(44, 21);
   this->level->Move(0, 0);
   this->level->SetText("");
   this->level->SetFitText(0);
@@ -194,7 +194,7 @@ void CUIDelayItem::OnCreate(int width, int height) {
 // FUNCTION: fn_16811
 void CUITime::OnCreate(int width, int height) {
   this->text = new CUIStaticText();
-  this->text->SetSize(60, 21);
+  this->text->CreateWithSize(60, 21);
   this->text->Move(5, 0);
   this->text->SetText("");
   this->text->SetFitText(0);
@@ -261,7 +261,7 @@ CUISkillDelayInfo::~CUISkillDelayInfo() {
 
 // OFFSET: 0x00A77A70
 // FUNCTION: fn_16879
-void CUISkillDelayInfo::OnButtonClick() {
+void CUISkillDelayInfo::OnTitleIconClick() {
 }
 
 // OFFSET: 0x00A77B00
@@ -460,7 +460,7 @@ void CUISkillDelayInfo::OnInit() {
 // FUNCTION: fn_16810
 void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->titleBar = new CUITitleBar();
-  this->titleBar->SetSize(345, 17);
+  this->titleBar->CreateWithSize(345, 17);
   auto& titleBarRef = this->titleBar;
   titleBarRef->Move(0, 0);
   this->titleBar->SetImages(
@@ -471,7 +471,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(100, 17);
+  title->CreateWithSize(100, 17);
   title->Move(18, 0);
   title->SetText(OBFUSCATE_TEXT("캐스팅 정보", 0x01CB4F1DF9D3F931ULL));
   title->SetFitText(0);
@@ -487,9 +487,9 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   titleBar->AddChild(title);
 
   CUIImageButton* menuButton = new CUIImageButton();
-  menuButton->SetSize(11, 11);
+  menuButton->CreateWithSize(11, 11);
   menuButton->Move(3, 3);
-  menuButton->SetOnClick([this]() { this->OnButtonClick(); });
+  menuButton->SetOnClick([this]() { this->OnTitleIconClick(); });
   menuButton->disabled = 0;
   menuButton->Invalidate();
   menuButton->SetImages(
@@ -501,7 +501,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->titleBar->AddChild(menuButton);
 
   CUIImageButton* closeButton = new CUIImageButton();
-  closeButton->SetSize(11, 11);
+  closeButton->CreateWithSize(11, 11);
   closeButton->Move(331, 3);
   closeButton->SetOnClick([this]() { g_windowMgr.CloseWindow(WID_SKILLDELAYINFO); });
   closeButton->disabled = 0;
@@ -512,10 +512,10 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x79E915E9AF6F55DDULL),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xB7AFBD2FD9FD7501ULL)
   );
-  this->titleBar->SetSecondButton(closeButton);
+  this->titleBar->SetCloseButton(closeButton);
 
   this->skillNameText = new CUIStaticText();
-  this->skillNameText->SetSize(325, 25);
+  this->skillNameText->CreateWithSize(325, 25);
   this->skillNameText->Move(10, 27);
   this->skillNameText->SetText("");
   this->skillNameText->SetFitText(1);
@@ -530,7 +530,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
 
   auto& labels = this->labels;
   labels[0] = new CUIStaticText();
-  labels[0]->SetSize(140, 22);
+  labels[0]->CreateWithSize(140, 22);
   labels[0]->Move(54, 58);
   labels[0]->SetText(OBFUSCATE_TEXT("캐스팅", 0xB3E307A5F753D5E3ULL));
   labels[0]->SetFitText(0);
@@ -544,7 +544,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->AddChild(labels[0]);
 
   labels[1] = new CUIStaticText();
-  labels[1]->SetSize(140, 22);
+  labels[1]->CreateWithSize(140, 22);
   labels[1]->Move(194, 58);
   labels[1]->SetText(OBFUSCATE_TEXT("쿨타임", 0x3FA3AFA7035DE3FFULL));
   labels[1]->SetFitText(0);
@@ -558,7 +558,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->AddChild(labels[1]);
 
   labels[2] = new CUIStaticText();
-  labels[2]->SetSize(44, 22);
+  labels[2]->CreateWithSize(44, 22);
   labels[2]->Move(10, 82);
   labels[2]->SetText(OBFUSCATE_TEXT("레벨", 0x51BB39B763BBBD8DULL));
   labels[2]->SetFitText(1);
@@ -573,7 +573,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
 
   auto& columns = this->columns;
   columns[0] = new CUIStaticText();
-  columns[0]->SetSize(70, 22);
+  columns[0]->CreateWithSize(70, 22);
   columns[0]->Move(54, 82);
   columns[0]->SetText(OBFUSCATE_TEXT("고정", 0xDF8117FF49CFF551ULL));
   columns[0]->SetFitText(1);
@@ -587,7 +587,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->AddChild(columns[0]);
 
   columns[1] = new CUIStaticText();
-  columns[1]->SetSize(70, 22);
+  columns[1]->CreateWithSize(70, 22);
   columns[1]->Move(124, 82);
   columns[1]->SetText(OBFUSCATE_TEXT("변동", 0x7D5D0F110B6B8371ULL));
   columns[1]->SetFitText(1);
@@ -601,7 +601,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->AddChild(columns[1]);
 
   columns[2] = new CUIStaticText();
-  columns[2]->SetSize(70, 22);
+  columns[2]->CreateWithSize(70, 22);
   columns[2]->Move(194, 82);
   columns[2]->SetText(OBFUSCATE_TEXT("글로벌", 0x4191BB5531FD3999ULL));
   columns[2]->SetFitText(1);
@@ -615,7 +615,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->AddChild(columns[2]);
 
   columns[3] = new CUIStaticText();
-  columns[3]->SetSize(70, 22);
+  columns[3]->CreateWithSize(70, 22);
   columns[3]->Move(264, 82);
   columns[3]->SetText(OBFUSCATE_TEXT("스킬", 0x9569C9C7E70909AFULL));
   columns[3]->SetFitText(1);
@@ -639,7 +639,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   auto* delayList = this->delayList;
   delayList->itemX = 0;
   delayList->itemY = 0;
-  this->delayList->scrollBar->SetSize(13, 100);
+  this->delayList->scrollBar->CreateWithSize(13, 100);
   this->delayList->scrollBar->Move(422, 0);
   this->delayList->scrollBar->step = 10;
   this->delayList->SetScrollBarButtonImages(
@@ -656,9 +656,9 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->AddChild(this->delayList);
 
   this->description = new CUITextViewer();
-  this->description->SetSize(330, 35);
+  this->description->CreateWithSize(330, 35);
   this->description->Move(11, 334);
-  this->description->SetTextOffset(0, 0);
+  this->description->SetAlign(0, 0);
   this->description->SetFont(OBFUSCATE_TEXT("Gulim", 0x9B0F234DEFDF7593ULL));
   this->description->SetFontHeight(11);
   this->description->SetBold(false);

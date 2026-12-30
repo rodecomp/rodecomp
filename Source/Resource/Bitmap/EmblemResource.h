@@ -8,7 +8,7 @@ public:
   CEmblemRes();
   CEmblemRes(const char* extension, const char* prefix);
   void OnProcess() override;
-  bool IsTransient() override;
+  bool IsAnimated() override;
   CEmblemRes* Create() override;
   bool Load(const char* name) override;
   void Unload() override;

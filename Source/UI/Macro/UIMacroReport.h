@@ -34,7 +34,7 @@ public:
   void OnInit() override;
   void Initialize() override;
 
-  void OnButtonClick();
+  void OnTitleIconClick();
   void OnEditSubmit();
   void SendReport();
   void OnReportTypeSelect(CUIRadioButton* button);

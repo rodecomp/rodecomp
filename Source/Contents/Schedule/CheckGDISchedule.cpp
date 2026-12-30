@@ -41,7 +41,7 @@ bool CCheckGDISchedule::CheckTextOut() {
 // OFFSET: 0x00BA8150
 // FUNCTION: fn_50934
 bool CCheckGDISchedule::IsTampered() {
-  if (GetRagConnection().CheckConnectionRuntime()) {
+  if (GetRagConnection().AreSocketFunctionsIntact()) {
     if (this->CheckTextOut() && !IsDebuggerPresent()) {
       return false;
     }

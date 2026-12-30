@@ -11,7 +11,7 @@ public:
   virtual ~CRes();
   virtual bool LoadFromBuffer(int argument1, int argument2, int argument3);
   virtual void OnProcess();
-  virtual bool IsTransient();
+  virtual bool IsAnimated();
   virtual CRes* Create() = 0;
   virtual bool Load(const char* name) = 0;
   virtual void Unload();

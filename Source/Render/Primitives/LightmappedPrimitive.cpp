@@ -60,24 +60,24 @@ void LightmappedPrimitive::DrawLightmapped(IDirect3DDevice7* device) {
 
 // OFFSET: 0x00569490
 // FUNCTION: fn_02259
-void LightmappedCommand::DrawAuxiliary(IDirect3DDevice7* device) {
-  g_renderer->DrawAuxiliaryPrimitive(this);
+void LightmappedCommand::DrawMultiTexture(IDirect3DDevice7* device) {
+  g_renderer->DrawMultiTexturePrimitive(this);
 }
 
 // OFFSET: 0x005694E0
 // FUNCTION: fn_02261
-void LightmappedPrimitive::ApplyDepthAlpha() {
+void LightmappedPrimitive::ApplyFogFactor() {
   for (int index = 0; index < this->vertexCount; ++index) {
     const float reciprocalDepth = this->vertices[index].rhw;
-    this->vertices[index].specular = DepthAlpha(reciprocalDepth);
+    this->vertices[index].specular = FogFactor(reciprocalDepth);
   }
 }
 
 // OFFSET: 0x00569520
 // FUNCTION: fn_02262
-void LightmappedCommand::ApplyAuxiliaryDepthAlpha() {
+void LightmappedCommand::ApplyFogFactor() {
   for (int index = 0; index < this->vertexCount; ++index) {
     const float reciprocalDepth = this->vertices[index].rhw;
-    this->vertices[index].specular = DepthAlpha(reciprocalDepth);
+    this->vertices[index].specular = FogFactor(reciprocalDepth);
   }
 }

@@ -8,7 +8,7 @@
 
 // OFFSET: 0x0087A700
 // FUNCTION: fn_11236
-int UIChatHisBox::Number(std::string text) {
+int UIChatHisBox::DecodeLinkNumber(std::string text) {
   char digits[] = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
   int result = 0;
   const int size = static_cast<int>(text.size()) + 1;
@@ -54,12 +54,12 @@ int UIChatHisBox::DecodeCards(std::vector<std::int32_t>& fields, const char* tex
       continue;
     } else if (delimiter == byte) {
       ++count;
-      cards.push_back(this->Number(value));
+      cards.push_back(this->DecodeLinkNumber(value));
       value = "";
       continue;
     } else {
       --position;
-      cards.push_back(this->Number(value));
+      cards.push_back(this->DecodeLinkNumber(value));
       fields[field] = count;
 
       for (unsigned int index = 0; index < cards.size(); ++index) {
@@ -88,11 +88,11 @@ void UIChatHisBox::DecodeOptions(std::vector<int>& options, const char* text, in
     if (byte >= '0') {
       value += byte;
     } else if (separator == byte || recordSeparator == byte) {
-      options.push_back(this->Number(value));
+      options.push_back(this->DecodeLinkNumber(value));
       value.clear();
     } else {
       --position;
-      options.push_back(this->Number(value));
+      options.push_back(this->DecodeLinkNumber(value));
       break;
     }
   }
@@ -145,10 +145,10 @@ void UIChatHisBox::DecodeItemLinkFields(const std::string& text, std::vector<std
   value += buffer[3];
   value += buffer[4];
 
-  fields[0] = this->Number(value);
+  fields[0] = this->DecodeLinkNumber(value);
   value.clear();
   value += buffer[5];
-  fields[1] = this->Number(value);
+  fields[1] = this->DecodeLinkNumber(value);
   value.clear();
   int field = 2;
 
@@ -167,7 +167,7 @@ void UIChatHisBox::DecodeItemLinkFields(const std::string& text, std::vector<std
       switch (delimiter) {
       case 7:
         if (!value.empty()) {
-          fields[field] = this->Number(value);
+          fields[field] = this->DecodeLinkNumber(value);
         }
 
         cardCount = this->DecodeCards(fields, buffer, position, delimiters[7], static_cast<int>(text.size()), 6);
@@ -176,14 +176,14 @@ void UIChatHisBox::DecodeItemLinkFields(const std::string& text, std::vector<std
         ++optionCount;
 
         if (!value.empty()) {
-          fields[field] = this->Number(value);
+          fields[field] = this->DecodeLinkNumber(value);
         }
 
         this->DecodeOptions(options, buffer, position, static_cast<int>(text.size()), delimiters[10], delimiters[11]);
         break;
       default:
         if (!value.empty()) {
-          fields[field] = this->Number(value);
+          fields[field] = this->DecodeLinkNumber(value);
         }
 
         break;
@@ -262,13 +262,13 @@ bool UIChatHisBox::ItemFromLinkFields(const std::vector<std::int32_t>& fields, I
 }
 
 // INLINED
-int ItemLinkMessageId(const std::string& text) {
-  return g_navigationLinkParser->ItemLinkMessageId(text);
+int LinkedItemId(const std::string& text) {
+  return g_navigationLinkParser->GetLinkedItemId(text);
 }
 
 // OFFSET: 0x008345F0
 // FUNCTION: fn_10416
-int CTagMgr::ItemLinkMessageId(const std::string& text) {
+int CTagMgr::GetLinkedItemId(const std::string& text) {
   char delimiters[] = "!#$%&'()*+,-/";
   const std::size_t size = text.size() + 1;
   char* buffer = new char[size];

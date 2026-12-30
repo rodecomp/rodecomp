@@ -57,7 +57,7 @@ void MiniMapNoOp() {
 
 // OFFSET: 0x00CCFF10
 // FUNCTION: fn_21249
-void CGameMode::CloseWhisperRecord() {
+void CGameMode::CloseChatLog() {
   if (g_session.m_autoSaveChat != 0) {
     if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) != 0) {
       char path[256];
@@ -498,7 +498,7 @@ void CGameMode::DrawMiniMapMarker(
 
 // OFFSET: 0x00CD1C50
 // FUNCTION: fn_21258
-void CGameMode::DrawMiniMapCoordinates() {
+void CGameMode::DrawPvpRank() {
   const int rank = this->scene->player->pkRank;
   const int total = this->scene->player->pkTotal;
   if (total <= 0 || rank <= 0) {
@@ -576,7 +576,7 @@ int g_minimapCoordinateDigitValues[4] = {9, 9, 9, 9};
 
 // OFFSET: 0x00CD2A10
 // FUNCTION: fn_21261
-void CGameMode::DrawMiniMapNumber() {
+void CGameMode::DrawAimedSkillLevel() {
   if (this->skillUseType == SUT_NOSKILL || this->skillUseLevel == 0) {
     return;
   }
@@ -777,7 +777,7 @@ char g_miniMapTooltipText[256];
 
 // OFFSET: 0x00CD1690
 // FUNCTION: fn_21257
-void CGameMode::RefreshMiniMapTooltips() {
+void CGameMode::UpdateMultiIllustrationWindows() {
   if (this->miniMapIllustration.id == ILLUSTRATION_CLEAR) {
     if (this->miniMapIllustration.text.size() == 0) {
       if (this->miniMapTooltipWindows.size() == 0) {
@@ -865,9 +865,9 @@ void CGameMode::RefreshMiniMapTooltips() {
 
 // OFFSET: 0x00CD0B30
 // FUNCTION: fn_21254
-void CGameMode::UpdateMiniMapTooltip() {
+void CGameMode::UpdateIllustration() {
   if (this->miniMapIllustration.id > ILLUSTRATION_MULTI_CENTER - 1 || this->miniMapIllustration.id == ILLUSTRATION_CLEAR) {
-    this->RefreshMiniMapTooltips();
+    this->UpdateMultiIllustrationWindows();
     if (this->miniMapIllustration.id != ILLUSTRATION_CLEAR) {
       return;
     }

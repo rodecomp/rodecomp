@@ -58,16 +58,16 @@ public:
   void SetButtonsDisabled(unsigned char disabled);
   void SetMailRow(int row, std::int64_t mailId, std::string name, std::string subject, unsigned char read, unsigned char returned, int noAttachment);
   void DrawExpireTime(int row, __time32_t sendTime, __time32_t expireTime, unsigned char returned);
-  void ClearChecks();
+  void GoToNextPage();
   void RefreshMailLists();
   void RemoveInboxMail(int id);
   void SearchBySender(std::string keyword);
   void SearchByTitle(std::string keyword);
-  void InitializeMailActions();
-  void RequestAllMailActions();
+  void ResetToFirstPage();
+  void RequestDeleteAllMails();
   void RequestMailAttachments(int type, std::int64_t mailId);
   void RequestAllAttachments();
-  bool RequestMailAction(int type, std::int64_t mailId);
+  bool RequestDeleteMail(int type, std::int64_t mailId);
 
   /* 0130 */ UIBmpRadioBtn* mailTab;
   /* 0134 */ UIBmpRadioBtn* accountTab;

@@ -56,7 +56,7 @@ void CCharacterLinkedUserDataMgr::CompleteSave() {
 // OFFSET: 0x005E6BB0
 // FUNCTION: fn_03931
 void CCharacterLinkedUserDataMgr::RefreshUrls() {
-  const std::string base = g_session.ResolveAccountServiceBase();
+  const std::string base = g_session.GetWebServiceUrl();
   if (!base.empty()) {
     this->m_saveUrl = base + OBFUSCATE_KEY_TEXT_NAMED("/charconfig/save", 0xD3E5516F89F161D1ULL, savePath);
 

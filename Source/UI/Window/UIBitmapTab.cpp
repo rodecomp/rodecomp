@@ -8,7 +8,7 @@
 // INLINED
 static void DrawTabBitmap(UIWindow* window, int& y, const char* format, int suffix) {
   const std::string name = FormatOwnedString(format, suffix);
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name.c_str())));
   if (bitmap) {
     window->DrawBitmap(0, y, bitmap, false);
     y += bitmap->image.height;
@@ -90,7 +90,7 @@ int UIBitmapTab::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::i
     if (argument1) {
       const char* tabName = reinterpret_cast<const char*>(argument1);
       const std::string name = FormatOwnedString(tabName, 'a');
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name.c_str())));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name.c_str())));
       if (bitmap) {
         this->tabs.push_back(BitmapTabEntry(bitmap->image.height, tabName));
       }
@@ -102,7 +102,7 @@ int UIBitmapTab::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::i
       int height = 0;
       for (unsigned index = 0; index < this->tabs.size(); ++index) {
         const std::string name = FormatOwnedString(this->tabs[index].name.c_str(), 'a');
-        CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name.c_str())));
+        CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name.c_str())));
         if (bitmap) {
           width = bitmap->image.width;
           height += bitmap->image.height;

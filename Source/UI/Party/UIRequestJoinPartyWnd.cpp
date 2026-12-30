@@ -38,7 +38,7 @@ UIRequestJoinPartyWnd::~UIRequestJoinPartyWnd() = default;
 // FUNCTION: fn_09301
 void UIRequestJoinPartyWnd::OnCreate(int, int) {
   this->icon = new UIBitmapButton();
-  this->icon->SetSize(25, 25);
+  this->icon->CreateWithSize(25, 25);
 
   this->icon->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_NORMAL, 0);
   this->icon->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_HOVER, 0);
@@ -48,7 +48,7 @@ void UIRequestJoinPartyWnd::OnCreate(int, int) {
   this->AddChild(this->icon);
 
   this->levelText = new UIStaticText();
-  this->levelText->SetSize(25, 14);
+  this->levelText->CreateWithSize(25, 14);
   this->levelText->Move(16, 56);
   this->levelText->SetText("1", 0);
   this->levelText->SetColor(0, 0, 0);
@@ -72,7 +72,7 @@ void UIRequestJoinPartyWnd::OnCreate(int, int) {
   this->AddChild(this->details);
 
   this->block = new UICheckBox();
-  this->block->SetSize(24, 47);
+  this->block->CreateWithSize(24, 47);
   this->block->SetImages("유저인터페이스\\uiadventureragency\\btn_block_on.bmp", "유저인터페이스\\uiadventureragency\\btn_block_off.bmp", "");
   this->block->Move(7, 81);
   this->block->SetChecked(CHECKBOX_UNCHECKED);
@@ -93,7 +93,7 @@ void UIRequestJoinPartyWnd::OnCreate(int, int) {
 // OFFSET: 0x007BFC20
 // FUNCTION: fn_09306
 void UIRequestJoinPartyWnd::Paint() {
-  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\UIadventurerAgency\\bg_agency_admit.bmp")));
+  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\UIadventurerAgency\\bg_agency_admit.bmp")));
   this->DrawBitmap(0, 0, background, false);
   this->DrawTitleBar(true, LookupMessage(MSI_REQUEST_JOIN_PARTY), 0);
 }

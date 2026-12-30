@@ -123,7 +123,7 @@ void UIRodexComposeWnd::InsertItemTag(const ITEM_INFO& item) {
 
 // OFFSET: 0x007FF940
 // FUNCTION: fn_10004
-void UIRodexComposeWnd::InsertSkillTag(int tagId) {
+void UIRodexComposeWnd::InsertTipTag(int tagId) {
   if (!this->m_tagCtrl) {
     this->m_tagCtrl = new UIItemTagOnMail();
     if (!this->m_tagCtrl) {
@@ -135,7 +135,7 @@ void UIRodexComposeWnd::InsertSkillTag(int tagId) {
     return;
   }
 
-  std::string tagText = this->m_tagCtrl->AddSkillTag(tagId, 0xd630a9);
+  std::string tagText = this->m_tagCtrl->AddTipTag(tagId, 0xd630a9);
   {
     UIItemTagOnMail* tagCtrl = this->m_tagCtrl;
     std::string text = this->m_contents->Text();
@@ -170,19 +170,19 @@ void UIRodexScrollBar::Paint() {
     if (this->state == SCROLLBAR_STATE_UP_HOVER) {
       this->DrawBitmap(
         0, 0,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))),
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))),
         false
       );
     } else if (this->state == SCROLLBAR_STATE_UP_PRESSED) {
       this->DrawBitmap(
         0, 0,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))),
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))),
         false
       );
     } else {
       this->DrawBitmap(
         0, 0,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))),
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))),
         false
       );
     }
@@ -201,19 +201,19 @@ void UIRodexScrollBar::Paint() {
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
       this->DrawBitmap(
         0, this->geometry.height - this->arrowLength,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))),
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))),
         false
       );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
       this->DrawBitmap(
         0, this->geometry.height - this->arrowLength,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))),
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))),
         false
       );
     } else {
       this->DrawBitmap(
         0, this->geometry.height - this->arrowLength,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))),
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))),
         false
       );
     }
@@ -261,7 +261,7 @@ void UIRodexComposeWnd::OnMouseHover(int x, int y) {
 // OFFSET: 0x008011B0
 // FUNCTION: fn_10011
 void UIRodexComposeWnd::OnProcess() {
-  if (g_windowMgr.GetHoverWindow() == this->m_zeny) {
+  if (g_windowMgr.GetFocusWindow() == this->m_zeny) {
     this->m_zeny->OnProcess();
   }
 }
@@ -315,7 +315,7 @@ void UIRodexComposeWnd::SetRecipient(int id, unsigned short job, unsigned short 
   this->m_recipientJobText->SetTextWithinWidth(g_session.GetJobName(job, 99), 0);
   this->m_recipientJobText->Show(WINDOW_VISIBLE);
   this->m_recipientId = id;
-  this->m_recipientIdText->SetTextWithinWidth(g_session.ShortcutFilename(id).c_str(), 0);
+  this->m_recipientIdText->SetTextWithinWidth(g_session.GetCharacterCode(id).c_str(), 0);
   this->m_recipientIdText->Show(WINDOW_VISIBLE);
   this->m_recipientEdit->Show(WINDOW_HIDDEN);
   this->m_confirmRecipientButton->Enable(0);
@@ -351,7 +351,7 @@ std::int64_t UIRodexComposeWnd::GetZeny() {
   char text[260];
   std::memset(text, 0, sizeof(text));
   strcpy_s(text, sizeof(text), this->m_zeny->Text());
-  g_session.IsNumberWithCommas(text);
+  g_session.RemoveNumberCommas(text);
   return _atoi64(text);
 }
 
@@ -474,7 +474,7 @@ int UIRodexComposeWnd::SendMsg(
   case UM_REFRESHITEM:
     this->m_items.clear();
     for (int i = 0; i < 5; ++i) {
-      ITEM_INFO item = g_session.GetSelectionItemAt(i);
+      ITEM_INFO item = g_session.GetMailAttachmentAt(i);
       if (item.quantity > 0) {
         this->m_items.push_back(item);
       }
@@ -501,12 +501,12 @@ void UIRodexComposeWnd::Paint() {
   this->ClearSurface(0x00FF00FF);
 
   this->DrawBitmap(
-    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_rodex_read.bmp"))), false
+    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_rodex_read.bmp"))), false
   );
 
   if (this->m_confirmedRecipientEdit->geometry.visible == 1) {
     this->DrawBitmap(
-      161, 21, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_id_balloon.bmp"))), true
+      161, 21, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_id_balloon.bmp"))), true
     );
   }
 
@@ -514,7 +514,7 @@ void UIRodexComposeWnd::Paint() {
   this->DrawRightAlignedText(258, 276, FormatOwnedString("%d", this->m_contents->Length() + this->m_contents->tagTextLength).c_str(), 0, 0, 10, 0xD66E44, 0);
 
   this->DrawBitmap(
-    199, 305, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_weight.bmp"))), true
+    199, 305, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_weight.bmp"))), true
   );
 
   this->DrawTextAt(245, 316, LookupMessage(MSI_MAX_WEIGHT_IN_RODEX_CLIENT), 0, 0, 11, 0x737373, 0, 0);
@@ -524,7 +524,7 @@ void UIRodexComposeWnd::Paint() {
   this->DrawRectOutline(35, 347, 95, 16, 0xA6A6A6);
 
   this->DrawBitmap(
-    19, 342, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))), true
+    19, 342, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))), true
   );
 
   this->DrawTextAt(135, 350, "/", 0, 0, 11, 0x737373, 0, 0);
@@ -533,10 +533,10 @@ void UIRodexComposeWnd::Paint() {
   FormatGroupedInteger(static_cast<std::int64_t>(g_session.m_zeny), zenyBuf, sizeof(zenyBuf));
   this->DrawTextAt(144, 350, FormatOwnedString("%s Zeny", zenyBuf).c_str(), 0, 0, 11, 0x737373, 1, 0);
 
-  this->DrawBitmap(9, 377, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_tax.bmp"))), true);
+  this->DrawBitmap(9, 377, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_tax.bmp"))), true);
 
   char taxBuf[260] = {};
-  std::int64_t tax = g_session.CountSelectionItems() * 2500;
+  std::int64_t tax = g_session.CountMailAttachments() * 2500;
   std::int64_t inputZeny = this->GetZeny();
   if (this->m_zeny->Text() != nullptr) {
     this->m_tax = tax + (inputZeny * 2) / 100;
@@ -559,7 +559,7 @@ void UIRodexComposeWnd::Paint() {
 
   for (int x = 26; x < 196; x += 34) {
     this->DrawBitmap(
-      x, 319, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_off.bmp"))),
+      x, 319, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_off.bmp"))),
       true
     );
   }
@@ -569,10 +569,10 @@ void UIRodexComposeWnd::Paint() {
     int itemX = index * 34 + 30;
     this->DrawBitmap(
       itemX - 4, 319,
-      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true
     );
     if (this->m_tax > g_session.m_zeny) {
-      this->DrawItemAndQuantityAuxiliary(2, itemX, 309, *item, item->identified, 0);
+      this->DrawTintedItemAndQuantity(2, itemX, 309, *item, item->identified, 0);
     } else {
       this->DrawItemAndQuantity(itemX, 309, *item, 0, 0);
     }
@@ -580,7 +580,7 @@ void UIRodexComposeWnd::Paint() {
       this->DrawBitmap(
         itemX, 321,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", static_cast<int>(item->grade)).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", static_cast<int>(item->grade)).c_str()))
         ),
         true
       );
@@ -616,7 +616,7 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->AddCloseButton("", 0);
 
   this->m_recipientEdit = new UIEditCtrl_Custom();
-  this->m_recipientEdit->SetSize(150, 18);
+  this->m_recipientEdit->CreateWithSize(150, 18);
   this->m_recipientEdit->Move(8, 26);
   this->m_recipientEdit->maximum = 50;
   this->m_recipientEdit->Background(0xFF, 0xFF, 0xFF);
@@ -628,7 +628,7 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->AddChild(this->m_recipientEdit);
 
   this->m_confirmedRecipientEdit = new UIEditCtrl_Custom();
-  this->m_confirmedRecipientEdit->SetSize(150, 18);
+  this->m_confirmedRecipientEdit->CreateWithSize(150, 18);
   this->m_confirmedRecipientEdit->Move(8, 26);
   this->m_confirmedRecipientEdit->maximum = 50;
   this->m_confirmedRecipientEdit->Background(0x110, 0x110, 0x110);
@@ -649,7 +649,7 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_press.bmp", BUTTON_STATE_DISABLED, 0);
-  this->m_confirmRecipientButton->SetSize(this->m_confirmRecipientButton->BitmapWidth(), this->m_confirmRecipientButton->BitmapHeight());
+  this->m_confirmRecipientButton->CreateWithSize(this->m_confirmRecipientButton->BitmapWidth(), this->m_confirmRecipientButton->BitmapHeight());
   {
     const int textWidth = this->TextWidth(LookupMessage(MSI_RODEX_BUTTON_CONFIRM_ID), 0, 0, 12, 0, 0);
     const int textX = static_cast<int>(
@@ -673,7 +673,7 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->AddChild(this->m_confirmRecipientButton);
 
   this->m_recipientLevelText = new UIStaticText();
-  this->m_recipientLevelText->SetSize(256, 16);
+  this->m_recipientLevelText->CreateWithSize(256, 16);
   this->m_recipientLevelText->Move(172, 25);
   this->m_recipientLevelText->SetColor(0xC6, 0x28, 0x28);
   this->m_recipientLevelText->SetFont(0, 11, 0, 0);
@@ -681,7 +681,7 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->AddChild(this->m_recipientLevelText);
 
   this->m_recipientJobText = new UIStaticText();
-  this->m_recipientJobText->SetSize(256, 16);
+  this->m_recipientJobText->CreateWithSize(256, 16);
   this->m_recipientJobText->Move(172, 37);
   this->m_recipientJobText->SetColor(0xC6, 0x28, 0x28);
   this->m_recipientJobText->SetFont(0, 11, 0, 0);
@@ -689,7 +689,7 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->AddChild(this->m_recipientJobText);
 
   this->m_recipientIdText = new UIStaticText();
-  this->m_recipientIdText->SetSize(253, 16);
+  this->m_recipientIdText->CreateWithSize(253, 16);
   this->m_recipientIdText->Move(172, 49);
   this->m_recipientIdText->SetColor(0xC6, 0x28, 0x28);
   this->m_recipientIdText->SetFont(0, 11, 0, 0);
@@ -697,14 +697,14 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->AddChild(this->m_recipientIdText);
 
   this->m_titleEdit = new UIEditCtrl_Custom();
-  this->m_titleEdit->SetSize(155, 14);
+  this->m_titleEdit->CreateWithSize(155, 14);
   this->m_titleEdit->Move(6, 50);
   this->m_titleEdit->maximum = 50;
   this->m_titleEdit->SetText("TITLE");
   this->AddChild(this->m_titleEdit);
 
   this->m_contents = new UIRodexEditCtrl3();
-  this->m_contents->SetSize(267, 192);
+  this->m_contents->CreateWithSize(267, 192);
   this->m_contents->invalidatesParent = 1;
   this->m_contents->Move(15, 81);
   this->m_contents->maximum = 1000;
@@ -718,7 +718,7 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->m_contents->SetId(ID_RODEX_COMPOSE_EDIT);
 
   this->m_zeny = new UIEditCtrl_Currency();
-  this->m_zeny->SetSize(84, 14);
+  this->m_zeny->CreateWithSize(84, 14);
   this->m_zeny->invalidatesParent = 0;
   this->m_zeny->Move(45, 348);
   this->m_zeny->maximum = 13;

@@ -22,7 +22,7 @@ CDCBitmap* CreateBitmapDC(int width, int height, bool fill) {
 
 // OFFSET: 0x005482D0
 // FUNCTION: fn_01853
-void CDCBitmap::SetAlpha(unsigned char maxLuminance) {
+void CDCBitmap::SetAlphaFromLuminance(unsigned char maxLuminance) {
   constexpr float maxChannelValue = 255.0f;
   for (std::uint32_t y = 0; y < this->m_bitmap.height; ++y) {
     for (std::uint32_t x = 0; x < this->m_bitmap.width; ++x) {

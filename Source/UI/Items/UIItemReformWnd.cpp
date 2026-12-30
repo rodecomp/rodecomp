@@ -44,7 +44,7 @@ UIItemReformWnd_List::~UIItemReformWnd_List() = default;
 // FUNCTION: fn_04100
 UIItemReformWnd::~UIItemReformWnd() {
   if (this->detailMsg) {
-    g_windowMgr.Schedule(this->detailMsg);
+    g_windowMgr.RetireWindow(this->detailMsg);
   }
   PACKET_CZ_CLOSE_REFORM_UI packet;
   packet.packetType = ID_CZ_CLOSE_REFORM_UI;
@@ -119,30 +119,30 @@ void UIItemReformWnd::OnCreate(int width, int height) {
   this->AddChild(this->reformButton);
 
   this->list = new UIItemReformWnd_List();
-  this->list->SetSize(222, 192);
+  this->list->CreateWithSize(222, 192);
   this->list->Move(215, 21);
   this->AddChild(this->list);
 
   this->baseIcon = new UIItemReformWnd_Item();
-  this->baseIcon->SetSize(24, 24);
+  this->baseIcon->CreateWithSize(24, 24);
   this->baseIcon->Move(144, 50);
   this->AddChild(this->baseIcon);
 
   this->resultIcon = new UIItemReformWnd_Item();
-  this->resultIcon->SetSize(24, 24);
+  this->resultIcon->CreateWithSize(24, 24);
   this->resultIcon->Move(54, 50);
   this->AddChild(this->resultIcon);
 
   for (unsigned int index = 0; index < CItemReformMgr::GetInstance()->m_maxMaterials; ++index) {
     UIItemReformWnd_Item* icon = new UIItemReformWnd_Item();
-    icon->SetSize(24, 24);
+    icon->CreateWithSize(24, 24);
     icon->Move(index % 3 * 69 + 30, index / 3 * 50 + 140);
     this->AddChild(icon);
     this->materialIcons.push_back(icon);
   }
 
   this->detailButton = new UIItemReformWnd_DetailBtn();
-  this->detailButton->SetSize(149, 14);
+  this->detailButton->CreateWithSize(149, 14);
   this->detailButton->Move(36, 124);
   this->detailButton->Enable(0);
   this->AddChild(this->detailButton);
@@ -171,7 +171,7 @@ static void DrawMaterialCount(UIItemReformWnd* window, int x, int y, unsigned in
 // OFFSET: 0x005FD270
 // FUNCTION: fn_04110
 void UIItemReformWnd::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\ItemReform\\bg_reform.bmp"))), true);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\ItemReform\\bg_reform.bmp"))), true);
   if (std::atoi(this->reformItem.itemId.c_str()) > 0) {
     this->DrawTitleBar(false, this->reformItem.DisplayName(0).c_str(), 0);
   }
@@ -219,7 +219,7 @@ void UIItemReformWnd_Item::Paint() {
   if (this->item) {
     this->DrawBitmap(
       0, 0,
-      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\item\\%s.bmp", this->item->ResourcePath()).c_str()))),
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\item\\%s.bmp", this->item->ResourceName()).c_str()))),
       true
     );
   }
@@ -234,7 +234,7 @@ static void DrawReformRow(UIItemReformWnd_List* list, unsigned int row) {
   } else {
     image = index == list->hoverIndex ? "유저인터페이스\\ItemReform\\btn_reform_item_over.bmp" : "유저인터페이스\\ItemReform\\btn_reform_item.bmp";
   }
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(image)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(image)));
   list->DrawBitmap(0, list->itemHeight * row, bitmap, true);
   const ITEM_INFO& item = list->items[list->scrollPosition + row];
   list->DrawItemIcon(15, list->itemHeight * row + 4, item, 1);
@@ -536,7 +536,7 @@ int UIItemReformWnd::SendMsg(
     break;
   case UM_HIDE_ITEM_REFORM_DETAIL:
     if (sender == this->detailButton && this->detailMsg) {
-      g_windowMgr.Schedule(this->detailMsg);
+      g_windowMgr.RetireWindow(this->detailMsg);
       this->detailMsg = nullptr;
     }
     break;

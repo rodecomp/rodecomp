@@ -25,7 +25,7 @@ public:
   // INLINED
   ~CGifRes() override = default;
   void OnProcess() override;
-  bool IsTransient() override;
+  bool IsAnimated() override;
   CGifRes* Create() override;
   bool Load(const char* name) override;
   void Unload() override;

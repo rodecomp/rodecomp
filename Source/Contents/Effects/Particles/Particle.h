@@ -56,14 +56,14 @@ public:
   virtual void ReleaseResource() {}
 
   void Reset();
-  void SetQuad(RenderVertex* vertices, float top, float bottom, float left, float right);
+  void SetColorAndUv(RenderVertex* vertices, float top, float bottom, float left, float right);
   void InitParticleQuad(RenderVertex* vertices);
   void Render(bool billboard, float top, float bottom, float left, float right, bool unused, bool depth);
   void Render(const ParticleQuad& quad);
   void SetColor(short redValue, short greenValue, short blueValue);
   void SetTexture(const char* name);
   void SetTexture(std::string name);
-  void SetRenderFlag(unsigned char value);
+  void SetDepthTest(unsigned char value);
 
   /* 0004 */ int effectId;
   /* 0008 */ int groupIndex;
@@ -133,21 +133,21 @@ public:
   void ReleaseResource() override;
 
   void Clear();
-  std::string ResolvePath(const std::string& name);
+  std::string ResolveMinEffectPath(const std::string& name);
   matrix& GetScreenRotation(matrix& result);
   bool HasScreenRotation();
   void Open(std::string name);
   void Restart();
   void Load(const std::string& name);
   bool Process(float x, float y, float z);
-  void UpdatePosition(float x, float y, float z);
+  void UpdateScreenPosition(float x, float y, float z);
   void DrawBillboards(const matrix& view);
   void DrawScreen(const matrix& view);
   void RenderBillboard(EZeffectClip* clip, EZeffectTransform* transform, const matrix& view, int index);
   void RenderScreen(EZeffectClip* clip, EZeffectTransform* transform, const matrix& view, int index);
   void RenderGround(EZeffectClip* clip, EZeffectTransform* transform, const matrix& view, int index);
   void DrawGround(const matrix& view);
-  void Advance(float amount);
+  void AdvanceByFraction(float amount);
 
   /* 02BC */ CResPtr<CEZeffectRes> m_res;
   /* 02C0 */ EZeffectData* m_data;
@@ -195,7 +195,7 @@ public:
 
 float RandomRange(float minimum, float maximum);
 vector2d RandomDiscPoint(vector2d center, long long radius);
-std::string EmitterKey(std::string effect, std::string emitter);
+std::string EffectScriptKey(std::string effect, std::string emitter);
 std::string EmitterInfoKey(std::string effect);
 void SubmitParticlePrimitive(RenderCommand* primitive, int flags);
 

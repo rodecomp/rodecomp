@@ -8,6 +8,6 @@ struct ITEM_INFO;
 extern std::string g_itemLinkTagBegin;
 extern std::string g_itemLinkTagEnd;
 
-int ItemLinkMessageId(const std::string& text);
+int LinkedItemId(const std::string& text);
 
 #endif

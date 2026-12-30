@@ -95,7 +95,7 @@ bool CSession::UpdateSkill(const CSkillInfo& value, unsigned char notify, unsign
     };
 
     bool known = true;
-    if (CSkillInfo* grouped = this->m_skillBundle.FindGrouped(snapshot.id)) {
+    if (CSkillInfo* grouped = this->m_skillBundle.FindTreeSkill(snapshot.id)) {
       update(*grouped, snapshot, true, true);
     } else if (!snapshot.available) {
       known = false;
@@ -111,7 +111,7 @@ bool CSession::UpdateSkill(const CSkillInfo& value, unsigned char notify, unsign
       if (CSkillInfo::UsesLevel(snapshot.id) && snapshot.level != 0) {
         const int saved = this->UseLevel(snapshot.id);
         if (saved <= 0 || saved > snapshot.level) {
-          this->m_skillBundle.SetSkillValue(snapshot.id, snapshot.level);
+          this->m_skillBundle.SetUseLevel(snapshot.id, snapshot.level);
         }
       }
     }

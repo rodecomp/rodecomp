@@ -24,7 +24,7 @@ struct EquipmentPropertyStore {
   std::unordered_map<std::string, std::string>& GetNames();
   EquipmentPropertyStore& operator+=(EquipmentPropertyStore& other);
   EquipmentPropertyStore& operator+=(EquipmentProperties::CEquipmentProperties* property);
-  void RemoveDuplicateNames();
+  void RemoveUniqueGroupDuplicates();
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

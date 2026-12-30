@@ -58,8 +58,8 @@ void CEmblemRes::OnProcess() {
 
 // OFFSET: 0x0074CD20
 // FUNCTION: fn_07884
-bool CEmblemRes::IsTransient() {
-  return this->gif.IsTransient();
+bool CEmblemRes::IsAnimated() {
+  return this->gif.IsAnimated();
 }
 
 // OFFSET: 0x0074CD40

@@ -52,7 +52,7 @@ void CEmblemDataMgr::Shutdown() {
 // OFFSET: 0x005EB580
 // FUNCTION: fn_03974
 void CEmblemDataMgr::RefreshUrls() {
-  const std::string base = g_session.ResolveAccountServiceBase();
+  const std::string base = g_session.GetWebServiceUrl();
 
   if (!base.empty()) {
     this->m_uploadUrl = base + OBFUSCATE_KEY_TEXT("/emblem/upload", 0x2FF3C5036D070127ULL);

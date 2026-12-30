@@ -44,8 +44,8 @@ namespace {
 // FUNCTION: fn_21743
 void CGameMode::ReceiveEquipWindowMicroscope(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_MICROSCOPE*>(data);
-  g_session.ResetEquipped();
-  g_session.ResetAlternateCostumeItems();
+  g_session.ResetOtherPlayerEquippedItems();
+  g_session.ResetOtherPlayerCostumeItems();
 
   const int count = (packet->length - sizeof(PACKET_ZC_MICROSCOPE)) / sizeof(EquipWindowRecord);
   const EquipWindowRecord* records = reinterpret_cast<const EquipWindowRecord*>(packet + 1);
@@ -69,9 +69,9 @@ void CGameMode::ReceiveEquipWindowMicroscope(const unsigned char* data) {
 
     if (item.wearLocation != 0) {
       if (g_session.IsCostumeLocation(item.wearLocation)) {
-        g_session.EquipAlternateCostumeItem(item);
+        g_session.EquipOtherPlayerCostumeItem(item);
       } else {
-        g_session.Equip(item);
+        g_session.EquipOtherPlayerItem(item);
       }
     }
   }

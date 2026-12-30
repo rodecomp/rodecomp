@@ -63,15 +63,15 @@ std::string UIChatHisBox::ResolvePlayerTags(const char* name) {
     }
   }
 
-  this->RebuildHistory();
+  this->RebuildLines();
   return result;
 }
 
 // OFFSET: 0x0089C080
 // FUNCTION: fn_11581
-void UIChatHisBox::RebuildHistory() {
+void UIChatHisBox::RebuildLines() {
   this->Clear();
-  this->ClearNaviLinks();
+  this->ClearItemTags();
 
   for (unsigned int index = 0; index < this->historyTexts.size(); ++index) {
     if (this->historyTexts[index].find(g_itemLinkTagBegin) != std::string::npos) {
@@ -81,7 +81,7 @@ void UIChatHisBox::RebuildHistory() {
     }
   }
 
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x0086C8D0

@@ -20,16 +20,16 @@ void UIComboBoxV2Wnd::Initialize(int width, int height, std::string prefix) {
 
   const int buttonWidth = this->openButton->BitmapWidth();
   const int buttonHeight = this->openButton->BitmapHeight();
-  this->openButton->SetSize(buttonWidth, buttonHeight);
+  this->openButton->CreateWithSize(buttonWidth, buttonHeight);
   this->openButton->Move(width - buttonWidth, 0);
   this->openButton->SetId(ID_OPEN_MEMBER_POS_COMBO);
   this->AddChild(this->openButton);
 
   this->list = new UIComboBoxEx();
-  this->list->SetSize(width, 20);
+  this->list->CreateWithSize(width, 20);
   this->list->Move(0, buttonHeight);
   this->AddChild(this->list);
-  this->SetSize(width, height);
+  this->CreateWithSize(width, height);
 }
 
 // OFFSET: 0x008708B0

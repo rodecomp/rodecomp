@@ -146,7 +146,7 @@ bool CCheckAttendanceMgr::Load() {
 
 // OFFSET: 0x006713B0
 // FUNCTION: fn_05353
-bool CCheckAttendanceMgr::LoadLocal(std::string suffix) {
+bool CCheckAttendanceMgr::LoadForServer(std::string suffix) {
   const std::string path = FormatOwnedString("System/CheckAttendance_%s.lub", suffix.c_str());
   NLuaState lua;
   if (!lua.IsValid()) {

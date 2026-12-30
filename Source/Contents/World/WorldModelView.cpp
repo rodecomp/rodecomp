@@ -183,12 +183,12 @@ void CView::Render() {
   g_navigationManager.DrawRoute(matrix);
 
   if (g_groundOverlaySkip == 0) {
-    this->scene->ground->DrawGrid(matrix, g_groundOverlayA, g_groundOverlayB, g_groundOverlayC);
+    this->scene->ground->DrawGridCell(matrix, g_groundOverlayA, g_groundOverlayB, g_groundOverlayC);
   }
 
   bool hasHomunTarget = g_session.homunAlive != 0 && g_session.homunEnemyX != 0 && g_session.homunEnemyY != 0;
   if (hasHomunTarget) {
-    this->scene->ground->DrawGrid(matrix, g_session.homunEnemyX, g_session.homunEnemyY, 0xfeff0000);
+    this->scene->ground->DrawGridCell(matrix, g_session.homunEnemyX, g_session.homunEnemyY, 0xfeff0000);
   }
 
   for (auto it = this->scene->objects.begin(); it != this->scene->objects.end(); ++it) {

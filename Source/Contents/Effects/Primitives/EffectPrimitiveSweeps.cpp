@@ -81,13 +81,13 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
       this->RenderTeiRect(&rpCnt, slot.alphaB, corner1, corner2, corner3, corner4, wtm, 1, slot.flag1[0], 1, 55, 55, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
 
-    this->RenderSpinSquare(wtm, &rpCnt, 2.0f, static_cast<short>(ec), 0, 25, 25, 255);
+    this->RenderSpinSquaresLayer(wtm, &rpCnt, 2.0f, static_cast<short>(ec), 0, 25, 25, 255);
   }
 }
 
 // OFFSET: 0x00BF23A0
 // FUNCTION: fn_19989
-__declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
+__declspec(safebuffers) void CEffectPrim::RenderSpinSquaresLayer(
   matrix& wtm, int* rpCnt, float scale, short slotIndex, short pw, unsigned char red, unsigned char green, unsigned char blue
 ) {
   EffectPrimitiveSlot& slot = this->slots[slotIndex];
@@ -438,7 +438,7 @@ static vector3d ZeroVector() {
 
 // OFFSET: 0x00BF4110
 // FUNCTION: fn_19994
-void CEffectPrim::RenderArcWalls(matrix& wtm) {
+void CEffectPrim::RenderSquareWalls(matrix& wtm) {
   vector3d prevB = ZeroVector();
   vector3d prevT = ZeroVector();
   vector3d curB;
@@ -531,7 +531,7 @@ void CEffectPrim::RenderArcWalls(matrix& wtm) {
 
 // OFFSET: 0x00BF2AC0
 // FUNCTION: fn_19991
-void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
+void CEffectPrim::RenderInfraredScan(matrix& wtm) {
   vector3d vec1;
   vector3d vec2;
   vector3d vec3;

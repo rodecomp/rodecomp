@@ -20,7 +20,7 @@ static void OrbitOffset(vector3d& result, const vector3d& v, const matrix& orbit
 
 // OFFSET: 0x00ADB560
 // FUNCTION: fn_17920
-void CView::Refresh() {
+void CView::UpdateViewMatrix() {
   constexpr float pi = 3.141592f;
   matrix orbit;
   orbit.MakeXRotation((this->camera.pitch / 180.0f) * pi);
@@ -51,6 +51,6 @@ void CView::Update() {
   const vector3d& position = this->scene->player->placement.position;
   this->camera.desiredTarget = position;
   this->Smooth();
-  this->Apply();
-  this->Refresh();
+  this->ApplyShake();
+  this->UpdateViewMatrix();
 }

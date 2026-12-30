@@ -101,7 +101,7 @@ void CElectricEffect::AddBolt(int tilt) {
 
 // OFFSET: 0x00B4EDF0
 // FUNCTION: fn_46218
-void CElectricEffect::SetHeadingFromVector(float x, float z, short* heading) {
+void CElectricEffect::GetHeadingFromVector(float x, float z, short* heading) {
   const float length = SquareRoot(x * x + z * z);
   const float nz = z / length;
   const float nx = x / length;
@@ -136,7 +136,7 @@ static inline void BuildElectricPath(CElectricEffect* effect, CParticle* particl
     point.z += jitterZ;
   }
   short heading;
-  effect->SetHeadingFromVector(effect->path[0].x - effect->path[1].x, effect->path[0].z - effect->path[1].z, &heading);
+  effect->GetHeadingFromVector(effect->path[0].x - effect->path[1].x, effect->path[0].z - effect->path[1].z, &heading);
   effect->angle = static_cast<short>((heading + 90) % 360);
 }
 
@@ -177,7 +177,7 @@ static inline void AssignElectricEdge(CElectricEffect* effect, CParticle* partic
 
 // OFFSET: 0x00B4EA20
 // FUNCTION: fn_46217
-void CElectricEffect::UpdateParticle(CParticle* particle) {
+void CElectricEffect::UpdateBoltVertices(CParticle* particle) {
   if (particle) {
     const int segment = particle->columnIndex;
     const int strand = particle->groupIndex;
@@ -218,7 +218,7 @@ bool CElectricEffect::IsAlive() {
 
 // OFFSET: 0x00B4EE90
 // FUNCTION: fn_46219
-void CElectricEffect::UpdateTick() {
+void CElectricEffect::SpawnBolts() {
   if (this->tick >= 20 && this->tick < 24) {
     this->AddBolt(0);
     this->AddBolt(180);

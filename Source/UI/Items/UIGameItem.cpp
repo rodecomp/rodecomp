@@ -14,14 +14,14 @@
 // FUNCTION: fn_14476
 void CUIGameItem::SetMode(int mode) {
   this->mode = mode;
-  this->SetSize(mode != 1 ? 24 : 75, mode != 1 ? 24 : 100);
+  this->CreateWithSize(mode != 1 ? 24 : 75, mode != 1 ? 24 : 100);
 }
 
 // OFFSET: 0x009E72E0
 // FUNCTION: fn_14477
 void CUIGameItemWithNum::SetMode(int mode) {
   this->mode = mode;
-  this->SetSize(mode != 1 ? 38 : 75, mode != 1 ? 25 : 100);
+  this->CreateWithSize(mode != 1 ? 38 : 75, mode != 1 ? 25 : 100);
 }
 
 // OFFSET: 0x009E7320
@@ -42,12 +42,12 @@ void CUIGameItem::Paint() {
 
   if (nativeScalePercent != this->scale) {
     if (this->transparent) {
-      this->DrawAuxiliaryScaled(1, 0, 0, this->geometry.width, this->geometry.height, this->image, 1, false);
+      this->DrawTintedBitmapScaled(1, 0, 0, this->geometry.width, this->geometry.height, this->image, 1, false);
     } else {
       this->DrawBitmapScaled(0, 0, this->geometry.width, this->geometry.height, this->image, 0);
     }
   } else if (this->transparent) {
-    this->DrawAuxiliary(1, 0, 0, this->image, true, false);
+    this->DrawTintedBitmap(1, 0, 0, this->image, true, false);
   } else {
     this->DrawBitmap(0, 0, this->image, false);
   }
@@ -153,9 +153,9 @@ void CUIGameItem::SetItem(const ITEM_INFO& item) {
 
   std::string path;
   if (this->mode == 0) {
-    path = std::format("유저인터페이스\\item\\{}.bmp", this->itemInfo.ResourcePath());
+    path = std::format("유저인터페이스\\item\\{}.bmp", this->itemInfo.ResourceName());
   } else if (this->mode == 1) {
-    path = std::format("유저인터페이스\\collection\\{}.bmp", this->itemInfo.ResourcePath());
+    path = std::format("유저인터페이스\\collection\\{}.bmp", this->itemInfo.ResourceName());
   } else {
     return;
   }

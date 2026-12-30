@@ -75,7 +75,7 @@ void ImeHelper::Notify() {
 
 // OFFSET: 0x00AFB610
 // FUNCTION: fn_18305
-void HandleImeError(const int* error) {
+void HandleSecureGamePackAlert(const int* error) {
   switch (*error) {
   case SGP_CODE_ALREADY_RUNNING:
     g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_ALREADY_RUNNING), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
@@ -122,7 +122,7 @@ bool ImeHelper::Start() {
   std::memset(buffer, 0, sizeof(buffer));
   ImeStartProc start = reinterpret_cast<QueryImeStartProc>(query)(SGP_COMMAND_START, "5,01,2600,1832");
   if (start) {
-    const int result = start(hWnd, buffer, HandleImeError, "5,01,2600,1832");
+    const int result = start(hWnd, buffer, HandleSecureGamePackAlert, "5,01,2600,1832");
     if (result != 1) {
       if (result == SGP_CODE_ALREADY_RUNNING) {
         g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_ALREADY_RUNNING), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);

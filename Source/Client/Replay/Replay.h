@@ -153,7 +153,7 @@ public:
   float DelayScale() const;
   bool SetState(int state);
   void UpdateDuration();
-  bool WriteFinalSection();
+  bool BeginRecordSection();
   bool RecordPacket(const std::vector<char>& packet, int event, std::uint32_t delay);
   void RecordCachedPackets();
   bool MatchesService(int mode) const;
@@ -162,7 +162,7 @@ public:
   bool Cipher(std::uint32_t bytes, void* data);
   bool OpenFile(const char* path, int mode, int argument1, int argument2);
   void CloseFile();
-  std::uint32_t Duration() const;
+  std::uint32_t PackedDuration() const;
   int FindSection(int id) const;
   int SpeedLevel() const;
   void ResetFile();
@@ -172,7 +172,7 @@ public:
   std::uint32_t LastRecordTick();
   void CachePacket(std::int16_t id, std::uint16_t size, const unsigned char* data);
   bool ReadRecord(unsigned char* buffer, std::uint16_t& id, bool force);
-  bool AllowsEvent(int event) const;
+  bool BlocksMenuCommand(int event) const;
   bool ReadHeader();
   bool IsLive() const;
   unsigned char AllowsPacket(std::uint16_t id) const;
@@ -242,7 +242,7 @@ public:
   int BuildRecordPath();
   bool Refresh();
   const char* FileName(int index) const;
-  char* SetPath(const char* value);
+  char* SetRecordName(const char* value);
   bool Select(int index);
   int Open(int mode, int argument1, int argument2);
 };
@@ -304,7 +304,7 @@ inline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const
   return record;
 }
 
-std::vector<unsigned char> MakeFramedMessage(std::uint16_t type, const std::vector<unsigned char>& body);
+std::vector<unsigned char> BuildReplayChunk(std::uint16_t type, const std::vector<unsigned char>& body);
 std::vector<unsigned char> SerializeItems(const std::list<ITEM_INFO>& items);
 extern int g_replayAnimationScaling;
 

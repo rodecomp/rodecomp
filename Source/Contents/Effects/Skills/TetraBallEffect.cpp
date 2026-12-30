@@ -135,7 +135,7 @@ void CTetraBallEffect::Spread() {
     for (int index = 0; index < 5; ++index) {
       if (this->balls[index]) {
         this->balls[index]->Restart();
-        this->balls[index]->Advance(static_cast<float>(index) / static_cast<float>(count));
+        this->balls[index]->AdvanceByFraction(static_cast<float>(index) / static_cast<float>(count));
       }
     }
   }

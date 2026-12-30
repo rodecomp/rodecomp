@@ -250,7 +250,7 @@ void CCashEmotionMgr::RefreshCommands() {
 
 // OFFSET: 0x00599730
 // FUNCTION: fn_02942
-void CCashEmotionMgr::ProcessChatCommand(const char* command) {
+void CCashEmotionMgr::UpdateChatSuggestions(const char* command) {
   UINewChatWnd* chatWnd = ChatWindow();
   if (!chatWnd) {
     return;
@@ -300,7 +300,7 @@ const char* CCashEmotionMgr::FindFileName(CashEmotionFileNames& names, int id) {
 
 // OFFSET: 0x005998C0
 // FUNCTION: fn_02943
-const char* CCashEmotionMgr::GetPackName(int packId) {
+const char* CCashEmotionMgr::GetActFileName(int packId) {
   return this->FindFileName(this->m_packNames, packId);
 }
 
@@ -683,7 +683,7 @@ const char* CCashEmotionMgr::GetSprFileName(int sprId) {
 
 // OFFSET: 0x0059AC90
 // FUNCTION: fn_51494
-short CCashEmotionMgr::GetLocalBias() {
+short CCashEmotionMgr::GetLocalUtcOffset() {
   TIME_ZONE_INFORMATION info;
   if (GetTimeZoneInformation(&info) == TIME_ZONE_ID_INVALID) {
     return 0;
@@ -1154,7 +1154,7 @@ void CCashEmotionMgr::SetServerTime(int param) {
 // OFFSET: 0x0059CE00
 // FUNCTION: fn_02982
 void CCashEmotionMgr::SetServerTimeZone(short serverBias) {
-  const int offset = (serverBias - this->GetLocalBias()) * 60;
+  const int offset = (serverBias - this->GetLocalUtcOffset()) * 60;
   this->serverTimezoneOffset = offset;
   for (auto& entry : this->packs) {
     CashEmotionPack& pack = entry.second;
@@ -1187,7 +1187,7 @@ void CCashEmotionMgr::ShowErrorMessage(const char* key, int value) {
 
 // OFFSET: 0x0059D040
 // FUNCTION: fn_02984
-void CCashEmotionMgr::EmptyHandler59D040(int, int) {
+void CCashEmotionMgr::EmptyHandler(int, int) {
 }
 
 // OFFSET: 0x0059D090
@@ -1494,7 +1494,7 @@ int CCashEmotionMgr::InsertPackInfo(lua_State* state) {
 
 // OFFSET: 0x007CA8F0
 // FUNCTION: fn_09454
-void UICashEmotionPack::SetTitle(const char* title) {
+void UICashEmotionPack::SetExpiryFormat(const char* title) {
   if (title) {
     this->m_title = title;
   } else {
@@ -1514,7 +1514,7 @@ UICashEmotionSprBtn::UICashEmotionSprBtn(UIWindow* target)
 
 // OFFSET: 0x007CCE10
 // FUNCTION: fn_09503
-void UICashEmotionSprBtn::SetSelected(bool selected) {
+void UICashEmotionSprBtn::SetLocked(bool selected) {
   if (selected != this->m_selected) {
     this->m_selected = selected;
     this->Invalidate();
@@ -1667,7 +1667,7 @@ bool CNaviInfo::IsSameMap(const CNaviInfo& other) const {
 }
 // OFFSET: 0x00B8D390
 // FUNCTION: fn_48943
-bool CNavi_Object::IsNamed2(const char* name) const {
+bool CNavi_Object::HasName(const char* name) const {
   if (name == nullptr) {
     return false;
   }
@@ -1709,7 +1709,7 @@ CBarterMarketItemMgr::~CBarterMarketItemMgr()
 
 // OFFSET: 0x005D7840
 // FUNCTION: fn_03723
-void CBarterMarketItemMgr::RefreshTotals()
+void CBarterMarketItemMgr::RefreshRequiredItems()
 {
   this->totals.clear();
   for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
@@ -1831,25 +1831,25 @@ void CBarterMarketItemMgr::RestoreStockQuantity(const BarterMarketItem& item)
 
 // OFFSET: 0x005D7C10
 // FUNCTION: fn_03727
-void CBarterMarketItemMgr::AddItem(const BarterMarketItem& item)
+void CBarterMarketItemMgr::AddPurchaseItem(const BarterMarketItem& item)
 {
   AddPurchaseQuantity(item);
   TakeStockQuantity(item);
-  this->RefreshTotals();
+  this->RefreshRequiredItems();
 }
 
 // OFFSET: 0x005D7D10
 // FUNCTION: fn_03728
-void CBarterMarketItemMgr::RemoveItem(const BarterMarketItem& item)
+void CBarterMarketItemMgr::RemovePurchaseItem(const BarterMarketItem& item)
 {
   RemovePurchaseQuantity(item);
   RestoreStockQuantity(item);
-  this->RefreshTotals();
+  this->RefreshRequiredItems();
 }
 
 // OFFSET: 0x005D7E40
 // FUNCTION: fn_03729
-bool CBarterMarketItemMgr::HasItemByName(std::string name)
+bool CBarterMarketItemMgr::HasPurchaseItemByName(std::string name)
 {
   std::list<BarterMarketItem>::iterator found = std::find_if(this->allItems.begin(), this->allItems.end(), [name](const BarterMarketItem& item) {
     return item.name == name;
@@ -1862,7 +1862,7 @@ bool CBarterMarketItemMgr::HasItemByName(std::string name)
 
 // OFFSET: 0x005D7F10
 // FUNCTION: fn_03730
-int CBarterMarketItemMgr::GetValueById(int id)
+int CBarterMarketItemMgr::GetStockQuantity(int id)
 {
   for (std::list<BarterMarketItem>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
     if (it->id == id) {
@@ -1893,7 +1893,7 @@ std::pair<bool, BarterMarketItem> CBarterMarketItemMgr::FindItem(int id)
 
 // OFFSET: 0x005D8050
 // FUNCTION: fn_03733
-std::pair<bool, BarterMarketItem> CBarterMarketItemMgr::FindAllItem(int id)
+std::pair<bool, BarterMarketItem> CBarterMarketItemMgr::FindPurchaseItem(int id)
 {
   for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
     if (it->id == id) {
@@ -1905,21 +1905,21 @@ std::pair<bool, BarterMarketItem> CBarterMarketItemMgr::FindAllItem(int id)
 
 // OFFSET: 0x005D8150
 // FUNCTION: fn_03734
-std::list<BarterMarketItem>* CBarterMarketItemMgr::GetAllItems()
+std::list<BarterMarketItem>* CBarterMarketItemMgr::GetPurchaseItems()
 {
   return &this->allItems;
 }
 
 // OFFSET: 0x005D8160
 // FUNCTION: fn_03735
-int CBarterMarketItemMgr::GetAllItemCount()
+int CBarterMarketItemMgr::GetPurchaseItemCount()
 {
   return (int)this->allItems.size();
 }
 
 // OFFSET: 0x005D8170
 // FUNCTION: fn_03736
-int CBarterMarketItemMgr::GetAllItemValueById(int id)
+int CBarterMarketItemMgr::GetPurchaseQuantity(int id)
 {
   for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
     if (it->id == id) {
@@ -1931,7 +1931,7 @@ int CBarterMarketItemMgr::GetAllItemValueById(int id)
 
 // OFFSET: 0x005D81A0
 // FUNCTION: fn_03737
-int CBarterMarketItemMgr::GetAllItemValueByName(std::string name)
+int CBarterMarketItemMgr::GetPurchaseQuantityByName(std::string name)
 {
   int total = 0;
   const auto addValue = [&total, &name](const BarterMarketItem& item) {
@@ -1959,7 +1959,7 @@ int CBarterMarketItemMgr::GetWeightById(int id)
 
 // OFFSET: 0x005D8280
 // FUNCTION: fn_03739
-std::map<int, int>* CBarterMarketItemMgr::GetTotals()
+std::map<int, int>* CBarterMarketItemMgr::GetRequiredItems()
 {
   return &this->totals;
 }
@@ -2028,7 +2028,7 @@ void CExpandedBarterMarketItemMgr::DestroyInstance()
 
 // OFFSET: 0x005D9CA0
 // FUNCTION: fn_46628
-void CExpandedBarterMarketItemMgr::RemoveEntryQuantity(const BarterMarketEntry& entry)
+void CExpandedBarterMarketItemMgr::RemovePurchaseQuantity(const BarterMarketEntry& entry)
 {
   for (std::vector<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it) {
     if (entry.id == it->id) {
@@ -2058,7 +2058,7 @@ void CExpandedBarterMarketItemMgr::TakeItemQuantity(const BarterMarketEntry& ent
 
 // OFFSET: 0x005D9DA0
 // FUNCTION: fn_46629
-void CExpandedBarterMarketItemMgr::RemoveChunkQuantity(BarterChunk16 chunk, int count)
+void CExpandedBarterMarketItemMgr::RemoveRequiredItem(BarterChunk16 chunk, int count)
 {
   for (std::vector<BarterChunk16>::iterator target = this->chunks.begin(); target != this->chunks.end(); ++target) {
     if (target->itemId == chunk.itemId && target->refine == chunk.refine) {
@@ -2073,7 +2073,7 @@ void CExpandedBarterMarketItemMgr::RemoveChunkQuantity(BarterChunk16 chunk, int 
 
 // OFFSET: 0x005D9810
 // FUNCTION: fn_46625
-void CExpandedBarterMarketItemMgr::AddChunkQuantity(BarterChunk16 chunk, int count)
+void CExpandedBarterMarketItemMgr::AddRequiredItem(BarterChunk16 chunk, int count)
 {
   for (std::vector<BarterChunk16>::iterator target = this->chunks.begin();; ++target) {
     if (target == this->chunks.end()) {
@@ -2119,7 +2119,7 @@ void CExpandedBarterMarketItemMgr::RestoreItemQuantity(const BarterMarketEntry& 
 
 // OFFSET: 0x005D97B0
 // FUNCTION: fn_51004
-void CExpandedBarterMarketItemMgr::AddEntryQuantity(const BarterMarketEntry& entry)
+void CExpandedBarterMarketItemMgr::AddPurchaseQuantity(const BarterMarketEntry& entry)
 {
   for (std::vector<BarterMarketEntry>::iterator found = this->entries.begin(); found != this->entries.end(); ++found) {
     if (entry.id == found->id) {
@@ -2132,35 +2132,35 @@ void CExpandedBarterMarketItemMgr::AddEntryQuantity(const BarterMarketEntry& ent
 
 // OFFSET: 0x005D9E30
 // FUNCTION: fn_03761
-void CExpandedBarterMarketItemMgr::RemoveEntry(const BarterMarketEntry& entry)
+void CExpandedBarterMarketItemMgr::RemovePurchaseItem(const BarterMarketEntry& entry)
 {
-  RemoveEntryQuantity(entry);
+  RemovePurchaseQuantity(entry);
   RestoreItemQuantity(entry);
   for (auto it = entry.chunks.begin(); it != entry.chunks.end(); ++it) {
     int count = entry.value;
     alignas(16) BarterChunk16 chunk = *it;
-    RemoveChunkQuantity(chunk, count);
+    RemoveRequiredItem(chunk, count);
   }
   RecalculateTotal();
 }
 
 // OFFSET: 0x005DA040
 // FUNCTION: fn_03762
-void CExpandedBarterMarketItemMgr::AddEntry(const BarterMarketEntry& entry)
+void CExpandedBarterMarketItemMgr::AddPurchaseItem(const BarterMarketEntry& entry)
 {
-  AddEntryQuantity(entry);
+  AddPurchaseQuantity(entry);
   TakeItemQuantity(entry);
   for (auto it = entry.chunks.begin(); it != entry.chunks.end(); ++it) {
     int count = entry.value;
     alignas(16) BarterChunk16 chunk = *it;
-    AddChunkQuantity(chunk, count);
+    AddRequiredItem(chunk, count);
   }
   RecalculateTotal();
 }
 
 // OFFSET: 0x005DA1C0
 // FUNCTION: fn_03763
-bool CExpandedBarterMarketItemMgr::HasEntryByName(std::string name)
+bool CExpandedBarterMarketItemMgr::HasPurchaseItemByName(std::string name)
 {
   bool found = false;
   std::find_if(this->entries.begin(), this->entries.end(), [name, &found](BarterMarketEntry entry) {
@@ -2192,7 +2192,7 @@ std::pair<bool, BarterMarketEntry> CExpandedBarterMarketItemMgr::FindItem(int id
 
 // OFFSET: 0x005DA4E0
 // FUNCTION: fn_03767
-std::pair<bool, BarterMarketEntry> CExpandedBarterMarketItemMgr::FindEntry(int id)
+std::pair<bool, BarterMarketEntry> CExpandedBarterMarketItemMgr::FindPurchaseItem(int id)
 {
   for (std::vector<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it) {
     if (id == it->id) {
@@ -2204,7 +2204,7 @@ std::pair<bool, BarterMarketEntry> CExpandedBarterMarketItemMgr::FindEntry(int i
 
 // OFFSET: 0x005DA3B0
 // FUNCTION: fn_03765
-int CExpandedBarterMarketItemMgr::GetItemValueById(int id)
+int CExpandedBarterMarketItemMgr::GetStockQuantity(int id)
 {
   for (std::vector<BarterMarketEntry>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
     if (id == it->id) {
@@ -2228,21 +2228,21 @@ float CExpandedBarterMarketItemMgr::GetItemWeightById(int id)
 
 // OFFSET: 0x005DA610
 // FUNCTION: fn_03769
-std::vector<BarterMarketEntry>* CExpandedBarterMarketItemMgr::GetEntries()
+std::vector<BarterMarketEntry>* CExpandedBarterMarketItemMgr::GetPurchaseItems()
 {
   return &this->entries;
 }
 
 // OFFSET: 0x005DA620
 // FUNCTION: fn_03770
-int CExpandedBarterMarketItemMgr::GetEntryCount()
+int CExpandedBarterMarketItemMgr::GetPurchaseItemCount()
 {
   return (int)this->entries.size();
 }
 
 // OFFSET: 0x005DA640
 // FUNCTION: fn_03771
-int CExpandedBarterMarketItemMgr::GetValueById(int id)
+int CExpandedBarterMarketItemMgr::GetPurchaseQuantity(int id)
 {
   for (std::vector<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it) {
     if (id == it->id) {
@@ -2254,7 +2254,7 @@ int CExpandedBarterMarketItemMgr::GetValueById(int id)
 
 // OFFSET: 0x005DA670
 // FUNCTION: fn_03772
-std::vector<BarterChunk16>* CExpandedBarterMarketItemMgr::GetChunks()
+std::vector<BarterChunk16>* CExpandedBarterMarketItemMgr::GetRequiredItems()
 {
   return &this->chunks;
 }

@@ -39,7 +39,7 @@ public:
   bool Load();
   std::pair<bool, std::string> InsertPetAutoFeeding(int petEgg);
   std::pair<bool, std::string> InsertRecipe(int petEgg, int target, int material, int count);
-  bool IsAutoFeeding(int petEgg);
+  bool CanAutoFeed(int petEgg);
 
   /* 0004 */ bool m_isValid;
   /* 0008 */ std::map<int, std::vector<PetEvolutionRecipe>> m_recipes;

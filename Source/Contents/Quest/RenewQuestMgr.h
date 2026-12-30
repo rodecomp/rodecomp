@@ -182,15 +182,15 @@ public:
   RenewQuestInfo* FindQuest(bool ongoing, unsigned long id);
   void WriteOngoingQuests(char* buffer);
   int GetOngoingQuestsSize();
-  void AddNewQuest(unsigned long id);
+  void AddCompletedQuest(unsigned long id);
   void AddRecommendedQuest(unsigned long id, const RenewQuestRecommendedInfo& info);
-  bool IsNewQuest(unsigned long id);
+  bool IsQuestCompleted(unsigned long id);
   bool IsInFilter(int filter, std::string_view icon);
   void SendQuestStatusRequest();
   bool SetOngoingQuestState(unsigned long id, bool state);
   bool SetRecommendedQuestActive(unsigned long id, bool active);
   bool SetOngoingSimpleView(unsigned long id, bool simpleView);
-  void SetParameter(int key, int value);
+  void SetReplayHuntNameLength(int key, int value);
   void SaveOngoingSimpleViewList();
   void SaveRecommendedActiveList();
   void ShowOngoingQuestInfo(unsigned int questId);

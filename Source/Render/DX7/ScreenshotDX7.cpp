@@ -242,8 +242,8 @@ int CRendererDX7::SaveJpeg(const char* filename, CBitmapRes* overlay) {
 
 // OFFSET: 0x0055E340
 // FUNCTION: fn_02111
-bool CRendererDX7::SaveLogo(std::string filename) {
-  auto* logo = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("scr_logo.bmp")));
+bool CRendererDX7::SaveScreenshotWithLogo(std::string filename) {
+  auto* logo = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("scr_logo.bmp")));
   if (!logo) {
     return false;
   }

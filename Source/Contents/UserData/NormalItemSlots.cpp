@@ -72,7 +72,7 @@ int BasicInfoWndInfo::IsValid() {
 
   this->expanded = this->height == 134 || this->height == 149;
 
-  if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
+  if (g_session.IsFourthJob(g_session.GetDisplayJob()) == true) {
     if (this->height != 71 && this->height != 149) {
       return 0;
     }
@@ -551,7 +551,7 @@ void BasicInfoWndInfo::Reset() {
   this->y = 0;
   this->width = 220;
   this->height = 134;
-  if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
+  if (g_session.IsFourthJob(g_session.GetDisplayJob()) == true) {
     if (this->expanded == 1) {
       this->height = 149;
     } else {

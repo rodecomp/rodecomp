@@ -37,7 +37,7 @@ struct ActorMoveEntryNamedPacket {
   /* 0049 */ short font;
 };
 
-struct ActorStateEntryNamedOldPacket {
+struct ActorStandEntryNamedOldPacket {
   /* 0000 */ std::uint16_t packetType;
   /* 0002 */ std::int16_t packetLength;
   /* 0004 */ unsigned char objectType;
@@ -72,6 +72,6 @@ struct ActorStateEntryNamedOldPacket {
 #pragma pack(pop)
 
 static_assert(sizeof(ActorMoveEntryNamedPacket) == 0x4B);
-static_assert(sizeof(ActorStateEntryNamedOldPacket) == 0x45);
+static_assert(sizeof(ActorStandEntryNamedOldPacket) == 0x45);
 
 #endif

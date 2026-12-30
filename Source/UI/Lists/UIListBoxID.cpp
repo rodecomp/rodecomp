@@ -175,6 +175,6 @@ int UIListBoxID::SendMsg(UIWindow* sender, int message, std::intptr_t argument1,
   }
 
   this->Invalidate();
-  this->Refresh();
+  this->UpdateScrollBar();
   return 0;
 }

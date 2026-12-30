@@ -63,7 +63,7 @@ UIBasicInfoWnd::UIBasicInfoWnd() : UIFrameWnd(0) {
   this->normalOffset = 13;
   this->normalCollapsedHeight = 55;
   this->normalExpandedHeight = 134;
-  if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
+  if (g_session.IsFourthJob(g_session.GetDisplayJob()) == true) {
     this->layoutOffset = this->extendedOffset;
     this->collapsedHeight = this->extendedCollapsedHeight;
     this->expandedHeight = this->extendedExpandedHeight;
@@ -103,7 +103,7 @@ void UIBasicInfoWnd::SetHeight(int height) {
     this->Resize(this->geometry.width, this->expandedHeight);
     this->hpBar->Move(35, 53);
     this->spBar->Move(35, 68);
-    if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
+    if (g_session.IsFourthJob(g_session.GetDisplayJob()) == true) {
       this->apBar->Move(35, 83);
     }
     this->nameText->Resize(this->geometry.width - 20, 15);
@@ -134,7 +134,7 @@ void UIBasicInfoWnd::SetHeight(int height) {
 // OFFSET: 0x00999490
 // FUNCTION: fn_13497
 void UIBasicInfoWnd::RefreshLayout() {
-  if (g_session.IsTreeGroupThree(g_session.GetDisplayJob())) {
+  if (g_session.IsFourthJob(g_session.GetDisplayJob())) {
     if (this->geometry.height == this->collapsedHeight) {
       this->layoutOffset = this->extendedOffset;
       this->collapsedHeight = this->extendedCollapsedHeight;
@@ -383,7 +383,7 @@ void UIBasicInfoWnd::DrawHighTier() {
 // FUNCTION: fn_13487
 void UIBasicInfoWnd::DrawExpanded() {
   this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(
-    ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\w_basewin_bg2.bmp"))
+    ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\w_basewin_bg2.bmp"))
   ), false);
 
   this->DrawTextAt(18, 3, LookupMessage(MSI_BASICINFOWND), 0, 0, 12, 0xFFFFFF, 0, 0);
@@ -555,7 +555,7 @@ void UIBasicInfoWnd::OnCreate(int width, int height) {
   }
 
   this->nameText = new UIStaticText();
-  this->nameText->SetSize(this->geometry.width - 20, 15);
+  this->nameText->CreateWithSize(this->geometry.width - 20, 15);
   this->nameText->Move(9, 23);
   this->nameText->SetTextFitted(g_session.DecodePlayerName());
   this->nameText->SetFont(0, 12, 0, 0);
@@ -567,7 +567,7 @@ void UIBasicInfoWnd::OnCreate(int width, int height) {
       []() -> std::int64_t { return g_session.hp; },
       []() -> std::int64_t { return g_session.maxHp; }
     );
-    this->hpBar->SetSize(135, 9);
+    this->hpBar->CreateWithSize(135, 9);
     this->hpBar->Move(-100, -100);
     this->AddChild(this->hpBar);
   }
@@ -578,7 +578,7 @@ void UIBasicInfoWnd::OnCreate(int width, int height) {
       []() -> std::int64_t { return g_session.m_sp; },
       []() -> std::int64_t { return g_session.m_maxSp; }
     );
-    this->spBar->SetSize(135, 9);
+    this->spBar->CreateWithSize(135, 9);
     this->spBar->Move(-100, -100);
     this->AddChild(this->spBar);
   }
@@ -588,20 +588,20 @@ void UIBasicInfoWnd::OnCreate(int width, int height) {
     []() -> std::int64_t { return g_session.GetTraitStat(232); },
     []() -> std::int64_t { return g_session.GetTraitStat(233); }
   );
-  this->apBar->SetSize(135, 9);
+  this->apBar->CreateWithSize(135, 9);
   this->apBar->Move(-100, -100);
   this->AddChild(this->apBar);
 
   this->baseExpBar = new UIINT64BarGraph();
   this->baseExpBar->m_plainColor = 1;
-  this->baseExpBar->SetSize(112, 6);
+  this->baseExpBar->CreateWithSize(112, 6);
   this->baseExpBar->Move(84, this->layoutOffset + 76);
   this->baseExpBar->SetValues(BaseExpCurrent(), BaseExpMaximum());
   this->AddChild(this->baseExpBar);
 
   this->jobExpBar = new UIINT64BarGraph();
   this->jobExpBar->m_plainColor = 1;
-  this->jobExpBar->SetSize(112, 6);
+  this->jobExpBar->CreateWithSize(112, 6);
   this->jobExpBar->Move(84, this->layoutOffset + 86);
   this->jobExpBar->SetValues(JobExpCurrent(), JobExpMaximum());
   this->AddChild(this->jobExpBar);
@@ -613,7 +613,7 @@ void UIBasicInfoWnd::OnCreate(int width, int height) {
 static bool IsMaximumBaseLevel() {
   bool maximum = false;
 
-  if (g_session.IsTreeGroupTwo(g_session.GetDisplayJob())) {
+  if (g_session.IsThirdJob(g_session.GetDisplayJob())) {
     if (g_session.m_maxLevel == g_session.m_level) {
       maximum = true;
     }
@@ -621,7 +621,7 @@ static bool IsMaximumBaseLevel() {
     if (g_session.m_maxBaseLevelExtend2 == g_session.m_level) {
       maximum = true;
     }
-  } else if (g_session.IsExpandedJob(g_session.GetDisplayJob())) {
+  } else if (g_session.IsUpperExpandedJob(g_session.GetDisplayJob())) {
     if (g_session.m_maxBaseLevelUpperJob == g_session.m_level) {
       maximum = true;
     }
@@ -642,7 +642,7 @@ void UIBasicInfoWnd::Paint() {
   char zenyText[64];
   char text[128];
 
-  if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
+  if (g_session.IsFourthJob(g_session.GetDisplayJob()) == true) {
     this->DrawHighTier();
     return;
   }
@@ -743,7 +743,7 @@ void UIBasicInfoWnd::Paint() {
     const int spLength = std::sprintf(text, x == 9 ? "SP. %d / %d" : "SP %d / %d", g_session.m_sp, g_session.m_maxSp);
     this->DrawTextAt(offset + x, 36, text, spLength, 1, 14, color, 0, 0);
   } else if (this->geometry.height == this->expandedHeight) {
-    CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\basewin_bg2.bmp")));
+    CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\basewin_bg2.bmp")));
     this->DrawTitleBar(false, "", 0);
     this->DrawBitmap(0, 0, background, false);
 

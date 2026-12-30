@@ -33,7 +33,7 @@ int UIComboBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       this->topLine = this->selected;
     }
 
-    this->Refresh();
+    this->UpdateScrollBar();
     this->Invalidate();
     break;
   case UM_DOWNPUSH:
@@ -50,7 +50,7 @@ int UIComboBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       this->topLine = this->bottomMargin - this->geometry.height / this->lineHeight + this->selected + 1;
     }
 
-    this->Refresh();
+    this->UpdateScrollBar();
     this->Invalidate();
     break;
   case UM_ADDITEM:
@@ -70,7 +70,7 @@ int UIComboBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       this->selected = static_cast<int>(this->lines.size() - 1);
     }
 
-    this->Refresh();
+    this->UpdateScrollBar();
     this->Invalidate();
     break;
   default:
@@ -115,7 +115,7 @@ int UIComboBoxID::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       this->topLine = this->selected;
     }
 
-    this->Refresh();
+    this->UpdateScrollBar();
     this->Invalidate();
     break;
   case UM_DOWNPUSH:
@@ -132,7 +132,7 @@ int UIComboBoxID::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       this->topLine = this->bottomMargin - this->geometry.height / this->lineHeight + this->selected + 1;
     }
 
-    this->Refresh();
+    this->UpdateScrollBar();
     this->Invalidate();
     break;
   case UM_ADDITEM:
@@ -152,7 +152,7 @@ int UIComboBoxID::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       this->selected = static_cast<int>(this->lines.size() - 1);
     }
 
-    this->Refresh();
+    this->UpdateScrollBar();
     this->Invalidate();
     break;
   default:

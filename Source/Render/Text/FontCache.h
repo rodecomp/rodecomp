@@ -49,7 +49,7 @@ private:
   friend struct FontCacheLayout;
 };
 
-int FallbackFontIndex(const std::string& name);
+int FontIndexByName(const std::string& name);
 
 struct FontCacheLayout {
 #if defined(_WIN32) && !defined(_WIN64)

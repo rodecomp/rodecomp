@@ -34,8 +34,8 @@ struct LightmappedCommand {
   // INLINED
   explicit LightmappedCommand(int) {
   }
-  void DrawAuxiliary(IDirect3DDevice7* device);
-  void ApplyAuxiliaryDepthAlpha();
+  void DrawMultiTexture(IDirect3DDevice7* device);
+  void ApplyFogFactor();
 
   /* 0000 */ LightmappedVertex* vertices;
   /* 0004 */ std::int32_t vertexCount;
@@ -55,7 +55,7 @@ struct LightmappedPrimitive : LightmappedCommand {
   LightmappedPrimitive(const LightmappedPrimitive& other);
   LightmappedPrimitive& operator=(const LightmappedPrimitive& other);
   void DrawLightmapped(IDirect3DDevice7* device);
-  void ApplyDepthAlpha();
+  void ApplyFogFactor();
 
   /* 001C */ LightmappedVertex quad[4];
 };

@@ -82,7 +82,7 @@ public:
   void OnLBtnUp(int x, int y) override;
   void OnRBtnUp(int x, int y) override;
   void OnWheel(int delta) override;
-  MessengerMember MemberAt(int x, int y);
+  MessengerMember SelectMemberAt(int x, int y);
   void OpenMiniPartyWnd(int cell, const MessengerMember& member);
   void DropMember(int x, int y, int index);
   MessengerMember MemberAtIndex(int index);

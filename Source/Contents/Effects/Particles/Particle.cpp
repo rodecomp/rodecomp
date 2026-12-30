@@ -56,7 +56,7 @@ float RandomRange(float minimum, float maximum) {
 
 // OFFSET: 0x00B3C4B0
 // FUNCTION: fn_18810
-std::string EmitterKey(std::string effect, std::string emitter) {
+std::string EffectScriptKey(std::string effect, std::string emitter) {
   std::string key = "_" + effect + "_" + emitter;
   const std::size_t marker = key.find("@");
   if (marker != std::string::npos) {
@@ -109,7 +109,7 @@ void CEZ2STRParticle::ReleaseResource() {
 
 // OFFSET: 0x00B3D030
 // FUNCTION: fn_18816
-std::string CEZ2STRParticle::ResolvePath(const std::string& name) {
+std::string CEZ2STRParticle::ResolveMinEffectPath(const std::string& name) {
   std::smatch match;
   const bool matched = std::regex_match(name, match, std::regex("^(.+\\\\)(\\w+\\.str)$"));
   if (matched && match.size() >= 3) {
@@ -227,7 +227,7 @@ void CEZ2STRParticle::Open(std::string name) {
 // FUNCTION: fn_18820
 void CEZ2STRParticle::Load(const std::string& name) {
   if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-    this->Open(this->ResolvePath(name));
+    this->Open(this->ResolveMinEffectPath(name));
   } else {
     this->Open(name);
   }
@@ -257,7 +257,7 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
 
   if (this->m_finishedClips >= this->m_clipLimit) {
     if (this->m_hold) {
-      this->UpdatePosition(x, y, z);
+      this->UpdateScreenPosition(x, y, z);
       return true;
     }
 
@@ -273,7 +273,7 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
     this->Restart();
   }
 
-  this->UpdatePosition(x, y, z);
+  this->UpdateScreenPosition(x, y, z);
 
   for (int i = 0; i < this->m_data->clipCount; ++i) {
     this->m_active[i] = false;
@@ -404,7 +404,7 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
 
 // OFFSET: 0x00B3E010
 // FUNCTION: fn_18822
-__declspec(safebuffers) void CEZ2STRParticle::UpdatePosition(float x, float y, float z) {
+__declspec(safebuffers) void CEZ2STRParticle::UpdateScreenPosition(float x, float y, float z) {
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
   RenderVertex screen = {0, 0, 0, 0, 0, 0xFF000000, 0, 0};
   g_renderer->Project(&this->position.x, view, screen);
@@ -595,10 +595,10 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
   g_renderer->ProjectViewport(&this->position.x, view.values, &screenX, &screenY, &rhw);
   const float sine = ClientSin(ToRadians(static_cast<float>(transform->rz / 2.8444444444444)));
   const float cosine = ClientCos(ToRadians(static_cast<float>(transform->rz / 2.8444444444444)));
-  float scale = g_renderer->ScaleDistance(rhw);
+  float scale = g_renderer->SpriteScaleFromRhw(rhw);
   if (this->m_followActor == true) {
     if (CRenderObject* actor = FindRenderObject(this->m_actorId)) {
-      actor->ScaleByFadePulse(scale);
+      actor->ScaleByShrink(scale);
     }
   }
 
@@ -620,7 +620,7 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
     rotated.x = x * cosine - y * sine;
     rotated.y = x * sine + y * cosine;
     vertices[i].x = (rotated.x + (transform->x - 320.0f)) * scale + this->m_screenX;
-    const bool shaking = g_session.IsScreenShakeActive();
+    const bool shaking = g_session.IsIllusionActive();
     if (shaking) {
       vertices[i].y = (this->m_screenY - ((transform->y - 240.0f) + rotated.y) * scale) + (screenY - this->m_screenY) * 2.0f;
     } else {
@@ -798,7 +798,7 @@ void CEZ2STRParticle::DrawGround(const matrix& view) {
 
 // OFFSET: 0x00B3F5D0
 // FUNCTION: fn_18829
-void CEZ2STRParticle::Advance(float amount) {
+void CEZ2STRParticle::AdvanceByFraction(float amount) {
   if (!this->m_res) {
     return;
   }

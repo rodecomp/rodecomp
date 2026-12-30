@@ -476,7 +476,7 @@ CTexture* C3dGrannyModelRes::CreateTexture(const granny_texture* texture, int) {
     format = 0;
   }
 
-  CTexture* result = g_texMgr.Upload(width, height, reinterpret_cast<const std::uint32_t*>(pixels), format, 0, false, false, false);
+  CTexture* result = g_texMgr.CreateFromPixels(width, height, reinterpret_cast<const std::uint32_t*>(pixels), format, 0, false, false, false);
   delete[] pixels;
   delete[] source;
   return result;

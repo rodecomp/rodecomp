@@ -17,10 +17,10 @@ public:
   void Paint() override;
   void OnMouseHover(int x, int y) override;
 
-  void SetSelected(bool selected);
+  void SetLocked(bool selected);
 
 protected:
-  void PaintSelected();
+  void PaintGrey();
 
   /* 0118 */ bool m_selected;
 };

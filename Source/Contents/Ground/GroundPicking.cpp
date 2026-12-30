@@ -116,7 +116,7 @@ bool C3dGround15::CellVertices(float* vertices, int column, int row) const {
 
 // OFFSET: 0x00ABFD60
 // FUNCTION: fn_17560
-void C3dGround15::MarkRay(const float* ray, int column, int row, float limit) {
+void C3dGround15::MarkOccludingSurfaces(const float* ray, int column, int row, float limit) {
   if (column < 0 || column >= this->width || row < 0 || row >= this->height) {
     return;
   }
@@ -186,5 +186,5 @@ void C3dGround15::MarkRay(const float* ray, int column, int row, float limit) {
 
 // OFFSET: 0x00AC0170
 // FUNCTION: fn_17561
-void C3dGround::MarkRay(const float*, int, int, float) {
+void C3dGround::MarkOccludingSurfaces(const float*, int, int, float) {
 }

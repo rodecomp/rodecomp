@@ -126,7 +126,7 @@ public:
   void Trim() override;
   virtual void UpdateScrollBar();
   virtual void DrawBlinkingCaret(const std::uint32_t& color);
-  void HandleInputMessage(unsigned key, std::intptr_t data);
+  void HandleKeyDown(unsigned key, std::intptr_t data);
 
   void PlaceTags(const int& x, const int& y, const int& firstLine, const int& endLine, const int& line, const int& unused);
   void PlaceLinks(const std::string& value, int y, int line, int firstLine, int endLine);
@@ -215,7 +215,7 @@ public:
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
-  void InsertItemTag(int tagId);
+  void InsertTipTag(int tagId);
   void InsertItemLink(const ITEM_INFO& item);
   void PushHistory();
 
@@ -303,6 +303,6 @@ extern int g_skillTooltipActive;
 extern const std::string g_itemLinkOpen;
 extern const std::string g_itemLinkClose;
 
-bool IsInputSuggestionAllowed();
+bool ShouldDrawCaret();
 
 #endif

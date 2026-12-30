@@ -53,7 +53,7 @@ public:
   void DrawLayerOverlay(int layer, const SpriteLayerResources& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y);
   bool DrawOnTop();
   std::list<int> DrawOrder();
-  int IsSpecialLayer(int layer);
+  int GetCellIndex(int layer);
   FuncDrawOffset BodyAnchorOffset(const ActionFrame* frame, bool keepScale);
   FuncDrawOffset LayerAnchorOffset(int layer, const ActionFrame** frame, CActRes* act);
   FuncDrawOffset DoramItemOffset(int layer);

@@ -155,7 +155,7 @@ void UIMenuIconWnd::OnCreate(int width, int height) {
     icon->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s.bmp", names[index].c_str()).c_str(), BUTTON_STATE_NORMAL, 0);
     icon->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s.bmp", names[index].c_str()).c_str(), BUTTON_STATE_HOVER, 0);
     icon->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_press.bmp", names[index].c_str()).c_str(), BUTTON_STATE_PRESSED, 0);
-    icon->SetSize(icon->BitmapWidth(), icon->BitmapHeight());
+    icon->CreateWithSize(icon->BitmapWidth(), icon->BitmapHeight());
     icon->Move(position % 5 * 42 + 9, position / 5 * 43 + 23);
     icon->SetId(ids[index]);
     icon->Enable(0);
@@ -172,7 +172,7 @@ void UIMenuIconWnd::OnCreate(int width, int height) {
       badge->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_new.bmp", names[index].c_str()).c_str(), BUTTON_STATE_NORMAL, 0);
       badge->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_new.bmp", names[index].c_str()).c_str(), BUTTON_STATE_HOVER, 0);
       badge->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_new_press.bmp", names[index].c_str()).c_str(), BUTTON_STATE_PRESSED, 0);
-      badge->SetSize(badge->BitmapWidth(), badge->BitmapHeight());
+      badge->CreateWithSize(badge->BitmapWidth(), badge->BitmapHeight());
       badge->Move(position % 5 * 42 + 9, position / 5 * 43 + 17);
       badge->SetId(ids[index]);
       badge->Enable(0);
@@ -189,7 +189,7 @@ void UIMenuIconWnd::OnCreate(int width, int height) {
   this->openButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->openButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_over.bmp", BUTTON_STATE_HOVER, 0);
   this->openButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->openButton->SetSize(this->openButton->BitmapWidth(), this->openButton->BitmapHeight());
+  this->openButton->CreateWithSize(this->openButton->BitmapWidth(), this->openButton->BitmapHeight());
   this->openButton->Move(0, 4);
   this->openButton->SetId(MENUICON_OPEN);
   this->openButton->Enable(0);
@@ -198,7 +198,7 @@ void UIMenuIconWnd::OnCreate(int width, int height) {
   this->notificationOpenButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_new_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->notificationOpenButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_new_over.bmp", BUTTON_STATE_HOVER, 0);
   this->notificationOpenButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_new_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->notificationOpenButton->SetSize(this->notificationOpenButton->BitmapWidth(), this->notificationOpenButton->BitmapHeight());
+  this->notificationOpenButton->CreateWithSize(this->notificationOpenButton->BitmapWidth(), this->notificationOpenButton->BitmapHeight());
   this->notificationOpenButton->Move(0, 0);
   this->notificationOpenButton->SetId(MENUICON_OPEN);
   this->notificationOpenButton->Enable(0);
@@ -207,7 +207,7 @@ void UIMenuIconWnd::OnCreate(int width, int height) {
   this->closeButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_close_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->closeButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_close_over.bmp", BUTTON_STATE_HOVER, 0);
   this->closeButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_close_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->closeButton->SetSize(this->closeButton->BitmapWidth(), this->closeButton->BitmapHeight());
+  this->closeButton->CreateWithSize(this->closeButton->BitmapWidth(), this->closeButton->BitmapHeight());
   this->closeButton->Move(0, 4);
   this->closeButton->SetId(ID_CLOSE);
   this->closeButton->Enable(0);
@@ -384,7 +384,7 @@ void UIMenuIconWnd::OnMouseMove(int x, int y) {}
 int UIMenuIconWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
   switch (message) {
   case UM_COMMAND:
-    if (!Replay::Instance().AllowsEvent(argument1)) {
+    if (!Replay::Instance().BlocksMenuCommand(argument1)) {
       switch (argument1) {
       case ID_CLOSE:
         g_session.m_showMenuIcon = false;

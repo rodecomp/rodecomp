@@ -24,7 +24,7 @@ void UITableBox::CreateCells(int columns, int rows) {
   for (int row = 0; row < rows; ++row) {
     for (int column = 0; column < columns; ++column) {
       TableBox* cell = new TableBox();
-      cell->SetSize(cellWidth, cellHeight);
+      cell->CreateWithSize(cellWidth, cellHeight);
       cell->Move(column * cellWidth, row * cellHeight);
       this->AddChild(cell);
     }
@@ -126,13 +126,13 @@ void CUIVScrollBar::SetBackground(const std::string& name) {
 
 // OFFSET: 0x009F1D40
 // FUNCTION: fn_14703
-void CUIVScrollBar::PageUp() {
+void CUIVScrollBar::StepUp() {
   this->SetPosition(this->position - this->step);
 }
 
 // OFFSET: 0x009F1D60
 // FUNCTION: fn_14704
-void CUIVScrollBar::PageDown() {
+void CUIVScrollBar::StepDown() {
   this->SetPosition(this->position + this->step);
 }
 

@@ -37,7 +37,7 @@ public:
   virtual void Configure(int x, int y, int width, int height, unsigned char transparent);
   virtual void AddLine(const char* text, std::uint32_t color);
   virtual void Clear();
-  virtual void Refresh();
+  virtual void UpdateScrollBar();
   int FindLine(const std::string& text);
 
   /* 007C */ int backgroundRed;

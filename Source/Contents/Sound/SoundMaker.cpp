@@ -162,12 +162,12 @@ CSoundMaker::CSoundMaker() {
 // FUNCTION: fn_46664
 inline void CNpc::CloseGaugeWindows() {
   if (this->playerGaugeWindow) {
-    g_windowMgr.Schedule(this->playerGaugeWindow);
+    g_windowMgr.RetireWindow(this->playerGaugeWindow);
     this->playerGaugeWindow = nullptr;
   }
 
   if (this->pcGaugeWindow) {
-    g_windowMgr.Schedule(this->pcGaugeWindow);
+    g_windowMgr.RetireWindow(this->pcGaugeWindow);
     this->pcGaugeWindow = nullptr;
   }
 }
@@ -330,7 +330,7 @@ int CPc::GetBodyCostume() {
 
 // OFFSET: 0x00DA2B00
 // FUNCTION: fn_22379
-float* CPc::GetExtent(float* extent) const {
+float* CPc::GetHeadDisplacement(float* extent) const {
   extent[0] = this->extentRight - this->extentLeft;
   extent[1] = this->extentBottom - this->extentTop;
   return extent;
@@ -887,75 +887,75 @@ void CNpc::SendMsg(
         this->playerGaugeWindow = new UIPlayerGage();
         switch (this->objectType) {
           case NPC_HO_TYPE: {
-            this->playerGaugeWindow->SetFirstValues(
+            this->playerGaugeWindow->SetHpValues(
               [] { return static_cast<std::int64_t>(g_session.m_homunHp); },
               [] { return static_cast<std::int64_t>(g_session.m_homunMaxHp); }
             );
-            this->playerGaugeWindow->SetSecondValues(
+            this->playerGaugeWindow->SetSpValues(
               [] { return static_cast<std::int64_t>(g_session.m_homunSp); },
               [] { return static_cast<std::int64_t>(g_session.homunMaxSp); }
             );
-            this->playerGaugeWindow->SetThirdValues(
+            this->playerGaugeWindow->SetHungerValues(
               [] { return static_cast<std::int64_t>(g_session.homunHunger); },
               [] { return static_cast<std::int64_t>(g_session.homunMaxHunger); }
             );
-            this->playerGaugeWindow->SetSize(60, 13);
+            this->playerGaugeWindow->CreateWithSize(60, 13);
             this->playerGaugeWindow->actorKind = NPC_HO_TYPE;
             break;
           }
           case NPC_PET_TYPE: {
-            this->playerGaugeWindow->SetThirdValues(
+            this->playerGaugeWindow->SetHungerValues(
               [] { return static_cast<std::int64_t>(g_session.petHunger); },
               [] { return static_cast<std::int64_t>(g_session.m_petMaxHunger); }
             );
-            this->playerGaugeWindow->SetSize(60, 5);
+            this->playerGaugeWindow->CreateWithSize(60, 5);
             this->playerGaugeWindow->actorKind = NPC_PET_TYPE;
             break;
           }
           case NPC_MERSOL_TYPE: {
-            this->playerGaugeWindow->SetFirstValues(
+            this->playerGaugeWindow->SetHpValues(
               [] { return static_cast<std::int64_t>(g_session.m_mercenaryHp); },
               [] { return static_cast<std::int64_t>(g_session.m_mercenaryMaxHp); }
             );
-            this->playerGaugeWindow->SetSecondValues(
+            this->playerGaugeWindow->SetSpValues(
               [] { return static_cast<std::int64_t>(g_session.m_mercenarySp); },
               [] { return static_cast<std::int64_t>(g_session.m_mercenaryMaxSp); }
             );
-            this->playerGaugeWindow->SetSize(60, 9);
+            this->playerGaugeWindow->CreateWithSize(60, 9);
             break;
           }
           case NPC_ELEMENTAL_TYPE: {
-            this->playerGaugeWindow->SetFirstValues(
+            this->playerGaugeWindow->SetHpValues(
               [] { return static_cast<std::int64_t>(g_session.elementalHp); },
               [] { return static_cast<std::int64_t>(g_session.elementalMaxHp); }
             );
-            this->playerGaugeWindow->SetSecondValues(
+            this->playerGaugeWindow->SetSpValues(
               [] { return static_cast<std::int64_t>(g_session.elementalSp); },
               [] { return static_cast<std::int64_t>(g_session.elementalMaxSp); }
             );
-            this->playerGaugeWindow->SetSize(60, 9);
+            this->playerGaugeWindow->CreateWithSize(60, 9);
             break;
           }
           case NPC_ABR_TYPE: {
-            this->playerGaugeWindow->SetFirstValues(
+            this->playerGaugeWindow->SetHpValues(
               [this] { return g_session.FindSummonHp(this->render.accountId); },
               [this] { return g_session.FindSummonMaxHp(this->render.accountId); }
             );
-            this->playerGaugeWindow->SetSize(60, 5);
+            this->playerGaugeWindow->CreateWithSize(60, 5);
             this->playerGaugeWindow->actorKind = NPC_ABR_TYPE;
             break;
           }
           case NPC_BIONIC_TYPE: {
-            this->playerGaugeWindow->SetFirstValues(
+            this->playerGaugeWindow->SetHpValues(
               [this] { return g_session.FindSummonHp(this->render.accountId); },
               [this] { return g_session.FindSummonMaxHp(this->render.accountId); }
             );
-            this->playerGaugeWindow->SetSize(60, 5);
+            this->playerGaugeWindow->CreateWithSize(60, 5);
             this->playerGaugeWindow->actorKind = NPC_BIONIC_TYPE;
             break;
           }
         }
-        g_windowMgr.AddRenderedFront(this->playerGaugeWindow);
+        g_windowMgr.AddRenderedAtBack(this->playerGaugeWindow);
         if (this->playerGaugeWindow == nullptr) {
           return;
         }
@@ -972,14 +972,14 @@ void CNpc::SendMsg(
 
     if (this->pcGaugeWindow == nullptr) {
       this->pcGaugeWindow = new UIPcGage();
-      this->pcGaugeWindow->SetSize(60, 5);
-      g_windowMgr.AddRenderedFront(this->pcGaugeWindow);
+      this->pcGaugeWindow->CreateWithSize(60, 5);
+      g_windowMgr.AddRenderedAtBack(this->pcGaugeWindow);
       if (this->pcGaugeWindow == nullptr) {
         return;
       }
     }
     this->pcGaugeWindow->SetValues(static_cast<int>(b), static_cast<int>(c));
-    this->pcGaugeWindow->SetLimits(0, 0);
+    this->pcGaugeWindow->SetSecondaryValues(0, 0);
     const int y = this->render.screenY + ScaleByScreenHeight(12);
     this->pcGaugeWindow->Move(this->render.screenX - 30, y);
     return;
@@ -1051,7 +1051,7 @@ void CNpc::SetSprAct(int job, int value, int) {
   this->SetActorJob(job);
   this->SetSexBit(value);
   this->render.bodyPalette = 0;
-  if (g_session.IsGuildMemberCharacter(this->GetEffectiveJob(-1), name)) {
+  if (g_session.GetNpcBodyPaletteName(this->GetEffectiveJob(-1), name)) {
     this->render.bodyPalette = 1;
     this->objectName = name;
   }
@@ -1064,7 +1064,7 @@ void CNpc::SetSprJob(int job) {
   char actionName[128];
 
   this->render.spriteJob = 0;
-  this->render.shadowScale = g_session.GetNpcLocationRadius(job, false);
+  this->render.shadowScale = g_session.GetShadowFactor(job, false);
   if (g_session.IsNpcJob(job) == true) {
     this->render.spriteJob = job;
     std::sprintf(spriteName, "NPC\\%s.spr", g_session.GetJobName(job, -1));
@@ -1183,7 +1183,7 @@ void CNpc::Render(int argument) {
       float reciprocalDepth;
       g_renderer->ProjectViewport(&this->placement.position.x, matrix, &x, &y, &reciprocalDepth);
       CRenderer* renderer = g_renderer;
-      const float distance = renderer->ScaleDistance(reciprocalDepth);
+      const float distance = renderer->SpriteScaleFromRhw(reciprocalDepth);
       const float scale = distance / g_heightScale;
       this->render.distanceScale = scale;
 
@@ -1208,7 +1208,7 @@ void CNpc::Render(int argument) {
       float reciprocalDepth;
       g_renderer->ProjectViewport(&this->placement.position.x, matrix, &x, &y, &reciprocalDepth);
       CRenderer* renderer = g_renderer;
-      const float distance = renderer->ScaleDistance(reciprocalDepth);
+      const float distance = renderer->SpriteScaleFromRhw(reciprocalDepth);
       const float scale = distance / g_heightScale;
       this->render.distanceScale = scale;
 
@@ -1287,7 +1287,7 @@ bool CBlowEffect::OnProcess() {
 
 // OFFSET: 0x00DA3DF0
 // FUNCTION: fn_22407
-void CNpc::UpdateBubblePositions() {
+void CNpc::UpdateGaugeWindows() {
   if (this->playerGaugeWindow) {
     this->playerGaugeWindow->Move(
       this->render.screenX - 30,
@@ -1448,13 +1448,13 @@ CHalluPC::CHalluPC(CPc* source) {
 
 // OFFSET: 0x00DA28B0
 // FUNCTION: fn_22377
-void CNpc::UpdateMinimapMarker() {
-  if (g_session.IsAllyActor(this->render.accountId, this->GetEffectiveJob(-1)) != 1) {
+void CNpc::UpdateQuestMarker() {
+  if (g_session.IsNpcActor(this->render.accountId, this->GetEffectiveJob(-1)) != 1) {
     return;
   }
 
   CGameMode* mode = g_modeMgr.GetGameMode();
-  MinimapMarker* marker = mode->FindMinimapMarker(this->render.accountId);
+  MinimapMarker* marker = mode->FindQuestMark(this->render.accountId);
   if (marker && marker->effectType != QTYPE_NONE) {
     if (this->attachedEffect && marker->effectType == this->minimapMarkerCell[0] && marker->questIconId == this->minimapMarkerCell[1]) {
       return;
@@ -1523,7 +1523,7 @@ bool CNpc::OnProcess() {
       break;
     case JT_HIDDEN_NPC:
       this->ProcessDamageMessages();
-      this->UpdateGaugePositions();
+      this->UpdateActorWindows();
       result = this->ProcessState();
       break;
     case JT_EFFECTLAUNCHER:
@@ -1536,7 +1536,7 @@ bool CNpc::OnProcess() {
       if (this->render.color != 0xFFFFFFFF) {
         this->ModifyArgb(8, 8, 8, 8);
       }
-      this->UpdateGaugePositions();
+      this->UpdateActorWindows();
       result = this->ProcessState();
       break;
   }
@@ -1597,7 +1597,7 @@ bool CNpc::OnProcess() {
     this->SendMsg(nullptr, AM_UPDATEGAGE, 0, 0, 0, 0, 0, 0);
   }
 
-  this->UpdateBubblePositions();
+  this->UpdateGaugeWindows();
 
   if (g_session.homunAlive && g_session.homunEnemyGid == this->render.accountId) {
     this->SendMsg(nullptr, AM_MAKE_CURSOR_EFFECT, 0, 0, 0, 0, 0, 0);
@@ -1607,7 +1607,7 @@ bool CNpc::OnProcess() {
     this->SendMsg(nullptr, AM_DELETE_CURSOR_EFFECT, 0, 0, 0, 0, 0, 0);
   }
 
-  this->UpdateMinimapMarker();
+  this->UpdateQuestMarker();
 
   this->UpdateSummonAlpha();
 
@@ -1636,8 +1636,8 @@ void CBlurPC::Render(int argument) {
       this->DrawShadow(argument, this->render.scale);
     }
     if (this->render.enabled) {
-      if (IsObfuscatedMessage(this->render.accountId)) {
-        this->RenderOverlaySprite(matrix, 1);
+      if (IsSecondGameMasterSpriteAccount(this->render.accountId)) {
+        this->RenderBodyOnly(matrix, 1);
         return;
       }
 
@@ -1710,8 +1710,8 @@ void CHalluPC::Render(int argument) {
       this->DrawShadow(argument, this->render.scale);
     }
     if (this->render.enabled) {
-      if (IsObfuscatedMessage(this->render.accountId)) {
-        this->RenderOverlaySprite(matrix, 1);
+      if (IsSecondGameMasterSpriteAccount(this->render.accountId)) {
+        this->RenderBodyOnly(matrix, 1);
         return;
       }
 
@@ -1769,7 +1769,7 @@ void CNpc::SetState(int state, bool) {
       if (actor && actor->objectType == NPC_DISGUISED_TYPE) {
         isDisguised = true;
       }
-      if (g_session.IsAllyActor(this->render.accountId, this->GetEffectiveJob(-1)) == 1 && this->GetEffectiveJob(-1) != JT_MOB_TOMB &&
+      if (g_session.IsNpcActor(this->render.accountId, this->GetEffectiveJob(-1)) == 1 && this->GetEffectiveJob(-1) != JT_MOB_TOMB &&
           !isDisguised) {
         this->SetAction(MONSTER_SPRITE_ACTION_STAND, 4, MT_LOOP);
         this->RegisterPos();
@@ -1791,19 +1791,19 @@ void CNpc::SetState(int state, bool) {
             int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
             switch (this->pkModeOrPetPerformance) {
               case PET_PERFORMANCE1:
-                emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 7, hungerLevel);
+                emotion = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 7, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE1, 4, MT_ONETIME);
                 break;
               case PET_PERFORMANCE2:
-                emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 8, hungerLevel);
+                emotion = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 8, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE2, 4, MT_ONETIME);
                 break;
               case PET_PERFORMANCE3:
-                emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 9, hungerLevel);
+                emotion = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 9, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE3, 4, MT_ONETIME);
                 break;
               case PET_PERFORMANCE_S:
-                emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 5, hungerLevel);
+                emotion = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 5, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE_SPECIAL, 4, MT_ONETIME);
                 break;
               default:
@@ -1876,7 +1876,7 @@ void CNpc::SetState(int state, bool) {
           } else {
             this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
           }
-          this->attackMotion = static_cast<float>(this->GetAttackMotion());
+          this->attackMotion = static_cast<float>(this->GetAttackHitFrame());
           this->RegisterPos();
           this->LaunchAttackProjectile(this->hitTargetAid, this->render.speed * this->attackMotion);
           break;
@@ -1936,7 +1936,7 @@ void CNpc::SetState(int state, bool) {
 
 // OFFSET: 0x00E19090
 // FUNCTION: fn_23834
-const char* CSession::GetStateName(int event) {
+const char* CSession::GetMonsterTalkEventName(int event) {
   switch (event) {
   case MONSTER_TALK_ATTACK:
     return "attack";

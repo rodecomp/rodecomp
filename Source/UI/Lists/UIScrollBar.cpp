@@ -430,14 +430,14 @@ void UIScrollBar::Paint() {
   switch (this->vertical) {
   case SCROLLBAR_HORIZONTAL: {
     if (this->state == SCROLLBAR_STATE_UP_HOVER) {
-      this->DrawBitmap(1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1left.bmp"))), false);
+      this->DrawBitmap(1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1left.bmp"))), false);
     } else if (this->state == SCROLLBAR_STATE_UP_PRESSED) {
-      this->DrawBitmap(1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1left.bmp"))), false);
+      this->DrawBitmap(1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1left.bmp"))), false);
     } else {
-      this->DrawBitmap(1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1left.bmp"))), false);
+      this->DrawBitmap(1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1left.bmp"))), false);
     }
     {
-      CBitmapRes* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1mid.bmp")));
+      CBitmapRes* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1mid.bmp")));
       const int count = (this->geometry.width - this->arrowLength - 14) / 13 + ((this->geometry.width - this->arrowLength - 14) % 13 != 0);
       for (int index = 0; index < count; ++index) {
         this->DrawBitmap(this->arrowLength + index * 13, 0, middle, false);
@@ -447,41 +447,41 @@ void UIScrollBar::Paint() {
     this->FillRegion(this->geometry.width - this->arrowLength, 0, 13, this->geometry.height, 0xFFFF00FFu);
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
       this->DrawBitmap(
-        this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1right.bmp"))),
+        this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1right.bmp"))),
         true
       );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
       this->DrawBitmap(
-        this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1right.bmp"))),
+        this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1right.bmp"))),
         true
       );
     } else {
       this->DrawBitmap(
-        this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1right.bmp"))),
+        this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1right.bmp"))),
         true
       );
     }
     {
       const int thumb = this->arrowLength + this->ThumbOffset();
-      this->DrawBitmap(thumb, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1bar_left.bmp"))), true);
+      this->DrawBitmap(thumb, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1bar_left.bmp"))), true);
       const int length = this->ThumbLength();
       for (int offset = thumb + 4; offset < thumb + length - 4; offset += 4) {
-        this->DrawBitmap(offset, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1bar_mid.bmp"))), true);
+        this->DrawBitmap(offset, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1bar_mid.bmp"))), true);
       }
-      this->DrawBitmap(thumb + length - 4, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1bar_right.bmp"))), true);
+      this->DrawBitmap(thumb + length - 4, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll1bar_right.bmp"))), true);
     }
     break;
   }
   case SCROLLBAR_VERTICAL: {
     if (this->state == SCROLLBAR_STATE_UP_HOVER) {
-      this->DrawBitmap(0, 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0up.bmp"))), false);
+      this->DrawBitmap(0, 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0up.bmp"))), false);
     } else if (this->state == SCROLLBAR_STATE_UP_PRESSED) {
-      this->DrawBitmap(0, 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0up.bmp"))), false);
+      this->DrawBitmap(0, 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0up.bmp"))), false);
     } else {
-      this->DrawBitmap(0, 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0up.bmp"))), false);
+      this->DrawBitmap(0, 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0up.bmp"))), false);
     }
     {
-      CBitmapRes* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0mid.bmp")));
+      CBitmapRes* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0mid.bmp")));
       const int count = (this->geometry.height - this->arrowLength - 14) / 13 + ((this->geometry.height - this->arrowLength - 14) % 13 != 0);
       for (int index = 0; index < count; ++index) {
         this->DrawBitmap(0, this->arrowLength + index * 13, middle, false);
@@ -491,28 +491,28 @@ void UIScrollBar::Paint() {
     this->FillRegion(0, this->geometry.height - this->arrowLength, this->geometry.width, 13, 0xFFFF00FFu);
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
       this->DrawBitmap(
-        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0down.bmp"))),
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0down.bmp"))),
         true
       );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
       this->DrawBitmap(
-        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0down.bmp"))),
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0down.bmp"))),
         true
       );
     } else {
       this->DrawBitmap(
-        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0down.bmp"))),
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0down.bmp"))),
         true
       );
     }
     {
       const int thumb = this->arrowLength + this->ThumbOffset();
-      this->DrawBitmap(0, thumb, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0bar_up.bmp"))), true);
+      this->DrawBitmap(0, thumb, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0bar_up.bmp"))), true);
       const int length = this->ThumbLength();
       for (int offset = thumb + 4; offset < thumb + length - 4; offset += 4) {
-        this->DrawBitmap(0, offset, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0bar_mid.bmp"))), true);
+        this->DrawBitmap(0, offset, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0bar_mid.bmp"))), true);
       }
-      this->DrawBitmap(0, thumb + length - 4, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0bar_down.bmp"))), true);
+      this->DrawBitmap(0, thumb + length - 4, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\scroll0bar_down.bmp"))), true);
     }
     break;
   }
@@ -650,7 +650,7 @@ void UITabControl::ClearTabs() {
 
 // OFFSET: 0x0089C1B0
 // FUNCTION: fn_11582
-void UITabControl::SetFlag(int index, bool value) {
+void UITabControl::SetNewMark(int index, bool value) {
   if (index >= 0 && index < static_cast<int>(this->labels.size())) {
     this->flags[index] = value;
   }
@@ -726,7 +726,7 @@ int UITabControl::TabAt(int x, int y) {
 
 // OFFSET: 0x00880BB0
 // FUNCTION: fn_11285
-const char* UIChatHisBox::HistoryText(unsigned int index) {
+const char* UIChatHisBox::LineSpeaker(unsigned int index) {
   if (index < this->history.size() && this->history[index].size() > 0) {
     return this->history[index].c_str();
   }
@@ -749,19 +749,19 @@ void UIChatHisBox::Clear() {
 
 // OFFSET: 0x0087F520
 // FUNCTION: fn_11272
-void UIEditCtrl_Custom::DrawLabel(int x, int y, const char* text) {
+void UIEditCtrl_Custom::DrawInputText(int x, int y, const char* text) {
   const std::uint32_t outline = this->secondColor;
   if (outline == 0xFFFFFFFF) {
     this->DrawTextAt(x, y, text, 0, 0, 12, this->textColor, this->labelBold, 0);
     return;
   }
 
-  this->DrawOutlinedLabel(x, y, text, this->textColor, outline, 0, 0, 12, this->labelBold);
+  this->DrawEmboldenedInputText(x, y, text, this->textColor, outline, 0, 0, 12, this->labelBold);
 }
 
 // OFFSET: 0x0089E4A0
 // FUNCTION: fn_52176
-void UIEditCtrl_Custom::DrawOutlinedLabel(
+void UIEditCtrl_Custom::DrawEmboldenedInputText(
   int x, int y, const char* text, std::uint32_t color, std::uint32_t outline, int length, int family, int height, unsigned char bold
 ) {
   if (length > 0) {
@@ -783,7 +783,7 @@ void UIEditCtrl_Custom::PaintText() {
   const int y = this->labelOffsetY + this->textY;
   std::string display;
 
-  if (g_windowMgr.GetHoverWindow() == this) {
+  if (g_windowMgr.GetFocusWindow() == this) {
     this->Synchronize();
     int begin;
     int end;
@@ -792,7 +792,7 @@ void UIEditCtrl_Custom::PaintText() {
       begin = std::min(this->anchor, this->cursor);
       end = std::max(this->anchor, this->cursor);
     } else {
-      const char* prefix = g_serverLanguage->Prefix(false);
+      const char* prefix = g_serverLanguage->CharsetPrefix(false);
       display = prefix + this->text;
       begin = std::min(this->anchor, this->cursor) + static_cast<int>(std::strlen(prefix));
       end = std::max(this->anchor, this->cursor) + static_cast<int>(g_serverLanguage->candidate.size()) + static_cast<int>(std::strlen(prefix));
@@ -809,17 +809,17 @@ void UIEditCtrl_Custom::PaintText() {
 
     if (std::abs(g_serverLanguage->cursor - g_serverLanguage->anchor) != 0) {
       this->DrawSelection(x + left, right - left);
-      this->DrawLabel(x, y, display.c_str());
+      this->DrawInputText(x, y, display.c_str());
     } else if (g_serverLanguage->candidate.size() != 0) {
       this->MoveCandidateWindow(left);
       this->MoveReadingWindow(right);
       if (0 == timeGetTime() / 500 % 2) {
         this->DrawSelection(x + left, std::max(right - left, 2));
       }
-      this->DrawLabel(x, y, display.c_str());
+      this->DrawInputText(x, y, display.c_str());
     } else {
-      this->DrawLabel(x, y, display.c_str());
-      if (IsInputSuggestionAllowed() == true && 0 == timeGetTime() / 500 % 2) {
+      this->DrawInputText(x, y, display.c_str());
+      if (ShouldDrawCaret() == true && 0 == timeGetTime() / 500 % 2) {
         this->DrawTextAt(x + left - 2, y, "|", 0, 0, 12, this->textColor, 0, 0);
       }
     }
@@ -836,7 +836,7 @@ void UIEditCtrl_Custom::PaintText() {
       const float center = this->geometry.width * 0.5f;
       x = static_cast<int>(center - this->TextWidth(display.c_str(), 0, 0, 12, this->labelBold, 0) * 0.5f);
     }
-    this->DrawLabel(x, y, display.c_str());
+    this->DrawInputText(x, y, display.c_str());
   }
 
   if (this->invalidatesParent != 0 && this->parent) {
@@ -854,7 +854,7 @@ void UIBasicItemCtrl::DrawItemIcon(int x, int y, int, bool compact) {
 
   char path[128];
   g_session.IconPath(FormatOwnedString("%d", id).c_str(), path, this->m_item.identified);
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
   if (bitmap) {
     this->DrawBitmap(x, y, bitmap, true);
   }
@@ -886,8 +886,8 @@ void UIChatHisBox::OnLBtnDblClk(int, int) {
   }
 
   const unsigned int index = static_cast<unsigned int>(this->selected);
-  if (this->HistoryText(index) != nullptr) {
-    this->parent->SendMsg(this, UM_COMMAND, ID_NAME, reinterpret_cast<std::intptr_t>(this->HistoryText(index)), 0, 0);
+  if (this->LineSpeaker(index) != nullptr) {
+    this->parent->SendMsg(this, UM_COMMAND, ID_NAME, reinterpret_cast<std::intptr_t>(this->LineSpeaker(index)), 0, 0);
   }
 }
 
@@ -983,7 +983,7 @@ void UIScrollBar::SetRange(int maximum, int visible, int total) {
 
 // OFFSET: 0x00895AC0
 // FUNCTION: fn_11509
-void UIComboBox::Refresh() {
+void UIComboBox::UpdateScrollBar() {
   const int visible = this->geometry.height / this->lineHeight;
   int overflow = static_cast<int>(this->lines.size()) - visible;
 
@@ -1022,7 +1022,7 @@ void UIComboBox::Refresh() {
 
 // OFFSET: 0x00895C30
 // FUNCTION: fn_11510
-void UIComboBoxEx::Refresh() {
+void UIComboBoxEx::UpdateScrollBar() {
   const int visible = this->geometry.height / this->lineHeight;
   int overflow = static_cast<int>(this->lines.size()) - visible;
 
@@ -1065,7 +1065,7 @@ void UIComboBoxEx::Refresh() {
 
 // OFFSET: 0x00895D80
 // FUNCTION: fn_11511
-void UIComboBoxID::Refresh() {
+void UIComboBoxID::UpdateScrollBar() {
   const int visible = this->geometry.height / this->lineHeight;
   int overflow = static_cast<int>(this->lines.size()) - visible;
 
@@ -1108,7 +1108,7 @@ void UIComboBoxID::Refresh() {
 
 // OFFSET: 0x00895ED0
 // FUNCTION: fn_11512
-void UIListBox::Refresh() {
+void UIListBox::UpdateScrollBar() {
   const int visible = this->geometry.height / this->lineHeight;
   int overflow = static_cast<int>(this->lines.size()) - visible;
   if (overflow < 0) {
@@ -1131,7 +1131,7 @@ void UIListBox::Refresh() {
 
 // OFFSET: 0x00895FC0
 // FUNCTION: fn_11513
-void UIListBoxEx::Refresh() {
+void UIListBoxEx::UpdateScrollBar() {
   const int visible = this->geometry.height / this->lineHeight;
   int overflow = static_cast<int>(this->lines.size()) - visible;
   if (overflow < 0) {
@@ -1154,7 +1154,7 @@ void UIListBoxEx::Refresh() {
 
 // OFFSET: 0x00896060
 // FUNCTION: fn_11514
-void UIListBoxID::Refresh() {
+void UIListBoxID::UpdateScrollBar() {
   const int visible = this->geometry.height / this->lineHeight;
   int overflow = static_cast<int>(this->lines.size()) - visible;
   if (overflow < 0) {
@@ -1176,7 +1176,7 @@ void UIListBoxID::Refresh() {
 
 // OFFSET: 0x00896100
 // FUNCTION: fn_11515
-void UITextViewEX::Refresh() {
+void UITextViewEX::UpdateScrollBar() {
   const int visible = this->geometry.height / this->lineHeight;
   int overflow = static_cast<int>(this->lineLinks.size()) - visible;
   if (overflow < 0) {
@@ -1392,8 +1392,8 @@ void UITabControl::HideEdit() {
   this->edit->SetText("");
   this->edit->Move(-100, -100);
 
-  if (g_windowMgr.GetHoverWindow() == this->edit) {
-    g_windowMgr.NotifyHoverWindow();
+  if (g_windowMgr.GetFocusWindow() == this->edit) {
+    g_windowMgr.FinishFocusEdit();
   }
 }
 
@@ -1458,7 +1458,7 @@ void UIChatHisBox::DropOldestLines() {
   }
   this->history.resize(half);
 
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x0087D080
@@ -1491,7 +1491,7 @@ void UIChatHisBox::ShiftNaviLinks() {
 
 // OFFSET: 0x0087CA70
 // FUNCTION: fn_11255
-void UIChatHisBox::ClearNaviLinks() {
+void UIChatHisBox::ClearItemTags() {
   for (auto row = this->itemTags.begin(); row != this->itemTags.end();) {
     for (unsigned int index = 0; index < row->size(); ++index) {
       this->RemoveChild((*row)[index], 1);
@@ -1510,7 +1510,7 @@ void UIChatHisBox::ResetContents() {
   this->historyColors.clear();
   this->historyItemIds.clear();
   this->Clear();
-  this->ClearNaviLinks();
+  this->ClearItemTags();
   this->ShiftNaviLinks();
 }
 
@@ -1535,7 +1535,7 @@ void UIChatHisBox::DropOldestRecords() {
   }
   this->historyItemIds.resize(half);
 
-  this->RebuildHistory();
+  this->RebuildLines();
 }
 
 // OFFSET: 0x0087CEC0
@@ -1580,7 +1580,7 @@ int UITreeView::LayoutNodes(std::list<UITreeNode*>& nodes, int x, int y) {
       int bottom = y;
       if (this->itemCount >= first && this->itemCount < last) {
         if ((*it)->icon > -1) {
-          auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((*it)->icons[(*it)->icon].c_str())));
+          auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((*it)->icons[(*it)->icon].c_str())));
           bottom = bitmap->image.height + y;
           if (bottom < this->geometry.height) {
             this->DrawBitmap(labelX, y, bitmap, true);
@@ -1877,7 +1877,7 @@ int UITreeView::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       g_windowMgr.SetFocus(this->edit);
       this->Invalidate();
     } else if (b == 1) {
-      if (g_windowMgr.GetHoverWindow() == this->edit) {
+      if (g_windowMgr.GetFocusWindow() == this->edit) {
         const std::size_t length = std::strlen(this->edit->Text());
         if (this->parent) {
           this->parent->SendMsg(this, UM_CHANGE_TVITEM_TEXT, reinterpret_cast<std::intptr_t>(this->edit->Text()), length + 1, 0, 0);
@@ -2126,7 +2126,7 @@ void UITabControl::Configure(
   this->ClearTabs();
 
   this->edit = new UIEditCtrl2();
-  this->edit->SetSize(100, 19);
+  this->edit->CreateWithSize(100, 19);
   this->edit->Move(-100, -100);
   this->AddChild(this->edit);
 }
@@ -2166,9 +2166,9 @@ static std::string ItemTagButtonLabel(const UIItemTagButton* button) {
 
 // OFFSET: 0x008816E0
 // FUNCTION: fn_11299
-bool UIChatHisBox::Name(const std::string& encoded, std::string& output) {
+bool UIChatHisBox::LinkDisplayName(const std::string& encoded, std::string& output) {
   if (encoded.substr(0, 6) == "00000T") {
-    const int id = g_navigationLinkParser->ItemLinkMessageId(encoded);
+    const int id = g_navigationLinkParser->GetLinkedItemId(encoded);
 
     if (g_itemTagOwner->maxTipId >= id) {
       std::string abbreviated;
@@ -2197,7 +2197,7 @@ bool UIChatHisBox::Name(const std::string& encoded, std::string& output) {
 
 // OFFSET: 0x0087FD70
 // FUNCTION: fn_11275
-bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& position, const char* original) {
+bool UIChatHisBox::ExtractItemLink(std::string& remaining, std::string& encoded, unsigned& position, const char* original) {
   std::size_t close = remaining.find(g_itemLinkTagEnd.c_str(), 0, g_itemLinkTagEnd.size());
 
   if (close == std::string::npos) {
@@ -2228,7 +2228,7 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
         remaining = original;
         std::string name("");
 
-        if (!this->Name(encoded, name)) {
+        if (!this->LinkDisplayName(encoded, name)) {
           position += encoded.size() + g_itemLinkTagEnd.size() + g_itemLinkTagBegin.size();
           remaining = remaining.substr(position);
           return true;
@@ -2246,7 +2246,7 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
 
 // OFFSET: 0x00879390
 // FUNCTION: fn_11216
-std::string UIChatHisBox::Convert(const std::string& text) {
+std::string UIChatHisBox::ResolveItemLinks(const std::string& text) {
   if (!_mbsstr(reinterpret_cast<const unsigned char*>(text.c_str()), reinterpret_cast<const unsigned char*>(g_itemLinkTagBegin.c_str()))) {
     return text;
   }
@@ -2259,14 +2259,14 @@ std::string UIChatHisBox::Convert(const std::string& text) {
   for (;;) {
     std::string encoded = "";
 
-    if (!this->Next(remaining, encoded, position, text.c_str())) {
+    if (!this->ExtractItemLink(remaining, encoded, position, text.c_str())) {
       break;
     }
 
     result += text.substr(previous, position - previous);
     std::string name = "";
 
-    if (this->Name(encoded, name)) {
+    if (this->LinkDisplayName(encoded, name)) {
       name = this->BracketName(name);
       result += name;
       position += encoded.size() + g_itemLinkTagBegin.size() + g_itemLinkTagEnd.size();
@@ -2281,7 +2281,7 @@ std::string UIChatHisBox::Convert(const std::string& text) {
 
 // OFFSET: 0x00882460
 // FUNCTION: fn_11305
-std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& source) {
+std::string UIChatHisBox::CreateItemLinkButtons(const char* lineText, std::string& source) {
   if (source.find(g_itemLinkTagBegin) == std::string::npos) {
     return lineText;
   }
@@ -2296,7 +2296,7 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
   while (true) {
     std::string encoded = "";
     previous = position;
-    if (!this->Next(remaining, encoded, position, source.c_str())) {
+    if (!this->ExtractItemLink(remaining, encoded, position, source.c_str())) {
       break;
     }
     if (result.size() >= std::strlen(lineText)) {
@@ -2315,11 +2315,11 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
     result += prefix;
 
     if (encoded.substr(0, 6) == "00000T") {
-      const int titleId = g_navigationLinkParser->ItemLinkMessageId(encoded);
+      const int titleId = g_navigationLinkParser->GetLinkedItemId(encoded);
       if (g_itemTagOwner->maxTipId >= titleId) {
         std::string label;
         const std::string title = g_itemTagOwner->Title(titleId, &label, 17);
-        if (!title.empty() && (button = this->CreateItemTagButton(title, label, titleId, this, 0x7F00E4)) != nullptr) {
+        if (!title.empty() && (button = this->CreateTipTagButton(title, label, titleId, this, 0x7F00E4)) != nullptr) {
           buttons.push_back(button);
           button->line = static_cast<int>(this->lines.size());
           button->column = this->TextWidth(result.c_str(), 0, 0, 12, 0, 0) - this->horizontalOffset;
@@ -2383,7 +2383,7 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
 
 // OFFSET: 0x00883460
 // FUNCTION: fn_11306
-std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& source) {
+std::string UIChatHisBox::CreateNavigationLinkButtons(const char* text, std::string& source) {
   if (_mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>(linkOpenTag)) == nullptr &&
       _mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>(linkCloseTag)) == nullptr) {
     const std::size_t position = source.find(text);
@@ -2544,12 +2544,12 @@ void UIChatHisBox::AddItemLinkLine(const char* text, unsigned long& color, int m
   }
 
   std::vector<std::string> wrapped;
-  const std::string converted = this->Convert(text);
+  const std::string converted = this->ResolveItemLinks(text);
   this->WrapLinkText(mode, &wrapped, converted);
   this->RewrapLinkLines(wrapped, mode);
   std::string source = text;
   for (unsigned int line = 0; line < wrapped.size(); ++line) {
-    wrapped[line] = this->RenderItemLinks(wrapped[line].c_str(), source);
+    wrapped[line] = this->CreateItemLinkButtons(wrapped[line].c_str(), source);
     if (line > 0) {
       this->lineColors.push_back(color);
       this->history.push_back("");
@@ -2572,7 +2572,7 @@ void UIChatHisBox::AddNavigationLinkLine(const char* text, unsigned long& color,
   this->RewrapLinkLines(wrapped, mode);
   std::string source = text;
   for (unsigned int line = 0; line < wrapped.size(); ++line) {
-    wrapped[line] = this->RenderNavigationLinks(wrapped[line].c_str(), source);
+    wrapped[line] = this->CreateNavigationLinkButtons(wrapped[line].c_str(), source);
     if (line > 0) {
       this->lineColors.push_back(color);
     }
@@ -2583,7 +2583,7 @@ void UIChatHisBox::AddNavigationLinkLine(const char* text, unsigned long& color,
 // OFFSET: 0x0087C2A0
 // FUNCTION: fn_11252
 void UIString::SetText(int width, int height, std::string text) {
-  this->SetSize(width, height);
+  this->CreateWithSize(width, height);
   if (text == "\n") {
     this->Resize(5, 5);
     this->text = text;
@@ -2659,6 +2659,6 @@ void UINaviLinkButton::OpenNavigation() {
       return;
     }
 
-    g_navigationManager.SetDestinationMap(map, x, y);
+    g_navigationManager.ShowMapLocation(map, x, y);
   }
 }

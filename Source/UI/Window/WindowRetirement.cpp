@@ -18,7 +18,7 @@ void UIWindowMgr::BroadcastPageDown() {
 
 // OFFSET: 0x00AA2C40
 // FUNCTION: fn_51902
-void UIWindowMgr::BroadcastMsg3() {
+void UIWindowMgr::BroadcastPageUp() {
   for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
     if ((*it)->IsFrameWnd()) {
       (*it)->SendMsg(nullptr, UM_PAGEUPPUSH, 0, 0, 0, 0);
@@ -28,10 +28,10 @@ void UIWindowMgr::BroadcastMsg3() {
 
 // OFFSET: 0x00AA71E0
 // FUNCTION: fn_17235
-void UIWindowMgr::DismissTransient() {
-  if (this->transientWnd) {
-    this->Schedule(this->transientWnd);
-    this->transientWnd = nullptr;
+void UIWindowMgr::DiscardDraggedPartyMember() {
+  if (this->draggedPartyMemberWnd) {
+    this->RetireWindow(this->draggedPartyMemberWnd);
+    this->draggedPartyMemberWnd = nullptr;
   }
 }
 
@@ -46,7 +46,7 @@ void UIWindowMgr::DestroyBackgroundSurface() {
 
 // OFFSET: 0x00A8FB80
 // FUNCTION: fn_17147
-void UIWindowMgr::SubmitActiveDialog() {
+void UIWindowMgr::SendDownPush() {
   if (this->choose3Wnd) {
     this->choose3Wnd->SendMsg(nullptr, UM_DOWNPUSH, 0, 0, 0, 0);
   } else if (this->sayDialogWnd) {
@@ -61,8 +61,8 @@ void UIWindowMgr::SubmitActiveDialog() {
     this->chooseWarpWnd->SendMsg(nullptr, UM_DOWNPUSH, 0, 0, 0, 0);
   } else if (this->makeTargetListWnd) {
     this->makeTargetListWnd->SendMsg(nullptr, UM_DOWNPUSH, 0, 0, 0, 0);
-  } else if (this->hoverWindow) {
-    this->hoverWindow->SendMsg(nullptr, UM_DOWNPUSH, 0, 0, 0, 0);
+  } else if (this->focusWindow) {
+    this->focusWindow->SendMsg(nullptr, UM_DOWNPUSH, 0, 0, 0, 0);
   } else {
     for (auto entry = this->rendered.begin(); entry != this->rendered.end(); ++entry) {
       if ((*entry)->IsFrameWnd()) {

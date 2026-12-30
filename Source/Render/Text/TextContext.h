@@ -24,7 +24,7 @@ public:
   void Draw(int x, int y, const char* text, int bytes);
   void DrawPair(int x, int y, const char* text, int bytes);
   static unsigned CodePage(unsigned charset);
-  static unsigned Marker(const char* text, unsigned bytes);
+  static unsigned FindCharsetMarker(const char* text, unsigned bytes);
   // INLINED
   HDC Dc() const { return this->m_dc; }
 

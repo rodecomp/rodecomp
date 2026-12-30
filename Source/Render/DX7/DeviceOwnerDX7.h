@@ -24,13 +24,13 @@ public:
   HRESULT Clear(DWORD color);
   HRESULT ClearDepth();
   HRESULT RestoreSurfaces();
-  HRESULT BlitBackBuffer();
+  HRESULT CopyPrimaryToBackBuffer();
   HRESULT CreateDepthBuffer();
   void ConvertPalette(std::uint32_t* output, const PALETTEENTRY* palette, int count);
   CDCBitmap* CreateBitmap(int width, int height);
-  CSurface* CreateSurface(std::uint32_t width, std::uint32_t height);
+  CSurface* CreateWallpaperSurface(std::uint32_t width, std::uint32_t height);
   HRESULT FlipToGDISurface(int redrawFrame);
-  HRESULT RestoreDepthBuffer();
+  HRESULT RestoreDepthAndSurfaces();
   HRESULT Present(bool wait);
   int RestoreLostSurfaces();
   void MarkSurfacesLost();
@@ -41,13 +41,13 @@ public:
   void UpdateMipmapFiltering();
   void PrepareErrorDialog();
   // INLINED
-  void RestoreDisplayMode() {
+  void EvictManagedTextures() {
     if (this->direct3D) {
       this->direct3D->EvictManagedTextures();
     }
   }
   HRESULT RestoreAllSurfaces();
-  void SetDialogClipper(int enabled);
+  void SetWindowClipper(int enabled);
   bool CalibrateTextureCoordinates();
   CRenderer* CreateRenderer();
   std::uint16_t PackColor(int red, int green, int blue);

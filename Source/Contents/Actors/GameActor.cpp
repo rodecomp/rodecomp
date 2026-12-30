@@ -162,7 +162,7 @@ int CGameObject::GetDir(float rot) {
 
 // OFFSET: 0x00CAB740
 // FUNCTION: fn_21029
-int CGameObject::Get8Dir2(float rot, int flag) {
+int CGameObject::Get8DirRounded(float rot, int flag) {
   CGameMode* gameMode = g_modeMgr.GetGameMode();
 
   if (!gameMode) {
@@ -211,7 +211,7 @@ int CGameActor::Get8Dir(float angle) {
 
   if ((g_session.IsPlayerJob(this->GetEffectiveJob(-1)) && (this->render.animation == 0 || this->render.animation == 8 || this->render.animation == 16)) ||
       (this->GetEffectiveJob(-1) > JT_WARPNPC && this->GetEffectiveJob(-1) < JT_MON_BEGIN && this->render.animation == 0) ||
-      (g_session.IsHirelingJob(this->GetEffectiveJob(-1)) &&
+      (g_session.IsMercenaryJob(this->GetEffectiveJob(-1)) &&
        (this->render.animation == 0 || this->render.animation == 8 || this->render.animation == 16))) {
     if (relative < 22.5f || relative > 337.5f) {
       return SPRITE_DIR_DOWN;
@@ -292,14 +292,14 @@ void CRenderObject::DrawSprite(int argument, bool seasonal, float offset) {
   float y;
   float reciprocalDepth;
   g_renderer->ProjectViewport(origin, matrix, &x, &y, &reciprocalDepth);
-  float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+  float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
 
   float extra = offset;
   if (CEffect* effect = g_effectMgr->Find(static_cast<int>(this->render.accountId), EF_CHANGE_SIZE)) {
     extra += effect->scaleParameter;
   }
   if (g_championMonsterMgr->IsChampion(static_cast<int>(this->render.spriteJob))) {
-    extra += g_championMonsterMgr->GetValue(static_cast<int>(this->render.spriteJob));
+    extra += g_championMonsterMgr->GetSizeFactor(static_cast<int>(this->render.spriteJob));
   }
   if (0.0f != extra) {
     distanceScale *= extra;
@@ -307,7 +307,7 @@ void CRenderObject::DrawSprite(int argument, bool seasonal, float offset) {
 
   this->render.distanceScale = distanceScale / g_heightScale;
   const float scale =
-    g_renderer->UiScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * this->render.distanceScale;
+    g_renderer->ScreenScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * this->render.distanceScale;
 
   bool drawn = false;
   RenderBounds bounds;
@@ -316,7 +316,7 @@ void CRenderObject::DrawSprite(int argument, bool seasonal, float offset) {
   bounds.right = 0.0f;
   bounds.bottom = 0.0f;
   bounds.offset = reciprocalDepth;
-  this->ScaleByPulse(distanceScale);
+  this->ScaleByShrinkAndGrow(distanceScale);
 
   for (int index = 0; index < frame.cellCount; ++index) {
     const SpriteFrameCell& cell = frame.Cell(index);
@@ -368,7 +368,7 @@ void CRenderObject::DrawSprite(int argument, bool seasonal, float offset) {
       quad.topRhw = topRhw - 0.0000003f;
     }
 
-    if (g_session.IsScreenShakeActive()) {
+    if (g_session.IsIllusionActive()) {
       quad.angle = 180.0f;
       this->DrawQuad(quad, palette, blend, (x - quad.right) + (x - quad.left), (y - quad.bottom) + (y - quad.top), 0);
     } else {
@@ -424,10 +424,10 @@ void CGameActor::RenderMercenary(const float* matrix, int job) {
   float y;
   float reciprocalDepth;
   g_renderer->ProjectViewport(origin, matrix, &x, &y, &reciprocalDepth);
-  const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+  const float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
   this->render.distanceScale = distanceScale / g_heightScale;
   const float scale =
-    g_renderer->UiScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * this->render.distanceScale;
+    g_renderer->ScreenScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * this->render.distanceScale;
 
   char path[256];
   char accessory[256];
@@ -733,7 +733,7 @@ void CGameActor::RenderMercenary(const float* matrix, int job) {
         this->DrawPulseOutline(cell, &box, scale, bottomRhw, topRhw, palette, image, color);
       }
 
-      if (g_session.IsScreenShakeActive()) {
+      if (g_session.IsIllusionActive()) {
         this->DrawFlippedQuad(quad, palette, blend, x, y, 0);
       } else {
         this->DrawQuad(quad, palette, blend, 0.0f, 0.0f, 0);
@@ -752,7 +752,7 @@ void CGameActor::RenderMercenary(const float* matrix, int job) {
 
 // INLINED
 static float PulsedScale(CRenderObject* object, float scale) {
-  object->ScaleByPulse(scale);
+  object->ScaleByShrinkAndGrow(scale);
   return scale;
 }
 
@@ -776,7 +776,7 @@ void CRenderObject::DrawShadow(int argument, float scale) {
   float screenY;
   float reciprocalDepth;
   g_renderer->ProjectViewport(&position.x, matrix, &screenX, &screenY, &reciprocalDepth);
-  const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+  const float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
 
   CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load("shadow.spr"));
   CActRes* action = static_cast<CActRes*>(ResourceMgr::Instance().Load("shadow.act"));
@@ -809,7 +809,7 @@ void CRenderObject::DrawShadow(int argument, float scale) {
   quad.angle = static_cast<float>(cell.rotation);
   quad.image = image;
 
-  if (g_session.IsScreenShakeActive()) {
+  if (g_session.IsIllusionActive()) {
     this->DrawFlippedQuad(quad, sprite->palette, 257, screenX, screenY, 0);
     return;
   }
@@ -982,7 +982,7 @@ void CRenderObject::DrawFlippedQuad(SpriteQuad& quad, const std::uint32_t* palet
 // OFFSET: 0x00CB3FA0
 // FUNCTION: fn_21108
 void CRenderObject::SetActionSpeed(float speed) {
-  speed *= this->render.action->Speed(this->render.animation);
+  speed *= this->render.action->FrameDelay(this->render.animation);
 
   if (g_replayAnimationScaling != 0) {
     speed *= Replay::Instance().AnimationScale();
@@ -995,7 +995,7 @@ void CRenderObject::SetActionSpeed(float speed) {
 
 // OFFSET: 0x00CB3FF0
 // FUNCTION: fn_21109
-void CRenderObject::SendValueMessage(int value, CGameObject* target) {
+void CRenderObject::SendAttackRequest(int value, CGameObject* target) {
   if (target) {
     target->SendMsg(nullptr, AM_REQ_ATTACK, value, 0, 0, 0, 0, 0);
   }
@@ -1330,7 +1330,7 @@ void CGameActor::SendMsg(
     if (!g_serviceOptions.Get(TT_MISS_EFFECT_ON_OFF)) {
       break;
     }
-    CGameObject* effect = mode->SpawnDamageMsgEffect(&this->placement.position, static_cast<int>(b), this->render.accountId);
+    CGameObject* effect = mode->SpawnMissMsgEffect(&this->placement.position, static_cast<int>(b), this->render.accountId);
     this->msgEffectList.push_back(effect);
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     ++this->damageNumberCount;
@@ -2011,7 +2011,7 @@ void CGameActor::SendMsg(
   }
   case AM_WILL_BE_ATTACK:
     this->SetState(ST_ATTACK, 1);
-    this->attackMotion = static_cast<float>(this->GetAttackMotion());
+    this->attackMotion = static_cast<float>(this->GetAttackHitFrame());
     this->RegisterPos();
     this->render.motionStartTime = timeGetTime();
     this->render.curMotion = 4;
@@ -2232,13 +2232,13 @@ void CGameActor::SendMsg(
   }
   case AM_DELETE_SHOP_TITLE:
     if (this->actorWindows[2] != 0) {
-      g_windowMgr.Schedule(this->actorWindows[2]);
+      g_windowMgr.RetireWindow(this->actorWindows[2]);
       this->actorWindows[2] = 0;
     }
     break;
   case AM_DELETE_CHAT_TITLE:
     if (this->actorWindows[1] != 0) {
-      g_windowMgr.Schedule(this->actorWindows[1]);
+      g_windowMgr.RetireWindow(this->actorWindows[1]);
       this->actorWindows[1] = 0;
     }
     break;
@@ -2246,8 +2246,8 @@ void CGameActor::SendMsg(
     if (this->actorWindows[2] == 0) {
       UIMerchantShopTitle* title = new UIMerchantShopTitle(0);
       this->actorWindows[2] = title;
-      title->SetSize(140, 34);
-      g_windowMgr.AddRenderedFront(this->actorWindows[2]);
+      title->CreateWithSize(140, 34);
+      g_windowMgr.AddRenderedAtBack(this->actorWindows[2]);
     }
     this->actorWindows[2]->SendMsg(nullptr, UM_SETINFO, b, this->render.font, 0, 0);
     this->actorWindows[2]->SendMsg(nullptr, UM_SETNAID, this->render.accountId, 0, 0, 0);
@@ -2262,8 +2262,8 @@ void CGameActor::SendMsg(
     if (this->actorWindows[1] == 0) {
       UIChatRoomTitle* title = new UIChatRoomTitle();
       this->actorWindows[1] = title;
-      title->SetSize(140, 34);
-      g_windowMgr.AddRenderedFront(this->actorWindows[1]);
+      title->CreateWithSize(140, 34);
+      g_windowMgr.AddRenderedAtBack(this->actorWindows[1]);
     }
     this->actorWindows[1]->SendMsg(nullptr, UM_SETINFO, b, this->render.font, 0, 0);
     const int top = this->render.screenY - ScaleByScreenHeight(110);
@@ -2276,19 +2276,19 @@ void CGameActor::SendMsg(
       static float s_rechargeGaugeOffsetY = static_cast<float>(g_renderer->viewport.height * 81 / 480);
       UIRechargeGage* gauge = new UIRechargeGage();
       this->actorWindows[3] = gauge;
-      gauge->SetSize(60, 6);
+      gauge->CreateWithSize(60, 6);
       this->actorWindows[3]->Move(
         this->render.screenX - 30,
         static_cast<int>(static_cast<float>(this->render.screenY) - s_rechargeGaugeOffsetY * this->render.distanceScale)
       );
-      g_windowMgr.AddRenderedFront(this->actorWindows[3]);
+      g_windowMgr.AddRenderedAtBack(this->actorWindows[3]);
     }
     this->skillRechargeEndTick = timeGetTime() + static_cast<std::uint32_t>(b);
     this->skillRechargeStartTick = timeGetTime();
     break;
   case AM_DELETE_SKILL_RECHARGEGAGE:
     if (this->actorWindows[3] != 0) {
-      g_windowMgr.Schedule(this->actorWindows[3]);
+      g_windowMgr.RetireWindow(this->actorWindows[3]);
       this->actorWindows[3] = 0;
       if (this->render.accountId == g_session.m_aid) {
         if (g_session.m_progressPending == true) {
@@ -2305,7 +2305,7 @@ void CGameActor::SendMsg(
     UINewChatWnd* const chatWnd = g_windowMgr.chatWnd;
     if (chatWnd != nullptr) {
       std::string raw(reinterpret_cast<const char*>(b));
-      text = chatWnd->ConvertChat(raw);
+      text = chatWnd->ResolveTextLinks(raw);
     }
     CTagMgr* parser = g_navigationLinkParser;
     text = parser->DisplayNavigationLink(text);
@@ -2318,8 +2318,8 @@ void CGameActor::SendMsg(
       if (this->actorWindows[0] == 0) {
         UITransBalloonText* created = new UITransBalloonText();
         this->actorWindows[0] = created;
-        created->SetSize(8, 8);
-        g_windowMgr.AddRenderedFront(this->actorWindows[0]);
+        created->CreateWithSize(8, 8);
+        g_windowMgr.AddRenderedAtBack(this->actorWindows[0]);
       }
       if (this->actorWindows[0] != 0) {
         if (this->render.accountId == g_session.m_aid) {
@@ -2457,7 +2457,7 @@ void CGameActor::SendMsg(
       if (g_session.m_secondHigh99LvAuraSub > 0) {
         second = g_session.m_secondHigh99LvAuraSub;
       }
-    } else if (g_session.IsMercenaryJob(this->GetEffectiveJob(-1))) {
+    } else if (g_session.IsHomunculusJob(this->GetEffectiveJob(-1))) {
       if (g_session.m_homun99LvAura > 0) {
         first = g_session.m_homun99LvAura;
       }
@@ -2492,7 +2492,7 @@ void CGameActor::SendMsg(
     this->auraLevel = g_session.m_maxBaseLevel;
     int first = EF_LEVEL160;
     int second = EF_LEVEL160_SUB;
-    if (g_session.IsMercenaryJob(this->GetEffectiveJob(-1))) {
+    if (g_session.IsHomunculusJob(this->GetEffectiveJob(-1))) {
       first = EF_LEVEL150;
       second = EF_LEVEL150_SUB;
       if (g_session.m_homunMaxLvAura > 0) {
@@ -2635,7 +2635,7 @@ void CGameActor::SendMsg(
       break;
     case EFST_TWOHANDQUICKEN:
     case EFST_ONEHANDQUICKEN: {
-      while (this->HasId(EF_MAKEBLUR)) {
+      while (this->HasEffect(EF_MAKEBLUR)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEBLUR, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2647,7 +2647,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_SPEARQUICKEN: {
-      while (this->HasId(EF_MAKEBLUR)) {
+      while (this->HasEffect(EF_MAKEBLUR)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEBLUR, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2659,7 +2659,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_NJ_BUNSINJYUTSU:
-      while (this->HasId(EF_BUNSINJYUTSU)) {
+      while (this->HasEffect(EF_BUNSINJYUTSU)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BUNSINJYUTSU, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2672,12 +2672,12 @@ void CGameActor::SendMsg(
       }
       if (static_cast<int>(d) >= 2 && static_cast<int>(d) <= 11) {
         const int effectId = static_cast<int>(d) + 0x1D9;
-        if (!this->HasId(effectId)) {
+        if (!this->HasEffect(effectId)) {
           this->LaunchEffect(EF_BLACKDEVIL, vector3d{}, 0.0f);
           g_soundMgr->PlayWave("effect\\_blind.wav", 0.0f, -100.0f, 0.0f, 250, 40, 1.0f, 0);
         }
         for (int i = 0; i < 10; ++i) {
-          if (this->HasId(EF_DEVIL1 + i) == true) {
+          if (this->HasEffect(EF_DEVIL1 + i) == true) {
             this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_DEVIL1 + i, 0, 0, 0, 0, 0);
           }
         }
@@ -2692,14 +2692,14 @@ void CGameActor::SendMsg(
     }
     case EFST_PROPERTYUNDEAD:
       if (c == 0) {
-        if (this->HasId(EF_UNDEADBODY)) {
+        if (this->HasEffect(EF_UNDEADBODY)) {
           vector3d position;
           do {
             this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_UNDEADBODY, 0, 0, 0, 0, 0);
             this->LaunchEffect(EF_UNDEADBODY_DEL, position, 0.0f);
-          } while (this->HasId(EF_UNDEADBODY));
+          } while (this->HasEffect(EF_UNDEADBODY));
         }
-      } else if (!this->HasId(EF_UNDEADBODY)) {
+      } else if (!this->HasEffect(EF_UNDEADBODY)) {
         this->LaunchEffect(EF_UNDEADBODY, vector3d{}, 0.0f);
       }
       break;
@@ -2718,13 +2718,13 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_EXPLOSIONSPIRITS: {
-      while (this->HasId(EF_GUMGANG)) {
+      while (this->HasEffect(EF_GUMGANG)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GUMGANG, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
         this->LaunchEffect(EF_GUMGANG, vector3d{}, 0.0f);
       }
-      while (this->HasId(EF_MAKEBLUR)) {
+      while (this->HasEffect(EF_MAKEBLUR)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEBLUR, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2737,7 +2737,7 @@ void CGameActor::SendMsg(
     }
     case EFST_STEELBODY:
     case EFST_DBARRIER: {
-      while (this->HasId(EF_STEELBODY)) {
+      while (this->HasEffect(EF_STEELBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_STEELBODY, 0, 0, 0, 0, 0);
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_SU_STOOP, 0, 0, 0, 0, 0);
       }
@@ -2763,10 +2763,10 @@ void CGameActor::SendMsg(
     case EFST_SG_SUN_WARM:
     case EFST_SG_MOON_WARM:
     case EFST_SG_STAR_WARM:
-      while (this->HasId(EF_DOUBLEGUMGANG)) {
+      while (this->HasEffect(EF_DOUBLEGUMGANG)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_DOUBLEGUMGANG, 0, 0, 0, 0, 0);
       }
-      while (this->HasId(EF_REDLIGHTBODY)) {
+      while (this->HasEffect(EF_REDLIGHTBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_REDLIGHTBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2775,10 +2775,10 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_DAURA:
-      while (this->HasId(EF_DOUBLEGUMGANG)) {
+      while (this->HasEffect(EF_DOUBLEGUMGANG)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_DOUBLEGUMGANG, 0, 0, 0, 0, 0);
       }
-      while (this->HasId(EF_REDLIGHTBODY)) {
+      while (this->HasEffect(EF_REDLIGHTBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_REDLIGHTBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2787,7 +2787,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_KAITE:
-      while (this->HasId(EF_REFLECTBODY)) {
+      while (this->HasEffect(EF_REFLECTBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_REFLECTBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2795,10 +2795,10 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_AURABLADE:
-      while (this->HasId(EF_AURABLADE)) {
+      while (this->HasEffect(EF_AURABLADE)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_AURABLADE, 0, 0, 0, 0, 0);
       }
-      while (this->HasId(EF_AURABLADE2)) {
+      while (this->HasEffect(EF_AURABLADE2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_AURABLADE2, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2807,12 +2807,12 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_STOP:
-      while (this->HasId(EF_NPC_STOP)) {
+      while (this->HasEffect(EF_NPC_STOP)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_STOP, 0, 0, 0, 0, 0);
       }
       break;
     case EFST_MOON: {
-      while (this->HasId(EF_SPHEREWIND2)) {
+      while (this->HasEffect(EF_SPHEREWIND2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_SPHEREWIND2, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2822,7 +2822,7 @@ void CGameActor::SendMsg(
     }
     case EFST_MARIONETTE_MASTER: {
       this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LINELINK3, 0, 0, 0, 0, 0);
-      while (this->HasId(EF_PINKBODY)) {
+      while (this->HasEffect(EF_PINKBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_PINKBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2831,7 +2831,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_MARIONETTE: {
-      while (this->HasId(EF_PINKBODY)) {
+      while (this->HasEffect(EF_PINKBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_PINKBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2847,7 +2847,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_BERSERK: {
-      while (this->HasId(EF_REDBODY)) {
+      while (this->HasEffect(EF_REDBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_REDBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2857,7 +2857,7 @@ void CGameActor::SendMsg(
     }
     case EFST_RG_CCONFINE_M:
     case EFST_RG_CCONFINE_S: {
-      while (this->HasId(EF_NPC_STOP2)) {
+      while (this->HasEffect(EF_NPC_STOP2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_STOP2, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2866,7 +2866,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_WZ_SIGHTBLASTER: {
-      while (this->HasId(EF_SIGHT2)) {
+      while (this->HasEffect(EF_SIGHT2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_SIGHT2, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2875,7 +2875,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_POWERUP: {
-      while (this->HasId(EF_GUMGANGNPC)) {
+      while (this->HasEffect(EF_GUMGANGNPC)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GUMGANGNPC, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2884,7 +2884,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_RUN: {
-      if (this->HasId(EF_RUN)) {
+      if (this->HasEffect(EF_RUN)) {
         this->LaunchEffect(EF_STOPRUN, vector3d{}, 0.0f);
       }
       this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_RUN, 0, 0, 0, 0, 0);
@@ -2894,13 +2894,13 @@ void CGameActor::SendMsg(
       const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
       g_soundMgr->PlayWave("effect\\T_벽튕김.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0);
       this->LaunchEffect(EF_QUAKEBODY, vector3d{}, 0.0f);
-      if (this->HasId(EF_RUN)) {
+      if (this->HasEffect(EF_RUN)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_RUN, 0, 0, 0, 0, 0);
       }
       break;
     }
     case EFST_MAGICPOWER: {
-      while (this->HasId(EF_LIGHTBLADE)) {
+      while (this->HasEffect(EF_LIGHTBLADE)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LIGHTBLADE, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2910,7 +2910,7 @@ void CGameActor::SendMsg(
     }
     case EFST_OVERTHRUST:
     case EFST_OVERTHRUSTMAX: {
-      while (this->HasId(EF_MAKEBLUR)) {
+      while (this->HasEffect(EF_MAKEBLUR)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEBLUR, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2922,7 +2922,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_ENERGYCOAT: {
-      while (this->HasId(EF_MAKEBLUR)) {
+      while (this->HasEffect(EF_MAKEBLUR)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEBLUR, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -2939,7 +2939,7 @@ void CGameActor::SendMsg(
         if (this->GetMonsterTransformJob() > 0) {
           this->SetAction(MONSTER_SPRITE_ACTION_DEAD, 4, MT_ONETIME);
         } else {
-          this->SetAction(this->WeaponActionBase(ST_DEAD), 4, MT_ONETIME);
+          this->SetAction(this->CharacterActionBase(ST_DEAD), 4, MT_ONETIME);
         }
         this->render.isMotionFreezed = true;
       } else {
@@ -2970,7 +2970,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_RICHMANKIM: {
-      if (this->HasId(EF_CIRCLEPOWER4) == true) {
+      if (this->HasEffect(EF_CIRCLEPOWER4) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER4, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -2981,7 +2981,7 @@ void CGameActor::SendMsg(
     case EFST_WHISTLE:
     case EFST_HUMMING:
     case EFST_INTOABYSS: {
-      if (this->HasId(EF_CIRCLEPOWER3) == true) {
+      if (this->HasEffect(EF_CIRCLEPOWER3) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER3, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -2991,7 +2991,7 @@ void CGameActor::SendMsg(
     }
     case EFST_RINGNIBELUNGEN:
     case EFST_SIEGFRIED: {
-      if (this->HasId(EF_CIRCLEPOWER7) == true) {
+      if (this->HasEffect(EF_CIRCLEPOWER7) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER7, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3000,7 +3000,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_APPLEIDUN: {
-      if (this->HasId(EF_CIRCLEPOWER2) == true) {
+      if (this->HasEffect(EF_CIRCLEPOWER2) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER2, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3010,7 +3010,7 @@ void CGameActor::SendMsg(
     }
     case EFST_ETERNALCHAOS:
     case EFST_ROKISWEIL: {
-      if (this->HasId(EF_ENERVATION7) == true) {
+      if (this->HasEffect(EF_ENERVATION7) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ENERVATION7, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3020,7 +3020,7 @@ void CGameActor::SendMsg(
     }
     case EFST_ASSASSINCROSS:
     case EFST_SERVICEFORYOU: {
-      if (this->HasId(EF_CIRCLEPOWER6) == true) {
+      if (this->HasEffect(EF_CIRCLEPOWER6) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER6, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3030,7 +3030,7 @@ void CGameActor::SendMsg(
     }
     case EFST_FORTUNEKISS:
     case EFST_DRUMBATTLEFIELD: {
-      if (this->HasId(EF_CIRCLEPOWER5) == true) {
+      if (this->HasEffect(EF_CIRCLEPOWER5) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER5, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3039,7 +3039,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_DONTFORGETME: {
-      if (this->HasId(EF_DECAGILITY) == true) {
+      if (this->HasEffect(EF_DECAGILITY) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_DECAGILITY, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3048,7 +3048,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_POEMBRAGI: {
-      if (this->HasId(EF_CIRCLEPOWER8) == true) {
+      if (this->HasEffect(EF_CIRCLEPOWER8) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER8, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3057,7 +3057,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_DA_CONTRACT: {
-      while (this->HasId(EF_M04)) {
+      while (this->HasEffect(EF_M04)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_M04, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3066,7 +3066,7 @@ void CGameActor::SendMsg(
       return;
     }
     case EFST_DUPLELIGHT: {
-      while (this->HasId(EF_CHOOKGI_N)) {
+      while (this->HasEffect(EF_CHOOKGI_N)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI_N, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3080,7 +3080,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_ORATIO:
-      while (this->HasId(EF_ORATIO)) {
+      while (this->HasEffect(EF_ORATIO)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ORATIO, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3088,7 +3088,7 @@ void CGameActor::SendMsg(
       }
       return;
     case EFST_BLOOD_SUCKER:
-      while (this->HasId(EF_REDBODY)) {
+      while (this->HasEffect(EF_REDBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_REDBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3097,7 +3097,7 @@ void CGameActor::SendMsg(
       return;
     case EFST_BANDING:
       if (c != 0) {
-        if (!this->HasId(EF_PRIMECHARGE3)) {
+        if (!this->HasEffect(EF_PRIMECHARGE3)) {
           this->LaunchEffect(EF_PRIMECHARGE3, vector3d{}, 0.0f);
         }
       }
@@ -3122,7 +3122,7 @@ void CGameActor::SendMsg(
     }
     case EFST_STRIKING:
       if (g_session.IsPlayerJob(this->GetEffectiveJob(-1))) {
-        while (this->HasId(EF_MAKEHALLU2)) {
+        while (this->HasEffect(EF_MAKEHALLU2)) {
           this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEHALLU2, 0, 0, 0, 0, 0);
         }
         if (c != 0) {
@@ -3134,7 +3134,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_VENOMIMPRESS:
-      while (this->HasId(EF_VENOMIMPRESS)) {
+      while (this->HasEffect(EF_VENOMIMPRESS)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_VENOMIMPRESS, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3142,7 +3142,7 @@ void CGameActor::SendMsg(
       }
       return;
     case EFST_FROSTMISTY:
-      while (this->HasId(EF_FROSTMISTY)) {
+      while (this->HasEffect(EF_FROSTMISTY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_FROSTMISTY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3150,7 +3150,7 @@ void CGameActor::SendMsg(
       }
       return;
     case EFST_COLD:
-      while (this->HasId(EF_COLDSTATUS)) {
+      while (this->HasEffect(EF_COLDSTATUS)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_COLDSTATUS, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3226,7 +3226,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_NETHERWORLD:
-      while (this->HasId(EF_NPC_STOP)) {
+      while (this->HasEffect(EF_NPC_STOP)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_STOP, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3234,7 +3234,7 @@ void CGameActor::SendMsg(
       }
       return;
     case EFST_CAMOUFLAGE:
-      while (this->HasId(EF_CLOAKING2)) {
+      while (this->HasEffect(EF_CLOAKING2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CLOAKING2, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3242,14 +3242,14 @@ void CGameActor::SendMsg(
       }
       if (this->hpGaugeWindow) {
         if (c != 0) {
-          this->hpGaugeWindow->SetMode(0);
+          this->hpGaugeWindow->SetDisplayEnabled(0);
         } else {
-          this->hpGaugeWindow->SetMode(1);
+          this->hpGaugeWindow->SetDisplayEnabled(1);
         }
       }
       break;
     case EFST_MANHOLE:
-      while (this->HasId(EF_MANHOLE)) {
+      while (this->HasEffect(EF_MANHOLE)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MANHOLE, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3260,7 +3260,7 @@ void CGameActor::SendMsg(
       }
       return;
     case EFST_SHADOWFORM:
-      while (this->HasId(EF_CLOAKING3)) {
+      while (this->HasEffect(EF_CLOAKING3)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CLOAKING3, 0, 0, 0, 0, 0);
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LINELINK4, 0, 0, 0, 0, 0);
       }
@@ -3269,7 +3269,7 @@ void CGameActor::SendMsg(
       }
       return;
     case EFST_STEALTHFIELD:
-      while (this->HasId(EF_CLOAKING2)) {
+      while (this->HasEffect(EF_CLOAKING2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CLOAKING2, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3277,7 +3277,7 @@ void CGameActor::SendMsg(
       }
       return;
     case EFST_WUGDASH:
-      while (this->HasId(EF_BUNSINJYUTSU2)) {
+      while (this->HasEffect(EF_BUNSINJYUTSU2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BUNSINJYUTSU2, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3321,7 +3321,7 @@ void CGameActor::SendMsg(
       break;
     }
     case EFST_UNLIMITED_HUMMING_VOICE:
-      if (this->HasId(EF_CIRCLEPOWER3) == true) {
+      if (this->HasEffect(EF_CIRCLEPOWER3) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER3, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3329,7 +3329,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_MELODYOFSINK:
-      if (this->HasId(EF_LEXDIVINA) == true) {
+      if (this->HasEffect(EF_LEXDIVINA) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LEXDIVINA, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3337,7 +3337,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_BEYOND_OF_WARCRY:
-      if (this->HasId(EF_STASIS) == true) {
+      if (this->HasEffect(EF_STASIS) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_STASIS, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3345,7 +3345,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_SATURDAY_NIGHT_FEVER:
-      if (this->HasId(EF_ENERVATION7) == true) {
+      if (this->HasEffect(EF_ENERVATION7) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ENERVATION7, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3364,10 +3364,10 @@ void CGameActor::SendMsg(
     case EFST_EQUIPPED_HOLY_ARMOR:
       break;
     case EFST_EQUIPED_FLOOR:
-      g_effectMgr->SpawnLevel99(this, on, static_cast<int>(d));
+      g_effectMgr->SetEquippedFloorAura(this, on, static_cast<int>(d));
       break;
     case EFST_GRANITIC_ARMOR:
-      while (this->HasId(EF_GRAYBODY)) {
+      while (this->HasEffect(EF_GRAYBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GRAYBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3384,7 +3384,7 @@ void CGameActor::SendMsg(
         job = this->GetEffectiveJob(-1);
       } else {
         this->SetRiding(0);
-        job = g_session.BaseJob(this->GetEffectiveJob(-1));
+        job = g_session.GetUnmountedJob(this->GetEffectiveJob(-1));
       }
       this->SetActorJob(job);
       this->SetBodyPalette(this->render.bodyPalette);
@@ -3399,7 +3399,7 @@ void CGameActor::SendMsg(
       } else {
         this->SetTransformJob(-1, this->TransformSlot(static_cast<int>(b)));
         if (this->render.state == ST_DEAD) {
-          this->SetAction(this->WeaponActionBase(ST_DEAD), 4, MT_ONETIME);
+          this->SetAction(this->CharacterActionBase(ST_DEAD), 4, MT_ONETIME);
         }
       }
       break;
@@ -3411,7 +3411,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_KYOMU:
-      while (this->HasId(EF_GRAYBODY)) {
+      while (this->HasEffect(EF_GRAYBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GRAYBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3419,7 +3419,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_KAGEMUSYA:
-      while (this->HasId(EF_KAGEMUSYA)) {
+      while (this->HasEffect(EF_KAGEMUSYA)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_KAGEMUSYA, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3427,7 +3427,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_MEIKYOUSISUI:
-      while (this->HasId(EF_SPHEREWIND2)) {
+      while (this->HasEffect(EF_SPHEREWIND2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_SPHEREWIND2, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3440,7 +3440,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_ZANGETSU:
-      while (this->HasId(EF_BLUELIGHTBODY)) {
+      while (this->HasEffect(EF_BLUELIGHTBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BLUELIGHTBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3456,7 +3456,7 @@ void CGameActor::SendMsg(
           static_cast<CEnergyOrbEffect*>(orb)->SetCount(10);
         }
       }
-      while (this->HasId(EF_GRAYBODY)) {
+      while (this->HasEffect(EF_GRAYBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GRAYBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3464,7 +3464,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_AKAITSUKI:
-      while (this->HasId(EF_REDLIGHTBODY)) {
+      while (this->HasEffect(EF_REDLIGHTBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_REDLIGHTBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3513,7 +3513,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_RAY_OF_PROTECTION:
-      while (this->HasId(EF_ALL_RAY_OF_PROTECTION)) {
+      while (this->HasEffect(EF_ALL_RAY_OF_PROTECTION)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ALL_RAY_OF_PROTECTION, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3530,7 +3530,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_MAXPAIN:
-      while (this->HasId(EF_YELLOBODY)) {
+      while (this->HasEffect(EF_YELLOBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_YELLOBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3538,7 +3538,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_DARKCROW:
-      while (this->HasId(EF_GC_DARKCROW)) {
+      while (this->HasEffect(EF_GC_DARKCROW)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GC_DARKCROW, 0, 0, 0, 0, 0);
       }
       if (on) {
@@ -3548,7 +3548,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_TELEKINESIS_INTENSE:
-      while (this->HasId(EF_WL_TELEKINESIS_INTENSE)) {
+      while (this->HasEffect(EF_WL_TELEKINESIS_INTENSE)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_WL_TELEKINESIS_INTENSE, 0, 0, 0, 0, 0);
       }
       if (on) {
@@ -3556,7 +3556,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_ILLUSIONDOPING:
-      while (this->HasId(EF_GN_ILLUSIONDOPING)) {
+      while (this->HasEffect(EF_GN_ILLUSIONDOPING)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GN_ILLUSIONDOPING, 0, 0, 0, 0, 0);
       }
       if (on) {
@@ -3564,7 +3564,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_WIDEWEB:
-      while (this->HasId(EF_BOTTOM_SPIDER)) {
+      while (this->HasEffect(EF_BOTTOM_SPIDER)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BOTTOM_SPIDER, 0, 0, 0, 0, 0);
       }
       if (on) {
@@ -3572,7 +3572,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_BURNT:
-      while (this->HasId(EF_NPC_BURNT)) {
+      while (this->HasEffect(EF_NPC_BURNT)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_BURNT, 0, 0, 0, 0, 0);
       }
       if (on) {
@@ -3580,7 +3580,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_CHILL:
-      while (this->HasId(EF_NPC_CHILL)) {
+      while (this->HasEffect(EF_NPC_CHILL)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_CHILL, 0, 0, 0, 0, 0);
       }
       if (on) {
@@ -3588,7 +3588,7 @@ void CGameActor::SendMsg(
       }
       break;
     case EFST_OFFERTORIUM:
-      while (this->HasId(EF_AB_OFFERTORIUM_RING)) {
+      while (this->HasEffect(EF_AB_OFFERTORIUM_RING)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_AB_OFFERTORIUM_RING, 0, 0, 0, 0, 0);
       }
       if (on) {
@@ -3635,7 +3635,7 @@ void CGameActor::SendMsg(
       break;
     case EFST_HALLUCINATIONWALK:
     case EFST_NPC_HALLUCINATIONWALK: {
-      while (this->HasId(EF_MAKEHALLU)) {
+      while (this->HasEffect(EF_MAKEHALLU)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEHALLU, 0, 0, 0, 0, 0);
       }
       if (c == 0) {
@@ -3662,7 +3662,7 @@ void CGameActor::SendMsg(
       } else if (c != 0) {
         break;
       }
-      while (this->HasId(EF_ASURABODY)) {
+      while (this->HasEffect(EF_ASURABODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ASURABODY, 0, 0, 0, 0, 0);
       }
       break;
@@ -3860,7 +3860,7 @@ void CGameActor::SendMsg(
     case EFST_ASSUMPTIO:
     case EFST_ASSUMPTIO2:
     case EFST_ASSUMPTIO_BUFF:
-      while (this->HasId(EF_ASSUMPTIO)) {
+      while (this->HasEffect(EF_ASSUMPTIO)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ASSUMPTIO, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
@@ -3901,7 +3901,7 @@ void CGameActor::SendMsg(
       if (actor->render.accountId != g_session.m_aid) {
         actor = mode->scene->GetGameActorByAID(actor->render.accountId);
       }
-      if (actor->HasId(EF_EARTHSHAKER_BODY) == true) {
+      if (actor->HasEffect(EF_EARTHSHAKER_BODY) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_EARTHSHAKER_BODY, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3914,7 +3914,7 @@ void CGameActor::SendMsg(
       if (actor->render.accountId != g_session.m_aid) {
         actor = mode->scene->GetGameActorByAID(actor->render.accountId);
       }
-      if (actor->HasId(EF_PINKBODY) == true) {
+      if (actor->HasEffect(EF_PINKBODY) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_PINKBODY, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3927,7 +3927,7 @@ void CGameActor::SendMsg(
       if (actor->render.accountId != g_session.m_aid) {
         actor = mode->scene->GetGameActorByAID(actor->render.accountId);
       }
-      if (actor->HasId(EF_NEW_GRANDCROSS) == true) {
+      if (actor->HasEffect(EF_NEW_GRANDCROSS) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NEW_GRANDCROSS, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -3940,7 +3940,7 @@ void CGameActor::SendMsg(
       if (actor->render.accountId != g_session.m_aid) {
         actor = mode->scene->GetGameActorByAID(actor->render.accountId);
       }
-      if (actor->HasId(EF_WHITEIMPRISON_STATE) == true) {
+      if (actor->HasEffect(EF_WHITEIMPRISON_STATE) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_WHITEIMPRISON_STATE, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -4002,7 +4002,7 @@ void CGameActor::SendMsg(
       if (!actor) {
         break;
       }
-      if (actor->HasId(EF_MAGIC_CIRCLE_1) == true) {
+      if (actor->HasEffect(EF_MAGIC_CIRCLE_1) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAGIC_CIRCLE_1, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -4018,7 +4018,7 @@ void CGameActor::SendMsg(
       if (!actor) {
         break;
       }
-      if (actor->HasId(EF_POK_MAGIC) == true) {
+      if (actor->HasEffect(EF_POK_MAGIC) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_POK_MAGIC, 0, 0, 0, 0, 0);
       }
       if (on == true) {
@@ -4031,7 +4031,7 @@ void CGameActor::SendMsg(
         break;
       }
       if (c == 1) {
-        if (!this->HasId(EF_BLIND)) {
+        if (!this->HasEffect(EF_BLIND)) {
           this->LaunchEffect(EF_BLIND, vector3d{}, 0.0f);
         }
         g_overrideColor = 1;
@@ -4041,7 +4041,7 @@ void CGameActor::SendMsg(
           player->skillEffect = this->LaunchEffect(EF_STATUS_STATE, vector3d{}, 0.0f);
         }
       } else {
-        if (this->HasId(EF_BLIND) == true) {
+        if (this->HasEffect(EF_BLIND) == true) {
           this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BLIND, 0, 0, 0, 0, 0);
         }
         g_overrideColor = 0;
@@ -4348,7 +4348,7 @@ void CGameActor::SendMsg(
     case EFST_ELEMENTAL_VEIL:
       if (on == true) {
         this->LaunchEffect(EF_CLOAKING2, vector3d{}, 0.0f);
-      } else if (this->HasId(EF_CLOAKING2) == true) {
+      } else if (this->HasEffect(EF_CLOAKING2) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CLOAKING2, 0, 0, 0, 0, 0);
       }
       break;
@@ -4360,14 +4360,14 @@ void CGameActor::SendMsg(
     case EFST_CLOUD_POISON:
       if (on == true) {
         this->LaunchEffect(EF_CLOUD_POISON_BODY, vector3d{}, 0.0f);
-      } else if (this->HasId(EF_CLOUD_POISON_BODY) == true) {
+      } else if (this->HasEffect(EF_CLOUD_POISON_BODY) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CLOUD_POISON_BODY, 0, 0, 0, 0, 0);
       }
       break;
     case EFST_SPORE_EXPLOSION_DEBUFF:
       if (on == true) {
         this->LaunchEffect(EF_SPORE_EXPLOSION_DEBUFF_BODY, vector3d{}, 0.0f);
-      } else if (this->HasId(EF_SPORE_EXPLOSION_DEBUFF_BODY) == true) {
+      } else if (this->HasEffect(EF_SPORE_EXPLOSION_DEBUFF_BODY) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_SPORE_EXPLOSION_DEBUFF_BODY, 0, 0, 0, 0, 0);
       }
       break;
@@ -4406,7 +4406,7 @@ void CGameActor::SendMsg(
       } else {
         effects = g_effectMgr;
         if (CEffect* const effect = effects->Find(this->render.accountId, EF_NPC_CURSE_OF_RED_CUBE)) {
-          static_cast<CCurseOfCubeEffect*>(effect)->Restart();
+          static_cast<CCurseOfCubeEffect*>(effect)->Finish();
         }
       }
       break;
@@ -4416,7 +4416,7 @@ void CGameActor::SendMsg(
       } else {
         effects = g_effectMgr;
         if (CEffect* const effect = effects->Find(this->render.accountId, EF_NPC_CURSE_OF_BLUE_CUBE)) {
-          static_cast<CCurseOfCubeEffect*>(effect)->Restart();
+          static_cast<CCurseOfCubeEffect*>(effect)->Finish();
         }
       }
       break;
@@ -4467,15 +4467,15 @@ void CGameActor::SendMsg(
     if (this->actorWindows[4] == 0) {
       break;
     }
-    g_windowMgr.Schedule(this->actorWindows[4]);
+    g_windowMgr.RetireWindow(this->actorWindows[4]);
     this->actorWindows[4] = 0;
     break;
   case AM_MAKE_BUYING_SHOP_TITLE: {
     if (this->actorWindows[4] == 0) {
       UIMerchantShopTitle* const title = new UIMerchantShopTitle(1);
       this->actorWindows[4] = title;
-      title->SetSize(140, 34);
-      g_windowMgr.AddRenderedFront(this->actorWindows[4]);
+      title->CreateWithSize(140, 34);
+      g_windowMgr.AddRenderedAtBack(this->actorWindows[4]);
     }
     this->actorWindows[4]->SendMsg(nullptr, UM_SETINFO, b, this->render.font, 0, 0);
     this->actorWindows[4]->SendMsg(nullptr, UM_SETNAID, this->render.accountId, 0, 0, 0);
@@ -4514,19 +4514,19 @@ void CGameActor::SendMsg(
       if (this->hpGaugeWindow == nullptr) {
         break;
       }
-      g_windowMgr.Schedule(this->hpGaugeWindow);
+      g_windowMgr.RetireWindow(this->hpGaugeWindow);
       this->hpGaugeWindow = nullptr;
       break;
     }
     if (d == 1 && this->hpGaugeWindow != nullptr) {
-      g_windowMgr.Schedule(this->hpGaugeWindow);
+      g_windowMgr.RetireWindow(this->hpGaugeWindow);
       this->hpGaugeWindow = nullptr;
     }
     if (this->hpGaugeWindow == nullptr) {
       UIMonsterGage* const gage = new UIMonsterGage();
       this->hpGaugeWindow = gage;
-      gage->SetSize(60, 5);
-      g_windowMgr.AddRenderedFront(this->hpGaugeWindow);
+      gage->CreateWithSize(60, 5);
+      g_windowMgr.AddRenderedAtBack(this->hpGaugeWindow);
     }
     this->hpGaugeWindow->SetValues(static_cast<int>(b), static_cast<int>(c));
     const int screenOffset = ScaleByScreenHeight(12);
@@ -4778,7 +4778,7 @@ float CRenderObject::GetScaledActionSpeed(unsigned animation, float scale) const
   if (scale <= 0.0f) {
     return 1.0f;
   }
-  const float speed = this->render.action->Speed(animation);
+  const float speed = this->render.action->FrameDelay(animation);
   return (std::max)(speed, 1.0f) * scale;
 }
 
@@ -4791,7 +4791,7 @@ float CRenderObject::GetMotionActionSpeed(unsigned animation) const {
 // OFFSET: 0x00CBFAE0
 // FUNCTION: fn_21118
 void CRenderObject::SetAction(int animation, int, int repeat) {
-  this->SetAnimationSpeed(this->render.action->Speed(animation));
+  this->SetAnimationSpeed(this->render.action->FrameDelay(animation));
   if (this->render.speed < 1.0f) {
     this->SetAnimationSpeed(1.0f);
   }
@@ -4851,7 +4851,7 @@ void CGameActor::SetClanInfo(unsigned char member, int clan) {
 
 // OFFSET: 0x00CC1D20
 // FUNCTION: fn_21127
-void CGameActor::RaiseTransformPriority(int value) {
+void CGameActor::RaiseTransformHeight(int value) {
   if (value <= 0 || this->transformPriority < value) {
     this->transformPriority = value;
   }
@@ -5050,9 +5050,9 @@ void CRenderObject::DrawStatusOverlays(SpriteQuad quad, const std::uint32_t* pal
 
 // OFFSET: 0x00CAB150
 // FUNCTION: fn_51329
-void CGameActor::CloseActorTitleWindow() {
+void CGameActor::CloseWordDisplay() {
   if (this->actorTitleWindow) {
-    g_windowMgr.Schedule(this->actorTitleWindow);
+    g_windowMgr.RetireWindow(this->actorTitleWindow);
     this->actorTitleWindow = nullptr;
   }
 }
@@ -5105,7 +5105,7 @@ void CRenderObject::ApplySpinAngle(float& angle) const {
 
 // OFFSET: 0x00CC1AE0
 // FUNCTION: fn_51334
-void CRenderObject::ApplyStretch(float& top, float& bottom, float&, float&) const {
+void CRenderObject::ApplyLiftAndSquash(float& top, float& bottom, float&, float&) const {
   if ((this->render.flags & 0x80) != 0) {
     const short phase = this->render.effectPhase;
     float factor = 0.0f;
@@ -5139,7 +5139,7 @@ void CRenderObject::ApplyStretch(float& top, float& bottom, float&, float&) cons
 
 // OFFSET: 0x00CC1810
 // FUNCTION: fn_21123
-void CRenderObject::ScaleByPulse(float& scale) const {
+void CRenderObject::ScaleByShrinkAndGrow(float& scale) const {
   if ((this->render.flags & 0x10) != 0) {
     const unsigned phase = this->render.shrinkPhase * 4u + 90u;
     const unsigned index = phase >= 90u ? phase : 90u;
@@ -5319,13 +5319,13 @@ void CGameActor::SetMsg2AI(const AiMessage* value, int index) {
 void CGameActor::SetRenderInfo(const float* bounds, float x, float y) {
   if (this->render.trackBounds != 0) {
     // GLOBAL: gl_25185
-    static int s_minPickSize = static_cast<int>(g_renderer->UiScaleX() * 40.0f);
+    static int s_minPickSize = static_cast<int>(g_renderer->ScreenScaleX() * 40.0f);
 
     float depth = 0.0f;
     if ((g_pickModifierKey == 0 && g_pickInvert != 0) || (g_pickModifierKey != 0 && g_pickInvert == 0)) {
       if (g_session.GetSiegeMode() != 0) {
         if (g_session.IsPlayerJob(this->GetEffectiveJob(-1))) {
-          depth = g_session.IsLocalPlayerAid(this->GetGdid()) != 0 ? 400.0f : 100.0f;
+          depth = g_session.IsMyGuildId(this->GetGdid()) != 0 ? 400.0f : 100.0f;
         } else if (g_session.IsNpcJob(this->GetEffectiveJob(-1)) == true) {
           depth = 100.0f;
         } else if (g_session.IsMonsterClass(this->GetEffectiveJob(-1))) {
@@ -5347,7 +5347,7 @@ void CGameActor::SetRenderInfo(const float* bounds, float x, float y) {
     } else {
       if (g_session.GetSiegeMode() != 0) {
         if (g_session.IsPlayerJob(this->GetEffectiveJob(-1))) {
-          depth = g_session.IsLocalPlayerAid(this->GetGdid()) != 0 ? 100.0f : 400.0f;
+          depth = g_session.IsMyGuildId(this->GetGdid()) != 0 ? 100.0f : 400.0f;
         } else if (g_session.IsNpcJob(this->GetEffectiveJob(-1)) == true) {
           depth = 200.0f;
         } else if (g_session.IsMonsterClass(this->GetEffectiveJob(-1))) {
@@ -5439,7 +5439,7 @@ void CGameActor::SetResMsg2AI(const AiMessage* value, int index) {
 
 // OFFSET: 0x00CC2DC0
 // FUNCTION: fn_21147
-void CGameActor::SetSprAccessory(int) {
+void CGameActor::SetSprAccessoryBottom(int) {
 }
 
 // OFFSET: 0x00CC2DD0
@@ -5496,15 +5496,15 @@ void CGameActor::SetState(int state, bool resetPosition) {
 
   int action;
   if (this->GetMonsterTransformJob() > 0) {
-    action = this->ActionBase(state);
+    action = this->MonsterActionBase(state);
   } else {
-    action = this->WeaponActionBase(state);
+    action = this->CharacterActionBase(state);
   }
 
   switch (state) {
   case ST_AUTOCOUNTER:
     if (g_session.IsPlayerJobId(this->GetEffectiveJob(-1))) {
-      if (g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, this->GetWeapon())) {
+      if (g_session.UsesSecondAttackAnimation(this->GetEffectiveJob(-1), this->sex, this->GetWeapon())) {
         this->SetAction(action, 4, MT_ONETIME);
       } else {
         this->SetAction(action, 4, MT_ONETIME);
@@ -5574,7 +5574,7 @@ void CGameActor::SetState(int state, bool resetPosition) {
     if (this->GetEffectiveJob(-1) == JT_ARCHER_GUARDIAN) {
       this->LaunchAttackProjectile(this->hitTargetAid, 28.0f);
     }
-    this->attackMotion = static_cast<float>(this->GetAttackMotion());
+    this->attackMotion = static_cast<float>(this->GetAttackHitFrame());
     this->RegisterPos();
     break;
   case ST_DEAD:
@@ -5593,7 +5593,7 @@ void CGameActor::SetState(int state, bool resetPosition) {
     break;
   case ST_STAND:
     this->SetAction(action, 4, MT_LOOP);
-    if (!IsObfuscatedMessage(this->render.accountId)) {
+    if (!IsSecondGameMasterSpriteAccount(this->render.accountId)) {
       this->render.isMotionFinished = true;
     }
     this->RegisterPos();
@@ -5637,10 +5637,10 @@ void CGameActor::SetState(int state, bool resetPosition) {
     } else {
       this->render.sequenceInterval = 10;
       this->SetAnimationSequence(action, 0, action, 0, action, 0, action, 1, action, 1, 1, 3000, 0);
-      while (this->HasId(EF_LANDBODY)) {
+      while (this->HasEffect(EF_LANDBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LANDBODY, 0, 0, 0, 0, 0);
       }
-      while (this->HasId(EF_JUMPBODY)) {
+      while (this->HasEffect(EF_JUMPBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_JUMPBODY, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_JUMPBODY, vector3d{}, 0.0f);
@@ -5799,10 +5799,10 @@ void CGameActor::SetState(int state, bool resetPosition) {
   case ST_RL_FALLEN_ANGEL:
     this->render.sequenceInterval = 20;
     this->SetAnimationSequence(action, 0, action, 0, action, 0, action, 1, action, 1, 1, 3000, 0);
-    while (this->HasId(EF_LANDBODY)) {
+    while (this->HasEffect(EF_LANDBODY)) {
       this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LANDBODY, 0, 0, 0, 0, 0);
     }
-    while (this->HasId(EF_JUMPBODY1)) {
+    while (this->HasEffect(EF_JUMPBODY1)) {
       this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_JUMPBODY1, 0, 0, 0, 0, 0);
     }
     this->LaunchEffect(EF_JUMPBODY1, vector3d{}, 0.0f);
@@ -6192,7 +6192,7 @@ void CGameActor::ProcessBodyState() {
 
 // OFFSET: 0x00CABD40
 // FUNCTION: fn_21037
-int CGameActor::GetAttackMotion() {
+int CGameActor::GetAttackHitFrame() {
   CActRes* action = this->render.action;
   const int count = action->FrameCount(this->render.previousAnimation);
 
@@ -6243,7 +6243,7 @@ bool CGameActor::HasShapeShift() {
 
 // OFFSET: 0x00CADBE0
 // FUNCTION: fn_21062
-bool CAbleToMakeEffect::HasId(int id) const {
+bool CAbleToMakeEffect::HasEffect(int id) const {
   for (auto it = this->effectList.begin(); it != this->effectList.end(); ++it) {
     if (*it && (*it)->type == id) {
       return true;
@@ -6451,7 +6451,7 @@ int CGameActor::GetMonsterTransformJob() {
 
   int result = -1;
   if (this->render.accountId == g_session.m_aid) {
-    result = g_session.GetPairValue();
+    result = g_session.GetTransformJob();
   } else {
     if (this->transformJobs[0] != -1) {
       result = this->transformJobs[0];
@@ -6623,7 +6623,7 @@ int CGameActor::GetShapeShiftJob() const {
 void CGameActor::SetTransformJob(int value, int slot) {
   this->transformPriority = 0;
   if (this->render.accountId == g_session.m_aid) {
-    g_session.SetPairValue(value, slot);
+    g_session.SetTransformJob(value, slot);
   } else if (slot == 0) {
     this->transformJobs[0] = value;
   } else if (slot == 1) {
@@ -6755,7 +6755,7 @@ void CGameActor::SetMonsterTransformJob(int value) {
 
 // OFFSET: 0x00CABDE0
 // FUNCTION: fn_21038
-void CRenderObject::ScaleByFadePulse(float& scale) const {
+void CRenderObject::ScaleByShrink(float& scale) const {
   if (0 != (this->render.flags & 0x10)) {
     int index = this->render.shrinkPhase * 4 + 90;
     if (index > 270) {
@@ -6935,10 +6935,10 @@ bool CGameActor::ApplyEffectState(int effectId, bool on) {
     this->SetHatEffect(effectId, on);
     break;
   case HAT_EFFECT_TYPE_FOOTPRINT_PNG:
-    this->SetEffectInstance(EF_FOOTPRINT, effectId - EF_HAT_EFFECT_BASE, on);
+    this->SetFootprintEffect(EF_FOOTPRINT, effectId - EF_HAT_EFFECT_BASE, on);
     break;
   case HAT_EFFECT_TYPE_FOOTPRINT_STR:
-    this->SetEffectInstance(EF_FOOTPRINT_STR, effectId - EF_HAT_EFFECT_BASE, on);
+    this->SetFootprintEffect(EF_FOOTPRINT_STR, effectId - EF_HAT_EFFECT_BASE, on);
     break;
   }
   return false;
@@ -6993,7 +6993,7 @@ void CGameActor::SetEffectState(int effectId, bool on) {
 
 // OFFSET: 0x00CAAC10
 // FUNCTION: fn_21021
-void CGameActor::SetEffectInstance(int effectId, int instance, bool on) {
+void CGameActor::SetFootprintEffect(int effectId, int instance, bool on) {
   if (on) {
     g_effectMgr->Spawn(this->render.accountId, effectId, vector3d{}, 0, -1, 0, instance);
   } else {
@@ -7003,7 +7003,7 @@ void CGameActor::SetEffectInstance(int effectId, int instance, bool on) {
 
 // OFFSET: 0x00CAAC80
 // FUNCTION: fn_21022
-void CGameActor::ResetJobEffects() {
+void CGameActor::RemoveMaxLevelAuras() {
   this->auraLevel = 0;
   this->SendMsg(this, AM_DELETE_EFFECT, EF_LEVEL99, 0, 0, 0, 0, 0);
   this->SendMsg(this, AM_DELETE_EFFECT, EF_LEVEL99_ORB1, 0, 0, 0, 0, 0);
@@ -7081,11 +7081,11 @@ CActRes* CRenderObject::GetActRes() {
 
 // OFFSET: 0x00CAB9C0
 // FUNCTION: fn_21034
-int CGameActor::WeaponActionBase(int weaponType) {
+int CGameActor::CharacterActionBase(int weaponType) {
   int base = SPRITE_ACTION_STAND;
   switch (weaponType) {
   case ST_AUTOCOUNTER:
-    base = g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, this->GetWeapon()) ? SPRITE_ACTION_ATTACK2 : SPRITE_ACTION_ATTACK;
+    base = g_session.UsesSecondAttackAnimation(this->GetEffectiveJob(-1), this->sex, this->GetWeapon()) ? SPRITE_ACTION_ATTACK2 : SPRITE_ACTION_ATTACK;
     break;
   case ST_A_COUNTER:
     switch (this->GetEffectiveJob(-1)) {
@@ -7300,7 +7300,7 @@ void CGameActor::UpdateMaxLevelAura() {
     return;
   }
 
-  if (g_session.IsTreeGroupTwo(this->GetEffectiveJob(-1))) {
+  if (g_session.IsThirdJob(this->GetEffectiveJob(-1))) {
     if (g_session.m_maxLevel == static_cast<std::int16_t>(this->characterLevel)) {
       this->SendMsg(nullptr, AM_MAKE_LEVEL185_EFFECT, 0, 0, 0, 0, 0, 0);
       return;
@@ -7309,7 +7309,7 @@ void CGameActor::UpdateMaxLevelAura() {
     return;
   }
 
-  if (g_session.IsTreeGroupThree(this->GetEffectiveJob(-1)) == true) {
+  if (g_session.IsFourthJob(this->GetEffectiveJob(-1)) == true) {
     if (g_session.m_maxBaseLevel4th == static_cast<std::int16_t>(this->characterLevel)) {
       this->SendMsg(nullptr, AM_MAKE_LEVEL4TH_EFFECT, 0, 0, 0, 0, 0, 0);
       return;
@@ -7327,7 +7327,7 @@ void CGameActor::UpdateMaxLevelAura() {
     return;
   }
 
-  if (g_session.IsExpandedJob(this->GetEffectiveJob(-1))) {
+  if (g_session.IsUpperExpandedJob(this->GetEffectiveJob(-1))) {
     if (g_session.m_maxBaseLevelUpperJob == static_cast<std::int16_t>(this->characterLevel)) {
       this->SendMsg(nullptr, AM_MAKE_LEVEL160_EFFECT, 0, 0, 0, 0, 0, 0);
       return;
@@ -7337,13 +7337,13 @@ void CGameActor::UpdateMaxLevelAura() {
   }
 
   bool isMaxLevel = false;
-  if (g_session.IsMercenaryJob(this->GetEffectiveJob(-1))) {
+  if (g_session.IsHomunculusJob(this->GetEffectiveJob(-1))) {
     const int level = static_cast<std::int16_t>(this->characterLevel);
     if (g_session.m_maxBaseLevelHomun == level) {
       this->SendMsg(nullptr, AM_MAKE_LEVEL150_EFFECT, 0, 0, 0, 0, 0, 0);
       return;
     }
-    if (g_session.m_maxBaseLevel == level && g_session.IsNewMercenaryJob(this->GetEffectiveJob(-1)) == 0) {
+    if (g_session.m_maxBaseLevel == level && g_session.IsHomunculusSJob(this->GetEffectiveJob(-1)) == 0) {
       isMaxLevel = true;
     }
   } else if (g_session.IsDoramJob(this->GetEffectiveJob(-1)) == true) {
@@ -7475,16 +7475,16 @@ void CGameActor::SetActorJob(int job) {
   }
 
   this->SetSprJob(slotJob);
-  this->ResetJobEffects();
+  this->RemoveMaxLevelAuras();
   this->UpdateMaxLevelAura();
 }
 
 // OFFSET: 0x00CAAFD0
 // FUNCTION: fn_21023
-void CGameActor::ClearSiegeNameWindow() {
+void CGameActor::CloseGuildEmblemWindow() {
   if (g_session.GetSiegeMode() != 0 && this->sceneNameWindow != nullptr) {
-    g_modeMgr.GetGameMode()->RemoveNotificationWindow(this->sceneNameWindow);
-    g_windowMgr.Schedule(this->sceneNameWindow);
+    g_modeMgr.GetGameMode()->RemoveGuildEmblemWindow(this->sceneNameWindow);
+    g_windowMgr.RetireWindow(this->sceneNameWindow);
     this->sceneNameWindow = nullptr;
   }
 }
@@ -7503,7 +7503,7 @@ void CGameActor::RefreshGuildEmblemWindow() {
 
 // OFFSET: 0x00CC4640
 // FUNCTION: fn_21165
-void CGameActor::NotifyCellMove(const float* x, const float* z) {
+void CGameActor::CheckGuildMasterApproach(const float* x, const float* z) {
   if (this->GetGdid() < 1 || g_session.IsPlayerJobId(this->GetEffectiveJob(-1)) == 0) {
     return;
   }
@@ -7571,7 +7571,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
   }
 
   if (IsHidingChanged(this->stateFlags, previousFlags)) {
-    this->ResetJobEffects();
+    this->RemoveMaxLevelAuras();
     if (this->GetEffectiveJob(-1) == JT_WARPNPC) {
       this->SendMsg(this, AM_DELETE_EFFECT, EF_WARPZONE2, 0, 0, 0, 0, 0);
     }
@@ -7600,9 +7600,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
         this->SendMsg(nullptr, AM_DELETE_WOLF, 0, 0, 0, 0, 0, 0);
       }
       if (!g_session.IsGuildMemberAccount(this->render.accountId)) {
-        this->ClearSiegeNameWindow();
+        this->CloseGuildEmblemWindow();
       }
-      this->CloseActorTitleWindow();
+      this->CloseWordDisplay();
     } else {
       if (notify) {
         this->SendMsg(nullptr, AM_MAKE_SMOKE_FFECT, 0, 0, 0, 0, 0, 0);
@@ -7633,7 +7633,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
   }
 
   if (IsCloakingChanged(this->stateFlags, previousFlags)) {
-    this->ResetJobEffects();
+    this->RemoveMaxLevelAuras();
     if (IsCloaking(this->stateFlags)) {
       this->render.visible = 0;
       this->render.enabled = 0;
@@ -7652,9 +7652,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
         this->SendMsg(nullptr, AM_DELETE_WOLF, 0, 0, 0, 0, 0, 0);
       }
       if (!g_session.IsGuildMemberAccount(this->render.accountId)) {
-        this->ClearSiegeNameWindow();
+        this->CloseGuildEmblemWindow();
       }
-      this->CloseActorTitleWindow();
+      this->CloseWordDisplay();
     } else {
       this->render.visible = 1;
       this->render.enabled = 1;
@@ -7752,7 +7752,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
   }
 
   if (IsInvisibleChanged(this->stateFlags, previousFlags)) {
-    this->ResetJobEffects();
+    this->RemoveMaxLevelAuras();
     if (IsInvisible(this->stateFlags)) {
       const int admin = g_session.IsAdminSubMode(ADMIN_SUBMODE_SEE_INVISIBLE);
       this->render.shadowVisible = 0;
@@ -7781,9 +7781,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
         this->SendMsg(nullptr, AM_DELETE_WOLF, 0, 0, 0, 0, 0, 0);
       }
       if (!g_session.IsGuildMemberAccount(this->render.accountId)) {
-        this->ClearSiegeNameWindow();
+        this->CloseGuildEmblemWindow();
       }
-      this->CloseActorTitleWindow();
+      this->CloseWordDisplay();
     } else {
       this->render.visible = 1;
       this->render.shadowVisible = 1;
@@ -7854,7 +7854,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
       this->SendMsg(nullptr, AM_DELETE_BURNING_EFFECT, 0, 0, 0, 0, 0, 0);
       break;
     case OPT1_IMPRISON:
-      while (this->HasId(EF_BOTTOM_BASILICA2)) {
+      while (this->HasEffect(EF_BOTTOM_BASILICA2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BOTTOM_BASILICA2, 0, 0, 0, 0, 0);
       }
       break;
@@ -7908,7 +7908,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
       this->SendMsg(nullptr, AM_MAKE_SLEEP_EFFECT, 0, 0, 0, 0, 0, 0);
       break;
     case OPT1_IMPRISON:
-      if (!this->HasId(EF_BOTTOM_BASILICA2)) {
+      if (!this->HasEffect(EF_BOTTOM_BASILICA2)) {
         this->LaunchEffect(EF_BOTTOM_BASILICA2, vector3d{}, 0.0f);
       }
       break;
@@ -7931,7 +7931,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
       g_soundMgr->PlayWave(
         "_poison.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
-      if (this->render.accountId == g_session.m_aid && !mode->scene->player->HasId(EF_POISON)) {
+      if (this->render.accountId == g_session.m_aid && !mode->scene->player->HasEffect(EF_POISON)) {
         this->LaunchEffect(EF_POISON, vector3d{}, 0.0f);
       }
     }
@@ -7939,7 +7939,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
     if (this->render.accountId == g_session.m_aid) {
       g_playerPoisoned = 1;
     }
-    if (!this->HasId(EF_BLACKBODY)) {
+    if (!this->HasEffect(EF_BLACKBODY)) {
       this->render.colorLocked = 1;
       color.green = 0x80;
       color.red = 0xFF;
@@ -7951,7 +7951,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
       g_soundMgr->PlayWave(
         "_poison.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
-      if (this->render.accountId == g_session.m_aid && !mode->scene->player->HasId(EF_POISON)) {
+      if (this->render.accountId == g_session.m_aid && !mode->scene->player->HasEffect(EF_POISON)) {
         this->LaunchEffect(EF_POISON, vector3d{}, 0.0f);
       }
     }
@@ -8013,7 +8013,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
       g_soundMgr->PlayWave(
         "_blind.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
-      if (this->render.accountId == g_session.m_aid && !mode->scene->player->HasId(EF_BLIND)) {
+      if (this->render.accountId == g_session.m_aid && !mode->scene->player->HasEffect(EF_BLIND)) {
         this->LaunchEffect(EF_BLIND, vector3d{}, 0.0f);
       }
     }
@@ -8513,7 +8513,7 @@ void CAbleToMakeEffect::ReleaseEffects() {
 // OFFSET: 0x00CAFC60
 // FUNCTION: fn_51968
 void CAbleToMakeEffect::ResetEffect(int id, bool launch, short red, short green, short blue, int destinationBlend) {
-  while (this->HasId(id)) {
+  while (this->HasEffect(id)) {
     this->SendMsg(nullptr, AM_DELETE_EFFECT, id, 0, 0, 0, 0, 0);
   }
 
@@ -8554,7 +8554,7 @@ bool CAbleToMakeEffect::Contains(const CRagEffect* effect) const {
 
 // OFFSET: 0x00CADC20
 // FUNCTION: fn_21063
-bool CRenderObject::EffectVisible() const {
+bool CRenderObject::IsVisible() const {
   return this->render.visible != 0 && this->render.enabled != 0;
 }
 
@@ -8960,7 +8960,7 @@ bool CGameActor::ProcessState() {
     if (this->isCounter == 0) {
       this->isCounter = 1;
       if (g_session.IsPlayerJobId(this->GetEffectiveJob(-1)) != 0) {
-        if (g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, this->GetWeapon())) {
+        if (g_session.UsesSecondAttackAnimation(this->GetEffectiveJob(-1), this->sex, this->GetWeapon())) {
           this->SetAction(SPRITE_ACTION_ATTACK2, 4, MT_ONETIME);
         } else {
           this->SetAction(SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
@@ -8990,7 +8990,7 @@ bool CGameActor::ProcessState() {
         const int hungry = g_session.GetPetHungryState(g_session.petHunger);
         const int friendly = g_session.GetPetFriendlyState(g_session.m_petFriendly);
         const int action = g_session.GetPetActionNumber(hungry, friendly, 4);
-        const int emotion = g_session.GetPetEmotionNumber(g_session.petJob, 4, hungry);
+        const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 4, hungry);
         mode->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
         mode->SendMsg(MM_PET_ACT, action, 0, 0, 0);
       }
@@ -9061,14 +9061,14 @@ bool CGameActor::ProcessState() {
             float notifyX = 0.0f;
             float notifyZ = 0.0f;
             mode->CellCenter(pointX, pointY, notifyX, notifyZ);
-            this->NotifyCellMove(&notifyX, &notifyZ);
+            this->CheckGuildMasterApproach(&notifyX, &notifyZ);
           }
         }
         break;
       }
       this->placement.position.x = destX;
       this->placement.position.z = destZ;
-      this->NotifyCellMove(&this->placement.position.x, &this->placement.position.z);
+      this->CheckGuildMasterApproach(&this->placement.position.x, &this->placement.position.z);
       this->SetState(ST_STAND, 1);
       this->isNeverAnimation = 0;
       this->render.isMotionFreezed = false;
@@ -9346,7 +9346,7 @@ void CGameActor::ResetState() {
 
 // OFFSET: 0x00CAFF00
 // FUNCTION: fn_21091
-void CGameActor::UpdateGaugePositions() {
+void CGameActor::UpdateActorWindows() {
   // GLOBAL: gl_24991
   static float s_gaugeOffsetY = static_cast<float>(ScaleByScreenHeight(81));
 
@@ -9370,7 +9370,7 @@ void CGameActor::UpdateGaugePositions() {
       }
       this->actorWindows[0]->Move(x, y);
     } else {
-      g_windowMgr.Schedule(this->actorWindows[0]);
+      g_windowMgr.RetireWindow(this->actorWindows[0]);
       this->actorWindows[0] = 0;
     }
   }
@@ -9439,32 +9439,32 @@ void CGameActor::ReleaseAttachments() {
   }
 
   if (this->actorWindows[0]) {
-    g_windowMgr.Schedule(this->actorWindows[0]);
+    g_windowMgr.RetireWindow(this->actorWindows[0]);
     this->actorWindows[0] = 0;
   }
 
   if (this->actorWindows[1]) {
-    g_windowMgr.Schedule(this->actorWindows[1]);
+    g_windowMgr.RetireWindow(this->actorWindows[1]);
     this->actorWindows[1] = 0;
   }
 
   if (this->actorWindows[2]) {
-    g_windowMgr.Schedule(this->actorWindows[2]);
+    g_windowMgr.RetireWindow(this->actorWindows[2]);
     this->actorWindows[2] = 0;
   }
 
   if (this->actorWindows[3]) {
-    g_windowMgr.Schedule(this->actorWindows[3]);
+    g_windowMgr.RetireWindow(this->actorWindows[3]);
     this->actorWindows[3] = 0;
   }
 
   if (this->actorWindows[4]) {
-    g_windowMgr.Schedule(this->actorWindows[4]);
+    g_windowMgr.RetireWindow(this->actorWindows[4]);
     this->actorWindows[4] = 0;
   }
 
   if (this->hpGaugeWindow) {
-    g_windowMgr.Schedule(this->hpGaugeWindow);
+    g_windowMgr.RetireWindow(this->hpGaugeWindow);
     this->hpGaugeWindow = nullptr;
   }
 
@@ -9474,12 +9474,12 @@ void CGameActor::ReleaseAttachments() {
   this->msgEffectList.erase(this->msgEffectList.begin(), this->msgEffectList.end());
 
   if (g_session.GetSiegeMode() && this->sceneNameWindow) {
-    g_modeMgr.GetGameMode()->RemoveNotificationWindow(this->sceneNameWindow);
-    g_windowMgr.Schedule(this->sceneNameWindow);
+    g_modeMgr.GetGameMode()->RemoveGuildEmblemWindow(this->sceneNameWindow);
+    g_windowMgr.RetireWindow(this->sceneNameWindow);
     this->sceneNameWindow = nullptr;
   }
 
-  this->CloseActorTitleWindow();
+  this->CloseWordDisplay();
 }
 
 // OFFSET: 0x00CB0220
@@ -9725,7 +9725,7 @@ bool CGameActor::IsWugAttackSkill(int skillId) {
 
 // OFFSET: 0x00CAD420
 // FUNCTION: fn_21051
-CGameObject* CGameActor::GetEffectCounter(int effectId) {
+CGameObject* CGameActor::GetSkillAnimal(int effectId) {
   if (this->IsFalconAttackSkill(effectId)) {
     return this->statusEffects[0];
   }
@@ -9737,7 +9737,7 @@ CGameObject* CGameActor::GetEffectCounter(int effectId) {
 
 // OFFSET: 0x00CAD4B0
 // FUNCTION: fn_21053
-float CGameActor::GetNameOffset() {
+float CGameActor::GetEffectHeightOffset() {
   float scale = 1.0f;
   if (0 != (this->render.flags & 0x10)) {
     int index = this->render.shrinkPhase * 4 + 90;
@@ -9962,7 +9962,7 @@ bool CGameActor::IsInDeathState() const {
 
 // OFFSET: 0x00CADCF0
 // FUNCTION: fn_21067
-bool CGameActor::UpdateMaximumValue(std::int64_t value) {
+bool CGameActor::UpdateTargetSpirits(std::int64_t value) {
   bool result = false;
   if (this->maximumValue < value) {
     result = true;

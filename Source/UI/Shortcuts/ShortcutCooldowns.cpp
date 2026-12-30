@@ -45,7 +45,7 @@ bool CSession::IsHyperNoviceJob(int job) const {
 
 // OFFSET: 0x00E1DCE0
 // FUNCTION: fn_23876
-int CSession::IsHirelingJob(unsigned id) const {
+int CSession::IsMercenaryJob(unsigned id) const {
   return id >= JT_MER_ARCHER02 && id <= JT_MER_ELEANOR;
 }
 
@@ -87,7 +87,7 @@ struct SeekPartyClosePacket {
 // OFFSET: 0x00D42070
 // FUNCTION: fn_21827
 void CGameMode::LoadCooldownSnapshot(const void* packet) {
-  g_session.m_requestTimers.clear();
+  g_session.m_skillCooldowns.clear();
   const auto* snapshot = static_cast<const CooldownSnapshotPacket*>(packet);
   const int count = (snapshot->size - 2) / 10;
 
@@ -116,7 +116,7 @@ void CGameMode::LoadCooldownSnapshot(const void* packet) {
       }
     }
 
-    g_session.m_requestTimers.push_back(value);
+    g_session.m_skillCooldowns.push_back(value);
   }
 }
 
@@ -144,32 +144,32 @@ void CGameMode::ApplyCooldownStart(const void* packet) {
       continue;
     }
 
-    const auto entry = std::find_if(g_session.m_requestTimers.begin(), g_session.m_requestTimers.end(), [&](const ShortcutCooldownRecord& record) {
+    const auto entry = std::find_if(g_session.m_skillCooldowns.begin(), g_session.m_skillCooldowns.end(), [&](const ShortcutCooldownRecord& record) {
       return record.id == icon->id;
     });
-    if (entry == g_session.m_requestTimers.end()) {
+    if (entry == g_session.m_skillCooldowns.end()) {
       value.main.push_back(CooldownState(icon->slot, icon->x, icon->y, start->duration, value.end - start->duration, 0, 0));
-      g_session.m_requestTimers.push_back(value);
+      g_session.m_skillCooldowns.push_back(value);
     } else {
       const auto slot = std::find_if(entry->main.begin(), entry->main.end(), [&](const CooldownState& state) { return state.slot == icon->slot; });
       if (slot == entry->main.end()) {
         entry->main.push_back(CooldownState(icon->slot, icon->x, icon->y, start->duration, value.end - start->duration, 0, 0));
       } else {
-        g_session.m_requestTimers.erase(entry);
+        g_session.m_skillCooldowns.erase(entry);
 
         value.main.push_back(CooldownState(icon->slot, icon->x, icon->y, start->duration, value.end - start->duration, 0, 0));
-        g_session.m_requestTimers.push_back(value);
+        g_session.m_skillCooldowns.push_back(value);
       }
     }
   }
 
   for (auto iconIt = g_session.m_alternateCooldownIcons.begin(); iconIt != g_session.m_alternateCooldownIcons.end(); ++iconIt) {
     const ShortcutCooldownIcon& icon = *iconIt;
-    if (icon.id == start->id && std::find_if(g_session.m_requestTimers.begin(), g_session.m_requestTimers.end(), [&](const ShortcutCooldownRecord& record) {
+    if (icon.id == start->id && std::find_if(g_session.m_skillCooldowns.begin(), g_session.m_skillCooldowns.end(), [&](const ShortcutCooldownRecord& record) {
                                   return record.id == icon.id;
-                                }) == g_session.m_requestTimers.end()) {
+                                }) == g_session.m_skillCooldowns.end()) {
       value.alternate.push_back(CooldownState(icon.slot, icon.x, icon.y, start->duration, value.end - start->duration, 0, 0));
-      g_session.m_requestTimers.push_back(value);
+      g_session.m_skillCooldowns.push_back(value);
     }
   }
 }
@@ -177,7 +177,7 @@ void CGameMode::ApplyCooldownStart(const void* packet) {
 // OFFSET: 0x0092DDE0
 // FUNCTION: fn_12673
 void UIRebirthWnd::Paint() {
-  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\win_msgbox1.bmp")));
+  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\win_msgbox1.bmp")));
   this->DrawBitmap(0, 0, background, false);
 }
 
@@ -186,8 +186,8 @@ void UIRebirthWnd::Paint() {
 void UIRoMapWnd::Paint() {
   static_assert(offsetof(UIRoMapWnd, m_kafraBounds) == 0x218);
   this->ClearSurface(0xFFFF00FF);
-  this->DrawMapNames();
-  this->DrawRecordBorders();
+  this->DrawDungeonNames();
+  this->DrawPartyMapBorders();
   this->DrawFieldLabels();
   this->DrawHoverTooltip();
   this->DrawSelectedMapPreview();
@@ -235,7 +235,7 @@ void UISeekPartyWnd::Paint() {
       "유저인터페이스\\basic_interface\\seekparty\\type_0%d\\seekparty_%s_0%d_%d.bmp", this->m_type, names[this->m_type], this->m_type, this->m_level
     ));
     if (ResourceMgr::Instance().Exists(name.c_str())) {
-      this->DrawBitmap(1, 18, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name.c_str()))), false);
+      this->DrawBitmap(1, 18, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name.c_str()))), false);
     }
   }
 
@@ -271,7 +271,7 @@ void UIQuickSlotWnd::Paint() {
       if (skill.available) {
         char text[1024];
         g_session.ItemBitmapPath(skill.name, text);
-        auto* image = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+        auto* image = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
         g_session.m_alternateCooldownIcons.push_back({skill.id, index, x, 5});
         this->DrawBitmap(x, 5, image, true);
         if (this->m_entries[index].count != 0) {
@@ -291,7 +291,7 @@ void UIQuickSlotWnd::Paint() {
           this->DrawBitmap(
             x, 17,
             static_cast<CBitmapRes*>(
-              ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))
+              ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))
             ),
             true
           );
@@ -302,7 +302,7 @@ void UIQuickSlotWnd::Paint() {
 
   const std::uint32_t now = CooldownNow();
 
-  for (auto entry = g_session.m_requestTimers.begin(); entry != g_session.m_requestTimers.end();) {
+  for (auto entry = g_session.m_skillCooldowns.begin(); entry != g_session.m_skillCooldowns.end();) {
     if (entry->end > now) {
       for (auto icon = g_session.m_alternateCooldownIcons.begin(); icon != g_session.m_alternateCooldownIcons.end(); ++icon) {
         if (entry->id == icon->id || (entry->id == 577 && !g_session.IsHomunculusSkill(icon->id))) {
@@ -313,7 +313,7 @@ void UIQuickSlotWnd::Paint() {
           }
         }
 
-        if ((g_session.IsHomunculusSkill(icon->id) || g_session.IsMercenarySkill(icon->id)) && entry->id == 9999) {
+        if ((g_session.IsHomunculusSkill(icon->id) || g_session.IsMercenaryOrElementalSkill(icon->id)) && entry->id == 9999) {
           const auto previous =
             std::find_if(entry->alternate.begin(), entry->alternate.end(), [&](const CooldownState& state) { return state.slot == icon->slot; });
           if (previous == entry->alternate.end()) {
@@ -328,7 +328,7 @@ void UIQuickSlotWnd::Paint() {
 
       ++entry;
     } else {
-      entry = g_session.m_requestTimers.erase(entry);
+      entry = g_session.m_skillCooldowns.erase(entry);
     }
   }
 }
@@ -462,7 +462,7 @@ void CGameMode::LoadCooldownRecords(const void* packet) {
     ShortcutCooldownRecord value;
     value.id = entry->id;
     value.end = timeGetTime() + entry->remaining;
-    g_session.m_requestTimers.push_back(value);
+    g_session.m_skillCooldowns.push_back(value);
   }
 }
 
@@ -477,7 +477,7 @@ static int g_charViewOffsetY;
 void UISelCharForUServerWnd::Paint() {
   const char* background =
     g_session.characterCount > 12 ? "유저인터페이스\\login_interface\\selCharForIntergration2.bmp" : "유저인터페이스\\login_interface\\selCharForIntergration.bmp";
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(background)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(background)));
   this->DrawBitmap(0, 0, bitmap, false);
 
   for (int index = 0; index < g_session.characterCount; ++index) {
@@ -696,7 +696,7 @@ void UISerachStoreInfoWnd::Paint() {
       this->DrawBitmap(
         13, y + 5,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", entry->item.grade).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", entry->item.grade).c_str()))
         ),
         true
       );
@@ -729,7 +729,7 @@ void UISerachStoreInfoWnd::Paint() {
 
 // OFFSET: 0x00D415C0
 // FUNCTION: fn_21825
-void CGameMode::UpdateSkillCooldown(std::uint16_t skill, std::uint32_t remaining, std::uint32_t duration) {
+void CGameMode::AddSkillCooldown(std::uint16_t skill, std::uint32_t remaining, std::uint32_t duration) {
   ShortcutCooldownRecord value;
   value.id = skill;
   if (g_replayAnimationScaling == 1) {
@@ -753,11 +753,11 @@ void CGameMode::UpdateSkillCooldown(std::uint16_t skill, std::uint32_t remaining
     }
   }
 
-  const auto found = std::find_if(g_session.m_requestTimers.begin(), g_session.m_requestTimers.end(), [skill](const ShortcutCooldownRecord& timer) {
+  const auto found = std::find_if(g_session.m_skillCooldowns.begin(), g_session.m_skillCooldowns.end(), [skill](const ShortcutCooldownRecord& timer) {
     return skill == timer.id;
   });
-  if (found == g_session.m_requestTimers.end()) {
-    g_session.m_requestTimers.push_back(value);
+  if (found == g_session.m_skillCooldowns.end()) {
+    g_session.m_skillCooldowns.push_back(value);
   }
 }
 

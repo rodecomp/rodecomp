@@ -54,9 +54,9 @@ void CMCStoreInfoBackup::ImportData(Json::Value& data) {
   }
 
   if (g_windowMgr.merchantShopMakeWnd) {
-    g_windowMgr.merchantShopMakeWnd->Refresh();
+    g_windowMgr.merchantShopMakeWnd->RestoreSavedShop();
   } else if (g_windowMgr.buyingShopMakeWnd) {
-    g_windowMgr.buyingShopMakeWnd->Refresh();
+    g_windowMgr.buyingShopMakeWnd->RestoreSavedShop();
   }
 }
 
@@ -66,9 +66,9 @@ void CMCStoreInfoBackup::ExportData(Json::Value& data) const {
   data["Title"] = ToUtf8(this->title, g_textCodePage);
   Json::Value values;
 
-  const int itemCount = g_session.GetNumMerchantPurchaseItems();
+  const int itemCount = g_session.GetNumMyShopItems();
   for (int itemIndex = 0; itemIndex < itemCount; ++itemIndex) {
-    const ITEM_INFO item = g_session.GetMerchantPurchaseItemInfoBySequence(itemIndex);
+    const ITEM_INFO item = g_session.GetMyShopItemInfoBySequence(itemIndex);
     Json::Value value;
     value["ID"] = std::atoi(item.itemId.c_str());
     value["Count"] = item.quantity;

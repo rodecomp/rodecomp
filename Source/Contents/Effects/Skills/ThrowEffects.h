@@ -17,7 +17,7 @@ public:
   void Close() override;
   bool IsAlive() override;
   void InitEvents() override;
-  void InitFlameParticle(CParticle* particle);
+  void InitAcidDemonstrationParticle(CParticle* particle);
   void InitEmptyBottleParticle(CParticle* particle);
   void InitOrbParticle(CParticle* particle);
   void InitializeParticle(CParticle* particle);
@@ -30,7 +30,7 @@ public:
   void RenderParticle(CParticle* particle);
   void RotateOwner(CParticle* particle);
   void InitProjectileCount();
-  short CalculateTrajectoryOffset(CParticle* particle);
+  short GetSpreadAngle(CParticle* particle);
 
   /* 00CC */ int travelFrames;
   /* 00D0 */ int launchDelay;

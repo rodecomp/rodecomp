@@ -2,7 +2,7 @@
 #include "UI/Window/UIEnums.h"
 #include "UI/Navigation/NavigationLink.h"
 
-unsigned char IsValidIdentChar(char value);
+unsigned char IsHexDigit(char value);
 
 #include <regex>
 #include <shellapi.h>
@@ -460,7 +460,7 @@ std::string CTagMgr::FormatNavigationLink(std::string value, bool brackets) {
 
 // OFFSET: 0x00835B00
 // FUNCTION: fn_10422
-std::pair<bool, std::string> CTagMgr::RemoveLineBreakTag(std::string value) {
+std::pair<bool, std::string> CTagMgr::RemoveNoReplyTag(std::string value) {
   std::string text = value;
   const std::size_t position = FindParserTag(text, g_parserLineBreakTag);
 
@@ -737,11 +737,11 @@ void LineCutter::UIText::Paint() {
 // OFFSET: 0x0083B460
 // FUNCTION: fn_10478
 void UIEmotion::OnProcess() {
-  if (!this->m_action || 0.0f == this->m_action->Speed(this->m_animation)) {
+  if (!this->m_action || 0.0f == this->m_action->FrameDelay(this->m_animation)) {
     return;
   }
 
-  const unsigned frames = static_cast<unsigned>(static_cast<float>(timeGetTime() - this->m_startTime) / (this->m_action->Speed(this->m_animation) * 24.0f));
+  const unsigned frames = static_cast<unsigned>(static_cast<float>(timeGetTime() - this->m_startTime) / (this->m_action->FrameDelay(this->m_animation) * 24.0f));
 
   if (this->m_maxLoops != 0) {
     if (this->m_loops > this->m_maxLoops) {
@@ -767,7 +767,7 @@ void UIItemImage::Paint() {
   this->ClearSurface(0xFFFF00FF);
   char path[128] = {};
   g_session.IconPath(this->m_itemId.c_str(), path, 1);
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
 
   if (bitmap) {
     this->DrawBitmap(0, 0, bitmap, true);
@@ -907,10 +907,10 @@ int CCreateLineInfo::LayoutEmotion(int x, const std::string& text) {
     if (data) {
       const char* sprite = g_cashEmotionMgr->GetSprFileName(data->actId);
       if (sprite) {
-        const char* action = g_cashEmotionMgr->GetPackName(data->sprId);
+        const char* action = g_cashEmotionMgr->GetActFileName(data->sprId);
         if (action) {
           UIEmotion* emotion = new UIEmotion(UIEmotionTag<0>{}, sprite, action);
-          emotion->SetSize(50, 50);
+          emotion->CreateWithSize(50, 50);
           emotion->m_animation = data->actionIndex;
           emotion->Invalidate();
           emotion->m_maxLoops = loops;
@@ -986,7 +986,7 @@ UIWindow* CCreateLineInfo::CreateItemImageWindow(std::string itemId) {
     return nullptr;
   }
 
-  image->SetSize(25, 25);
+  image->CreateWithSize(25, 25);
   image->SetItemId(itemId);
   return image;
 }
@@ -1276,13 +1276,13 @@ UIWindow* CCreateLineInfo::CreateEmotionWindow(int group, int id, int loops) {
     return nullptr;
   }
 
-  const char* action = g_cashEmotionMgr->GetPackName(data->sprId);
+  const char* action = g_cashEmotionMgr->GetActFileName(data->sprId);
   if (!action) {
     return nullptr;
   }
 
   UIEmotion* emotion = new UIEmotion(UIEmotionTag<1>{}, sprite, action);
-  emotion->SetSize(50, 50);
+  emotion->CreateWithSize(50, 50);
   emotion->m_animation = data->actionIndex;
   emotion->Invalidate();
   emotion->m_maxLoops = loops;
@@ -1322,7 +1322,7 @@ UIWindow* CCreateLineInfo::CreateTextWindow(std::string text, const LineTextStyl
 
   const tagSIZE size = MeasureText(this->m_parent, text, style);
   LineCutter::UIText* window = new LineCutter::UIText();
-  window->SetSize(size.cx, size.cy);
+  window->CreateWithSize(size.cx, size.cy);
   window->SetText(text, style, this->outline, this->outlineColor, this->shadow, this->shadowColor);
   return window;
 }
@@ -1362,8 +1362,8 @@ void ShowTextButtonItem(UITextButton* button) {
     return;
   }
 
-  const std::string itemId = button->GetLine(0);
-  const int index = std::atoi(button->GetLine(1).c_str());
+  const std::string itemId = button->GetLinkArgument(0);
+  const int index = std::atoi(button->GetLinkArgument(1).c_str());
   ITEM_INFO item;
   item.identified = 1;
   item.itemType = static_cast<std::uint32_t>(index);
@@ -1381,7 +1381,7 @@ void ShowTextButtonTip(UITextButton* button) {
     return;
   }
 
-  const int tip = std::atoi(button->GetLine(0).c_str());
+  const int tip = std::atoi(button->GetLinkArgument(0).c_str());
   UITipboxWnd* window = static_cast<UITipboxWnd*>(g_windowMgr.EnsureWindow(WID_TIPBOXWND));
   if (window) {
     window->ShowTip(tip);
@@ -1395,7 +1395,7 @@ void OpenTextButtonLink(UITextButton* button) {
     return;
   }
 
-  const std::string line = button->GetLine(0);
+  const std::string line = button->GetLinkArgument(0);
   if (!line.empty()) {
     ShellExecuteA(hWnd, "open", line.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
   }
@@ -1572,7 +1572,7 @@ int CCreateLineInfo::ParseItemName(int index) {
   std::string digits;
   for (long long position = index + keyword.size(); position < this->m_text.size(); ++position) {
     const char ch = this->m_text.at(static_cast<std::size_t>(position));
-    if (!IsValidIdentChar(ch)) {
+    if (!IsHexDigit(ch)) {
       break;
     }
     digits.push_back(ch);
@@ -1931,14 +1931,14 @@ bool CTagMgr::HasUnownedItemLink(std::string text) {
     if (!this->ExtractInnerItemLink(work, link, offset, text.c_str())) {
       return false;
     }
-    const int itemId = ItemLinkMessageId(link);
+    const int itemId = GetLinkedItemId(link);
     if (link.substr(0, 6) == "00000T") {
       if (g_itemTagOwner->maxTipId >= itemId) {
         offset += static_cast<int>(link.size() + g_parserItemLinkTag.size() + g_parserItemLinkCloseTag.size());
         continue;
       }
     }
-    if (!(g_session.LookupClientItem(itemId, 0).itemIndex > 0 || g_session.HasItemId(itemId) || g_session.HasMerchantShopItemId(itemId))) {
+    if (!(g_session.LookupClientItem(itemId, 0).itemIndex > 0 || g_session.IsWearingItem(itemId) || g_session.HasCartItemId(itemId))) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_TAG_MSG)), 0xFF, 0, 0, 0);
       break;
     }
@@ -1984,12 +1984,12 @@ void OpenTextButtonNavigation(UITextButton* button) {
     return;
   }
 
-  const std::string name = button->GetLine(0);
-  const int x = std::atoi(button->GetLine(1).c_str());
-  const int y = std::atoi(button->GetLine(2).c_str());
+  const std::string name = button->GetLinkArgument(0);
+  const int x = std::atoi(button->GetLinkArgument(1).c_str());
+  const int y = std::atoi(button->GetLinkArgument(2).c_str());
   if (3 < static_cast<int>(button->m_lines.size())) {
-    const int mode = std::atoi(button->GetLine(3).c_str());
-    int code = std::atoi(button->GetLine(4).c_str());
+    const int mode = std::atoi(button->GetLinkArgument(3).c_str());
+    int code = std::atoi(button->GetLinkArgument(4).c_str());
     if (code == -222) {
       std::string tag = "$$DB ";
       if (mode != NAVIGATION_SEARCH_MOB) {
@@ -2001,8 +2001,8 @@ void OpenTextButtonNavigation(UITextButton* button) {
       return;
     }
 
-    const int flag = std::atoi(button->GetLine(5).c_str());
-    const int id = std::atoi(button->GetLine(6).c_str());
+    const int flag = std::atoi(button->GetLinkArgument(5).c_str());
+    const int id = std::atoi(button->GetLinkArgument(6).c_str());
     unsigned char hundreds = 0;
     if (code >= 100) {
       hundreds = 1;
@@ -2022,12 +2022,12 @@ void OpenTextButtonNavigation(UITextButton* button) {
 
 // OFFSET: 0x0083BAF0
 // FUNCTION: fn_10485
-void RequestTextButtonService(UITextButton* button) {
+void ShowTextButtonQuest(UITextButton* button) {
   if (!button || button->m_lines.size() == 0) {
     return;
   }
 
-  const int value = std::atoi(button->GetLine(0).c_str());
+  const int value = std::atoi(button->GetLinkArgument(0).c_str());
   g_modeMgr.GetGameMode()->ReceiveUiOpen2(6, value);
 }
 

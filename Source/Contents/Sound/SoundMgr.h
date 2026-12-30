@@ -31,7 +31,7 @@ public:
   bool IsStopped() const;
   void Unused(int, int);
   bool PlayData3D(const void* data, const float& x, const float& y, const float& z, int maximumDistance, int minimumDistance, float scale);
-  void SetDefaultName(std::string name);
+  void PlayMapMusic(std::string name);
   bool PlayData2D(const void* data, const float& x, const float& y, const float& z, int maximumDistance, int minimumDistance, float scale);
   void PlayStream(const char* name, int loopCount, bool fade);
   void PlayWave(const char* name, float x, float y, float z, int maximumDistance, int minimumDistance, float scale, int unused);

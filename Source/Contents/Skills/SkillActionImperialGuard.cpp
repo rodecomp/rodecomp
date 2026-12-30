@@ -25,7 +25,7 @@ class CEfstAction_IG_GUARDIAN_SHIELD : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
   EfstActionMessage GetEfstBeginMessage() override;
   EfstActionMessage GetEfstEndMessage() override;
 };
@@ -40,7 +40,7 @@ class CEfstAction_IG_HOLY_SHIELD : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
   EfstActionMessage GetEfstBeginMessage() override;
   EfstActionMessage GetEfstEndMessage() override;
 };
@@ -50,7 +50,7 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
@@ -84,7 +84,7 @@ class CEfstAction_IG_ULTIMATE_SACRIFICE : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_IG_IMPERIAL_CROSS : public CSkillAction {
@@ -128,7 +128,7 @@ class CEfstAction_IG_ATTACK_STANCE : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
   EfstActionMessage GetEfstBeginMessage() override;
   EfstActionMessage GetEfstEndMessage() override;
 };
@@ -144,7 +144,7 @@ class CEfstAction_IG_GUARD_STANCE : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
   EfstActionMessage GetEfstBeginMessage() override;
   EfstActionMessage GetEfstEndMessage() override;
 };
@@ -190,7 +190,7 @@ void CEfstAction_IG_GUARDIAN_SHIELD::OnEfstEnd(int efstId, int argument2, int ar
 
 // OFFSET: 0x007880A0
 // FUNCTION: fn_08593
-void CEfstAction_IG_GUARDIAN_SHIELD::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_IG_GUARDIAN_SHIELD::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -259,7 +259,7 @@ void CEfstAction_IG_HOLY_SHIELD::OnEfstEnd(int efstId, int argument2, int argume
 
 // OFFSET: 0x00788B00
 // FUNCTION: fn_08600
-void CEfstAction_IG_HOLY_SHIELD::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_IG_HOLY_SHIELD::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -316,7 +316,7 @@ void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillEffect(int level, CGameActor* sourc
 
 // OFFSET: 0x00788FE0
 // FUNCTION: fn_08606
-void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_IG_JUDGEMENT_CROSS::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_bottom"), target->placement.position, 0, -1, 0, 0);
@@ -460,7 +460,7 @@ void CEfstAction_IG_ULTIMATE_SACRIFICE::OnEfstEnd(int efstId, int argument2, int
 
 // OFFSET: 0x0078A500
 // FUNCTION: fn_08620
-void CEfstAction_IG_ULTIMATE_SACRIFICE::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_IG_ULTIMATE_SACRIFICE::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -671,7 +671,7 @@ void CEfstAction_IG_ATTACK_STANCE::OnEfstEnd(int efstId, int argument2, int argu
 
 // OFFSET: 0x0078BFA0
 // FUNCTION: fn_08640
-void CEfstAction_IG_ATTACK_STANCE::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_IG_ATTACK_STANCE::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -740,7 +740,7 @@ class CSkillAction_IG_CROSS_RAIN : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillObjectAction_IG_CROSS_RAIN : public CSkillObjectAction {
@@ -766,7 +766,7 @@ class CEfstAction_IG_GRAND_JUDGEMENT : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 // OFFSET: 0x0078C980
@@ -951,7 +951,7 @@ void CSkillAction_IG_CROSS_RAIN::OnSkillCast(int level, CGameActor* source) {
 
 // OFFSET: 0x00786D50
 // FUNCTION: fn_08580
-int CSkillAction_IG_CROSS_RAIN::GetSkillScopeType() {
+int CSkillAction_IG_CROSS_RAIN::GetSkillScopeSize() {
   return 9;
 }
 
@@ -1053,7 +1053,7 @@ void CEfstAction_IG_GRAND_JUDGEMENT::OnEfstEnd(int efstId, int argument2, int ar
 
 // OFFSET: 0x007879A0
 // FUNCTION: fn_08587
-void CEfstAction_IG_GRAND_JUDGEMENT::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_IG_GRAND_JUDGEMENT::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -1077,7 +1077,7 @@ void CEfstAction_IG_GUARD_STANCE::OnEfstEnd(int efstId, int argument2, int argum
 
 // OFFSET: 0x0078C830
 // FUNCTION: fn_08648
-void CEfstAction_IG_GUARD_STANCE::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_IG_GUARD_STANCE::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 

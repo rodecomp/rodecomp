@@ -313,7 +313,7 @@ void UIBmpRadioBtn::OnMouseHover(int, int) {
 // OFFSET: 0x0089B640
 // FUNCTION: fn_11570
 bool UIBmpRadioBtn::SetBitmap(const char* name, int state) {
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   if (!bitmap) {
     return false;
   }
@@ -363,7 +363,7 @@ void UITVTextButton::SetLabel(std::string text) {
 
 // OFFSET: 0x0089CC30
 // FUNCTION: fn_11592
-void UIBmpRadioBtn::AddText(int id, int height, std::uint32_t color, bool bold, bool drawShadow, int x, int y) {
+void UIBmpRadioBtn::AddTextStyle(int id, int height, std::uint32_t color, bool bold, bool drawShadow, int x, int y) {
   UIBmpRadioBtnText text;
   text.id = id;
   text.x = x;
@@ -563,12 +563,12 @@ void UIServerListBox::OnMouseHover(int x, int y) {
       int screenX = 0;
       int screenY = 0;
       if (this->balloon != nullptr) {
-        g_windowMgr.Schedule(this->balloon);
+        g_windowMgr.RetireWindow(this->balloon);
         this->balloon = nullptr;
       }
 
       this->balloon = new UIColorTransBalloonText();
-      this->balloon->SetSize(8, 8);
+      this->balloon->CreateWithSize(8, 8);
       this->ToScreen(screenX, screenY);
       this->balloon->Move(screenX + 80, height - 6);
       g_windowMgr.AddRendered(this->balloon);
@@ -576,7 +576,7 @@ void UIServerListBox::OnMouseHover(int x, int y) {
       return;
     }
 
-    g_windowMgr.Schedule(this->balloon);
+    g_windowMgr.RetireWindow(this->balloon);
     this->balloon = nullptr;
   }
 }
@@ -670,7 +670,7 @@ void UIChatHisBox::Resize(int width, int height, bool flag) {
   const int oldWidth = this->geometry.width;
   this->Resize(width, height);
   if (oldWidth != this->geometry.width && flag) {
-    this->RebuildHistory();
+    this->RebuildLines();
   }
 }
 
@@ -682,7 +682,7 @@ void UIChatHisBox3::Resize(int width, int height) {
   this->verticalBar->Move(width - 10, 0);
   this->horizontalBar->Resize(width - 10, 9);
   this->horizontalBar->Move(0, height - 10);
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x00897120
@@ -788,7 +788,7 @@ int UIComboBoxV2Wnd::SendMsg(
   }
 
   case UM_COMBOBOX_SELECTED:
-    if (g_windowMgr.WindowPolicy(3, this->parent->geometry.id) == 0) {
+    if (g_windowMgr.GetReplayPolicy(3, this->parent->geometry.id) == 0) {
       return 0;
     }
 
@@ -1265,7 +1265,7 @@ void UIListBoxID::Resize(int width, int height) {
   this->verticalBar->Move(width - scrollbarInset, 0);
   this->horizontalBar->Resize(width - scrollbarInset, scrollbarThickness);
   this->horizontalBar->Move(0, height - scrollbarInset);
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x00897630
@@ -1355,9 +1355,9 @@ void UIStaticItem::Paint() {
   std::memset(path, 0, sizeof(path));
   g_session.IconPath(this->m_item.itemId.c_str(), path, this->m_item.identified);
 
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
   if (!bitmap) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\item\\사과.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\item\\사과.bmp")));
     if (!bitmap) {
       return;
     }
@@ -1792,7 +1792,7 @@ void UIListBoxNavi::Paint() {
 // OFFSET: 0x0088B4A0
 // FUNCTION: fn_11363
 void UIItemStoreComboBoxWnd::Paint() {
-  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\bg_setting.bmp")));
+  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\bg_setting.bmp")));
   this->DrawBitmap(0, this->geometry.height - background->image.height, background, false);
 }
 
@@ -1810,7 +1810,7 @@ int UIString::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, st
 
 // OFFSET: 0x009B4EF0
 // FUNCTION: fn_13834
-const std::string& UITextButton::GetLine(std::size_t index) const {
+const std::string& UITextButton::GetLinkArgument(std::size_t index) const {
   try {
     return this->m_lines.at(index);
   } catch (...) {
@@ -1843,28 +1843,28 @@ void UIScrollBar2::Paint() {
   case SCROLLBAR_VERTICAL: {
     this->FillRegion(0, 11, 10, this->geometry.height - 21, 0);
     if (this->state == SCROLLBAR_STATE_UP_HOVER) {
-      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up.bmp").c_str()))), false);
+      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_up.bmp").c_str()))), false);
     } else if (this->state == SCROLLBAR_STATE_UP_PRESSED) {
-      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up.bmp").c_str()))), false);
+      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_up.bmp").c_str()))), false);
     } else {
-      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up.bmp").c_str()))), false);
+      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_up.bmp").c_str()))), false);
     }
 
     const int thumb = this->ThumbOffset() + this->arrowLength;
     this->FillRegion(0, thumb + 1, 10, this->ThumbLength() - 1, 0xAFAAA5);
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
       this->DrawBitmap(
-        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))),
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_down.bmp").c_str()))),
         false
       );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
       this->DrawBitmap(
-        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))),
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_down.bmp").c_str()))),
         false
       );
     } else {
       this->DrawBitmap(
-        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))),
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_down.bmp").c_str()))),
         false
       );
     }
@@ -1886,11 +1886,11 @@ void UIScrollBar3::Paint() {
   case SCROLLBAR_VERTICAL: {
     this->FillRegion(0, 10, 9, this->geometry.height - 20, 0xF1F1F1);
     if (this->state == SCROLLBAR_STATE_UP_HOVER) {
-      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up1.bmp").c_str()))), false);
+      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_up1.bmp").c_str()))), false);
     } else if (this->state == SCROLLBAR_STATE_UP_PRESSED) {
-      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up1.bmp").c_str()))), false);
+      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_up1.bmp").c_str()))), false);
     } else {
-      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up1.bmp").c_str()))), false);
+      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_up1.bmp").c_str()))), false);
     }
 
     int thumb = this->ThumbOffset() + this->arrowLength;
@@ -1906,17 +1906,17 @@ void UIScrollBar3::Paint() {
     this->FillRegion(0, thumb + 1, 9, length - 1, 0xE9E9E9);
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
       this->DrawBitmap(
-        0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))),
+        0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_down1.bmp").c_str()))),
         false
       );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
       this->DrawBitmap(
-        0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))),
+        0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_down1.bmp").c_str()))),
         false
       );
     } else {
       this->DrawBitmap(
-        0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))),
+        0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "dialscr_down1.bmp").c_str()))),
         false
       );
     }
@@ -1937,10 +1937,10 @@ void UIScrollBar4::Paint() {
 
   std::string path = "유저인터페이스\\basic_interface\\";
   if (this->vertical == SCROLLBAR_HORIZONTAL) {
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "scrollbar.bmp").c_str()))), true);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "scrollbar.bmp").c_str()))), true);
 
     const int offset = this->ThumbOffset();
-    this->DrawBitmap(offset, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "scroll_bar.bmp").c_str()))), true);
+    this->DrawBitmap(offset, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((path + "scroll_bar.bmp").c_str()))), true);
   }
 
   this->minimumThumb = 0;
@@ -2025,11 +2025,11 @@ void UIZeroQuestScrollBar::Paint() {
     return;
   }
 
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\UIRenewal\\questui\\btn_scroll_arrow_up.bmp"))), true);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\UIRenewal\\questui\\btn_scroll_arrow_up.bmp"))), true);
 
   this->DrawBitmap(
     0, this->geometry.height - this->arrowLength,
-    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\UIRenewal\\questui\\btn_scroll_arrow_down.bmp"))), true
+    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\UIRenewal\\questui\\btn_scroll_arrow_down.bmp"))), true
   );
 
   int extent = this->geometry.height;
@@ -2043,14 +2043,14 @@ void UIZeroQuestScrollBar::Paint() {
   }
   int y = this->arrowLength + (this->position * (extent - this->arrowLength * 2 - this->ThumbLength())) / this->maximum;
 
-  this->DrawBitmap(0, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\UIRenewal\\questui\\btn_scroll_thumb_up.bmp"))), true);
+  this->DrawBitmap(0, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\UIRenewal\\questui\\btn_scroll_thumb_up.bmp"))), true);
 
   const int bottom = y + this->ThumbLength() - 4;
   for (int row = y + 4; row < bottom; row += 4) {
-    this->DrawBitmap(0, row, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\UIRenewal\\questui\\btn_scroll_thumb_mid.bmp"))), true);
+    this->DrawBitmap(0, row, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\UIRenewal\\questui\\btn_scroll_thumb_mid.bmp"))), true);
   }
 
-  this->DrawBitmap(0, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\UIRenewal\\questui\\btn_scroll_thumb_down.bmp"))), true);
+  this->DrawBitmap(0, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\UIRenewal\\questui\\btn_scroll_thumb_down.bmp"))), true);
 }
 
 // OFFSET: 0x00884DD0
@@ -2155,7 +2155,7 @@ void UIBasicItemCtrl::DrawItemBackground(int x, int y) {
   const char* name = std::atoi(this->m_item.itemId.c_str()) <= 0 || this->m_item.itemIndex > 0
     ? "유저인터페이스\\basic_interface\\itemwin_mid.bmp"
     : "유저인터페이스\\ExMacro\\no_item.bmp";
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   this->DrawBitmap(x, y, bitmap, false);
 }
 
@@ -2182,7 +2182,7 @@ void UIBasicSkillCtrl::Paint() {
 
       char text[1024];
       g_session.ItemBitmapPath(skill.name, text);
-      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
       this->DrawBitmap(0, 0, bitmap, true);
       if (skill.level != 0) {
         std::sprintf(text, "%d", skill.level);
@@ -2197,7 +2197,7 @@ void UIBasicSkillCtrl::Paint() {
   }
 
   if (!drawn) {
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\no_skill.bmp"))), false);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\no_skill.bmp"))), false);
   }
 }
 
@@ -2207,13 +2207,13 @@ void UIBmpRadioBtn::Paint() {
   this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   CBitmapRes* bitmap;
   if (this->m_disabled == true) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_disabledName.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_disabledName.c_str())));
   } else if (this->geometry.state == 1) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_pressedName.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_pressedName.c_str())));
   } else if (this->m_hovered == true) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_hoverName.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_hoverName.c_str())));
   } else {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_normalName.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_normalName.c_str())));
   }
 
   this->DrawBitmap(0, 0, bitmap, false);
@@ -2291,13 +2291,13 @@ void UIComboBox::Paint() {
   g_skinInfo.PaletteChannels(2, 2, red, green, blue);
   this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 2, RGB(red, green, blue));
 
-  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
+  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
   this->DrawBitmap(0, 0, leftUp, false);
-  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
+  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
   this->DrawBitmap(0, this->geometry.height - leftDown->image.height, leftDown, false);
-  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
+  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
   this->DrawBitmap(this->geometry.width - rightUp->image.width, 0, rightUp, false);
-  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
+  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
   this->DrawBitmap(this->geometry.width - rightDown->image.width, this->geometry.height - rightDown->image.height, rightDown, false);
 
   const int first = this->topLine;
@@ -2325,10 +2325,10 @@ void UIComboBox::Paint() {
 // OFFSET: 0x0088F1C0
 // FUNCTION: fn_11387
 void UIStaticItem_Illust::Paint() {
-  const std::string path = "유저인터페이스\\collection\\" + std::string(this->m_item.ResourcePath()) + ".bmp";
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+  const std::string path = "유저인터페이스\\collection\\" + std::string(this->m_item.ResourceName()) + ".bmp";
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path.c_str())));
   if (!bitmap) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\collection\\사과.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\collection\\사과.bmp")));
   }
 
   if (bitmap) {
@@ -2396,7 +2396,7 @@ void UITreeView::OnCreate(int width, int height) {
   this->AddChild(this->verticalBar);
 
   this->edit = new UIEditCtrl2();
-  this->edit->SetSize(100, 19);
+  this->edit->CreateWithSize(100, 19);
   this->edit->Move(-100, -100);
   this->AddChild(this->edit);
 }
@@ -2417,7 +2417,7 @@ void UISlotBmpButton::OnCreate(int, int) {
   std::sprintf(name, "%sicon_jobs_%d.bmp", path.c_str(), 0);
   this->icon = new UIStaticBitmap();
   this->icon->SetBitmap(name);
-  this->icon->SetSize(this->icon->geometry.width, this->icon->geometry.height);
+  this->icon->CreateWithSize(this->icon->geometry.width, this->icon->geometry.height);
   this->icon->Move(118, 14);
   this->AddChild(this->icon);
 }
@@ -2440,7 +2440,7 @@ void UIComboBoxV2Wnd::Paint() {
   this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
 
   if (!this->text.empty()) {
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->text.c_str()))), false);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->text.c_str()))), false);
   }
 
   this->DrawTextAt(2, 3, this->SelectedText().c_str(), 0, 0, 12, 0, 0, 0);
@@ -2494,7 +2494,7 @@ void UITreeView::AddNodeButtons(UITreeNode* node, int id) {
     button->SetBitmap((path + names[index]).c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((path + names[index]).c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((path + names[index]).c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(-100, -100);
     button->SetId(id);
     button->m_value = reinterpret_cast<int>(node);
@@ -2517,7 +2517,7 @@ void UITreeView::AddNodeButtons(UITreeNode* node, int id) {
 // FUNCTION: fn_11297
 void UITreeView::AddNodeLabel(UITreeNode* node, int id) {
   UITVTextButton* button = new UITVTextButton();
-  button->SetSize(1, 1);
+  button->CreateWithSize(1, 1);
   button->SetLabel(node->name);
   button->ResizeToText();
   button->Move(-100, -100);
@@ -2535,7 +2535,7 @@ void UITreeView::AddNodeLabel(UITreeNode* node, int id) {
 
 // OFFSET: 0x0089E480
 // FUNCTION: fn_11601
-int UITextButton::GetLinesCount() const {
+int UITextButton::GetLinkArgumentCount() const {
   return static_cast<int>(this->m_lines.size());
 }
 
@@ -2619,7 +2619,7 @@ void UINaviLinkButton::OnLBtnDown(int, int) { this->OpenNavigation(); }
 // FUNCTION: fn_11360
 void UIImgMenu::Paint() {
   this->FillRegion(0, 0, this->geometry.width, this->geometry.height, 0x99A8AC);
-  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->bitmapName.c_str())));
+  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->bitmapName.c_str())));
   this->DrawBitmap(1, 1, background, false);
 
   if (this->hovered <= -1) {
@@ -2629,7 +2629,7 @@ void UIImgMenu::Paint() {
   char suffix[12];
   std::sprintf(suffix, "_%d.bmp", this->hovered);
   const std::string path = this->baseName + suffix;
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path.c_str())));
 
   const int offset = this->pressedItems[this->hovered] == 0 ? 0 : 3;
 
@@ -2645,26 +2645,26 @@ void UIImgMenu::Paint() {
 // OFFSET: 0x0089B820
 // FUNCTION: fn_45600
 void UIScrollBar_Custom::SetTrackBitmaps(std::string top, std::string middle, std::string bottom) {
-  this->m_trackTop = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(top.c_str())));
-  this->m_trackMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(middle.c_str())));
-  this->m_trackBottom = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(bottom.c_str())));
+  this->m_trackTop = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(top.c_str())));
+  this->m_trackMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(middle.c_str())));
+  this->m_trackBottom = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(bottom.c_str())));
   this->Invalidate();
 }
 
 // OFFSET: 0x0089B760
 // FUNCTION: fn_11571
 void UIScrollBar_Custom::SetArrowBitmaps(std::string up, std::string down) {
-  this->m_arrowUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(up.c_str())));
-  this->m_arrowDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(down.c_str())));
+  this->m_arrowUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(up.c_str())));
+  this->m_arrowDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(down.c_str())));
   this->Invalidate();
 }
 
 // OFFSET: 0x0089B910
 // FUNCTION: fn_11572
 void UIScrollBar_Custom::SetThumbBitmaps(std::string top, std::string middle, std::string bottom) {
-  this->m_thumbTop = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(top.c_str())));
-  this->m_thumbMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(middle.c_str())));
-  this->m_thumbBottom = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(bottom.c_str())));
+  this->m_thumbTop = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(top.c_str())));
+  this->m_thumbMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(middle.c_str())));
+  this->m_thumbBottom = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(bottom.c_str())));
   this->Invalidate();
 }
 
@@ -2678,7 +2678,7 @@ void UIScrollBar_Custom::SetThumbBitmaps(std::string top, std::string middle, st
 // OFFSET: 0x00884720
 // FUNCTION: fn_11310
 void UIItemTagOnChat::PlaceTagButton(UIWindow* button, const std::string& name, const int& x, const int&) {
-  UIEditCtrl* edit = static_cast<UIEditCtrl*>(g_windowMgr.GetHoverWindow());
+  UIEditCtrl* edit = static_cast<UIEditCtrl*>(g_windowMgr.GetFocusWindow());
   if (!edit) {
     return;
   }
@@ -2720,7 +2720,7 @@ void UIItemTagOnMegaPhone::PlaceTagButton(UIWindow* button, const std::string& n
 // FUNCTION: fn_11357
 void UIComboBox_BmpWnd::Paint() {
   this->ClearSurface(RGB(this->red, this->green, this->blue));
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->name.c_str()))), false);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->name.c_str()))), false);
 }
 
 // OFFSET: 0x008904C0
@@ -2820,7 +2820,7 @@ void UIBasicSkillCtrl::OnRBtnDown(int x, int y) {
 // FUNCTION: fn_11576
 void UISlotBmpButton::SetSlot(int slot, int fallback) {
   this->m_slot = slot;
-  this->m_inRange = g_session.IsRestrictedCharacterSlot(slot == -1 ? fallback : slot);
+  this->m_inRange = g_session.IsBoughtCharacterSlot(slot == -1 ? fallback : slot);
   if (this->m_slot < 0) {
     this->icon->Show(WINDOW_HIDDEN);
     return;
@@ -2889,7 +2889,7 @@ void UIListBoxTitle::Paint() {
   for (int index = first; index < static_cast<int>(end); ++index) {
     if (index == this->selected) {
       this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->selectionColor);
-    } else if (g_session.achievementIds.end() != std::find(g_session.achievementIds.begin(), g_session.achievementIds.end(), this->lines[index].id)) {
+    } else if (g_session.newTitleIds.end() != std::find(g_session.newTitleIds.begin(), g_session.newTitleIds.end(), this->lines[index].id)) {
       this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->titleColor);
     }
 
@@ -2911,13 +2911,13 @@ void UIComboBoxID::Paint() {
   g_skinInfo.PaletteChannels(2, 2, red, green, blue);
   this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 2, RGB(red, green, blue));
 
-  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
+  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
   this->DrawBitmap(0, 0, leftUp, false);
-  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
+  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
   this->DrawBitmap(0, this->geometry.height - leftDown->image.height, leftDown, false);
-  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
+  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
   this->DrawBitmap(this->geometry.width - rightUp->image.width, 0, rightUp, false);
-  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
+  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
   this->DrawBitmap(this->geometry.width - rightDown->image.width, this->geometry.height - rightDown->image.height, rightDown, false);
 
   const int first = this->topLine;
@@ -3111,7 +3111,7 @@ void UITabControl::Paint() {
     if (this->flags.size() >= this->labels.size() && this->flags[index]) {
       const int offset = this->TabOffset(index);
 
-      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\icon_new.bmp")));
+      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\icon_new.bmp")));
       this->DrawBitmap(1, static_cast<unsigned short>(offset) + 2, bitmap, false);
     }
   }
@@ -3183,7 +3183,7 @@ void UITextViewEX::Paint() {
     }
   }
 
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 #include "UI/Dialogs/UIRPImageWnd.h"
@@ -3297,13 +3297,13 @@ void UIString::Paint() {
     char path[128];
     std::memset(path, 0, sizeof(path));
     g_session.IconPath(this->image.c_str(), path, 0);
-    CRes* res = ResourceMgr::Instance().Load(Resolve(path));
+    CRes* res = ResourceMgr::Instance().Load(ResolveUiFileName(path));
     if (!res) {
       return;
     }
     this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(res), true);
     while (cur < end) {
-      cur = ParseColorCode(SegmentEnd(cur, end), color);
+      cur = ParseColorCode(FindNextColorCode(cur, end), color);
     }
     this->DrawColoredText(24, 7, this->text.c_str(), this->text.size(), color, 0, 12, false);
   } else {
@@ -3351,16 +3351,16 @@ void UISlotBmpButton::Paint() {
   if (this->m_disabled == 0) {
     if (this->m_displayMode == 0) {
       if (this->m_selected == 1) {
-        CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\select_character_ver3\\img_slot2_select.bmp")));
+        CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\select_character_ver3\\img_slot2_select.bmp")));
         if (this->m_inRange) {
-          bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\select_character_ver3\\img_buyslot2_select.bmp")));
+          bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\select_character_ver3\\img_buyslot2_select.bmp")));
         }
         if (bitmap) {
           this->DrawBitmap(0, 0, bitmap, false);
         }
       }
     } else if (this->m_displayMode == 1 && this->m_selected == 1) {
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(
         fmt::format(
           "유저인터페이스\\select_character_ver3\\img_{}_select{}.bmp", this->m_inRange ? "buyslot" : "slot", this->m_animationTick / this->m_frameInterval
         )
@@ -3374,7 +3374,7 @@ void UISlotBmpButton::Paint() {
 
   if (this->m_index == 0 && g_session.characterSlotState == 0) {
     this->DrawBitmap(
-      this->geometry.width / 2 - 46, 26, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\select_character_ver3\\balloon.bmp"))),
+      this->geometry.width / 2 - 46, 26, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\select_character_ver3\\balloon.bmp"))),
       false
     );
 
@@ -3390,9 +3390,9 @@ void UISlotBmpButton::Paint() {
     if (info) {
       if (info->nameChangeCount > 0 || info->slotChangeCount > 0) {
         if (this->m_inRange) {
-          this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\select_character_ver3\\buyslot_add_ons.bmp"))), true);
+          this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\select_character_ver3\\buyslot_add_ons.bmp"))), true);
         } else {
-          this->DrawBitmap(19, 25, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Add_Ons.bmp"))), false);
+          this->DrawBitmap(19, 25, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Add_Ons.bmp"))), false);
         }
       }
 
@@ -3424,13 +3424,13 @@ void UIComboBoxDefWnd::OnCreate(int, int) {
   this->button->SetBitmap((path + "txtbox_btn_b" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   this->button->SetBitmap((path + "txtbox_btn_c" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
 
-  this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
+  this->button->CreateWithSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
   this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
   this->AddChild(this->button);
 
   this->list = new UIComboBoxEx();
-  this->list->SetSize(this->geometry.width, this->dropdownHeight);
+  this->list->CreateWithSize(this->geometry.width, this->dropdownHeight);
   this->list->Move(0, this->button->BitmapHeight());
   this->AddChild(this->list);
 
@@ -3438,7 +3438,7 @@ void UIComboBoxDefWnd::OnCreate(int, int) {
     char text[12] = {};
     std::sprintf(text, "(NO SELECT)");
     this->label = new UIStaticText();
-    this->label->SetSize((this->geometry.width - this->button->BitmapWidth()), this->button->BitmapHeight());
+    this->label->CreateWithSize((this->geometry.width - this->button->BitmapWidth()), this->button->BitmapHeight());
     this->label->SetText(text, 0);
   }
   this->label->Move(2, 3);
@@ -3457,13 +3457,13 @@ void UIComboBox_BmpWnd::Create(int width, int height, const char* path, const ch
   this->button->SetBitmap((base + "_out.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   this->button->SetBitmap((base + "_over.bmp").c_str(), BUTTON_STATE_HOVER, 0);
   this->button->SetBitmap((base + "_press.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
+  this->button->CreateWithSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
   this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
   this->AddChild(this->button);
 
   this->list = new UIComboBoxEx();
-  this->list->SetSize(this->geometry.width, this->dropdownHeight);
+  this->list->CreateWithSize(this->geometry.width, this->dropdownHeight);
   this->list->Move(0, this->button->BitmapHeight());
   this->AddChild(this->list);
 
@@ -3471,7 +3471,7 @@ void UIComboBox_BmpWnd::Create(int width, int height, const char* path, const ch
     char text[12] = {};
     std::sprintf(text, "(NO SELECT)");
     this->label = new UIStaticText();
-    this->label->SetSize((this->geometry.width - this->button->BitmapWidth()), this->button->BitmapHeight());
+    this->label->CreateWithSize((this->geometry.width - this->button->BitmapWidth()), this->button->BitmapHeight());
     this->label->SetText(text, 0);
   }
   this->label->Move(2, 3);
@@ -3492,7 +3492,7 @@ void UIComboBoxDef2Wnd::OnCreate(int width, int) {
   this->button->SetBitmap((path + "btn_dropdown_over" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   this->button->SetBitmap((path + "btn_dropdown_press" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
 
-  this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
+  this->button->CreateWithSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
   this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
   this->AddChild(this->button);
@@ -3500,12 +3500,12 @@ void UIComboBoxDef2Wnd::OnCreate(int width, int) {
   auto* list = new UIComboBoxEx2();
   this->list = list;
   list->alignment = this->alignment;
-  this->list->SetSize(width, (this->dropdownHeight + 2));
+  this->list->CreateWithSize(width, (this->dropdownHeight + 2));
   this->list->Move(0, this->button->BitmapHeight());
   this->AddChild(this->list);
 
   this->label = new UIStaticText();
-  this->label->SetSize((this->geometry.width - this->button->BitmapWidth()), (this->button->BitmapHeight() - 6));
+  this->label->CreateWithSize((this->geometry.width - this->button->BitmapWidth()), (this->button->BitmapHeight() - 6));
   this->label->SetText("", 0);
 
   if (this->alignment == 0) {
@@ -3531,13 +3531,13 @@ void UINewComboBoxCtrl::OnCreate(int, int) {
   this->button->SetBitmap((base + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   this->button->SetBitmap((base + "b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
   this->button->SetBitmap((base + "c.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
+  this->button->CreateWithSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
   this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
   this->AddChild(this->button);
 
   this->label = new UIStaticText();
-  this->label->SetSize((this->geometry.width - this->button->BitmapWidth()), this->button->BitmapHeight());
+  this->label->CreateWithSize((this->geometry.width - this->button->BitmapWidth()), this->button->BitmapHeight());
   this->label->SetText("(No Select)", 0);
   this->label->Move(2, 3);
   this->label->shadow = 1;
@@ -3551,7 +3551,7 @@ void UIComboBoxID::AddLine(const char* text, int id, int data) {
   this->lines.insert({index, std::make_pair(id, text)});
   const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   this->contentWidth = std::max(this->contentWidth, width);
-  this->Refresh();
+  this->UpdateScrollBar();
 
   if (data != 0) {
     this->lineData.insert({index, data});
@@ -3564,7 +3564,7 @@ void UIListBoxID::AddLine(const char* text, int id) {
   this->lines.insert({static_cast<int>(this->lines.size()), std::make_pair(id, text)});
   const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   this->contentWidth = std::max(this->contentWidth, width);
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x0082F720
@@ -3712,28 +3712,28 @@ int GetArmorRefiningDefense(int level) {
 
 // OFFSET: 0x0068C100
 // FUNCTION: fn_05629
-int EquipmentProperties::CEquipmentAttachable::GetType() {
+int EquipmentProperties::CEquipmentAttachable::GetWearLocation() {
   if (this->m_owner == nullptr) {
     return 0;
   }
-  return this->m_owner->GetType();
+  return this->m_owner->GetWearLocation();
 }
 
 // OFFSET: 0x0068C110
 // FUNCTION: fn_05630
-int EquipmentProperties::CEquipmentCombiitem::GetType() {
+int EquipmentProperties::CEquipmentCombiitem::GetWearLocation() {
   return 0;
 }
 
 // OFFSET: 0x0068C120
 // FUNCTION: fn_05631
-int EquipmentProperties::CEquipmentExpansion::GetType() {
+int EquipmentProperties::CEquipmentExpansion::GetWearLocation() {
   return 0;
 }
 
 // OFFSET: 0x0068C130
 // FUNCTION: fn_05632
-int EquipmentProperties::CEquipmentWearable::GetType() {
+int EquipmentProperties::CEquipmentWearable::GetWearLocation() {
   return this->m_type;
 }
 
@@ -3757,7 +3757,7 @@ bool EquipmentProperties::CEquipmentWearable::IsActive() {
 
 // OFFSET: 0x0068C090
 // FUNCTION: fn_05626
-std::string_view EquipmentProperties::CEquipmentExpansion::GetSuffix() {
+std::string_view EquipmentProperties::CEquipmentExpansion::GetPrefix() {
   switch (this->m_kind) {
   case EQUIP_EXPANSION_PET:
     return "(P)";
@@ -3770,7 +3770,7 @@ std::string_view EquipmentProperties::CEquipmentExpansion::GetSuffix() {
 
 // OFFSET: 0x0068CEF0
 // FUNCTION: fn_05642
-bool EquipmentProperties::CEquipment::IsPretend() {
+bool EquipmentProperties::CEquipment::ReloadIfPretend() {
   if (this->m_pretend == true) {
     this->Load(false);
   }
@@ -3781,7 +3781,7 @@ bool EquipmentProperties::CEquipment::IsPretend() {
 // OFFSET: 0x0068BDB0
 // FUNCTION: fn_05621
 bool EquipmentProperties::CEquipmentWearable::UpdateActive() {
-  SessionShop* shop = g_session.FindShop(g_session.FindShopId(""));
+  SessionShop* shop = g_session.FindModifiedItemSkillList(g_session.FindModifiedItemSkillListId(""));
   if (shop == nullptr) {
     return this->SetActive(true);
   }
@@ -3873,7 +3873,7 @@ void EquipmentProperties::CEquipmentCombiitem::Load(bool force) {
   }
   lua_settop(state, -2);
 
-  this->m_properties.RemoveDuplicateNames();
+  this->m_properties.RemoveUniqueGroupDuplicates();
   if (force == true) {
     this->NotifyProperties(g_equipmentApplyColor, false, "(C)");
   }
@@ -3904,9 +3904,9 @@ void EquipmentProperties::CEquipmentExpansion::Load(bool force) {
   }
   lua_settop(state, -2);
 
-  this->m_properties.RemoveDuplicateNames();
+  this->m_properties.RemoveUniqueGroupDuplicates();
   if (force == true) {
-    this->NotifyProperties(g_equipmentApplyColor, false, this->GetSuffix());
+    this->NotifyProperties(g_equipmentApplyColor, false, this->GetPrefix());
   }
 }
 
@@ -3921,7 +3921,7 @@ void EquipmentProperties::CEquipmentCombiitem::Clear() {
 // OFFSET: 0x0068CE50
 // FUNCTION: fn_05640
 void EquipmentProperties::CEquipmentExpansion::Clear() {
-  this->NotifyProperties(g_equipmentClearColor, true, this->GetSuffix());
+  this->NotifyProperties(g_equipmentClearColor, true, this->GetPrefix());
   this->CEquipment::Clear();
 }
 
@@ -4032,9 +4032,9 @@ void CSession::ResetEquipment() {
   for (int index = 0; index < 10; ++index) {
     this->equippedItems[index].Reset();
   }
-  this->RequestBasicInfoRefresh();
+  this->RefreshTakeOffAllButton();
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->Clear();
-  g_windowMgr.InvalidateFrames();
+  g_windowMgr.InvalidateStatusWindows();
 }
 
 #include "Security/SecondPwdRandom.h"
@@ -4060,7 +4060,7 @@ void UIItemStoreComboBoxWnd::OnCreate(int, int) {
   this->button->SetBitmap((path + "combo_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   this->button->SetBitmap((path + pressed + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   this->button->SetBitmap((path + disabled + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
+  this->button->CreateWithSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move(this->geometry.width - this->button->BitmapWidth(), this->geometry.height - this->button->BitmapHeight());
   this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
   this->AddChild(this->button);
@@ -4068,7 +4068,7 @@ void UIItemStoreComboBoxWnd::OnCreate(int, int) {
   UIItemStoreComboBox* items = new UIItemStoreComboBox();
   this->list = items;
   items->pink = this->pink != 0;
-  this->list->SetSize(62, 45);
+  this->list->CreateWithSize(62, 45);
   this->list->Move(0, 0);
   this->list->Show(WINDOW_HIDDEN);
   this->AddChild(this->list);
@@ -4077,7 +4077,7 @@ void UIItemStoreComboBoxWnd::OnCreate(int, int) {
     char text[12] = {};
     std::sprintf(text, "(NO SELECT)");
     this->label = new UIStaticText();
-    this->label->SetSize(this->geometry.width - this->button->BitmapWidth(), this->button->BitmapHeight());
+    this->label->CreateWithSize(this->geometry.width - this->button->BitmapWidth(), this->button->BitmapHeight());
     this->label->SetText(text, 0);
     this->label->Move(2, 3);
     this->label->shadow = 1;
@@ -4098,7 +4098,7 @@ UIItemStoreComboBox::~UIItemStoreComboBox() = default;
 // FUNCTION: fn_12174
 void UIGraffiStrboxWnd::OnCreate(int, int) {
   this->edit = new UIEditCtrl();
-  this->edit->SetSize(240, 16);
+  this->edit->CreateWithSize(240, 16);
   this->edit->Move(22, 50);
   this->edit->maximum = 20;
   this->edit->Background(242, 242, 242);
@@ -4115,7 +4115,7 @@ void UIGraffiStrboxWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], positions[index][1]);
     button->SetId(ids[index]);
     this->AddChild(button);
@@ -4137,7 +4137,7 @@ void UIExchangeAcceptWnd::OnCreate(int width, int height) {
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
     this->AddChild(button);
@@ -4185,7 +4185,7 @@ void UISecondPasswordInputWnd::CreateKeypad(unsigned int seed) {
       this->actionButtons[i]->SetBitmap((prefix + commandNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       this->actionButtons[i]->SetBitmap((prefix + commandNames[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       this->actionButtons[i]->SetBitmap((prefix + commandNames[i][3] + ".bmp").c_str(), BUTTON_STATE_DISABLED, 0);
-      this->actionButtons[i]->SetSize(this->actionButtons[i]->BitmapWidth(), this->actionButtons[i]->BitmapHeight());
+      this->actionButtons[i]->CreateWithSize(this->actionButtons[i]->BitmapWidth(), this->actionButtons[i]->BitmapHeight());
       this->actionButtons[i]->Move(commandPositions[i][0], commandPositions[i][1]);
       this->actionButtons[i]->SetId(commandIds[i]);
       this->AddChild(this->actionButtons[i]);
@@ -4212,7 +4212,7 @@ void UISecondPasswordInputWnd::CreateKeypad(unsigned int seed) {
       this->keypadButtons[i]->SetBitmap((prefix + keyNames[digit][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       this->keypadButtons[i]->SetBitmap((prefix + keyNames[digit][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       this->keypadButtons[i]->SetBitmap((prefix + keyNames[digit][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      this->keypadButtons[i]->SetSize(this->keypadButtons[i]->BitmapWidth(), this->keypadButtons[i]->BitmapHeight());
+      this->keypadButtons[i]->CreateWithSize(this->keypadButtons[i]->BitmapWidth(), this->keypadButtons[i]->BitmapHeight());
       this->keypadButtons[i]->Move(keyPositions[i][0], keyPositions[i][1]);
       this->keypadButtons[i]->SetId(keyIds[digit]);
       this->AddChild(this->keypadButtons[i]);
@@ -4222,7 +4222,7 @@ void UISecondPasswordInputWnd::CreateKeypad(unsigned int seed) {
     this->keypadButtons[10]->SetBitmap((prefix + keyNames[10][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->keypadButtons[10]->SetBitmap((prefix + keyNames[10][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->keypadButtons[10]->SetBitmap((prefix + keyNames[10][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->keypadButtons[10]->SetSize(this->keypadButtons[10]->BitmapWidth(), this->keypadButtons[10]->BitmapHeight());
+    this->keypadButtons[10]->CreateWithSize(this->keypadButtons[10]->BitmapWidth(), this->keypadButtons[10]->BitmapHeight());
     this->keypadButtons[10]->Move(keyPositions[10][0], keyPositions[10][1]);
     this->keypadButtons[10]->SetId(keyIds[10]);
     this->AddChild(this->keypadButtons[10]);
@@ -4249,13 +4249,13 @@ void UISecondPasswordInputWnd::CreateKeypad(unsigned int seed) {
   this->actionButtons[2]->Enable(0);
 
   this->instructionText = new UIStaticText();
-  this->instructionText->SetSize(300, 15);
+  this->instructionText->CreateWithSize(300, 15);
   this->instructionText->SetText(LookupMessage(MSI_SECOND_PASSWORD_INFO_1), 0);
   this->instructionText->Move(200, 30);
   this->AddChild(this->instructionText);
 
   UIStaticText* notice = new UIStaticText();
-  notice->SetSize(320, 15);
+  notice->CreateWithSize(320, 15);
   notice->SetText(LookupMessage(MSI_SECOND_PASSWORD_INFO_2), 0);
   notice->Move(200, 50);
   this->AddChild(notice);
@@ -4365,7 +4365,7 @@ void UIBarGraph4::Paint() {
 // OFFSET: 0x00887790
 // FUNCTION: fn_11339
 void UIBarGraph::Paint() {
-  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg.bmp")));
+  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gze_bg.bmp")));
   this->DrawBitmap(0, 0, background, false);
   if (0.0f == this->m_value) {
     return;
@@ -4379,15 +4379,15 @@ void UIBarGraph::Paint() {
   }
   const int fill = (this->geometry.width - 8) * static_cast<int>(this->m_value) / 100;
 
-  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_left.bmp").c_str())));
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_left.bmp").c_str())));
   this->DrawBitmap(0, 0, left, true);
 
-  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_mid.bmp").c_str())));
+  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_mid.bmp").c_str())));
   for (int x = 0; x < fill; ++x) {
     this->DrawBitmap(x + 4, 0, middle, true);
   }
 
-  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_right.bmp").c_str())));
+  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_right.bmp").c_str())));
   this->DrawBitmap(fill + 4, 0, right, true);
 }
 
@@ -4405,9 +4405,9 @@ void UIBarGraphHomun::Paint() {
   }
 
   this->ClearSurface(0xFFFF00FF);
-  auto* backLeft = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg_left.bmp")));
-  auto* backMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg_mid.bmp")));
-  auto* backRight = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg_right.bmp")));
+  auto* backLeft = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gze_bg_left.bmp")));
+  auto* backMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gze_bg_mid.bmp")));
+  auto* backRight = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gze_bg_right.bmp")));
   if (backLeft && backMiddle && backRight) {
     this->DrawBitmap(0, 0, backLeft, false);
     for (std::int64_t x = 0; x < this->geometry.width - backLeft->image.width - backRight->image.width; ++x) {
@@ -4431,15 +4431,15 @@ void UIBarGraphHomun::Paint() {
   }
   const int fill = static_cast<int>(static_cast<double>(this->geometry.width - 8) * ratio);
 
-  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_left.bmp").c_str())));
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_left.bmp").c_str())));
   this->DrawBitmap(0, 0, left, true);
 
-  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_mid.bmp").c_str())));
+  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_mid.bmp").c_str())));
   for (int x = 0; x < fill; ++x) {
     this->DrawBitmap(x + 4, 0, middle, true);
   }
 
-  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_right.bmp").c_str())));
+  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_right.bmp").c_str())));
   this->DrawBitmap(fill + 4, 0, right, true);
 
   this->DrawCenteredText(0, -2, FormatOwnedString("%3I64d  /  %3I64d", current, maximum).c_str(), this->geometry.width, 1, 13, 0, 0);
@@ -4458,7 +4458,7 @@ void UIBarGraphPlayer::Paint() {
     return;
   }
 
-  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg1.bmp")));
+  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gze_bg1.bmp")));
   this->DrawBitmap(0, 0, background, false);
   if (0 == maximum) {
     return;
@@ -4471,15 +4471,15 @@ void UIBarGraphPlayer::Paint() {
   }
   const int fill = static_cast<int>(static_cast<double>(this->geometry.width - 8) * ratio);
 
-  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_left.bmp").c_str())));
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_left.bmp").c_str())));
   this->DrawBitmap(0, 0, left, true);
 
-  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_mid.bmp").c_str())));
+  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_mid.bmp").c_str())));
   for (int x = 0; x < fill; ++x) {
     this->DrawBitmap(x + 4, 0, middle, true);
   }
 
-  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_right.bmp").c_str())));
+  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_right.bmp").c_str())));
   this->DrawBitmap(fill + 4, 0, right, true);
 
   this->DrawCenteredText(0, -2, FormatOwnedString("%3I64d  /  %3I64d", current, maximum).c_str(), this->geometry.width, 1, 13, 0, 0);
@@ -4498,7 +4498,7 @@ void UIBarGraphPlayerAP::Paint() {
     return;
   }
 
-  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg1.bmp")));
+  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gze_bg1.bmp")));
   this->DrawBitmap(0, 0, background, false);
   if (maximum > 0) {
     const double ratio = static_cast<double>(current) / static_cast<double>(maximum);
@@ -4510,15 +4510,15 @@ void UIBarGraphPlayerAP::Paint() {
 
       const int fill = static_cast<int>(static_cast<double>(this->geometry.width - 8) * ratio);
 
-      auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_left.bmp").c_str())));
+      auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_left.bmp").c_str())));
       this->DrawBitmap(0, 0, left, true);
 
-      auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_mid.bmp").c_str())));
+      auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_mid.bmp").c_str())));
       for (int x = 0; x < fill; ++x) {
         this->DrawBitmap(x + 4, 0, middle, true);
       }
 
-      auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\basic_interface\\gze" + color + "_right.bmp").c_str())));
+      auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\basic_interface\\gze" + color + "_right.bmp").c_str())));
       this->DrawBitmap(fill + 4, 0, right, true);
     }
   }
@@ -4644,7 +4644,7 @@ int UIComboBoxDefWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     return 0;
   case UM_COMBOBOX_SELECTED: {
     const int value = a;
-    if (g_windowMgr.WindowPolicy(3, this->parent->geometry.id) == 0 ||
+    if (g_windowMgr.GetReplayPolicy(3, this->parent->geometry.id) == 0 ||
         value < 0) {
       return 0;
     }
@@ -4827,7 +4827,7 @@ int UINewComboBoxCtrl::SendMsg(
 
 // OFFSET: 0x008A1640
 // FUNCTION: fn_11636
-void UITextViewEX::AddLineLinks(std::vector<UIString*>::iterator first, std::vector<UIString*>::iterator last) {
+void UITextViewEX::AddLineOfWords(std::vector<UIString*>::iterator first, std::vector<UIString*>::iterator last) {
   std::vector<UIString*> links;
   for (; first != last; ++first) {
     links.push_back(*first);
@@ -4838,7 +4838,7 @@ void UITextViewEX::AddLineLinks(std::vector<UIString*>::iterator first, std::vec
 
 // OFFSET: 0x008A2480
 // FUNCTION: fn_45677
-void UITextViewEX::ArrangeLinks() {
+void UITextViewEX::BreakIntoLines() {
   auto link = this->extraLinks.begin();
   const auto last = this->extraLinks.end();
   auto first = link;
@@ -4848,7 +4848,7 @@ void UITextViewEX::ArrangeLinks() {
     const std::string caption = label->GetText();
     x += label->geometry.width + 5;
     if (x + 15 > this->geometry.width || caption == "\n") {
-      this->AddLineLinks(first, link);
+      this->AddLineOfWords(first, link);
       first = link;
       if (label->GetText() == "\n") {
         x = 0;
@@ -4858,8 +4858,8 @@ void UITextViewEX::ArrangeLinks() {
     }
   }
 
-  this->AddLineLinks(first, link);
-  this->Refresh();
+  this->AddLineOfWords(first, link);
+  this->UpdateScrollBar();
 }
 
 // INLINED
@@ -5015,7 +5015,7 @@ void UIDescriptRace::DrawRaceDescription() {
 
     const ActionFrame* actionFrame = &act->Frame(action, frame);
     const std::uint32_t* palette = sprite->palette;
-    POINT point = imf->GetLongPoint(layer, action, frame);
+    POINT point = imf->LayerOffset(layer, action, frame);
     if (layer == SPRITE_LAYER_HEAD) {
       const ActionFrame* body =
         &static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetBodyActionResourceName(job, g_session.m_sex, job, 0)))->Frame(action, frame);
@@ -5127,7 +5127,7 @@ void UITextViewEX::SetText(std::string text) {
     position = close + 6;
   }
 
-  this->ArrangeLinks();
+  this->BreakIntoLines();
 }
 
 // OFFSET: 0x008A0480

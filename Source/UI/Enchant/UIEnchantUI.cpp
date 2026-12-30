@@ -303,7 +303,7 @@ void CUIEnchantItem::OnCreate(int width, int height) {
   this->AddChild(this->itemIcon);
 
   this->name = new CUIStaticText();
-  this->name->SetSize(101, 12);
+  this->name->CreateWithSize(101, 12);
   this->name->Move(28, 9);
   this->name->SetText("");
   this->name->SetFitText(1);
@@ -332,7 +332,7 @@ void CUITargetItem::OnCreate(int width, int height) {
   this->AddChild(this->itemIcon);
 
   this->targetIcon = new CUIStaticImage();
-  this->targetIcon->SetSize(12, 12);
+  this->targetIcon->CreateWithSize(12, 12);
   this->targetIcon->Move(166, 7);
   {
     // GLOBAL: gl_25223
@@ -341,7 +341,7 @@ void CUITargetItem::OnCreate(int width, int height) {
   this->AddChild(this->targetIcon);
 
   this->targetText = new CUIStaticText();
-  this->targetText->SetSize(152, 12);
+  this->targetText->CreateWithSize(152, 12);
   this->targetText->Move(38, 23);
   this->targetText->SetText("");
   this->targetText->SetFitText(1);
@@ -367,7 +367,7 @@ void CUIEnchantPage::OnSelectSlot(int) {
 // FUNCTION: fn_14818
 void CUIIngredient::OnCreate(int width, int height) {
   this->backgroundImage = new CUIStaticImage();
-  this->backgroundImage->SetSize(70, 50);
+  this->backgroundImage->CreateWithSize(70, 50);
   this->backgroundImage->Move(0, 0);
   {
     // GLOBAL: gl_25225
@@ -376,7 +376,7 @@ void CUIIngredient::OnCreate(int width, int height) {
   this->AddChild(this->backgroundImage);
 
   this->sufficientMaterialImage = new CUIStaticImage();
-  this->sufficientMaterialImage->SetSize(70, 50);
+  this->sufficientMaterialImage->CreateWithSize(70, 50);
   this->sufficientMaterialImage->Move(0, 0);
   {
     // GLOBAL: gl_25226
@@ -393,7 +393,7 @@ void CUIIngredient::OnCreate(int width, int height) {
   this->AddChild(this->itemIcon);
 
   this->ownedText = new CUIStaticText();
-  this->ownedText->SetSize(40, 14);
+  this->ownedText->CreateWithSize(40, 14);
   this->ownedText->Move(30, 17);
   this->ownedText->SetText("");
   this->ownedText->SetFitText(0);
@@ -410,7 +410,7 @@ void CUIIngredient::OnCreate(int width, int height) {
   this->AddChild(this->ownedText);
 
   this->requiredText = new CUIStaticText();
-  this->requiredText->SetSize(40, 14);
+  this->requiredText->CreateWithSize(40, 14);
   this->requiredText->Move(30, 31);
   this->requiredText->SetText("");
   this->requiredText->SetFitText(0);
@@ -475,7 +475,7 @@ void CUISlot0::OnCreate(int width, int height) {
   this->itemIcon->showNameTooltip = 1;
   this->itemIcon->allowItemInfo = 1;
   this->description->Move(0, 44);
-  this->description->SetTextOffset(2, 0);
+  this->description->SetAlign(2, 0);
   this->description->SetFont(std::string("Gulim"));
   this->description->SetFontHeight(12);
   this->description->SetBold(true);
@@ -517,7 +517,7 @@ void CUISlot1::OnCreate(int width, int height) {
   this->itemIcon->showNameTooltip = 1;
   this->itemIcon->allowItemInfo = 1;
   this->description->Move(0, 44);
-  this->description->SetTextOffset(2, 0);
+  this->description->SetAlign(2, 0);
   this->description->SetFont(std::string("Gulim"));
   this->description->SetFontHeight(12);
   this->description->SetBold(true);
@@ -559,7 +559,7 @@ void CUISlot2::OnCreate(int width, int height) {
   this->itemIcon->showNameTooltip = 1;
   this->itemIcon->allowItemInfo = 1;
   this->description->Move(10, 44);
-  this->description->SetTextOffset(0, 0);
+  this->description->SetAlign(0, 0);
   this->description->SetFont(std::string("Gulim"));
   this->description->SetFontHeight(12);
   this->description->SetBold(true);
@@ -601,7 +601,7 @@ void CUISlot3::OnCreate(int width, int height) {
   this->itemIcon->showNameTooltip = 1;
   this->itemIcon->allowItemInfo = 1;
   this->description->Move(10, 44);
-  this->description->SetTextOffset(0, 0);
+  this->description->SetAlign(0, 0);
   this->description->SetFont(std::string("Gulim"));
   this->description->SetFontHeight(12);
   this->description->SetBold(true);
@@ -626,22 +626,22 @@ namespace EnchantUI {
 // FUNCTION: fn_14819
 void CUINormal::OnCreate(int width, int height) {
   this->firstPage = new CUINormalRandom;
-  this->firstPage->SetSize(470, 377);
+  this->firstPage->CreateWithSize(470, 377);
   this->firstPage->Move(0, 0);
   this->AddChild(this->firstPage);
 
   this->secondPage = new CUINormalPerfect;
-  this->secondPage->SetSize(470, 377);
+  this->secondPage->CreateWithSize(470, 377);
   this->secondPage->Move(0, 0);
   this->AddChild(this->secondPage);
 
   this->tab = new CUITab;
-  this->tab->SetSize(76, 20);
+  this->tab->CreateWithSize(76, 20);
   this->tab->Move(7, 1);
   this->AddChild(this->tab);
 
   CUITabButton* firstButton = new CUITabButton;
-  firstButton->SetSize(38, 20);
+  firstButton->CreateWithSize(38, 20);
   firstButton->Move(0, 0);
   firstButton->disabled = 0;
   firstButton->Invalidate();
@@ -660,7 +660,7 @@ void CUINormal::OnCreate(int width, int height) {
   this->tab->AddChild(firstButton);
 
   CUITabButton* secondButton = new CUITabButton;
-  secondButton->SetSize(38, 20);
+  secondButton->CreateWithSize(38, 20);
   secondButton->Move(38, 0);
   secondButton->disabled = 0;
   secondButton->Invalidate();
@@ -691,7 +691,7 @@ CUISlot::~CUISlot() = default;
 // FUNCTION: fn_14827
 void CUISlot::OnCreate(int width, int height) {
   this->radioButton = new CUIRadioButton();
-  this->radioButton->SetSize(44, 44);
+  this->radioButton->CreateWithSize(44, 44);
   this->radioButton->Move(59, 1);
   this->radioButton->SetOnSelect([this](CUIRadioButton* button) { this->SelectSlot(button); });
   {
@@ -727,9 +727,9 @@ void CUISlot::OnCreate(int width, int height) {
   this->AddChild(this->itemIcon);
 
   this->description = new CUITextViewer();
-  this->description->SetSize(96, 39);
+  this->description->CreateWithSize(96, 39);
   this->description->Move(0, 44);
-  this->description->SetTextOffset(2, 0);
+  this->description->SetAlign(2, 0);
   {
     // GLOBAL: gl_25193
     this->description->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x13E33FA1A591AB67ULL)));
@@ -772,22 +772,22 @@ void CUISlot::OnCreate(int width, int height) {
 // FUNCTION: fn_14829
 void CUIUpgrade::OnCreate(int width, int height) {
   this->firstPage = new CUIUpgradeRandom;
-  this->firstPage->SetSize(470, 377);
+  this->firstPage->CreateWithSize(470, 377);
   this->firstPage->Move(0, 0);
   this->AddChild(this->firstPage);
 
   this->secondPage = new CUIUpgradePerfect;
-  this->secondPage->SetSize(470, 377);
+  this->secondPage->CreateWithSize(470, 377);
   this->secondPage->Move(0, 0);
   this->AddChild(this->secondPage);
 
   this->tab = new CUITab;
-  this->tab->SetSize(76, 20);
+  this->tab->CreateWithSize(76, 20);
   this->tab->Move(7, 1);
   this->AddChild(this->tab);
 
   CUITabButton* firstButton = new CUITabButton;
-  firstButton->SetSize(38, 20);
+  firstButton->CreateWithSize(38, 20);
   firstButton->Move(0, 0);
   firstButton->disabled = 0;
   firstButton->Invalidate();
@@ -806,7 +806,7 @@ void CUIUpgrade::OnCreate(int width, int height) {
   this->tab->AddChild(firstButton);
 
   CUITabButton* secondButton = new CUITabButton;
-  secondButton->SetSize(38, 20);
+  secondButton->CreateWithSize(38, 20);
   secondButton->Move(38, 0);
   secondButton->disabled = 0;
   secondButton->Invalidate();
@@ -1247,7 +1247,7 @@ void CUIEnchantPage::OnInit() {
     this->ingredients.push_back(ingredient);
   }
 
-  this->ResetSlots();
+  this->ClearPage();
 }
 
 // OFFSET: 0x00A05E80
@@ -1340,7 +1340,7 @@ namespace EnchantUI {
 // OFFSET: 0x00A066A0
 // FUNCTION: fn_50931
 void CUIEnchantPage::LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item) {
-  this->ResetSlots();
+  this->ClearPage();
   if (info && this->SetItem(item)) {
     this->group = targetGroup;
     this->enchantInfo = info;
@@ -1373,7 +1373,7 @@ void CUIMainPage::SetPageEnabled(CUIEnchantPage* page, bool enabled) {
 
 // OFFSET: 0x00A06800
 // FUNCTION: fn_15004
-void CUIEnchantPage::ResetSlots() {
+void CUIEnchantPage::ClearPage() {
   std::for_each(this->slots.begin(), this->slots.end(), [](std::pair<const int, CUISlot*> slot) {
     slot.second->Show(WINDOW_HIDDEN);
   });
@@ -1756,7 +1756,7 @@ bool CUIUpgradePerfect::LoadEnchantList() {
 // FUNCTION: fn_14817
 void CUIEnchantPage::OnCreate(int width, int height) {
   this->background = new CUIStaticImage;
-  this->background->SetSize(470, 377);
+  this->background->CreateWithSize(470, 377);
   this->background->Move(0, 0);
   {
     // GLOBAL: gl_25259
@@ -1773,25 +1773,25 @@ void CUIEnchantPage::OnCreate(int width, int height) {
   this->AddChild(this->gameItem);
 
   CUISlot* slot = new CUISlot0;
-  slot->SetSize(106, 84);
+  slot->CreateWithSize(106, 84);
   slot->Move(6, 20);
   this->AddChild(slot);
   this->slots[0] = slot;
 
   slot = new CUISlot1;
-  slot->SetSize(106, 84);
+  slot->CreateWithSize(106, 84);
   slot->Move(29, 105);
   this->AddChild(slot);
   this->slots[1] = slot;
 
   slot = new CUISlot2;
-  slot->SetSize(106, 84);
+  slot->CreateWithSize(106, 84);
   slot->Move(164, 105);
   this->AddChild(slot);
   this->slots[2] = slot;
 
   slot = new CUISlot3;
-  slot->SetSize(106, 84);
+  slot->CreateWithSize(106, 84);
   slot->Move(187, 20);
   this->AddChild(slot);
   this->slots[3] = slot;
@@ -1800,7 +1800,7 @@ void CUIEnchantPage::OnCreate(int width, int height) {
   this->enchantList = enchantList;
   enchantList->itemWidth = 150;
   enchantList->rowHeight = 30;
-  enchantList->SetSize(169, 377);
+  enchantList->CreateWithSize(169, 377);
   this->enchantList->Move(300, 0);
   this->enchantList->SetOnSelect([this](CUIEnchantItem* item, const CEnchantItemData& data) { this->OnSelectEnchant(item, data); });
   this->enchantList->SetBinder([this](CUIEnchantItem* item, const CEnchantItemData& data) { this->UpdateEnchantItem(item, data); });
@@ -1821,7 +1821,7 @@ void CUIEnchantPage::OnCreate(int width, int height) {
     list->itemX = 3;
     list->itemY = 0;
   }
-  this->enchantList->scrollBar->SetSize(16, 377);
+  this->enchantList->scrollBar->CreateWithSize(16, 377);
   this->enchantList->scrollBar->Move(153, 0);
   this->enchantList->scrollBar->step = 30;
   {
@@ -1844,7 +1844,7 @@ void CUIEnchantPage::OnCreate(int width, int height) {
   this->AddChild(this->enchantList);
 
   this->costText = new CUIStaticText;
-  this->costText->SetSize(100, 15);
+  this->costText->CreateWithSize(100, 15);
   this->costText->Move(150, 309);
   this->costText->SetText("");
   this->costText->SetFitText(0);
@@ -1861,7 +1861,7 @@ void CUIEnchantPage::OnCreate(int width, int height) {
   this->AddChild(this->costText);
 
   this->enchantButton = new CUIImageButton;
-  this->enchantButton->SetSize(140, 40);
+  this->enchantButton->CreateWithSize(140, 40);
   this->enchantButton->Move(80, 330);
   this->enchantButton->SetOnClick([this]() { this->RequestEnchant(); });
   {
@@ -1931,7 +1931,7 @@ void CUIUpgradeRandom::OnCreate(int width, int height) {
 // FUNCTION: fn_14753
 void CUIEnchantUI::OnCreate(int width, int height) {
   this->background = new CUIStaticImage;
-  this->background->SetSize(690, 470);
+  this->background->CreateWithSize(690, 470);
   this->background->Move(0, 0);
   {
     // GLOBAL: gl_25281
@@ -1940,7 +1940,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   this->AddChild(this->background);
 
   this->titleBar = new CUITitleBar;
-  this->titleBar->SetSize(690, 17);
+  this->titleBar->CreateWithSize(690, 17);
   this->titleBar->Move(0, 0);
   {
     // GLOBAL: gl_25284
@@ -1955,7 +1955,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText;
-  title->SetSize(100, 17);
+  title->CreateWithSize(100, 17);
   title->Move(18, 0);
   title->SetText("");
   title->SetFitText(0);
@@ -1976,7 +1976,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   }
 
   CUIImageButton* closeButton = new CUIImageButton;
-  closeButton->SetSize(11, 11);
+  closeButton->CreateWithSize(11, 11);
   closeButton->Move(676, 3);
   closeButton->SetOnClick([this]() { CloseEnchantWindow(); });
   closeButton->disabled = 0;
@@ -1993,13 +1993,13 @@ void CUIEnchantUI::OnCreate(int width, int height) {
       std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xA597A7E7492B39D5ULL))
     );
   }
-  this->titleBar->SetSecondButton(closeButton);
+  this->titleBar->SetCloseButton(closeButton);
 
   CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>* targetList = new CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>;
   this->targetList = targetList;
   targetList->itemWidth = 200;
   targetList->rowHeight = 50;
-  targetList->SetSize(220, 400);
+  targetList->CreateWithSize(220, 400);
   this->targetList->Move(0, 17);
   this->targetList->SetOnSelect([this](EnchantUI::CUITargetItem* item, const ITEM_INFO& info) { this->OnSelectTarget(item, info); });
   this->targetList->SetBinder([this](EnchantUI::CUITargetItem* item, const ITEM_INFO& info) { this->UpdateTargetItem(item, info); });
@@ -2020,7 +2020,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
     list->itemX = 4;
     list->itemY = 0;
   }
-  this->targetList->scrollBar->SetSize(16, 400);
+  this->targetList->scrollBar->CreateWithSize(16, 400);
   this->targetList->scrollBar->Move(204, 0);
   this->targetList->scrollBar->step = 50;
   {
@@ -2043,12 +2043,12 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   this->AddChild(this->targetList);
 
   this->tab = new CUITab;
-  this->tab->SetSize(290, 22);
+  this->tab->CreateWithSize(290, 22);
   this->tab->Move(225, 18);
   this->AddChild(this->tab);
 
   CUITabButton* normalButton = new CUITabButton;
-  normalButton->SetSize(65, 22);
+  normalButton->CreateWithSize(65, 22);
   normalButton->Move(48, 0);
   normalButton->disabled = 0;
   normalButton->Invalidate();
@@ -2067,7 +2067,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   this->tab->AddChild(normalButton);
 
   CUITabButton* upgradeButton = new CUITabButton;
-  upgradeButton->SetSize(65, 22);
+  upgradeButton->CreateWithSize(65, 22);
   upgradeButton->Move(113, 0);
   upgradeButton->disabled = 0;
   upgradeButton->Invalidate();
@@ -2086,7 +2086,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   this->tab->AddChild(upgradeButton);
 
   CUITabButton* resetButton = new CUITabButton;
-  resetButton->SetSize(65, 22);
+  resetButton->CreateWithSize(65, 22);
   resetButton->Move(178, 0);
   resetButton->disabled = 0;
   resetButton->Invalidate();
@@ -2105,7 +2105,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   this->tab->AddChild(resetButton);
 
   this->normalPage = new EnchantUI::CUINormal;
-  this->normalPage->SetSize(470, 377);
+  this->normalPage->CreateWithSize(470, 377);
   this->normalPage->Move(220, 40);
   this->AddChild(this->normalPage);
   {
@@ -2118,7 +2118,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   }
 
   this->upgradePage = new EnchantUI::CUIUpgrade;
-  this->upgradePage->SetSize(470, 377);
+  this->upgradePage->CreateWithSize(470, 377);
   this->upgradePage->Move(220, 40);
   this->AddChild(this->upgradePage);
   {
@@ -2131,14 +2131,14 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   }
 
   this->resetPage = new EnchantUI::CUIReset;
-  this->resetPage->SetSize(470, 377);
+  this->resetPage->CreateWithSize(470, 377);
   this->resetPage->Move(220, 40);
   this->AddChild(this->resetPage);
 
   this->textViewer = new CUITextViewer;
-  this->textViewer->SetSize(675, 47);
+  this->textViewer->CreateWithSize(675, 47);
   this->textViewer->Move(10, 421);
-  this->textViewer->SetTextOffset(0, 0);
+  this->textViewer->SetAlign(0, 0);
   {
     // GLOBAL: gl_25314
     this->textViewer->SetFont(OBFUSCATE_TEXT("Gulim", 0xDF8117FF49CFF551ULL));

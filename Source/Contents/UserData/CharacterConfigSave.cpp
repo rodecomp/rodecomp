@@ -113,7 +113,7 @@ void CCharacterLinkedUserDataMgr::SaveSortPrivateTab(Json::Value& data) {
 void CCharacterLinkedUserDataMgr::SaveUseSkillLevel(Json::Value& data) {
   Json::Value values;
 
-  g_session.m_skillBundle.ForEachGrouped(UseSkillLevelAppender{&values});
+  g_session.m_skillBundle.ForEachTreeSkill(UseSkillLevelAppender{&values});
   data["UseSkillInfo"] = values;
 }
 
@@ -328,9 +328,9 @@ const char* g_shortcutItemKeySuffix = "\\ShortcutItem";
 
 // OFFSET: 0x00A911E0
 // FUNCTION: fn_17156
-void UIWindowMgr::NotifyHoverWindow() {
-  if (this->hoverWindow) {
-    this->hoverWindow->OnFinishEdit(0);
+void UIWindowMgr::FinishFocusEdit() {
+  if (this->focusWindow) {
+    this->focusWindow->OnFinishEdit(0);
   }
 }
 
@@ -366,8 +366,8 @@ int UIWindowMgr::FindMiniPartyCell() {
 
 // OFFSET: 0x00A916F0
 // FUNCTION: fn_17163
-UIWindow* UIWindowMgr::GetHoverWindow() {
-  return this->hoverWindow;
+UIWindow* UIWindowMgr::GetFocusWindow() {
+  return this->focusWindow;
 }
 
 // OFFSET: 0x00AAADA0
@@ -391,8 +391,8 @@ void UIWindowMgr::BroadcastMouseCheck(int x, int y) {
 // OFFSET: 0x00A91700
 // FUNCTION: fn_52133
 UIWindow* UIWindowMgr::GetPreviousFocus() {
-  if (this->hoverWindow) {
-    UIWindow* previous = this->hoverWindow->parent->PreviousFocusable(this->hoverWindow);
+  if (this->focusWindow) {
+    UIWindow* previous = this->focusWindow->parent->PreviousFocusable(this->focusWindow);
     if (previous && previous->IsEditable()) {
       return previous;
     }
@@ -402,7 +402,7 @@ UIWindow* UIWindowMgr::GetPreviousFocus() {
 
 // OFFSET: 0x00A91730
 // FUNCTION: fn_17164
-UIWindow* UIWindowMgr::FindItemWindow(int accountId) {
+UIWindow* UIWindowMgr::FindMiniPartyWindow(int accountId) {
   for (UIWindow* window : this->snapExcluded) {
     if (accountId != static_cast<UIMiniPartyWnd*>(window)->GetMember().accountId) {
       continue;
@@ -414,7 +414,7 @@ UIWindow* UIWindowMgr::FindItemWindow(int accountId) {
 
 // OFFSET: 0x00A91870
 // FUNCTION: fn_17165
-UIWindow* UIWindowMgr::FindSnapExcludedWindow(int cell) {
+UIWindow* UIWindowMgr::FindMiniPartyWindowByCell(int cell) {
   for (UIWindow* window : this->snapExcluded) {
     if (cell == static_cast<UIMiniPartyWnd*>(window)->m_cell) {
       return window;
@@ -443,7 +443,7 @@ void UIWindowMgr::NotifyMemberWindows(const MessengerMember* target) {
 
 // OFFSET: 0x00AAAF10
 // FUNCTION: fn_17276
-void UIWindowMgr::NotifyItemWindows(int accountId, int lower, int upper) {
+void UIWindowMgr::UpdateMiniPartyHp(int accountId, int lower, int upper) {
   for (std::list<UIWindow*>::iterator it = this->snapExcluded.begin(); it != this->snapExcluded.end(); ++it) {
     if (static_cast<unsigned int>(accountId) != static_cast<UIMiniPartyWnd*>(*it)->GetMember().accountId) {
       continue;
@@ -504,7 +504,7 @@ void UIWindowMgr::RestoreMiniPartyWindows() {
     SessionRecord0734 record;
     record = g_session.FindMiniPartyRecord(member.accountId);
     UIMiniPartyWnd* window = new UIMiniPartyWnd();
-    window->SetSize(174, 52);
+    window->CreateWithSize(174, 52);
     window->m_cell = record.cell;
     this->AddMiniPartyWindow(window);
     window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&member), 0, 0, 0);
@@ -937,7 +937,7 @@ void UIWindowMgr::LoadUIRectInfo() {
 
 // OFFSET: 0x00AAAE60
 // FUNCTION: fn_17275
-void UIWindowMgr::ConfirmActiveDialog() {
+void UIWindowMgr::SendUpPush() {
   UIWindow* window;
   if (this->choose3Wnd) {
     window = this->choose3Wnd;
@@ -953,8 +953,8 @@ void UIWindowMgr::ConfirmActiveDialog() {
     window = this->chooseWarpWnd;
   } else if (this->makeTargetListWnd) {
     window = this->makeTargetListWnd;
-  } else if (this->hoverWindow) {
-    window = this->hoverWindow;
+  } else if (this->focusWindow) {
+    window = this->focusWindow;
   } else {
     for (auto entry = this->rendered.begin(); entry != this->rendered.end(); ++entry) {
       if ((*entry)->IsFrameWnd()) {
@@ -1021,8 +1021,8 @@ void UIWindowMgr::SaveVisibleWindowIds() {
 
 // OFFSET: 0x00AAB8A0
 // FUNCTION: fn_17282
-void UIWindowMgr::UpdateNavigationList() {
-  if (this->navigationWnd && !g_navigationManager.expandedMap && this->navigationWnd->IsListShown()) {
+void UIWindowMgr::MinimizeNavigationWindow() {
+  if (this->navigationWnd && !g_navigationManager.expandedMap && this->navigationWnd->IsMinimizeChecked()) {
     this->navigationWnd->SendMsg(nullptr, UM_COMMAND, ID_MINI, 0, 0, 0);
   }
 }
@@ -1366,14 +1366,14 @@ void UIWindowMgr::SaveUIRectInfo() {
 
 // OFFSET: 0x00AA9F70
 // FUNCTION: fn_17264
-void UIWindowMgr::ResetHoveredChatEdit() {
+void UIWindowMgr::ResetFocusedChatEdit() {
   if (this->chatWnd) {
-    if (this->hoverWindow == this->chatWnd->m_chatEdit) {
+    if (this->focusWindow == this->chatWnd->m_chatEdit) {
       this->chatWnd->m_chatEdit->SetText("");
     }
 
     UIEditCtrl* edit = static_cast<UIEditCtrl*>(this->chatWnd->m_whisperEdit);
-    if (this->hoverWindow == edit) {
+    if (this->focusWindow == edit) {
       edit->SetText(edit->Text());
     }
   }
@@ -1381,7 +1381,7 @@ void UIWindowMgr::ResetHoveredChatEdit() {
 
 // OFFSET: 0x00AAA050
 // FUNCTION: fn_17266
-void UIWindowMgr::SendFlagEffect(int hotkey) {
+void UIWindowMgr::SendFlagEmotion(int hotkey) {
   CMode* mode = g_modeMgr.currentMode;
   if (!mode) {
     return;
@@ -1490,17 +1490,17 @@ void UIWindowMgr::FocusChatEdit() {
   }
 
   UIWindow* edit = this->chatWnd->m_chatEdit;
-  if (this->hoverWindow) {
-    this->hoverWindow->OnFinishEdit(!edit ? false : edit->GetEditWindow() == this->hoverWindow);
+  if (this->focusWindow) {
+    this->focusWindow->OnFinishEdit(!edit ? false : edit->GetEditWindow() == this->focusWindow);
   }
 
   if (edit) {
-    this->hoverWindow = edit->GetEditWindow();
-    if (this->hoverWindow) {
-      this->hoverWindow->OnBeginEdit();
+    this->focusWindow = edit->GetEditWindow();
+    if (this->focusWindow) {
+      this->focusWindow->OnBeginEdit();
     }
   } else {
-    this->hoverWindow = nullptr;
+    this->focusWindow = nullptr;
   }
 }
 
@@ -1526,7 +1526,7 @@ void UIWindowMgr::RestoreHiddenWindows() {
   g_modeMgr.GetGameMode()->scene->player->RelaunchStatusStateEffect();
   this->windowVisibilityState = WINDOW_VISIBILITY_SHOWN;
 
-  for (std::map<int, UIFrameWnd*>::iterator it = this->overlays.begin(); it != this->overlays.end(); ++it) {
+  for (std::map<int, UIFrameWnd*>::iterator it = this->bottomWindows.begin(); it != this->bottomWindows.end(); ++it) {
     this->CloseWindow(it->first + 216);
   }
 }
@@ -1551,7 +1551,7 @@ int UIWindowMgr::RunEmailAddress() {
   }
 
   UIWindow* window = new UIEmailAddressWnd();
-  window->SetSize(280, 48);
+  window->CreateWithSize(280, 48);
   window->Move(UIWindowMgr::CenterOnViewportX(185), UIWindowMgr::CenterOnViewportY(180));
   PushRendered(this, window);
 
@@ -1571,9 +1571,9 @@ int UIWindowMgr::RunEmailAddress() {
     }
 
     if (this->modalCloseResponse != 0) {
-      if (UIWindow* active = this->Top()) {
+      if (UIWindow* active = this->TopModalWindow()) {
         active->Show(WINDOW_HIDDEN);
-        this->Schedule(active);
+        this->RetireWindow(active);
         this->modalWindows.pop_back();
       }
 
@@ -1587,9 +1587,9 @@ int UIWindowMgr::RunEmailAddress() {
     }
 
     if (this->modalResponse != 0) {
-      if (UIWindow* active = this->Top()) {
+      if (UIWindow* active = this->TopModalWindow()) {
         active->Show(WINDOW_HIDDEN);
-        this->Schedule(active);
+        this->RetireWindow(active);
         this->modalWindows.pop_back();
       }
 
@@ -1607,7 +1607,7 @@ int UIWindowMgr::RunEmailAddress() {
       this->modalResponse = 0;
 
       while (this->modalWindows.size() != 0) {
-        this->Schedule(this->modalWindows.back());
+        this->RetireWindow(this->modalWindows.back());
         this->modalWindows.pop_back();
       }
 
@@ -1616,7 +1616,7 @@ int UIWindowMgr::RunEmailAddress() {
     }
   }
 
-  this->RestoreInput();
+  this->FocusFirstEdit();
   return response;
 }
 
@@ -1636,7 +1636,7 @@ namespace GameSettingsUI {
 // FUNCTION: fn_15942
 void CUIGroupSound::SetBgmEnabled(bool enabled) {
   const unsigned char previous = g_serviceOptions.Get(TT_MUSIC_ON_OFF);
-  this->m_bgmSlider->SetTransparent(!enabled);
+  this->m_bgmSlider->SetGrayscale(!enabled);
   CUIVScrollBar* const slider = this->m_bgmSlider;
   slider->dragging = !enabled;
   slider->Invalidate();
@@ -1823,9 +1823,9 @@ void GameSettingsUI::CUIListPage::RefreshOptions() {
         continue;
       }
       CUICheckBox* check = item->m_check;
-      check->checked = IsServiceOption(item->m_optionId) ^ g_serviceOptions.Get(item->m_optionId);
+      check->checked = IsInvertedServiceOption(item->m_optionId) ^ g_serviceOptions.Get(item->m_optionId);
       check->Invalidate();
     }
   }
-  this->RefreshHotkeyLabels();
+  this->RefreshHotkeyTooltips();
 }

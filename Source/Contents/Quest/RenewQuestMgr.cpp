@@ -518,7 +518,7 @@ void CRenewQuestMgr::LoadQuestInfo() {
 
 // OFFSET: 0x0067A500
 // FUNCTION: fn_05450
-void CRenewQuestMgr::AddNewQuest(unsigned long id) {
+void CRenewQuestMgr::AddCompletedQuest(unsigned long id) {
   this->m_newQuests.insert(id);
   const auto found = this->m_statusRequests.find(id);
   if (found != this->m_statusRequests.end()) {
@@ -581,7 +581,7 @@ void CRenewQuestMgr::AddRecommendedQuest(unsigned long id, const RenewQuestRecom
 
 // OFFSET: 0x0067AEB0
 // FUNCTION: fn_05453
-bool CRenewQuestMgr::IsNewQuest(unsigned long id) {
+bool CRenewQuestMgr::IsQuestCompleted(unsigned long id) {
   return this->m_newQuests.find(id) != this->m_newQuests.end();
 }
 
@@ -799,7 +799,7 @@ void CRenewQuestMgr::ReadOngoingQuests(const char* buffer, unsigned int) {
 
 // OFFSET: 0x0067BF90
 // FUNCTION: fn_05466
-void CRenewQuestMgr::SetParameter(int key, int value) {
+void CRenewQuestMgr::SetReplayHuntNameLength(int key, int value) {
   if (key == 3502) {
     this->m_parameter = value;
   }

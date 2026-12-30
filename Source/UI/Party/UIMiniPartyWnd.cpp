@@ -34,7 +34,7 @@ void UIMiniPartyWnd::OnCreate(int, int) {
   UIMiniPartyInfoWnd* info = new UIMiniPartyInfoWnd();
   this->m_infoWnd = info;
   info->m_owner = this;
-  this->m_infoWnd->SetSize(174, 52);
+  this->m_infoWnd->CreateWithSize(174, 52);
   this->m_infoWnd->Move(0, 0);
   this->AddChild(this->m_infoWnd);
   this->m_widths.resize(3);
@@ -57,7 +57,7 @@ void UIMiniPartyWnd::Paint() {
 // FUNCTION: fn_07742
 void UIMiniPartyWnd::OnLBtnDown(int x, int y) {
   if (g_windowMgr.lastWindowId != this->geometry.id) {
-    g_windowMgr.BringToFront(this->geometry.id);
+    g_windowMgr.AddToWindowHistory(this->geometry.id);
     g_windowMgr.lastWindowId = this->geometry.id;
   }
 
@@ -78,17 +78,17 @@ void UIMiniPartyWnd::OnLBtnDown(int x, int y) {
 void UIMiniPartyWnd::OnLBtnUp(int x, int y) {
   const int cell = CMiniPartyWndAreaMgr::GetInstance()->FindCell(this->geometry.x, this->geometry.y);
   if (cell != -1) {
-    UIMiniPartyWnd* other = static_cast<UIMiniPartyWnd*>(g_windowMgr.FindSnapExcludedWindow(cell));
+    UIMiniPartyWnd* other = static_cast<UIMiniPartyWnd*>(g_windowMgr.FindMiniPartyWindowByCell(cell));
     if (other) {
       other->m_cell = this->m_cell;
-      g_session.SetRecord0734Value(other->GetMember().accountId, this->m_cell);
+      g_session.SetMiniPartyCell(other->GetMember().accountId, this->m_cell);
       this->m_cell = cell;
-      g_session.SetRecord0734Value(this->m_member.accountId, cell);
+      g_session.SetMiniPartyCell(this->m_member.accountId, cell);
     } else {
       CMiniPartyWndAreaMgr* area = CMiniPartyWndAreaMgr::GetInstance();
       if (cell >= 0 && cell < area->rows * area->columns) {
         this->m_cell = cell;
-        g_session.SetRecord0734Value(this->m_member.accountId, cell);
+        g_session.SetMiniPartyCell(this->m_member.accountId, cell);
       } else {
         g_windowMgr.Confirm(LookupMessage(MSI_CANNOT_MOVE_MINI_PARTYWND), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       }
@@ -182,7 +182,7 @@ int UIMiniPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
       if (!member.valid) {
         continue;
       }
-      UIMiniPartyWnd* window = static_cast<UIMiniPartyWnd*>(g_windowMgr.FindItemWindow(member.accountId));
+      UIMiniPartyWnd* window = static_cast<UIMiniPartyWnd*>(g_windowMgr.FindMiniPartyWindow(member.accountId));
       if (!window) {
         continue;
       }

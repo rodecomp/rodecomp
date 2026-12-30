@@ -48,7 +48,7 @@ float CRendererDX7::FPS() const {
 
 // OFFSET: 0x0055F8F0
 // FUNCTION: fn_02120
-void CRendererDX7::CleanupTextures() {
+void CRendererDX7::DrawFPS() {
   const unsigned previous = this->time;
   const unsigned elapsed = timeGetTime() - previous;
   const unsigned count = this->samples;
@@ -105,7 +105,7 @@ SIZE CRenderer::MeasureText(const char* text, int length, int family, int height
 
 // OFFSET: 0x005715E0
 // FUNCTION: fn_02449
-CTexture* TextureCache::Upload(int width, int height, const std::uint32_t* pixels, int format, int option, bool fullSize, bool dynamic, bool renderTarget) {
+CTexture* TextureCache::CreateFromPixels(int width, int height, const std::uint32_t* pixels, int format, int option, bool fullSize, bool dynamic, bool renderTarget) {
   int outputWidth;
   int outputHeight;
 

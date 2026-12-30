@@ -19,7 +19,7 @@ public:
   void OnLBtnUp(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   void Configure(int x, int y, int width, int height, unsigned char transparent) override;
-  void Refresh() override;
+  void UpdateScrollBar() override;
 
   /* 00C0 */ int targetId;
 };

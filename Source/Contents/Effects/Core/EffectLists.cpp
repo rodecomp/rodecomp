@@ -73,7 +73,7 @@ void CEffectMgr::Render() {
 
   for (auto entry = this->active.begin(), end = this->active.end(); entry != end; ++entry) {
     for (CEffect* effect : entry->second) {
-      effect->UpdateVisibility();
+      effect->RenderIfVisible();
     }
   }
 }
@@ -123,7 +123,7 @@ std::string CurrentMapScriptName() {
 
 // OFFSET: 0x00B3C1C0
 // FUNCTION: fn_18806
-std::string EffectFunctionName(std::string name) {
+std::string EffectInfoKey(std::string name) {
   std::string result = "_" + name + "_Effect";
   const std::size_t at = result.find("@");
   if (at != std::string::npos) {
@@ -283,7 +283,7 @@ bool CEffectMgr::Init() {
 
 // OFFSET: 0x00B3A7A0
 // FUNCTION: fn_51490
-bool CEffectMgr::IsSpecialEffect(int id) {
+bool CEffectMgr::IsExemptFromIdLimit(int id) {
   bool special = false;
   switch (id) {
   case EF_READYPORTAL:
@@ -340,7 +340,7 @@ bool CEffectMgr::IsSpecialEffect(int id) {
 // FUNCTION: fn_49597
 bool CEffectMgr::CanSpawn(int actor, int id) {
   if (id < 0 || id > kEffectIdLimit) {
-    if (!this->IsSpecialEffect(id)) {
+    if (!this->IsExemptFromIdLimit(id)) {
       return false;
     }
   }
@@ -516,12 +516,12 @@ bool CreateEffectMgr() {
 
 // OFFSET: 0x00B24DE0
 // FUNCTION: fn_18775
-void CEffectMgr::SpawnLevel99(CGameActor* actor, unsigned char flag, int extra) {
+void CEffectMgr::SetEquippedFloorAura(CGameActor* actor, unsigned char flag, int extra) {
   if (!actor || extra != 0) {
     return;
   }
 
-  actor->ResetJobEffects();
+  actor->RemoveMaxLevelAuras();
 
   if (!flag) {
     return;
@@ -5585,13 +5585,13 @@ void CEffectMgr::Update() {
 // FUNCTION: fn_18790
 bool HasEffectScript(std::string path, std::string name) {
   bool exists = false;
-  std::string versionKey = EmitterKey(name, "effect_version");
+  std::string versionKey = EffectScriptKey(name, "effect_version");
   g_session.m_hotkeyScript->Call("IsExistValue", "s>b", versionKey.c_str(), &exists);
   if (exists) {
     return true;
   }
 
-  std::string emitterKey = EmitterKey(name, "emitterInfo");
+  std::string emitterKey = EffectScriptKey(name, "emitterInfo");
   g_session.m_hotkeyScript->Call("IsExistValue", "s>b", emitterKey.c_str(), &exists);
   return exists ? true : false;
 }
@@ -5599,12 +5599,12 @@ bool HasEffectScript(std::string path, std::string name) {
 // OFFSET: 0x00B3B240
 // FUNCTION: fn_18796
 void ReadEffectScriptV2(std::string name) {
-  g_session.m_hotkeyScript->Call("ReadEmitterInfoz", "s", EmitterKey(name, "emitterInfo").c_str());
-  g_session.m_hotkeyScript->Call("ReadMagicFloorInfoz", "s", EmitterKey(name, "magicfloorInfo").c_str());
-  g_session.m_hotkeyScript->Call("ReadEvilsPawInfoz", "s", EmitterKey(name, "evilsPawInfo").c_str());
-  g_session.m_hotkeyScript->Call("ReadAnimatedEmitterInfoz", "s", EmitterKey(name, "animatedEmitterInfo").c_str());
-  g_session.m_hotkeyScript->Call("ReadEZ2STRInfoz", "s", EmitterKey(name, "ez2strInfo").c_str());
-  g_session.m_hotkeyScript->Call("ReadWindEffectInfoz", "s", EmitterKey(name, "windEffectInfo").c_str());
+  g_session.m_hotkeyScript->Call("ReadEmitterInfoz", "s", EffectScriptKey(name, "emitterInfo").c_str());
+  g_session.m_hotkeyScript->Call("ReadMagicFloorInfoz", "s", EffectScriptKey(name, "magicfloorInfo").c_str());
+  g_session.m_hotkeyScript->Call("ReadEvilsPawInfoz", "s", EffectScriptKey(name, "evilsPawInfo").c_str());
+  g_session.m_hotkeyScript->Call("ReadAnimatedEmitterInfoz", "s", EffectScriptKey(name, "animatedEmitterInfo").c_str());
+  g_session.m_hotkeyScript->Call("ReadEZ2STRInfoz", "s", EffectScriptKey(name, "ez2strInfo").c_str());
+  g_session.m_hotkeyScript->Call("ReadWindEffectInfoz", "s", EffectScriptKey(name, "windEffectInfo").c_str());
 }
 
 // OFFSET: 0x00B3AC30
@@ -5622,7 +5622,7 @@ void CEffectMgr::LoadMapEffectScript(bool reload) {
   }
 
   int version = 0;
-  std::string versionKey = EmitterKey(name, "effect_version");
+  std::string versionKey = EffectScriptKey(name, "effect_version");
   g_session.m_hotkeyScript->Call("GetValue", "s>d", versionKey.c_str(), &version);
   switch (version) {
   case 0:

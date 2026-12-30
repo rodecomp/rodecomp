@@ -104,7 +104,7 @@ bool CSession::IsNpcJob(int job) const {
 
 // OFFSET: 0x00DFA630
 // FUNCTION: fn_23577
-bool CSession::ValidateCharacterName(const char* name) {
+bool CSession::IsAsciiText(const char* name) {
   const int length = static_cast<int>(std::strlen(name));
   for (int index = 0; index < length; ++index) {
     if (name[index] < 0) {
@@ -116,9 +116,9 @@ bool CSession::ValidateCharacterName(const char* name) {
 
 // OFFSET: 0x00DFA670
 // FUNCTION: fn_23578
-bool CSession::IsNavigationAllowed() const {
-  const std::string name = ScriptMapName(this->m_navigationPlayerMap);
-  for (auto it = this->m_navigationForbiddenMaps.begin(); it != this->m_navigationForbiddenMaps.end(); ++it) {
+bool CSession::IsMinimapAllowed() const {
+  const std::string name = BaseMapName(this->m_navigationPlayerMap);
+  for (auto it = this->m_minimapForbiddenMaps.begin(); it != this->m_minimapForbiddenMaps.end(); ++it) {
     if (std::strcmp(it->c_str(), name.c_str()) == 0) {
       return false;
     }
@@ -128,17 +128,17 @@ bool CSession::IsNavigationAllowed() const {
 
 // OFFSET: 0x00DFA810
 // FUNCTION: fn_23579
-bool CSession::IsNavigationActive() {
-  return g_windowMgr.itemShopWnd == 0 && g_windowMgr.HasNavigationBlocker() != true && g_windowMgr.nCashWnd == 0;
+bool CSession::CanOpenCashShop() {
+  return g_windowMgr.itemShopWnd == 0 && g_windowMgr.IsBarterWindowOpen() != true && g_windowMgr.nCashWnd == 0;
 }
 
 // OFFSET: 0x00DFA840
 // FUNCTION: fn_51579
-int CSession::IsItemSlotListFull() {
+int CSession::IsOtherExchangeItemListFull() {
   int count = 0;
 
   for (int i = 0; i < 10; ++i) {
-    if (this->m_itemSlots[i].quantity) {
+    if (this->m_otherExchangeItems[i].quantity) {
       ++count;
     }
   }
@@ -410,7 +410,7 @@ bool CSession::HasJobShieldSprite(int job, int shield) const {
 
 // OFFSET: 0x00DFAC70
 // FUNCTION: fn_23581
-bool CSession::IsJobWeaponTypeAllowed(int job, std::int64_t weaponType) const {
+bool CSession::HasJobWeaponSprite(int job, std::int64_t weaponType) const {
   switch (job) {
   case JT_GUNSLINGER:
   case JT_GUNSLINGER_B:
@@ -801,7 +801,7 @@ void CSession::InitializeSkillTree() {
     return;
   }
 
-  this->m_skillBundle.ClearGroups();
+  this->m_skillBundle.ClearTree();
   this->m_skillBundle.ClearExtra();
   this->m_skillBundle.ClearLevelChanges();
 
@@ -810,11 +810,11 @@ void CSession::InitializeSkillTree() {
     int group = 1;
     if (inherited == JT_NOVICE || this->InheritedJob(index + 1) == JT_NOVICE || inherited == JT_DO_SUMMONER || inherited == JT_DO_SUMMONER_B) {
       group = 0;
-    } else if (this->IsTreeGroupTwo(inherited) == 1) {
+    } else if (this->IsThirdJob(inherited) == 1) {
       group = 2;
     } else if (inherited == JT_STAR_EMPEROR || inherited == JT_SOUL_REAPER || inherited == JT_STAR_EMPEROR_B || inherited == JT_SOUL_REAPER_B) {
       group = 2;
-    } else if (this->IsTreeGroupThree(inherited) == true) {
+    } else if (this->IsFourthJob(inherited) == true) {
       group = 3;
     }
 
@@ -853,7 +853,7 @@ int CSession::GetRealWeaponId(int weapon) const {
 
 // OFFSET: 0x00DFB4B0
 // FUNCTION: fn_23583
-bool CSession::IsJobWeaponAllowed(int job, int slot, std::int64_t weapon) const {
+bool CSession::UsesSecondAttackAnimation(int job, int slot, std::int64_t weapon) const {
   if (weapon >= 105) {
     if (job == JT_ASSASSIN || job == JT_ASSASSIN_H || job == JT_ASSASSIN_B || job == JT_GUILLOTINE_CROSS || job == JT_GUILLOTINE_CROSS_H ||
       job == JT_GUILLOTINE_CROSS_B || job == JT_SHADOW_CROSS) {
@@ -1239,7 +1239,7 @@ bool CSession::IsVisibleJob(int job) const {
 
 // OFFSET: 0x00E19230
 // FUNCTION: fn_23836
-std::string CSession::GetJobTitleString(int job) {
+std::string CSession::GetTitleString(int job) {
   const char* title = nullptr;
 
   if (g_session.m_hotkeyScript->Call("GetTitleString", "d>s", job, &title)) {
@@ -1313,20 +1313,20 @@ bool CSession::ResetHotkeySlots() {
 
 // OFFSET: 0x00E25E60
 // FUNCTION: fn_23909
-void CSession::InsertPair(int key, int value) {
-  for (std::vector<std::pair<int, int>>::iterator it = this->keyValues.begin(); it != this->keyValues.end(); ++it) {
+void CSession::SetComboDelay(int key, int value) {
+  for (std::vector<std::pair<int, int>>::iterator it = this->comboDelays.begin(); it != this->comboDelays.end(); ++it) {
     if (key == it->first) {
       it->second = value;
       return;
     }
   }
 
-  this->keyValues.push_back(std::make_pair(key, value));
+  this->comboDelays.push_back(std::make_pair(key, value));
 }
 
 // OFFSET: 0x00E0A1F0
 // FUNCTION: fn_23792
-int CSession::GetPairValue() const {
+int CSession::GetTransformJob() const {
   int value = -1;
   for (int i = 0; i < 3; ++i) {
     if (this->m_pairValues[i] != -1) {
@@ -1338,7 +1338,7 @@ int CSession::GetPairValue() const {
 
 // OFFSET: 0x00E0A220
 // FUNCTION: fn_23793
-int CSession::GetPetTargetAid() const {
+int CSession::GetCompanionTargetAid() const {
   int target = 0;
   std::uint32_t aid = this->m_homunAid;
   CGameMode* mode;
@@ -1365,7 +1365,7 @@ int CSession::GetPetTargetAid() const {
 
 // OFFSET: 0x00E08B40
 // FUNCTION: fn_23770
-float CSession::GetSkillFactor(int job) const {
+float CSession::GetBabyScale(int job) const {
   if (!g_session.IsBabyJob(job)) {
     return 1.0f;
   }
@@ -1389,7 +1389,7 @@ int CSession::GetBattleFieldMode() const {
 
 // OFFSET: 0x00E1D970
 // FUNCTION: fn_23855
-bool CSession::IsShadowItemType(int type) const {
+bool CSession::IsCashPointItemType(int type) const {
   return type == TYPE_CASH_POINT_ITEM;
 }
 
@@ -1449,49 +1449,49 @@ int CSession::IsTrickDeadActive() const {
 
 // OFFSET: 0x00E1DAA0
 // FUNCTION: fn_23860
-int CSession::GetMapProperty08() const {
+int CSession::IsHostileOutsideGuild() const {
   return g_mapPropertyMgr->GetValue(this->mapPropertyId, 8);
 }
 
 // OFFSET: 0x00E1DAB0
 // FUNCTION: fn_23861
-int CSession::GetMapProperty07() const {
+int CSession::IsHostileOutsideParty() const {
   return g_mapPropertyMgr->GetValue(this->mapPropertyId, 7);
 }
 
 // OFFSET: 0x00E1DAC0
 // FUNCTION: fn_23862
-int CSession::GetMapProperty13() const {
+int CSession::IsBattleFieldMap() const {
   return g_mapPropertyMgr->GetValue(this->mapPropertyId, 0x13);
 }
 
 // OFFSET: 0x00E1DAD0
 // FUNCTION: fn_23863
-int CSession::GetMapProperty11() const {
+int CSession::IsPvpRankingShown() const {
   return g_mapPropertyMgr->GetValue(this->mapPropertyId, 0x11);
 }
 
 // OFFSET: 0x00E1DAE0
 // FUNCTION: fn_23864
-int CSession::GetMapProperty10() const {
+int CSession::IsPlayerCombatMap() const {
   return g_mapPropertyMgr->GetValue(this->mapPropertyId, 0x10);
 }
 
 // OFFSET: 0x00E1DAF0
 // FUNCTION: fn_23865
-int CSession::GetMapProperty12() const {
+int CSession::IsPartyForbidden() const {
   return g_mapPropertyMgr->GetValue(this->mapPropertyId, 0x12);
 }
 
 // OFFSET: 0x00E1DB00
 // FUNCTION: fn_23866
-int CSession::GetMapProperty09() const {
+int CSession::IsSiegeMap() const {
   return g_mapPropertyMgr->GetValue(this->mapPropertyId, 9);
 }
 
 // OFFSET: 0x00E1DB10
 // FUNCTION: fn_23867
-int CSession::GetMapProperty0F() const {
+int CSession::IsMinEffectForced() const {
   return g_mapPropertyMgr->GetValue(this->mapPropertyId, 0xF);
 }
 
@@ -1593,7 +1593,7 @@ void CSession::ApplySaveDataOptions() {
 
 // OFFSET: 0x00E25EE0
 // FUNCTION: fn_23910
-int CSession::SetPairValue(int value, int slot) {
+int CSession::SetTransformJob(int value, int slot) {
   if (slot == 0) {
     this->m_pairValues[0] = value;
     return value;
@@ -1642,7 +1642,7 @@ void CSession::SetHotkeyEntry(char enabled, int id, int value, int slot) {
 
 // OFFSET: 0x00E26030
 // FUNCTION: fn_23912
-int CSession::SetFlag(int value) {
+int CSession::SetSex(int value) {
   const int result = value & 1;
   this->cachedSex = result;
   this->currentSex = result;
@@ -1651,13 +1651,13 @@ int CSession::SetFlag(int value) {
 
 // OFFSET: 0x00DFB490
 // FUNCTION: fn_23582
-bool CSession::IsScreenShakeActive() {
+bool CSession::IsIllusionActive() {
   return g_screenShakeDuration != 0 && g_screenShakeMode == SCREEN_SHAKE_ILLUSION;
 }
 
 // OFFSET: 0x00E25DD0
 // FUNCTION: fn_23908
-void CSession::SetPlayerNameKey(const unsigned char* key) {
+void CSession::SetPlayerName(const unsigned char* key) {
   std::memcpy(this->m_playerNameKey, key, sizeof(this->m_playerNameKey));
 
   for (unsigned int index = 0; index < sizeof(this->m_playerNameKey); ++index) {
@@ -1704,11 +1704,11 @@ int CSession::IsNpcStartJob(int job) const {
 
 // OFFSET: 0x00E1DC50
 // FUNCTION: fn_23873
-int CSession::IsMercenaryJob(int job) const {
+int CSession::IsHomunculusJob(int job) const {
   if (job >= JT_MER_LIF && job <= JT_MER_VANILMIRTH_H2) {
     return 1;
   }
-  if (this->IsNewMercenaryJob(job)) {
+  if (this->IsHomunculusSJob(job)) {
     return 1;
   }
   return 0;
@@ -1716,7 +1716,7 @@ int CSession::IsMercenaryJob(int job) const {
 
 // OFFSET: 0x00E1DC80
 // FUNCTION: fn_23874
-int CSession::IsNewMercenaryJob(int job) const {
+int CSession::IsHomunculusSJob(int job) const {
   return job >= JT_MER_EIRA && job <= JT_MER_ELEANOR;
 }
 
@@ -1728,7 +1728,7 @@ bool CSession::IsSuperNovice2Job(int job) const {
 
 // OFFSET: 0x00E1E0E0
 // FUNCTION: fn_23894
-bool CSession::IsExpandedJob(int job) const {
+bool CSession::IsUpperExpandedJob(int job) const {
   switch (job) {
   case JT_KAGEROU:
   case JT_OBORO:
@@ -1840,7 +1840,7 @@ bool CSession::UnequipCostumeItem(int location) {
         items[std::get<2>(slots)].Reset();
       }
     }
-    this->RequestBasicInfoRefresh();
+    this->RefreshTakeOffAllButton();
   }
 
   this->InvalidateWindowFrames();
@@ -2770,7 +2770,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       target->LaunchEffect(EF_BENEDICTIO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
     case LG_MOONSLASHER:
-      if (!source->HasId(EF_SPINMOVE)) {
+      if (!source->HasEffect(EF_SPINMOVE)) {
         source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         source->LaunchEffect(EF_SPINMOVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         g_soundMgr->PlayWave("effect\\LG_MOONSLASHER.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -3084,7 +3084,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       g_soundMgr->PlayWave("effect\\SR_TIGERCANNON.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       break;
     case SR_SKYNETBLOW:
-      if (!source->HasId(EF_SPINMOVE)) {
+      if (!source->HasEffect(EF_SPINMOVE)) {
         source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         source->LaunchEffect(EF_SPINMOVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         g_soundMgr->PlayWave("effect\\SR_SKYNETBLOW.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -3204,7 +3204,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       break;
     case EL_HURRICANE:
       target->LaunchEffect(EF_SPINEDBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      if (!target->HasId(EF_STORMKICK2)) {
+      if (!target->HasEffect(EF_STORMKICK2)) {
         target->LaunchEffect(EF_STORMKICK2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;

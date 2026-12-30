@@ -30,7 +30,7 @@ public:
   void OnLBtnDown(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;
   void OnMouseHover(int x, int y) override;
-  void ValidatePlacement();
+  void RefreshTraits();
   void SetState(std::uint32_t state);
 };
 

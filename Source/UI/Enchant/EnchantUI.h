@@ -138,7 +138,7 @@ public:
   virtual void SetSlot(int value);
 
   CUIIngredient* CreateIngredient();
-  void ResetSlots();
+  void ClearPage();
   bool SetItem(const ITEM_INFO& item);
 
   void LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item);

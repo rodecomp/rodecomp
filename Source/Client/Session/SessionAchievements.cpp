@@ -19,8 +19,8 @@ struct JobTitleLess {
 bool JobTitleLess::operator()(int left, int right) const {
   const int& leftId = left;
   const int& rightId = right;
-  std::string leftTitle = g_session.GetJobTitleString(leftId);
-  std::string rightTitle = g_session.GetJobTitleString(rightId);
+  std::string leftTitle = g_session.GetTitleString(leftId);
+  std::string rightTitle = g_session.GetTitleString(rightId);
   return leftTitle < rightTitle;
 }
 
@@ -59,7 +59,7 @@ constexpr void std::_Sort_unchecked<int *, JobTitleLess>(int * _First, int * _La
 
 // OFFSET: 0x00E064C0
 // FUNCTION: fn_23736
-int CSession::AddAchievementJobTitle(int id) {
+int CSession::AddAchievementTitle(int id) {
   CAchievementMgr* achievementMgr = g_achievementMgr;
   int value = achievementMgr->GetRewardTitleId(id);
   if (value == -1) {

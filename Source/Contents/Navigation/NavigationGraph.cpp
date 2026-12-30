@@ -53,7 +53,7 @@ CNaviData::~CNaviData() {
     *it = nullptr;
   }
   this->objects.clear();
-  auto& destinations = this->destinations;
+  auto& destinations = this->maps;
 
   for (std::vector<CNaviInfo*>::iterator it = destinations.begin(); it != destinations.end(); ++it) {
     if (*it != nullptr) {
@@ -66,18 +66,18 @@ CNaviData::~CNaviData() {
 
 // OFFSET: 0x00B886A0
 // FUNCTION: fn_19372
-bool CNaviData::AddDestination(CNaviInfo* info) {
+bool CNaviData::AddMap(CNaviInfo* info) {
   CNaviInfo* entry = info;
   if (!entry) {
     return false;
   }
-  this->destinations.push_back(entry);
+  this->maps.push_back(entry);
   return true;
 }
 
 // OFFSET: 0x00B886E0
 // FUNCTION: fn_19373
-bool CNaviData::AddObject(CNavi_Link* link) {
+bool CNaviData::AddScroll(CNavi_Link* link) {
   std::vector<CNavi_Link*>& objects = this->objects;
   CNavi_Link* entry = link;
   if (!entry) {
@@ -101,17 +101,17 @@ bool CNaviData::SetDestination(CNaviInfo* info, int cellX, int cellY) {
 
 // OFFSET: 0x00B887D0
 // FUNCTION: fn_51515
-CNaviInfo* CNaviData::GetDestination(unsigned int index) const {
-  if (this->destinations.empty()) {
+CNaviInfo* CNaviData::GetMap(unsigned int index) const {
+  if (this->maps.empty()) {
     return nullptr;
   }
-  return index >= this->destinations.size() ? nullptr : this->destinations[index];
+  return index >= this->maps.size() ? nullptr : this->maps[index];
 }
 
 // OFFSET: 0x00B88800
 // FUNCTION: fn_19376
-CNaviInfo* CNavigationManager::FindObject(const char* name) const {
-  for (auto it = this->data.destinations.begin(); it != this->data.destinations.end(); ++it) {
+CNaviInfo* CNavigationManager::FindMap(const char* name) const {
+  for (auto it = this->data.maps.begin(); it != this->data.maps.end(); ++it) {
     if ((*it)->HasName(name)) {
       return *it;
     }
@@ -132,7 +132,7 @@ static T* FindNaviObjectWithId(std::vector<T*>& objects, unsigned int id) {
 
 // OFFSET: 0x00B888B0
 // FUNCTION: fn_51433
-CNavi_Link* CNaviData::FindLinkByName(const char* name) {
+CNavi_Link* CNaviData::FindScrollByName(const char* name) {
   for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
     if ((*it)->IsNamed(name)) {
       return *it;
@@ -149,8 +149,8 @@ CNavi_Object* CNaviData::FindObject(int id, unsigned short kinds) {
     return nullptr;
   }
 
-  const std::vector<CNaviInfo*>::iterator end = this->destinations.end();
-  for (std::vector<CNaviInfo*>::iterator it = this->destinations.begin(); it != end; ++it) {
+  const std::vector<CNaviInfo*>::iterator end = this->maps.end();
+  for (std::vector<CNaviInfo*>::iterator it = this->maps.begin(); it != end; ++it) {
     if (0 < (kinds & 0x1)) {
       CNavi_Object* npc = (*it)->FindNpc(id, true);
       if (npc != nullptr) {
@@ -176,7 +176,7 @@ CNavi_Object* CNaviData::FindObject(int id, unsigned short kinds) {
 
 // OFFSET: 0x00B88840
 // FUNCTION: fn_19377
-CNavi_Link* CNaviData::FindLink(unsigned int key, bool byId) {
+CNavi_Link* CNaviData::FindScroll(unsigned int key, bool byId) {
   if (byId) {
     return FindNaviObjectWithId(this->objects, key);
   }
@@ -205,13 +205,13 @@ void CNaviData::ClearAll() {
   }
   this->objects.clear();
 
-  for (auto it = this->destinations.begin(); it != this->destinations.end(); ++it) {
+  for (auto it = this->maps.begin(); it != this->maps.end(); ++it) {
     if (*it != nullptr) {
       delete *it;
     }
     *it = nullptr;
   }
-  this->destinations.clear();
+  this->maps.clear();
 }
 
 // OFFSET: 0x00B88A00
@@ -243,7 +243,7 @@ int NaviDataEntry::GetCost() const {
 // FUNCTION: fn_19384
 bool CNaviData::CollectLinksTo(CNaviInfo* target, std::vector<CNavi_Link*>* out) {
   out->clear();
-  for (auto info = this->destinations.begin(); info != this->destinations.end(); ++info) {
+  for (auto info = this->maps.begin(); info != this->maps.end(); ++info) {
     std::vector<CNavi_Link*>::iterator link;
     for (link = (*info)->LinksBegin(); link != (*info)->LinksEnd(); ++link) {
       if (target == (*link)->GetLinkedInfo()) {
@@ -261,13 +261,13 @@ bool CNaviData::CollectLinksTo(CNaviInfo* target, std::vector<CNavi_Link*>* out)
 
 // OFFSET: 0x00B89970
 // FUNCTION: fn_19388
-int CNaviData::DestinationCount() const {
-  return static_cast<int>(this->destinations.size());
+int CNaviData::MapCount() const {
+  return static_cast<int>(this->maps.size());
 }
 
 // OFFSET: 0x00B89980
 // FUNCTION: fn_19389
-int CNaviData::ObjectCount() const {
+int CNaviData::ScrollCount() const {
   return static_cast<int>(this->objects.size());
 }
 
@@ -282,7 +282,7 @@ void NaviDataEntry::Init() {
 // OFFSET: 0x00B88A80
 // FUNCTION: fn_51516
 void CNaviData::ClearVisited() {
-  for (CNaviInfo* destination : this->destinations) {
+  for (CNaviInfo* destination : this->maps) {
     destination->SetVisited(false);
   }
 }
@@ -318,13 +318,13 @@ bool CNaviData::Search(std::string query, int type, std::vector<NavigationTarget
   } else {
     int kind = this->ParseSearchKind(tokens);
     out.clear();
-    const auto end = this->destinations.end();
-    for (auto infoIt = this->destinations.begin(); infoIt != end; ++infoIt) {
+    const auto end = this->maps.end();
+    for (auto infoIt = this->maps.begin(); infoIt != end; ++infoIt) {
       auto& info = *infoIt;
       if (kind == NAVIGATION_QUERY_ALL) {
         info->CollectTargets(type, out);
       } else if (kind == NAVIGATION_QUERY_MOB_LEVEL) {
-        info->CollectMobsInRange(std::atoi(tokens[0].c_str()), std::atoi(tokens[1].c_str()), out);
+        info->CollectMobsByLevel(std::atoi(tokens[0].c_str()), std::atoi(tokens[1].c_str()), out);
       } else if (kind == NAVIGATION_QUERY_MOB_TITLE) {
         if (tokens.size() == 2) {
           info->CollectMobsByTitle(tokens[1].c_str(), out);
@@ -384,8 +384,8 @@ int CNaviData::ParseSearchKind(std::vector<std::string>& tokens) {
 // FUNCTION: fn_19386
 CNavi_Object* CNaviData::FindMobByTitle(std::string title) {
   std::vector<NavigationTarget> targets;
-  const auto end = this->destinations.end();
-  for (auto it = this->destinations.begin(); it != end; ++it) {
+  const auto end = this->maps.end();
+  for (auto it = this->maps.begin(); it != end; ++it) {
     (*it)->CollectMobsByTitle(title, targets);
     if (targets.begin() != targets.end()) {
       return static_cast<CNavi_Object*>(targets.front().object);
@@ -455,7 +455,7 @@ bool CNaviData::SelectFinalEntry(int index, int* best, bool direct) {
 
 // OFFSET: 0x00B8A890
 // FUNCTION: fn_50937
-int CNaviData::AddObjectEntries() {
+int CNaviData::AddScrollEntries() {
   for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
     (*it)->SetDepth(0);
     NaviDataEntry entry(-1, *it, 1);
@@ -469,7 +469,7 @@ int CNaviData::AddObjectEntries() {
 int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side) {
   this->entries.clear();
 
-  for (CNaviInfo* destination : this->destinations) {
+  for (CNaviInfo* destination : this->maps) {
     destination->SetVisited(false);
   }
 
@@ -574,7 +574,7 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
 int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side) {
   this->entries.clear();
 
-  for (std::vector<CNaviInfo*>::iterator destination = this->destinations.begin(), last = this->destinations.end(); destination != last; ++destination) {
+  for (std::vector<CNaviInfo*>::iterator destination = this->maps.begin(), last = this->maps.end(); destination != last; ++destination) {
     (*destination)->SetVisited(false);
   }
   this->startLinks[0].link->GetInfo()->SetVisited(true);
@@ -656,20 +656,20 @@ int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool a
 
 // OFFSET: 0x00B88920
 // FUNCTION: fn_19380
-CNaviInfo* CNaviData::GetInfo() {
+CNaviInfo* CNaviData::GetDestinationInfo() {
   return this->info;
 }
 
 // OFFSET: 0x00B888F0
 // FUNCTION: fn_19378
-std::pair<int, int> CNaviData::GetCell() {
+std::pair<int, int> CNaviData::GetDestinationCell() {
   return std::make_pair(this->cellX, this->cellY);
 }
 
 // OFFSET: 0x00B8A720
 // FUNCTION: fn_19394
 void CNaviData::ResetLinkDepths() {
-  for (std::vector<CNaviInfo*>::iterator destination = this->destinations.begin(), last = this->destinations.end(); destination != last; ++destination) {
+  for (std::vector<CNaviInfo*>::iterator destination = this->maps.begin(), last = this->maps.end(); destination != last; ++destination) {
     std::vector<CNavi_Link*>::const_iterator end = (*destination)->LinksEnd();
     for (std::vector<CNavi_Link*>::const_iterator it = (*destination)->LinksBegin(); it != end; ++it) {
       (*it)->SetDepth(-1);

@@ -70,13 +70,13 @@ public:
   ) override;
 
   void UpdateScrollBar();
-  bool ValidateTarget(unsigned char notify);
+  bool ValidateQuizNumber(unsigned char notify);
   bool ValidateNames(unsigned char notify);
   void AddPickedActor(ActorPickInfo* pick);
   void AddActorByAID(int aid);
   void AddActorRow(int aid, std::string name);
   std::string EllipsizeText(int maxWidth, const char* text, int font, int height, unsigned char bold);
-  void SendMacroUserInfoPacket(std::uint16_t x, std::uint16_t y, std::uint8_t radius);
+  void RequestPlayersInRange(std::uint16_t x, std::uint16_t y, std::uint8_t radius);
 
   /* 00B4 */ std::vector<std::pair<UIBitmapButton*, UITextButton*>> m_rows;
   /* 00C0 */ UIScrollBar* m_scrollBar;

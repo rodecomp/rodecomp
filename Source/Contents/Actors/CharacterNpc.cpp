@@ -31,7 +31,7 @@ int CGameActor::GetGdid() {
 
 // OFFSET: 0x005A12C0
 // FUNCTION: fn_03046
-float* CGameActor::GetExtent(float* extent) const {
+float* CGameActor::GetHeadDisplacement(float* extent) const {
   extent[0] = 0.0f;
   extent[1] = 0.0f;
   return extent;
@@ -108,7 +108,7 @@ void CGameActor::SetRiding(bool value) {
 
 // OFFSET: 0x005A1A40
 // FUNCTION: fn_03068
-void CGameActor::RefreshAccessory3() {
+void CGameActor::RefreshAccessoryMid() {
 }
 
 // OFFSET: 0x005A1A70
@@ -123,7 +123,7 @@ void CGameActor::SetSprShield(int) {
 
 // OFFSET: 0x005A1AA0
 // FUNCTION: fn_03074
-void CGameActor::SetSprWeapon2(std::int64_t) {
+void CGameActor::SetSprWeaponByItem(std::int64_t) {
 }
 
 // OFFSET: 0x005A1A30
@@ -138,12 +138,12 @@ void CGameActor::SetSprAct2(int, int, int, std::int64_t, int, int, int, int, int
 
 // OFFSET: 0x005A19F0
 // FUNCTION: fn_03063
-void CGameActor::SetSprAccessory2(int) {
+void CGameActor::SetSprAccessoryTop(int) {
 }
 
 // OFFSET: 0x005A1A00
 // FUNCTION: fn_03064
-void CGameActor::SetSprAccessory3(int) {
+void CGameActor::SetSprAccessoryMid(int) {
 }
 
 // OFFSET: 0x005A1980
@@ -163,7 +163,7 @@ void CNpc::SetSprHead(int) {
 
 // OFFSET: 0x005A1A10
 // FUNCTION: fn_03065
-void CNpc::SetSprAccessory(int) {
+void CNpc::SetSprAccessoryBottom(int) {
 }
 
 // OFFSET: 0x005A1AB0

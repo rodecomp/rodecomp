@@ -193,7 +193,7 @@ void CRuneSystemMgr::AddRune(int tagId, int type, std::int64_t id, const std::st
   rune->SetId(id);
   rune->SetTagId(tagId);
   rune->SetResName(resName);
-  rune->SetActiveType(activeType);
+  rune->SetActivationItemListId(activeType);
   tag->m_runes[type].push_back(rune);
 }
 
@@ -330,7 +330,7 @@ const char* RuneData::GetName() const {
 
 // OFFSET: 0x00766CB0
 // FUNCTION: fn_08125
-int CRuneSystemMgr::GetDecomItem(unsigned int index) const {
+int CRuneSystemMgr::GetDecomCount(unsigned int index) const {
   if (this->m_decomItems.size() <= index) {
     return 0;
   }
@@ -415,7 +415,7 @@ int CRuneSystemMgr::GetItemListCount(int listId) {
 
 // OFFSET: 0x00766F00
 // FUNCTION: fn_08134
-RuneData* CRuneSystemMgr::GetCurrentRune(int type, int index) {
+RuneData* CRuneSystemMgr::GetSelectedTagRune(int type, int index) {
   CTagData* tag = this->GetTag(-1);
   if (tag == nullptr || index < 0 || tag->m_runes[type].size() <= static_cast<unsigned int>(index)) {
     return nullptr;
@@ -432,7 +432,7 @@ int CTagData::GetRuneCount(int type) const {
 
 // OFFSET: 0x00766F80
 // FUNCTION: fn_08136
-int CRuneSystemMgr::GetGradeValue(RuneSetData* runeSet) {
+int CRuneSystemMgr::GetGradeChance(RuneSetData* runeSet) {
   if (runeSet) {
     const auto found = this->m_gradeTypes.find(runeSet->m_gradeType);
     if (this->m_gradeTypes.end() != found && found->second.size() > static_cast<unsigned int>(runeSet->m_grade)) {
@@ -487,13 +487,13 @@ int RuneData::GetTagId() const {
 
 // OFFSET: 0x00767150
 // FUNCTION: fn_08141
-int RuneData::GetActiveType() const {
+int RuneData::GetActivationItemListId() const {
   return this->m_activeType;
 }
 
 // OFFSET: 0x00767160
 // FUNCTION: fn_08142
-int RuneSetData::GetGradeValue() const {
+int RuneSetData::GetGradeItemListId() const {
   if (this->m_grade < 15) {
     return this->m_gradeList[this->m_grade];
   }
@@ -702,7 +702,7 @@ void CRuneSystemMgr::LoadDefaultTag() {
 
 // OFFSET: 0x00767FA0
 // FUNCTION: fn_08150
-bool RuneSetData::IsRewardStep(int step) const {
+bool RuneSetData::IsNextRewardStep(int step) const {
   if (step == 0) {
     if (this->m_rewardStep == 0) {
       return true;
@@ -782,7 +782,7 @@ int CRuneSystemMgr::SendRequest(int packetId, RuneData* rune, int value) {
     break;
   }
   case ID_CZ_RUNESET_REQ_UPGRADE: {
-    if (!this->HasRequiredItems(static_cast<RuneSetData*>(rune)->GetGradeValue())) {
+    if (!this->HasRequiredItems(static_cast<RuneSetData*>(rune)->GetGradeItemListId())) {
       return 0;
     }
 
@@ -887,7 +887,7 @@ void RuneData::SetTagId(int tagId) {
 
 // OFFSET: 0x00768910
 // FUNCTION: fn_08158
-void RuneData::SetActiveType(int activeType) {
+void RuneData::SetActivationItemListId(int activeType) {
   this->m_activeType = activeType;
 }
 
@@ -1029,7 +1029,7 @@ void CRuneSystemMgr::InsertRuneDescription(int tagId, std::int64_t runeSetId, in
 
 // OFFSET: 0x00766410
 // FUNCTION: fn_49256
-void CRuneSystemMgr::InsertRuneGrade(int tagId, std::int64_t runeSetId, int grade, int count) {
+void CRuneSystemMgr::InsertRuneGradeItemList(int tagId, std::int64_t runeSetId, int grade, int count) {
   RuneSetData* runeSet = static_cast<RuneSetData*>(this->FindRune(tagId, 0, runeSetId, nullptr));
   if (runeSet && grade < 15) {
     runeSet->m_gradeList[grade] = count;
@@ -1057,7 +1057,7 @@ void CRuneSystemMgr::SetRuneName(int tagId, int type, std::int64_t runeId, const
 
 // OFFSET: 0x007686B0
 // FUNCTION: fn_49250
-void CRuneSystemMgr::SetRuneUpGrade(int tagId, std::int64_t runeSetId, int gradeType, int gradeFailType) {
+void CRuneSystemMgr::SetRuneSetGradeTypes(int tagId, std::int64_t runeSetId, int gradeType, int gradeFailType) {
   RuneSetData* runeSet = static_cast<RuneSetData*>(this->FindRune(tagId, 0, runeSetId, nullptr));
   if (runeSet) {
     runeSet->m_gradeType = gradeType;
@@ -1329,7 +1329,7 @@ int AddRuneGradeList(lua_State* state) {
     return 2;
   }
 
-  g_runeSystemMgr->InsertRuneGrade(tagId, runeSetId, gradeValue - 1, countValue);
+  g_runeSystemMgr->InsertRuneGradeItemList(tagId, runeSetId, gradeValue - 1, countValue);
 
   lua_pushboolean(state, 1);
   lua_pushstring(state, FormatOwnedString("good").c_str());
@@ -1404,7 +1404,7 @@ int AddDecomItemNum(lua_State* state) {
     return 2;
   }
 
-  g_runeSystemMgr->InsertDecomItem(itemId);
+  g_runeSystemMgr->InsertDecomCount(itemId);
   lua_pushboolean(state, 1);
   lua_pushstring(state, FormatOwnedString("good").c_str());
   return 2;
@@ -1578,7 +1578,7 @@ int SetRuneUpGradeTable(lua_State* state) {
     return 2;
   }
 
-  g_runeSystemMgr->SetRuneUpGrade(tagId, runeSetId, gradeType, gradeFailType);
+  g_runeSystemMgr->SetRuneSetGradeTypes(tagId, runeSetId, gradeType, gradeFailType);
 
   lua_pushboolean(state, 1);
   lua_pushstring(state, FormatOwnedString("good").c_str());

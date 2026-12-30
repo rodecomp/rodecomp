@@ -51,7 +51,7 @@ void CShutDownSchedule::UpdateNotice() {
 // FUNCTION: fn_52218
 void CShutDownSchedule::SetStartTime(__time32_t startTime) {
   this->startTime = new (std::nothrow) Timestamp(startTime);
-  if (this->IsInShutdownHours()) {
+  if (this->StartedInShutdownHours()) {
     return;
   }
 
@@ -65,7 +65,7 @@ void CShutDownSchedule::SetStartTime(__time32_t startTime) {
 
 // OFFSET: 0x00BA8DF0
 // FUNCTION: fn_46724
-bool CShutDownSchedule::IsInShutdownHours() const {
+bool CShutDownSchedule::StartedInShutdownHours() const {
   return static_cast<unsigned int>(this->startTime->Hour()) <= 5;
 }
 

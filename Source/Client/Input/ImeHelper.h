@@ -57,6 +57,6 @@ public:
   void Notify();
 };
 
-void HandleImeError(const int* error);
+void HandleSecureGamePackAlert(const int* error);
 
 #endif

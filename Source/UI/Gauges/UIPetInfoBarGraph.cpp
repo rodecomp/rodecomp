@@ -41,9 +41,9 @@ void UIPetInfoBarGraph::SetValue(unsigned value) {
 // FUNCTION: fn_11375
 void UIPetInfoBarGraph::Paint() {
   constexpr float fullPercentage = 100.0f;
-  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg_left.bmp")));
-  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg_mid.bmp")));
-  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg_right.bmp")));
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gze_bg_left.bmp")));
+  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gze_bg_mid.bmp")));
+  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gze_bg_right.bmp")));
   const int span = this->geometry.width - left->image.width - right->image.width;
   this->DrawBitmap(0, 0, left, false);
 
@@ -54,9 +54,9 @@ void UIPetInfoBarGraph::Paint() {
   this->DrawBitmap(this->geometry.width - right->image.width, 0, right, false);
 
   if (this->percentage != 0) {
-    auto* barLeft = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gzeblue_left.bmp")));
-    auto* barMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gzeblue_mid.bmp")));
-    auto* barRight = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gzeblue_right.bmp")));
+    auto* barLeft = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gzeblue_left.bmp")));
+    auto* barMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gzeblue_mid.bmp")));
+    auto* barRight = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\gzeblue_right.bmp")));
     const int fill = static_cast<int>(
       static_cast<float>(this->geometry.width - barRight->image.width - barLeft->image.width) *
       (static_cast<float>(this->percentage) / fullPercentage)

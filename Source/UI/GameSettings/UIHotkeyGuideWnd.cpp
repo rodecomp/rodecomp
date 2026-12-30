@@ -204,7 +204,7 @@ void UIHotkeyGuideWnd::OnCreate(int, int) {
   settings->SetBitmap("유저인터페이스\\hotkey_guide\\bt_keysettings_normal.bmp", BUTTON_STATE_NORMAL, 0);
   settings->SetBitmap("유저인터페이스\\hotkey_guide\\bt_keysettings_over.bmp", BUTTON_STATE_HOVER, 0);
   settings->SetBitmap("유저인터페이스\\hotkey_guide\\bt_keysettings_press.bmp", BUTTON_STATE_PRESSED, 0);
-  settings->SetSize(settings->BitmapWidth(), settings->BitmapHeight());
+  settings->CreateWithSize(settings->BitmapWidth(), settings->BitmapHeight());
   settings->SetText(LookupMessage(MSI_HOTKEY_SETTING));
   settings->Move(763, 462);
   settings->SetId(ID_HOTKEY_SETTINGS);
@@ -214,7 +214,7 @@ void UIHotkeyGuideWnd::OnCreate(int, int) {
 // OFFSET: 0x0096B730
 // FUNCTION: fn_13165
 void UIHotkeyGuideWnd::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\hotkey_guide\\bg_shortcuts.bmp"))), false);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\hotkey_guide\\bg_shortcuts.bmp"))), false);
   this->DrawTitleBar(false, LookupMessage(MSI_HOTKEY_GUIDE), 0);
 
   for (auto key = this->m_keys.begin(); key != this->m_keys.end(); ++key) {
@@ -317,24 +317,24 @@ void UIHotkeyGuideWnd::DrawKey(const HotkeyGuideKey* key) {
   CBitmapRes* bitmap;
   if (key->width == 36) {
     if (key->height == 75) {
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\hotkey_guide\\bt_enter2.bmp")));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\hotkey_guide\\bt_enter2.bmp")));
       this->DrawBitmap(key->pos.x, key->pos.y, bitmap, true);
     } else {
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\hotkey_guide\\bt_keyboard.bmp")));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\hotkey_guide\\bt_keyboard.bmp")));
       this->DrawBitmap(key->pos.x, key->pos.y, bitmap, true);
     }
   } else {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\hotkey_guide\\bt_left.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\hotkey_guide\\bt_left.bmp")));
     this->DrawBitmap(key->pos.x, key->pos.y, bitmap, true);
     for (int i = 1; i <= (key->width - 12) / 6; ++i) {
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\hotkey_guide\\bt_mid.bmp")));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\hotkey_guide\\bt_mid.bmp")));
       this->DrawBitmap(key->pos.x + i * 6, key->pos.y, bitmap, true);
     }
     if ((key->width - 12) % 6 != 0) {
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\hotkey_guide\\bt_mid.bmp")));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\hotkey_guide\\bt_mid.bmp")));
       this->DrawBitmap(key->pos.x + (key->width - 12), key->pos.y, bitmap, true);
     }
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\hotkey_guide\\bt_right.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\hotkey_guide\\bt_right.bmp")));
     this->DrawBitmap(key->width - 6 + key->pos.x, key->pos.y, bitmap, true);
   }
 }

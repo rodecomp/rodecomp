@@ -129,10 +129,10 @@ void RenderCommand::Draw(IDirect3DDevice7* device) {
 
 // OFFSET: 0x005694A0
 // FUNCTION: fn_02260
-void RenderCommand::ApplyDepthAlpha() {
+void RenderCommand::ApplyFogFactor() {
   for (int index = 0; index < this->vertexCount; ++index) {
     const float reciprocalDepth = this->vertices[index].rhw;
-    this->vertices[index].specular = DepthAlpha(reciprocalDepth);
+    this->vertices[index].specular = FogFactor(reciprocalDepth);
   }
 }
 

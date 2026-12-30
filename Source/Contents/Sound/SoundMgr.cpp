@@ -500,7 +500,7 @@ bool CSoundMgr::PlayData3D(const void* data, const float& x, const float& y, con
 
 // OFFSET: 0x00639D30
 // FUNCTION: fn_04761
-void CSoundMgr::SetDefaultName(std::string name) {
+void CSoundMgr::PlayMapMusic(std::string name) {
   this->defaultName = name;
 
   if (g_serviceOptions.Get(TT_MUSIC_ON_OFF)) {

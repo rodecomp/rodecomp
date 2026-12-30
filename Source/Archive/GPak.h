@@ -178,16 +178,16 @@ public:
   void Reset();
   bool Find(const myGPack::PakName& name, myGPack::PakEntry* entry) const;
   bool Extract(const myGPack::PakEntry* entry, void* buffer);
-  void ReadAuxiliary(std::vector<std::uint8_t>& output, std::int64_t* identifier = nullptr);
-  bool ApplyAuxiliary(std::span<const std::uint8_t> data);
-  void ApplyAuxiliary(std::span<const std::uint8_t> data, std::span<const std::uint8_t> auxiliary);
+  void ReadArchiveKeyBlock(std::vector<std::uint8_t>& output, std::int64_t* identifier = nullptr);
+  bool ApplyArchiveKeyBlock(std::span<const std::uint8_t> data);
+  void ApplyArchiveKeyBlock(std::span<const std::uint8_t> data, std::span<const std::uint8_t> auxiliary);
 
 protected:
   void Clear();
-  void ModifyString(char* dest, const char* src);
-  void ModifyString(char* dest, const char* src, std::int32_t size);
+  void DecodeFileName(char* dest, const char* src);
+  void DecodeFileName(char* dest, const char* src, std::int32_t size);
   char SwapNibbles(char c);
-  bool IsNeverEncrypt(const char* fileName);
+  bool IsHeaderOnlyEncrypted(const char* fileName);
   bool ReadTableV1();
   bool ReadTableV2();
   bool ReadTableV3();

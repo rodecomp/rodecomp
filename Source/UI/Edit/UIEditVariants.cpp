@@ -28,7 +28,7 @@ int UIEditCtrl2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
   if (message != UM_DEFPUSH) {
     this->UIEditCtrl::SendMsg(sender, message, a, b, c, d);
   } else {
-    if (g_windowMgr.IsLastFocus(g_windowMgr.GetHoverWindow())) {
+    if (g_windowMgr.IsLastFocus(g_windowMgr.GetFocusWindow())) {
       g_windowMgr.FocusFirst();
     } else {
       g_windowMgr.FocusNext();
@@ -183,7 +183,7 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
   }
   case WM_KEYDOWN:
     this->manualScroll = 0;
-    this->HandleInputMessage(a, b);
+    this->HandleKeyDown(a, b);
     return 3;
   default:
     this->UIEditCtrl::SendMsg(sender, message, a, b, c, d);
@@ -195,7 +195,7 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
 
 // OFFSET: 0x0085E420
 // FUNCTION: fn_10829
-void UIEditCtrl3::HandleInputMessage(unsigned key, std::intptr_t data) {
+void UIEditCtrl3::HandleKeyDown(unsigned key, std::intptr_t data) {
   this->verticalCursorStep = 0;
   this->previousCursor = 0;
 
@@ -422,12 +422,12 @@ void UIEditCtrl3::PaintText() {
 
   std::string display;
   std::uint32_t color = this->textColor;
-  UIWindow* hover = g_windowMgr.GetHoverWindow();
+  UIWindow* hover = g_windowMgr.GetFocusWindow();
   if (hover == this) {
     this->Synchronize();
   }
 
-  const char* prefix = g_serverLanguage->Prefix(false);
+  const char* prefix = g_serverLanguage->CharsetPrefix(false);
   const std::string& text = this->text;
   display = prefix + text;
 
@@ -469,7 +469,7 @@ void UIEditCtrl3::PaintText() {
     const int y = (line - first) * this->lineHeight;
     offset += static_cast<int>(std::strlen(this->wrappedLines[line].c_str()));
 
-    if (g_windowMgr.GetHoverWindow() == this && std::abs(g_serverLanguage->cursor - g_serverLanguage->anchor) != 0) {
+    if (g_windowMgr.GetFocusWindow() == this && std::abs(g_serverLanguage->cursor - g_serverLanguage->anchor) != 0) {
       const int selectionBegin = std::min(this->anchor, this->cursor);
       const int selectionEnd = std::max(this->anchor, this->cursor);
       int startX = 0;
@@ -547,7 +547,7 @@ void UIEditCtrl3::PaintText() {
     }
   }
 
-  if (g_windowMgr.GetHoverWindow() == this) {
+  if (g_windowMgr.GetFocusWindow() == this) {
     if (this->caretLineLength != static_cast<int>(std::strlen(this->wrappedLines[this->textY].c_str()))) {
       this->manualScroll = 0;
       this->caretLineLength = static_cast<int>(std::strlen(this->wrappedLines[this->textY].c_str()));
@@ -606,7 +606,7 @@ void UIEditCtrl3::PaintText() {
     }
 
     const DWORD now = timeGetTime();
-    if ((now / 500 & 1) == 0 && (!g_windowMgr.IsHoverOnChatEdit() || g_windowMgr.inputSuggestionsEnabled)) {
+    if ((now / 500 & 1) == 0 && (!g_windowMgr.IsFocusOnChatEdit() || g_windowMgr.inputSuggestionsEnabled)) {
       this->DrawTextAt(x - 2 + caretX, (wrapped - first + this->textY) * lineHeight, caret_pipe, 0, 0, 12, color, 0, 0);
 
       if (this->manualScroll == 0) {
@@ -723,7 +723,7 @@ void UIEditCtrl4::PaintText() {
   }
 
   std::string display = "";
-  UIWindow* hover = g_windowMgr.GetHoverWindow();
+  UIWindow* hover = g_windowMgr.GetFocusWindow();
   if (hover == this) {
     this->Synchronize();
     unsigned begin;
@@ -734,7 +734,7 @@ void UIEditCtrl4::PaintText() {
       begin = std::min(this->anchor, this->cursor);
       end = std::max(this->anchor, this->cursor);
     } else {
-      const char* prefix = g_serverLanguage->Prefix(false);
+      const char* prefix = g_serverLanguage->CharsetPrefix(false);
       const std::string& text = this->text;
       display = prefix + text;
       begin = std::min(this->anchor, this->cursor) + std::strlen(prefix);
@@ -770,7 +770,7 @@ void UIEditCtrl4::PaintText() {
         this->DrawEmboldenedText(x, this->textY, display.c_str(), this->textColor, this->secondColor, 0, 0, 12);
       }
       const unsigned now = timeGetTime();
-      if (0 == now / 500 % 2 && IsInputSuggestionAllowed()) {
+      if (0 == now / 500 % 2 && ShouldDrawCaret()) {
         this->DrawTextAt(left + x - 2, this->textY, "|", 0, 0, 12, this->textColor, 0, 0);
       }
       if (this->invalidatesParent != 0 && this->parent) {
@@ -849,7 +849,7 @@ void UIEditCtrl4::SetPlaceholder(const char* value) {
   this->placeholder.assign(value, std::strlen(value));
   this->Trim();
 
-  if (g_windowMgr.GetHoverWindow() == this) {
+  if (g_windowMgr.GetFocusWindow() == this) {
     g_serverLanguage->ResetInput();
     g_serverLanguage->ReplaceInput(this->placeholder.c_str());
   }
@@ -897,7 +897,7 @@ int UIEditCtrl5::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
   if (message != UM_DEFPUSH) {
     this->UIEditCtrl::SendMsg(sender, message, a, b, c, d);
   } else {
-    if (g_windowMgr.IsLastFocus(g_windowMgr.GetHoverWindow())) {
+    if (g_windowMgr.IsLastFocus(g_windowMgr.GetFocusWindow())) {
       g_windowMgr.FocusFirst();
     } else {
       g_windowMgr.FocusNext();
@@ -972,7 +972,7 @@ void UIEditCtrl3::Trim() {
 // FUNCTION: fn_10796
 void UIBitmapEditCtrl::Paint() {
   this->ClearSurface(0xFFFFFFFF);
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->bitmapName.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->bitmapName.c_str())));
   this->DrawBitmap(0, 0, bitmap, false);
   this->textY = 3;
   this->PaintText();
@@ -983,7 +983,7 @@ void UIBitmapEditCtrl::Paint() {
 void UIBitmapEditCtrl::SetBitmapName(const char* name) {
   this->bitmapName.assign(name, std::strlen(name));
 
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->bitmapName.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->bitmapName.c_str())));
   this->geometry.width = bitmap->image.width;
   this->geometry.height = bitmap->image.height;
 }
@@ -1052,7 +1052,7 @@ int UIChatEditCtrl::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
 void UIEditCtrl_OldList::Paint() {
   this->ClearSurface(0xFFFF00FF);
   if (!this->bitmapName.empty()) {
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->bitmapName.c_str()))), false);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->bitmapName.c_str()))), false);
   }
 
   this->PaintText();
@@ -1167,7 +1167,7 @@ void UIShowAndEditTimeCtrl::Configure() {
 void UIShowAndEditTimeCtrl::OnCreate(int, int) {
   for (int i = 0; i < 2; ++i) {
     this->fields[i] = new UIEditCtrlVarId();
-    this->fields[i]->SetSize(20, 18);
+    this->fields[i]->CreateWithSize(20, 18);
     this->fields[i]->Background(232, 232, 232);
     this->fields[i]->Border(192, 192, 192);
     this->fields[i]->flat = 0;
@@ -1296,7 +1296,7 @@ void UIEditCtrl3::SetText(const char* value) {
   this->text.assign(value, std::strlen(value));
   this->Trim();
 
-  if (g_windowMgr.GetHoverWindow() == this) {
+  if (g_windowMgr.GetFocusWindow() == this) {
     g_serverLanguage->ResetInput();
     g_serverLanguage->ReplaceInput(this->text.c_str());
   }

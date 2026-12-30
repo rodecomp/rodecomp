@@ -192,7 +192,7 @@ std::string UICashEmotionPack::GetPriceText(int packId) {
 // OFFSET: 0x007CB5E0
 // FUNCTION: fn_09471
 UICashEmotionPack_Unpurchase::UICashEmotionPack_Unpurchase() : UICashEmotionPack(), m_pressed(false) {
-  this->m_background = Resolve("유저인터페이스\\cashemotion\\bg_list_normal.bmp");
+  this->m_background = ResolveUiFileName("유저인터페이스\\cashemotion\\bg_list_normal.bmp");
   this->m_pressed = false;
   static_cast<UIWindow*>(this)->Invalidate();
 }
@@ -202,9 +202,9 @@ UICashEmotionPack_Unpurchase::UICashEmotionPack_Unpurchase() : UICashEmotionPack
 void UICashEmotionPack_Unpurchase::SetPressed(bool pressed, bool force) {
   if (force || pressed != this->m_pressed) {
     if (pressed) {
-      this->m_background = Resolve("유저인터페이스\\cashemotion\\bg_list_press.bmp");
+      this->m_background = ResolveUiFileName("유저인터페이스\\cashemotion\\bg_list_press.bmp");
     } else {
-      this->m_background = Resolve("유저인터페이스\\cashemotion\\bg_list_normal.bmp");
+      this->m_background = ResolveUiFileName("유저인터페이스\\cashemotion\\bg_list_normal.bmp");
     }
 
     this->m_pressed = pressed;

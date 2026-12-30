@@ -453,7 +453,7 @@ bool ServiceOptions::Get(int id) {
 
 // OFFSET: 0x006C1820
 // FUNCTION: fn_06319
-bool IsServiceOption(int id) {
+bool IsInvertedServiceOption(int id) {
   switch (id) {
   case TT_FULL_AURA_ON_OFF:
   case TT_HIDE_AURA_ON_OFF:
@@ -516,7 +516,7 @@ bool GameSettings::ReadOptionTable() {
       lua_pushstring(state, "Default");
       lua_gettable(state, -2);
       if (lua_type(state, -1) > LUA_TNIL && lua_isboolean(state, -1)) {
-        option.defaultValue = (lua_toboolean(state, -1) != 0) ^ IsServiceOption(option.id);
+        option.defaultValue = (lua_toboolean(state, -1) != 0) ^ IsInvertedServiceOption(option.id);
       } else {
         MessageBoxA(nullptr, std::format("OptionTbl[ {} ].Default가 잘못되었습니다.", index).c_str(), "GameSettings.lua", MB_OK);
       }

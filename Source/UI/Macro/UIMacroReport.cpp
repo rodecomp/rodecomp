@@ -40,7 +40,7 @@ CUIMacroReport::~CUIMacroReport() = default;
 
 // OFFSET: 0x00A47A30
 // FUNCTION: fn_16098
-void CUIMacroReport::OnButtonClick() {
+void CUIMacroReport::OnTitleIconClick() {
 }
 
 // OFFSET: 0x00A47A50
@@ -117,13 +117,13 @@ static UIRegistration registered(10005, CreateMacroReport);
 // FUNCTION: fn_16053
 void CUIMacroReport::OnCreate(int width, int height) {
   this->m_background = new CUIStaticImage();
-  this->m_background->SetSize(231, 172);
+  this->m_background->CreateWithSize(231, 172);
   this->m_background->Move(0, 17);
   this->m_background->SetImage(OBFUSCATE_KEY("유저인터페이스\\MacroReport\\bg_macroreport.bmp", 0x2BAD156DE3E1F9D9ULL).Text());
   this->AddChild(this->m_background);
 
   this->m_titleBar = new CUITitleBar();
-  this->m_titleBar->SetSize(231, 17);
+  this->m_titleBar->CreateWithSize(231, 17);
   this->m_titleBar->Move(0, 0);
   this->m_titleBar->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x23BBD58F8B5FF5C9ULL).Text(),
@@ -133,7 +133,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->AddChild(this->m_titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(100, 17);
+  title->CreateWithSize(100, 17);
   title->Move(18, 0);
   title->SetText(OBFUSCATE_KEY("유저 신고", 0x0B7109397F6B1387ULL).Text());
   title->SetFitText(0);
@@ -149,9 +149,9 @@ void CUIMacroReport::OnCreate(int width, int height) {
   titleBar->AddChild(title);
 
   CUIImageButton* menuButton = new CUIImageButton();
-  menuButton->SetSize(11, 11);
+  menuButton->CreateWithSize(11, 11);
   menuButton->Move(3, 3);
-  menuButton->SetOnClick([this]() { this->OnButtonClick(); });
+  menuButton->SetOnClick([this]() { this->OnTitleIconClick(); });
   menuButton->disabled = 0;
   menuButton->Invalidate();
   menuButton->SetImages(
@@ -163,7 +163,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->m_titleBar->AddChild(menuButton);
 
   CUIImageButton* closeButton = new CUIImageButton();
-  closeButton->SetSize(11, 11);
+  closeButton->CreateWithSize(11, 11);
   closeButton->Move(217, 3);
   closeButton->SetOnClick([this]() { g_windowMgr.CloseWindow(WID_MACROREPORT); });
   closeButton->disabled = 0;
@@ -174,10 +174,10 @@ void CUIMacroReport::OnCreate(int width, int height) {
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0xA5FD29D7AB6DC59FULL).Text(),
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xDD3913D5D7F97BE1ULL).Text()
   );
-  this->m_titleBar->SetSecondButton(closeButton);
+  this->m_titleBar->SetCloseButton(closeButton);
 
   this->m_messageEdit = new CUIEditBox();
-  this->m_messageEdit->SetSize(215, 58);
+  this->m_messageEdit->CreateWithSize(215, 58);
   this->m_messageEdit->Move(8, 80);
   this->m_messageEdit->SetText(OBFUSCATE_KEY("신고 내용을 입력하세요.", 0x050505679903579BULL).Text());
   this->m_messageEdit->SetTextColor(0x808080);
@@ -190,7 +190,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->AddChild(this->m_messageEdit);
 
   this->firstTypeText = new CUIStaticText();
-  this->firstTypeText->SetSize(165, 12);
+  this->firstTypeText->CreateWithSize(165, 12);
   this->firstTypeText->Move(28, 25);
   this->firstTypeText->SetText(OBFUSCATE_KEY("불법 프로그램 의심 신고", 0x83EFBFBB37EDBDBDULL).Text());
   this->firstTypeText->SetFitText(0);
@@ -204,7 +204,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->AddChild(this->firstTypeText);
 
   this->secondTypeText = new CUIStaticText();
-  this->secondTypeText->SetSize(165, 12);
+  this->secondTypeText->CreateWithSize(165, 12);
   this->secondTypeText->Move(28, 43);
   this->secondTypeText->SetText(OBFUSCATE_KEY("버그 및 시스템 악용", 0x2FE993D1DDE1F197ULL).Text());
   this->secondTypeText->SetFitText(0);
@@ -218,7 +218,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->AddChild(this->secondTypeText);
 
   this->cancelButton = new CUIImageButton();
-  this->cancelButton->SetSize(58, 20);
+  this->cancelButton->CreateWithSize(58, 20);
   this->cancelButton->Move(117, 165);
   this->cancelButton->SetOnClick([this]() { g_windowMgr.CloseWindow(WID_MACROREPORT); });
   {
@@ -235,7 +235,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->AddChild(this->cancelButton);
 
   this->reportButton = new CUIImageButton();
-  this->reportButton->SetSize(58, 20);
+  this->reportButton->CreateWithSize(58, 20);
   this->reportButton->Move(55, 165);
   this->reportButton->SetOnClick([this]() { this->SendReport(); });
   {
@@ -252,7 +252,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->AddChild(this->reportButton);
 
   this->m_firstTypeButton = new CUIRadioButton();
-  this->m_firstTypeButton->SetSize(12, 12);
+  this->m_firstTypeButton->CreateWithSize(12, 12);
   this->m_firstTypeButton->Move(9, 25);
   this->m_firstTypeButton->SetOnSelect([this](CUIRadioButton* button) { this->OnReportTypeSelect(button); });
   {
@@ -270,7 +270,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->AddChild(this->m_firstTypeButton);
 
   this->m_secondTypeButton = new CUIRadioButton();
-  this->m_secondTypeButton->SetSize(12, 12);
+  this->m_secondTypeButton->CreateWithSize(12, 12);
   this->m_secondTypeButton->Move(9, 43);
   this->m_secondTypeButton->SetOnSelect([this](CUIRadioButton* button) { this->OnReportTypeSelect(button); });
   {
@@ -288,7 +288,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->AddChild(this->m_secondTypeButton);
 
   this->warningText = new CUIStaticText();
-  this->warningText->SetSize(210, 13);
+  this->warningText->CreateWithSize(210, 13);
   this->warningText->Move(9, 142);
   this->warningText->SetText(OBFUSCATE_KEY("기능 악용 시 제재를 받을 수 있습니다.", 0x452FEF0D7FC95565ULL).Text());
   this->warningText->SetFitText(0);

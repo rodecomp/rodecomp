@@ -101,7 +101,7 @@ void UIMacroDetectorWnd::DecodeImage() {
 // FUNCTION: fn_09810
 void UICaptchaPreviewWnd::OnCreate(int, int) {
   this->m_image = new UICaptchaImage();
-  this->m_image->SetSize(220, 90);
+  this->m_image->CreateWithSize(220, 90);
   this->m_image->Move(0, 0);
   this->AddChild(this->m_image);
   this->AddCloseButton("", 0);
@@ -114,12 +114,12 @@ void UIMacroDetectorWnd::OnCreate(int, int) {
   this->geometry.targetAlpha = 0xBB;
 
   this->m_image = new UICaptchaImage();
-  this->m_image->SetSize(220, 90);
+  this->m_image->CreateWithSize(220, 90);
   this->m_image->Move(60, 159);
   this->AddChild(this->m_image);
 
   this->m_editCtrl = new UIEditCtrl();
-  this->m_editCtrl->SetSize(200, 16);
+  this->m_editCtrl->CreateWithSize(200, 16);
   this->m_editCtrl->Move(45, 262);
   this->m_editCtrl->maximum = 16;
   this->m_editCtrl->Background(255, 255, 255);
@@ -135,7 +135,7 @@ void UIMacroDetectorWnd::OnCreate(int, int) {
   this->m_button->SetBitmap("유저인터페이스\\btn_get.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_button->SetBitmap("유저인터페이스\\btn_get_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_button->SetBitmap("유저인터페이스\\btn_get_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
+  this->m_button->CreateWithSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
   this->m_button->Move(253, 261);
   this->m_button->SetId(ID_SEND);
   this->AddChild(this->m_button);

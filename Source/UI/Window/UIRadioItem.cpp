@@ -45,7 +45,7 @@ void CUIRadioItem::OnSelect(CUIRadioButton*) {
 // FUNCTION: fn_45573
 void CUIRadioItem::OnCreate(int width, int height) {
   this->radioButton = new CUIRadioButton(CUIRadioButton::CheckBoxInit);
-  this->radioButton->SetSize(12, 12);
+  this->radioButton->CreateWithSize(12, 12);
   this->radioButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   CUIRadioButton* button = this->radioButton;
   button->disabled = 0;

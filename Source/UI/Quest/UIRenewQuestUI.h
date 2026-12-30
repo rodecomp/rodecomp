@@ -88,16 +88,16 @@ public:
   void OnHoldTabClick();
   void OnWaitTabClick();
   void OnClose();
-  void OnSearchSubmit();
-  void OnSearchButton();
+  void OnSearchButtonPending();
+  void OnSearchSubmitPending();
   void OnFilterButton(UIWindow* button);
-  void OnPanelButton();
-  void OnCallback6();
-  void OnCallback43();
-  void OnCallback50();
-  void OnCallback56();
-  void OnCallback74();
-  void OnCallback80();
+  void OnSubFilterClick();
+  void OnTitleIconClick();
+  void OnDailyFilterClick();
+  void OnAllFilterClick();
+  void OnNormalFilterClick();
+  void OnEventFilterClick();
+  void OnEtcFilterClick();
   void UpdateQuestLists(unsigned int flags);
   void SelectQuest(unsigned long questId);
 

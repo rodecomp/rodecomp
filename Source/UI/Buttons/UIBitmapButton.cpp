@@ -72,7 +72,7 @@ bool UITextureButton::SetTexture(const char* name, int state) {
 // OFFSET: 0x008657A0
 // FUNCTION: fn_10931
 bool UIBitmapButton::SetBitmap(const char* name, int state, unsigned char exactSize) {
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   if (!bitmap) {
     return false;
   }
@@ -105,7 +105,7 @@ void UISlotBitmap::OnCreate(int, int) {
     this->addButton->SetBitmap("유저인터페이스\\select_character\\btn_add_out.bmp", BUTTON_STATE_NORMAL, 0);
     this->addButton->SetBitmap("유저인터페이스\\select_character\\btn_add_over.bmp", BUTTON_STATE_HOVER, 0);
     this->addButton->SetBitmap("유저인터페이스\\select_character\\btn_add_press.bmp", BUTTON_STATE_PRESSED, 0);
-    this->addButton->SetSize(this->addButton->BitmapWidth(), this->addButton->BitmapHeight());
+    this->addButton->CreateWithSize(this->addButton->BitmapWidth(), this->addButton->BitmapHeight());
     this->addButton->Move(
       static_cast<int>((this->geometry.width - this->addButton->geometry.width) * 0.5),
       static_cast<int>((this->geometry.height - this->addButton->geometry.height) * 0.5)
@@ -122,18 +122,18 @@ void UIBitmapButton::Paint() {
 
   switch (this->geometry.state) {
   case BUTTON_STATE_NORMAL:
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_normalName.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_normalName.c_str())));
     break;
   case BUTTON_STATE_HOVER:
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_hoverName.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_hoverName.c_str())));
     break;
   case BUTTON_STATE_PRESSED:
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_pressedName.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_pressedName.c_str())));
     break;
   }
 
   if (this->m_disabled != 0 && this->m_disabledName.size() > 0) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_disabledName.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_disabledName.c_str())));
   }
 
   this->DrawBitmap(0, 0, bitmap, false);

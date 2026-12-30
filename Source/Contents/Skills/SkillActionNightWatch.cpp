@@ -36,7 +36,7 @@ public:
 class CEfstAction_INTENSIVE_AIM_COUNT : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_INTENSIVE_AIM : public CEfstAction {
@@ -90,7 +90,7 @@ public:
 
 class CSkillAction_NW_WILD_FIRE : public CSkillAction {
 public:
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
@@ -101,12 +101,12 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillAction_NW_HASTY_FIRE_IN_THE_HOLE : public CSkillAction {
 public:
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
   int GetSkillAttackMotion() override;
   bool KeepSkillAttackMotion(int argument) override;
   void OnSkillCast(int level, CGameActor* source) override;
@@ -118,7 +118,7 @@ public:
   int GetSkillAttackMotion() override;
   bool KeepSkillAttackMotion(int argument) override;
   void OnSkillCast(int level, CGameActor* source) override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillObjectAction_NW_GRENADES_DROPPING : public CSkillObjectAction {
@@ -144,7 +144,7 @@ class CEfstAction_HIDDEN_CARD : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_NW_MISSION_BOMBARD : public CSkillAction {
@@ -152,7 +152,7 @@ public:
   int GetSkillAttackMotion() override;
   bool KeepSkillAttackMotion(int argument) override;
   void OnSkillCast(int level, CGameActor* source) override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillObjectAction_NW_MISSION_BOMBARD : public CSkillObjectAction {
@@ -175,7 +175,7 @@ public:
   void OnSkillCast(int level, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 // OFFSET: 0x0078E460
@@ -217,7 +217,7 @@ void CEfstAction_INTENSIVE_AIM_COUNT::OnEfstBegin(int efstId, int value, int arg
 
 // OFFSET: 0x0078E9A0
 // FUNCTION: fn_08678
-void CEfstAction_INTENSIVE_AIM_COUNT::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_INTENSIVE_AIM_COUNT::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -482,7 +482,7 @@ void CSkillAction_NW_WILD_FIRE::OnGroundSkillEffect(vector3d position, int argum
 
 // OFFSET: 0x00790280
 // FUNCTION: fn_08699
-int CSkillAction_NW_WILD_FIRE::GetSkillScopeType() {
+int CSkillAction_NW_WILD_FIRE::GetSkillScopeSize() {
   return 5;
 }
 
@@ -521,7 +521,7 @@ void CSkillAction_NW_BASIC_GRENADE::OnGroundSkillEffect(vector3d position, int a
 
 // OFFSET: 0x007904F0
 // FUNCTION: fn_08703
-int CSkillAction_NW_BASIC_GRENADE::GetSkillScopeType() {
+int CSkillAction_NW_BASIC_GRENADE::GetSkillScopeSize() {
   return 3;
 }
 
@@ -569,7 +569,7 @@ void CSkillAction_NW_HASTY_FIRE_IN_THE_HOLE::OnGroundSkillEffect(vector3d positi
 
 // OFFSET: 0x007908C0
 // FUNCTION: fn_08708
-int CSkillAction_NW_HASTY_FIRE_IN_THE_HOLE::GetSkillScopeType() {
+int CSkillAction_NW_HASTY_FIRE_IN_THE_HOLE::GetSkillScopeSize() {
   return 5;
 }
 
@@ -595,7 +595,7 @@ void CSkillAction_NW_GRENADES_DROPPING::OnSkillCast(int level, CGameActor* sourc
 
 // OFFSET: 0x00790920
 // FUNCTION: fn_08712
-int CSkillAction_NW_GRENADES_DROPPING::GetSkillScopeType() {
+int CSkillAction_NW_GRENADES_DROPPING::GetSkillScopeSize() {
   return 3;
 }
 
@@ -675,7 +675,7 @@ void CEfstAction_HIDDEN_CARD::OnEfstEnd(int efstId, int argument2, int argument3
 
 // OFFSET: 0x007910A0
 // FUNCTION: fn_08722
-void CEfstAction_HIDDEN_CARD::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_HIDDEN_CARD::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -701,7 +701,7 @@ void CSkillAction_NW_MISSION_BOMBARD::OnSkillCast(int level, CGameActor* source)
 
 // OFFSET: 0x00791110
 // FUNCTION: fn_08726
-int CSkillAction_NW_MISSION_BOMBARD::GetSkillScopeType() {
+int CSkillAction_NW_MISSION_BOMBARD::GetSkillScopeSize() {
   return 9;
 }
 
@@ -851,7 +851,7 @@ void CSkillAction_NW_MIDNIGHT_FALLEN::OnSkillDamage(CGameActor* source, CGameAct
 
 // OFFSET: 0x00792230
 // FUNCTION: fn_08737
-int CSkillAction_NW_MIDNIGHT_FALLEN::GetSkillScopeType() {
+int CSkillAction_NW_MIDNIGHT_FALLEN::GetSkillScopeSize() {
   return 7;
 }
 

@@ -32,14 +32,14 @@ void UIWhisperWnd::DrawTransBox() {
 template <typename... Args>
 void DrawFormattedBitmap(UIWindow* window, int x, int y, bool flag, const char* format, Args... args) {
   window->DrawBitmap(
-    x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString(format, args...).c_str()))), flag
+    x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString(format, args...).c_str()))), flag
   );
 }
 
 // INLINED
 static void DrawIcon(UIWindow* window, int x, int y, const std::vector<std::string>& names, int index) {
   window->DrawBitmap(
-    x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("%s.bmp", names[index].c_str()).c_str()))), true
+    x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("%s.bmp", names[index].c_str()).c_str()))), true
   );
 }
 
@@ -72,7 +72,7 @@ void UIEquipWnd::DrawCharacter() {
 // OFFSET: 0x008D0F30
 // FUNCTION: fn_12092
 void UIEquipWnd::DrawDamageSkinPage() {
-  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\ShowDamage\\bg_damage.bmp")));
+  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\ShowDamage\\bg_damage.bmp")));
   this->DrawBitmap(0, this->m_contentTop + 14, background, false);
   for (int slot = 0; slot < 4; ++slot) {
     int index = this->m_firstSlot + slot;
@@ -135,7 +135,7 @@ int UIFrameWnd::DrawFittedItemName(int x, int y, const ITEM_INFO* item, std::uin
       } else if (item->damaged) {
         this->DrawShadowedText(offset + x, y, text, bytes, color, 0x5050FA, 0, 12, 0);
       } else {
-        std::uint32_t card = item->CardColor();
+        std::uint32_t card = item->EnchantNameColor();
         if (card == 0x00ADFF2F) {
           card = 0x00669900;
         }
@@ -174,7 +174,7 @@ int UIFrameWnd::DrawItemName(int x, int y, int width, const ITEM_INFO* item, int
   int highlightColor;
   this->BuildItemName(item, &highlightColor, &breaks, &cursor, &remaining, &highlight, 1, 0);
 
-  std::uint32_t color = item->CardColor();
+  std::uint32_t color = item->EnchantNameColor();
   if (color == 0x00ADFF2F) {
     color = 0x00669900;
   }
@@ -196,7 +196,7 @@ int UIFrameWnd::DrawWrappedItemName(int x, int y, int width, const ITEM_INFO* it
   int highlightColor;
   this->BuildItemName(item, &highlightColor, &breaks, &cursor, &remaining, &highlight, 1, 0);
 
-  std::uint32_t color = item->CardColor();
+  std::uint32_t color = item->EnchantNameColor();
   if (color == 0x00ADFF2F) {
     color = 0x00669900;
   }
@@ -233,7 +233,7 @@ int UIFrameWnd::DrawClippedItemName(int x, int y, const ITEM_INFO* item, int wid
       } else if (item->damaged) {
         this->DrawShadowedText(offset + x, y, text, bytes, color, 0x5050FA, 0, 12, 0);
       } else {
-        std::uint32_t card = item->CardColor();
+        std::uint32_t card = item->EnchantNameColor();
         if (card == 0x00ADFF2F) {
           card = 0x00669900;
         }

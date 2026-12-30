@@ -22,14 +22,14 @@ class UINavigationWnd : public UIFrameWnd {
 public:
   UINavigationWnd();
   ~UINavigationWnd() override;
-  void SetSearchLineColor(int line, std::uint32_t color);
+  void SetRouteLineMark(int line, std::uint32_t color);
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnLBtnUp(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void LayoutTabs();
-  void ApplyMinimized();
+  void ApplyLayout();
   void SetHeight(int height);
   void RefreshHeaderTexts(int mode);
   void RefreshRouteList();
@@ -37,12 +37,12 @@ public:
   void FillSearchResults();
   bool LoadRoute(int index);
   bool ClearRouteFiles();
-  void ResetRouteColors();
+  void ClearRouteLineMarks();
   void AnimatePreview();
   void RestoreSearch();
 
 protected:
-  void DrawRouteLabels(int activeLabel);
+  void DrawPreviewTexts(int activeLabel);
   void DrawRoutePoints(int x, int y, float size);
   bool DrawPlayerMarker(int x, int y, float size);
 

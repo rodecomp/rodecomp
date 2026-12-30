@@ -38,7 +38,7 @@ public:
 class CSkillAction_KR_EARTH_DRILL : public CSkillAction_Earthing {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_KR_EARTH_STAMP : public CSkillAction_Earthing {
@@ -94,7 +94,7 @@ public:
 class CSkillAction_KR_ICE_PILLAR : public CSkillAction_Icing {
 public:
   int GetSkillAttackMotion() override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillObjectAction_KR_ICE_PILLAR : public CSkillObjectAction {
@@ -114,7 +114,7 @@ class CSkillAction_KR_FEATHER_SPRINKLE : public CSkillAction_DamageWereRaptorFor
 public:
   int GetSkillAttackMotion() override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_KR_SHARPEN_GUST : public CSkillAction_DamageWereRaptorForm {
@@ -123,7 +123,7 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_KR_SHARPEN_HAIL : public CSkillAction_DamageWereRaptorForm {
@@ -132,7 +132,7 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_KR_IRON_HOWLING : public CSkillAction_DamageWereWolfForm {
@@ -168,7 +168,7 @@ class CEfstAction_WIND_VEIL : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
   EfstActionMessage GetEfstBeginMessage() override;
   EfstActionMessage GetEfstEndMessage() override;
 };
@@ -248,7 +248,7 @@ int CSkillAction_KR_EARTH_DRILL::GetSkillAttackMotion() {
 
 // OFFSET: 0x005B0EB0
 // FUNCTION: fn_03349
-void CSkillAction_KR_EARTH_DRILL::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_KR_EARTH_DRILL::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (!target) {
     return;
   }
@@ -496,7 +496,7 @@ void CSkillAction_KR_ICE_SPLASH::OnSkillEffect(int level, CGameActor* source, CG
 
 // OFFSET: 0x005B3470
 // FUNCTION: fn_03364
-int CSkillAction_KR_ICE_PILLAR::GetSkillScopeType() {
+int CSkillAction_KR_ICE_PILLAR::GetSkillScopeSize() {
   return 7;
 }
 
@@ -563,7 +563,7 @@ int CSkillAction_KR_FEATHER_SPRINKLE::GetSkillAttackMotion() {
 
 // OFFSET: 0x005B4240
 // FUNCTION: fn_03370
-void CSkillAction_KR_FEATHER_SPRINKLE::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_KR_FEATHER_SPRINKLE::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   this->SpawnAttack01Effect(source, target);
 }
 
@@ -589,7 +589,7 @@ void CSkillAction_KR_SHARPEN_GUST::OnSkillCast(int level, CGameActor* source) {
 
 // OFFSET: 0x005B46D0
 // FUNCTION: fn_03375
-void CSkillAction_KR_SHARPEN_GUST::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_KR_SHARPEN_GUST::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   this->SpawnAttack01Effect(source, target);
   this->SpawnAttack02Effect(source, target);
 }
@@ -692,7 +692,7 @@ void CSkillAction_KR_SHARPEN_HAIL::OnSkillEffect(int level, CGameActor* source, 
 
 // OFFSET: 0x005B4F70
 // FUNCTION: fn_03380
-void CSkillAction_KR_SHARPEN_HAIL::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_KR_SHARPEN_HAIL::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   this->SpawnAttack01Effect(source, target);
 }
 
@@ -830,7 +830,7 @@ void CEfstAction_WIND_VEIL::OnEfstEnd(int efstId, int argument2, int argument3, 
 
 // OFFSET: 0x005B6010
 // FUNCTION: fn_03398
-void CEfstAction_WIND_VEIL::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_WIND_VEIL::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     this->OnEfstBegin(efstId, value, 0, 0, actor, false);
   }
@@ -869,7 +869,7 @@ void CEfstAction_CHOP_CHOP::OnEfstEnd(int efstId, int argument2, int argument3, 
 // OFFSET: 0x005B6A70
 // FUNCTION: fn_03403
 void CWhirlwindEffect::Init(CAbleToMakeEffect* parent, int id, vector3d deltaPos) {
-  if (parent && !parent->HasId(EF_KR_CHOP_CHOP_WHIRLWIND)) {
+  if (parent && !parent->HasEffect(EF_KR_CHOP_CHOP_WHIRLWIND)) {
     const std::int64_t angle = static_cast<std::int64_t>(parent->render.angle * 1000.0f);
     parent->instant.Values()[25] = angle;
   }

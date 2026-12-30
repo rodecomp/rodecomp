@@ -59,14 +59,14 @@ public:
   CTipBoxMgr();
   virtual ~CTipBoxMgr();
 
-  void AddParagraph(int id, std::string text);
+  void AddTipPage(int id, std::string text);
   TipBoxEntry& SelectRandomTip();
   const TipBoxEntry& GetTip(int id) const;
   void UpdateImage();
-  bool RegisterLuaFunctions();
-  bool IsLastTip() const;
+  bool LoadScript();
+  bool IsLastPage() const;
   std::string Title(int id, std::string* abbreviated, int width) const;
-  bool HasImages() const;
+  bool HasAnimations() const;
   bool HasSearchResults() const;
   std::vector<int>& Search(std::string& keyword);
   void SelectTip(int id);
@@ -82,12 +82,12 @@ public:
   }
   // OFFSET: 0x007AC6F0
   // FUNCTION: fn_46459
-  void SetSearchable(int id, int searchable) {
+  void SetIsTag(int id, int searchable) {
     this->m_entries[id].searchable = searchable != 0;
   }
   // OFFSET: 0x007AC620
   // FUNCTION: fn_46457
-  void AddImage(int id, int kind, int blink, int fromX, int fromY, int toX, int toY, float duration) {
+  void AddAnimation(int id, int kind, int blink, int fromX, int fromY, int toX, int toY, float duration) {
     const TipBoxImage image{kind, blink, fromX, fromY, toX, toY, duration};
     this->m_entries[id].images.push_back(image);
   }

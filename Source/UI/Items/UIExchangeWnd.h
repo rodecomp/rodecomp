@@ -45,7 +45,7 @@ public:
   std::vector<unsigned char> GetReplayData() override;
 
   void LayoutButtons();
-  void CancelInput();
+  void CloseZenyInput();
   ITEM_INFO ItemAt(int x, int y);
 };
 

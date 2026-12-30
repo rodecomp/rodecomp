@@ -14,7 +14,7 @@ public:
   void UpdateNotice();
 
   void SetStartTime(__time32_t startTime);
-  bool IsInShutdownHours() const;
+  bool StartedInShutdownHours() const;
 
   /* 0030 */ Timestamp* startTime;
   /* 0034 */ Timestamp endTime;

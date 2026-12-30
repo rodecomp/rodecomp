@@ -59,7 +59,7 @@ public:
 
   void Init();
   void AddItem(int itemId);
-  bool IsPaidItem(int itemId);
+  bool IsPaidPackage(int itemId);
 
   /* 0004 */ std::set<int> m_items;
 };

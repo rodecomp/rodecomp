@@ -208,7 +208,7 @@ void CUITextButton::SetFontHeight(int height) {
 // OFFSET: 0x009ED400
 // FUNCTION: fn_14573
 void CUITextButton::SetFont(const std::string& name) {
-  this->fontIndex = FallbackFontIndex(name);
+  this->fontIndex = FontIndexByName(name);
   this->UpdateText();
 }
 

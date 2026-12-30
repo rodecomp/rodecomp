@@ -101,7 +101,7 @@ public:
   CWorldViewField* FindField(unsigned int& mapIndex, const char* name);
   CWorldViewField* FindField(const char* name);
   CWorldViewMap* FindMap(int id);
-  CWorldViewMap* MapAt(unsigned int& mapIndex, int x, int y);
+  CWorldViewMap* DungeonMapAt(unsigned int& mapIndex, int x, int y);
   void Draw(int unused, int x, int y, int width, int height);
 
   /* 0000 */ std::string name;
@@ -154,13 +154,13 @@ public:
   int* MarkAreaAt(int index, bool currentWorldOnly);
   int MarkCount();
   int SelectCurrentWorld();
-  WorldViewRecord* FindLevel(const char* name);
-  bool AddLevel(const char* name, int level);
-  void ClearLevels();
-  int* LevelAreaAt(int& kind, int index, bool currentWorldOnly);
-  int LevelCount();
+  WorldViewRecord* FindSearchResult(const char* name);
+  bool AddSearchResult(const char* name, int level);
+  void ClearSearchResults();
+  int* SearchResultAreaAt(int& kind, int index, bool currentWorldOnly);
+  int SearchResultCount();
   CWorldViewWorld* CurrentWorld();
-  bool IsMapDisplayNameTranslated(const char* mapName);
+  bool HasMapDisplayName(const char* mapName);
 
   /* 0000 */ std::vector<WorldViewRecord> marks;
   /* 000C */ std::vector<WorldViewRecord> levels;

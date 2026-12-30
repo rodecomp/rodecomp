@@ -40,7 +40,7 @@ void COpeningMovie::WaitMicroseconds(int microseconds) {
 
 // OFFSET: 0x00AE7D30
 // FUNCTION: fn_52198
-int COpeningMovie::HandleCommand(unsigned short command) {
+int COpeningMovie::HandleKey(unsigned short command) {
   if (this->m_playing) {
     if (command == 0x67) {
       BinkGoto(this->m_handle, 1500, 1);

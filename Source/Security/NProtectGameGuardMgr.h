@@ -49,8 +49,8 @@ public:
 
   void AddToken(const lcCSAuthToken& token);
   void ProcessAuth(int first, int second);
-  void Stop();
-  void Tick();
+  void SendNextAuthToken();
+  void CheckGameMon();
   bool HasError();
   std::string ErrorMessage();
   const char* GetInfo();
@@ -60,7 +60,7 @@ public:
   void ReleaseGameLib();
   void IncrementCounter();
   void SetError(const char* file, int line, std::string message);
-  void Send(const char* text);
+  void SendUserId(const char* text);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

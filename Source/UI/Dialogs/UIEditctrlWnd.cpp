@@ -103,7 +103,7 @@ void UIMiniMapWnd::AddTownMarks() {
       button->SetBitmap(info.image.c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap(info.image.c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap(info.image.c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->SetId(index + 1000);
       button->SetTooltip(info.name.c_str());
       button->Move(this->MapToWindowX(static_cast<float>(info.x), 6), this->MapToWindowY(static_cast<float>(info.y), 6));
@@ -177,7 +177,7 @@ void UIEditctrlWnd::OnCreate(int, int) {
   this->AddNumberedButton(184, 205, 19, "minimap\\memo_ok", LookupMessage(MSI_MINIMAP_MSG_14), true);
 
   this->edit = new UIEditCtrl();
-  this->edit->SetSize(200, 18);
+  this->edit->CreateWithSize(200, 18);
   this->edit->Move(5, 19);
   this->edit->maximum = 20;
   this->edit->Background(232, 232, 232);
@@ -206,7 +206,7 @@ void UIMiniMapWnd::OnCreate(int width, int height) {
   this->AddNumberedButton(356, this->geometry.width - 120, bottom - 23, "minimap\\memo_ready", LookupMessage(MSI_MINIMAP_MSG_08), true);
   this->AddTownMarks();
   this->bossButton = this->AddNumberedButton(205, -100, -100, "minimap\\boss", LookupMessage(MSI_MINIMAP_MSG_09), true);
-  g_modeMgr.GetGameMode()->ResendMinimapMarkers();
+  g_modeMgr.GetGameMode()->ResendQuestMarks();
   for (int index = 0; index < 20; ++index) {
     this->memoButtons[index] = this->AddNumberedButton(index + 601, -100, -100, "minimap\\memopoint", nullptr, true);
   }
@@ -328,9 +328,9 @@ void UIMiniMapWnd::UpdatePlayerHead() {
   this->m_playerHead->SetSprite(sprite.c_str());
   CSprRes* resource = dynamic_cast<CSprRes*>(ResourceMgr::Instance().Load(sprite.c_str()));
   if (resource) {
-    this->m_playerHead->SetSize(resource->images[0][0]->width, resource->images[0][0]->height);
+    this->m_playerHead->CreateWithSize(resource->images[0][0]->width, resource->images[0][0]->height);
   } else {
-    this->m_playerHead->SetSize(2, 2);
+    this->m_playerHead->CreateWithSize(2, 2);
     this->m_playerHead->Move(-100, -100);
   }
 }
@@ -362,13 +362,13 @@ void UIMiniMapWnd::Paint() {
   this->FillRegion(2, 19, 512, 512, 0xFFAAAAAA);
 
   const std::string mapName = FormatOwnedString("유저인터페이스\\map\\%s.bmp", g_session.m_navigationPlayerMap);
-  auto* map = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(mapName.c_str())));
+  auto* map = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(mapName.c_str())));
   if (map) {
     this->DrawBitmap(2, 19, map, true);
     this->geometry.surface->Brighten(2, 19, 512, 512, -50);
   }
 
-  auto* warp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\minimap\\warp.bmp")));
+  auto* warp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\minimap\\warp.bmp")));
   for (unsigned index = 0; index < this->marks[2].size(); ++index) {
     if (warp) {
       this->DrawBitmap(this->marks[2][index].x, this->marks[2][index].y, warp, true);
@@ -376,7 +376,7 @@ void UIMiniMapWnd::Paint() {
   }
 
   if (this->guildCheckBox->geometry.state != CHECKBOX_UNCHECKED) {
-    auto* guild = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\minimap\\guild.bmp")));
+    auto* guild = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\minimap\\guild.bmp")));
     for (unsigned index = 0; index < this->marks[1].size(); ++index) {
       const int x = this->marks[1][index].x;
       if (x > 0) {
@@ -387,7 +387,7 @@ void UIMiniMapWnd::Paint() {
       }
     }
 
-    auto* party = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\minimap\\Party.bmp")));
+    auto* party = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\minimap\\Party.bmp")));
     for (unsigned index = 0; index < this->marks[0].size(); ++index) {
       const int x = this->marks[0][index].x;
       if (x > 0) {
@@ -537,7 +537,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     button->SetBitmap(name.c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap(name.c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap(name.c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->SetId(id);
     button->SetTooltip(LookupMessage(MSI_MINIMAP_MSG_12));
     button->Move(this->MapToWindowX(static_cast<float>(argument3), 6), this->MapToWindowY(static_cast<float>(argument4), 6));

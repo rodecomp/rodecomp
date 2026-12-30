@@ -23,21 +23,21 @@ public:
   virtual void SetLighting(const float* direction, const float* diffuse, const float* ambient) = 0;
   virtual void SetClearColor(unsigned color) = 0;
   virtual void SetFog(int enabled) = 0;
-  virtual void ClearDepth(int clearColor) = 0;
+  virtual void Clear(int clearColor) = 0;
   virtual void ClearWorld() = 0;
   virtual bool Draw() = 0;
   virtual void Present(bool option) = 0;
   virtual float FPS() const = 0;
   virtual void CaptureBackBuffer() = 0;
   virtual void RestoreBackBuffer() = 0;
-  virtual void DrawAuxiliaryPrimitive(LightmappedCommand* primitive) = 0;
+  virtual void DrawMultiTexturePrimitive(LightmappedCommand* primitive) = 0;
   virtual void DrawLightmappedPrimitive(LightmappedPrimitive* primitive) = 0;
   virtual void DrawPrimitive(RenderCommand* primitive) = 0;
   virtual bool RenderToTexture(int width, int height, const std::list<RenderCommand*>& primitives, CTexture*& texture) = 0;
   virtual int SaveBitmap(const char* filename, CBitmapRes* overlay) = 0;
   virtual int SaveJpeg(const char* filename, CBitmapRes* overlay) = 0;
-  virtual void CleanupTextures() = 0;
-  virtual bool SaveLogo(std::string filename) = 0;
+  virtual void DrawFPS() = 0;
+  virtual bool SaveScreenshotWithLogo(std::string filename) = 0;
   virtual int LockBackBuffer() = 0;
   virtual void UnlockBackBuffer() = 0;
   void SetSize(int width, int height);
@@ -48,15 +48,15 @@ public:
   RenderPrimitive* AcquirePrimitive();
   float* ProjectViewport(const float* position, const float* matrix, float* x, float* y, float* reciprocalDepth);
   float* ProjectViewportCentered(const float* position, const float* matrix, float* x, float* y, float* reciprocalDepth, float width, float height);
-  float ScaleDistance(float distance) const;
-  float UiScaleX() const;
-  float UiScaleY() const;
+  float SpriteScaleFromRhw(float distance) const;
+  float ScreenScaleX() const;
+  float ScreenScaleY() const;
   std::uint32_t BlendColor(std::uint32_t base, std::uint32_t overlay);
   void Submit(RenderCommand* primitive, int flags);
   void SubmitTriangle(RenderTriangle& triangle, int flags);
-  void SubmitAuxiliaryPrimitive(LightmappedCommand* primitive);
-  void DrawBattleFieldIcon();
-  void DrawHourlyBanner();
+  void SubmitMultiTexturePrimitive(LightmappedCommand* primitive);
+  void DrawBattleFieldScore();
+  void DrawGameGrade();
   void DrawOverlays();
   void ClearFrame();
   void ReserveQueues(unsigned count);
@@ -92,11 +92,11 @@ public:
   /* 01EC */ std::vector<RenderCommand*> customBlendQueue;
   /* 01F8 */ std::vector<LightmappedPrimitive*> lightmappedFirst;
   /* 0204 */ std::vector<LightmappedPrimitive*> lightmappedSecond;
-  /* 0210 */ std::vector<RenderCommand*> topmostCustomBlendQueue;
-  /* 021C */ std::vector<DepthPrimitive> topmostAlphaQueue;
+  /* 0210 */ std::vector<RenderCommand*> floorCustomBlendQueue;
+  /* 021C */ std::vector<DepthPrimitive> floorAlphaQueue;
   /* 0228 */ std::vector<DepthPrimitive> highAlphaRefQueue;
   /* 0234 */ std::vector<DepthPrimitive> noDepthCustomBlendQueue;
-  /* 0240 */ std::vector<LightmappedCommand*> auxiliaryQueue;
+  /* 0240 */ std::vector<LightmappedCommand*> multiTextureQueue;
   /* 024C */ unsigned textureFormat;
   /* 0250 */ RendererBackBuffer backBuffer;
 
@@ -123,7 +123,7 @@ static_assert(offsetof(CRenderer, atlas) == 0x00C0);
 static_assert(offsetof(CRenderer, fog) == 0x0150);
 static_assert(offsetof(CRenderer, opaqueQueue) == 0x015C);
 static_assert(offsetof(CRenderer, lightmappedFirst) == 0x01F8);
-static_assert(offsetof(CRenderer, auxiliaryQueue) == 0x0240);
+static_assert(offsetof(CRenderer, multiTextureQueue) == 0x0240);
 static_assert(offsetof(CRenderer, backBuffer) == 0x0250);
 #endif
 
@@ -144,11 +144,11 @@ inline void CRenderer::ReserveQueues(unsigned count) {
   this->noDepthAdditiveQueue.reserve(count);
   this->customBlendQueue.reserve(count);
   this->lightmappedSecond.reserve(count);
-  this->topmostCustomBlendQueue.reserve(count);
-  this->topmostAlphaQueue.reserve(count);
+  this->floorCustomBlendQueue.reserve(count);
+  this->floorAlphaQueue.reserve(count);
   this->highAlphaRefQueue.reserve(count);
   this->noDepthCustomBlendQueue.reserve(count);
-  this->auxiliaryQueue.reserve(count);
+  this->multiTextureQueue.reserve(count);
 }
 
 // INLINED
@@ -168,11 +168,11 @@ inline void CRenderer::ClearQueues() {
   this->customBlendQueue.clear();
   this->lightmappedFirst.clear();
   this->lightmappedSecond.clear();
-  this->topmostCustomBlendQueue.clear();
-  this->topmostAlphaQueue.clear();
+  this->floorCustomBlendQueue.clear();
+  this->floorAlphaQueue.clear();
   this->highAlphaRefQueue.clear();
   this->noDepthCustomBlendQueue.clear();
-  this->auxiliaryQueue.clear();
+  this->multiTextureQueue.clear();
 }
 
 // OFFSET: 0x00CA63D0

@@ -28,7 +28,7 @@ public:
 
   std::string GetPriceText(int packId);
   void SetSaleBadge(char type);
-  void SetTitle(const char* title);
+  void SetExpiryFormat(const char* title);
 
 protected:
   /* 007C */ std::vector<UICashEmotionPiece*> m_pieces;

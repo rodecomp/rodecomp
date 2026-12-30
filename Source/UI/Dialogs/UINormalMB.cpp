@@ -42,7 +42,7 @@ int UINormalMB::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       }
     }
 
-    g_windowMgr.Schedule(this);
+    g_windowMgr.RetireWindow(this);
     return 0;
   }
 
@@ -68,7 +68,7 @@ void UINormalMB::Create(UIWindow* owner, const char* text, int type, bool defaul
     this->m_title = title;
   }
 
-  this->SetSize(width, height);
+  this->CreateWithSize(width, height);
   this->OnCreate(width, height);
   this->OnSize(width, height);
   this->Move(static_cast<int>((g_renderer->viewport.width - width) * 0.5), static_cast<int>((g_renderer->viewport.height - height) * 0.5));
@@ -78,7 +78,7 @@ void UINormalMB::Create(UIWindow* owner, const char* text, int type, bool defaul
   if (icon) {
     auto* image = new UIStaticBitmap();
     image->SetBitmap(icon);
-    image->SetSize(image->geometry.width, image->geometry.height);
+    image->CreateWithSize(image->geometry.width, image->geometry.height);
     image->Move(10, 22);
     this->AddChild(image);
     inset = image->geometry.width + image->geometry.x;
@@ -107,7 +107,7 @@ void UINormalMB::Create(UIWindow* owner, const char* text, int type, bool defaul
       button->SetBitmap(normal, 0, 0);
       button->SetBitmap(hover, 1, 0);
       button->SetBitmap(pressed, 2, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(x, y);
       button->SetId(id);
       this->AddChild(button);
@@ -121,7 +121,7 @@ void UINormalMB::Create(UIWindow* owner, const char* text, int type, bool defaul
       button->SetBitmap(normal, 0, 0);
       button->SetBitmap(hover, 1, 0);
       button->SetBitmap(pressed, 2, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(x, y);
       button->SetId(id);
       this->AddChild(button);
@@ -135,7 +135,7 @@ void UINormalMB::Create(UIWindow* owner, const char* text, int type, bool defaul
       button->SetBitmap(normal, 0, 0);
       button->SetBitmap(hover, 1, 0);
       button->SetBitmap(pressed, 2, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(x, y);
       button->SetId(id);
       this->AddChild(button);
@@ -145,7 +145,7 @@ void UINormalMB::Create(UIWindow* owner, const char* text, int type, bool defaul
       button->SetBitmap(normal, 0, 0);
       button->SetBitmap(hover, 1, 0);
       button->SetBitmap(pressed, 2, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(x, y);
       button->SetId(id);
       this->AddChild(button);

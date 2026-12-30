@@ -39,7 +39,7 @@ void UIMultiIllustWnd::OnCreate(int, int) {}
 // FUNCTION: fn_13183
 void UIIllustWnd::OnDestroy() {
   if (this->m_bitmapName.size() != 0) {
-    CRes* bitmap = ResourceMgr::Instance().Load(Resolve(this->m_bitmapName.c_str()));
+    CRes* bitmap = ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapName.c_str()));
     ResourceMgr::Instance().Remove(bitmap);
   }
 }
@@ -48,7 +48,7 @@ void UIIllustWnd::OnDestroy() {
 // FUNCTION: fn_13184
 void UIMultiIllustWnd::OnDestroy() {
   if (this->m_bitmapName.size() != 0) {
-    CRes* bitmap = ResourceMgr::Instance().Load(Resolve(this->m_bitmapName.c_str()));
+    CRes* bitmap = ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapName.c_str()));
     ResourceMgr::Instance().Remove(bitmap);
   }
 }
@@ -58,7 +58,7 @@ void UIMultiIllustWnd::OnDestroy() {
 void UIIllustWnd::Paint() {
   this->ClearSurface(0xFFFF00FF);
   int top = 0;
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_bitmapName.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapName.c_str())));
   if (this->m_titled != 0) {
     top = this->DrawTitleBar(false, "", 0);
   }
@@ -70,7 +70,7 @@ void UIIllustWnd::Paint() {
 void UIMultiIllustWnd::Paint() {
   this->ClearSurface(0xFFFF00FF);
   int top = 0;
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_bitmapName.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapName.c_str())));
   if (this->m_titled != 0) {
     top = this->DrawTitleBar(false, "", 0);
   }
@@ -128,10 +128,10 @@ int UIIllustWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1,
       this->m_bitmapName += name;
       CBitmapRes* bitmap;
       if (!ResourceMgr::Instance().Exists(this->m_bitmapName.c_str()) ||
-          (bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_bitmapName.c_str())))) == nullptr) {
+          (bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapName.c_str())))) == nullptr) {
         this->m_bitmapName = "유저인터페이스\\cardbmp\\";
         this->m_bitmapName += name;
-        bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_bitmapName.c_str())));
+        bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapName.c_str())));
         if (bitmap == nullptr) {
           this->Invalidate();
           return 0;
@@ -139,7 +139,7 @@ int UIIllustWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1,
       }
       if (this->geometry.height != bitmap->image.height || this->geometry.width != bitmap->image.width) {
         if (this->m_titled != 0) {
-          CBitmapRes* titlebar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_left.bmp")));
+          CBitmapRes* titlebar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_left.bmp")));
           this->Resize(bitmap->image.width, titlebar->image.height + bitmap->image.height);
         } else {
           this->Resize(bitmap->image.width, bitmap->image.height);
@@ -208,10 +208,10 @@ int UIMultiIllustWnd::SendMsg(
       this->m_bitmapName += name;
       CBitmapRes* bitmap;
       if (!ResourceMgr::Instance().Exists(this->m_bitmapName.c_str()) ||
-          (bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_bitmapName.c_str())))) == nullptr) {
+          (bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapName.c_str())))) == nullptr) {
         this->m_bitmapName = "유저인터페이스\\cardbmp\\";
         this->m_bitmapName += name;
-        bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_bitmapName.c_str())));
+        bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapName.c_str())));
         if (bitmap == nullptr) {
           this->Invalidate();
           return 0;
@@ -219,7 +219,7 @@ int UIMultiIllustWnd::SendMsg(
       }
       if (this->geometry.height != bitmap->image.height || this->geometry.width != bitmap->image.width) {
         if (this->m_titled != 0) {
-          CBitmapRes* titlebar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_left.bmp")));
+          CBitmapRes* titlebar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_left.bmp")));
           this->Resize(bitmap->image.width, titlebar->image.height + bitmap->image.height);
         } else {
           this->Resize(bitmap->image.width, bitmap->image.height);

@@ -46,7 +46,7 @@ void UIKeyStrokeWnd::OnCreate(int, int) {}
 // OFFSET: 0x0096D720
 // FUNCTION: fn_13203
 void UICandidateWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
   char text[65];
   switch (g_language) {
   case LANGUAGE_KOREAN: {
@@ -102,7 +102,7 @@ void UICandidateWnd::Paint() {
 // OFFSET: 0x0096DB20
 // FUNCTION: fn_13204
 void UICompositionWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
   this->DrawTextAt(10, 12, this->m_text.c_str(), 0, 0, 12, 0, 0, 0);
 }
 
@@ -126,13 +126,13 @@ void UIKeyStrokeWnd::Paint() {
   char text[3];
   text[2] = '\0';
 
-  std::memcpy(text, g_serverLanguage->DisplayText(), 2);
+  std::memcpy(text, g_serverLanguage->KeyStrokeText(), 2);
   this->DrawTextAt(2, 2, text, 2, 0, 12, 0, 0, 0);
-  std::memcpy(text, g_serverLanguage->DisplayText() + 2, 2);
+  std::memcpy(text, g_serverLanguage->KeyStrokeText() + 2, 2);
   this->DrawTextAt(16, 2, text, 2, 0, 12, 0, 0, 0);
-  std::memcpy(text, g_serverLanguage->DisplayText() + 4, 2);
+  std::memcpy(text, g_serverLanguage->KeyStrokeText() + 4, 2);
   this->DrawTextAt(30, 2, text, 2, 0, 12, 0, 0, 0);
-  std::memcpy(text, g_serverLanguage->DisplayText() + 6, 2);
+  std::memcpy(text, g_serverLanguage->KeyStrokeText() + 6, 2);
   this->DrawTextAt(44, 2, text, 2, 0, 12, 0, 0, 0);
 }
 

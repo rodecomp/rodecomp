@@ -350,7 +350,7 @@ void DeviceOwnerDX9::End() {
 
 // OFFSET: 0x0054C070
 // FUNCTION: fn_01917
-void DeviceOwnerDX9::RestoreDisplayMode() {
+void DeviceOwnerDX9::EvictManagedTextures() {
 }
 
 // OFFSET: 0x0054C080

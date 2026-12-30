@@ -22,7 +22,7 @@ public:
   void RemoveTab(int index);
   void ClearTabs();
   void AddTab(const char* label, const char* tooltip);
-  void SetFlag(int index, bool value);
+  void SetNewMark(int index, bool value);
   void HideEdit();
   void Configure(
     int layout, int tabHeight, int tabPadding, unsigned char uniformWidths, unsigned char skipTabFill, unsigned char allowTabRename,

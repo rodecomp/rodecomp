@@ -16,7 +16,7 @@ public:
   void Close() override;
   bool IsAlive() override;
   void InitEvents() override;
-  void AdvanceFrame(float speed) override;
+  void AdvanceByFraction(float speed) override;
   void SetLifeTime(int lifeTime) override;
   void SetRepeat(int repeat) override;
   void SetDelay(int delay) override;
@@ -36,7 +36,7 @@ public:
   bool ApplyHeadOffset(CEZ2STRParticle* particle);
   void ProcessParticle(CEZ2STRParticle* particle);
   void RenderParticle(CEZ2STRParticle* particle);
-  void UpdateCameraAngle();
+  void CompensateCameraYaw();
   bool IsAttachedToHead() const;
 
   /* 00CC */ CEZ2STRParticle* particle;
@@ -48,8 +48,8 @@ public:
   /* 0100 */ unsigned char jobScaled;
 };
 
-float GetHatEffectOffsetX(int id, const char* name);
-int GetHatEffectOffsetY(int id, CGameActor* actor);
+float GetStrEffectOffsetX(int id, const char* name);
+int GetStrEffectOffsetY(int id, CGameActor* actor);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(CEZ2STREffect, particle) == 0xCC);

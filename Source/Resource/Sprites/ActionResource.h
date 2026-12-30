@@ -59,7 +59,7 @@ public:
   int AnimationCount() const {
     return this->animations.size();
   }
-  float Speed(unsigned index) const;
+  float FrameDelay(unsigned index) const;
   const char* Sound(unsigned index) const;
   /* 0110 */ std::vector<ActionAnimation> animations;
   /* 011C */ int maximumCells;

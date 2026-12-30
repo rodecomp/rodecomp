@@ -16,26 +16,26 @@ public:
   void Close() override;
   bool IsAlive() override;
   void AddSpinner(int kind);
-  void AddPetals();
+  void AddSparkles();
   void AddRibbon();
   void UpdateRibbonVertices(CParticle* particle);
-  void UpdatePetal(CParticle* particle);
+  void UpdateSparkle(CParticle* particle);
   void UpdateSpinner(CParticle* particle);
   void UpdateRibbon(CParticle* particle);
   void RenderSpinner(CParticle* particle);
-  void RenderPetal(CParticle* particle);
+  void RenderSparkle(CParticle* particle);
   void RenderRibbon(CParticle* particle);
 
   /* 00CC */ EffectPoint previousPoints[2];
   /* 00E4 */ std::vector<CParticle*> spinners;
-  /* 00F0 */ std::vector<CParticle*> petals;
+  /* 00F0 */ std::vector<CParticle*> sparkles;
   /* 00FC */ std::vector<CParticle*> ribbon;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(CMapMagicZoneEffect, previousPoints) == 0xCC);
 static_assert(offsetof(CMapMagicZoneEffect, spinners) == 0xE4);
-static_assert(offsetof(CMapMagicZoneEffect, petals) == 0xF0);
+static_assert(offsetof(CMapMagicZoneEffect, sparkles) == 0xF0);
 static_assert(offsetof(CMapMagicZoneEffect, ribbon) == 0xFC);
 static_assert(sizeof(CMapMagicZoneEffect) == 0x108);
 #endif

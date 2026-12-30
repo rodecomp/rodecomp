@@ -36,7 +36,7 @@ CTexture* RenderSystemHolder::CreateTexture(std::uint32_t width, std::uint32_t h
 // OFFSET: 0x00569F60
 // FUNCTION: fn_02277
 CSurface* RenderSystemHolder::CreateSurfaceOrTexture(std::uint32_t width, std::uint32_t height) {
-  return this->system ? this->system->CreateSurfaceOrTexture(width, height) : nullptr;
+  return this->system ? this->system->CreateWallpaperSurface(width, height) : nullptr;
 }
 
 // OFFSET: 0x00569F80
@@ -55,17 +55,17 @@ void RenderSystemHolder::DestroyRenderer(CRenderer* renderer) {
 
 // OFFSET: 0x00569FC0
 // FUNCTION: fn_02280
-void RenderSystemHolder::UpdateOption() {
+void RenderSystemHolder::UpdateMipmapFiltering() {
   if (this->system) {
-    this->system->UpdateOption();
+    this->system->UpdateMipmapFiltering();
   }
 }
 
 // OFFSET: 0x00569FD0
 // FUNCTION: fn_02281
-void RenderSystemHolder::RestoreDisplayMode() {
+void RenderSystemHolder::EvictManagedTextures() {
   if (this->system) {
-    this->system->RestoreDisplayMode();
+    this->system->EvictManagedTextures();
   }
 }
 
@@ -116,8 +116,8 @@ ScreenDimensions* DefaultResolution(ScreenDimensions* output) {
 
 // OFFSET: 0x0056A280
 // FUNCTION: fn_02287
-CTexture* RenderSystemHolder::BackBufferTexture() const {
-  return this->system ? this->system->BackBufferTexture() : nullptr;
+CTexture* RenderSystemHolder::DefaultTexture() const {
+  return this->system ? this->system->DefaultTexture() : nullptr;
 }
 
 // OFFSET: 0x0056A290
@@ -162,14 +162,14 @@ HRESULT RenderSystemHolder::Initialize(int backend, HWND window) {
 
 // OFFSET: 0x0056A790
 // FUNCTION: fn_02294
-bool RenderSystemHolder::IsWindowed() const {
-  return this->system ? this->system->IsWindowed() : false;
+bool RenderSystemHolder::IsFullscreen() const {
+  return this->system ? this->system->IsFullscreen() : false;
 }
 
 // OFFSET: 0x0056A7A0
 // FUNCTION: fn_02295
-HRESULT RenderSystemHolder::TestDevice() const {
-  return this->system ? this->system->TestDevice() : E_ILLEGAL_METHOD_CALL;
+HRESULT RenderSystemHolder::RestoreAfterActivation() const {
+  return this->system ? this->system->RestoreAfterActivation() : E_ILLEGAL_METHOD_CALL;
 }
 
 // OFFSET: 0x0056A7C0

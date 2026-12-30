@@ -84,7 +84,7 @@ int UIComboBoxEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       this->topLine = this->selected;
     }
 
-    this->Refresh();
+    this->UpdateScrollBar();
     this->Invalidate();
     break;
 
@@ -109,7 +109,7 @@ int UIComboBoxEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       }
     }
 
-    this->Refresh();
+    this->UpdateScrollBar();
     this->Invalidate();
     break;
   }
@@ -139,7 +139,7 @@ int UIComboBoxEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       this->selected = static_cast<int>(this->lines.size() - 1);
     }
 
-    this->Refresh();
+    this->UpdateScrollBar();
     this->Invalidate();
     break;
 
@@ -187,7 +187,7 @@ void UIComboBoxEx2::OnCreate(int width, int height) {
 void UIComboBoxEx2::Resize(int width, int height) {
   constexpr int scrollbarThickness = 7;
   this->UIWindow::Resize(width, height);
-  this->Refresh();
+  this->UpdateScrollBar();
   this->verticalBar->Move((width - scrollbarThickness), 0);
 
   if (this->verticalOverflow != 0) {

@@ -43,7 +43,7 @@ PakUniformRandom::PakUniformRandom(int minimum, int maximum, unsigned int seed) 
 
 // OFFSET: 0x00658FC0
 // FUNCTION: fn_05116
-std::int64_t ReadAuxiliaryIdentifier(std::span<const std::uint8_t> data) {
+std::int64_t ReadArchiveKeyBlockIdentifier(std::span<const std::uint8_t> data) {
   if (data.size() != 0) {
     PakAuxiliaryFile header;
     std::memcpy(&header, data.data(), 16);

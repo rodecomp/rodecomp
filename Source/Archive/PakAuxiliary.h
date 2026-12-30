@@ -3,6 +3,6 @@
 
 #include <span>
 
-std::int64_t ReadAuxiliaryIdentifier(std::span<const std::uint8_t> data);
+std::int64_t ReadArchiveKeyBlockIdentifier(std::span<const std::uint8_t> data);
 
 #endif

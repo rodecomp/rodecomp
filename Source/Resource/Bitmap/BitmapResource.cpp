@@ -261,7 +261,7 @@ void CGifRes::OnProcess() {
 
 // OFFSET: 0x00749DD0
 // FUNCTION: fn_07857
-bool CGifRes::IsTransient() {
+bool CGifRes::IsAnimated() {
   return this->animated;
 }
 

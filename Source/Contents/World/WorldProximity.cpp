@@ -257,7 +257,7 @@ void CWorld::AddPcPosFromCell(std::uint32_t aid, const int* cell) {
 
 // OFFSET: 0x00ACABE0
 // FUNCTION: fn_17701
-inline void CWorld::AddPcPosUnindexed(std::uint32_t aid, const CellFloatPos& cell) {
+inline void CWorld::AddPcPosForMove(std::uint32_t aid, const CellFloatPos& cell) {
   this->RemovePcPos(aid, false);
 
   this->RemovePcPosForMove(aid, false);
@@ -267,8 +267,8 @@ inline void CWorld::AddPcPosUnindexed(std::uint32_t aid, const CellFloatPos& cel
 
 // OFFSET: 0x00ACAC60
 // FUNCTION: fn_46300
-void CWorld::AddPcPosUnindexedFromCell(std::uint32_t aid, const int* cell) {
+void CWorld::AddPcPosForMoveFromCell(std::uint32_t aid, const int* cell) {
   CellFloatPos position(0.0f, 0.0f);
   g_modeMgr.GetGameMode()->CellCenter(cell[0], cell[1], position.x, position.z);
-  this->AddPcPosUnindexed(aid, position);
+  this->AddPcPosForMove(aid, position);
 }

@@ -27,7 +27,7 @@ class CEfstAction_ChangeSize : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_ChangeSizeMonster : public CEfstAction_ChangeSize {
@@ -47,14 +47,14 @@ class CEfstAction_GenderChange : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_ShowEffect : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_ShowEffect1 : public CEfstAction_ShowEffect {
@@ -76,7 +76,7 @@ class CEfstAction_UNLIMIT : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool flag) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_SHADOW_WEAPON : public CEfstAction {
@@ -89,7 +89,7 @@ class CEfstAction_DANCING_KNIFE : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SHC_SHADOW_STAB : public CSkillAction {
@@ -109,7 +109,7 @@ class CEfstAction_SHADOW_EXCEED : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
   EfstActionMessage GetEfstBeginMessage() override;
   EfstActionMessage GetEfstEndMessage() override;
 };
@@ -128,7 +128,7 @@ public:
   bool SuppressAttackSkillArrow() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
@@ -223,7 +223,7 @@ class CEfstAction_MYSTERY_POWDER : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_BO_DUST_EXPLOSION : public CSkillAction {
@@ -241,14 +241,14 @@ class CEfstAction_VIGOR : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
   EfstActionMessage GetEfstEndMessage() override;
 };
 
 class CSkillAction_DK_SERVANTWEAPON_ATK : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
@@ -262,7 +262,7 @@ class CEfstAction_SERVANT_SIGN : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_DK_SERVANT_W_SIGN : public CSkillAction {
@@ -276,13 +276,13 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_DK_SERVANT_W_DEMOL : public CSkillAction {
 public:
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
@@ -296,7 +296,7 @@ class CSkillAction_DK_MADNESS_CRUSHER : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
-  bool IsSkillWithoutMotion() override;
+  bool PlaysMotionOnSplashHit() override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
@@ -315,7 +315,7 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_DK_CHARGINGPIERCE : public CSkillAction {
@@ -443,7 +443,7 @@ class CEfstAction_FROST_STORM : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 struct DustExplosionSpawner {
@@ -704,7 +704,7 @@ void Sub7739F0() {
 
 // OFFSET: 0x00773A00
 // FUNCTION: fn_08320
-bool IsOptionalSelfTargetSkill(int skillId) {
+bool IsShiftTargetableSkill(int skillId) {
   switch (skillId) {
   case AL_HEAL:
   case AL_INCAGI:
@@ -896,13 +896,13 @@ void CEfstAction_ChangeSize::OnEfstEnd(int efstId, int argument2, int argument3,
 
 // OFFSET: 0x007747E0
 // FUNCTION: fn_08328
-void CEfstAction_ChangeSize::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_ChangeSize::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
 // OFFSET: 0x00774E20
 // FUNCTION: fn_08331
-void CEfstAction_GenderChange::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_GenderChange::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -943,7 +943,7 @@ void CEfstAction_ShowEffect::OnEfstEnd(int efstId, int argument2, int argument3,
 
 // OFFSET: 0x00774F30
 // FUNCTION: fn_08334
-void CEfstAction_ShowEffect::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_ShowEffect::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -970,7 +970,7 @@ void CEfstAction_UNLIMIT::OnEfstBegin(int, int, int, int, CRenderObject* actor, 
 
 // OFFSET: 0x007756D0
 // FUNCTION: fn_08339
-void CEfstAction_UNLIMIT::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_UNLIMIT::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -1002,7 +1002,7 @@ EfstActionMessage CEfstAction_SHADOW_WEAPON::GetEfstEndMessage() {
 
 // OFFSET: 0x00777910
 // FUNCTION: fn_08359
-void CEfstAction_DANCING_KNIFE::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_DANCING_KNIFE::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -1022,14 +1022,14 @@ void CEfstAction_SHADOW_EXCEED::OnEfstEnd(int efstId, int argument2, int argumen
   }
 
   auto* effectActor = static_cast<CAbleToMakeEffect*>(actor);
-  while (effectActor->HasId(EF_KAGEMUSYA)) {
+  while (effectActor->HasEffect(EF_KAGEMUSYA)) {
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_KAGEMUSYA, 0, 0, 0, 0, 0);
   }
 }
 
 // OFFSET: 0x00777EE0
 // FUNCTION: fn_08367
-void CEfstAction_SHADOW_EXCEED::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_SHADOW_EXCEED::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, true);
 }
 
@@ -1112,13 +1112,13 @@ EfstActionMessage CSkillActionMgr::GetEfstEndMessage(int efstId) {
 
 // OFFSET: 0x0077B060
 // FUNCTION: fn_08408
-int CSkillActionMgr::GetSkillScopeType(int skillId) {
+int CSkillActionMgr::GetSkillScopeSize(int skillId) {
   std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return 0;
   }
 
-  return action->GetSkillScopeType();
+  return action->GetSkillScopeSize();
 }
 
 // OFFSET: 0x0077B210
@@ -1137,9 +1137,9 @@ bool CSkillActionMgr::KeepSkillAttackMotion(int skillId, int skillMessageType) {
 
 // OFFSET: 0x0077B3A0
 // FUNCTION: fn_08411
-bool CSkillActionMgr::IsSkillWithoutMotion(int skillId) {
+bool CSkillActionMgr::PlaysMotionOnSplashHit(int skillId) {
   std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
-  return !action ? false : action->IsSkillWithoutMotion();
+  return !action ? false : action->PlaysMotionOnSplashHit();
 }
 
 // OFFSET: 0x0077B460
@@ -1386,7 +1386,7 @@ void CSkillAction_ABC_CHASING_SHOT::OnSkillEffect(int level, CGameActor* source,
 
 // OFFSET: 0x00778AD0
 // FUNCTION: fn_08378
-void CSkillAction_ABC_CHASING_SHOT::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_ABC_CHASING_SHOT::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("chasing_shot_hitsub"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1680,7 +1680,7 @@ void CEfstAction_SHADOW_EXCEED::OnEfstBegin(int efstId, int value, int argument3
   }
 
   auto* effectActor = static_cast<CAbleToMakeEffect*>(actor);
-  if (!effectActor->HasId(EF_KAGEMUSYA)) {
+  if (!effectActor->HasEffect(EF_KAGEMUSYA)) {
     effectActor->LaunchEffect(EF_KAGEMUSYA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   }
 }
@@ -1816,25 +1816,25 @@ bool CSkillActionMgr::OnGroundSkillEffect(int skillId, int column, int row, int 
 
 // OFFSET: 0x0077BE10
 // FUNCTION: fn_08425
-bool CSkillActionMgr::OnSkillHit(int skillId, CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+bool CSkillActionMgr::OnNotifySkill(int skillId, CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
 
-  action->OnSkillHit(source, target, targetSkill);
+  action->OnNotifySkill(source, target, targetSkill);
   return true;
 }
 
 // OFFSET: 0x0077BED0
 // FUNCTION: fn_08426
-bool CSkillActionMgr::OnEfstUpdate(int efstId, int value, int statusValue2, int statusValue3, CRenderObject* actor) {
+bool CSkillActionMgr::OnEfstReapply(int efstId, int value, int statusValue2, int statusValue3, CRenderObject* actor) {
   std::unique_ptr<CEfstAction> action(this->CreateEfstAction(efstId));
   if (!action) {
     return false;
   }
 
-  action->OnEfstUpdate(efstId, value, statusValue2, statusValue3, actor);
+  action->OnEfstReapply(efstId, value, statusValue2, statusValue3, actor);
   return true;
 }
 
@@ -1973,7 +1973,7 @@ void CEfstAction_MYSTERY_POWDER::OnEfstEnd(int efstId, int argument2, int argume
 
 // OFFSET: 0x0077D940
 // FUNCTION: fn_08446
-void CEfstAction_MYSTERY_POWDER::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_MYSTERY_POWDER::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -2081,7 +2081,7 @@ void CEfstAction_VIGOR::OnEfstEnd(int efstId, int argument2, int argument3, int 
 
 // OFFSET: 0x0077E350
 // FUNCTION: fn_08453
-void CEfstAction_VIGOR::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_VIGOR::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -2093,7 +2093,7 @@ EfstActionMessage CEfstAction_VIGOR::GetEfstEndMessage() {
 
 // OFFSET: 0x0077E3B0
 // FUNCTION: fn_08456
-void CSkillAction_DK_SERVANTWEAPON_ATK::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_DK_SERVANTWEAPON_ATK::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servantweapon_down"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -2174,7 +2174,7 @@ void CEfstAction_SERVANT_SIGN::OnEfstEnd(int efstId, int argument2, int argument
 
 // OFFSET: 0x0077EF40
 // FUNCTION: fn_08464
-void CEfstAction_SERVANT_SIGN::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_SERVANT_SIGN::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -2202,7 +2202,7 @@ void CSkillAction_DK_SERVANT_W_PHANTOM::OnSkillEffect(int level, CGameActor* sou
 
 // OFFSET: 0x0077EFD0
 // FUNCTION: fn_08468
-void CSkillAction_DK_SERVANT_W_PHANTOM::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_DK_SERVANT_W_PHANTOM::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (!target) {
     return;
   }
@@ -2256,7 +2256,7 @@ void CSkillAction_DK_SERVANT_W_DEMOL::OnSkillEffect(int level, CGameActor* sourc
 
 // OFFSET: 0x0077F630
 // FUNCTION: fn_08470
-void CSkillAction_DK_SERVANT_W_DEMOL::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_DK_SERVANT_W_DEMOL::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (source) {
     const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
     CEffectMgr* effects = g_effectMgr;
@@ -2320,7 +2320,7 @@ void CSkillAction_DK_STORMSLASH::OnSkillEffect(int level, CGameActor* source, CG
 
 // OFFSET: 0x0077FD50
 // FUNCTION: fn_08475
-bool CSkillAction_DK_MADNESS_CRUSHER::IsSkillWithoutMotion() {
+bool CSkillAction_DK_MADNESS_CRUSHER::PlaysMotionOnSplashHit() {
   return true;
 }
 
@@ -2451,7 +2451,7 @@ void CSkillAction_DK_DRAGONIC_BREATH::OnSkillEffect(int level, CGameActor* sourc
 
 // OFFSET: 0x00780AF0
 // FUNCTION: fn_08485
-void CSkillAction_DK_DRAGONIC_BREATH::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_DK_DRAGONIC_BREATH::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (!target) {
     return;
   }
@@ -2634,7 +2634,7 @@ void CEfstAction_FROST_STORM::OnEfstEnd(int efstId, int argument2, int argument3
 
 // OFFSET: 0x00781E80
 // FUNCTION: fn_08504
-void CEfstAction_FROST_STORM::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_FROST_STORM::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -2649,7 +2649,7 @@ class CEfstAction_GROGGY : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_NPC_RESET_EFST : public CSkillAction {
@@ -2661,7 +2661,7 @@ class CEfstAction_TARGET_MARKER : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_NPC_AIMED_SHOWER : public CSkillAction {
@@ -2687,7 +2687,7 @@ class CEfstAction_BLOCK_SEAL : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_HN_DOUBLEBOWLINGBASH : public CSkillAction {
@@ -2724,7 +2724,7 @@ public:
   void OnSkillCast(int level, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
   bool UseGroundSkillLastFrame() override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillAction_HN_JUPITEL_THUNDER_STORM : public CSkillAction {
@@ -2740,7 +2740,7 @@ public:
   bool KeepSkillAttackMotion(int argument) override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnGroundSkillCast(int level, CGameActor* source, vector3d position) override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillObjectAction_HN_JACK_FROST_NOVA : public CSkillObjectAction {
@@ -2773,7 +2773,7 @@ class CSkillAction_HN_NAPALM_VULCAN_STRIKE : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_HN_BREAKINGLIMIT : public CSkillAction {
@@ -2787,7 +2787,7 @@ class CEfstAction_BREAKINGLIMIT : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_HN_RULEBREAK : public CSkillAction {
@@ -2801,7 +2801,7 @@ class CEfstAction_RULEBREAK : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_HN_OVERCOMING_CRISIS : public CSkillAction {
@@ -2963,7 +2963,7 @@ void CEfstAction_GROGGY::OnEfstEnd(int efstId, int argument2, int argument3, int
 
 // OFFSET: 0x00782390
 // FUNCTION: fn_08510
-void CEfstAction_GROGGY::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_GROGGY::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -3000,7 +3000,7 @@ void CEfstAction_TARGET_MARKER::OnEfstEnd(int efstId, int argument2, int argumen
 
 // OFFSET: 0x00782830
 // FUNCTION: fn_08514
-void CEfstAction_TARGET_MARKER::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_TARGET_MARKER::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -3088,7 +3088,7 @@ void CEfstAction_BLOCK_SEAL::OnEfstEnd(int efstId, int argument2, int argument3,
 
 // OFFSET: 0x00783160
 // FUNCTION: fn_08524
-void CEfstAction_BLOCK_SEAL::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_BLOCK_SEAL::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -3240,7 +3240,7 @@ bool CSkillAction_HN_METEOR_STORM_BUSTER::UseGroundSkillLastFrame() {
 
 // OFFSET: 0x00784110
 // FUNCTION: fn_08541
-int CSkillAction_HN_METEOR_STORM_BUSTER::GetSkillScopeType() {
+int CSkillAction_HN_METEOR_STORM_BUSTER::GetSkillScopeSize() {
   return 7;
 }
 
@@ -3308,7 +3308,7 @@ void CSkillAction_HN_JACK_FROST_NOVA::OnGroundSkillCast(int level, CGameActor* s
 
 // OFFSET: 0x00784320
 // FUNCTION: fn_08549
-int CSkillAction_HN_JACK_FROST_NOVA::GetSkillScopeType() {
+int CSkillAction_HN_JACK_FROST_NOVA::GetSkillScopeSize() {
   return -2;
 }
 
@@ -3457,11 +3457,11 @@ void CSkillObjectAction_HN_GROUND_GRAVITATION::OnSkillObjectCreate(int argument,
 void CSkillObjectAction_HN_GROUND_GRAVITATION::OnSkillObjectRemove(CRenderObject* object) {
   CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Find(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ground_gravitation_bottom_loop"))) {
-    effect->EnableTimeLimit();
+    effect->FadeOut();
   }
   effects = g_effectMgr;
   if (CEffect* effect = effects->Find(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ground_gravitation_loop"))) {
-    effect->EnableTimeLimit();
+    effect->FadeOut();
   }
 }
 
@@ -3481,7 +3481,7 @@ void CSkillAction_HN_NAPALM_VULCAN_STRIKE::OnSkillCast(int level, CGameActor* so
 
 // OFFSET: 0x00785600
 // FUNCTION: fn_08562
-void CSkillAction_HN_NAPALM_VULCAN_STRIKE::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_HN_NAPALM_VULCAN_STRIKE::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("napalm_vulcan_strike"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -3531,7 +3531,7 @@ void CEfstAction_BREAKINGLIMIT::OnEfstEnd(int efstId, int argument2, int argumen
 
 // OFFSET: 0x00785BE0
 // FUNCTION: fn_08568
-void CEfstAction_BREAKINGLIMIT::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_BREAKINGLIMIT::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -3578,7 +3578,7 @@ void CEfstAction_RULEBREAK::OnEfstEnd(int efstId, int argument2, int argument3, 
 
 // OFFSET: 0x00786030
 // FUNCTION: fn_08574
-void CEfstAction_RULEBREAK::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_RULEBREAK::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 

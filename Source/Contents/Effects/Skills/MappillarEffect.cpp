@@ -32,7 +32,7 @@ static void SetVertexPosition(RenderVertex& vertex, const vector3d& position) {
 
 // OFFSET: 0x00B4BA10
 // FUNCTION: fn_45990
-void CMappillarEffect::UpdateParticle(CParticle* particle) {
+void CMappillarEffect::UpdateParticleVertices(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -115,7 +115,7 @@ inline void CMappillarEffect::InitializeParticle(CParticle* particle) {
   particle->animationValues[row] = 0.0f;
   particle->elapsedFrames = particle->rowIndex * 30;
 
-  this->UpdateParticle(particle);
+  this->UpdateParticleVertices(particle);
 }
 
 // OFFSET: 0x00B4C0B0

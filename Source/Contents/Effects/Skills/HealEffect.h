@@ -41,7 +41,7 @@ public:
   void RenderSpark(CParticle* particle);
   void RenderColumn(CParticle* particle);
   void RenderCone(CParticle* particle);
-  void UpdateParticleVertices(CParticle* particle);
+  void UpdateSparkVertices(CParticle* particle);
   void RotateToCamera(vector3d* points);
 
   /* 00CC */ vector3d columnEdge[2];

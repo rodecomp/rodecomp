@@ -164,7 +164,7 @@ std::vector<unsigned char> CSession::BuildEntryQueueReplayRecords() {
 
 // OFFSET: 0x00E3E460
 // FUNCTION: fn_24196
-std::vector<char> CSession::BuildStatusReplayPacket() {
+std::vector<char> CSession::BuildCartReplayPacket() {
   std::vector<char> packet(29, 0);
   auto* data = reinterpret_cast<ReplayStatusPacket*>(packet.data());
   data->id = ID_ZC_MSG_STATE_CHANGE3;
@@ -332,8 +332,8 @@ std::vector<unsigned char> CSession::BuildMessengerReplayRecords() {
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_PARTY_LEADER, &this->partyLeader, sizeof(this->partyLeader)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_PARTY_REQUEST_NAME, this->partyRequestName.c_str(), this->partyRequestName.size()));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_PARTY_NAME, this->partyName.c_str(), this->partyName.size()));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_MESSENGER_PARTY_MEMBERS, SerializeMessengerMembers(this->m_partyMembers)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_MESSENGER_FRIENDS, SerializeMessengerMembers(this->m_friends)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_MESSENGER_PARTY_MEMBERS, SerializeMessengerMembers(this->m_partyMembers)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_MESSENGER_FRIENDS, SerializeMessengerMembers(this->m_friends)));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_END, nullptr, 0));
   return records;
 }
@@ -345,47 +345,47 @@ std::vector<unsigned char> CSession::BuildItemReplayRecords() {
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEMS_BEGIN, nullptr, 0));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEMS_EXCHANGE_MONEY, &this->exchangeMoney, sizeof(this->exchangeMoney)));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEMS_OTHER_EXCHANGE_MONEY, &this->otherExchangeMoney, sizeof(this->otherExchangeMoney)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_INVENTORY, SerializeItems(this->m_inventoryItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_SHOP, SerializeItems(this->m_shopItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_PURCHASE, SerializeItems(this->m_purchaseItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_SELL, SerializeItems(this->m_sellItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_STORAGE, SerializeItems(this->m_storageItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_CART, SerializeItems(this->m_cartItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_MERCHANT_SHOP, SerializeItems(this->m_merchantShopItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_MERCHANT_MIRROR, SerializeItems(this->m_merchantMirrorItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_MERCHANT_MY_SHOP, SerializeItems(this->m_merchantMyShopItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_MERCHANT_PURCHASE, SerializeItems(this->m_merchantPurchaseItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_MERCHANT_HOPE_TO_SELL, SerializeItems(this->m_merchantHopeToSellItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_MERCHANT_PURCHASE_SAVED, SerializeItems(this->m_merchantPurchaseSavedItems)));
-  AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_FILTERED_INVENTORY, SerializeItems(this->m_filteredInventoryItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_INVENTORY, SerializeItems(this->m_inventoryItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_SHOP, SerializeItems(this->m_shopItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_PURCHASE, SerializeItems(this->m_purchaseItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_SELL, SerializeItems(this->m_sellItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_STORAGE, SerializeItems(this->m_itemsToSell)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_CART, SerializeItems(this->m_storageItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_MERCHANT_SHOP, SerializeItems(this->m_cartItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_MERCHANT_MIRROR, SerializeItems(this->m_otherShopItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_MERCHANT_MY_SHOP, SerializeItems(this->m_merchantMirrorItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_MERCHANT_PURCHASE, SerializeItems(this->m_myShopItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_MERCHANT_HOPE_TO_SELL, SerializeItems(this->m_shopPurchaseItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_MERCHANT_PURCHASE_SAVED, SerializeItems(this->m_shopMakeItems)));
+  AppendBytes(records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_FILTERED_INVENTORY, SerializeItems(this->m_lastShopPurchaseItems)));
   auto& equippedItemsRef = this->equippedItems;
   AppendBytes(
-    records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_EQUIPPED, SerializeItems(std::list<ITEM_INFO>(std::begin(equippedItemsRef), std::end(equippedItemsRef))))
+    records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_EQUIPPED, SerializeItems(std::list<ITEM_INFO>(std::begin(equippedItemsRef), std::end(equippedItemsRef))))
   );
-  auto& alternateEquippedItemsRef = this->alternateEquippedItems;
+  auto& alternateEquippedItemsRef = this->otherPlayerEquippedItems;
   AppendBytes(
     records,
-    MakeFramedMessage(
+    BuildReplayChunk(
       REPLAY_CHUNK_ITEMS_ALTERNATE_EQUIPPED, SerializeItems(std::list<ITEM_INFO>(std::begin(alternateEquippedItemsRef), std::end(alternateEquippedItemsRef)))
     )
   );
   auto& costumeItemsRef = this->costumeItems;
   AppendBytes(
-    records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_COSTUME, SerializeItems(std::list<ITEM_INFO>(std::begin(costumeItemsRef), std::end(costumeItemsRef))))
+    records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_COSTUME, SerializeItems(std::list<ITEM_INFO>(std::begin(costumeItemsRef), std::end(costumeItemsRef))))
   );
-  auto& alternateCostumeItemsRef = this->alternateCostumeItems;
+  auto& alternateCostumeItemsRef = this->otherPlayerCostumeItems;
   AppendBytes(
     records,
-    MakeFramedMessage(
+    BuildReplayChunk(
       REPLAY_CHUNK_ITEMS_ALTERNATE_COSTUME, SerializeItems(std::list<ITEM_INFO>(std::begin(alternateCostumeItemsRef), std::end(alternateCostumeItemsRef)))
     )
   );
   AppendBytes(
     records,
-    MakeFramedMessage(REPLAY_CHUNK_ITEMS_EXCHANGE, SerializeItems(std::list<ITEM_INFO>(std::begin(this->m_exchangeItems), std::end(this->m_exchangeItems))))
+    BuildReplayChunk(REPLAY_CHUNK_ITEMS_EXCHANGE, SerializeItems(std::list<ITEM_INFO>(std::begin(this->m_exchangeItems), std::end(this->m_exchangeItems))))
   );
   AppendBytes(
-    records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_SLOTS, SerializeItems(std::list<ITEM_INFO>(std::begin(this->m_itemSlots), std::end(this->m_itemSlots))))
+    records, BuildReplayChunk(REPLAY_CHUNK_ITEMS_SLOTS, SerializeItems(std::list<ITEM_INFO>(std::begin(this->m_otherExchangeItems), std::end(this->m_otherExchangeItems))))
   );
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEMS_END, nullptr, 0));
   return records;
@@ -393,10 +393,10 @@ std::vector<unsigned char> CSession::BuildItemReplayRecords() {
 
 // OFFSET: 0x00E41E60
 // FUNCTION: fn_24201
-std::vector<unsigned char> CSession::BuildShopReplayRecords() {
+std::vector<unsigned char> CSession::BuildModifiedItemSkillReplayRecords() {
   std::vector<unsigned char> records;
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHOPS_BEGIN, nullptr, 0));
-  for (auto it = this->m_nameToId.begin(); it != this->m_nameToId.end(); ++it) {
+  for (auto it = this->m_modifiedItemSkillListIds.begin(); it != this->m_modifiedItemSkillListIds.end(); ++it) {
     ReplayShopNameRecord value = {};
     value.reserved = 0;
     value.shopId = it->second;
@@ -404,7 +404,7 @@ std::vector<unsigned char> CSession::BuildShopReplayRecords() {
     std::memcpy(value.name, it->first.c_str(), length);
     AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHOPS_NAME, &value, sizeof(value)));
   }
-  for (const auto& shop : this->m_shops) {
+  for (const auto& shop : this->m_modifiedItemSkillLists) {
     for (unsigned int index = 0; index < shop.second.items.size(); ++index) {
       const std::map<int, std::pair<int, int>>& items = shop.second.items[index];
       for (const auto& item : items) {
@@ -433,7 +433,7 @@ std::vector<unsigned char> CSession::BuildMapPropertyPacket() const {
 
 // OFFSET: 0x00E42600
 // FUNCTION: fn_24202
-std::vector<unsigned char> CSession::BuildExtraReplayRecords() {
+std::vector<unsigned char> CSession::BuildMemorialDungeonReplayRecords() {
   std::vector<unsigned char> records;
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_BEGIN, nullptr, 0));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_WINDOW_OPEN, &this->memorialWindowOpen, sizeof(this->memorialWindowOpen)));
@@ -869,49 +869,49 @@ std::uint32_t CSession::ReadReplayItems(const std::vector<unsigned char>& data) 
       offset = ReadItemList(this->m_sellItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_STORAGE:
-      offset = ReadItemList(this->m_storageItems, offset, header.bytes, data);
+      offset = ReadItemList(this->m_itemsToSell, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_CART:
-      offset = ReadItemList(this->m_cartItems, offset, header.bytes, data);
+      offset = ReadItemList(this->m_storageItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_MERCHANT_SHOP:
-      offset = ReadItemList(this->m_merchantShopItems, offset, header.bytes, data);
+      offset = ReadItemList(this->m_cartItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_MERCHANT_MIRROR:
-      offset = ReadItemList(this->m_merchantMirrorItems, offset, header.bytes, data);
+      offset = ReadItemList(this->m_otherShopItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_MERCHANT_MY_SHOP:
-      offset = ReadItemList(this->m_merchantMyShopItems, offset, header.bytes, data);
+      offset = ReadItemList(this->m_merchantMirrorItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_MERCHANT_PURCHASE:
-      offset = ReadItemList(this->m_merchantPurchaseItems, offset, header.bytes, data);
+      offset = ReadItemList(this->m_myShopItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_MERCHANT_HOPE_TO_SELL:
-      offset = ReadItemList(this->m_merchantHopeToSellItems, offset, header.bytes, data);
+      offset = ReadItemList(this->m_shopPurchaseItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_MERCHANT_PURCHASE_SAVED:
-      offset = ReadItemList(this->m_merchantPurchaseSavedItems, offset, header.bytes, data);
+      offset = ReadItemList(this->m_shopMakeItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_FILTERED_INVENTORY:
-      offset = ReadItemList(this->m_filteredInventoryItems, offset, header.bytes, data);
+      offset = ReadItemList(this->m_lastShopPurchaseItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_EQUIPPED:
       offset = ReadItemArray(this->equippedItems.data(), offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_ALTERNATE_EQUIPPED:
-      offset = ReadItemArray(this->alternateEquippedItems.data(), offset, header.bytes, data);
+      offset = ReadItemArray(this->otherPlayerEquippedItems.data(), offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_COSTUME:
       offset = ReadItemArray(this->costumeItems.data(), offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_ALTERNATE_COSTUME:
-      offset = ReadItemArray(this->alternateCostumeItems.data(), offset, header.bytes, data);
+      offset = ReadItemArray(this->otherPlayerCostumeItems.data(), offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_EXCHANGE:
       offset = ReadItemArray(this->m_exchangeItems, offset, header.bytes, data);
       break;
     case REPLAY_CHUNK_ITEMS_SLOTS:
-      offset = ReadItemArray(this->m_itemSlots, offset, header.bytes, data);
+      offset = ReadItemArray(this->m_otherExchangeItems, offset, header.bytes, data);
       break;
     default:
       offset += header.bytes;
@@ -924,7 +924,7 @@ std::uint32_t CSession::ReadReplayItems(const std::vector<unsigned char>& data) 
 
 // OFFSET: 0x00E46DC0
 // FUNCTION: fn_24213
-std::uint32_t CSession::ReadReplayShops(const std::vector<unsigned char>& data) {
+std::uint32_t CSession::ReadReplayModifiedItemSkills(const std::vector<unsigned char>& data) {
   if (data.begin() == data.end()) {
     return 0xFFFFFFFF;
   }
@@ -947,21 +947,21 @@ std::uint32_t CSession::ReadReplayShops(const std::vector<unsigned char>& data) 
       std::memcpy(&record, data.data() + offset, header.bytes);
       offset += header.bytes;
       std::string name(record.name);
-      this->AddShopName(name, record.shopId);
+      this->AddModifiedItemSkillListMap(name, record.shopId);
       break;
     }
     case REPLAY_CHUNK_SHOPS_ITEM: {
       ReplayShopItemRecord record;
       std::memcpy(&record, data.data() + offset, header.bytes);
       offset += header.bytes;
-      g_session.SetShopItem(record.shopId, record.index, record.itemId, record.first, record.second);
+      g_session.AddModifiedItemSkillEntry(record.shopId, record.index, record.itemId, record.first, record.second);
       break;
     }
     case REPLAY_CHUNK_SHOPS_FLAG: {
       ReplayShopFlagRecord record;
       std::memcpy(&record, data.data() + offset, header.bytes);
       offset += header.bytes;
-      g_session.SetShopFlag(record.shopId, record.flag);
+      g_session.SetModifiedItemSkillListFlag(record.shopId, record.flag);
       break;
     }
     default:
@@ -975,7 +975,7 @@ std::uint32_t CSession::ReadReplayShops(const std::vector<unsigned char>& data) 
 
 // OFFSET: 0x00E470D0
 // FUNCTION: fn_24214
-std::uint32_t CSession::ReadReplayExtra(const std::vector<unsigned char>& data) {
+std::uint32_t CSession::ReadReplayMemorialDungeon(const std::vector<unsigned char>& data) {
   if (data.begin() == data.end()) {
     return 0xFFFFFFFF;
   }
@@ -1414,7 +1414,7 @@ std::uint32_t CSession::ReadReplayQuests(const std::vector<unsigned char>& data)
   }
 
   g_renewQuestMgr->m_ongoingQuests.clear();
-  g_renewQuestMgr->SetParameter(REPLAY_CHUNK_QUESTS_PARAMETER, 0x18);
+  g_renewQuestMgr->SetReplayHuntNameLength(REPLAY_CHUNK_QUESTS_PARAMETER, 0x18);
   while (data.size() > offset) {
     header.Read(data.data() + offset);
     offset += sizeof(ReplayTaggedRecordHeader);
@@ -1425,7 +1425,7 @@ std::uint32_t CSession::ReadReplayQuests(const std::vector<unsigned char>& data)
       int parameter;
       std::memcpy(&parameter, data.data() + offset, header.bytes);
       offset += header.bytes;
-      g_renewQuestMgr->SetParameter(REPLAY_CHUNK_QUESTS_PARAMETER, parameter);
+      g_renewQuestMgr->SetReplayHuntNameLength(REPLAY_CHUNK_QUESTS_PARAMETER, parameter);
       break;
     }
     case REPLAY_CHUNK_QUESTS_ONGOING: {
@@ -1487,19 +1487,19 @@ std::uint32_t CSession::ReadReplayShortcuts(const std::vector<unsigned char>& da
 
 // OFFSET: 0x00E3D300
 // FUNCTION: fn_24186
-bool CSession::IsSecondJob(int job) {
+bool CSession::IsSecondBodyCostume(int job) {
   return job >= JT_RUNE_KNIGHT_2ND && job < JT_SECOND_JOB_END;
 }
 
 // OFFSET: 0x00E2F710
 // FUNCTION: fn_24158
-int CSession::GetBodyStyle(int job, int style, int renderJob) {
+int CSession::GetBodyPalette(int job, int style, int renderJob) {
   int bodyStyle = style;
-  if (style < 2 && !g_session.IsSecondJob(renderJob)) {
+  if (style < 2 && !g_session.IsSecondBodyCostume(renderJob)) {
     if (job >= JT_NOVICE_H && job <= JT_CHICKEN2_H) {
       bodyStyle = job >= JT_NOVICE_H && job <= JT_THIEF_H;
     } else {
-      const int bodyJob = g_session.GetBodyStyleJob(job);
+      const int bodyJob = g_session.GetBodyPaletteJob(job);
       bodyStyle = bodyJob >= JT_NOVICE_H && bodyJob <= JT_THIEF_H;
     }
   }
@@ -1508,8 +1508,8 @@ int CSession::GetBodyStyle(int job, int style, int renderJob) {
 
 // OFFSET: 0x00E488C0
 // FUNCTION: fn_24221
-void CSession::UpdateBodyStyle(int job, int style, int renderJob) {
-  this->m_bodyStyle = this->GetBodyStyle(job, style, renderJob);
+void CSession::UpdateBodyPalette(int job, int style, int renderJob) {
+  this->m_bodyStyle = this->GetBodyPalette(job, style, renderJob);
 }
 
 // OFFSET: 0x00E48930
@@ -1566,7 +1566,7 @@ void CSession::CollectCardItems() {
 
 // OFFSET: 0x00E48B70
 // FUNCTION: fn_24226
-void CSession::RequestBasicInfoRefresh() {
+void CSession::RefreshTakeOffAllButton() {
   if (g_windowMgr.equipWnd != nullptr) {
     g_windowMgr.equipWnd->SendMsg(nullptr, UM_SET_DISABLE, ID_TAKEOFF_ALL, 0, 0, 0);
   }

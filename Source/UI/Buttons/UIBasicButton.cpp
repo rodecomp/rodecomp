@@ -34,7 +34,7 @@ bool UIBasicButton::Configure(int width, const char* value) {
 // INLINED
 template <int Site>
 static inline void DrawButtonSkinLeft(UIBasicButton* button, const char* left) {
-  button->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(left))), false);
+  button->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(left))), false);
 }
 
 // INLINED
@@ -45,10 +45,10 @@ static inline void DrawButtonSkinMiddle(UIBasicButton* button, const char* middl
 
   for (int index = 1; index <= count; ++index) {
     if (index == count) {
-      auto* bitmap = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(middle)));
+      auto* bitmap = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(middle)));
       button->DrawBitmap(button->geometry.width - 2 * skinTileWidth, 0, bitmap, false);
     } else {
-      auto* bitmap = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(middle)));
+      auto* bitmap = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(middle)));
       button->DrawBitmap(index * skinTileWidth, 0, bitmap, false);
     }
   }
@@ -58,7 +58,7 @@ static inline void DrawButtonSkinMiddle(UIBasicButton* button, const char* middl
 template <int Site>
 static inline void DrawButtonSkinRight(UIBasicButton* button, const char* right) {
   constexpr int skinTileWidth = 6;
-  auto* bitmap = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(right)));
+  auto* bitmap = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(right)));
   button->DrawBitmap(button->geometry.width - skinTileWidth, 0, bitmap, false);
 }
 

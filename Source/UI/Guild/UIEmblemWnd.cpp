@@ -27,7 +27,7 @@ void UIEmblemWnd::Paint() {
 
   const bool framed = g_serviceOptions.Get(TT_EMBLEM_FRAME_ON_OFF);
   if (framed && g_session.GetSiegeMode() && !g_session.GetBattleFieldMode()) {
-    CBitmapRes* frame = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\emblem_frame.bmp")));
+    CBitmapRes* frame = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\emblem_frame.bmp")));
     if (frame) {
       this->DrawBitmap(0, 0, frame, true);
     }
@@ -99,5 +99,5 @@ int UIEmblemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1,
 // OFFSET: 0x0084FD80
 // FUNCTION: fn_10665
 UIEmblemWnd::UIEmblemWnd() : UIWindow(0), aid(0), guildId(0) {
-  this->SetSize(24, 24);
+  this->CreateWithSize(24, 24);
 }

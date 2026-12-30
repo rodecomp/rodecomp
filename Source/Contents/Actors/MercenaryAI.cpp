@@ -618,7 +618,7 @@ int AiMercenaryGetV(lua_State* state) {
       lua_pushnumber(state, -1.0);
       return 1;
     } else {
-      if (g_session.IsHirelingJob(actor->GetEffectiveJob(-1))) {
+      if (g_session.IsMercenaryJob(actor->GetEffectiveJob(-1))) {
         lua_pushnumber(state, actor->GetEffectiveJob(-1) % 6017 + 1.0);
         return 1;
       } else {
@@ -935,7 +935,7 @@ int AiIsMonster(lua_State* state) {
           result = 1.0;
         }
       } else if (world->isSiegeMode) {
-        if (!g_session.IsLocalPlayerAid(actor->GetGdid())) {
+        if (!g_session.IsMyGuildId(actor->GetGdid())) {
           result = 1.0;
         }
       }
@@ -1021,7 +1021,7 @@ int AiSkillGround(lua_State* state) {
 
   if (
     (!g_session.IsHomunAid(aid) && !g_session.IsMercenaryAid(aid)) ||
-    (!g_session.IsHomunculusSkill(static_cast<unsigned>(skillArgs[0])) && !g_session.IsMercenarySkill(static_cast<unsigned>(skillArgs[0])))
+    (!g_session.IsHomunculusSkill(static_cast<unsigned>(skillArgs[0])) && !g_session.IsMercenaryOrElementalSkill(static_cast<unsigned>(skillArgs[0])))
   ) {
     return 0;
   }
@@ -1048,7 +1048,7 @@ int AiSkillObject(lua_State* state) {
     return 0;
   }
 
-  if (!g_session.IsHomunculusSkill(skillId) && !g_session.IsMercenarySkill(skillId)) {
+  if (!g_session.IsHomunculusSkill(skillId) && !g_session.IsMercenaryOrElementalSkill(skillId)) {
     return 0;
   }
 

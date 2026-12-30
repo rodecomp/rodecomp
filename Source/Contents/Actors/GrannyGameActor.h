@@ -29,14 +29,14 @@ public:
   void SetAction(int animation, int motion, int repeat) override;
   void ProcessMotion() override;
   void ProcessMotionWithDist() override;
-  int GetAttackMotion() override;
+  int GetAttackHitFrame() override;
   void Unused6860(int value);
   void LaunchDragonSmoke(int mesh, const GrannyPNT332Vertex* source, int argument3, int argument4, int argument5);
   void Unused7950(int value);
   void SetSprAct(int job, int value, int unused) override;
   void Render(int argument) override;
   void RenderLit(int argument, const GrannyActorLight& light);
-  void RenderShadowed(int argument);
+  void RenderGuildFlag(int argument);
   void RenderCached(const matrix& view);
   void RenderShadow(int argument, vector3d lightDirection, bool cached);
   CTexture* UpdateEmblemTexture();

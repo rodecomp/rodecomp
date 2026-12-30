@@ -60,7 +60,7 @@ struct ConfigPacket {
 
 // OFFSET: 0x006C5DB0
 // FUNCTION: fn_06368
-void SendServiceOptionPacket() {
+void RequestNoCosplay() {
   ServiceOptionPacket packet;
   packet.id = ID_CZ_NOCOSPLAY;
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
@@ -86,7 +86,7 @@ void NotifyServiceOption(bool enabled, int enabledMessage, int disabledMessage, 
 
 // OFFSET: 0x006C6050
 // FUNCTION: fn_06372
-void NotifyGameModeOption() {
+void RequestBlacksmithRanking() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
     mode->SendMsg(MM_REQ_RANKING, RANKING_POINT_BLACKSMITH, 0, 0, 0);
   }
@@ -94,7 +94,7 @@ void NotifyGameModeOption() {
 
 // OFFSET: 0x006C6080
 // FUNCTION: fn_06373
-void NotifyGameModeOptionAlt() {
+void RequestTaekwonRanking() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
     mode->SendMsg(MM_REQ_RANKING, RANKING_POINT_TAEKWON, 0, 0, 0);
   }
@@ -102,7 +102,7 @@ void NotifyGameModeOptionAlt() {
 
 // OFFSET: 0x006C60B0
 // FUNCTION: fn_06374
-void NotifyGameModeMenu() {
+void RequestRememberWarpPoint() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
     mode->SendMsg(MM_REMEMBER_WARPPOINT, 0, 0, 0, 0);
   }
@@ -149,7 +149,7 @@ void RotatePlayerDirection(bool clockwise) {
 
 // OFFSET: 0x006C41B0
 // FUNCTION: fn_06351
-void SendConfigServiceOption(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void RequestBlockCall(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     ConfigPacket packet;
     packet.id = ID_CZ_CONFIG;
@@ -161,10 +161,10 @@ void SendConfigServiceOption(TALKTYPE id, bool value, bool notify, MSGSTRINGID e
 
 // OFFSET: 0x006C4220
 // FUNCTION: fn_06352
-void ApplyServiceOptionFlags(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionBoldNames(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
-  g_session.SetServiceFlags(value, value);
+  g_session.SetNameBalloonStyle(value, value);
 }
 
 // OFFSET: 0x006C4270
@@ -185,7 +185,7 @@ static int FacingDirection(float angle) {
 
 // OFFSET: 0x006C42B0
 // FUNCTION: fn_06354
-void ToggleSitStand() {
+void DoriDori() {
   if (std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) {
         return effect.id == EFST_SUHIDE;
       }) != g_activeSkillEffects.end()) {
@@ -223,7 +223,7 @@ void ToggleSitStand() {
 
 // OFFSET: 0x006C44A0
 // FUNCTION: fn_06355
-void ApplyServiceOptionXmasWeather(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionEffects(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   CGameMode* mode = g_modeMgr.GetGameMode();
@@ -236,7 +236,7 @@ void ApplyServiceOptionXmasWeather(TALKTYPE id, bool value, bool notify, MSGSTRI
     if (g_serviceOptions.Get(TT_EFFECT_ON_OFF)) {
       g_weatherEffect.Snow();
     } else {
-      g_weatherEffect.ExtendEffect();
+      g_weatherEffect.StopSnow();
     }
   }
 }
@@ -251,7 +251,7 @@ void ApplyServiceOptionMapFog(TALKTYPE id, bool value, bool notify, MSGSTRINGID 
 
 // OFFSET: 0x006C46C0
 // FUNCTION: fn_06358
-void ApplyServiceOptionWithNotice(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionFullAura(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (g_serviceOptions.Get(TT_HIDE_AURA_ON_OFF)) {
@@ -259,7 +259,7 @@ void ApplyServiceOptionWithNotice(TALKTYPE id, bool value, bool notify, MSGSTRIN
       return;
     }
 
-    g_modeMgr.GetGameMode()->RefreshActorJobEffects(false);
+    g_modeMgr.GetGameMode()->RefreshMaxLevelAuras(false);
     if (notify) {
       NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
     }
@@ -268,10 +268,10 @@ void ApplyServiceOptionWithNotice(TALKTYPE id, bool value, bool notify, MSGSTRIN
 
 // OFFSET: 0x006C48F0
 // FUNCTION: fn_06360
-void ApplyServiceOptionActorRefresh(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionHideAura(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
-  g_modeMgr.GetGameMode()->RefreshActorJobEffects(false);
+  g_modeMgr.GetGameMode()->RefreshMaxLevelAuras(false);
 }
 
 // OFFSET: 0x006C4750
@@ -290,7 +290,7 @@ void ShowHelpMessages() {
 
 // OFFSET: 0x006C5D10
 // FUNCTION: fn_06366
-void ApplyServiceOptionSessionFlag(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionMinEffect(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   g_session.m_serviceOption229 = value;
@@ -357,15 +357,15 @@ void ApplyServiceOptionMileageWindow(TALKTYPE id, bool value, bool notify, MSGST
 
 // OFFSET: 0x006C61B0
 // FUNCTION: fn_06377
-void ApplyServiceOptionWindows189(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionMerchantShops(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
-  g_windowMgr.SetWindows189Visible(value);
+  g_windowMgr.SetMerchantShopTitlesVisible(value);
 }
 
 // OFFSET: 0x006C6200
 // FUNCTION: fn_06378
-void ApplyServiceOptionNotifyWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionMinimapButtons(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.minimapZoomWnd)) {
@@ -385,7 +385,7 @@ void ApplyServiceOptionRouletteWindow(TALKTYPE id, bool value, bool notify, MSGS
 
 // OFFSET: 0x006C6300
 // FUNCTION: fn_06380
-void ApplyServiceOptionHideWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionStateInfo(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   CGameMode* mode = g_modeMgr.GetGameMode();
@@ -397,7 +397,7 @@ void ApplyServiceOptionHideWindow(TALKTYPE id, bool value, bool notify, MSGSTRIN
 
 // OFFSET: 0x006C6380
 // FUNCTION: fn_06381
-void EnableWhisperBlock() {
+void AcceptAllWhispers() {
   g_whisperBlockMgr->Clear();
   WhisperBlockPacket packet;
   packet.id = ID_CZ_SETTING_WHISPER_STATE;
@@ -407,7 +407,7 @@ void EnableWhisperBlock() {
 
 // OFFSET: 0x006C63D0
 // FUNCTION: fn_06382
-void DisableWhisperBlock() {
+void BlockAllWhispers() {
   WhisperBlockPacket packet;
   packet.id = ID_CZ_SETTING_WHISPER_STATE;
   packet.enabled = 0;
@@ -416,7 +416,7 @@ void DisableWhisperBlock() {
 
 // OFFSET: 0x006C6410
 // FUNCTION: fn_06383
-void SendWhisperBlockPacket() {
+void RequestWhisperBlockList() {
   ServiceOptionPacket packet;
   packet.id = ID_CZ_REQ_WHISPER_LIST;
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
@@ -432,7 +432,7 @@ void ApplyServiceOptionAndSnap(TALKTYPE id, bool value, bool notify, MSGSTRINGID
 
 // OFFSET: 0x006C5A80
 // FUNCTION: fn_06363
-void ApplyServiceOptionWeatherFlag(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionLightMap(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   g_weatherEffect.enabled = value ^ 1;
@@ -463,7 +463,7 @@ CGameSettingsMgr* Singleton<CGameSettingsMgr>::s_instance = nullptr;
 
 // OFFSET: 0x006C45F0
 // FUNCTION: fn_06356
-void ApplyServiceOptionJitterScale(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionExpandSight(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (value) {
@@ -475,7 +475,7 @@ void ApplyServiceOptionJitterScale(TALKTYPE id, bool value, bool notify, MSGSTRI
 
 // OFFSET: 0x006C45D0
 // FUNCTION: fn_45463
-void RequestModeAction48() {
+void RequestExitChatRoom() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
     mode->SendMsg(MM_REQ_EXIT_ROOM, 0, 0, 0, 0);
   }
@@ -483,17 +483,17 @@ void RequestModeAction48() {
 
 // OFFSET: 0x006C5A10
 // FUNCTION: fn_06362
-void ApplyItemWndServiceOption(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionItemCompare(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (g_windowMgr.itemWnd) {
-    g_windowMgr.itemWnd->RefreshOptionBox();
+    g_windowMgr.itemWnd->RefreshCompareBox();
   }
 }
 
 // OFFSET: 0x006C5A60
 // FUNCTION: fn_45464
-void RequestModeAction61() {
+void RequestLeaveParty() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
     mode->SendMsg(MM_REQ_LEAVE_GROUP, 0, 0, 0, 0);
   }
@@ -501,7 +501,7 @@ void RequestModeAction61() {
 
 // OFFSET: 0x006C6020
 // FUNCTION: fn_45465
-void NotifyGameModeOptionFirst() {
+void RequestAlchemistRanking() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
     mode->SendMsg(MM_REQ_RANKING, RANKING_POINT_ALCHEMIST, 0, 0, 0);
   }
@@ -509,7 +509,7 @@ void NotifyGameModeOptionFirst() {
 
 // OFFSET: 0x006C62C0
 // FUNCTION: fn_45462
-void RequestPlayerAction31() {
+void RequestSitStand() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (CPlayer* player = mode->scene->player) {
     player->SendMsg(nullptr, AM_REQ_SIT, 0, 0, 0, 0, 0, 0);
@@ -550,44 +550,44 @@ void ShowPlayerLocation() {
 // OFFSET: 0x006C4950
 // FUNCTION: fn_06361
 void CGameSettingsMgr::Init_Func() {
-  this->actions[0x6B] = &ApplyServiceOptionActorRefresh;
-  this->actions[0x6A] = &ApplyServiceOptionWithNotice;
-  this->actions[0x08] = &ApplyServiceOptionXmasWeather;
-  this->actions[0x77] = &ApplyServiceOptionWeatherFlag;
+  this->actions[0x6B] = &ApplyServiceOptionHideAura;
+  this->actions[0x6A] = &ApplyServiceOptionFullAura;
+  this->actions[0x08] = &ApplyServiceOptionEffects;
+  this->actions[0x77] = &ApplyServiceOptionLightMap;
   this->actions[0x3C] = &ApplyServiceOptionMapFog;
-  this->actions[0xF1] = &ApplyServiceOptionJitterScale;
+  this->actions[0xF1] = &ApplyServiceOptionExpandSight;
   this->actions[0x10F] = &ApplyServiceOptionCursorClip;
   this->actions[0x10E] = &ApplyServiceOptionQuickSlotWindow;
-  this->actions[0x108] = &ApplyItemWndServiceOption;
+  this->actions[0x108] = &ApplyServiceOptionItemCompare;
   this->actions[0x128] = &ApplyServiceOptionAskOnDisable;
-  this->actions[0x6C] = &ApplyServiceOptionFlags;
+  this->actions[0x6C] = &ApplyServiceOptionBoldNames;
   this->actions[0x8D] = &ApplyServiceOptionAndSnap;
-  this->actions[0xC9] = &ApplyServiceOptionHideWindow;
+  this->actions[0xC9] = &ApplyServiceOptionStateInfo;
   this->actions[0xDA] = &ApplyServiceOptionCashCallWindow;
   this->actions[0xDB] = &ApplyServiceOptionMileageWindow;
   this->actions[0xDC] = &ApplyServiceOptionRouletteWindow;
-  this->actions[0xDF] = &ApplyServiceOptionNotifyWindow;
-  this->actions[0xE5] = &ApplyServiceOptionSessionFlag;
-  this->actions[0xE7] = &SendConfigServiceOption;
-  this->actions[0xFA] = &ApplyServiceOptionWindows189;
+  this->actions[0xDF] = &ApplyServiceOptionMinimapButtons;
+  this->actions[0xE5] = &ApplyServiceOptionMinEffect;
+  this->actions[0xE7] = &RequestBlockCall;
+  this->actions[0xFA] = &ApplyServiceOptionMerchantShops;
 
-  this->functions[0xEF] = &SendServiceOptionPacket;
+  this->functions[0xEF] = &RequestNoCosplay;
   this->functions[0x97] = &GreetFriends;
   this->functions[0x0E] = &ShowHelpMessages;
-  this->functions[0x16] = &RequestPlayerAction31;
+  this->functions[0x16] = &RequestSitStand;
   this->functions[0x17] = &OpenChatRoomMakeWindow;
-  this->functions[0x18] = &RequestModeAction48;
-  this->functions[0x1B] = &RequestModeAction61;
+  this->functions[0x18] = &RequestExitChatRoom;
+  this->functions[0x1B] = &RequestLeaveParty;
   this->functions[0x09] = &ShowPlayerLocation;
-  this->functions[0x2B] = &NotifyGameModeMenu;
+  this->functions[0x2B] = &RequestRememberWarpPoint;
   this->functions[0x33] = &SaveChatToFile;
-  this->functions[0x6E] = &ToggleSitStand;
+  this->functions[0x6E] = &DoriDori;
   this->functions[0x6F] = []() { RotatePlayerDirection(false); };
   this->functions[0x70] = []() { RotatePlayerDirection(true); };
-  this->functions[0x0F] = &SendWhisperBlockPacket;
-  this->functions[0x11] = &EnableWhisperBlock;
-  this->functions[0x10] = &DisableWhisperBlock;
-  this->functions[0x92] = &NotifyGameModeOption;
-  this->functions[0x93] = NotifyGameModeOptionFirst;
-  this->functions[0x98] = NotifyGameModeOptionAlt;
+  this->functions[0x0F] = &RequestWhisperBlockList;
+  this->functions[0x11] = &AcceptAllWhispers;
+  this->functions[0x10] = &BlockAllWhispers;
+  this->functions[0x92] = &RequestBlacksmithRanking;
+  this->functions[0x93] = RequestAlchemistRanking;
+  this->functions[0x98] = RequestTaekwonRanking;
 }

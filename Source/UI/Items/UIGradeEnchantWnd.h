@@ -98,7 +98,7 @@ public:
   void SetEnchantInfo(
     short index, int successRate, int materialCount, GradeEnchantInfo info, int enchantOption, int enchantOptionCount, const GradeEnchantMaterial* materials
   );
-  void SetResult(int state, int result);
+  void SetState(int state, int result);
 
   /* 00B4 */ UIGradeEnchant_BtnStart* startButton;
   /* 00B8 */ UIGradeEnchant_BtnEnhancedUp* enhancedUpButton;

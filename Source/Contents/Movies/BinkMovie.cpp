@@ -113,7 +113,7 @@ bool BinkMovie::CopyTo(CTexture* texture) {
   texture->Unlock();
   RECT rectangle;
   SetRect(&rectangle, 0, 0, locked.width, locked.height);
-  texture->Update(&rectangle);
+  texture->UpdateMipmaps(&rectangle);
 
   return true;
 }

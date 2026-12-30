@@ -28,12 +28,12 @@ static inline bool ActorEffectVisible(const CRenderObject* actor, bool restricte
     }
   }
 
-  return actor->EffectVisible();
+  return actor->IsVisible();
 }
 
 // OFFSET: 0x00C734B0
 // FUNCTION: fn_20327
-bool CRagEffect::PartyEffectVisible() {
+bool CRagEffect::IsEffectVisible() {
   if (g_serviceOptions.Get(TT_EFFECT_ON_OFF) == 0 && this->forceRender == 0) {
     return false;
   }

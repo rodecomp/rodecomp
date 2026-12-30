@@ -73,7 +73,7 @@ void CEffect::SetSourceBlend(int) {
 
 // OFFSET: 0x005A2160
 // FUNCTION: fn_03088
-void CEffect::EnableTimeLimit() {
+void CEffect::FadeOut() {
 }
 
 // OFFSET: 0x005A2170
@@ -229,7 +229,7 @@ void CEffect::SetScale(float) {
 
 // OFFSET: 0x005A2510
 // FUNCTION: fn_03112
-void CEffect::AdvanceFrame(float) {
+void CEffect::AdvanceByFraction(float) {
 }
 
 // OFFSET: 0x005A2520

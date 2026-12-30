@@ -41,7 +41,7 @@ int InsertIntro(lua_State* state) {
   const std::size_t nameLength = std::strlen(name);
   const std::string_view title = lua_tostring(state, -2);
   const std::string_view text = lua_tostring(state, -1);
-  g_adventureGuideMgr->SetIntroTitle(title);
+  g_adventureGuideMgr->SetIntroImage(title);
   const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertGuideMenu(0, static_cast<int>(id), std::string_view(name, nameLength), text);
 
   if (!result.first) {
@@ -814,7 +814,7 @@ int InsertWeaponSubMenu(lua_State* state) {
   const int minLevel = static_cast<int>(lua_tonumber(state, -3));
   const int maxLevel = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertEntrySubMenu(5, id, minLevel, maxLevel, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertGearSubMenu(5, id, minLevel, maxLevel, text);
 
   if (!result.first) {
     lua_pushboolean(state, 0);
@@ -887,7 +887,7 @@ int InsertWeaponContents(lua_State* state) {
   const bool flag2 = lua_tonumber(state, -2) != 0;
   const std::string text = lua_tostring(state, -1);
   const std::pair<bool, std::string> result =
-    g_adventureGuideMgr->InsertEntryContents(ADVENTURE_GUIDE_ITEM, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
+    g_adventureGuideMgr->InsertGearContents(ADVENTURE_GUIDE_ITEM, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
 
   if (!result.first) {
     lua_pushboolean(state, 0);
@@ -999,7 +999,7 @@ int InsertArmorSubMenu(lua_State* state) {
   const int minLevel = static_cast<int>(lua_tonumber(state, -3));
   const int maxLevel = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertEntrySubMenu(6, id, minLevel, maxLevel, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertGearSubMenu(6, id, minLevel, maxLevel, text);
 
   if (!result.first) {
     lua_pushboolean(state, 0);
@@ -1072,7 +1072,7 @@ int InsertArmorContents(lua_State* state) {
   const bool flag2 = lua_tonumber(state, -2) != 0;
   const std::string text = lua_tostring(state, -1);
   const std::pair<bool, std::string> result =
-    g_adventureGuideMgr->InsertEntryContents(ADVENTURE_GUIDE_EQUIPMENT, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
+    g_adventureGuideMgr->InsertGearContents(ADVENTURE_GUIDE_EQUIPMENT, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
 
   if (!result.first) {
     lua_pushboolean(state, 0);
@@ -1131,7 +1131,7 @@ static std::pair<bool, std::string> FailedResult(const std::string& message) {
 
 // OFFSET: 0x0065F680
 // FUNCTION: fn_05189
-static std::optional<std::map<int, AdventureGuideEntry>*> FindMapped(AdventureGuideEntryTable& map, const int& key) {
+static std::optional<std::map<int, AdventureGuideEntry>*> FindSubMenuRows(AdventureGuideEntryTable& map, const int& key) {
   auto it = map.find(key);
   if (it != map.end()) {
     return &it->second.rows;
@@ -1141,7 +1141,7 @@ static std::optional<std::map<int, AdventureGuideEntry>*> FindMapped(AdventureGu
 
 // OFFSET: 0x0065F6D0
 // FUNCTION: fn_05190
-static std::optional<std::map<int, AdventureGuideContents>*> FindMapped(AdventureGuideContentsTable& map, const int& key) {
+static std::optional<std::map<int, AdventureGuideContents>*> FindSubMenuRows(AdventureGuideContentsTable& map, const int& key) {
   auto it = map.find(key);
   if (it != map.end()) {
     return &it->second.rows;
@@ -1211,7 +1211,7 @@ bool AdventureGuideEpisodeInfo::IsAvailable() const {
 
 // OFFSET: 0x00663890
 // FUNCTION: fn_05237
-void CAdventureGuideMgr::GetEpisodeList(std::list<AdventureGuideEpisode>& out) {
+void CAdventureGuideMgr::GetMonsterList(std::list<AdventureGuideEpisode>& out) {
   out.clear();
 
   const auto end = m_episodes.end();
@@ -1241,13 +1241,13 @@ void CAdventureGuideMgr::GetContentsList(std::list<std::pair<int, AdventureGuide
   std::optional<std::map<int, AdventureGuideContents>*> contents;
   switch (type) {
   case ADVENTURE_GUIDE_EPISODE:
-    contents = FindMapped(episodeContents, id);
+    contents = FindSubMenuRows(episodeContents, id);
     break;
   case ADVENTURE_GUIDE_QUEST:
-    contents = FindMapped(questContents, id);
+    contents = FindSubMenuRows(questContents, id);
     break;
   case ADVENTURE_GUIDE_DUNGEON:
-    contents = FindMapped(dungeonContents, id);
+    contents = FindSubMenuRows(dungeonContents, id);
     break;
   default:
     return;
@@ -1270,16 +1270,16 @@ void CAdventureGuideMgr::GetContentsList(std::list<std::pair<int, AdventureGuide
 
 // OFFSET: 0x006636A0
 // FUNCTION: fn_05236
-void CAdventureGuideMgr::GetEntryList(std::list<std::pair<int, AdventureGuideEntry>>& out, int type, int id) {
+void CAdventureGuideMgr::GetGearList(std::list<std::pair<int, AdventureGuideEntry>>& out, int type, int id) {
   out.clear();
 
   std::optional<std::map<int, AdventureGuideEntry>*> entries;
   switch (type) {
   case ADVENTURE_GUIDE_ITEM:
-    entries = FindMapped(itemEntries, id);
+    entries = FindSubMenuRows(itemEntries, id);
     break;
   case ADVENTURE_GUIDE_EQUIPMENT:
-    entries = FindMapped(equipmentEntries, id);
+    entries = FindSubMenuRows(equipmentEntries, id);
     break;
   default:
     return;
@@ -1398,7 +1398,7 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertEpisodeSubMenu(int id, in
 std::pair<bool, std::string>
 // OFFSET: 0x00665AD0
 // FUNCTION: fn_05246
-CAdventureGuideMgr::InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text) {
+CAdventureGuideMgr::InsertGearContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text) {
   AdventureGuideEntry entry;
   entry.minLevel = minLevel;
   entry.maxLevel = maxLevel;
@@ -1448,7 +1448,7 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertObtainGuide(int type, int
 
 // OFFSET: 0x00666080
 // FUNCTION: fn_05248
-std::pair<bool, std::string> CAdventureGuideMgr::InsertEntrySubMenu(int type, int id, int minLevel, int maxLevel, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertGearSubMenu(int type, int id, int minLevel, int maxLevel, std::string_view text) {
   AdventureGuideDetail detail;
   detail.minLevel = minLevel;
   detail.maxLevel = maxLevel;
@@ -1651,7 +1651,7 @@ bool CAdventureGuideMgr::Load() {
 bool CAdventureGuideMgr::IsAvailable(int type, int id) {
   switch (type) {
   case ADVENTURE_GUIDE_EPISODE: {
-    const std::optional<std::map<int, AdventureGuideContents>*> found = FindMapped(this->episodeContents, id);
+    const std::optional<std::map<int, AdventureGuideContents>*> found = FindSubMenuRows(this->episodeContents, id);
     if (!found) {
       return true;
     }
@@ -1660,7 +1660,7 @@ bool CAdventureGuideMgr::IsAvailable(int type, int id) {
     });
   }
   case ADVENTURE_GUIDE_DUNGEON: {
-    const std::optional<std::map<int, AdventureGuideContents>*> found = FindMapped(this->dungeonContents, id);
+    const std::optional<std::map<int, AdventureGuideContents>*> found = FindSubMenuRows(this->dungeonContents, id);
     if (!found) {
       return true;
     }
@@ -1669,7 +1669,7 @@ bool CAdventureGuideMgr::IsAvailable(int type, int id) {
     });
   }
   case ADVENTURE_GUIDE_QUEST: {
-    const std::optional<std::map<int, AdventureGuideContents>*> found = FindMapped(this->questContents, id);
+    const std::optional<std::map<int, AdventureGuideContents>*> found = FindSubMenuRows(this->questContents, id);
     if (!found) {
       return true;
     }
@@ -1678,14 +1678,14 @@ bool CAdventureGuideMgr::IsAvailable(int type, int id) {
     });
   }
   case ADVENTURE_GUIDE_ITEM: {
-    const std::optional<std::map<int, AdventureGuideEntry>*> found = FindMapped(this->itemEntries, id);
+    const std::optional<std::map<int, AdventureGuideEntry>*> found = FindSubMenuRows(this->itemEntries, id);
     if (!found) {
       return true;
     }
     return std::any_of((*found)->begin(), (*found)->end(), [](const auto& entry) { return entry.second.IsAvailable(entry.first); });
   }
   case ADVENTURE_GUIDE_EQUIPMENT: {
-    const std::optional<std::map<int, AdventureGuideEntry>*> found = FindMapped(this->equipmentEntries, id);
+    const std::optional<std::map<int, AdventureGuideEntry>*> found = FindSubMenuRows(this->equipmentEntries, id);
     if (!found) {
       return true;
     }

@@ -19,7 +19,7 @@ public:
   void InitEvents() override;
   void CreateStorms(int layer);
   void CreateClouds(int layer);
-  void UpdateStorm(CParticle* particle);
+  void UpdateStormVertices(CParticle* particle);
 
   /* 00CC */ EffectPoint lastPoints[2];
   /* 00E4 */ std::vector<CParticle*> storms;

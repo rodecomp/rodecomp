@@ -105,8 +105,8 @@ std::optional<CSkillInfo*> CPlayerSkillBundle::FindIndexed(int id) {
 
 // OFFSET: 0x00770EC0
 // FUNCTION: fn_08269
-bool CPlayerSkillBundle::UpdatePending(const CSkillInfo& value) {
-  for (CSkillInfo& entry : this->pending) {
+bool CPlayerSkillBundle::UpdateAutorunSkill(const CSkillInfo& value) {
+  for (CSkillInfo& entry : this->autorunSkills) {
     if (value.id == entry.id) {
       entry.level = value.level;
       entry.id = value.id;
@@ -118,20 +118,20 @@ bool CPlayerSkillBundle::UpdatePending(const CSkillInfo& value) {
     }
   }
 
-  this->pending.push_back(value);
+  this->autorunSkills.push_back(value);
   return true;
 }
 
 // OFFSET: 0x00771880
 // FUNCTION: fn_08282
-CSkillInfo CPlayerSkillBundle::Pending(std::uint32_t id) {
-  if (this->pending.empty()) {
+CSkillInfo CPlayerSkillBundle::AutorunSkill(std::uint32_t id) {
+  if (this->autorunSkills.empty()) {
     return CSkillInfo(-1);
   }
 
-  const auto entry = std::find_if(this->pending.begin(), this->pending.end(),
+  const auto entry = std::find_if(this->autorunSkills.begin(), this->autorunSkills.end(),
                                   [id](const CSkillInfo& value) { return value.id == id; });
-  if (entry != this->pending.end()) {
+  if (entry != this->autorunSkills.end()) {
     return *entry;
   }
 
@@ -199,20 +199,20 @@ void CPlayerSkillBundle::NumberExtra() {
 
 // OFFSET: 0x00771C00
 // FUNCTION: fn_08288
-void CPlayerSkillBundle::AddGrouped(int group, const CSkillInfo& value) {
-  this->groups[group].push_back(value);
+void CPlayerSkillBundle::AddTreeSkill(int group, const CSkillInfo& value) {
+  this->treePages[group].push_back(value);
 }
 
 // OFFSET: 0x00771D20
 // FUNCTION: fn_08289
-void CPlayerSkillBundle::ClearGroups() {
-  this->groups.clear();
+void CPlayerSkillBundle::ClearTree() {
+  this->treePages.clear();
 }
 
 // OFFSET: 0x00771D50
 // FUNCTION: fn_08290
-CSkillInfo* CPlayerSkillBundle::FindGrouped(std::uint32_t id) {
-  for (auto group = this->groups.begin(); group != this->groups.end(); ++group) {
+CSkillInfo* CPlayerSkillBundle::FindTreeSkill(std::uint32_t id) {
+  for (auto group = this->treePages.begin(); group != this->treePages.end(); ++group) {
     auto& skills = group->second;
     for (auto skill = skills.begin(); skill != skills.end(); ++skill) {
       if (id == skill->id) {
@@ -226,8 +226,8 @@ CSkillInfo* CPlayerSkillBundle::FindGrouped(std::uint32_t id) {
 
 // OFFSET: 0x00771EA0
 // FUNCTION: fn_51667
-int CPlayerSkillBundle::FindGroup(std::uint32_t id) const {
-  for (const auto& group : this->groups) {
+int CPlayerSkillBundle::FindTreePage(std::uint32_t id) const {
+  for (const auto& group : this->treePages) {
     for (const CSkillInfo& skill : group.second) {
       if (id == skill.id) {
         return group.first;
@@ -240,30 +240,31 @@ int CPlayerSkillBundle::FindGroup(std::uint32_t id) const {
 
 // OFFSET: 0x00771DA0
 // FUNCTION: fn_08291
-std::list<CSkillInfo>& CPlayerSkillBundle::Group(int group) {
+std::list<CSkillInfo>& CPlayerSkillBundle::TreePage(int group) {
+  // GLOBAL: gl_25517
   static std::list<CSkillInfo> missing;
-  const auto entry = this->groups.find(group);
-  return entry != this->groups.end() ? entry->second : missing;
+  const auto entry = this->treePages.find(group);
+  return entry != this->treePages.end() ? entry->second : missing;
 }
 
 // OFFSET: 0x00771F30
 // FUNCTION: fn_08292
-int CPlayerSkillBundle::GroupSize(int group) const {
-  const auto entry = this->groups.find(group);
-  return entry != this->groups.end() ? entry->second.size() : 0;
+int CPlayerSkillBundle::TreePageSize(int group) const {
+  const auto entry = this->treePages.find(group);
+  return entry != this->treePages.end() ? entry->second.size() : 0;
 }
 
 // OFFSET: 0x00771F80
 // FUNCTION: fn_08293
-int CPlayerSkillBundle::GroupedLevel(std::uint32_t id) {
-  const CSkillInfo* value = this->FindGrouped(id);
+int CPlayerSkillBundle::TreeSkillLevel(std::uint32_t id) {
+  const CSkillInfo* value = this->FindTreeSkill(id);
   return value ? value->level : 0;
 }
 
 // OFFSET: 0x00771980
 // FUNCTION: fn_08284
 bool CPlayerSkillBundle::HasHigherLevel(std::uint32_t id) {
-  const CSkillInfo* value = this->FindGrouped(id);
+  const CSkillInfo* value = this->FindTreeSkill(id);
   return value ? value->level > value->learnedLevel : false;
 }
 
@@ -274,7 +275,7 @@ void CPlayerSkillBundle::RecordLevelChange(const CSkillInfo& value) {
     return;
   }
 
-  CSkillInfo* previous = this->FindGrouped(value.id);
+  CSkillInfo* previous = this->FindTreeSkill(value.id);
   if (!previous) {
     return;
   }
@@ -354,16 +355,16 @@ std::uint32_t CPlayerSkillBundle::IndexKey(std::uint32_t id) {
 
 // OFFSET: 0x00771FA0
 // FUNCTION: fn_08294
-void CPlayerSkillBundle::SetSkillValue(int id, int value) {
+void CPlayerSkillBundle::SetUseLevel(int id, int value) {
   if (static_cast<unsigned>(id) - 1u <= 0x1F3D) {
-    this->skillValues[id] = value;
+    this->useLevels[id] = value;
   }
 }
 
 // OFFSET: 0x00771B40
 // FUNCTION: fn_08287
-void CPlayerSkillBundle::ForEachGrouped(std::function<bool(const CSkillInfo&)> callback) {
-  for (auto group = this->groups.begin(); group != this->groups.end(); ++group) {
+void CPlayerSkillBundle::ForEachTreeSkill(std::function<bool(const CSkillInfo&)> callback) {
+  for (auto group = this->treePages.begin(); group != this->treePages.end(); ++group) {
     auto& skills = group->second;
     for (auto skill = skills.begin(); skill != skills.end(); ++skill) {
       if (!callback(*skill)) {
@@ -486,7 +487,7 @@ bool CPlayerSkillBundle::HasExtra(std::uint32_t id) {
 // OFFSET: 0x00E16510
 // FUNCTION: fn_23832
 CSkillInfo* CSession::FindGroupedSkill(std::uint32_t id) {
-  return this->m_skillBundle.FindGrouped(id);
+  return this->m_skillBundle.FindTreeSkill(id);
 }
 
 

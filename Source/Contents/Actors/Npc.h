@@ -22,12 +22,12 @@ public:
   void SetSprJob(int value) override;
   void SetSprHead(int value) override;
   void SetSprWeapon(std::int64_t weapon) override;
-  void SetSprAccessory(int value) override;
+  void SetSprAccessoryBottom(int value) override;
   void SetImfFileName() override;
 
-  void UpdateBubblePositions();
+  void UpdateGaugeWindows();
   void CloseGaugeWindows();
-  void UpdateMinimapMarker();
+  void UpdateQuestMarker();
   void LaunchPeriodicEffect();
   void UpdateSummonAlpha();
   bool IsSummon() const;

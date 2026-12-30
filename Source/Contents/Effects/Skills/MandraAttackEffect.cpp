@@ -180,7 +180,7 @@ void CMandraAttackEffect::SendMsg(
   this->placement.position = target;
   this->render.visible = 1;
   this->render.motionStartTime = timeGetTime();
-  this->SetAnimationSpeed(this->GetActRes()->Speed(0));
+  this->SetAnimationSpeed(this->GetActRes()->FrameDelay(0));
   if (job == JT_HYDRA) {
     this->SetAnimationSpeed(2.0f);
   }

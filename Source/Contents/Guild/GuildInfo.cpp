@@ -203,7 +203,7 @@ void GuildInfo::Init() {
 
 // OFFSET: 0x00AE49F0
 // FUNCTION: fn_18040
-bool GuildInfo::HasRelatedGuild(int guildId) {
+bool GuildInfo::IsAlliedGuild(int guildId) {
   for (auto it = this->relatedGuilds.begin(); it != this->relatedGuilds.end(); ++it) {
     if (it->guildId == guildId && it->relation == 0) {
       return true;

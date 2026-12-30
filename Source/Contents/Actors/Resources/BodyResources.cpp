@@ -55,7 +55,7 @@ std::string CUIResourceMgr::GetBodyResourceName(int type, int job, int sex, int 
   std::string sexName("");
   std::string jobName("");
 
-  const bool secondJob = g_session.IsSecondJob(costumeJob);
+  const bool secondJob = g_session.IsSecondBodyCostume(costumeJob);
   const int spriteJob = g_session.GetSpriteJob(job, costumeJob, true);
   {
     const std::string& name = SexNameOf(sex);

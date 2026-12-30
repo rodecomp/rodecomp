@@ -257,7 +257,7 @@ int UIMiniPartyInfoWnd::SendMsg(
           }
           g_windowMgr.SendNotice(
             UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(this->m_owner->GetMember().name.c_str()), reinterpret_cast<std::intptr_t>(group),
-            reinterpret_cast<std::intptr_t>(g_session.ShortcutFilename(this->m_owner->GetMember().characterId).c_str()), 0, 0
+            reinterpret_cast<std::intptr_t>(g_session.GetCharacterCode(this->m_owner->GetMember().characterId).c_str()), 0, 0
           );
         }
       }
@@ -362,21 +362,21 @@ void UIMiniPartyInfoWnd::Paint() {
   } else {
     std::sprintf(path, "%sicon_jobs_%d_die.bmp", directory.c_str(), job);
   }
-  CRes* icon = ResourceMgr::Instance().Load(Resolve(path));
+  CRes* icon = ResourceMgr::Instance().Load(ResolveUiFileName(path));
   int offline = this->m_owner->GetMember().offline;
   const int iconY = leader == 0 ? 8 : 6;
   if (offline == 1) {
-    this->DrawAuxiliary(1, 7, iconY, static_cast<CBitmapRes*>(icon), true, false);
+    this->DrawTintedBitmap(1, 7, iconY, static_cast<CBitmapRes*>(icon), true, false);
   } else {
     this->DrawBitmap(7, iconY, static_cast<CBitmapRes*>(icon), true);
   }
 
   if (this->m_owner->GetMember().leader == 0) {
     std::sprintf(path, "%sico_partyCrown.bmp", directory.c_str());
-    CRes* crown = ResourceMgr::Instance().Load(Resolve(path));
+    CRes* crown = ResourceMgr::Instance().Load(ResolveUiFileName(path));
     offline = this->m_owner->GetMember().offline;
     if (offline == 1) {
-      this->DrawAuxiliary(1, 9, 0, static_cast<CBitmapRes*>(crown), true, false);
+      this->DrawTintedBitmap(1, 9, 0, static_cast<CBitmapRes*>(crown), true, false);
     } else {
       this->DrawBitmap(9, 0, static_cast<CBitmapRes*>(crown), true);
     }

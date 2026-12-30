@@ -17,7 +17,7 @@ public:
   void OnMouseHover(int x, int y) override;
   void OnWheel(int delta) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
-  int RowAt(int x, int y);
+  int OptionAt(int x, int y);
   virtual void UpdateScrollBar();
 
   /* 00B4 */ UIScrollBar* m_scrollBar;

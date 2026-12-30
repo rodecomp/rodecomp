@@ -42,7 +42,7 @@ public:
   /* 1090 */ std::map<int, PathNode*> nodeMap;
   /* 1098 */ CPriorityQueue openList;
 
-  void Clear();
+  void ClearAttrCache();
   std::uint32_t FirstStepTick(std::uint32_t tick, const MovementRouteInterpolation& route, int stepDuration) const;
   void Reset();
   bool CanMove(int startX, int startY, int targetX, int targetY, char flag) const;

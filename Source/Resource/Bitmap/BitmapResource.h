@@ -27,10 +27,10 @@ public:
   bool LoadAlphaBitmap(const char* name);
   void Unload() override;
   virtual bool Decode(const char* name, const void* data, int bytes, bool iconOnly);
-  bool CreateAuxiliary(int mode);
+  bool CreateTintedCopy(int mode);
   void CreateBlank(int width, int height);
   std::uint32_t Pixel(int x, int y) const;
-  void ClearAuxiliary();
+  void ClearTintedCopy();
   bool DecodeBitmap(const void* data, int bytes, bool iconOnly);
   bool DecodeTga(const void* data, int bytes);
   bool DecodePng(const void* data, int bytes, const char* name);

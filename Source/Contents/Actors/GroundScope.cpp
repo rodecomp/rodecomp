@@ -34,7 +34,7 @@ bool CGroundScope::OnProcess() {
 
 // OFFSET: 0x00E4AE10
 // FUNCTION: fn_24267
-int CGroundScope::SkillScopeType(int skillId) {
+int CGroundScope::GetSkillScopeSize(int skillId) {
   switch (skillId) {
     case MG_NAPALMBEAT:
     case AL_PNEUMA:
@@ -112,7 +112,7 @@ int CGroundScope::SkillScopeType(int skillId) {
     case SO_PSYCHIC_WAVE:
       return -2;
     default:
-      return CSkillActionMgr::GetInstance()->GetSkillScopeType(skillId);
+      return CSkillActionMgr::GetInstance()->GetSkillScopeSize(skillId);
   }
 }
 
@@ -211,7 +211,7 @@ void CGroundScope::SendMsg(
       return;
 
     case AM_SET_SKILL:
-      this->m_size = this->SkillScopeType(static_cast<int>(b)) + 2;
+      this->m_size = this->GetSkillScopeSize(static_cast<int>(b)) + 2;
       this->m_angleSpeed = this->m_size != 0 ? 0.5f / static_cast<float>(this->m_size) : 0.0f;
       this->m_skillId = static_cast<int>(b);
       return;

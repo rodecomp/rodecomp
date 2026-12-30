@@ -34,7 +34,7 @@ public:
     std::uint32_t color, const char* checkedImage, const char* uncheckedImage
   );
   UICheckBox* AddCheckBox(int id, int width, int height, const char* text, int x, int y, int checked, const char* tooltip);
-  void DrawBorder(int x, int y, int width, int height);
+  void DrawBox(int x, int y, int width, int height);
   void DrawSkinBox(const char* name, int x, int y, int width, int height, bool tiled);
   void DrawSkinBox(const char* name, int x, int y, int width, int height, std::uint32_t color, bool customColor);
   void WrapTextSegments(int width, int maxLines, const std::vector<FrameTextSegment>& segments, FrameTextLines& lines);

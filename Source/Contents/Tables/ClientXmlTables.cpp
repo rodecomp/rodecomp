@@ -6,7 +6,7 @@
 // FUNCTION: fn_23848
 void CSession::LoadXmlTables() {
   CFile petTalkFile;
-  petTalkFile.Open(g_serverLanguage->ServiceName("PetTalkTable.xml"), 0, true, false);
+  petTalkFile.Open(g_serverLanguage->LocalizedFileName("PetTalkTable.xml"), 0, true, false);
   const char* petTalk = static_cast<const char*>(petTalkFile.GetData());
   this->m_petTalkTable.Parse(petTalk, petTalk + petTalkFile.GetSize());
   petTalkFile.Close();

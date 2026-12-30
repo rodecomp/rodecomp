@@ -28,7 +28,7 @@ void CItem::SetRenderInfo(const float* bounds, float x, float y) {
 
   if (this->render.trackBounds) {
     // GLOBAL: gl_25149
-    static const int minimumSize = static_cast<int>(g_renderer->UiScaleX() * 34.0f);
+    static const int minimumSize = static_cast<int>(g_renderer->ScreenScaleX() * 34.0f);
     ActorPickInfo* info = new ActorPickInfo;
     info->corners[0].x = bounds[0] < bounds[2] ? bounds[0] : bounds[2];
     info->corners[0].y = bounds[1];
@@ -245,7 +245,7 @@ void CItem::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, s
 
 // OFFSET: 0x00DB4E70
 // FUNCTION: fn_22653
-void CPlayer::UpdateMsgEffect(bool show) {
+void CPlayer::UpdateTransformEffect(bool show) {
   if (IsCloaking(this->stateFlags) || IsInvisible(this->stateFlags) || IsHiding(this->stateFlags)) {
     show = false;
   }

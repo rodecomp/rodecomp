@@ -35,7 +35,7 @@ static_assert(sizeof(CharacterRenamePacket) == 30);
 // OFFSET: 0x0092BCA0
 // FUNCTION: fn_12660
 void UIChangeNameWnd::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\login_interface\\change_name.bmp"))), false);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\login_interface\\change_name.bmp"))), false);
 }
 
 // OFFSET: 0x0091EDA0
@@ -47,7 +47,7 @@ void UIChangeNameWnd::OnCreate(int, int) {
     this->m_okButton->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_okButton->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_okButton->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_okButton->SetSize(this->m_okButton->BitmapWidth(), this->m_okButton->BitmapHeight());
+    this->m_okButton->CreateWithSize(this->m_okButton->BitmapWidth(), this->m_okButton->BitmapHeight());
     this->m_okButton->Move(this->geometry.width - 93, this->geometry.height - 24);
     this->m_okButton->SetId(ID_OK);
     this->AddChild(this->m_okButton);
@@ -58,7 +58,7 @@ void UIChangeNameWnd::OnCreate(int, int) {
     this->m_cancelButton->SetBitmap((prefix + "btn_cancel" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_cancelButton->SetBitmap((prefix + "btn_cancel_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_cancelButton->SetBitmap((prefix + "btn_cancel_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_cancelButton->SetSize(this->m_cancelButton->BitmapWidth(), this->m_cancelButton->BitmapHeight());
+    this->m_cancelButton->CreateWithSize(this->m_cancelButton->BitmapWidth(), this->m_cancelButton->BitmapHeight());
     this->m_cancelButton->Move(this->geometry.width - 46, this->geometry.height - 24);
     this->m_cancelButton->SetId(ID_CANCEL);
     this->AddChild(this->m_cancelButton);
@@ -67,7 +67,7 @@ void UIChangeNameWnd::OnCreate(int, int) {
   g_modeMgr.currentMode->SendMsg(LMM_GET_MAKING_CHAR_NAME, 0, 0, 0, 0);
   this->m_edit = new UIBitmapEditCtrl;
   this->m_edit->SetBitmapName("유저인터페이스\\login_interface\\name-edit.bmp");
-  this->m_edit->SetSize(this->m_edit->geometry.width, this->m_edit->geometry.height);
+  this->m_edit->CreateWithSize(this->m_edit->geometry.width, this->m_edit->geometry.height);
   this->m_edit->Move(60, 44);
   this->m_edit->maximum = 24;
   this->m_edit->SetId(ID_OK);
@@ -105,7 +105,7 @@ int UIChangeNameWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::intpt
         break;
       }
 
-      if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(this->m_edit->Text())) {
+      if (g_serviceType == ServiceAmerica && !g_session.IsAsciiText(this->m_edit->Text())) {
         g_windowMgr.Confirm(LookupMessage(MSI_CHARACTERNAME_ERROR), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         this->m_edit->SetText("");
         break;
@@ -113,7 +113,7 @@ int UIChangeNameWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::intpt
 
       if (this->m_edit->Length() >= 4) {
         const int allowed = g_forbiddenWords.Allows(this->m_edit->Text());
-        const int blank = g_session.IsBlankString(this->m_edit->Text());
+        const int blank = g_session.IsEmptyOrHasEdgeSpace(this->m_edit->Text());
         if (allowed && !blank) {
           if (this->m_edit->Length() >= 24) {
             g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
@@ -162,7 +162,7 @@ int UIChangeNameWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::intpt
             std::memcpy(packet.name, this->m_info.name, sizeof(packet.name));
             std::memcpy(g_session.m_renameName, this->m_info.name, sizeof(g_session.m_renameName));
             GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
-            g_windowMgr.Schedule(this);
+            g_windowMgr.RetireWindow(this);
           }
         } else {
           if (!allowed) {
@@ -178,7 +178,7 @@ int UIChangeNameWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::intpt
       break;
     }
     case ID_CANCEL:
-      g_windowMgr.Schedule(this);
+      g_windowMgr.RetireWindow(this);
       break;
     }
     break;

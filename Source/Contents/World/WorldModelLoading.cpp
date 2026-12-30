@@ -57,7 +57,7 @@ namespace {
     actor->commandMode = placement.flag;
     actor->color = static_cast<std::uint32_t>(placement.index);
     actor->Assign(resource);
-    actor->Prepare(&g_worldLightDirection.x, &g_worldDiffuse.x, &g_worldAmbient.x);
+    actor->UpdateFaceColors(&g_worldLightDirection.x, &g_worldDiffuse.x, &g_worldAmbient.x);
 
     return actor;
   }
@@ -236,7 +236,7 @@ void CWorld::InitWorld() {
       actor->color = static_cast<std::uint32_t>(placement->index);
       actor->Assign(*modelRes);
       actor->occlusionEnabled = 0;
-      actor->Prepare(&g_worldLightDirection.x, &g_worldDiffuse.x, &g_worldAmbient.x);
+      actor->UpdateFaceColors(&g_worldLightDirection.x, &g_worldDiffuse.x, &g_worldAmbient.x);
       this->models.push_back(actor);
       ++placementIt;
     }

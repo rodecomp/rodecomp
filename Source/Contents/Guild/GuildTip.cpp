@@ -36,7 +36,7 @@ int CGuildTip::Load() {
     std::fread(fileBuf, fileSize, 1, file);
     std::fclose(file);
   } else {
-    const char* fName = g_serverLanguage->ServiceName("GuildTip.txt");
+    const char* fName = g_serverLanguage->LocalizedFileName("GuildTip.txt");
 
     if (!ResourceExists(fName, 0)) {
       goto fail;

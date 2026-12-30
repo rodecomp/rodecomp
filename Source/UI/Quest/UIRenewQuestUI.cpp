@@ -62,7 +62,7 @@ void RenewQuestUI::CUIQuestItem::Move(int x, int y) {
 // FUNCTION: fn_16619
 void RenewQuestUI::CUIQuestItem::Paint() {
   if (this->pressed) {
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\renew_questui\\bg_questList_press.bmp"))), false);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\renew_questui\\bg_questList_press.bmp"))), false);
   } else {
     CUIListItem::Paint();
   }
@@ -231,7 +231,7 @@ void CUIRenewQuestUI::Initialize() {
 // FUNCTION: fn_51139
 RenewQuestUI::CUIQuestList* CUIRenewQuestUI::AddQuestList() {
   RenewQuestUI::CUIQuestList* list = new RenewQuestUI::CUIQuestList();
-  list->SetSize(343, 394);
+  list->CreateWithSize(343, 394);
   this->AddChild(list);
   this->questLists.push_back(list);
   return list;
@@ -253,12 +253,12 @@ void CUIRenewQuestUI::OnTabButton(CUITabButton* button) {
 
 // OFFSET: 0x00A67FB0
 // FUNCTION: fn_16635
-void CUIRenewQuestUI::OnPanelButton() {
+void CUIRenewQuestUI::OnSubFilterClick() {
 }
 
 // OFFSET: 0x00A661F0
 // FUNCTION: fn_16612
-void UIWindow::RecordWindowFlag(bool value) {
+void UIWindow::OnQuestDisplayToggled(bool value) {
   this->RecordValues(6, 0xd5, value, 0, 0);
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_QUESTDISPLAY)) {
     window->Show(value);
@@ -277,32 +277,32 @@ bool CUIRenewQuestUI::MatchesFilter(const RenewQuestInfo& info) const {
 
 // OFFSET: 0x00A660E0
 // FUNCTION: fn_16605
-void CUIRenewQuestUI::OnCallback6() {
+void CUIRenewQuestUI::OnTitleIconClick() {
 }
 
 // OFFSET: 0x00A660F0
 // FUNCTION: fn_16606
-void CUIRenewQuestUI::OnCallback50() {
+void CUIRenewQuestUI::OnAllFilterClick() {
 }
 
 // OFFSET: 0x00A66110
 // FUNCTION: fn_16607
-void CUIRenewQuestUI::OnCallback43() {
+void CUIRenewQuestUI::OnDailyFilterClick() {
 }
 
 // OFFSET: 0x00A66120
 // FUNCTION: fn_16608
-void CUIRenewQuestUI::OnCallback80() {
+void CUIRenewQuestUI::OnEtcFilterClick() {
 }
 
 // OFFSET: 0x00A66130
 // FUNCTION: fn_16609
-void CUIRenewQuestUI::OnCallback74() {
+void CUIRenewQuestUI::OnEventFilterClick() {
 }
 
 // OFFSET: 0x00A661E0
 // FUNCTION: fn_16611
-void CUIRenewQuestUI::OnCallback56() {
+void CUIRenewQuestUI::OnNormalFilterClick() {
 }
 
 // OFFSET: 0x00A66FF0
@@ -568,13 +568,13 @@ static UIRegistration s_renewQuestUIRegistered(10008, CreateRenewQuestUI);
 // FUNCTION: fn_16434
 void RenewQuestUI::CUIQuestItem::OnCreate(int width, int height) {
   this->icon = new CUIStaticImage();
-  this->icon->SetSize(26, 29);
+  this->icon->CreateWithSize(26, 29);
   this->icon->Move(8, 7);
   this->icon->SetImage(std::string(""));
   this->AddChild(this->icon);
 
   this->titleText = new CUIStaticText();
-  this->titleText->SetSize(260, 12);
+  this->titleText->CreateWithSize(260, 12);
   this->titleText->Move(42, 6);
   this->titleText->SetText("");
   this->titleText->SetFitText(1);
@@ -588,7 +588,7 @@ void RenewQuestUI::CUIQuestItem::OnCreate(int width, int height) {
   this->AddChild(this->titleText);
 
   this->descriptionText = new CUIStaticText();
-  this->descriptionText->SetSize(260, 12);
+  this->descriptionText->CreateWithSize(260, 12);
   this->descriptionText->Move(42, 24);
   this->descriptionText->SetText("");
   this->descriptionText->SetFitText(1);
@@ -604,7 +604,7 @@ void RenewQuestUI::CUIQuestItem::OnCreate(int width, int height) {
   {
     CUICheckBox* const button = new CUICheckBox(CUICheckBox::NoInlineInit);
     this->simpleViewCheckBox = button;
-    button->SetSize(14, 14);
+    button->CreateWithSize(14, 14);
   }
   this->simpleViewCheckBox->Move(312, 3);
   this->simpleViewCheckBox->SetOnCheck([this](bool checked) { this->OnSimpleView(checked); });
@@ -627,7 +627,7 @@ void RenewQuestUI::CUIQuestItem::OnCreate(int width, int height) {
   {
     CUICheckBox* const button = new CUICheckBox(CUICheckBox::NoInlineInit);
     this->activeCheckBox = button;
-    button->SetSize(20, 17);
+    button->CreateWithSize(20, 17);
   }
   this->activeCheckBox->Move(306, 22);
   this->activeCheckBox->SetOnCheck([this](bool checked) { this->OnActiveStateChanged(checked); });
@@ -655,7 +655,7 @@ void RenewQuestUI::CUIQuestList::OnCreate(int width, int height) {
   this->list = listBox;
   listBox->itemWidth = 330;
   listBox->rowHeight = 46;
-  listBox->SetSize(343, 394);
+  listBox->CreateWithSize(343, 394);
   this->list->Move(0, 0);
   this->list->SetOnSelect([this](CUIQuestItem* item, const unsigned long& questId) { this->OnSelectItem(item, questId); });
   this->list->SetBinder([this](CUIQuestItem* item, const unsigned long& questId) { this->BindItem(item, questId); });
@@ -672,7 +672,7 @@ void RenewQuestUI::CUIQuestList::OnCreate(int width, int height) {
     list->itemX = 0;
     list->itemY = 7;
   }
-  this->list->scrollBar->SetSize(7, 394);
+  this->list->scrollBar->CreateWithSize(7, 394);
   this->list->scrollBar->Move(336, 0);
   this->list->scrollBar->step = 138;
   {
@@ -708,7 +708,7 @@ static void SetTabPage(CUITabButton* button, UIWindow* page) {
 // FUNCTION: fn_16436
 void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->titleBar = new CUITitleBar();
-  this->titleBar->SetSize(352, 17);
+  this->titleBar->CreateWithSize(352, 17);
   this->titleBar->Move(29, 0);
   this->titleBar->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x75ADC57D87EFBD8FULL).Text(),
@@ -718,7 +718,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(100, 17);
+  title->CreateWithSize(100, 17);
   title->Move(18, 0);
   title->SetText(OBFUSCATE_KEY("QUEST", 0xD1413DBB01CD8B51ULL).Text());
   title->SetFitText(0);
@@ -732,9 +732,9 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   SetTitleText(this->titleBar, title);
 
   CUIImageButton* systemButton = new CUIImageButton();
-  systemButton->SetSize(11, 11);
+  systemButton->CreateWithSize(11, 11);
   systemButton->Move(3, 3);
-  systemButton->SetOnClick([this]() { this->OnCallback6(); });
+  systemButton->SetOnClick([this]() { this->OnTitleIconClick(); });
   SetButtonDisabled(systemButton, 0);
   systemButton->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x891B232D09451965ULL).Text(),
@@ -745,19 +745,19 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->titleBar->AddChild(systemButton);
 
   this->background = new CUIStaticImage();
-  this->background->SetSize(352, 449);
+  this->background->CreateWithSize(352, 449);
   this->background->Move(29, 17);
   this->background->SetImage(OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\bg_quest.bmp", 0x39A39F87DD5F535BULL).Text());
   this->AddChild(this->background);
 
   this->tab = new CUITab();
-  this->tab->SetSize(30, 403);
+  this->tab->CreateWithSize(30, 403);
   this->tab->Move(0, 17);
   this->tab->SetOnChange([this](CUITabButton* button) { this->OnTabButton(button); });
   this->AddChild(this->tab);
 
   CUITabButton* processButton = new CUITabButton();
-  processButton->SetSize(30, 100);
+  processButton->CreateWithSize(30, 100);
   processButton->Move(0, 0);
   processButton->SetOnClick([this]() { this->OnProcessTabClick(); });
   SetButtonDisabled(processButton, 0);
@@ -779,7 +779,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->tab->AddChild(processButton);
 
   CUITabButton* recommendedButton = new CUITabButton();
-  recommendedButton->SetSize(30, 100);
+  recommendedButton->CreateWithSize(30, 100);
   recommendedButton->Move(0, 101);
   recommendedButton->SetOnClick([this]() { this->OnRecommendedTabClick(); });
   SetButtonDisabled(recommendedButton, 0);
@@ -801,7 +801,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->tab->AddChild(recommendedButton);
 
   CUITabButton* holdButton = new CUITabButton();
-  holdButton->SetSize(30, 100);
+  holdButton->CreateWithSize(30, 100);
   holdButton->Move(0, 202);
   holdButton->SetOnClick([this]() { this->OnHoldTabClick(); });
   SetButtonDisabled(holdButton, 0);
@@ -823,7 +823,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->tab->AddChild(holdButton);
 
   CUITabButton* waitButton = new CUITabButton();
-  waitButton->SetSize(30, 100);
+  waitButton->CreateWithSize(30, 100);
   waitButton->Move(0, 303);
   waitButton->SetOnClick([this]() { this->OnWaitTabClick(); });
   SetButtonDisabled(waitButton, 0);
@@ -845,9 +845,9 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->tab->AddChild(waitButton);
 
   this->checkBox = new CUICheckBox();
-  this->checkBox->SetSize(10, 10);
+  this->checkBox->CreateWithSize(10, 10);
   this->checkBox->Move(38, 448);
-  this->checkBox->SetOnCheck([this](bool checked) { this->RecordWindowFlag(checked); });
+  this->checkBox->SetOnCheck([this](bool checked) { this->OnQuestDisplayToggled(checked); });
   SetButtonDisabled(this->checkBox, 0);
   this->checkBox->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7DE349D717D7F123ULL).Text(),
@@ -859,7 +859,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->AddChild(this->checkBox);
 
   this->filterLabel = new CUIStaticText();
-  this->filterLabel->SetSize(100, 12);
+  this->filterLabel->CreateWithSize(100, 12);
   this->filterLabel->Move(52, 447);
   this->filterLabel->SetText("");
   this->filterLabel->SetFitText(0);
@@ -873,7 +873,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->AddChild(this->filterLabel);
 
   this->closeButton = new CUIImageButton();
-  this->closeButton->SetSize(42, 20);
+  this->closeButton->CreateWithSize(42, 20);
   this->closeButton->Move(327, 442);
   this->closeButton->SetOnClick([this]() { g_windowMgr.CloseWindow(WID_RENEWQUESTUI); });
   SetButtonDisabled(this->closeButton, 0);
@@ -894,21 +894,21 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->questLists[3]->Move(38, 17);
 
   this->searchBackground = new CUIStaticImage();
-  this->searchBackground->SetSize(352, 28);
+  this->searchBackground->CreateWithSize(352, 28);
   this->searchBackground->Move(29, 411);
   this->searchBackground->SetImage(OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\bg_search.bmp", 0xDB27CB557D038759ULL).Text());
   this->AddChild(this->searchBackground);
 
   this->filterPanel = new CUITab();
-  this->filterPanel->SetSize(181, 22);
+  this->filterPanel->CreateWithSize(181, 22);
   this->filterPanel->Move(35, 414);
   this->filterPanel->SetOnChange([this](CUITabButton* button) { this->OnFilterButton(button); });
   this->AddChild(this->filterPanel);
 
   CUITabButton* allButton = new CUITabButton();
-  allButton->SetSize(26, 22);
+  allButton->CreateWithSize(26, 22);
   allButton->Move(0, 0);
-  allButton->SetOnClick([this]() { this->OnCallback50(); });
+  allButton->SetOnClick([this]() { this->OnAllFilterClick(); });
   SetButtonDisabled(allButton, 0);
   allButton->SetId(0);
   allButton->SetText("");
@@ -929,9 +929,9 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->filterPanel->AddChild(allButton);
 
   CUITabButton* normalButton = new CUITabButton();
-  normalButton->SetSize(26, 22);
+  normalButton->CreateWithSize(26, 22);
   normalButton->Move(31, 0);
-  normalButton->SetOnClick([this]() { this->OnCallback56(); });
+  normalButton->SetOnClick([this]() { this->OnNormalFilterClick(); });
   SetButtonDisabled(normalButton, 0);
   normalButton->SetId(2);
   normalButton->SetText("");
@@ -962,9 +962,9 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->filterPanel->AddChild(normalButton);
 
   CUITabButton* subButton = new CUITabButton();
-  subButton->SetSize(26, 22);
+  subButton->CreateWithSize(26, 22);
   subButton->Move(62, 0);
-  subButton->SetOnClick([this]() { this->OnPanelButton(); });
+  subButton->SetOnClick([this]() { this->OnSubFilterClick(); });
   SetButtonDisabled(subButton, 0);
   subButton->SetId(3);
   subButton->SetText("");
@@ -995,9 +995,9 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->filterPanel->AddChild(subButton);
 
   CUITabButton* dailyButton = new CUITabButton();
-  dailyButton->SetSize(26, 22);
+  dailyButton->CreateWithSize(26, 22);
   dailyButton->Move(93, 0);
-  dailyButton->SetOnClick([this]() { this->OnCallback43(); });
+  dailyButton->SetOnClick([this]() { this->OnDailyFilterClick(); });
   SetButtonDisabled(dailyButton, 0);
   dailyButton->SetId(4);
   dailyButton->SetText("");
@@ -1028,9 +1028,9 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->filterPanel->AddChild(dailyButton);
 
   CUITabButton* eventButton = new CUITabButton();
-  eventButton->SetSize(26, 22);
+  eventButton->CreateWithSize(26, 22);
   eventButton->Move(124, 0);
-  eventButton->SetOnClick([this]() { this->OnCallback74(); });
+  eventButton->SetOnClick([this]() { this->OnEventFilterClick(); });
   SetButtonDisabled(eventButton, 0);
   eventButton->SetId(5);
   eventButton->SetText("");
@@ -1061,9 +1061,9 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->filterPanel->AddChild(eventButton);
 
   CUITabButton* etcButton = new CUITabButton();
-  etcButton->SetSize(26, 22);
+  etcButton->CreateWithSize(26, 22);
   etcButton->Move(155, 0);
-  etcButton->SetOnClick([this]() { this->OnCallback80(); });
+  etcButton->SetOnClick([this]() { this->OnEtcFilterClick(); });
   SetButtonDisabled(etcButton, 0);
   etcButton->SetId(1);
   etcButton->SetText("");
@@ -1112,7 +1112,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->AddChild(this->searchEdit);
 
   this->searchButton = new CUIImageButton();
-  this->searchButton->SetSize(23, 18);
+  this->searchButton->CreateWithSize(23, 18);
   this->searchButton->Move(342, 416);
   this->searchButton->SetOnClick([this]() {
     this->searchText = this->searchEdit->edit->Text();
@@ -1188,7 +1188,7 @@ void CUIRenewQuestUI::OnWaitTabClick() {
 
 // OFFSET: 0x00A66230
 // FUNCTION: fn_45521
-void CUIRenewQuestUI::OnSearchSubmit() {
+void CUIRenewQuestUI::OnSearchButtonPending() {
   this->searchText = this->searchEdit->edit->Text();
   this->UpdateQuestLists(RENEW_QUEST_LIST_ALL);
 }
@@ -1201,8 +1201,8 @@ void CUIRenewQuestUI::OnClose() {
 
 // OFFSET: 0x00A66370
 // FUNCTION: fn_45520
-void CUIRenewQuestUI::OnSearchButton() {
-  this->OnSearchSubmit();
+void CUIRenewQuestUI::OnSearchSubmitPending() {
+  this->OnSearchButtonPending();
 }
 
 // INLINED
@@ -1213,7 +1213,7 @@ static void SetTabTooltip(CUITabButton* button, const std::string& text) {
 // OFFSET: 0x00A66DA0
 // FUNCTION: fn_16624
 void CUIRenewQuestUI::OnInit() {
-  g_windowMgr.RecordWindowPacket(WID_RENEWQUESTUI);
+  g_windowMgr.RecordOpenWindow(WID_RENEWQUESTUI);
   g_windowMgr.CloseWindow(WID_NOTIFYQUESTWND);
 
   this->titleBar->SetTitle(LookupMessage(MSI_RENEW_QUEST_TITLE));

@@ -39,7 +39,7 @@ TextureCache::~TextureCache() {
 // OFFSET: 0x00571790
 // FUNCTION: fn_02453
 CTexture* TextureCache::Default() {
-  return GetRenderSystemHolder()->BackBufferTexture();
+  return GetRenderSystemHolder()->DefaultTexture();
 }
 
 // OFFSET: 0x00571660
@@ -78,11 +78,11 @@ CTexture* TextureCache::Create(const char* name, int option, bool fullSize, bool
       texture->Upload(0, 0, 1, 1, &transparent, option, 0);
     }
   } else {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
     if (bitmap) {
       const auto& image = bitmap->image;
       const auto format = image.alpha != 0 ? TextureFormat::A4R4G4B4 : TextureFormat::A1R5G5B5;
-      texture = this->Upload(image.width, image.height, image.pixels, format, option, fullSize, dynamic, renderTarget);
+      texture = this->CreateFromPixels(image.width, image.height, image.pixels, format, option, fullSize, dynamic, renderTarget);
       ResourceMgr::Instance().Remove(bitmap);
       return texture;
     }
@@ -174,7 +174,7 @@ void TextureCache::ReloadTexture(CTexture* texture, int width, int height, const
 // FUNCTION: fn_02456
 void TextureCache::Reload() {
   for (auto entry = this->m_textures.begin(); entry != this->m_textures.end(); ++entry) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(entry->first)));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(entry->first)));
     if (!bitmap) {
       continue;
     }
@@ -200,5 +200,5 @@ void TextureCache::ClearUnused() {
   }
 
   HeapCompact(GetProcessHeap(), 0);
-  GetRenderSystemHolder()->RestoreDisplayMode();
+  GetRenderSystemHolder()->EvictManagedTextures();
 }

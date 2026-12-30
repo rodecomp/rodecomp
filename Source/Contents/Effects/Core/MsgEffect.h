@@ -10,7 +10,7 @@ extern bool g_msgEffectShowSpecial;
 class CMsgEffect : public CAbleToMakeEffect {
 public:
   CMsgEffect();
-  static bool UsesMsgEffect(int type);
+  static bool UsesSummonActorEffect(int type);
   static bool HidesSummon();
 
   ~CMsgEffect() override;

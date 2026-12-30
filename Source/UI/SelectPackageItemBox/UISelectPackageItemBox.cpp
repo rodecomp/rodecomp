@@ -322,7 +322,7 @@ void ListSelectCallback<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::
 
 // OFFSET: 0x00A6FBC0
 // FUNCTION: fn_16779
-void CUISelectPackageItemBox::OnCancel() {
+void CUISelectPackageItemBox::OnTitleIconClick() {
 }
 
 // OFFSET: 0x00A6FBD0
@@ -429,7 +429,7 @@ void CUISelectPackageItemBox::OnSelectTab(SelectPackageItemBox::CUITabInfo*, con
 // FUNCTION: fn_16664
 void SelectPackageItemBox::CUIItemInfo::OnCreate(int width, int height) {
   this->image = new CUIStaticImage();
-  this->image->SetSize(200, 34);
+  this->image->CreateWithSize(200, 34);
   this->image->Move(0, 0);
   // GLOBAL: gl_25124
   this->image->SetImage(std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\selectpackage\\item_list.bmp", 0xD97D5DBDBB2F2709ULL)));
@@ -444,7 +444,7 @@ void SelectPackageItemBox::CUIItemInfo::OnCreate(int width, int height) {
   this->AddChild(this->gameItem);
 
   this->nameText = new CUIStaticText();
-  this->nameText->SetSize(148, 24);
+  this->nameText->CreateWithSize(148, 24);
   this->nameText->Move(45, 5);
   this->nameText->SetText("");
   this->nameText->SetFitText(1);
@@ -463,7 +463,7 @@ void SelectPackageItemBox::CUIItemInfo::OnCreate(int width, int height) {
 // FUNCTION: fn_45491
 void CUISelectPackageItemBox::OnCreate(int width, int height) {
   this->title = new CUITitleBar();
-  this->title->SetSize(387, 17);
+  this->title->CreateWithSize(387, 17);
   this->title->Move(0, 0);
   this->title->SetImages(
     OBFUSCATE_DECRYPT(0xF14F79170939C7F1ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0xF14F79170939C7F1ULL)),
@@ -473,7 +473,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   this->AddChild(this->title);
 
   CUIStaticText* titleText = new CUIStaticText();
-  titleText->SetSize(250, 17);
+  titleText->CreateWithSize(250, 17);
   titleText->Move(18, 0);
   titleText->SetText("");
   titleText->SetFitText(0);
@@ -489,9 +489,9 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   titleBar->AddChild(titleText);
 
   CUIImageButton* systemButton = new CUIImageButton();
-  systemButton->SetSize(11, 11);
+  systemButton->CreateWithSize(11, 11);
   systemButton->Move(3, 3);
-  systemButton->SetOnClick([this]() { this->OnCancel(); });
+  systemButton->SetOnClick([this]() { this->OnTitleIconClick(); });
   systemButton->disabled = 0;
   systemButton->Invalidate();
   systemButton->SetImages(
@@ -503,7 +503,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   this->title->AddChild(systemButton);
 
   CUIImageButton* closeButton = new CUIImageButton();
-  closeButton->SetSize(11, 11);
+  closeButton->CreateWithSize(11, 11);
   closeButton->Move(373, 3);
   closeButton->SetOnClick([this]() { this->OnClose(); });
   closeButton->disabled = 0;
@@ -514,14 +514,14 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x13E33FA1A591AB67ULL),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x17A9E5BF39AD4737ULL)
   );
-  this->title->SetSecondButton(closeButton);
+  this->title->SetCloseButton(closeButton);
 
   CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>* tabList =
     new CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>();
   this->tabList = tabList;
   tabList->itemWidth = 159;
   tabList->rowHeight = 34;
-  tabList->SetSize(172, 238);
+  tabList->CreateWithSize(172, 238);
   this->tabList->Move(1, 17);
   this->tabList->SetOnSelect([this](SelectPackageItemBox::CUITabInfo* tab, const SelectPackageItemBox::CTabInfoData& data) { this->OnSelectTab(tab, data); });
   this->tabList->SetBinder([this](SelectPackageItemBox::CUITabInfo* tab, const SelectPackageItemBox::CTabInfoData& data) { this->BindTab(tab, data); });
@@ -534,7 +534,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   tabList = this->tabList;
   tabList->itemX = 13;
   tabList->itemY = 0;
-  this->tabList->scrollBar->SetSize(13, 238);
+  this->tabList->scrollBar->CreateWithSize(13, 238);
   this->tabList->scrollBar->Move(0, 0);
   this->tabList->scrollBar->step = 34;
   this->tabList->SetScrollBarButtonImages(
@@ -554,7 +554,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   this->itemList = itemList;
   itemList->itemWidth = 200;
   itemList->rowHeight = 34;
-  itemList->SetSize(213, 238);
+  itemList->CreateWithSize(213, 238);
   this->itemList->Move(173, 17);
   this->itemList->SetOnSelect([this](SelectPackageItemBox::CUIItemInfo* item, const ITEM_INFO& data) { this->OnSelectItem(item, data); });
   this->itemList->SetBinder([this](SelectPackageItemBox::CUIItemInfo* item, const ITEM_INFO& data) { this->BindItem(item, data); });
@@ -567,7 +567,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   itemList = this->itemList;
   itemList->itemX = 0;
   itemList->itemY = 0;
-  this->itemList->scrollBar->SetSize(13, 238);
+  this->itemList->scrollBar->CreateWithSize(13, 238);
   this->itemList->scrollBar->Move(200, 0);
   this->itemList->scrollBar->step = 34;
   this->itemList->SetScrollBarButtonImages(
@@ -610,7 +610,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
 // FUNCTION: fn_16665
 void SelectPackageItemBox::CUITabInfo::OnCreate(int width, int height) {
   this->nameText = new CUIStaticText();
-  this->nameText->SetSize(148, 34);
+  this->nameText->CreateWithSize(148, 34);
   this->nameText->Move(11, 0);
   this->nameText->SetText("");
   this->nameText->SetFitText(0);

@@ -78,7 +78,7 @@ CNavi_Link::CNavi_Link(
 // FUNCTION: fn_51821
 CNavi_Link::CNavi_Link(int type, const CNavi_Object* object, CNaviInfo* linkedInfo, std::pair<int, int> linkedCell) : linkedCell(0, 0) {
   this->type = type;
-  this->index = object->GetIndex();
+  this->index = object->GetJobId();
   if (object->GetName()) {
     this->name = object->GetName();
   }
@@ -147,7 +147,7 @@ void CNaviInfo::ClearObjects() {
 
 // OFFSET: 0x00B8EC70
 // FUNCTION: fn_19501
-void CNaviInfo::CollectMobsInRange(int minimum, int maximum, std::vector<NavigationTarget>& out) {
+void CNaviInfo::CollectMobsByLevel(int minimum, int maximum, std::vector<NavigationTarget>& out) {
   NavigationTarget target(NAVIGATION_TARGET_MOB, nullptr);
   const std::vector<CNavi_Object*>::iterator end = this->mobs.end();
   for (std::vector<CNavi_Object*>::iterator it = this->mobs.begin(); it != end; ++it) {
@@ -501,7 +501,7 @@ std::pair<int, int> CNavi_Link::GetCell() const {
 
 // OFFSET: 0x00B8E830
 // FUNCTION: fn_19487
-int CNavi_Link::GetIndex() const {
+int CNavi_Link::GetJobId() const {
   return this->index;
 }
 
@@ -537,7 +537,7 @@ NaviLink CNavi_Link::GetLinkedLink(int index) const {
 // FUNCTION: fn_19497
 CNaviInfo* CNavi_Link::GetInfo() const {
   if (this->type == NAVIGATION_OBJECT_SCROLL) {
-    return g_navigationManager.GetLinkedPlayerInfo();
+    return g_navigationManager.GetPlayerMapInfo();
   }
   return this->info;
 }
@@ -768,7 +768,7 @@ bool CNavi_Object::SetCell(int x, int y) {
 
 // OFFSET: 0x00B90460
 // FUNCTION: fn_52378
-void CNavi_Object::SetIndex(int index) {
+void CNavi_Object::SetJobId(int index) {
   this->index = index;
 }
 
@@ -862,7 +862,7 @@ void CNaviInfo::SortNpcs() {
 
 // OFFSET: 0x00B8DF10
 // FUNCTION: fn_19461
-int CNavi_Object::GetFlag() const {
+int CNavi_Object::GetMobAmount() const {
   return static_cast<std::uint16_t>(this->index >> 16);
 }
 
@@ -904,7 +904,7 @@ std::size_t CNaviInfo::GetNameLength() const {
 
 // OFFSET: 0x00B8E840
 // FUNCTION: fn_19488
-int CNavi_Object::GetIndex() const {
+int CNavi_Object::GetJobId() const {
   if (this->type == NAVIGATION_OBJECT_MOB || this->type == NAVIGATION_OBJECT_BOSS_MOB) {
     return static_cast<std::uint16_t>(this->index);
   }
@@ -957,7 +957,7 @@ void CNaviInfo::SetVisited(bool visited) {
 
 // OFFSET: 0x00B8DF20
 // FUNCTION: fn_19462
-int CNaviInfo::GetCellY() const {
+int CNaviInfo::GetHeight() const {
   return this->cellY;
 }
 
@@ -1158,9 +1158,9 @@ std::vector<CNavi_Object*>* CNaviInfo::Mobs() {
 
 // OFFSET: 0x00B8E460
 // FUNCTION: fn_19472
-CNavi_Object* CNaviInfo::FindMobByIndex(int index) {
+CNavi_Object* CNaviInfo::FindMobByJobId(int index) {
   for (std::vector<CNavi_Object*>::iterator it = this->mobs.begin(); it != this->mobs.end(); ++it) {
-    if (index == (*it)->GetIndex()) {
+    if (index == (*it)->GetJobId()) {
       return *it;
     }
   }
@@ -1204,7 +1204,7 @@ CNavi_Object* CNaviInfo::FindMobByName(const char* name) {
 
 // OFFSET: 0x00B8E8E0
 // FUNCTION: fn_19496
-int CNaviInfo::GetCellX() const {
+int CNaviInfo::GetWidth() const {
   return this->cellX;
 }
 

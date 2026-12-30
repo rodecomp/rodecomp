@@ -45,9 +45,9 @@ public:
   void SetHotkey(int tab, int index, HotkeyInfo info);
   HotkeyEntry GetHotkey(int tab, int index, bool resolve);
   void OnMouseHover(int x, int y) override;
-  void ReloadHotkeys();
+  void ResetHotkeys();
   bool AssignSelectedHotkey(int mode);
-  int ValidateSpecialHotkeyMode(int mode);
+  int ValidateChatModeHotkey(int mode);
   int CheckHotkeyConflict();
   void EndRollingCutterOption(int skillId1, int skillId2);
 

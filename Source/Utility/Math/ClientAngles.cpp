@@ -379,7 +379,7 @@ void matrix::MakeTransform(const float* position, const float* rotaxis, float ro
 
 // OFFSET: 0x00554F70
 // FUNCTION: fn_02031
-void matrix::MakeTransform(const float* rotaxis, float rotangle) {
+void matrix::MakeAxisRotation(const float* rotaxis, float rotangle) {
   const float omega = rotangle / 2.0f;
   const float s = ClientSin(omega);
   const float qx = rotaxis[0] * s;
@@ -755,7 +755,7 @@ void matrix::PrependTranslate(const float* position) {
 
 // OFFSET: 0x00554900
 // FUNCTION: fn_51451
-void vector3d::SetThirdColumn(const matrix& source) {
+void vector3d::SetViewDirection(const matrix& source) {
   this->x = source.v13;
   this->y = source.v23;
   this->z = source.v33;

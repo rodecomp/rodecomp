@@ -11,7 +11,7 @@
 
 // OFFSET: 0x00BF58F0
 // FUNCTION: fn_19997
-__declspec(safebuffers) void CEffectPrim::RenderLaunchEffects(matrix&) {
+__declspec(safebuffers) void CEffectPrim::LaunchSoulLightTrail(matrix&) {
   vector3d vec1;
   vector3d vec2;
   vector3d vec3;
@@ -117,10 +117,10 @@ void CEffectPrim::RenderGroundSprite(matrix& wtm) {
   float screenY;
   float reciprocalDepth;
   g_renderer->ProjectViewport(&position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
-  float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+  float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
 
   if (this->master->type == EF_SOUL_REAPER_COLLECT && this->master && this->master->parent) {
-    this->master->parent->ScaleByFadePulse(distanceScale);
+    this->master->parent->ScaleByShrink(distanceScale);
   }
 
   CSprRes* sprite = this->GetSprite();
@@ -182,7 +182,7 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
         float screenY;
         float reciprocalDepth;
         g_renderer->ProjectViewport(&record.position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
-        const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+        const float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
 
         const ActionFrame& frame = action->Frame(this->render.previousAnimation, this->render.curMotion);
         for (int index = 0; index < frame.cellCount; ++index) {

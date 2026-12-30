@@ -880,7 +880,7 @@ void LuaScript::Register() {
   lua_register(this->m_state, "SetAnimatedEmitterInfo", SetAnimatedEmitterInfo);
   lua_register(this->m_state, "SetEZ2STRInfo", SetEZ2STRInfo);
   lua_register(this->m_state, "SetWindEffectInfo", SetWindEffectInfo);
-  RegisterLuaKafraServiceMaps(this->m_state);
+  RegisterLuaWorldMapFunctions(this->m_state);
   lua_register(this->m_state, "AddEntryQueue", AddEntryQueue);
   lua_register(this->m_state, "add_ingredient", AddIngredient);
   lua_register(this->m_state, "add_ingredient_lapine_upgrade_box", AddIngredientLapineUpgradeBox);
@@ -1231,7 +1231,7 @@ std::string LuaScript::GlobalString(const char* name) {
 
 // OFFSET: 0x00AFD490
 // FUNCTION: fn_18331
-bool LuaScript::HasTable(const char* name) {
+bool LuaScript::PushGlobalTable(const char* name) {
   if (this->m_state) {
     lua_getglobal(this->m_state, name);
     if (lua_type(this->m_state, -1) == LUA_TTABLE) {
@@ -1323,7 +1323,7 @@ std::string LuaScript::TableString(std::string table, int keyType, const void* k
 
 // OFFSET: 0x00AFDBF0
 // FUNCTION: fn_51853
-bool LuaScript::HasTable(int keyType, const void* key) {
+bool LuaScript::PushTableField(int keyType, const void* key) {
   if (this->m_state) {
     if (keyType == LUA_TABLE_KEY_INTEGER) {
       lua_pushnumber(this->m_state, reinterpret_cast<std::intptr_t>(key));

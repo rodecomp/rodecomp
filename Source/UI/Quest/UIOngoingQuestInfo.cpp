@@ -161,7 +161,7 @@ void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItem
 
 // OFFSET: 0x00A55650
 // FUNCTION: fn_16300
-void CUIOngoingQuestInfo::OnFirstAction() {
+void CUIOngoingQuestInfo::OnTitleIconClick() {
 }
 
 // OFFSET: 0x00A55660
@@ -174,7 +174,7 @@ namespace OngoingQuestInfo {
 
 // OFFSET: 0x00A55710
 // FUNCTION: fn_16301
-void CUIRewards::OnPrepareItem(CUIRewardItem*, const CRewardItemData&) {
+void CUIRewards::OnSelectItem(CUIRewardItem*, const CRewardItemData&) {
 }
 
 // OFFSET: 0x00A55860
@@ -321,7 +321,7 @@ void CUIRewards::OnInit() {
   list->layoutFlag = 1;
   list->Invalidate();
   this->npcSprite = new UINpcSprWnd();
-  this->npcSprite->SetSize(75, 145);
+  this->npcSprite->CreateWithSize(75, 145);
   this->npcSprite->Show(WINDOW_HIDDEN);
   this->AddChild(this->npcSprite);
 }
@@ -334,7 +334,7 @@ namespace OngoingQuestInfo {
 // FUNCTION: fn_16227
 void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   this->titleBar = new CUITitleBar();
-  this->titleBar->SetSize(342, 17);
+  this->titleBar->CreateWithSize(342, 17);
   this->titleBar->Move(0, 0);
   this->titleBar->SetImages(
     "유저인터페이스\\basic_interface\\titlebar_left.bmp", "유저인터페이스\\basic_interface\\titlebar_mid.bmp",
@@ -343,7 +343,7 @@ void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(100, 17);
+  title->CreateWithSize(100, 17);
   title->Move(18, 0);
   title->SetText("QUEST");
   title->SetFitText(0);
@@ -359,9 +359,9 @@ void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   titleBar->AddChild(title);
 
   CUIImageButton* menuButton = new CUIImageButton();
-  menuButton->SetSize(11, 11);
+  menuButton->CreateWithSize(11, 11);
   menuButton->Move(3, 3);
-  menuButton->SetOnClick([this]() { this->OnFirstAction(); });
+  menuButton->SetOnClick([this]() { this->OnTitleIconClick(); });
   menuButton->disabled = 0;
   menuButton->Invalidate();
   menuButton->SetImages(
@@ -371,13 +371,13 @@ void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   this->titleBar->AddChild(menuButton);
 
   this->background = new CUIStaticImage();
-  this->background->SetSize(342, 395);
+  this->background->CreateWithSize(342, 395);
   this->background->Move(0, 17);
   this->background->SetImage("유저인터페이스\\Renew_QuestUI\\bg_detail_quest.bmp");
   this->AddChild(this->background);
 
   this->titleText = new CUIStaticText();
-  this->titleText->SetSize(342, 12);
+  this->titleText->CreateWithSize(342, 12);
   this->titleText->Move(0, 39);
   this->titleText->SetText("");
   this->titleText->SetFitText(1);
@@ -391,12 +391,12 @@ void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   this->AddChild(this->titleText);
 
   this->scrollWindow = new OngoingQuestInfo::CUIScrollWindow();
-  this->scrollWindow->SetSize(342, 322);
+  this->scrollWindow->CreateWithSize(342, 322);
   this->scrollWindow->Move(0, 62);
   this->AddChild(this->scrollWindow);
 
   this->dateText = new CUIStaticText();
-  this->dateText->SetSize(270, 12);
+  this->dateText->CreateWithSize(270, 12);
   this->dateText->Move(13, 393);
   this->dateText->SetText("");
   this->dateText->SetFitText(0);
@@ -410,7 +410,7 @@ void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   this->AddChild(this->dateText);
 
   this->closeButton = new CUIImageButton();
-  this->closeButton->SetSize(42, 20);
+  this->closeButton->CreateWithSize(42, 20);
   this->closeButton->Move(288, 388);
   this->closeButton->SetOnClick([this]() { this->OnClose(); });
   CUIImageButton* closeButton = this->closeButton;
@@ -429,13 +429,13 @@ namespace OngoingQuestInfo {
 // FUNCTION: fn_16226
 void CUIContents::OnCreate(int width, int height) {
   this->icon = new CUIStaticImage();
-  this->icon->SetSize(10, 9);
+  this->icon->CreateWithSize(10, 9);
   this->icon->Move(9, 9);
   this->icon->SetImage("유저인터페이스\\Renew_QuestUI\\img_poring.bmp");
   this->AddChild(this->icon);
 
   this->title = new CUIStaticText();
-  this->title->SetSize(50, 12);
+  this->title->CreateWithSize(50, 12);
   this->title->Move(25, 9);
   this->title->SetText("");
   this->title->SetFitText(0);
@@ -449,9 +449,9 @@ void CUIContents::OnCreate(int width, int height) {
   this->AddChild(this->title);
 
   this->textViewer = new CUITextViewer();
-  this->textViewer->SetSize(290, 20);
+  this->textViewer->CreateWithSize(290, 20);
   this->textViewer->Move(32, 30);
-  this->textViewer->SetTextOffset(0, 0);
+  this->textViewer->SetAlign(0, 0);
   this->textViewer->SetFont("Gulim");
   this->textViewer->SetFontHeight(12);
   this->textViewer->SetBold(0);
@@ -477,7 +477,7 @@ void CUIContents::OnCreate(int width, int height) {
 // FUNCTION: fn_16228
 void CUIRewardItem::OnCreate(int width, int height) {
   this->background = new CUIStaticImage();
-  this->background->SetSize(38, 38);
+  this->background->CreateWithSize(38, 38);
   this->background->Move(0, 0);
   this->background->SetImage("유저인터페이스\\Renew_QuestUI\\img_questIocn.bmp");
   this->AddChild(this->background);
@@ -490,7 +490,7 @@ void CUIRewardItem::OnCreate(int width, int height) {
   this->AddChild(this->gameItem);
 
   this->nameText = new CUIStaticText();
-  this->nameText->SetSize(170, 12);
+  this->nameText->CreateWithSize(170, 12);
   this->nameText->Move(46, 5);
   this->nameText->SetText("");
   this->nameText->SetFitText(0);
@@ -504,7 +504,7 @@ void CUIRewardItem::OnCreate(int width, int height) {
   this->AddChild(this->nameText);
 
   this->countText = new CUIStaticText();
-  this->countText->SetSize(170, 12);
+  this->countText->CreateWithSize(170, 12);
   this->countText->Move(46, 20);
   this->countText->SetText("");
   this->countText->SetFitText(0);
@@ -522,34 +522,34 @@ void CUIRewardItem::OnCreate(int width, int height) {
 // FUNCTION: fn_16230
 void CUIScrollWindow::OnCreate(int width, int height) {
   this->firstContents = new CUIContents();
-  this->firstContents->SetSize(335, 59);
+  this->firstContents->CreateWithSize(335, 59);
   this->firstContents->Move(0, 0);
   this->AddChild(this->firstContents);
 
   this->firstLine = new CUIStaticImage();
-  this->firstLine->SetSize(334, 1);
+  this->firstLine->CreateWithSize(334, 1);
   this->firstLine->Move(1, 59);
   this->firstLine->SetImage("유저인터페이스\\Renew_QuestUI\\img_line.bmp");
   this->AddChild(this->firstLine);
 
   this->secondContents = new CUIContents();
-  this->secondContents->SetSize(335, 59);
+  this->secondContents->CreateWithSize(335, 59);
   this->secondContents->Move(0, 60);
   this->AddChild(this->secondContents);
 
   this->secondLine = new CUIStaticImage();
-  this->secondLine->SetSize(334, 1);
+  this->secondLine->CreateWithSize(334, 1);
   this->secondLine->Move(1, 119);
   this->secondLine->SetImage("유저인터페이스\\Renew_QuestUI\\img_line.bmp");
   this->AddChild(this->secondLine);
 
   this->rewards = new CUIRewards();
-  this->rewards->SetSize(335, 122);
+  this->rewards->CreateWithSize(335, 122);
   this->rewards->Move(0, 120);
   this->AddChild(this->rewards);
 
   this->scrollBar = new CUIVScrollBar();
-  this->scrollBar->SetSize(7, 322);
+  this->scrollBar->CreateWithSize(7, 322);
   this->scrollBar->Move(335, 0);
   this->scrollBar->SetOnChange([this](int position) { this->OnScroll(position); });
   this->scrollBar->SetTotal(322);
@@ -573,13 +573,13 @@ namespace OngoingQuestInfo {
 // FUNCTION: fn_16229
 void CUIRewards::OnCreate(int width, int height) {
   this->icon = new CUIStaticImage();
-  this->icon->SetSize(10, 9);
+  this->icon->CreateWithSize(10, 9);
   this->icon->Move(9, 9);
   this->icon->SetImage("유저인터페이스\\Renew_QuestUI\\img_poring.bmp");
   this->AddChild(this->icon);
 
   this->title = new CUIStaticText();
-  this->title->SetSize(50, 12);
+  this->title->CreateWithSize(50, 12);
   this->title->Move(25, 9);
   this->title->SetText("");
   this->title->SetFitText(0);
@@ -593,7 +593,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->AddChild(this->title);
 
   this->firstLabel = new CUIStaticText();
-  this->firstLabel->SetSize(50, 12);
+  this->firstLabel->CreateWithSize(50, 12);
   this->firstLabel->Move(32, 30);
   this->firstLabel->SetText("");
   this->firstLabel->SetFitText(0);
@@ -607,7 +607,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->AddChild(this->firstLabel);
 
   this->firstText = new CUIStaticText();
-  this->firstText->SetSize(150, 12);
+  this->firstText->CreateWithSize(150, 12);
   this->firstText->Move(110, 30);
   this->firstText->SetText("");
   this->firstText->SetFitText(0);
@@ -621,7 +621,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->AddChild(this->firstText);
 
   this->secondLabel = new CUIStaticText();
-  this->secondLabel->SetSize(100, 12);
+  this->secondLabel->CreateWithSize(100, 12);
   this->secondLabel->Move(32, 51);
   this->secondLabel->SetText("");
   this->secondLabel->SetFitText(0);
@@ -635,7 +635,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->AddChild(this->secondLabel);
 
   this->secondText = new CUIStaticText();
-  this->secondText->SetSize(150, 12);
+  this->secondText->CreateWithSize(150, 12);
   this->secondText->Move(110, 51);
   this->secondText->SetText("");
   this->secondText->SetFitText(0);
@@ -649,7 +649,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->AddChild(this->secondText);
 
   this->thirdLabel = new CUIStaticText();
-  this->thirdLabel->SetSize(100, 12);
+  this->thirdLabel->CreateWithSize(100, 12);
   this->thirdLabel->Move(32, 72);
   this->thirdLabel->SetText("");
   this->thirdLabel->SetFitText(0);
@@ -666,9 +666,9 @@ void CUIRewards::OnCreate(int width, int height) {
   this->rewardList = rewardList;
   rewardList->itemWidth = 225;
   rewardList->rowHeight = 41;
-  rewardList->SetSize(225, 41);
+  rewardList->CreateWithSize(225, 41);
   this->rewardList->Move(110, 72);
-  this->rewardList->SetOnSelect([this](CUIRewardItem* item, const CRewardItemData& data) { this->OnPrepareItem(item, data); });
+  this->rewardList->SetOnSelect([this](CUIRewardItem* item, const CRewardItemData& data) { this->OnSelectItem(item, data); });
   this->rewardList->SetBinder([this](CUIRewardItem* item, const CRewardItemData& data) { this->OnBindItem(item, data); });
   this->rewardList->SetImages("", "", "", "");
   {
@@ -676,7 +676,7 @@ void CUIRewards::OnCreate(int width, int height) {
     rewardList->itemX = 0;
     rewardList->itemY = 0;
   }
-  this->rewardList->scrollBar->SetSize(7, 41);
+  this->rewardList->scrollBar->CreateWithSize(7, 41);
   this->rewardList->scrollBar->Move(218, 0);
   this->rewardList->scrollBar->step = 41;
   this->rewardList->SetScrollBarButtonImages(

@@ -330,7 +330,7 @@ void CTextureDX7::Upload(int x, int y, int width, int height, const std::uint32_
 
     this->m_surface->Unlock(nullptr);
   RECT update = {0, 0, static_cast<LONG>(this->m_textureWidth), static_cast<LONG>(this->m_textureHeight)};
-  this->Update(&update);
+  this->UpdateMipmaps(&update);
 }
 
 // OFFSET: 0x00544080
@@ -350,7 +350,7 @@ void CTextureDX7::Fill(const RECT* rectangle, std::uint32_t color) {
 
 // OFFSET: 0x005451B0
 // FUNCTION: fn_01827
-void CTextureDX7::Update(const RECT* rectangle) {
+void CTextureDX7::UpdateMipmaps(const RECT* rectangle) {
   RECT destination = *rectangle;
   IDirectDrawSurface7* level = this->m_surface;
   DDSCAPS2 caps{DDSCAPS_TEXTURE | DDSCAPS_MIPMAP};
@@ -396,7 +396,7 @@ void CTextureDX7::UploadSprite(int x, int y, int width, int height, const Sprite
 
   DecodeSprite(*image, palette, description.lpSurface, description.lPitch);
   this->m_surface->Unlock(nullptr);
-  this->Update(&rectangle);
+  this->UpdateMipmaps(&rectangle);
 }
 
 // OFFSET: 0x00544160
@@ -414,7 +414,7 @@ bool CTextureDX7::CopyTexture(CTexture* source, int sourceX, int sourceY, int so
   }
 
   RECT update{0, 0, static_cast<LONG>(this->m_textureWidth), static_cast<LONG>(this->m_textureHeight)};
-  this->Update(&update);
+  this->UpdateMipmaps(&update);
   return true;
 }
 

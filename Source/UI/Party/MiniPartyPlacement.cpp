@@ -39,7 +39,7 @@ int CMiniPartyWndAreaMgr::FindFreeCell() {
 
   int result = -1;
   for (auto it = this->available.begin(); it != this->available.end(); ++it) {
-    if (cells.end() != std::find(cells.begin(), cells.end(), *it) && g_windowMgr.FindSnapExcludedWindow(*it) == nullptr) {
+    if (cells.end() != std::find(cells.begin(), cells.end(), *it) && g_windowMgr.FindMiniPartyWindowByCell(*it) == nullptr) {
       result = *it;
       break;
     }

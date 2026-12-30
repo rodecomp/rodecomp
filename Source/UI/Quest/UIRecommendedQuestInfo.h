@@ -17,7 +17,7 @@ public:
   CUIRecommendedQuestInfo();
   void OnCreate(int width, int height) override;
   void OnInit() override;
-  void OnFirstAction();
+  void OnTitleIconClick();
   void OnClose();
   virtual void Initialize();
   void SetQuest(unsigned long questId);

@@ -15,20 +15,20 @@ public:
   virtual std::int32_t Backend() = 0;
   virtual HRESULT Initialize(HWND window) = 0;
   virtual HRESULT Close() = 0;
-  virtual bool IsWindowed() = 0;
+  virtual bool IsFullscreen() = 0;
   virtual std::uint32_t Width() = 0;
   virtual std::uint32_t Height() = 0;
   virtual CRenderer* CreateRenderer() = 0;
   virtual void DestroyRenderer(CRenderer* renderer) = 0;
   virtual CSurface* CreateSurface(std::uint32_t width, std::uint32_t height) = 0;
   virtual CTexture* CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool option1, bool option2) = 0;
-  virtual CSurface* CreateSurfaceOrTexture(std::uint32_t width, std::uint32_t height) = 0;
-  virtual CTexture* BackBufferTexture() = 0;
+  virtual CSurface* CreateWallpaperSurface(std::uint32_t width, std::uint32_t height) = 0;
+  virtual CTexture* DefaultTexture() = 0;
   virtual std::shared_ptr<CSurface> BackBufferSurface() = 0;
-  virtual void UpdateOption() = 0;
+  virtual void UpdateMipmapFiltering() = 0;
   virtual void PrepareErrorDialog() = 0;
-  virtual void RestoreDisplayMode() = 0;
-  virtual HRESULT TestDevice() = 0;
+  virtual void EvictManagedTextures() = 0;
+  virtual HRESULT RestoreAfterActivation() = 0;
   virtual HRESULT Present(bool option) = 0;
 };
 

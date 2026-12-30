@@ -62,7 +62,7 @@ void CNProtectGameGuardMgr::ProcessAuth(int first, int second) {
 
 // OFFSET: 0x0076C6E0
 // FUNCTION: fn_08207
-void CNProtectGameGuardMgr::Stop() {
+void CNProtectGameGuardMgr::SendNextAuthToken() {
   NSyncObject lock(&this->m_lock);
   if (this->m_tokens.empty()) {
     return;
@@ -94,7 +94,7 @@ void CNProtectGameGuardMgr::Stop() {
 
 // OFFSET: 0x0076C930
 // FUNCTION: fn_08208
-void CNProtectGameGuardMgr::Tick() {
+void CNProtectGameGuardMgr::CheckGameMon() {
   NSyncObject lock(&this->m_lock);
   if (CheckNPGameMon() != NPGAMEMON_SUCCESS) {
     this->SetError(g_nprotectSource, 0x1E4, "");
@@ -240,7 +240,7 @@ void CNProtectGameGuardMgr::SetError(const char*, int, std::string message) {
 
 // OFFSET: 0x0076E040
 // FUNCTION: fn_08222
-void CNProtectGameGuardMgr::Send(const char* text) {
+void CNProtectGameGuardMgr::SendUserId(const char* text) {
   NSyncObject lock(&this->m_lock);
   SendUserIDToGameMon(text);
 }

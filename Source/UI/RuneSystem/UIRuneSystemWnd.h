@@ -345,11 +345,11 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void SelectTab();
   void PlayRewardEffect(int index);
-  void SetNextTick(std::int64_t delay);
-  bool AcquireNextTick(std::int64_t delay);
+  void SetRequestCooldown(std::int64_t delay);
+  bool TryStartRequestCooldown(std::int64_t delay);
 
   /* 00B4 */ int padding_00B4;
-  /* 00B8 */ std::int64_t m_nextTick;
+  /* 00B8 */ std::int64_t m_requestCooldownEnd;
   /* 00C0 */ UIRuneSystemTab* m_tab;
   /* 00C4 */ UIEquipRuneSetWnd* m_equipRuneSet;
   /* 00C8 */ UIRuneSystem_tagListWnd* m_tagList;

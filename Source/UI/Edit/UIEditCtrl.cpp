@@ -327,7 +327,7 @@ void UIEditCtrl::SetText(const char* value) {
   this->text.assign(value, std::strlen(value));
   this->Trim();
 
-  if (g_windowMgr.GetHoverWindow() == this) {
+  if (g_windowMgr.GetFocusWindow() == this) {
     g_serverLanguage->ResetInput();
     g_serverLanguage->ReplaceInput(this->text.c_str());
   }
@@ -348,13 +348,13 @@ void UIEditCtrl::PaintText() {
 // OFFSET: 0x00858D50
 // FUNCTION: fn_10768
 int UIEditCtrl::Length() const {
-  return static_cast<int>(g_windowMgr.GetHoverWindow() == this ? g_serverLanguage->text.size() : this->text.size());
+  return static_cast<int>(g_windowMgr.GetFocusWindow() == this ? g_serverLanguage->text.size() : this->text.size());
 }
 
 // OFFSET: 0x00858D20
 // FUNCTION: fn_10767
 const char* UIEditCtrl::Text() {
-  if (g_windowMgr.GetHoverWindow() == this) {
+  if (g_windowMgr.GetFocusWindow() == this) {
     this->Synchronize();
   }
 
@@ -451,7 +451,7 @@ void UIEditCtrl::TextColor(int red, int green, int blue, std::uint32_t secondary
 // OFFSET: 0x00856EB0
 // FUNCTION: fn_10756
 void UIEditCtrl3::DrawBlinkingCaret(const std::uint32_t& color) {
-  if (1 == timeGetTime() / 500 % 2 || (g_windowMgr.IsHoverOnChatEdit() && !g_windowMgr.inputSuggestionsEnabled)) {
+  if (1 == timeGetTime() / 500 % 2 || (g_windowMgr.IsFocusOnChatEdit() && !g_windowMgr.inputSuggestionsEnabled)) {
     return;
   }
 
@@ -487,12 +487,12 @@ void UIChatEditCtrl::PushHistory() {
       --this->historyIndex;
       this->history.erase(this->history.begin());
     }
-    if (g_windowMgr.GetHoverWindow() == this) {
+    if (g_windowMgr.GetFocusWindow() == this) {
       this->Synchronize();
     }
     this->history.push_back(std::string(this->text.c_str()));
   } else {
-    if (g_windowMgr.GetHoverWindow() == this) {
+    if (g_windowMgr.GetFocusWindow() == this) {
       this->Synchronize();
     }
     this->history[this->historyIndex] = this->text.c_str();
@@ -515,7 +515,7 @@ void UIWhisperEditCtrl::AddHistory() {
   }
 
   for (std::size_t index = 0; index < this->history.size(); ++index) {
-    if (g_windowMgr.GetHoverWindow() == this) {
+    if (g_windowMgr.GetFocusWindow() == this) {
       this->Synchronize();
     }
     if (this->history[index] == this->text.c_str()) {
@@ -528,14 +528,14 @@ void UIWhisperEditCtrl::AddHistory() {
       --this->historyIndex;
       this->history.erase(this->history.begin());
     }
-    if (g_windowMgr.GetHoverWindow() == this) {
+    if (g_windowMgr.GetFocusWindow() == this) {
       this->Synchronize();
     }
     this->history.push_back(std::string(this->text.c_str()));
   } else {
     bool found = false;
     for (std::size_t index = 0; index < this->history.size(); ++index) {
-      if (g_windowMgr.GetHoverWindow() == this) {
+      if (g_windowMgr.GetFocusWindow() == this) {
         this->Synchronize();
       }
       if (this->history[index] == this->text.c_str()) {
@@ -546,7 +546,7 @@ void UIWhisperEditCtrl::AddHistory() {
     }
 
     if (!found) {
-      if (g_windowMgr.GetHoverWindow() == this) {
+      if (g_windowMgr.GetFocusWindow() == this) {
         this->Synchronize();
       }
       this->history.push_back(std::string(this->text.c_str()));
@@ -671,7 +671,7 @@ void UIBmpTextButton2::DrawLabels() {
 
 // OFFSET: 0x008572F0
 // FUNCTION: fn_10761
-void UITextureButton::VisitChildren() {
+void UITextureButton::DrawOnTop() {
   CTexture* texture = nullptr;
 
   switch (this->geometry.state) {
@@ -694,7 +694,7 @@ void UITextureButton::VisitChildren() {
     texture = g_texMgr.Load(this->disabledTexture.c_str(), 0, false, true, false);
   }
 
-  DrawTextureRegion(
+  DrawWholeTexture(
     static_cast<float>(this->geometry.x), static_cast<float>(this->geometry.y), static_cast<float>(texture->Width()),
     static_cast<float>(texture->Height()), 0xFFFFFFFF, texture
   );
@@ -720,7 +720,7 @@ void KeepWithin(int width, int height, UIWindow* window) {
 // FUNCTION: fn_51447
 int UIEditCtrl3::WrappedTextHeight() {
   std::string display;
-  const char* prefix = g_serverLanguage->Prefix(false);
+  const char* prefix = g_serverLanguage->CharsetPrefix(false);
   display = prefix + this->text;
 
   int width = this->geometry.width - 6;
@@ -972,7 +972,7 @@ std::string UIEditCtrl3::PlaceLineLinks(const char* line, std::string& text, con
     result += chunk;
 
     if (link.substr(0, 6) == "00000T") {
-      const int id = g_navigationLinkParser->ItemLinkMessageId(link);
+      const int id = g_navigationLinkParser->GetLinkedItemId(link);
       if (g_itemTagOwner->maxTipId >= id) {
         std::string name;
         const std::string title = g_itemTagOwner->Title(id, &name, 17);
@@ -982,7 +982,7 @@ std::string UIEditCtrl3::PlaceLineLinks(const char* line, std::string& text, con
         }
 
         if (title.size() != 0) {
-          UIItemTagButton* button = this->CreateItemTagButton(title, name, id, this, 0x7F00E4);
+          UIItemTagButton* button = this->CreateTipTagButton(title, name, id, this, 0x7F00E4);
           if (button) {
             buttons.push_back(button);
             button->line = *lineIndex;
@@ -1231,8 +1231,8 @@ int UIEditCtrl_Currency::SendMsg(UIWindow* sender, int message, std::intptr_t a,
 
 // OFFSET: 0x00859200
 // FUNCTION: fn_10774
-bool IsInputSuggestionAllowed() {
-  return !(g_windowMgr.IsHoverOnChatEdit() && !g_windowMgr.inputSuggestionsEnabled);
+bool ShouldDrawCaret() {
+  return !(g_windowMgr.IsFocusOnChatEdit() && !g_windowMgr.inputSuggestionsEnabled);
 }
 
 // OFFSET: 0x00860080
@@ -1405,7 +1405,7 @@ bool UIEditCtrl3::LinkDisplayName(const std::string& encoded, std::string& outpu
     return prefix.size() == 6 && std::memcmp(prefix.data(), "00000T", 6) == 0;
   };
   if (isTipTag(encoded.substr(0, 6))) {
-    const int id = g_navigationLinkParser->ItemLinkMessageId(encoded);
+    const int id = g_navigationLinkParser->GetLinkedItemId(encoded);
     if (g_itemTagOwner->maxTipId >= id) {
       g_itemTagOwner->Title(id, &output, 17);
       return true;
@@ -1590,7 +1590,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
     if (item.quantity > 0) {
       if (budget >= cost) {
-        g_session.MergePurchaseItemByName(item);
+        g_session.MergePurchaseItemByItemId(item);
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       } else {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
@@ -1699,7 +1699,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
 
     mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
-    g_session.ClearTradeItems();
+    g_session.ClearNpcShopLists();
     return 0;
   }
   case UM_RESIZE:
@@ -1886,11 +1886,11 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     if (item.quantity > 0) {
       std::uint16_t weight;
       if (item.uniqueItem == 1) {
-        weight = g_session.GetShopItemPriceFactor(item) * static_cast<std::uint16_t>(item.quantity);
-        weight += g_session.SumPurchasePriceFactor();
+        weight = g_session.GetShopItemWeight(item) * static_cast<std::uint16_t>(item.quantity);
+        weight += g_session.GetPurchaseItemTotalWeight();
       } else {
-        weight = g_session.GetShopItemPriceFactorByItemId(item) * static_cast<std::uint16_t>(item.quantity);
-        weight += g_session.SumPurchasePriceFactorByItemId();
+        weight = g_session.GetShopItemWeightByItemId(item) * static_cast<std::uint16_t>(item.quantity);
+        weight += g_session.GetPurchaseItemTotalWeightByItemId();
       }
 
       if (!affordable) {
@@ -1905,7 +1905,7 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           g_session.MergePurchaseItem(item);
         } else {
           g_session.RemoveShopItemByItemId(item);
-          g_session.MergePurchaseItemByName(item);
+          g_session.MergePurchaseItemByItemId(item);
         }
 
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -1927,13 +1927,13 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       } else {
         mode->SendMsg(MM_NPC_MARKET_PURCHASE, 0, 0, 0, 0);
       }
-      g_session.ClearTradeItems();
+      g_session.ClearNpcShopLists();
       return 0;
     }
     case ID_CANCEL:
       mode->SendMsg(MM_NPC_MARKET_CLOSE, 0, 0, 0, 0);
       mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
-      g_session.ClearTradeItems();
+      g_session.ClearNpcShopLists();
       return 0;
     }
     break;
@@ -2067,8 +2067,8 @@ int UIParaItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         g_session.RemovePurchaseItem(item);
         g_session.MergeShopItem(item);
       } else {
-        g_session.RemovePurchaseItemByName(item);
-        g_session.MergeShopItemByName(item);
+        g_session.RemovePurchaseItemByItemId(item);
+        g_session.MergeShopItemByItemId(item);
       }
 
       dynamic_cast<UIParaItemPurchaseWnd*>(g_windowMgr.LookupWindow(WID_PARAITEMPURCHASEWND))->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -2254,7 +2254,7 @@ void UINameBalloonText::SetName(const CActorNameCard& info, bool stripHash, unsi
     }
 
     if (path) {
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
       if (bitmap) {
         this->Resize(
           bitmap->image.width + this->nameWidth, LargerHeight(bitmap->image.height, this->m_lines.size() * (g_nameBalloonFontHeight + 2) + 6)
@@ -2268,7 +2268,7 @@ void UINameBalloonText::SetName(const CActorNameCard& info, bool stripHash, unsi
 
 // OFFSET: 0x00866DE0
 // FUNCTION: fn_10941
-void UINameBalloonText::AddNameLine(const char* text) {
+void UINameBalloonText::SetNameLine(const char* text) {
   if (this->m_lines.size() != 0 && this->m_lines.front() == text) {
     return;
   }
@@ -2284,7 +2284,7 @@ void UINameBalloonText::AddNameLine(const char* text) {
 
 // OFFSET: 0x00867740
 // FUNCTION: fn_10942
-void UIVerticalNameBalloonText::AddNameLine(const char* text) {
+void UIVerticalNameBalloonText::SetNameLine(const char* text) {
   if (this->m_lines.size() != 0 && this->m_lines.front() == text) {
     return;
   }

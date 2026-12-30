@@ -597,7 +597,7 @@ void CCurseOfCubeEffect::UpdateParticle(CEZ2STRParticle* emitter) {
 
 // OFFSET: 0x0070EB10
 // FUNCTION: fn_07176
-void CCurseOfCubeEffect::Restart() {
+void CCurseOfCubeEffect::Finish() {
   this->Close();
   this->SpawnShock();
   this->spawnPhase = 3;
@@ -1184,7 +1184,7 @@ bool CFootprintEffect::IsVisible() {
     return false;
   }
 
-  return actor->EffectVisible();
+  return actor->IsVisible();
 }
 
 // OFFSET: 0x00712410
@@ -1359,7 +1359,7 @@ bool CFootprintStrEffect::IsVisible() {
     return false;
   }
 
-  return actor->EffectVisible();
+  return actor->IsVisible();
 }
 
 // OFFSET: 0x007133C0
@@ -3019,7 +3019,7 @@ void CRandomOptEffect::SetParticleTexture(std::string name) {
 
 // OFFSET: 0x00720C80
 // FUNCTION: fn_07368
-void CRandomOptEffect::Init() {
+void CRandomOptEffect::AddRings() {
   int ring = 0;
   for (int baseAngle = 0, alpha = 50; alpha > 20; alpha -= 10, baseAngle += 120) {
     for (int i = 0; i <= 21; ++i) {
@@ -3174,7 +3174,7 @@ void CRandomOptEffect::UpdateRingVertices(CParticle* particle) {
 // OFFSET: 0x00721220
 // FUNCTION: fn_07370
 void CRandomOptEffect::Open() {
-  this->Init();
+  this->AddRings();
 }
 
 // OFFSET: 0x00721230
@@ -3284,7 +3284,7 @@ void CRichsCoinEffect::OpenLights(int) {
         SetTransform(particle, scale);
         particle->alpha = 70;
         particle->InitParticleQuad(particle->vertices);
-        this->coins.push_back(particle);
+        this->lights.push_back(particle);
       }
     }
   }
@@ -3325,7 +3325,7 @@ void CRichsCoinEffect::Render() {
     this->RenderParticle(*it);
   }
 
-  for (auto it = this->coins.begin(); it != this->coins.end(); ++it) {
+  for (auto it = this->lights.begin(); it != this->lights.end(); ++it) {
     this->RenderParticle(*it);
   }
 }
@@ -3784,7 +3784,7 @@ void CServantWeaponNewEffect::OnProcess() {
       }
     }
 
-    this->OrbitEmitter(*it);
+    this->PlaceEmitter(*it);
     ++it;
   }
 
@@ -3795,7 +3795,7 @@ void CServantWeaponNewEffect::OnProcess() {
       continue;
     }
 
-    this->OrbitEmitter(*it);
+    this->PlaceEmitter(*it);
     ++it;
   }
 }
@@ -3832,7 +3832,7 @@ void CServantWeaponEffect::RenderEmitter(CEZ2STRParticle* emitter) {
 
 // OFFSET: 0x00725000
 // FUNCTION: fn_49215
-void CServantWeaponNewEffect::OrbitEmitter(CEZ2STRParticle* emitter) {
+void CServantWeaponNewEffect::PlaceEmitter(CEZ2STRParticle* emitter) {
   const float radians = emitter->angle / 180.0f * 3.141592f;
   const float sine = ClientSin(radians) * 13.0f;
   const float cosine = ClientCos(radians) * 13.0f;
@@ -4273,10 +4273,10 @@ void CRichsCoinEffect::Close() {
     FreeParticle(*it);
   }
   this->particles.clear();
-  for (auto it = this->coins.begin(); it != this->coins.end(); ++it) {
+  for (auto it = this->lights.begin(); it != this->lights.end(); ++it) {
     FreeParticle(*it);
   }
-  this->coins.clear();
+  this->lights.clear();
 }
 
 // OFFSET: 0x00725490
@@ -5494,17 +5494,17 @@ void CRichsCoinEffect::OnProcess() {
     ++particle->elapsedFrames;
   }
 
-  for (auto it = this->coins.begin(); it != this->coins.end(); ++it) {
+  for (auto it = this->lights.begin(); it != this->lights.end(); ++it) {
     CParticle* coin = *it;
     (*it)->position = this->positionVector;
-    this->ProcessCoin(coin);
+    this->ProcessLight(coin);
     ++coin->elapsedFrames;
   }
 }
 
 // OFFSET: 0x00721D80
 // FUNCTION: fn_49213
-void CRichsCoinEffect::ProcessCoin(CParticle* coin) {
+void CRichsCoinEffect::ProcessLight(CParticle* coin) {
   if (coin) {
     const float angle = coin->animationParameter + 0.015f;
     coin->animationParameter = angle;

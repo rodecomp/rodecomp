@@ -94,7 +94,7 @@ void UIPreviewEquipWnd::CreateForPlayer() {
   this->AddCloseButton("", 0);
 
   UIStaticText* shadow = new UIStaticText();
-  shadow->SetSize(
+  shadow->CreateWithSize(
     this->TextWidth(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0),
     this->TextHeight(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0)
   );
@@ -104,7 +104,7 @@ void UIPreviewEquipWnd::CreateForPlayer() {
   this->AddChild(shadow);
 
   UIStaticText* title = new UIStaticText();
-  title->SetSize(
+  title->CreateWithSize(
     this->TextWidth(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0),
     this->TextHeight(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0)
   );
@@ -120,7 +120,7 @@ void UIPreviewEquipWnd::CreateForPlayer() {
   this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_out.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_leftButton->SetSize(this->m_leftButton->BitmapWidth(), this->m_leftButton->BitmapHeight());
+  this->m_leftButton->CreateWithSize(this->m_leftButton->BitmapWidth(), this->m_leftButton->BitmapHeight());
   this->m_leftButton->Move(13, 151);
   this->m_leftButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_LEFT);
   this->AddChild(this->m_leftButton);
@@ -129,7 +129,7 @@ void UIPreviewEquipWnd::CreateForPlayer() {
   this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_out.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_rightButton->SetSize(this->m_rightButton->BitmapWidth(), this->m_rightButton->BitmapHeight());
+  this->m_rightButton->CreateWithSize(this->m_rightButton->BitmapWidth(), this->m_rightButton->BitmapHeight());
   this->m_rightButton->Move(this->geometry.width - this->m_rightButton->BitmapWidth() - 13, 151);
   this->m_rightButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_RIGHT);
   this->AddChild(this->m_rightButton);
@@ -150,7 +150,7 @@ void UIPreviewEquipWnd::OnCreate(int width, int height) {
   this->AddCloseButton("", 0);
 
   UIStaticText* shadow = new UIStaticText();
-  shadow->SetSize(
+  shadow->CreateWithSize(
     this->TextWidth(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0),
     this->TextHeight(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0)
   );
@@ -160,7 +160,7 @@ void UIPreviewEquipWnd::OnCreate(int width, int height) {
   this->AddChild(shadow);
 
   UIStaticText* title = new UIStaticText();
-  title->SetSize(
+  title->CreateWithSize(
     this->TextWidth(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0),
     this->TextHeight(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0)
   );
@@ -179,7 +179,7 @@ void UIPreviewEquipWnd::OnCreate(int width, int height) {
   this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_out.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_leftButton->SetSize(this->m_leftButton->BitmapWidth(), this->m_leftButton->BitmapHeight());
+  this->m_leftButton->CreateWithSize(this->m_leftButton->BitmapWidth(), this->m_leftButton->BitmapHeight());
   this->m_leftButton->Move(13, 151);
   this->m_leftButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_LEFT);
   this->AddChild(this->m_leftButton);
@@ -188,7 +188,7 @@ void UIPreviewEquipWnd::OnCreate(int width, int height) {
   this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_out.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_rightButton->SetSize(this->m_rightButton->BitmapWidth(), this->m_rightButton->BitmapHeight());
+  this->m_rightButton->CreateWithSize(this->m_rightButton->BitmapWidth(), this->m_rightButton->BitmapHeight());
   this->m_rightButton->Move(this->geometry.width - this->m_rightButton->BitmapWidth() - 13, 151);
   this->m_rightButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_RIGHT);
   this->AddChild(this->m_rightButton);

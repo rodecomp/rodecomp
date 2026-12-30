@@ -155,7 +155,7 @@ CTexture* SpriteAtlas::AcquireTexture(unsigned width, unsigned height) {
 
 // OFFSET: 0x0056F830
 // FUNCTION: fn_02406
-SpriteAtlasPage* SpriteAtlas::Allocate(unsigned category, unsigned width, unsigned height) {
+SpriteAtlasPage* SpriteAtlas::AddPage(unsigned category, unsigned width, unsigned height) {
   std::forward_list<SpriteAtlasPage>& pages = this->m_classes[category];
   pages.emplace_front();
   SpriteAtlasPage& page = pages.front();
@@ -245,7 +245,7 @@ CTexture* SpriteAtlas::Insert(const SpriteRleImage* image, const std::uint32_t* 
   if (found) {
     this->m_lookup.erase({selected->image, selected->palette});
   } else {
-    selected = &this->Allocate(category, static_cast<unsigned>(width), static_cast<unsigned>(height))->records[0];
+    selected = &this->AddPage(category, static_cast<unsigned>(width), static_cast<unsigned>(height))->records[0];
   }
 
   SpriteAtlasRecord& record = *selected;

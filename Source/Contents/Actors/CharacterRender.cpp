@@ -396,8 +396,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   this->screenY = 0.0f;
   float rhw = 0.0f;
   g_renderer->ProjectViewport(&this->position.x, view, &this->screenX, &this->screenY, &rhw);
-  float distanceScale = g_renderer->ScaleDistance(rhw);
-  distanceScale = g_session.GetSkillFactor(this->job) * distanceScale;
+  float distanceScale = g_renderer->SpriteScaleFromRhw(rhw);
+  distanceScale = g_session.GetBabyScale(this->job) * distanceScale;
 
   int swapCount = 0;
   bool headSeen = false;
@@ -406,7 +406,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
   std::list<CharacterRenderDrawItem> commands;
   if (this->drawShadow == 1) {
-    if (RenderPrimitive* shadow = this->DrawShadow(view, 1.0f)) {
+    if (RenderPrimitive* shadow = this->BuildShadowPrimitive(view, 1.0f)) {
       CharacterRenderDrawItem item;
       item.flags = RSF_ALPHA | RSF_DEPTH_SORTED;
       item.command = shadow;
@@ -469,7 +469,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
   bool hidesHead = false;
   for (int slot = 2; slot <= 3; ++slot) {
-    if (g_session.IsSpecialMonsterJob(this->layerViews[slot]) == true) {
+    if (g_session.IsHeadReplacingHeadgear(this->layerViews[slot]) == true) {
       hidesHead = true;
       break;
     }
@@ -477,7 +477,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
   for (int index = 8, spriteLayer = layer; index >= 0; --index) {
     const int actionDir = this->actionIndex - this->actionIndex % 8;
-    int type = GetSpriteLayerOrder(imf, index, actionDir, this->actionIndex, this->frameIndex);
+    int type = GetSpriteLayerByOrder(imf, index, actionDir, this->actionIndex, this->frameIndex);
     const int order = type;
     if (!headSeen) {
       headSeen = order == SPRITE_LAYER_HEAD;
@@ -503,10 +503,10 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
 
     int cellIndex;
-    if (g_session.IsSpecialMonsterJob(this->layerViews[type])) {
-      cellIndex = GetSlotLayer(SPRITE_LAYER_HEAD);
+    if (g_session.IsHeadReplacingHeadgear(this->layerViews[type])) {
+      cellIndex = GetLayerCellIndex(SPRITE_LAYER_HEAD);
     } else {
-      cellIndex = GetSlotLayer(type);
+      cellIndex = GetLayerCellIndex(type);
     }
     const int frameIndex = this->frameIndex;
     if (frameIndex >= actions[type]->FrameCount(this->actionIndex)) {

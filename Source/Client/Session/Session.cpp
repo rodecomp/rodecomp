@@ -130,7 +130,7 @@ void CSession::SetPartyJobLevel(std::uint32_t accountId, std::uint16_t job, std:
 
 // OFFSET: 0x00DD8070
 // FUNCTION: fn_23303
-void CSession::SetPartyLeader(std::uint32_t accountId, int leader) {
+void CSession::SetPartyRole(std::uint32_t accountId, int leader) {
   for (MessengerMember& member : this->m_partyMembers) {
     if (member.accountId == accountId) {
       member.leader = leader;
@@ -141,9 +141,9 @@ void CSession::SetPartyLeader(std::uint32_t accountId, int leader) {
 
 // OFFSET: 0x00DD8380
 // FUNCTION: fn_23305
-void CSession::ClearAllInventoryCategories() {
+void CSession::ClearCashShopLists() {
   for (int index = 0; index < 11; ++index) {
-    this->inventoryCategories[index].erase(this->inventoryCategories[index].begin(), this->inventoryCategories[index].end());
+    this->cashShopItems[index].erase(this->cashShopItems[index].begin(), this->cashShopItems[index].end());
   }
 }
 
@@ -174,15 +174,15 @@ void CSession::KeepEquipment() {
 
 // OFFSET: 0x00DD8540
 // FUNCTION: fn_23307
-void CSession::ClearTradeItems() {
+void CSession::ClearNpcShopLists() {
   this->m_purchaseItems.erase(this->m_purchaseItems.begin(), this->m_purchaseItems.end());
-  this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
+  this->m_itemsToSell.erase(this->m_itemsToSell.begin(), this->m_itemsToSell.end());
   this->m_shopItems.erase(this->m_shopItems.begin(), this->m_shopItems.end());
 }
 
 // OFFSET: 0x00DD85A0
 // FUNCTION: fn_23308
-void ClearMemberFlags(std::uint32_t* flags) {
+void ClearSpecialHidingFlag(std::uint32_t* flags) {
   *flags &= ~0x40u;
 }
 
@@ -259,16 +259,16 @@ bool IsSameItem(const ITEM_INFO& value, const ITEM_INFO& item) {
 
 // OFFSET: 0x00DD8EA0
 // FUNCTION: fn_23332
-std::pair<bool, ITEM_INFO> CSession::FindMerchantMyShopItem(const ITEM_INFO& item, unsigned char) {
-  auto found = this->m_merchantMyShopItems.begin();
-  for (; found != this->m_merchantMyShopItems.end(); ++found) {
+std::pair<bool, ITEM_INFO> CSession::FindMerchantMirrorItem(const ITEM_INFO& item, unsigned char) {
+  auto found = this->m_merchantMirrorItems.begin();
+  for (; found != this->m_merchantMirrorItems.end(); ++found) {
     const ITEM_INFO& value = *found;
     if (IsSameItem(value, item)) {
       break;
     }
   }
 
-  return found != this->m_merchantMyShopItems.end() ? std::make_pair(true, *found) : std::make_pair(false, ITEM_INFO());
+  return found != this->m_merchantMirrorItems.end() ? std::make_pair(true, *found) : std::make_pair(false, ITEM_INFO());
 }
 
 // OFFSET: 0x00DDAB30
@@ -351,11 +351,11 @@ int CSession::UseLevel(int id) const {
   const auto key = static_cast<std::uint32_t>(id);
 
   if (key >= 1 && key <= 0x1F3E) {
-    return this->m_skillBundle.skillValues[key];
+    return this->m_skillBundle.useLevels[key];
   }
 
   if (id > 10000) {
-    return this->extendedSkillLevels[key - 10000u];
+    return this->guildSkillUseLevels[key - 10000u];
   }
 
   if (this->IsHomunculusSkill(key)) {
@@ -367,7 +367,7 @@ int CSession::UseLevel(int id) const {
 
 // OFFSET: 0x00DFA380
 // FUNCTION: fn_52040
-BOOL CSession::IsDefaultService() const {
+BOOL CSession::IsKoreaService() const {
   return g_serviceType == 0;
 }
 
@@ -603,12 +603,12 @@ int CSession::GetCurrentSex() {
 // OFFSET: 0x00DF9B90
 // FUNCTION: fn_23562
 int CSession::IsExchangeItemListFull() {
-  return this->GetFilledExchangeItemList() == 10;
+  return this->GetFilledExchangeItemCount() == 10;
 }
 
 // OFFSET: 0x00DFFCF0
 // FUNCTION: fn_23633
-void CSession::ClearItemSelection() {
+void CSession::ClearNewItemMarks() {
   for (auto it = this->m_inventoryItems.begin(); it != this->m_inventoryItems.end(); ++it) {
     if (it->selected == 1) {
       it->selected = 0;
@@ -619,16 +619,16 @@ void CSession::ClearItemSelection() {
 // OFFSET: 0x00E2F9F0
 // FUNCTION: fn_24162
 int CSession::GetMaxBaseLevel(int job) const {
-  if (g_session.IsTreeGroupThree(job) == true) {
+  if (g_session.IsFourthJob(job) == true) {
     return g_session.m_maxBaseLevel4th;
   }
-  if (g_session.IsTreeGroupTwo(job)) {
+  if (g_session.IsThirdJob(job)) {
     return g_session.m_maxLevel;
   }
   if (g_session.IsSuperNovice2Job(job)) {
     return g_session.m_maxBaseLevelExtend2;
   }
-  if (g_session.IsExpandedJob(job)) {
+  if (g_session.IsUpperExpandedJob(job)) {
     return g_session.m_maxBaseLevelUpperJob;
   }
   return g_session.IsDoramJob(job) == true ? g_session.m_maxBaseLevelDoram
@@ -648,13 +648,13 @@ int CSession::GetMaxJobLevel(int job) const {
   if (job == JT_NOVICE || job == JT_NOVICE_B || job == JT_NOVICE_H) {
     return g_session.m_maxJobLevelNovice;
   }
-  if (g_session.IsTreeGroupThree(job) == true) {
+  if (g_session.IsFourthJob(job) == true) {
     return g_session.m_maxJobLevel4th;
   }
-  if (g_session.IsTreeGroupTwo(job)) {
+  if (g_session.IsThirdJob(job)) {
     return g_session.m_maxJobLevel3rd;
   }
-  if (!g_session.IsExpandedJob(job)) {
+  if (!g_session.IsUpperExpandedJob(job)) {
     if (g_session.IsDoramJob(job) == true) {
       return g_session.m_maxJobLevelDoram;
     }
@@ -729,7 +729,7 @@ bool CSession::IsPlayerPerformerJob(int) const {
 
 // OFFSET: 0x00E3D240
 // FUNCTION: fn_24183
-bool CSession::IsSpecialMonsterJob(int job) const {
+bool CSession::IsHeadReplacingHeadgear(int job) const {
   switch (job) {
   case JT_IMPERIAL_GUARD_CHICKEN_SPRITE:
   case JT_WISH_MAIDEN:
@@ -747,7 +747,7 @@ bool CSession::IsSpecialMonsterJob(int job) const {
 
 // OFFSET: 0x00E3D290
 // FUNCTION: fn_24184
-unsigned char CSession::IsAllyActor(std::uint32_t aid, int job) {
+unsigned char CSession::IsNpcActor(std::uint32_t aid, int job) {
   CGameActor* actor = this->FindGameActor(aid);
   if (actor) {
     switch (actor->objectType) {
@@ -763,7 +763,7 @@ unsigned char CSession::IsAllyActor(std::uint32_t aid, int job) {
 
 // OFFSET: 0x00E3D320
 // FUNCTION: fn_24187
-bool CSession::IsRestrictedCharacterSlot(int value) const {
+bool CSession::IsBoughtCharacterSlot(int value) const {
   if (value == -1) {
     return false;
   }
@@ -790,7 +790,7 @@ bool CSession::ResetCharacterSlotState() {
 
 // OFFSET: 0x00DFF1F0
 // FUNCTION: fn_23614
-char* CSession::ConvertTooltipText(const char* source, char* output) const {
+char* CSession::UnderscoreToSpace(const char* source, char* output) const {
   if (output != source) {
     std::strcpy(output, source);
   }
@@ -806,8 +806,8 @@ char* CSession::ConvertTooltipText(const char* source, char* output) const {
 
 // OFFSET: 0x00DDE890
 // FUNCTION: fn_23402
-ITEM_INFO CSession::FindMerchantPurchaseSavedItem(std::uint32_t id) const {
-  for (auto item = this->m_merchantPurchaseSavedItems.begin(); item != this->m_merchantPurchaseSavedItems.end(); ++item) {
+ITEM_INFO CSession::FindShopMakeItem(std::uint32_t id) const {
+  for (auto item = this->m_shopMakeItems.begin(); item != this->m_shopMakeItems.end(); ++item) {
     if (item->itemIndex == id) {
       return *item;
     }
@@ -818,14 +818,14 @@ ITEM_INFO CSession::FindMerchantPurchaseSavedItem(std::uint32_t id) const {
 
 // OFFSET: 0x00DDE920
 // FUNCTION: fn_23403
-ITEM_INFO CSession::GetMerchantPurchaseSavedItemInfoBySequence(int index) const {
-  if (this->m_merchantPurchaseSavedItems.empty()) {
+ITEM_INFO CSession::GetShopMakeItemInfoBySequence(int index) const {
+  if (this->m_shopMakeItems.empty()) {
     return ITEM_INFO(0);
   }
 
-  std::list<ITEM_INFO>::const_iterator it = this->m_merchantPurchaseSavedItems.begin();
+  std::list<ITEM_INFO>::const_iterator it = this->m_shopMakeItems.begin();
   int position = 0;
-  while (it != this->m_merchantPurchaseSavedItems.end()) {
+  while (it != this->m_shopMakeItems.end()) {
     if (position == index) {
       return *it;
     }
@@ -838,8 +838,8 @@ ITEM_INFO CSession::GetMerchantPurchaseSavedItemInfoBySequence(int index) const 
 
 // OFFSET: 0x00DDE9C0
 // FUNCTION: fn_23404
-int CSession::GetMerchantPurchaseSavedItemNum(std::uint32_t id) const {
-  for (const ITEM_INFO& item : this->m_merchantPurchaseSavedItems) {
+int CSession::GetShopMakeItemNum(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_shopMakeItems) {
     if (item.itemIndex == id) {
       return item.quantity;
     }
@@ -851,7 +851,7 @@ int CSession::GetMerchantPurchaseSavedItemNum(std::uint32_t id) const {
 // OFFSET: 0x00DDE9F0
 // FUNCTION: fn_23405
 ITEM_INFO CSession::FindMerchantShopItem(std::uint32_t id) const {
-  for (auto item = this->m_merchantShopItems.begin(); item != this->m_merchantShopItems.end(); ++item) {
+  for (auto item = this->m_cartItems.begin(); item != this->m_cartItems.end(); ++item) {
     if (item->itemIndex == id) {
       return *item;
     }
@@ -863,13 +863,13 @@ ITEM_INFO CSession::FindMerchantShopItem(std::uint32_t id) const {
 // OFFSET: 0x00DDEA80
 // FUNCTION: fn_23406
 ITEM_INFO CSession::GetMerchantShopItemInfoBySequence(int index) const {
-  if (this->m_merchantShopItems.empty()) {
+  if (this->m_cartItems.empty()) {
     return ITEM_INFO(0);
   }
 
-  std::list<ITEM_INFO>::const_iterator it = this->m_merchantShopItems.begin();
+  std::list<ITEM_INFO>::const_iterator it = this->m_cartItems.begin();
   int position = 0;
-  while (it != this->m_merchantShopItems.end()) {
+  while (it != this->m_cartItems.end()) {
     if (position == index) {
       return *it;
     }
@@ -883,7 +883,7 @@ ITEM_INFO CSession::GetMerchantShopItemInfoBySequence(int index) const {
 // OFFSET: 0x00DDEB20
 // FUNCTION: fn_23407
 int CSession::GetMerchantShopItemNum(std::uint32_t id) const {
-  for (const ITEM_INFO& item : this->m_merchantShopItems) {
+  for (const ITEM_INFO& item : this->m_cartItems) {
     if (item.itemIndex == id) {
       return item.quantity;
     }
@@ -894,8 +894,8 @@ int CSession::GetMerchantShopItemNum(std::uint32_t id) const {
 
 // OFFSET: 0x00DDEB50
 // FUNCTION: fn_23408
-ITEM_INFO CSession::FindMerchantMyShopItem(std::uint32_t id) const {
-  for (auto item = this->m_merchantMyShopItems.begin(); item != this->m_merchantMyShopItems.end(); ++item) {
+ITEM_INFO CSession::FindMerchantMirrorItem(std::uint32_t id) const {
+  for (auto item = this->m_merchantMirrorItems.begin(); item != this->m_merchantMirrorItems.end(); ++item) {
     if (item->itemIndex == id) {
       return *item;
     }
@@ -907,159 +907,6 @@ ITEM_INFO CSession::FindMerchantMyShopItem(std::uint32_t id) const {
 // OFFSET: 0x00DDEBE0
 // FUNCTION: fn_23409
 ITEM_INFO CSession::GetMerchantMyShopItemInfoBySequence(int index) const {
-  if (this->m_merchantMyShopItems.empty()) {
-    return ITEM_INFO(0);
-  }
-
-  std::list<ITEM_INFO>::const_iterator it = this->m_merchantMyShopItems.begin();
-  int position = 0;
-  while (it != this->m_merchantMyShopItems.end()) {
-    if (position == index) {
-      return *it;
-    }
-    ++position;
-    ++it;
-  }
-
-  return ITEM_INFO(0);
-}
-
-// OFFSET: 0x00DDEC80
-// FUNCTION: fn_23410
-int CSession::GetMerchantMyShopItemNum(std::uint32_t id) const {
-  for (const ITEM_INFO& item : this->m_merchantMyShopItems) {
-    if (item.itemIndex == id) {
-      return item.quantity;
-    }
-  }
-
-  return 0;
-}
-
-// OFFSET: 0x00DDECB0
-// FUNCTION: fn_23411
-ITEM_INFO CSession::FindMerchantPurchaseItem(std::uint32_t id) const {
-  for (auto itemIt = this->m_merchantPurchaseItems.begin(); itemIt != this->m_merchantPurchaseItems.end(); ++itemIt) {
-    const ITEM_INFO& item = *itemIt;
-    if (item.itemIndex == id) {
-      return item;
-    }
-  }
-
-  return ITEM_INFO();
-}
-
-// OFFSET: 0x00DDED40
-// FUNCTION: fn_23412
-ITEM_INFO CSession::GetMerchantPurchaseItemInfoByItemId(int itemId) const {
-  for (std::list<ITEM_INFO>::const_iterator it = this->m_merchantPurchaseItems.begin(); it != this->m_merchantPurchaseItems.end(); ++it) {
-    const ITEM_INFO& item = *it;
-    if (std::atoi(item.itemId.c_str()) == itemId) {
-      return item;
-    }
-  }
-
-  return ITEM_INFO();
-}
-
-// OFFSET: 0x00DDEDE0
-// FUNCTION: fn_23413
-ITEM_INFO CSession::GetMerchantPurchaseItemInfoBySequence(int index) const {
-  if (this->m_merchantPurchaseItems.empty()) {
-    return ITEM_INFO(0);
-  }
-
-  std::list<ITEM_INFO>::const_iterator it = this->m_merchantPurchaseItems.begin();
-  int position = 0;
-  while (it != this->m_merchantPurchaseItems.end()) {
-    if (position == index) {
-      return *it;
-    }
-    ++position;
-    ++it;
-  }
-
-  return ITEM_INFO(0);
-}
-
-// OFFSET: 0x00DDEE80
-// FUNCTION: fn_48654
-int CSession::GetMerchantPurchaseItemNum(std::uint32_t id) const {
-  for (const ITEM_INFO& item : this->m_merchantPurchaseItems) {
-    if (item.itemIndex == id) {
-      return item.quantity;
-    }
-  }
-
-  return 0;
-}
-
-// OFFSET: 0x00DDEEB0
-// FUNCTION: fn_23414
-ITEM_INFO CSession::FindMerchantHopeToSellItem(std::uint32_t id) const {
-  for (auto item = this->m_merchantHopeToSellItems.begin(); item != this->m_merchantHopeToSellItems.end(); ++item) {
-    if (item->itemIndex == id) {
-      return *item;
-    }
-  }
-
-  return ITEM_INFO(0);
-}
-
-// OFFSET: 0x00DDF000
-// FUNCTION: fn_23416
-ITEM_INFO CSession::GetMerchantHopeToSellItemInfoBySequence(int index) const {
-  std::list<ITEM_INFO>::const_iterator it = this->m_merchantHopeToSellItems.begin();
-  int position = 0;
-  while (it != this->m_merchantHopeToSellItems.end()) {
-    if (position == index) {
-      return *it;
-    }
-    ++position;
-    ++it;
-  }
-
-  return ITEM_INFO(0);
-}
-
-// OFFSET: 0x00DDF0F0
-// FUNCTION: fn_23418
-int CSession::GetMerchantHopeToSellItemNum(std::uint32_t id) const {
-  for (const ITEM_INFO& item : this->m_merchantHopeToSellItems) {
-    if (item.itemIndex == id) {
-      return item.quantity;
-    }
-  }
-
-  return 0;
-}
-
-// OFFSET: 0x00DDF120
-// FUNCTION: fn_23419
-ITEM_INFO CSession::FindFilteredInventoryItem(std::uint32_t id) const {
-  for (auto item = this->m_filteredInventoryItems.begin(); item != this->m_filteredInventoryItems.end(); ++item) {
-    if (item->itemIndex == id) {
-      return *item;
-    }
-  }
-
-  return ITEM_INFO(0);
-}
-
-// OFFSET: 0x00DDF1B0
-// FUNCTION: fn_23420
-long long CSession::GetMerchantHopeToSellItemTotalPrice() const {
-  long long total = 0;
-  for (auto it = this->m_merchantHopeToSellItems.begin(); it != this->m_merchantHopeToSellItems.end(); ++it) {
-    total += static_cast<long long>(it->realPrice) * it->quantity;
-  }
-
-  return total;
-}
-
-// OFFSET: 0x00DDF200
-// FUNCTION: fn_23421
-ITEM_INFO CSession::GetMerchantMirrorItemInfoBySequence(int index) const {
   if (this->m_merchantMirrorItems.empty()) {
     return ITEM_INFO(0);
   }
@@ -1077,10 +924,163 @@ ITEM_INFO CSession::GetMerchantMirrorItemInfoBySequence(int index) const {
   return ITEM_INFO(0);
 }
 
+// OFFSET: 0x00DDEC80
+// FUNCTION: fn_23410
+int CSession::GetMerchantMyShopItemNum(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_merchantMirrorItems) {
+    if (item.itemIndex == id) {
+      return item.quantity;
+    }
+  }
+
+  return 0;
+}
+
+// OFFSET: 0x00DDECB0
+// FUNCTION: fn_23411
+ITEM_INFO CSession::FindMyShopItem(std::uint32_t id) const {
+  for (auto itemIt = this->m_myShopItems.begin(); itemIt != this->m_myShopItems.end(); ++itemIt) {
+    const ITEM_INFO& item = *itemIt;
+    if (item.itemIndex == id) {
+      return item;
+    }
+  }
+
+  return ITEM_INFO();
+}
+
+// OFFSET: 0x00DDED40
+// FUNCTION: fn_23412
+ITEM_INFO CSession::GetMyShopItemInfoByItemId(int itemId) const {
+  for (std::list<ITEM_INFO>::const_iterator it = this->m_myShopItems.begin(); it != this->m_myShopItems.end(); ++it) {
+    const ITEM_INFO& item = *it;
+    if (std::atoi(item.itemId.c_str()) == itemId) {
+      return item;
+    }
+  }
+
+  return ITEM_INFO();
+}
+
+// OFFSET: 0x00DDEDE0
+// FUNCTION: fn_23413
+ITEM_INFO CSession::GetMyShopItemInfoBySequence(int index) const {
+  if (this->m_myShopItems.empty()) {
+    return ITEM_INFO(0);
+  }
+
+  std::list<ITEM_INFO>::const_iterator it = this->m_myShopItems.begin();
+  int position = 0;
+  while (it != this->m_myShopItems.end()) {
+    if (position == index) {
+      return *it;
+    }
+    ++position;
+    ++it;
+  }
+
+  return ITEM_INFO(0);
+}
+
+// OFFSET: 0x00DDEE80
+// FUNCTION: fn_48654
+int CSession::GetMyShopItemNum(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_myShopItems) {
+    if (item.itemIndex == id) {
+      return item.quantity;
+    }
+  }
+
+  return 0;
+}
+
+// OFFSET: 0x00DDEEB0
+// FUNCTION: fn_23414
+ITEM_INFO CSession::FindShopPurchaseItem(std::uint32_t id) const {
+  for (auto item = this->m_shopPurchaseItems.begin(); item != this->m_shopPurchaseItems.end(); ++item) {
+    if (item->itemIndex == id) {
+      return *item;
+    }
+  }
+
+  return ITEM_INFO(0);
+}
+
+// OFFSET: 0x00DDF000
+// FUNCTION: fn_23416
+ITEM_INFO CSession::GetShopPurchaseItemInfoBySequence(int index) const {
+  std::list<ITEM_INFO>::const_iterator it = this->m_shopPurchaseItems.begin();
+  int position = 0;
+  while (it != this->m_shopPurchaseItems.end()) {
+    if (position == index) {
+      return *it;
+    }
+    ++position;
+    ++it;
+  }
+
+  return ITEM_INFO(0);
+}
+
+// OFFSET: 0x00DDF0F0
+// FUNCTION: fn_23418
+int CSession::GetShopPurchaseItemNum(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_shopPurchaseItems) {
+    if (item.itemIndex == id) {
+      return item.quantity;
+    }
+  }
+
+  return 0;
+}
+
+// OFFSET: 0x00DDF120
+// FUNCTION: fn_23419
+ITEM_INFO CSession::FindLastShopPurchaseItem(std::uint32_t id) const {
+  for (auto item = this->m_lastShopPurchaseItems.begin(); item != this->m_lastShopPurchaseItems.end(); ++item) {
+    if (item->itemIndex == id) {
+      return *item;
+    }
+  }
+
+  return ITEM_INFO(0);
+}
+
+// OFFSET: 0x00DDF1B0
+// FUNCTION: fn_23420
+long long CSession::GetShopPurchaseItemTotalPrice() const {
+  long long total = 0;
+  for (auto it = this->m_shopPurchaseItems.begin(); it != this->m_shopPurchaseItems.end(); ++it) {
+    total += static_cast<long long>(it->realPrice) * it->quantity;
+  }
+
+  return total;
+}
+
+// OFFSET: 0x00DDF200
+// FUNCTION: fn_23421
+ITEM_INFO CSession::GetOtherShopItemInfoBySequence(int index) const {
+  if (this->m_otherShopItems.empty()) {
+    return ITEM_INFO(0);
+  }
+
+  std::list<ITEM_INFO>::const_iterator it = this->m_otherShopItems.begin();
+  int position = 0;
+  while (it != this->m_otherShopItems.end()) {
+    if (position == index) {
+      return *it;
+    }
+    ++position;
+    ++it;
+  }
+
+  return ITEM_INFO(0);
+}
+
 // OFFSET: 0x00DF9C20
 // FUNCTION: fn_48657
-bool CSession::HasMerchantPurchaseItem(std::uint32_t id) const {
-  for (const ITEM_INFO& item : this->m_merchantPurchaseItems) {
+bool CSession::HasMyShopItem(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_myShopItems) {
     if (item.itemIndex == id) {
       return true;
     }
@@ -1129,8 +1129,8 @@ const char* CSession::GatName2RswName(const char* gatName) {
 
 // OFFSET: 0x00DDEF40
 // FUNCTION: fn_23415
-ITEM_INFO CSession::GetMerchantHopeToSellItemInfoByItemId(const char* itemId) const {
-  for (std::list<ITEM_INFO>::const_iterator it = this->m_merchantHopeToSellItems.begin(); it != this->m_merchantHopeToSellItems.end(); ++it) {
+ITEM_INFO CSession::GetShopPurchaseItemInfoByItemId(const char* itemId) const {
+  for (std::list<ITEM_INFO>::const_iterator it = this->m_shopPurchaseItems.begin(); it != this->m_shopPurchaseItems.end(); ++it) {
     if (it->itemId == itemId) {
       return *it;
     }
@@ -1141,8 +1141,8 @@ ITEM_INFO CSession::GetMerchantHopeToSellItemInfoByItemId(const char* itemId) co
 
 // OFFSET: 0x00DDF090
 // FUNCTION: fn_23417
-int CSession::GetMerchantHopeToSellItemNumByItemId(const char* itemId) const {
-  for (auto it = this->m_merchantHopeToSellItems.begin(); it != this->m_merchantHopeToSellItems.end(); ++it) {
+int CSession::GetShopPurchaseItemNumByItemId(const char* itemId) const {
+  for (auto it = this->m_shopPurchaseItems.begin(); it != this->m_shopPurchaseItems.end(); ++it) {
     const ITEM_INFO& item = *it;
     if (item.itemId == itemId) {
       return item.quantity;
@@ -1154,8 +1154,8 @@ int CSession::GetMerchantHopeToSellItemNumByItemId(const char* itemId) const {
 
 // OFFSET: 0x00DDF2A0
 // FUNCTION: fn_48655
-int CSession::GetMerchantMirrorItemNum(std::uint32_t id) const {
-  for (const ITEM_INFO& item : this->m_merchantMirrorItems) {
+int CSession::GetOtherShopItemNum(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_otherShopItems) {
     if (item.itemIndex == id) {
       return item.quantity;
     }
@@ -1203,9 +1203,9 @@ bool CSession::HasMiniPartyRecords() const {
 
 // OFFSET: 0x00DF9CD0
 // FUNCTION: fn_23565
-bool CSession::HasInventorySearchItem(int itemId) const {
-  if (!this->inventoryCategories[10].empty()) {
-    for (std::list<ITEM_INFO>::const_iterator item = this->inventoryCategories[10].begin(); item != this->inventoryCategories[10].end(); ++item) {
+bool CSession::HasCashShopSearchItem(int itemId) const {
+  if (!this->cashShopItems[10].empty()) {
+    for (std::list<ITEM_INFO>::const_iterator item = this->cashShopItems[10].begin(); item != this->cashShopItems[10].end(); ++item) {
       if (std::atoi(item->itemId.c_str()) == itemId) {
         return true;
       }
@@ -1271,7 +1271,7 @@ void CSession::SetHotkeyDescription(const char* description, std::uint32_t skill
 
 // OFFSET: 0x00DDB4D0
 // FUNCTION: fn_23352
-bool CSession::IsNumberWithCommas(char* text) {
+bool CSession::RemoveNumberCommas(char* text) {
   const int length = static_cast<int>(std::strlen(text));
   for (int i = 0; i < length; ++i) {
     if (text[i] == ',') {
@@ -1693,13 +1693,13 @@ ITEM_INFO* CSession::FindInventoryItem(int id) {
 
 // OFFSET: 0x00DDF540
 // FUNCTION: fn_51307
-ITEM_INFO* CSession::FindInventoryCategoryItem(int list, int itemId) {
+ITEM_INFO* CSession::FindCashShopItem(int list, int itemId) {
   if (list < 0) {
     return nullptr;
   }
 
-  if (static_cast<unsigned int>(list) < 11 && this->inventoryCategories[list].size() != 0) {
-    for (std::list<ITEM_INFO>::iterator it = this->inventoryCategories[list].begin(); it != this->inventoryCategories[list].end(); ++it) {
+  if (static_cast<unsigned int>(list) < 11 && this->cashShopItems[list].size() != 0) {
+    for (std::list<ITEM_INFO>::iterator it = this->cashShopItems[list].begin(); it != this->cashShopItems[list].end(); ++it) {
       if (std::atoi(it->itemId.c_str()) == itemId) {
         return &*it;
       }
@@ -1745,15 +1745,15 @@ const char* CSession::GetItemResource(const char* itemId, int identified) const 
 
 // OFFSET: 0x00DDF5B0
 // FUNCTION: fn_23424
-ITEM_INFO CSession::GetInventoryCategoryItemInfoBySequence(int list, int index) const {
+ITEM_INFO CSession::GetCashShopItemInfoBySequence(int list, int index) const {
   if (list < 0) {
     return ITEM_INFO(0);
   }
 
-  if (static_cast<unsigned int>(list) < 11 && this->inventoryCategories[list].size() != 0) {
-    std::list<ITEM_INFO>::const_iterator it = this->inventoryCategories[list].begin();
+  if (static_cast<unsigned int>(list) < 11 && this->cashShopItems[list].size() != 0) {
+    std::list<ITEM_INFO>::const_iterator it = this->cashShopItems[list].begin();
     int position = 0;
-    while (it != this->inventoryCategories[list].end()) {
+    while (it != this->cashShopItems[list].end()) {
       if (position == index) {
         return *it;
       }
@@ -1767,11 +1767,11 @@ ITEM_INFO CSession::GetInventoryCategoryItemInfoBySequence(int list, int index) 
 
 // OFFSET: 0x00DDF660
 // FUNCTION: fn_51077
-const char* CSession::GetNavigationMapSubName() {
+const char* CSession::GetPlayerMapSubName() {
   std::string map(this->m_navigationPlayerMap);
   map += ".rsw";
   CMapInfoMgr* manager = g_mapInfoMgr;
-  return manager->GetSignSubName(map.c_str());
+  return manager->GetSignMainTitle(map.c_str());
 }
 
 // OFFSET: 0x00DDF7B0
@@ -2222,16 +2222,16 @@ int CSession::GetNumSellItems() const {
 
 // OFFSET: 0x00DDFA50
 // FUNCTION: fn_23442
-ITEM_INFO CSession::GetItemSlot(int index) const {
-  return this->m_itemSlots[index];
+ITEM_INFO CSession::GetOtherExchangeItem(int index) const {
+  return this->m_otherExchangeItems[index];
 }
 
 // OFFSET: 0x00DDF940
 // FUNCTION: fn_52381
-int CSession::ItemSlotCount() const {
+int CSession::GetFilledOtherExchangeItemCount() const {
   int count = 0;
   for (int index = 0; index < 10; ++index) {
-    if (this->m_itemSlots[index].quantity != 0) {
+    if (this->m_otherExchangeItems[index].quantity != 0) {
       ++count;
     }
   }
@@ -2240,13 +2240,13 @@ int CSession::ItemSlotCount() const {
 
 // OFFSET: 0x00DDFAC0
 // FUNCTION: fn_23443
-ITEM_INFO CSession::GetAlternateEquippedItemAt(int index) const {
+ITEM_INFO CSession::GetOtherPlayerEquippedItemAt(int index) const {
   if (index == 15) {
     return ITEM_INFO(0);
   }
 
   if (index >= 0 && index < 10) {
-    return this->alternateEquippedItems[index];
+    return this->otherPlayerEquippedItems[index];
   }
 
   return ITEM_INFO(0);
@@ -2291,7 +2291,7 @@ int CSession::GetShopItemNumOf(const ITEM_INFO& item) const {
 
 // OFFSET: 0x00DDFDE0
 // FUNCTION: fn_23447
-std::uint16_t CSession::GetShopItemPriceFactorByItemId(const ITEM_INFO& item) const {
+std::uint16_t CSession::GetShopItemWeightByItemId(const ITEM_INFO& item) const {
   for (std::list<ITEM_INFO>::const_iterator it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
     const int itemId = std::atoi(it->itemId.c_str());
     if (itemId == std::atoi(item.itemId.c_str())) {
@@ -2304,7 +2304,7 @@ std::uint16_t CSession::GetShopItemPriceFactorByItemId(const ITEM_INFO& item) co
 
 // OFFSET: 0x00DDFE60
 // FUNCTION: fn_23448
-std::uint16_t CSession::GetShopItemPriceFactor(const ITEM_INFO& item) const {
+std::uint16_t CSession::GetShopItemWeight(const ITEM_INFO& item) const {
   for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
       return it->priceFactor;
@@ -2316,10 +2316,10 @@ std::uint16_t CSession::GetShopItemPriceFactor(const ITEM_INFO& item) const {
 
 // OFFSET: 0x00DDFE90
 // FUNCTION: fn_23449
-std::uint16_t CSession::SumPurchasePriceFactorByItemId() const {
+std::uint16_t CSession::GetPurchaseItemTotalWeightByItemId() const {
   std::uint16_t total = 0;
   for (std::list<ITEM_INFO>::const_iterator it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
-    total += it->quantity * this->GetShopItemPriceFactorByItemId(*it);
+    total += it->quantity * this->GetShopItemWeightByItemId(*it);
   }
 
   return total;
@@ -2327,10 +2327,10 @@ std::uint16_t CSession::SumPurchasePriceFactorByItemId() const {
 
 // OFFSET: 0x00DDFF60
 // FUNCTION: fn_23450
-std::uint16_t CSession::SumPurchasePriceFactor() const {
+std::uint16_t CSession::GetPurchaseItemTotalWeight() const {
   std::uint16_t total = 0;
   for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
-    total += it->quantity * this->GetShopItemPriceFactor(*it);
+    total += it->quantity * this->GetShopItemWeight(*it);
   }
 
   return total;
@@ -2408,8 +2408,8 @@ const char* CSession::GetMonsterRmaName(int job) const {
 
 // OFFSET: 0x00DE08F0
 // FUNCTION: fn_23463
-ITEM_INFO CSession::FindStorageItem(std::uint32_t id) const {
-  for (auto item = this->m_storageItems.begin(); item != this->m_storageItems.end(); ++item) {
+ITEM_INFO CSession::FindItemToSell(std::uint32_t id) const {
+  for (auto item = this->m_itemsToSell.begin(); item != this->m_itemsToSell.end(); ++item) {
     if (item->itemIndex == id) {
       return *item;
     }
@@ -2420,14 +2420,14 @@ ITEM_INFO CSession::FindStorageItem(std::uint32_t id) const {
 
 // OFFSET: 0x00DE0980
 // FUNCTION: fn_23464
-ITEM_INFO CSession::GetStorageItemInfoBySequence(int index) const {
-  if (this->m_storageItems.empty()) {
+ITEM_INFO CSession::GetItemToSellInfoBySequence(int index) const {
+  if (this->m_itemsToSell.empty()) {
     return ITEM_INFO(0);
   }
 
-  std::list<ITEM_INFO>::const_iterator it = this->m_storageItems.begin();
+  std::list<ITEM_INFO>::const_iterator it = this->m_itemsToSell.begin();
   int position = 0;
-  while (it != this->m_storageItems.end()) {
+  while (it != this->m_itemsToSell.end()) {
     if (position == index) {
       return *it;
     }
@@ -2440,8 +2440,8 @@ ITEM_INFO CSession::GetStorageItemInfoBySequence(int index) const {
 
 // OFFSET: 0x00DE0A20
 // FUNCTION: fn_23465
-int CSession::GetStorageItemNum(std::uint32_t id) const {
-  for (const ITEM_INFO& item : this->m_storageItems) {
+int CSession::GetItemToSellNum(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_itemsToSell) {
     if (item.itemIndex == id) {
       return item.quantity;
     }
@@ -2496,8 +2496,8 @@ void CSession::ItemBitmapPath(const char* name, char* output) {
 
 // OFFSET: 0x00DE0EB0
 // FUNCTION: fn_23475
-ITEM_INFO CSession::FindCartItem(std::uint32_t id) const {
-  for (auto item = this->m_cartItems.begin(); item != this->m_cartItems.end(); ++item) {
+ITEM_INFO CSession::FindStorageItemPending(std::uint32_t id) const {
+  for (auto item = this->m_storageItems.begin(); item != this->m_storageItems.end(); ++item) {
     if (item->itemIndex == id) {
       return *item;
     }
@@ -2508,14 +2508,14 @@ ITEM_INFO CSession::FindCartItem(std::uint32_t id) const {
 
 // OFFSET: 0x00DE0F40
 // FUNCTION: fn_23476
-ITEM_INFO CSession::GetCartItemInfoBySequence(int index) const {
-  if (this->m_cartItems.empty()) {
+ITEM_INFO CSession::GetStorageItemInfoBySequencePending(int index) const {
+  if (this->m_storageItems.empty()) {
     return ITEM_INFO(0);
   }
 
-  std::list<ITEM_INFO>::const_iterator it = this->m_cartItems.begin();
+  std::list<ITEM_INFO>::const_iterator it = this->m_storageItems.begin();
   int position = 0;
-  while (it != this->m_cartItems.end()) {
+  while (it != this->m_storageItems.end()) {
     if (position == index) {
       return *it;
     }
@@ -2528,8 +2528,8 @@ ITEM_INFO CSession::GetCartItemInfoBySequence(int index) const {
 
 // OFFSET: 0x00DE0FE0
 // FUNCTION: fn_23477
-int CSession::GetCartItemNum(std::uint32_t id) const {
-  for (const ITEM_INFO& item : this->m_cartItems) {
+int CSession::GetStorageItemNumPending(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_storageItems) {
     if (item.itemIndex == id) {
       return item.quantity;
     }
@@ -2583,7 +2583,7 @@ int CSession::IsGuildMemberCharacter(std::uint32_t characterId) const {
 
 // OFFSET: 0x00DFA150
 // FUNCTION: fn_23570
-bool CSession::IsGuildMemberCharacter(int characterId, char* name) const {
+bool CSession::GetNpcBodyPaletteName(int characterId, char* name) const {
   return false;
 }
 
@@ -2686,7 +2686,7 @@ void CSession::RemovePartyMemberByName(const char* name) {
     }
 
     CRenderObject* actor = mode->scene->GetGameActorByAidIncludeMe(it->accountId);
-    if (actor != nullptr && static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_PARTY) == true) {
+    if (actor != nullptr && static_cast<CAbleToMakeEffect*>(actor)->HasEffect(EF_PARTY) == true) {
       actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_PARTY, 0, 0, 0, 0, 0);
     }
 
@@ -2717,7 +2717,7 @@ void CSession::AddPendingActorName(unsigned long id) {
 
 // OFFSET: 0x00E2F3B0
 // FUNCTION: fn_24153
-void CSession::EndSkillOption() {
+void CSession::EndRollingCutter() {
   if (static_cast<int>(this->m_options.Get(SESSION_OPTION_ROLLINGCUTTER_ACTIVE)) != 0) {
     this->automaticSkillHotkey = 0;
     PACKET_CZ_USE_SKILL_END packet;
@@ -2736,17 +2736,7 @@ void CSession::ClearNormalItemSlots() {
 
 // OFFSET: 0x00E2F540
 // FUNCTION: fn_24155
-void CSession::ResetSwapEquippedItems() {
-  for (int index = 0; index < 10; ++index) {
-    this->swapEquippedItems[index].Reset();
-  }
-
-  g_windowMgr.RefreshItemWindows();
-}
-
-// OFFSET: 0x00E2F570
-// FUNCTION: fn_24156
-void CSession::ResetSwapCostumeItems() {
+void CSession::ResetSwapCostumeItemsPending() {
   for (int index = 0; index < 10; ++index) {
     this->swapCostumeItems[index].Reset();
   }
@@ -2754,9 +2744,19 @@ void CSession::ResetSwapCostumeItems() {
   g_windowMgr.RefreshItemWindows();
 }
 
+// OFFSET: 0x00E2F570
+// FUNCTION: fn_24156
+void CSession::ResetSwapEquippedItemsPending() {
+  for (int index = 0; index < 10; ++index) {
+    this->swapEquippedItems[index].Reset();
+  }
+
+  g_windowMgr.RefreshItemWindows();
+}
+
 // OFFSET: 0x00E2F5A0
 // FUNCTION: fn_24157
-bool CSession::IsPartyRecommendTarget(std::uint32_t aid) {
+bool CSession::CanAdopt(std::uint32_t aid) {
   if (g_session.m_level < 70 || g_session.IsBabyJob(g_session.GetDisplayJob()) == true || g_session.adoptionSkillAvailable == 0) {
     return false;
   }
@@ -2819,7 +2819,7 @@ void CSession::RefreshMessengerGroupWindow() {
 
 // OFFSET: 0x00DFF080
 // FUNCTION: fn_23607
-void CSession::RefreshMerchantItemWindow() {
+void CSession::RefreshCartWindow() {
   if (UIWindow* window = g_windowMgr.merchantItemWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
@@ -2842,7 +2842,7 @@ void CSession::RefreshMerchantMirrorItemWindow(int type) {
 
 // OFFSET: 0x00DFF120
 // FUNCTION: fn_23610
-void CSession::UpdateMonsterInfoEnabled(int enabled) {
+void CSession::UpdateMonsterSnap(int enabled) {
   this->monsterInfoEnabled = g_serviceOptions.Get(enabled ? 45 : 46);
 }
 
@@ -2855,7 +2855,7 @@ void CSession::RefreshPartyWindows() {
 
 // OFFSET: 0x00DFF180
 // FUNCTION: fn_23612
-void CSession::RefreshItemStoreWindow() {
+void CSession::RefreshStorageWindow() {
   if (UIWindow* window = g_windowMgr.itemStoreWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
@@ -2898,9 +2898,9 @@ void CSession::SaveMiniPartyInfo() {
 
 // OFFSET: 0x00DFF480
 // FUNCTION: fn_23617
-void CSession::SetMerchantPurchaseSavedItemQuantity(int index, int quantity) {
+void CSession::SetShopMakeItemQuantity(int index, int quantity) {
   int position = 0;
-  for (ITEM_INFO& item : this->m_merchantPurchaseSavedItems) {
+  for (ITEM_INFO& item : this->m_shopMakeItems) {
     if (position == index) {
       item.quantity = quantity;
       return;
@@ -2911,7 +2911,7 @@ void CSession::SetMerchantPurchaseSavedItemQuantity(int index, int quantity) {
 
 // OFFSET: 0x00DFF4B0
 // FUNCTION: fn_23618
-void CSession::SetReplayPacketMode(int value) {
+void CSession::SetCartType(int value) {
   this->cartType = value;
   if (UIWindow* window = g_windowMgr.equipWnd) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
@@ -2949,7 +2949,7 @@ void CSession::SetCostumeItem(unsigned int index, const ITEM_INFO& item) {
 
 // OFFSET: 0x00DFF870
 // FUNCTION: fn_23622
-void CSession::SetNavigationPlayerMap(const char* name) {
+void CSession::SetPlayerMapName(const char* name) {
   if (name) {
     StringFormat(this->m_navigationPlayerMap, 20, _TRUNCATE, name);
   } else {
@@ -2959,7 +2959,7 @@ void CSession::SetNavigationPlayerMap(const char* name) {
 
 // OFFSET: 0x00DFF8A0
 // FUNCTION: fn_23623
-void SetMemberFlags(std::uint32_t* flags) {
+void SetSpecialHidingFlag(std::uint32_t* flags) {
   *flags |= 0x40;
 }
 
@@ -3029,10 +3029,10 @@ int CSession::SetFriendOffline(std::uint32_t accountId, std::uint32_t characterI
 
 // OFFSET: 0x00DFFB40
 // FUNCTION: fn_48660
-void CSession::SetExtendedSkillLevel(int skillId, int level) {
+void CSession::SetGuildSkillUseLevel(int skillId, int level) {
   skillId -= 10000;
   if (skillId > -1) {
-    this->extendedSkillLevels[skillId] = level;
+    this->guildSkillUseLevels[skillId] = level;
   }
 }
 
@@ -3083,9 +3083,9 @@ void CSession::SetMercSkillLevel(int skillId, int level) {
 
 // OFFSET: 0x00DFFC40
 // FUNCTION: fn_23630
-void CSession::SetMerchantPurchaseSavedPrice(int index, std::uint32_t value) {
+void CSession::SetShopMakeItemPrice(int index, std::uint32_t value) {
   int position = 0;
-  for (ITEM_INFO& item : this->m_merchantPurchaseSavedItems) {
+  for (ITEM_INFO& item : this->m_shopMakeItems) {
     if (position == index) {
       item.price = value;
       item.realPrice = value;
@@ -3216,7 +3216,7 @@ void CSession::SetPlayerInfo(int job, int flag, const char* playerNameKey, int m
     break;
   }
 
-  this->SetFlag(flag);
+  this->SetSex(flag);
   this->m_moveSpeed = moveSpeed;
   std::strcpy(reinterpret_cast<char*>(this->m_playerNameKey), playerNameKey);
 }
@@ -3231,7 +3231,7 @@ void CSession::SetPlayerPosition(int x, int y, int direction) {
 
 // OFFSET: 0x00E00100
 // FUNCTION: fn_23636
-void CSession::SetRecord0734Value(int id, std::uint32_t value) {
+void CSession::SetMiniPartyCell(int id, std::uint32_t value) {
   for (SessionRecord0734& record : this->miniPartyRecords) {
     if (id == record.id) {
       record.cell = value;
@@ -3258,13 +3258,13 @@ void CSession::SetHotkeyDescription(const char* description, int index) {
 
 // OFFSET: 0x00E31B20
 // FUNCTION: fn_24174
-ITEM_INFO CSession::GetSwapEquippedItem(int index) const {
+ITEM_INFO CSession::GetSwapCostumeItemPending(int index) const {
   if (index == 15) {
     return ITEM_INFO(0);
   }
 
   if (static_cast<unsigned int>(index) <= 9) {
-    return this->swapEquippedItems[index];
+    return this->swapCostumeItems[index];
   }
 
   return ITEM_INFO(0);
@@ -3272,13 +3272,13 @@ ITEM_INFO CSession::GetSwapEquippedItem(int index) const {
 
 // OFFSET: 0x00E31BB0
 // FUNCTION: fn_24175
-ITEM_INFO CSession::GetSwapCostumeItem(int index) const {
+ITEM_INFO CSession::GetSwapEquippedItemPending(int index) const {
   if (index == 15) {
     return this->LookupClientItemByIdentity(this->swapArrowIndex);
   }
 
   if (static_cast<unsigned int>(index) <= 9) {
-    return this->swapCostumeItems[index];
+    return this->swapEquippedItems[index];
   }
 
   return ITEM_INFO(0);
@@ -3307,12 +3307,12 @@ ITEM_INFO CSession::GetCardItemAt(std::size_t index) const {
 
 // OFFSET: 0x00E31DE0
 // FUNCTION: fn_24177
-bool CSession::IsRequestReady(int requestId) {
+bool CSession::IsSkillReady(int requestId) {
   std::list<ShortcutCooldownRecord>::iterator it =
-    std::find_if(this->m_requestTimers.begin(), this->m_requestTimers.end(), [requestId](const ShortcutCooldownRecord& record) {
+    std::find_if(this->m_skillCooldowns.begin(), this->m_skillCooldowns.end(), [requestId](const ShortcutCooldownRecord& record) {
       return requestId == record.id || record.id == 0x241;
     });
-  if (it != this->m_requestTimers.end() && it->end - 100 > timeGetTime()) {
+  if (it != this->m_skillCooldowns.end() && it->end - 100 > timeGetTime()) {
     return false;
   }
   return true;
@@ -3334,7 +3334,7 @@ void CSession::RefreshHpSpWindows() {
     static_cast<UIWindow*>(g_windowMgr.basicInfoWnd)->InvalidateChildren();
   }
 
-  g_modeMgr.GetGameMode()->NotifyItemBounds();
+  g_modeMgr.GetGameMode()->RefreshPlayerHpBars();
 }
 
 // OFFSET: 0x00DD80A0
@@ -3400,7 +3400,7 @@ void CSession::RefreshMercenaryInfo() {
 
 // OFFSET: 0x00DF9520
 // FUNCTION: fn_23519
-bool CSession::IsBlankString(const char* text) const {
+bool CSession::IsEmptyOrHasEdgeSpace(const char* text) const {
   const std::size_t length = std::strlen(text);
   if (length == 0 || text[0] == ' ' || text[length - 1] == ' ') {
     return true;
@@ -3411,9 +3411,9 @@ bool CSession::IsBlankString(const char* text) const {
 
 // OFFSET: 0x00DF9AA0
 // FUNCTION: fn_23561
-bool CSession::AreInventoryCategoriesEmpty() const {
+bool CSession::AreCashShopListsEmpty() const {
   for (int i = 0; i < 11; ++i) {
-    if (!this->inventoryCategories[i].empty()) {
+    if (!this->cashShopItems[i].empty()) {
       return false;
     }
   }
@@ -3423,12 +3423,12 @@ bool CSession::AreInventoryCategoriesEmpty() const {
 
 // OFFSET: 0x00DFA3C0
 // FUNCTION: fn_23573
-bool CSession::HasMerchantShopItemId(int value) const {
-  std::list<ITEM_INFO>::const_iterator it = std::find_if(this->m_merchantShopItems.begin(), this->m_merchantShopItems.end(), [value](const ITEM_INFO& item) {
+bool CSession::HasCartItemId(int value) const {
+  std::list<ITEM_INFO>::const_iterator it = std::find_if(this->m_cartItems.begin(), this->m_cartItems.end(), [value](const ITEM_INFO& item) {
     return value == std::atoi(item.itemId.c_str());
   });
 
-  return it != this->m_merchantShopItems.end();
+  return it != this->m_cartItems.end();
 }
 
 // OFFSET: 0x00DFA420
@@ -3467,7 +3467,7 @@ bool CSession::IsKnownName(std::string name) const {
 
 // OFFSET: 0x00DFC0B0
 // FUNCTION: fn_23593
-void CSession::FlagInventoryItem(std::uint32_t id) {
+void CSession::LockInventoryItem(std::uint32_t id) {
   for (ITEM_INFO& item : this->m_inventoryItems) {
     if (item.itemIndex == id) {
       item.flagged = 1;
@@ -3479,8 +3479,8 @@ void CSession::FlagInventoryItem(std::uint32_t id) {
 
 // OFFSET: 0x00DFC0F0
 // FUNCTION: fn_23594
-void CSession::FlagMerchantShopItem(std::uint32_t id) {
-  for (ITEM_INFO& item : this->m_merchantShopItems) {
+void CSession::LockCartItem(std::uint32_t id) {
+  for (ITEM_INFO& item : this->m_cartItems) {
     if (item.itemIndex == id) {
       item.flagged = 1;
       g_windowMgr.RefreshItemWindows();
@@ -3491,8 +3491,8 @@ void CSession::FlagMerchantShopItem(std::uint32_t id) {
 
 // OFFSET: 0x00DFC130
 // FUNCTION: fn_23595
-void CSession::FlagCartItem(std::uint32_t id) {
-  for (ITEM_INFO& item : this->m_cartItems) {
+void CSession::LockStorageItem(std::uint32_t id) {
+  for (ITEM_INFO& item : this->m_storageItems) {
     if (item.itemIndex == id) {
       item.flagged = 1;
       g_windowMgr.RefreshItemWindows();
@@ -3504,7 +3504,7 @@ void CSession::FlagCartItem(std::uint32_t id) {
 // OFFSET: 0x00DFBD10
 // FUNCTION: fn_48987
 BOOL CSession::IsBuyingStoreItem(int itemId) {
-  for (auto it = this->inventoryFilterIds.begin(); it != this->inventoryFilterIds.end(); ++it) {
+  for (auto it = this->buyingStoreItemIds.begin(); it != this->buyingStoreItemIds.end(); ++it) {
     if (*it == itemId) {
       return TRUE;
     }
@@ -3515,15 +3515,15 @@ BOOL CSession::IsBuyingStoreItem(int itemId) {
 
 // OFFSET: 0x00DFC170
 // FUNCTION: fn_23596
-void CSession::CollectFilteredMerchantMyShopItems() {
-  this->m_merchantMyShopItems.erase(this->m_merchantMyShopItems.begin(), this->m_merchantMyShopItems.end());
+void CSession::CollectBuyingStoreMirrorItems() {
+  this->m_merchantMirrorItems.erase(this->m_merchantMirrorItems.begin(), this->m_merchantMirrorItems.end());
   const int count = static_cast<int>(this->m_inventoryItems.size());
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item = this->GetInventoryItemAt(i);
     if (item.itemIndex > 0) {
       const int itemId = std::atoi(item.itemId.c_str());
       if (this->IsBuyingStoreItem(itemId)) {
-        this->m_merchantMyShopItems.push_back(item);
+        this->m_merchantMirrorItems.push_back(item);
       }
     }
   }
@@ -3531,8 +3531,8 @@ void CSession::CollectFilteredMerchantMyShopItems() {
 
 // OFFSET: 0x00DFBD40
 // FUNCTION: fn_48988
-std::uint32_t CSession::GetMerchantMirrorItemPrice(int itemId) {
-  for (auto it = this->m_merchantMirrorItems.begin(); it != this->m_merchantMirrorItems.end(); ++it) {
+std::uint32_t CSession::GetOtherShopItemPrice(int itemId) {
+  for (auto it = this->m_otherShopItems.begin(); it != this->m_otherShopItems.end(); ++it) {
     if (std::atoi(it->itemId.c_str()) == itemId) {
       return it->price;
     }
@@ -3543,17 +3543,17 @@ std::uint32_t CSession::GetMerchantMirrorItemPrice(int itemId) {
 
 // OFFSET: 0x00DFC330
 // FUNCTION: fn_23597
-void CSession::RefreshMerchantMyShopItems() {
-  this->CollectFilteredMerchantMyShopItems();
-  for (auto it = this->m_merchantMyShopItems.begin(); it != this->m_merchantMyShopItems.end();) {
+void CSession::CollectSellableMirrorItems() {
+  this->CollectBuyingStoreMirrorItems();
+  for (auto it = this->m_merchantMirrorItems.begin(); it != this->m_merchantMirrorItems.end();) {
     const int itemId = std::atoi(it->itemId.c_str());
-    const std::uint32_t value = this->GetMerchantMirrorItemPrice(itemId);
+    const std::uint32_t value = this->GetOtherShopItemPrice(itemId);
     if (value == 0xFFFFFFFF) {
-      it = this->m_merchantMyShopItems.erase(it);
+      it = this->m_merchantMirrorItems.erase(it);
     } else {
       const int hasSwapItem = g_session.HasSwapEquipmentItem(it->itemIndex);
       if (hasSwapItem == 1) {
-        it = this->m_merchantMyShopItems.erase(it);
+        it = this->m_merchantMirrorItems.erase(it);
       } else {
         it->price = value;
         it->realPrice = value;
@@ -3567,7 +3567,7 @@ void CSession::RefreshMerchantMyShopItems() {
 // FUNCTION: fn_23383
 std::uint32_t CSession::GetItemNameColor(const ITEM_INFO& item) const {
   if (item.identified) {
-    const std::uint32_t color = item.CardColor();
+    const std::uint32_t color = item.EnchantNameColor();
     if (color != 0) {
       return color;
     }
@@ -3627,7 +3627,7 @@ void CSession::RefreshSkillTree() {
 // OFFSET: 0x00DF9500
 // FUNCTION: fn_23518
 void CSession::InvalidateWindowFrames() {
-  g_windowMgr.InvalidateFrames();
+  g_windowMgr.InvalidateStatusWindows();
 }
 
 // OFFSET: 0x00DF9510
@@ -3644,9 +3644,9 @@ const char* CSession::GetMonsterW3dName(int job) const {
 
 // OFFSET: 0x00DE38E0
 // FUNCTION: fn_23483
-unsigned char CSession::GetShopType(int id) {
-  auto it = this->m_shops.find(id);
-  if (it != this->m_shops.end()) {
+unsigned char CSession::GetModifiedItemSkillListFlag(int id) {
+  auto it = this->m_modifiedItemSkillLists.find(id);
+  if (it != this->m_modifiedItemSkillLists.end()) {
     return it->second.flag;
   }
 
@@ -3655,12 +3655,12 @@ unsigned char CSession::GetShopType(int id) {
 
 // OFFSET: 0x00DE3930
 // FUNCTION: fn_23484
-std::pair<int, int> CSession::GetShopEntry(unsigned int index, int key) {
+std::pair<int, int> CSession::GetModifiedItemSkillEntry(unsigned int index, int key) {
   const unsigned int itemIndex = index;
-  auto name = this->m_nameToId.find(std::string(this->m_navigationPlayerMap));
-  if (name != this->m_nameToId.end()) {
-    auto shop = this->m_shops.find(name->second);
-    if (shop != this->m_shops.end() && shop->second.items.size() > itemIndex) {
+  auto name = this->m_modifiedItemSkillListIds.find(std::string(this->m_navigationPlayerMap));
+  if (name != this->m_modifiedItemSkillListIds.end()) {
+    auto shop = this->m_modifiedItemSkillLists.find(name->second);
+    if (shop != this->m_modifiedItemSkillLists.end() && shop->second.items.size() > itemIndex) {
       std::map<int, std::pair<int, int>>* entries[1] = {&shop->second.items[itemIndex]};
       auto entry = entries[0]->find(key);
       if (entry != entries[0]->end()) {
@@ -4144,10 +4144,10 @@ void CSession::Init() {
   this->elementalGid = -1;
   this->LoadProhibitionLog();
   this->ClearStoreSearchResults();
-  this->ClearPairValues(1, 1, 1);
+  this->ClearTransformJobs(1, 1, 1);
   this->m_lockItemDrop = false;
   for (int index = 0; index < 11; ++index) {
-    this->inventoryCategories[index].erase(this->inventoryCategories[index].begin(), this->inventoryCategories[index].end());
+    this->cashShopItems[index].erase(this->cashShopItems[index].begin(), this->cashShopItems[index].end());
   }
 
   this->cartType = 0;
@@ -4159,7 +4159,7 @@ void CSession::Init() {
   this->mainShortcutRow = 0;
   this->alternateShortcutRow = 0;
   for (int index = 0; index < 5; ++index) {
-    this->selectionItems[index].Reset();
+    this->mailAttachments[index].Reset();
   }
 
   this->rodexAttachedWeight = 0;
@@ -4174,7 +4174,7 @@ void CSession::Init() {
   this->achievementCompleted = 0;
   this->achievementTotal = 0;
   this->jobTitles.clear();
-  this->achievementIds.clear();
+  this->newTitleIds.clear();
   this->jobTitle = 0;
   this->trackedAchievements.clear();
   this->dressUpState = 0;
@@ -4326,9 +4326,9 @@ void CSession::ResetInventoryItems() {
 
 // OFFSET: 0x00DF8940
 // FUNCTION: fn_23512
-void CSession::ClearItemContainers() {
+void CSession::ClearCharacterLists() {
   this->m_purchaseItems.erase(this->m_purchaseItems.begin(), this->m_purchaseItems.end());
-  this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
+  this->m_itemsToSell.erase(this->m_itemsToSell.begin(), this->m_itemsToSell.end());
   this->m_shopItems.erase(this->m_shopItems.begin(), this->m_shopItems.end());
   this->exchangeMoney = 0;
 
@@ -4339,17 +4339,17 @@ void CSession::ClearItemContainers() {
   this->otherExchangeMoney = 0;
 
   for (int index = 0; index < 10; ++index) {
-    this->m_itemSlots[index].quantity = 0;
+    this->m_otherExchangeItems[index].quantity = 0;
   }
 
-  this->m_cartItems.erase(this->m_cartItems.begin(), this->m_cartItems.end());
+  this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
   g_session.m_skillBundle.skills.clear();
   this->m_friends.erase(this->m_friends.begin(), this->m_friends.end());
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (mode != nullptr) {
     for (std::list<MessengerMember>::iterator it = this->m_partyMembers.begin(); it != this->m_partyMembers.end(); ++it) {
       CRenderObject* actor = mode->scene->GetGameActorByAidIncludeMe(it->accountId);
-      if (actor != nullptr && static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_PARTY) == true) {
+      if (actor != nullptr && static_cast<CAbleToMakeEffect*>(actor)->HasEffect(EF_PARTY) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_PARTY, 0, 0, 0, 0, 0);
       }
     }
@@ -4358,7 +4358,7 @@ void CSession::ClearItemContainers() {
   this->m_partyMembers.clear();
   this->partyLeader = 0;
   this->partyName = "";
-  this->ClearItemQuantities();
+  this->ClearMailAttachments();
 }
 
 // OFFSET: 0x00DF3160
@@ -4430,10 +4430,10 @@ const std::vector<std::string>* CSession::GetFogParameters(const char* rswName, 
 
 // OFFSET: 0x00DDCD20
 // FUNCTION: fn_52037
-int CSession::GetExtendedSkillLevel(int skillId) const {
+int CSession::GetGuildSkillUseLevel(int skillId) const {
   skillId -= GD_APPROVAL;
   if (skillId > -1) {
-    return this->extendedSkillLevels[skillId];
+    return this->guildSkillUseLevels[skillId];
   }
 
   return 0;
@@ -5201,7 +5201,7 @@ void CSession::AddSellItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DD76D0
 // FUNCTION: fn_23293
-void CSession::MergeShopItemByName(const ITEM_INFO& item) {
+void CSession::MergeShopItemByItemId(const ITEM_INFO& item) {
   for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
     if (it->itemId == item.itemId) {
       it->quantity = it->quantity == -1 ? -1 : it->quantity + item.quantity;
@@ -5214,7 +5214,7 @@ void CSession::MergeShopItemByName(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DD7770
 // FUNCTION: fn_23294
-void CSession::MergePurchaseItemByName(const ITEM_INFO& item) {
+void CSession::MergePurchaseItemByItemId(const ITEM_INFO& item) {
   for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
     if (it->itemId == item.itemId) {
       it->quantity += item.quantity;
@@ -5277,7 +5277,7 @@ void CSession::LoadLuaDataFiles() {
   chatWndInfo = "SaveData\\ChatWndInfo_U";
   if (!this->m_hotkeyScript->Load(chatWndInfo.c_str(), false, true)) {
     this->m_hotkeyScript->Load("Lua Files\\ChatWndInfo\\ChatWndInfo", true, false);
-  } else if (!this->m_hotkeyScript->HasTable("ChatSubWnd_1")) {
+  } else if (!this->m_hotkeyScript->PushGlobalTable("ChatSubWnd_1")) {
     this->m_hotkeyScript->Load("Lua Files\\ChatWndInfo\\ChatWndInfo", true, false);
   }
 
@@ -7488,7 +7488,7 @@ void CSession::ReloadLanguageTables() {
   g_forbiddenWords.Load("manner.txt");
   this->LoadXmlTables();
   this->LoadMapNameTable();
-  LoadItemNameTables();
+  LoadItemTables();
   Sub7739F0();
 }
 
@@ -7589,11 +7589,11 @@ BOOL CSession::LoadIndoorRswTable() {
 // FUNCTION: fn_48984
 BOOL CSession::LoadBuyingStoreItemList() {
   std::vector<char*> tokens;
-  this->inventoryFilterIds.clear();
-  this->inventoryFilterIds.reserve(512);
+  this->buyingStoreItemIds.clear();
+  this->buyingStoreItemIds.reserve(512);
   const bool result = this->m_tableLoader.LoadTokens(tokens, "BuyingStoreItemList.txt", COMMON_OBJECT_TOKENS_HASH);
   for (auto it = tokens.begin(); it != tokens.end(); ++it) {
-    this->inventoryFilterIds.push_back(std::atoi(*it));
+    this->buyingStoreItemIds.push_back(std::atoi(*it));
   }
   return result;
 }
@@ -7612,7 +7612,7 @@ void CSession::LoadSessionTables() {
   g_forbiddenWords.Load("manner.txt");
   session->LoadXmlTables();
   session->LoadMapNameTable();
-  LoadItemNameTables();
+  LoadItemTables();
   Sub7739F0();
   g_simpleStringMgr->Init();
   constexpr std::array<char, 15> source = OBFUSCATE_SOURCE("Ragnarok Setup", 0x9171997D6963C9F7ULL);
@@ -7628,10 +7628,10 @@ void CSession::LoadSessionTables() {
   session->InitResourceNameTables();
   session->InitJobSpriteNames();
   session->InitJobNameTable();
-  session->InitNpcLocationRadius();
+  session->InitShadowFactors();
   session->InitCommandTables();
   session->InitVariables();
-  session->ClearItemContainers();
+  session->ClearCharacterLists();
   session->m_inventoryItems.erase(session->m_inventoryItems.begin(), session->m_inventoryItems.end());
   session->m_pingSamples.erase(session->m_pingSamples.begin(), session->m_pingSamples.end());
   for (int index = 0; index < 10; ++index) {
@@ -7644,7 +7644,7 @@ void CSession::LoadSessionTables() {
   session->m_mapPosListCount = -1;
   session->LoadMapPosTable();
   session->LoadExceptionMinimapNameTable();
-  session->InitPetActionTable();
+  session->InitPetEmotionTable();
 }
 
 // OFFSET: 0x00E49930

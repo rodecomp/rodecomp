@@ -47,7 +47,7 @@ void CRodexSystemMgr::Clear() {
 
 // OFFSET: 0x007FE850
 // FUNCTION: fn_09988
-void CRodexSystemMgr::PurgeFlagged() {
+void CRodexSystemMgr::RemoveDeletedMails() {
   for (auto mail = this->m_normalMails.begin(); mail != this->m_normalMails.end();) {
     if (mail->second.isReturned == 1) {
       mail = this->m_normalMails.erase(mail);

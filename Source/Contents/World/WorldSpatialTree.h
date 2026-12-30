@@ -22,7 +22,7 @@ struct WorldSpatialTree {
   void RefreshBounds(int depth);
   void RefreshModelBounds(int depth);
   void InsertModel(C3dActor* model, int depth);
-  void InsertModelAfter(C3dActor* model, int depth);
+  void InsertDynamicModel(C3dActor* model, int depth);
   void RemoveModel(C3dActor* model, int depth);
   std::vector<C3dActor*>& ModelsAt(float x, float z, int depth);
 
@@ -46,8 +46,8 @@ inline void WorldSpatialTree::BindTerrain(C3dAttr& resource, int depth) {
   const float minimumZ = this->minimum.z;
   this->dirty = 1;
   this->terrain = &resource;
-  resource.SpatialCell(this->minimum.x, minimumZ, this->terrainCells[0], this->terrainCells[1]);
-  this->terrain->SpatialCell(this->maximum.x, this->maximum.z, this->terrainCells[2], this->terrainCells[3]);
+  resource.WorldToCell(this->minimum.x, minimumZ, this->terrainCells[0], this->terrainCells[1]);
+  this->terrain->WorldToCell(this->maximum.x, this->maximum.z, this->terrainCells[2], this->terrainCells[3]);
 
   if (depth != 5) {
     for (unsigned index = 0; index < 4; ++index) {
@@ -62,8 +62,8 @@ inline void WorldSpatialTree::BindGround(C3dGround15& resource, int depth) {
   const float minimumZ = this->minimum.z;
   this->dirty = 1;
   this->ground = &resource;
-  resource.SpatialCell(this->minimum.x, minimumZ, this->groundCells[0], this->groundCells[1]);
-  this->ground->SpatialCell(this->maximum.x, this->maximum.z, this->groundCells[2], this->groundCells[3]);
+  resource.WorldToCell(this->minimum.x, minimumZ, this->groundCells[0], this->groundCells[1]);
+  this->ground->WorldToCell(this->maximum.x, this->maximum.z, this->groundCells[2], this->groundCells[3]);
 
   if (depth != 5) {
     for (unsigned index = 0; index < 4; ++index) {

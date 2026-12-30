@@ -49,7 +49,7 @@ namespace {
 
 // OFFSET: 0x00BB8C50
 // FUNCTION: fn_19785
-bool CEffectPrim::MoveEffectPrimitive() {
+bool CEffectPrim::Prim3DTexture() {
   this->orgPos = this->master->placement.position + this->deltaPos2;
 
   if (this->changePoint == this->stateCnt) {
@@ -486,7 +486,7 @@ unsigned char CEffectPrim::AnimMotion() {
 
 // OFFSET: 0x00BB5E80
 // FUNCTION: fn_19772
-bool CEffectPrim::UpdateFireWall() {
+bool CEffectPrim::Prim3DCasting3() {
   int i;
   int ec;
   int middle;
@@ -599,7 +599,7 @@ bool CEffectPrim::UpdateFireWall() {
 
 // OFFSET: 0x00BB63C0
 // FUNCTION: fn_19775
-bool CEffectPrim::UpdateStoneCurse() {
+bool CEffectPrim::Prim3DCasting() {
   int i;
   int ec;
   int middle;
@@ -2826,7 +2826,7 @@ bool CEffectPrim::Prim3DParticleSpline() {
   this->gravSpeed += this->gravAccel;
 
   Forward(this->speed3d, this->speed - this->gravSpeed, this->transform.values);
-  rotation.MakeTransform(this->rotAxis, GetRadian(roll));
+  rotation.MakeAxisRotation(this->rotAxis, GetRadian(roll));
   Lift(this->deltaPos3, this->latitude, rotation.values);
 
   this->size += this->sizeSpeed;
@@ -4053,7 +4053,7 @@ bool CEffectPrim::PrimWind() {
 
 // OFFSET: 0x00BC5580
 // FUNCTION: fn_19848
-bool CEffectPrim::PrimDriftingSquares() {
+bool CEffectPrim::PrimYellowFly() {
   FaceCamera<25>(this->slots);
 
   FollowMaster(*this);
@@ -4268,7 +4268,7 @@ bool CEffectPrim::PrimDriftingSquares() {
 
 // OFFSET: 0x00BBAA10
 // FUNCTION: fn_19789
-void CEffectPrim::PrimFadeInFollow() {
+void CEffectPrim::PrimBlind() {
   FaceCamera<26>(this->slots);
 
   FollowMaster(*this);
@@ -4286,7 +4286,7 @@ void CEffectPrim::PrimFadeInFollow() {
 
 // OFFSET: 0x00BBD390
 // FUNCTION: fn_19804
-void CEffectPrim::PrimAnimatedFlash() {
+void CEffectPrim::PrimFireThrow() {
   FaceCamera<27>(this->slots);
 
   for (int index = 0; index < 1; index++) {
@@ -4318,7 +4318,7 @@ void CEffectPrim::PrimAnimatedFlash() {
 
 // OFFSET: 0x00BBBE40
 // FUNCTION: fn_19798
-void CEffectPrim::PrimBobbing() {
+void CEffectPrim::PrimCircleLight() {
   for (int index = 0; index < 4; index++) {
     if (this->slots[index].life > 0) {
       this->slots[index].process += 1;
@@ -4349,7 +4349,7 @@ void CEffectPrim::PrimBobbing() {
 
 // OFFSET: 0x00BBE960
 // FUNCTION: fn_19812
-void CEffectPrim::PrimGrowFollow() {
+void CEffectPrim::PrimGroundShake() {
   FollowMaster(*this);
 
   for (int index = 0; index < 4; index++) {
@@ -4381,7 +4381,7 @@ void CEffectPrim::PrimGrowFollow() {
 
 // OFFSET: 0x00BC3BD0
 // FUNCTION: fn_19839
-void CEffectPrim::PrimSpinFade() {
+void CEffectPrim::PrimStormKick() {
   for (int index = 0; index < 4; index++) {
     if (IsActive(this->slots[index])) {
       this->slots[index].process += 1;
@@ -4415,7 +4415,7 @@ void CEffectPrim::PrimSpinFade() {
 
 // OFFSET: 0x00BC4380
 // FUNCTION: fn_19842
-void CEffectPrim::PrimExpandPulse() {
+void CEffectPrim::PrimTeiHit1() {
   for (int index = 0; index < 4; index++) {
     if (IsActive(this->slots[index])) {
       this->slots[index].process++;
@@ -4449,7 +4449,7 @@ void CEffectPrim::PrimExpandPulse() {
 
 // OFFSET: 0x00BC17D0
 // FUNCTION: fn_19829
-void CEffectPrim::PrimPulseRing() {
+void CEffectPrim::PrimRectUp() {
   for (int index = 0; index < 4; index++) {
     if (IsActive(this->slots[index])) {
       this->slots[index].process += 1;
@@ -4584,7 +4584,7 @@ void CEffectPrim::PrimWaveSpin() {
 
 // OFFSET: 0x00BBC080
 // FUNCTION: fn_19799
-bool CEffectPrim::PrimFieldFireflies() {
+bool CEffectPrim::PrimCloud() {
   FaceCamera<28>(this->slots);
   this->placement.position = this->master->placement.position;
 
@@ -4593,7 +4593,7 @@ bool CEffectPrim::PrimFieldFireflies() {
       continue;
     }
 
-    if (this->slots[index].height[7] < static_cast<float>(FIELD_FIREFLY_MAP_CLOUD)) {
+    if (this->slots[index].height[7] < static_cast<float>(CLOUD_MAP_CLOUD)) {
       ++this->slots[index].process;
       if (this->slots[index].flag1[2] == FIELD_PANEL_ANIMATED_WHITE && this->slots[index].process % 14 == 0) {
         ++this->slots[index].flag1[0];
@@ -4602,27 +4602,27 @@ bool CEffectPrim::PrimFieldFireflies() {
         }
       }
 
-      if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_ALTITUDE_GATED_CLOUD)) {
+      if (this->slots[index].height[7] == static_cast<float>(CLOUD_ALTITUDE_GATED_CLOUD)) {
         if (this->slots[index].process < 80 && this->placement.position.y < this->slots[index].height[6]) {
           this->slots[index].alphaB += 2;
         }
-      } else if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_GROUND_LEVEL_CLOUD)) {
+      } else if (this->slots[index].height[7] == static_cast<float>(CLOUD_GROUND_LEVEL_CLOUD)) {
         if (this->slots[index].process < 80) {
           this->slots[index].alphaB += 2;
         }
-      } else if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_TERRAIN_FOG)) {
+      } else if (this->slots[index].height[7] == static_cast<float>(CLOUD_TERRAIN_FOG)) {
         if (this->slots[index].process < 170) {
           ++this->slots[index].alphaB;
         }
-      } else if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
+      } else if (this->slots[index].height[7] == static_cast<float>(CLOUD_LOW_SLOW_DARK_RED_CLOUD)) {
         if (this->slots[index].process < 80) {
           this->slots[index].alphaB += 2;
         }
       } else if (
-        static_cast<float>(FIELD_FIREFLY_DARK_RED_CLOUD) == this->slots[index].height[7] ||
-        static_cast<float>(FIELD_FIREFLY_BLACK_CLOUD) == this->slots[index].height[7] ||
-        static_cast<float>(FIELD_FIREFLY_PALE_RED_CLOUD) == this->slots[index].height[7] ||
-        static_cast<float>(FIELD_FIREFLY_INDIGO_CLOUD) == this->slots[index].height[7]
+        static_cast<float>(CLOUD_DARK_RED_CLOUD) == this->slots[index].height[7] ||
+        static_cast<float>(CLOUD_BLACK_CLOUD) == this->slots[index].height[7] ||
+        static_cast<float>(CLOUD_PALE_RED_CLOUD) == this->slots[index].height[7] ||
+        static_cast<float>(CLOUD_INDIGO_CLOUD) == this->slots[index].height[7]
       ) {
         if (this->slots[index].process < 70) {
           ++this->slots[index].alphaB;
@@ -4636,19 +4636,19 @@ bool CEffectPrim::PrimFieldFireflies() {
         this->slots[index].alphaB = 0;
 
         vector3d& offset = this->slots[index].vecBNow;
-        if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_ALTITUDE_GATED_CLOUD)) {
+        if (this->slots[index].height[7] == static_cast<float>(CLOUD_ALTITUDE_GATED_CLOUD)) {
           if (this->placement.position.y > this->slots[index].height[6]) {
             this->slots[index].process = 300;
           }
           offset.x = static_cast<float>(SafeRandom(300) - 150);
           offset.z = static_cast<float>(SafeRandom(300) - 150);
-        } else if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_GROUND_LEVEL_CLOUD)) {
+        } else if (this->slots[index].height[7] == static_cast<float>(CLOUD_GROUND_LEVEL_CLOUD)) {
           offset.x = static_cast<float>(SafeRandom(300) - 150);
           offset.z = static_cast<float>(SafeRandom(300) - 150);
-        } else if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
+        } else if (this->slots[index].height[7] == static_cast<float>(CLOUD_LOW_SLOW_DARK_RED_CLOUD)) {
           offset.x = static_cast<float>(SafeRandom(300) - 150);
           offset.z = static_cast<float>(SafeRandom(300) - 150);
-        } else if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_TERRAIN_FOG)) {
+        } else if (this->slots[index].height[7] == static_cast<float>(CLOUD_TERRAIN_FOG)) {
           offset.x = static_cast<float>(SafeRandom(300) - 150);
           offset.z = static_cast<float>(SafeRandom(300) - 150);
           const C3dAttr* grid = g_modeMgr.GetGameMode()->scene->terrain;
@@ -4698,7 +4698,7 @@ bool CEffectPrim::PrimFieldFireflies() {
         }
       }
 
-      if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_TERRAIN_FOG)) {
+      if (this->slots[index].height[7] == static_cast<float>(CLOUD_TERRAIN_FOG)) {
         this->slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->slots[index].height[0])] * 0.015f;
         this->slots[index].vecBNow.z += g_sinTable[static_cast<int>(this->slots[index].height[2])] * 0.015f;
       } else if (this->slots[index].height[7] == 4.0f) {
@@ -4708,7 +4708,7 @@ bool CEffectPrim::PrimFieldFireflies() {
           this->slots[index].vecBNow.x -= g_sinTable[static_cast<int>(this->slots[index].height[0])] * 0.2f;
         }
         this->slots[index].vecBNow.z += g_sinTable[static_cast<int>(this->slots[index].height[2])] * 0.05f;
-      } else if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
+      } else if (this->slots[index].height[7] == static_cast<float>(CLOUD_LOW_SLOW_DARK_RED_CLOUD)) {
         this->slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->slots[index].height[0])] * 0.035f;
         this->slots[index].vecBNow.z += g_sinTable[static_cast<int>(this->slots[index].height[2])] * 0.035f;
       } else {
@@ -4728,7 +4728,7 @@ bool CEffectPrim::PrimFieldFireflies() {
 
 // OFFSET: 0x00BBD830
 // FUNCTION: fn_19808
-bool CEffectPrim::PrimRisingFan2() {
+bool CEffectPrim::PrimFrostMysty() {
   FaceCamera<29>(this->slots);
 
   if (this->slots[0].flag1[4] == RIPPLE_FOLLOW_MASTER) {
@@ -4786,7 +4786,7 @@ namespace {
 
 // OFFSET: 0x00BBEAF0
 // FUNCTION: fn_19814
-bool CEffectPrim::PrimFloatingBubbles() {
+bool CEffectPrim::PrimGumGang() {
   FaceCamera<30>(this->slots);
 
   FollowMaster(*this);
@@ -4826,7 +4826,7 @@ bool CEffectPrim::PrimFloatingBubbles() {
     }
 
     if (this->master->parent) {
-      this->slots[index].height[20] = static_cast<CGameActor*>(this->master->parent)->GetNameOffset();
+      this->slots[index].height[20] = static_cast<CGameActor*>(this->master->parent)->GetEffectHeightOffset();
     }
   }
 
@@ -5077,7 +5077,7 @@ namespace {
 
 // OFFSET: 0x00BC14F0
 // FUNCTION: fn_19828
-void CEffectPrim::PrimFadingColumns() {
+void CEffectPrim::PrimRectUp2() {
   for (int index = 0; index < 2; ++index) {
     if (!IsActive(this->slots[index])) {
       continue;
@@ -5245,7 +5245,7 @@ void CEffectPrim::PrimAuraGlow() {
 
 // OFFSET: 0x00BC1080
 // FUNCTION: fn_19827
-void CEffectPrim::PrimBubbleSwirl() {
+void CEffectPrim::PrimPressure() {
   FaceCamera<32>(this->slots);
 
   const CRagEffect* master = this->master;
@@ -5363,7 +5363,7 @@ void CEffectPrim::PrimBubbleSwirl() {
 
 // OFFSET: 0x00BC1B50
 // FUNCTION: fn_19831
-void CEffectPrim::PrimSTIN3() {
+void CEffectPrim::PrimSTIN2() {
   CGameMode* gameMode = g_modeMgr.GetGameMode();
   EffectPrimitiveSlot* slots = this->slots;
 
@@ -5626,7 +5626,7 @@ bool CEffectPrim::PrimDriftingOrbs() {
 
 // OFFSET: 0x00BC4E70
 // FUNCTION: fn_19846
-void CEffectPrim::PrimFallingPetals() {
+void CEffectPrim::PrimWaterFallSpray() {
   FaceCamera<34>(this->slots);
 
   int ec;
@@ -6644,7 +6644,7 @@ void CEffectPrim::PrimColorPanel() {
 
 // OFFSET: 0x00BBC910
 // FUNCTION: fn_48816
-void CEffectPrim::PrimBladeTrail() {
+void CEffectPrim::PrimColdThrow() {
   FaceCamera<36>(this->slots);
 
   for (int index = 0; index < 4; index++) {
@@ -8002,17 +8002,17 @@ bool CEffectPrim::OnProcess() {
     case PP_SOULLINK:
     case PP_SOULPARTICLE:
     case PP_DRIFTING_SQUARES:
-    case PP_RISING_FAN2:
+    case PP_FROSTMYSTY:
     case PP_COLOR_PANEL:
     case PP_TWIN_FACING_SQUARES:
     case PP_BREATHING_WAVE:
-    case PP_GROUND_ARC_STEP:
-    case PP_DRIFTING_SPARKS:
+    case PP_BEGINSPELL_N1:
+    case PP_DUPLELIGHT:
     case PP_DRIFTING_RINGS:
-    case PP_RISING_FAN:
+    case PP_HALO_LAYERS:
     case PP_WAVE_HEIGHTS:
     case PP_SPIRAL_FADE:
-    case PP_GROUND_ARC:
+    case PP_BEGINSPELL_150:
     case PP_TWIN_SPIN:
     case PP_GLOW_DISC:
     case PP_WAVE_HEIGHTS_SLOW: {
@@ -8038,7 +8038,7 @@ bool CEffectPrim::OnProcess() {
       break;
     case PP_3DTEXTURE:
     case PP_3DCROSSTEXTURE:
-      this->MoveEffectPrimitive();
+      this->Prim3DTexture();
       break;
     case PP_2DTEXTUREORBIT:
       if (!this->Prim2DTextureOrbit()) {
@@ -8075,7 +8075,7 @@ bool CEffectPrim::OnProcess() {
       this->Prim3DParticleSpline();
       break;
     case PP_3DQUADHORN:
-      this->AdvanceEffectPrimitive();
+      this->Prim3DQuadHorn();
       break;
     case PP_3DQUADHORN2:
       this->Prim3DQuadHorn2();
@@ -8113,16 +8113,16 @@ bool CEffectPrim::OnProcess() {
       }
       break;
     case PP_3DCASTING:
-      this->UpdateStoneCurse();
+      this->Prim3DCasting();
       break;
-    case PP_GROUND_ARC_STEP:
-      this->PrimGI1();
+    case PP_BEGINSPELL_N1:
+      this->PrimBeginSpellN1();
       break;
     case PP_WAVE_HEIGHTS:
       this->PrimWaveHeights();
       break;
-    case PP_GROUND_ARC:
-      this->PrimGI4();
+    case PP_BEGINSPELL_150:
+      this->PrimBeginSpell150();
       break;
     case PP_WAVE_HEIGHTS_SLOW:
       this->PrimWaveHeightsSlow();
@@ -8131,7 +8131,7 @@ bool CEffectPrim::OnProcess() {
       this->Prim3DCasting2();
       break;
     case PP_3DCASTING_3:
-      this->UpdateFireWall();
+      this->Prim3DCasting3();
       break;
     case PP_3DCASTING_4:
       this->Prim3DCasting4();
@@ -8153,11 +8153,11 @@ bool CEffectPrim::OnProcess() {
     case PP_ASURACASTING:
       this->PrimAsuraCasting();
       break;
-    case PP_RISING_FAN:
-      this->PrimRisingFan();
+    case PP_HALO_LAYERS:
+      this->PrimHaloLayers();
       break;
-    case PP_RISING_FAN2:
-      this->PrimRisingFan2();
+    case PP_FROSTMYSTY:
+      this->PrimFrostMysty();
       break;
     case PP_HITLINE:
       this->PrimHitLine();
@@ -8166,13 +8166,13 @@ bool CEffectPrim::OnProcess() {
       this->PrimHitLine3();
       break;
     case PP_STORMKICK:
-      this->PrimSpinFade();
+      this->PrimStormKick();
       break;
     case PP_ELECTRIC:
       this->PrimElectric();
       break;
-    case PP_TRAIL_SHIFT:
-      this->PrimTrailShift();
+    case PP_INFRAREDSCAN:
+      this->PrimInfraredScan();
       break;
     case PP_ELECTRIC2:
       this->PrimElectric2();
@@ -8218,19 +8218,19 @@ bool CEffectPrim::OnProcess() {
       this->Prim3DAura();
       break;
     case PP_TWIN_SPIN:
-      this->PrimTwinSpin();
+      this->PrimTwinPulse();
       break;
     case PP_MAPMAGICZONE:
       this->PrimMapMagicZone();
       break;
     case PP_GROUNDSHAKE:
-      this->PrimGrowFollow();
+      this->PrimGroundShake();
       break;
     case PP_3DAURA_2:
       this->PrimFloatingMotes();
       break;
     case PP_DRIFTING_SQUARES:
-      this->PrimDriftingSquares();
+      this->PrimYellowFly();
       break;
     case PP_MAPPARTICLE:
       this->PrimMapParticle();
@@ -8241,14 +8241,14 @@ bool CEffectPrim::OnProcess() {
     case PP_SOULPARTICLE:
       this->PrimSoulParticle();
       break;
-    case PP_WANDERING_FLAMES:
-      this->PrimWanderingFlames();
+    case PP_FLYING_NOTES:
+      this->PrimFlyingNotes();
       break;
-    case PP_WANDERING_FLAMES2:
-      this->PrimWanderingFlames2();
+    case PP_SWARMING_NOTES:
+      this->PrimSwarmingNotes();
       break;
-    case PP_ORBIT_FADE:
-      this->PrimOrbitFade();
+    case PP_RAIN_PARTICLE:
+      this->PrimRainParticle();
       break;
     case PP_SOULLINK:
       this->PrimSoulLinkLight();
@@ -8262,11 +8262,11 @@ bool CEffectPrim::OnProcess() {
     case PP_PEONG:
       this->PrimPeong();
       break;
-    case PP_FALLING_PETALS:
-      this->PrimFallingPetals();
+    case PP_WATERFALL_SPRAY:
+      this->PrimWaterFallSpray();
       break;
-    case PP_FALLING_PETALS2:
-      this->PrimFallingPetals2();
+    case PP_WATER_SMOKE:
+      this->PrimWaterSmoke();
       break;
     case PP_GI_1:
       this->PrimGI1Heights();
@@ -8298,14 +8298,14 @@ bool CEffectPrim::OnProcess() {
     case PP_FOREST:
       this->PrimForest();
       break;
-    case PP_BOBBING:
-      this->PrimBobbing();
+    case PP_CIRCLELIGHT:
+      this->PrimCircleLight();
       break;
     case PP_WATERFALL:
       this->PrimWaterFallTicks();
       break;
-    case PP_WATERFALL_PANELS:
-      this->PrimWaterFall();
+    case PP_WATERFALL_ANI:
+      this->PrimWaterFallAni();
       break;
     case PP_RAINBOW:
       this->PrimRainbow();
@@ -8320,19 +8320,19 @@ bool CEffectPrim::OnProcess() {
       this->PrimSlash1();
       break;
     case PP_RECT_UP:
-      this->PrimPulseRing();
+      this->PrimRectUp();
       break;
     case PP_COLOR_PANEL:
       this->PrimColorPanel();
       break;
     case PP_RECT_UP2:
-      this->PrimFadingColumns();
+      this->PrimRectUp2();
       break;
     case PP_INTIMIDATE:
       this->PrimIntimidate();
       break;
     case PP_TEIHIT1:
-      this->PrimExpandPulse();
+      this->PrimTeiHit1();
       break;
     case PP_SOULBREAKER:
       this->PrimSoulBreaker();
@@ -8344,7 +8344,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimSTIN();
       break;
     case PP_STIN2:
-      this->PrimSTIN3();
+      this->PrimSTIN2();
       break;
     case PP_STIN4:
       this->PrimSTIN4();
@@ -8414,12 +8414,12 @@ bool CEffectPrim::OnProcess() {
       }
       break;
     case PP_TWIN_FACING_SQUARES:
-      if (!this->PrimCHOOKGI()) {
+      if (!this->PrimTwinFacingSquares()) {
         return false;
       }
       break;
-    case PP_DRIFTING_SPARKS:
-      if (!this->PrimDriftingSparks()) {
+    case PP_DUPLELIGHT:
+      if (!this->PrimDupleLight()) {
         return false;
       }
       break;
@@ -8430,7 +8430,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimTripleAttack();
       break;
     case PP_CLOUD:
-      this->PrimFieldFireflies();
+      this->PrimCloud();
       break;
     case PP_TWILIGHT:
       this->PrimTwilight();
@@ -8440,7 +8440,7 @@ bool CEffectPrim::OnProcess() {
       break;
     case PP_GUMGANG:
     case PP_DOUBLEGUMGANG:
-      this->PrimFloatingBubbles();
+      this->PrimGumGang();
       break;
     case PP_LANDPROTECTOR:
       this->PrimLandProtector();
@@ -8448,8 +8448,8 @@ bool CEffectPrim::OnProcess() {
     case PP_TEXTURE_SPIN:
       this->PrimTextureSpin();
       break;
-    case PP_GROUND_SQUARE_BLEND:
-      this->FollowMasterAndTickSlots2();
+    case PP_WATER_FADE:
+      this->PrimWaterFade();
       break;
     case PP_HERMODE:
       this->PrimHermode();
@@ -8494,7 +8494,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimTanji2();
       break;
     case PP_PRESSURE:
-      this->PrimBubbleSwirl();
+      this->PrimPressure();
       break;
     case PP_BUBBLE_DROP:
       this->PrimBubbleDrop();
@@ -8518,7 +8518,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimScrollTexture();
       break;
     case PP_FOLDING_RIBBON:
-      this->PrimFramePhase();
+      this->PrimFoldingRibbon();
       break;
     case PP_FIRSTAID:
       this->PrimFirstAid();
@@ -8551,7 +8551,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimCallZone();
       break;
     case PP_BLIND:
-      this->PrimFadeInFollow();
+      this->PrimBlind();
       break;
     case PP_POISON:
     case PP_COLORED_FLASH:
@@ -8563,8 +8563,8 @@ bool CEffectPrim::OnProcess() {
     case PP_PARTICLE_UP:
       this->PrimParticleUp();
       break;
-    case PP_RANDOM_SPIN:
-      this->PrimRandomSpin();
+    case PP_SPIN_SQUARES:
+      this->PrimSpinSquares();
       break;
     case PP_BOTTOM:
       this->PrimBottom();
@@ -8581,8 +8581,8 @@ bool CEffectPrim::OnProcess() {
     case PP_EFFECTTEXTURE2:
       this->PrimEffectTexture2();
       break;
-    case PP_RISE_FOLLOW:
-      this->PrimRiseFollow();
+    case PP_STRETCH:
+      this->PrimStretch();
       break;
     case PP_EFFECTTEXTURE_ANI:
       this->PrimEffectTexture_Ani();
@@ -8590,11 +8590,11 @@ bool CEffectPrim::OnProcess() {
     case PP_FRAME_FADE:
       this->PrimFrameFade();
       break;
-    case PP_ANIMATED_FLASH:
-      this->PrimAnimatedFlash();
+    case PP_FIRETHROW:
+      this->PrimFireThrow();
       break;
-    case PP_BLADE_TRAIL:
-      this->PrimBladeTrail();
+    case PP_COLDTHROW:
+      this->PrimColdThrow();
       break;
     case PP_BOTTOM2:
       this->PrimBottom2();

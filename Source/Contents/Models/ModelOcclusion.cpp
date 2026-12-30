@@ -76,7 +76,7 @@ int Intersects(const segment3d& ray, const OrientedBounds& bounds) {
 }
 // OFFSET: 0x00AB7810
 // FUNCTION: fn_17487
-void C3dActor::MarkOccluded(const float* ray) {
+void C3dActor::MarkIfOccluding(const float* ray) {
   if (this->occlusionEnabled == 1 && Intersects(*reinterpret_cast<const segment3d*>(ray), this->oriented)) {
     this->occluded = 1;
   }

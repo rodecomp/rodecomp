@@ -128,7 +128,7 @@ const char* CSession::GetPetHungryStateKey(int state) const {
 
 // OFFSET: 0x00E12830
 // FUNCTION: fn_23817
-int CSession::GetPetEmotionNumber(int job, int action, int hungerLevel) {
+int CSession::GetPetTalkNumber(int job, int action, int hungerLevel) {
   if (g_session.cachedSex != g_session.currentSex) {
     g_session.cachedSex = g_session.currentSex;
   }
@@ -155,7 +155,7 @@ bool CSession::IsPetAccessory(int itemId) {
 
 // OFFSET: 0x00E19BB0
 // FUNCTION: fn_23847
-void CSession::InitPetActionTable() {
+void CSession::InitPetEmotionTable() {
   CCashEmotionMgr*& emotionMgr = g_cashEmotionMgr;
   const int hng = emotionMgr->FindEmotionId("ET_HNG");
   const int kik = emotionMgr->FindEmotionId("ET_KIK");

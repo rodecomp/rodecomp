@@ -3,6 +3,6 @@
 
 #include <string>
 
-const char* ScriptMapName(std::string name);
+const char* BaseMapName(std::string name);
 
 #endif

@@ -20,11 +20,11 @@ void UIListBoxNavi::AddLine(const char* text) {
   this->lineColors.push_back(0);
   const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   this->contentWidth = std::max(this->contentWidth, width);
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x0054FFA0
 // FUNCTION: fn_01965
-unsigned char IsValidIdentChar(char value) {
+unsigned char IsHexDigit(char value) {
   return g_colorHexDigit[static_cast<unsigned char>(value)];
 }

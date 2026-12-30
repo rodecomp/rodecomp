@@ -641,7 +641,7 @@ void UpdateDataPak() {
 
 // OFFSET: 0x00E57E60
 // FUNCTION: fn_24361
-HANDLE StartClientProcess(char* program) {
+HANDLE StartProgramWithLaunchArguments(char* program) {
   char commandLine[1024];
   std::memset(commandLine, 0, sizeof(commandLine));
   if (g_session.m_launchPassCommandLine) {
@@ -704,7 +704,7 @@ bool ReplaceClientExecutable(char* executable, const char* update) {
     return false;
   }
 
-  StartClientProcess(executable);
+  StartProgramWithLaunchArguments(executable);
   return true;
 }
 
@@ -1119,7 +1119,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   }
 
   BinkSetSoundSystem(BinkOpenDirectSound, 0);
-  if (!InitUnhandledExceptionHandler(reinterpret_cast<int (*)()>(&IgnoreNull))) {
+  if (!InitUnhandledExceptionHandler(reinterpret_cast<int (*)()>(&OnUnhandledException))) {
     const std::array<char, 22> failureSource = OBFUSCATE_SOURCE_ARRAY_CHAR("minidump install fail", 0xEB3D4FAB0FC183DBULL);
     EncryptedName<sizeof(failureSource), 0xEB3D4FAB0FC183DBULL>& failure = OBFUSCATE_DECRYPT_NAME(0xEB3D4FAB0FC183DBULL, failureSource);
     ShowErrorDialog(failure.Text(), MB_OK);
@@ -1307,7 +1307,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   char* setupPath = const_cast<char*>(setup.Text());
   while (ReadSetup() == 0) {
     if (_access(setupPath, 0) == 0) {
-      WaitForSingleObject(StartClientProcess(setupPath), INFINITE);
+      WaitForSingleObject(StartProgramWithLaunchArguments(setupPath), INFINITE);
     }
   }
 
@@ -1383,7 +1383,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
 
   InitTimer(60);
   SetFocus(hWnd);
-  if (GetRenderSystemHolder()->IsWindowed()) {
+  if (GetRenderSystemHolder()->IsFullscreen()) {
     ShowCursor(FALSE);
   }
 
@@ -1446,7 +1446,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   g_windowMgr.DestroyBackgroundSurface();
   GetRagConnection().Close();
   Cleanup();
-  g_windowMgr.Shutdown();
+  g_windowMgr.DestroyAllWindows();
   g_windowMgr.SaveUIRectInfo();
   g_navigationManager.SaveSettings();
   g_session.SaveOptionInfo();

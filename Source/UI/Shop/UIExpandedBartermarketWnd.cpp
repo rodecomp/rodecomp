@@ -51,7 +51,7 @@ void UIExpandedBarterItemPurchaseWnd::DragAndDrop(int x, int y, std::intptr_t va
   CGameMode* mode = g_modeMgr.GetGameMode();
   const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(value);
   if (drag->source == DRAG_BARTER_MARKET) {
-    if (g_session.IsEquipItemType(drag->type) == true || g_session.IsShadowItemType(drag->type) == true) {
+    if (g_session.IsEquipItemType(drag->type) == true || g_session.IsCashPointItemType(drag->type) == true) {
       this->SendMsg(0, UM_DROP, 0, 0, 0, 0);
       return;
     }
@@ -83,12 +83,12 @@ void UIExpandedBartermarketWnd::DragAndDrop(int x, int y, std::intptr_t value) {
 void UIExpandedBarterItemPurchaseWnd::DrawBackground() {
   const int leftTiles = (this->geometry.height - 46) / 8 + ((this->geometry.height - 46) % 8 != 0);
   for (int tile = 0; tile < leftTiles; ++tile) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
     this->DrawBitmap(0, tile * 8 + 17, bitmap, false);
   }
   const int rightTiles = (this->geometry.height - 46) / 8 + ((this->geometry.height - 46) % 8 != 0);
   for (int tile = 0; tile < rightTiles; ++tile) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
     this->DrawBitmap(this->geometry.width - bitmap->image.width, tile * 8 + 17, bitmap, false);
   }
 
@@ -105,12 +105,12 @@ void UIExpandedBarterItemPurchaseWnd::DrawBackground() {
 void UIExpandedBartermarketWnd::DrawBackground() {
   const int leftTiles = (this->geometry.height - 46) / 8 + ((this->geometry.height - 46) % 8 != 0);
   for (int tile = 0; tile < leftTiles; ++tile) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
     this->DrawBitmap(0, tile * 8 + 17, bitmap, false);
   }
   const int rightTiles = (this->geometry.height - 46) / 8 + ((this->geometry.height - 46) % 8 != 0);
   for (int tile = 0; tile < rightTiles; ++tile) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
     this->DrawBitmap(this->geometry.width - bitmap->image.width, tile * 8 + 17, bitmap, false);
   }
 
@@ -141,7 +141,7 @@ void UIExpandedBartermarketWnd::DrawEntryFrames(const BarterMarketEntry& entry, 
 
 // OFFSET: 0x00845DC0
 // FUNCTION: fn_50863
-void UIExpandedBarterItemPurchaseWnd::DrawHoverRegion(int x, int y) {
+void UIExpandedBarterItemPurchaseWnd::DrawSelectedRow(int x, int y) {
   unsigned hoverRed;
   unsigned hoverGreen;
   unsigned hoverBlue;
@@ -151,7 +151,7 @@ void UIExpandedBarterItemPurchaseWnd::DrawHoverRegion(int x, int y) {
 
 // OFFSET: 0x00845E20
 // FUNCTION: fn_50864
-void UIExpandedBartermarketWnd::DrawHoverRegion(int x, int y) {
+void UIExpandedBartermarketWnd::DrawSelectedRow(int x, int y) {
   unsigned hoverRed;
   unsigned hoverGreen;
   unsigned hoverBlue;
@@ -220,7 +220,7 @@ std::pair<bool, BarterMarketEntry> UIExpandedBartermarketWnd::GetEntryAt(int x, 
 
 // OFFSET: 0x008462C0
 // FUNCTION: fn_10580
-std::pair<bool, BarterMarketEntry> UIExpandedBarterItemPurchaseWnd::GetEntryOrChunkAt(int x, int y) {
+std::pair<bool, BarterMarketEntry> UIExpandedBarterItemPurchaseWnd::GetEntryOrRequiredItemAt(int x, int y) {
   if (!this->IsInEntryArea(x, y)) {
     return std::make_pair(false, BarterMarketEntry());
   }
@@ -258,7 +258,7 @@ std::pair<bool, BarterMarketEntry> UIExpandedBarterItemPurchaseWnd::GetEntryOrCh
 
 // OFFSET: 0x00846590
 // FUNCTION: fn_10581
-std::pair<bool, BarterMarketEntry> UIExpandedBartermarketWnd::GetEntryOrChunkAt(int x, int y) {
+std::pair<bool, BarterMarketEntry> UIExpandedBartermarketWnd::GetEntryOrRequiredItemAt(int x, int y) {
   if (!this->IsInEntryArea(x, y)) {
     return std::make_pair(false, BarterMarketEntry());
   }
@@ -421,7 +421,7 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
         return 0;
       }
 
-      if (g_session.HasItemCount(chunk->itemId, chunk->refine) == true) {
+      if (g_session.IsWearingRefinedItem(chunk->itemId, chunk->refine) == true) {
         if (this->GetInventoryItemCount(chunk->itemId, chunk->refine) <= 0) {
           mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
           g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
@@ -433,15 +433,15 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
 
     if (g_session.IsEquipItemType(mode->drag.type) == true) {
       CExpandedBarterMarketItemMgr* itemMgr = g_expandedBarterMarketItemMgr;
-      if (itemMgr->HasEntryByName(mode->drag.name) == true) {
+      if (itemMgr->HasPurchaseItemByName(mode->drag.name) == true) {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_EQUIPITEM_OLNY_ONE)), 255, 0, 0, 0);
         return 0;
       }
-    } else if (g_session.IsShadowItemType(mode->drag.type) == true) {
+    } else if (g_session.IsCashPointItemType(mode->drag.type) == true) {
       CExpandedBarterMarketItemMgr* itemMgr = g_expandedBarterMarketItemMgr;
-      if (itemMgr->HasEntryByName(mode->drag.name) == true) {
+      if (itemMgr->HasPurchaseItemByName(mode->drag.name) == true) {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_ONE_AT_A_TIME)), 255, 0, 0, 0);
@@ -449,7 +449,7 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
       }
     }
 
-    const int value = g_expandedBarterMarketItemMgr->GetValueById(mode->drag.barterId);
+    const int value = g_expandedBarterMarketItemMgr->GetPurchaseQuantity(mode->drag.barterId);
     if (this->ExceedsItemLimit(mode->drag.quantity, value)) {
       char buffer[200];
       std::memset(buffer, 0, sizeof(buffer));
@@ -482,7 +482,7 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
       break;
     }
 
-    g_expandedBarterMarketItemMgr->AddEntry(found.second);
+    g_expandedBarterMarketItemMgr->AddPurchaseItem(found.second);
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     g_windowMgr.LookupWindow(WID_EXPANDEDBARTERMARKETWND)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
@@ -492,7 +492,7 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
     CGameMode* mode = g_modeMgr.GetGameMode();
     switch (a) {
     case ID_OK:
-      if (this->Purchase()) {
+      if (this->ValidatePurchase()) {
         mode->SendMsg(MM_NPC_EXPANDED_BARTER_MARKET_PURCHASE, 0, 0, 0, 0);
         mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
         g_expandedBarterMarketItemMgr->Clear();
@@ -557,7 +557,7 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
 
   case UM_REFRESHITEM: {
     this->entries.erase(this->entries.begin(), this->entries.end());
-    std::vector<BarterMarketEntry>* entries = g_expandedBarterMarketItemMgr->GetEntries();
+    std::vector<BarterMarketEntry>* entries = g_expandedBarterMarketItemMgr->GetPurchaseItems();
     for (std::vector<BarterMarketEntry>::iterator it = entries->begin(); it != entries->end(); ++it) {
       this->entries.push_back(*it);
     }
@@ -579,14 +579,14 @@ int UIExpandedBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intpt
   switch (message) {
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    std::pair<bool, BarterMarketEntry> found = g_expandedBarterMarketItemMgr->FindEntry(mode->drag.barterId);
+    std::pair<bool, BarterMarketEntry> found = g_expandedBarterMarketItemMgr->FindPurchaseItem(mode->drag.barterId);
     if (!found.first) {
       mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       break;
     }
 
     found.second.value = mode->drag.quantity;
-    g_expandedBarterMarketItemMgr->RemoveEntry(found.second);
+    g_expandedBarterMarketItemMgr->RemovePurchaseItem(found.second);
     g_windowMgr.LookupWindow(WID_EXPANDEDBARTERITEMPURCHASEWND)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
@@ -754,7 +754,7 @@ void UIExpandedBartermarketWnd::OnLBtnDown(int x, int y) {
 // OFFSET: 0x00848E70
 // FUNCTION: fn_10592
 void UIExpandedBarterItemPurchaseWnd::OnRBtnDown(int x, int y) {
-  std::pair<bool, BarterMarketEntry> found = this->GetEntryOrChunkAt(x, y);
+  std::pair<bool, BarterMarketEntry> found = this->GetEntryOrRequiredItemAt(x, y);
   if (found.first == true) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     ITEM_INFO item = found.second.ToItemInfo();
@@ -767,7 +767,7 @@ void UIExpandedBarterItemPurchaseWnd::OnRBtnDown(int x, int y) {
 // OFFSET: 0x00848F50
 // FUNCTION: fn_10593
 void UIExpandedBartermarketWnd::OnRBtnDown(int x, int y) {
-  std::pair<bool, BarterMarketEntry> found = this->GetEntryOrChunkAt(x, y);
+  std::pair<bool, BarterMarketEntry> found = this->GetEntryOrRequiredItemAt(x, y);
   if (found.first == true) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     if (window) {
@@ -867,7 +867,7 @@ void UIExpandedBarterPurchaseButton::OnMouseHover(int x, int y) {
   int tooltipX;
   int tooltipY;
   std::string text;
-  std::vector<BarterChunk16> chunks = *g_expandedBarterMarketItemMgr->GetChunks();
+  std::vector<BarterChunk16> chunks = *g_expandedBarterMarketItemMgr->GetRequiredItems();
   int index = 0;
   for (std::vector<BarterChunk16>::iterator chunk = chunks.begin(); chunk != chunks.end();) {
     ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(chunk->itemId));
@@ -927,7 +927,7 @@ int UIExpandedBarterItemPurchaseWnd::GetInventoryItemCount(int itemId, int refin
 // FUNCTION: fn_10583
 void UIExpandedBarterItemPurchaseWnd::OnCreate(int width, int height) {
   this->resizer = new UIResizer();
-  this->resizer->SetSize(16, 16);
+  this->resizer->CreateWithSize(16, 16);
   this->resizer->SetDirection(RESIZE_BOTTOM);
   this->resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -942,7 +942,7 @@ void UIExpandedBarterItemPurchaseWnd::OnCreate(int width, int height) {
   this->buyButton->SetBitmap("유저인터페이스\\btn_buy.bmp", BUTTON_STATE_NORMAL, 0);
   this->buyButton->SetBitmap("유저인터페이스\\btn_buy_a.bmp", BUTTON_STATE_HOVER, 0);
   this->buyButton->SetBitmap("유저인터페이스\\btn_buy_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->buyButton->SetSize(this->buyButton->BitmapWidth(), this->buyButton->BitmapHeight());
+  this->buyButton->CreateWithSize(this->buyButton->BitmapWidth(), this->buyButton->BitmapHeight());
   this->buyButton->Move(this->geometry.width - 105, this->geometry.height - 24);
   this->buyButton->SetId(ID_OK);
   this->AddChild(this->buyButton);
@@ -951,7 +951,7 @@ void UIExpandedBarterItemPurchaseWnd::OnCreate(int width, int height) {
   this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel.bmp", BUTTON_STATE_NORMAL, 0);
   this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", BUTTON_STATE_HOVER, 0);
   this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->cancelButton->SetSize(this->cancelButton->BitmapWidth(), this->cancelButton->BitmapHeight());
+  this->cancelButton->CreateWithSize(this->cancelButton->BitmapWidth(), this->cancelButton->BitmapHeight());
   this->cancelButton->Move(this->geometry.width - 60, this->geometry.height - 24);
   this->cancelButton->SetId(ID_CANCEL);
   this->AddChild(this->cancelButton);
@@ -963,9 +963,9 @@ void UIExpandedBarterItemPurchaseWnd::OnCreate(int width, int height) {
 
 // OFFSET: 0x00845220
 // FUNCTION: fn_10575
-bool UIExpandedBarterItemPurchaseWnd::Purchase() {
+bool UIExpandedBarterItemPurchaseWnd::ValidatePurchase() {
   std::map<std::string, int> totals;
-  std::vector<BarterMarketEntry> entries = *g_expandedBarterMarketItemMgr->GetEntries();
+  std::vector<BarterMarketEntry> entries = *g_expandedBarterMarketItemMgr->GetPurchaseItems();
 
   int count = g_session.GetNumInventoryItems() + g_session.CountDistinctEquippedItems() + g_session.CountDistinctCostumeItems();
 
@@ -978,7 +978,7 @@ bool UIExpandedBarterItemPurchaseWnd::Purchase() {
     }
 
     const int type = it->itemType;
-    if (g_session.IsEquipItemType(type) == true || g_session.IsShadowItemType(type) == true) {
+    if (g_session.IsEquipItemType(type) == true || g_session.IsCashPointItemType(type) == true) {
       ++count;
     } else {
       g_session.FindInventoryIndexByItemId(std::atoi(it->name.c_str()));
@@ -1016,7 +1016,7 @@ bool UIExpandedBarterItemPurchaseWnd::Purchase() {
 // FUNCTION: fn_10584
 void UIExpandedBartermarketWnd::OnCreate(int width, int height) {
   this->resizer = new UIResizer();
-  this->resizer->SetSize(16, 16);
+  this->resizer->CreateWithSize(16, 16);
   this->resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -1055,7 +1055,7 @@ void UIExpandedBarterItemPurchaseWnd::Paint() {
     const int y = visible * 64;
     this->DrawEntryFrames(*it, visible);
     if (this->hoveredRow == index) {
-      this->DrawHoverRegion(40, y + 17);
+      this->DrawSelectedRow(40, y + 17);
     }
 
     this->DrawItemAndQuantity(44, y + 21, it->ToItemInfo(), 0, 0);
@@ -1113,13 +1113,13 @@ void UIExpandedBartermarketWnd::Paint() {
     const int leftHeight = this->geometry.height - 46;
     const int leftTiles = leftHeight / 8 + (leftHeight % 8 != 0);
     for (int tile = 0; tile < leftTiles; ++tile) {
-      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
       this->DrawBitmap(0, tile * 8 + 17, bitmap, false);
     }
     const int rightHeight = this->geometry.height - 46;
     const int rightTiles = rightHeight / 8 + (rightHeight % 8 != 0);
     for (int tile = 0; tile < rightTiles; ++tile) {
-      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
       this->DrawBitmap(this->geometry.width - bitmap->image.width, tile * 8 + 17, bitmap, false);
     }
 
@@ -1141,13 +1141,13 @@ void UIExpandedBartermarketWnd::Paint() {
     const int y = visible * 64;
     this->DrawEntryFrames(*it, visible);
     if (this->hoveredRow == index) {
-      this->DrawHoverRegion(40, y + 17);
+      this->DrawSelectedRow(40, y + 17);
     }
 
     if (it->unlimited == true) {
       this->DrawItemIcon(44, y + 21, it->ToItemInfo(), 0);
     } else if (it->value == 0) {
-      this->DrawItemAndQuantityAuxiliary(1, 44, y + 21, it->ToItemInfo(), 1, 0);
+      this->DrawTintedItemAndQuantity(1, 44, y + 21, it->ToItemInfo(), 1, 0);
     } else {
       this->DrawItemAndQuantity(44, y + 21, it->ToItemInfo(), 1, 0);
     }
@@ -1168,7 +1168,7 @@ void UIExpandedBartermarketWnd::Paint() {
       chunkItem.refiningLevel = chunk->refine;
       const int chunkX = 76 + chunkIndex * 42;
       if (it->value == 0) {
-        this->DrawItemAndQuantityAuxiliary(1, chunkX, y + 49, chunkItem, 1, 0);
+        this->DrawTintedItemAndQuantity(1, chunkX, y + 49, chunkItem, 1, 0);
       } else {
         this->DrawItemAndQuantity(chunkX, y + 49, chunkItem, 1, 0);
       }

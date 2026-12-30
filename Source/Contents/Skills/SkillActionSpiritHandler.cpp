@@ -28,14 +28,14 @@ class CEfstAction_HOGOGONG : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SH_HOGOGONG_STRIKE : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_SH_KI_SUL_WATER_SPRAYING : public CSkillAction {
@@ -82,7 +82,7 @@ class CSkillAction_SH_HYUN_ROKS_BREEZE : public CSkillAction {
 public:
   bool KeepSkillAttackMotion(int argument) override;
   void OnSkillCast(int level, CGameActor* source) override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillAction_SH_HYUN_ROK_CANNON : public CSkillAction {
@@ -106,7 +106,7 @@ class CEfstAction_TEMPORARY_COMMUNION : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SH_BLESSING_OF_MYSTICAL_CREATURES : public CSkillAction {
@@ -331,7 +331,7 @@ void CEfstAction_HOGOGONG::OnEfstEnd(int efstId, int argument2, int argument3, i
 
 // OFFSET: 0x0079F290
 // FUNCTION: fn_08938
-void CEfstAction_HOGOGONG::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_HOGOGONG::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -351,7 +351,7 @@ void CSkillAction_SH_HOGOGONG_STRIKE::OnSkillCast(int level, CGameActor* source)
 
 // OFFSET: 0x0079F2F0
 // FUNCTION: fn_08941
-void CSkillAction_SH_HOGOGONG_STRIKE::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_SH_HOGOGONG_STRIKE::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("hogogong_strike"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -514,7 +514,7 @@ void CSkillAction_SH_HYUN_ROKS_BREEZE::OnSkillCast(int level, CGameActor* source
 
 // OFFSET: 0x007A04E0
 // FUNCTION: fn_08956
-int CSkillAction_SH_HYUN_ROKS_BREEZE::GetSkillScopeType() {
+int CSkillAction_SH_HYUN_ROKS_BREEZE::GetSkillScopeSize() {
   return 9;
 }
 
@@ -597,7 +597,7 @@ void CEfstAction_TEMPORARY_COMMUNION::OnEfstEnd(int efstId, int argument2, int a
 
 // OFFSET: 0x007A0FD0
 // FUNCTION: fn_08964
-void CEfstAction_TEMPORARY_COMMUNION::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_TEMPORARY_COMMUNION::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 

@@ -67,7 +67,7 @@ class CSkillAction_DR_HUNGER : public CSkillAction_DamageWereWolfForm {
 public:
   int GetSkillAttackMotion() override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_DR_CRUEL_BITE : public CSkillAction_DamageWereWolfForm {
@@ -108,7 +108,7 @@ class CSkillAction_DR_SHOOTING_FEATHER : public CSkillAction_DamageWereRaptorFor
 public:
   int GetSkillAttackMotion() override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_DR_FLICKING_TONADO : public CSkillAction_DamageWereRaptorForm {
@@ -382,7 +382,7 @@ void CSkillAction_DR_HUNGER::OnSkillEffect(int level, CGameActor* source, CGameA
 
 // OFFSET: 0x00620BE0
 // FUNCTION: fn_04479
-void CSkillAction_DR_HUNGER::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_DR_HUNGER::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (!source) {
     return;
   }
@@ -1173,7 +1173,7 @@ void CSkillAction_DR_SHOOTING_FEATHER::OnSkillEffect(int level, CGameActor* sour
 
 // OFFSET: 0x00621830
 // FUNCTION: fn_04496
-void CSkillAction_DR_SHOOTING_FEATHER::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_DR_SHOOTING_FEATHER::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   this->SpawnAttack00Effect(source, target);
 }
 

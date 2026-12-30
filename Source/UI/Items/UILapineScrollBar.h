@@ -32,7 +32,7 @@ public:
   void Create(int width, int height);
   UILapineUpgradeBox_IngredientInfoWnd* FindSelected();
   bool AddIngredient(std::uint32_t identity);
-  bool CanUseIngredient(std::uint32_t identity);
+  bool TakeIngredient(std::uint32_t identity);
 
   /* 00B0 */ std::vector<ITEM_INFO> materials;
   /* 00BC */ std::vector<UILapineUpgradeBox_IngredientInfoWnd*> items;
@@ -96,9 +96,9 @@ public:
   void OnLBtnDown(int x, int y) override;
   void NotifyWindow(int unused, int alsoUnused);
   void OnRBtnDown(int x, int y) override;
-  void SetIngredient(int id);
+  void SetBoxItem(int id);
   void AddMaterial(int id, int quantity);
-  ITEM_INFO ReadMaterial(int x, int y);
+  ITEM_INFO ItemAt(int x, int y);
   std::pair<int, int> MaterialPosition(int index);
   void SetWaiting(unsigned char waiting);
 

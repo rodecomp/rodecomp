@@ -152,7 +152,7 @@ std::uint32_t MessengerMember::Deserialize(const std::vector<unsigned char>& dat
 
 // OFFSET: 0x0089C360
 // FUNCTION: fn_11586
-void UIPcGage::SetLimits(int first, int second) {
+void UIPcGage::SetSecondaryValues(int first, int second) {
   this->secondaryValue = first;
   this->secondaryMaximum = second;
   this->Invalidate();
@@ -175,7 +175,7 @@ void UIFriendOptionWnd::OnCreate(int, int) {
   int width = this->TextWidth(LookupMessage(MSI_AUTOOPEN_1ON1_WINDOW), 0, 0, 12, 0, 0) + 12;
   width = std::min(width, this->geometry.width - 15);
   this->option0Box = new UICheckBox();
-  this->option0Box->SetSize(width, 12);
+  this->option0Box->CreateWithSize(width, 12);
   this->option0Box->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_AUTOOPEN_1ON1_WINDOW));
   this->option0Box->Move(6, 21);
   this->option0Box->SetChecked(g_session.m_autoOpenWhisperWindow);
@@ -184,7 +184,7 @@ void UIFriendOptionWnd::OnCreate(int, int) {
   width = this->TextWidth(LookupMessage(MSI_AUTOOPENWHISPERLISTWND_FRIEND), 0, 0, 12, 0, 0) + 12;
   width = std::min(width, this->geometry.width - 15);
   this->option2Box = new UICheckBox();
-  this->option2Box->SetSize(width, 12);
+  this->option2Box->CreateWithSize(width, 12);
   this->option2Box->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_AUTOOPENWHISPERLISTWND_FRIEND));
   this->option2Box->Move(6, 37);
   this->option2Box->SetChecked(g_session.m_autoOpenFriendWhisperWindow);
@@ -193,7 +193,7 @@ void UIFriendOptionWnd::OnCreate(int, int) {
   width = this->TextWidth(LookupMessage(MSI_WHISPER_OPEN_SOUND), 0, 0, 12, 0, 0) + 12;
   width = std::min(width, this->geometry.width - 15);
   this->option1Box = new UICheckBox();
-  this->option1Box->SetSize(width, 12);
+  this->option1Box->CreateWithSize(width, 12);
   this->option1Box->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_WHISPER_OPEN_SOUND));
   this->option1Box->Move(6, 53);
   this->option1Box->SetChecked(g_session.m_whisperOpenSound);
@@ -282,10 +282,10 @@ void UIJobIconButton::Paint() {
   }
 
   if (!name.empty()) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name.c_str())));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name.c_str())));
     if (bitmap) {
       if (this->offline == 1) {
-        this->DrawAuxiliary(1, 0, 0, bitmap, true, false);
+        this->DrawTintedBitmap(1, 0, 0, bitmap, true, false);
       } else {
         this->DrawBitmap(0, 0, bitmap, true);
       }
@@ -344,7 +344,7 @@ UIMessengerGroupWnd::~UIMessengerGroupWnd() = default;
 // OFFSET: 0x0073A1C0
 // FUNCTION: fn_07702
 void UIMessengerGroupWnd::DropMember(int x, int y, int index) {
-  g_windowMgr.RetireTransientWindow();
+  g_windowMgr.RemoveDraggedPartyMember();
   if (x > this->geometry.x && x < this->geometry.x + this->geometry.width && y > this->geometry.y && y < this->geometry.y + this->geometry.height) {
     return;
   }
@@ -362,7 +362,7 @@ void UIMessengerGroupWnd::DropMember(int x, int y, int index) {
     if (x < g_windowMgr.miniPartyWidth + 23 && y > top) {
       int row = (y - top) / (g_windowMgr.miniPartyHeight + 3);
       cell = row;
-      if (g_windowMgr.FindSnapExcludedWindow(row)) {
+      if (g_windowMgr.FindMiniPartyWindowByCell(row)) {
         cell = g_windowMgr.FindMiniPartyCell();
       }
     } else {
@@ -379,7 +379,7 @@ void UIMessengerGroupWnd::DropMember(int x, int y, int index) {
 
 // OFFSET: 0x0073A3F0
 // FUNCTION: fn_07704
-MessengerMember UIMessengerGroupWnd::MemberAt(int x, int y) {
+MessengerMember UIMessengerGroupWnd::SelectMemberAt(int x, int y) {
   this->selected = -1;
   if (x < 2 || x > this->geometry.width - 2) {
     return MessengerMember(0);
@@ -406,7 +406,7 @@ MessengerMember UIMessengerGroupWnd::MemberAt(int x, int y) {
 // FUNCTION: fn_07703
 void UIMessengerGroupWnd::OpenMiniPartyWnd(int cell, const MessengerMember& member) {
   UIMiniPartyWnd* window = new UIMiniPartyWnd();
-  window->SetSize(174, 52);
+  window->CreateWithSize(174, 52);
   window->m_cell = cell;
   g_windowMgr.AddMiniPartyWindow(window);
   window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&member), 0, 0, 0);
@@ -439,7 +439,7 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
   this->iconModeButtons[1]->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_press.bmp", BUTTON_STATE_PRESSED, 0);
   {
     UIBitmapButton* maximize = this->iconModeButtons[1];
-    maximize->SetSize(maximize->BitmapWidth(), maximize->BitmapHeight());
+    maximize->CreateWithSize(maximize->BitmapWidth(), maximize->BitmapHeight());
   }
   this->iconModeButtons[1]->Move(this->geometry.width - 28, 3);
   this->iconModeButtons[1]->SetId(ID_RESTORE_PARTY_LIST);
@@ -447,14 +447,14 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
 
   for (int index = 0; index < 40; ++index) {
     this->gauges[index] = new UIPcGage();
-    this->gauges[index]->SetSize(60, 5);
+    this->gauges[index]->CreateWithSize(60, 5);
     this->gauges[index]->Move(-100, -100);
     this->AddChild(this->gauges[index]);
   }
 
   for (int index = 0; index < 40; ++index) {
     this->jobIcons[index] = new UIJobIconButton();
-    this->jobIcons[index]->SetSize(50, 50);
+    this->jobIcons[index]->CreateWithSize(50, 50);
     this->jobIcons[index]->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_NORMAL, 0);
     this->jobIcons[index]->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_HOVER, 0);
     this->jobIcons[index]->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_PRESSED, 0);
@@ -472,7 +472,7 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
     int tabValues[2] = {0, 1};
     for (int index = 0; index < 2; ++index) {
       this->tabs[index] = new UIRadioBtn();
-      this->tabs[index]->SetSize(tabWidths[index], 12);
+      this->tabs[index]->CreateWithSize(tabWidths[index], 12);
       this->tabs[index]->Move(index * 60 + 4, this->geometry.height - 16);
       this->tabs[index]->SetText(tabLabels[index]);
       this->tabs[index]->SendMsg(this, UM_SETSTATE, tabValues[index], 0, 0, 0);
@@ -493,7 +493,7 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
   }
 
   this->titleText = new UIStaticText();
-  this->titleText->SetSize(this->geometry.width - 57, 15);
+  this->titleText->CreateWithSize(this->geometry.width - 57, 15);
   this->titleText->SetTextFitted(title);
   this->titleText->Move(16, 2);
   this->titleText->shadow = 1;
@@ -569,7 +569,7 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
         this->buttons[index]->SetBitmap((prefix + number + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       }
 
-      this->buttons[index]->SetSize(
+      this->buttons[index]->CreateWithSize(
         this->buttons[index]->BitmapWidth(),
         this->buttons[index]->BitmapHeight()
       );
@@ -590,7 +590,7 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
   }
 
   this->resizeButton = new UIResizer();
-  this->resizeButton->SetSize(16, 16);
+  this->resizeButton->CreateWithSize(16, 16);
   this->resizeButton->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->resizeButton->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizeButton->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -611,13 +611,13 @@ void UIMessengerGroupWnd::Paint() {
   this->DrawRectOutline(0, 17, this->geometry.width, this->geometry.height - 38, 0xC0C0C0);
   this->DrawButtonBar(0, 0, 1);
 
-  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\mesbtn_left.bmp")));
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\mesbtn_left.bmp")));
   this->DrawBitmap(0, this->geometry.height - 40, left, false);
-  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\mesbtn_right.bmp")));
+  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\mesbtn_right.bmp")));
   this->DrawBitmap(this->geometry.width - right->image.width, this->geometry.height - 40, right, false);
   const int count = (this->geometry.width - 14) / 7 + ((this->geometry.width - 14) % 7 ? 1 : 0);
   for (int index = 0; index < count; ++index) {
-    auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\mesbtn_mid.bmp")));
+    auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\mesbtn_mid.bmp")));
     this->DrawBitmap(index * 7 + 7, this->geometry.height - 40, middle, false);
   }
 
@@ -626,12 +626,12 @@ void UIMessengerGroupWnd::Paint() {
   if (this->mode == MESSENGER_TAB_FRIEND) {
     memset(path, 0, sizeof(path));
     StringFormat(path, sizeof(path), static_cast<std::size_t>(-1), "%simg_friend1.bmp", prefix.c_str());
-    auto* friend1 = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    auto* friend1 = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
     if (this->sizeMode == 0) {
       this->DrawBitmap(147, 36, friend1, true);
     }
     StringFormat(path, sizeof(path), static_cast<std::size_t>(-1), "%simg_friend2.bmp", prefix.c_str());
-    auto* friend2 = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    auto* friend2 = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
     if (this->sizeMode == 0) {
       this->DrawBitmap(99, 193, friend2, true);
     }
@@ -675,7 +675,7 @@ void UIMessengerGroupWnd::Paint() {
 
       if (it->leader == 0) {
         sprintf(crownPath, "%sico_partyCrown.bmp", prefix.c_str());
-        auto* crown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(crownPath)));
+        auto* crown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(crownPath)));
         this->DrawBitmap(x + 2, this->iconPositions[this->sizeMode].y + top - 8, crown, true);
       }
 
@@ -730,7 +730,7 @@ void UIMessengerGroupWnd::Paint() {
       } else {
         sprintf(path, "%sicon_party_off.bmp", prefix.c_str());
       }
-      auto* status = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+      auto* status = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
       this->DrawBitmap(
         static_cast<int>(static_cast<float>(this->geometry.width) * 0.8f),
         static_cast<int>(static_cast<float>(this->rowHeight) * 0.65f + static_cast<float>(top)), status, true
@@ -738,7 +738,7 @@ void UIMessengerGroupWnd::Paint() {
 
       memset(path, 0, sizeof(path));
       sprintf(path, "%sbg_partymember.bmp", prefix.c_str());
-      auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+      auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
       this->DrawTextAt(this->geometry.width - 96, this->geometry.height - 16, LookupMessage(MSI_PARTYMEMBER), 0, 0, 12, 0, 0, 0
       );
       this->DrawBitmap(this->geometry.width - 58, this->geometry.height - 18, background, true);
@@ -785,7 +785,7 @@ void UIMessengerGroupWnd::Paint() {
       if (it->offline == 0) {
         char onlinePath[256];
         sprintf(onlinePath, "%s", "유저인터페이스\\basic_interface\\grp_online.bmp");
-        auto* online = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(onlinePath)));
+        auto* online = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(onlinePath)));
         this->DrawBitmap(x + 2, top + 4, online, true);
       }
     }
@@ -816,7 +816,7 @@ void UIMessengerGroupWnd::OnRBtnUp(int x, int y) {
   }
 
   const int previous = this->selected;
-  const MessengerMember member = this->MemberAt(x, y);
+  const MessengerMember member = this->SelectMemberAt(x, y);
   if (previous != this->selected) {
     this->Invalidate();
   }
@@ -839,7 +839,7 @@ void UIMessengerGroupWnd::OnLBtnDown(int x, int y) {
   }
 
   const int previous = this->selected;
-  MessengerMember member = this->MemberAt(x, y);
+  MessengerMember member = this->SelectMemberAt(x, y);
   if (previous != this->selected) {
     this->Invalidate();
   }
@@ -852,12 +852,12 @@ void UIMessengerGroupWnd::OnLBtnDown(int x, int y) {
         return;
       }
 
-      gameMode->SetDragIds(DRAG_MESSENGER_MEMBER, this->selected);
-      if (!g_windowMgr.transientWnd) {
+      gameMode->BeginDragMember(DRAG_MESSENGER_MEMBER, this->selected);
+      if (!g_windowMgr.draggedPartyMemberWnd) {
         UIDragMiniPartyWnd* window = new (std::nothrow) UIDragMiniPartyWnd(selectedMember);
-        window->SetSize(this->geometry.width, this->rowHeight);
+        window->CreateWithSize(this->geometry.width, this->rowHeight);
         window->Move(-1000, -1000);
-        g_windowMgr.ShowTransient(window);
+        g_windowMgr.ShowDraggedPartyMember(window);
         window->memberIndex = this->selected;
         window->sizeMode = this->sizeMode;
         window->MoveGauge(47, static_cast<int>(this->rowHeight * 0.76f));
@@ -893,7 +893,7 @@ void UIMessengerGroupWnd::OnLBtnUp(int x, int y) {
     window->geometry.alphaStart = timeGetTime();
   }
 
-  g_windowMgr.RetireTransientWindow();
+  g_windowMgr.RemoveDraggedPartyMember();
 }
 
 // OFFSET: 0x0073D0E0
@@ -913,7 +913,7 @@ void UIMessengerGroupWnd::OnMouseHover(int x, int y) {
   }
 
   const int previous = this->selected;
-  const MessengerMember member = this->MemberAt(x, y);
+  const MessengerMember member = this->SelectMemberAt(x, y);
   if (previous != this->selected) {
     this->Invalidate();
   }
@@ -1089,7 +1089,7 @@ void UIMessengerGroupWnd::UpdateGauges() {
         this->gauges[index]->Move(47, static_cast<int>(static_cast<float>(this->rowHeight) * 0.76f + static_cast<float>(y)));
       }
       if (pc && !it->offline) {
-        this->gauges[index]->SetColor(0x444444);
+        this->gauges[index]->SetEmptyColor(0x444444);
       } else if (this->gauges[index]->geometry.x != -100) {
         this->gauges[index]->Move(-100, -100);
       }
@@ -1418,7 +1418,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           }
           g_windowMgr.SendNotice(
             UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(member.name.c_str()), reinterpret_cast<std::intptr_t>(tag),
-            reinterpret_cast<std::intptr_t>(g_session.ShortcutFilename(member.characterId).c_str()), 0, 0
+            reinterpret_cast<std::intptr_t>(g_session.GetCharacterCode(member.characterId).c_str()), 0, 0
           );
         }
       }
@@ -1794,7 +1794,7 @@ UIMiniPartyInfoWnd::~UIMiniPartyInfoWnd() = default;
 void UIMiniPartyInfoWnd::OnCreate(int width, int) {
   if (!this->m_gauge) {
     this->m_gauge = new UIPcGage();
-    this->m_gauge->SetSize(static_cast<int>(static_cast<float>(width) * 0.38f), 5);
+    this->m_gauge->CreateWithSize(static_cast<int>(static_cast<float>(width) * 0.38f), 5);
     this->m_gauge->Move(35, 23);
     this->AddChild(this->m_gauge);
   }
@@ -1803,7 +1803,7 @@ void UIMiniPartyInfoWnd::OnCreate(int width, int) {
 // OFFSET: 0x00AA24D0
 // FUNCTION: fn_17213
 void UIWindowMgr::MoveTransient(int x, int y) {
-  UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->transientWnd);
+  UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->draggedPartyMemberWnd);
   if (transient && transient->member.valid) {
     transient->Move(x - transient->dragStartX, y - transient->dragStartY);
   }

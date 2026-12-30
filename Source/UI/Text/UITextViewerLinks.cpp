@@ -29,10 +29,10 @@ static const std::string g_viewerQuestTagEnd = "</QUEST>";
 
 // OFFSET: 0x0091B800
 // FUNCTION: fn_12605
-std::string UINewChatWnd::ConvertChat(const std::string& text) {
+std::string UINewChatWnd::ResolveTextLinks(const std::string& text) {
   std::string converted = GetNavigationLinkParser()->DisplayNavigationLink(text);
   for (std::size_t index = 0; index < this->m_tabs.size(); ++index) {
-    converted = this->m_tabs[0]->Convert(converted);
+    converted = this->m_tabs[0]->ResolveItemLinks(converted);
   }
 
   return converted;
@@ -64,15 +64,15 @@ std::pair<int, int> UITextViewer::LinkPosition(int position, unsigned addedLines
 // FUNCTION: fn_11205
 bool UITextViewer::AddItemLinks(std::string text, unsigned addedLines) {
   std::string parsed = RemoveTextColors(text.c_str());
-  parsed = DisplayUrlTextTag(parsed);
-  parsed = DisplayNavigationTextTag(parsed);
+  parsed = StripUrlTextTag(parsed);
+  parsed = StripNavigationTextTag(parsed);
 
   if (g_windowMgr.chatWnd) {
-    parsed = g_windowMgr.chatWnd->ConvertChat(parsed);
+    parsed = g_windowMgr.chatWnd->ResolveTextLinks(parsed);
   }
 
   parsed = GetNavigationLinkParser()->DisplayNavigationLink(parsed);
-  parsed = DisplayTipBoxTextTag(parsed);
+  parsed = StripTipBoxTextTag(parsed);
 
   std::vector<TextLink> extracted;
   ExtractTextLinks(parsed, g_viewerItemTagBegin, g_viewerItemTagEnd, extracted);
@@ -105,16 +105,16 @@ bool UITextViewer::AddItemLinks(std::string text, unsigned addedLines) {
 // FUNCTION: fn_11206
 void UITextViewer::AddNaviLinks(std::string text, unsigned addedLines) {
   std::string parsed = RemoveTextColors(text.c_str());
-  parsed = DisplayUrlTextTag(parsed);
-  parsed = DisplayItemTextTag(parsed);
+  parsed = StripUrlTextTag(parsed);
+  parsed = StripItemTextTag(parsed);
 
   if (g_windowMgr.chatWnd) {
-    parsed = g_windowMgr.chatWnd->ConvertChat(parsed);
+    parsed = g_windowMgr.chatWnd->ResolveTextLinks(parsed);
   }
 
-  parsed = DisplayTipBoxTextTag(parsed);
+  parsed = StripTipBoxTextTag(parsed);
   parsed = GetNavigationLinkParser()->DisplayNavigationLink(parsed);
-  parsed = DisplayQuestTextTag(parsed);
+  parsed = StripQuestTextTag(parsed);
 
   std::vector<TextLink> extracted;
   ExtractNavigationTextLinks(parsed, extracted);
@@ -142,7 +142,7 @@ void UITextViewer::AddNaviLinks(std::string text, unsigned addedLines) {
 
 // OFFSET: 0x00876D50
 // FUNCTION: fn_11207
-void UIChatHisBox::AddLinkRecord(const char* name, unsigned long value, const char* detail) {
+void UIChatHisBox::AddMessageRecord(const char* name, unsigned long value, const char* detail) {
   if (this->historyTexts.size() >= static_cast<unsigned int>(this->maxLines)) {
     this->DropOldestRecords();
   }
@@ -154,14 +154,14 @@ void UIChatHisBox::AddLinkRecord(const char* name, unsigned long value, const ch
 
 // OFFSET: 0x0089BA70
 // FUNCTION: fn_11575
-void UIListBoxNavi::SetDefaultLineColor(std::uint32_t color) {
+void UIListBoxNavi::SetMarkedLineColor(std::uint32_t color) {
   this->defaultLineColor = color;
   this->Invalidate();
 }
 
 // OFFSET: 0x00876FD0
 // FUNCTION: fn_11208
-void UIListBoxNavi::SetLineColor(int line, std::uint32_t color) {
+void UIListBoxNavi::SetLineMark(int line, std::uint32_t color) {
   const int index = this->lineOffset + line;
 
   if (index < 0 || this->lines.size() < static_cast<unsigned>(index)) {
@@ -183,13 +183,13 @@ void UIListBoxNavi::Clear() {
   this->bottomMargin = 0;
   this->lines.clear();
   this->lineColors.clear();
-  this->Refresh();
+  this->UpdateScrollBar();
   this->lineOffset = -1;
 }
 
 // OFFSET: 0x0087A390
 // FUNCTION: fn_11232
-void UIListBoxNavi::ResetLineColors() {
+void UIListBoxNavi::ClearLineMarks() {
   for (std::vector<int>::iterator color = this->lineColors.begin(); color != this->lineColors.end(); ++color) {
     *color = 0;
   }
@@ -200,15 +200,15 @@ void UIListBoxNavi::ResetLineColors() {
 // FUNCTION: fn_11209
 bool UITextViewer::AddQuestLinks(std::string text, unsigned addedLines) {
   std::string parsed = RemoveTextColors(text.c_str());
-  parsed = DisplayUrlTextTag(parsed);
-  parsed = DisplayNavigationTextTag(parsed);
+  parsed = StripUrlTextTag(parsed);
+  parsed = StripNavigationTextTag(parsed);
 
   if (g_windowMgr.chatWnd) {
-    parsed = g_windowMgr.chatWnd->ConvertChat(parsed);
+    parsed = g_windowMgr.chatWnd->ResolveTextLinks(parsed);
   }
 
   parsed = GetNavigationLinkParser()->DisplayNavigationLink(parsed);
-  parsed = DisplayTipBoxTextTag(parsed);
+  parsed = StripTipBoxTextTag(parsed);
 
   std::vector<TextLink> extracted;
   ExtractTextLinks(parsed, g_viewerQuestTagBegin, g_viewerQuestTagEnd, extracted);
@@ -241,13 +241,13 @@ bool UITextViewer::AddQuestLinks(std::string text, unsigned addedLines) {
 // FUNCTION: fn_11211
 void UITextViewer::AddTipLinks(std::string text, unsigned addedLines) {
   std::string parsed = RemoveTextColors(text.c_str());
-  parsed = DisplayUrlTextTag(parsed);
-  parsed = DisplayNavigationTextTag(parsed);
-  parsed = DisplayItemTextTag(parsed);
-  parsed = DisplayQuestTextTag(parsed);
+  parsed = StripUrlTextTag(parsed);
+  parsed = StripNavigationTextTag(parsed);
+  parsed = StripItemTextTag(parsed);
+  parsed = StripQuestTextTag(parsed);
 
   if (g_windowMgr.chatWnd) {
-    parsed = g_windowMgr.chatWnd->ConvertChat(parsed);
+    parsed = g_windowMgr.chatWnd->ResolveTextLinks(parsed);
   }
 
   parsed = GetNavigationLinkParser()->DisplayNavigationLink(parsed);
@@ -340,16 +340,16 @@ void UITextViewer::AddTipLinks(std::string text, unsigned addedLines) {
 // FUNCTION: fn_11212
 void UITextViewer::AddUrlLinks(std::string text, unsigned addedLines) {
   std::string parsed = RemoveTextColors(text.c_str());
-  parsed = DisplayNavigationTextTag(parsed);
-  parsed = DisplayItemTextTag(parsed);
+  parsed = StripNavigationTextTag(parsed);
+  parsed = StripItemTextTag(parsed);
 
   if (g_windowMgr.chatWnd) {
-    parsed = g_windowMgr.chatWnd->ConvertChat(parsed);
+    parsed = g_windowMgr.chatWnd->ResolveTextLinks(parsed);
   }
 
-  parsed = DisplayTipBoxTextTag(parsed);
+  parsed = StripTipBoxTextTag(parsed);
   parsed = GetNavigationLinkParser()->DisplayNavigationLink(parsed);
-  parsed = DisplayQuestTextTag(parsed);
+  parsed = StripQuestTextTag(parsed);
 
   std::vector<TextLink> extracted;
   ExtractUrlTextLinks(parsed, extracted);

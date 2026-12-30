@@ -29,7 +29,7 @@ void UIEmotionWnd::OnCreate(int, int) {
   for (int index = 0; index < 10; ++index) {
     const int y = index * 21 + 23;
     this->m_edits[index] = new UIEditCtrl2();
-    this->m_edits[index]->SetSize(270, 16);
+    this->m_edits[index]->CreateWithSize(270, 16);
     this->m_edits[index]->Move(83, y - 3);
     this->m_edits[index]->maximum = 50;
     this->m_edits[index]->Background(232, 232, 232);
@@ -39,7 +39,7 @@ void UIEmotionWnd::OnCreate(int, int) {
     std::sprintf(buffer, "Alt + %d", ++number);
 
     this->m_labels[index] = new UIStaticText();
-    this->m_labels[index]->SetSize(70, 16);
+    this->m_labels[index]->CreateWithSize(70, 16);
     this->m_labels[index]->Move(20, y);
     this->m_labels[index]->SetText(buffer, 0);
     this->AddChild(this->m_labels[index]);
@@ -54,7 +54,7 @@ void UIEmotionWnd::OnCreate(int, int) {
     this->viewButton->SetBitmap((path + "btn_view" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->viewButton->SetBitmap((path + "btn_view_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->viewButton->SetBitmap((path + "btn_view_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->viewButton->SetSize(this->viewButton->BitmapWidth(), this->viewButton->BitmapHeight());
+    this->viewButton->CreateWithSize(this->viewButton->BitmapWidth(), this->viewButton->BitmapHeight());
     this->viewButton->Move(this->geometry.width - 50, this->geometry.height - 25);
     this->viewButton->SetId(ID_OPEN_EMOTIONLIST);
     this->AddChild(this->viewButton);
@@ -126,7 +126,7 @@ int UIEmotionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 // FUNCTION: fn_11648
 void UIEmotionWnd::SetMacroText(const char* text, int index) {
   if (index == -1) {
-    UIWindow* hover = g_windowMgr.GetHoverWindow();
+    UIWindow* hover = g_windowMgr.GetFocusWindow();
     for (int i = 0; i < 10; ++i) {
       if (hover == this->m_edits[i]) {
         index = i;

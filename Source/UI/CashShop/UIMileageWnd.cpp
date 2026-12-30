@@ -31,7 +31,7 @@ void UIMileageWnd::Paint() {
 
   std::string text("");
   text = static_cast<const std::string&>(FormatOwnedString("유저인터페이스\\basic_interface\\mileage_bg%d.bmp", this->m_bonus));
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text.c_str())));
   this->DrawBitmap(0, 0, bitmap, true);
 
   if (this->m_point >= 300) {

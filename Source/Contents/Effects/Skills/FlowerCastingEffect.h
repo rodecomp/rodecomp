@@ -16,7 +16,7 @@ public:
   void Close() override;
   bool IsAlive() override;
 
-  void AddRing(int kind);
+  void AddFlower(int kind);
   void UpdateSegmentVertices(CParticle* particle);
   void UpdateSegment(CParticle* particle);
   void RenderSegment(CParticle* particle);

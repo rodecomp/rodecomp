@@ -20,7 +20,7 @@ void CDCBitmap::UploadTexture(CTexture*& texture) {
   }
 
   if (!texture) {
-    texture = g_texMgr.Upload(this->m_bitmap.width, this->m_bitmap.height, this->m_bitmap.pixels, TextureFormat::A1R5G5B5, 0, true, false, false);
+    texture = g_texMgr.CreateFromPixels(this->m_bitmap.width, this->m_bitmap.height, this->m_bitmap.pixels, TextureFormat::A1R5G5B5, 0, true, false, false);
   } else {
     texture->Upload(0, 0, this->m_bitmap.width, this->m_bitmap.height, this->m_bitmap.pixels, 0, 0);
   }

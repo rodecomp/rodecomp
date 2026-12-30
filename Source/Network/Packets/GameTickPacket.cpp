@@ -23,7 +23,7 @@ void CGameMode::SendSyncRequest(bool force) {
     return;
   }
 
-  g_nProtectGameGuardMgr->Tick();
+  g_nProtectGameGuardMgr->CheckGameMon();
   this->syncAcknowledged = 0;
   this->syncRequestTick = timeGetTime();
   GameTickPacket packet;

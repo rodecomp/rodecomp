@@ -79,7 +79,7 @@ void CSaintCastingEffect::InitializeRing(CParticle* particle, int effectId) {
 
 // OFFSET: 0x00B74F50
 // FUNCTION: fn_19161
-void CSaintCastingEffect::AddRing(const char* texture, int alpha) {
+void CSaintCastingEffect::AddRingSet(const char* texture, int alpha) {
   for (int ring = 0; ring < 4; ++ring) {
     for (int segment = 0; segment < 21; ++segment) {
       CParticle* particle = CreateParticle(&this->positionVector, 5);
@@ -118,31 +118,31 @@ void CSaintCastingEffect::Close() {
 void CSaintCastingEffect::AddRings() {
   switch (this->id) {
   case EF_BEGINSPELL:
-    this->AddRing("effect\\ring_yellow.tga", 0);
-    this->AddRing("effect\\ring_yellow.tga", 0);
+    this->AddRingSet("effect\\ring_yellow.tga", 0);
+    this->AddRingSet("effect\\ring_yellow.tga", 0);
     break;
   case EF_AURABLADE:
-    this->AddRing("effect\\ring_white.tga", 0);
-    this->AddRing("effect\\ring_yellow.tga", 0);
+    this->AddRingSet("effect\\ring_white.tga", 0);
+    this->AddRingSet("effect\\ring_yellow.tga", 0);
     break;
   case EF_BLUECASTING:
-    this->AddRing("effect\\ring_blue.tga", 0);
-    this->AddRing("effect\\ring_blue.tga", 0);
+    this->AddRingSet("effect\\ring_blue.tga", 0);
+    this->AddRingSet("effect\\ring_blue.tga", 0);
     break;
   case EF_COUPLECASTING:
   case EF_HOMUNCASTING:
-    this->AddRing("effect\\ring_red.tga", 45);
-    this->AddRing("effect\\ring_red.tga", 25);
+    this->AddRingSet("effect\\ring_red.tga", 45);
+    this->AddRingSet("effect\\ring_red.tga", 25);
     break;
   case EF_DARKCASTING:
   case EF_DARKCASTING2:
-    this->AddRing("effect\\ring_black.tga", 0);
-    this->AddRing("effect\\ring_black.tga", 0);
+    this->AddRingSet("effect\\ring_black.tga", 0);
+    this->AddRingSet("effect\\ring_black.tga", 0);
     break;
   case EF_BEGINSPELL6:
   case EF_GREENCASTING:
-    this->AddRing("effect\\ring_white.tga", 0);
-    this->AddRing("effect\\ring_white.tga", 0);
+    this->AddRingSet("effect\\ring_white.tga", 0);
+    this->AddRingSet("effect\\ring_white.tga", 0);
     break;
   }
 }

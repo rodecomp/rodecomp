@@ -18,7 +18,7 @@ public:
   ~CTexture() override;
   std::uint32_t Width() override;
   std::uint32_t Height() override;
-  virtual void Update(const RECT* rectangle) = 0;
+  virtual void UpdateMipmaps(const RECT* rectangle) = 0;
   virtual void UploadSprite(int x, int y, int width, int height, const SpriteRleImage* image, const std::uint32_t* palette) = 0;
   virtual bool CopyTexture(CTexture* source, int sourceX, int sourceY, int sourceWidth, int sourceHeight, int x, int y, int width, int height) = 0;
   virtual bool Create(int width, int height, int format) = 0;

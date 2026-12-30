@@ -734,13 +734,13 @@ void CRagEffect::Init(CAbleToMakeEffect* parent, int id, vector3d deltaPos) {
   }
 
   if (std::strlen(name) != 0) {
-    this->LoadScene(name);
+    this->LoadStrFile(name);
   }
 }
 
 // OFFSET: 0x00C1E4D0
 // FUNCTION: fn_49241
-void CRagEffect::LoadScene(const char* name) {
+void CRagEffect::LoadStrFile(const char* name) {
   this->resource = ResourceMgr::Instance().Load(name);
 
   if (this->resource) {
@@ -758,7 +758,7 @@ void CRagEffect::LoadScene(const char* name) {
 
 // OFFSET: 0x00C67970
 // FUNCTION: fn_20281
-void CRagEffect::TeleportRings(const char* name, std::int16_t level) {
+void CRagEffect::Teleportation2(const char* name, std::int16_t level) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -941,7 +941,7 @@ void CRagEffect::Bottom_Music(const char* name, char kind) {
 
 // OFFSET: 0x00C18090
 // FUNCTION: fn_20062
-void CRagEffect::StoneSpike() {
+void CRagEffect::HeavensDrive() {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -988,7 +988,7 @@ void CRagEffect::StoneSpike() {
 
 // OFFSET: 0x00C60240
 // FUNCTION: fn_20243
-void CRagEffect::TexturedMagicRing(char type) {
+void CRagEffect::BigPortal(char type) {
   int i;
   if (this->stateCnt == 0) {
     g_modeMgr.GetGameMode();
@@ -1144,7 +1144,7 @@ void CRagEffect::TexturedMagicRing(char type) {
 
 // OFFSET: 0x00C50220
 // FUNCTION: fn_20184
-void CRagEffect::TeleportSpiral(const char* name) {
+void CRagEffect::Exit2(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position.x = parent.placement.position.x;
   this->placement.position.y = parent.placement.position.y;
@@ -1236,7 +1236,7 @@ void CRagEffect::TeleportSpiral(const char* name) {
 
 // OFFSET: 0x00C73480
 // FUNCTION: fn_20326
-bool CRagEffect::ShieldCharge() {
+bool CRagEffect::FireWall2() {
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
 
@@ -1248,7 +1248,7 @@ bool CRagEffect::ProcessEZ2STRC65300() {
 
 // OFFSET: 0x00C5EFA0
 // FUNCTION: fn_20241
-void CRagEffect::Fireworks() {
+void CRagEffect::FireworksSound() {
   if (this->stateCnt == 300) {
     g_soundMgr->PlayWave("effect\\폭죽.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
@@ -1358,7 +1358,7 @@ void CRagEffect::CALLZONE(const char* name) {
 
 // OFFSET: 0x00C59490
 // FUNCTION: fn_20212
-bool CRagEffect::JobLvUp50_2(short angle) {
+bool CRagEffect::Kaizel(short angle) {
   CopyVector(this->placement.position, this->parent->placement.position);
   this->lastPrim = this->LaunchEffectPrim(PP_SLASH1, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
@@ -1542,7 +1542,7 @@ void CRagEffect::BLIND(char flag) {
 
 // OFFSET: 0x00C14FE0
 // FUNCTION: fn_20048
-void CRagEffect::RingStack(char white) {
+void CRagEffect::FirePillarOn(char white) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -1567,7 +1567,7 @@ void CRagEffect::RingStack(char white) {
 
 // OFFSET: 0x00C41280
 // FUNCTION: fn_20134
-void CRagEffect::TexturedBurst(const char* name) {
+void CRagEffect::AttackEnergy(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -1597,7 +1597,7 @@ void CRagEffect::TexturedBurst(const char* name) {
 
 // OFFSET: 0x00C515A0
 // FUNCTION: fn_20188
-void CRagEffect::TexturedRise(const char* name, char large) {
+void CRagEffect::Foot(const char* name, char large) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -1633,7 +1633,7 @@ void CRagEffect::TexturedRise(const char* name, char large) {
 
 // OFFSET: 0x00C70F10
 // FUNCTION: fn_20317
-void CRagEffect::TexturedSpiral(const char* name, int, int) {
+void CRagEffect::DQ9_Charge(const char* name, int, int) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt > 2) {
@@ -1664,7 +1664,7 @@ void CRagEffect::TexturedSpiral(const char* name, int, int) {
 
 // OFFSET: 0x00C45050
 // FUNCTION: fn_20147
-void CRagEffect::TexturedSpin(const char* name) {
+void CRagEffect::Bottom_Hermode(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -1692,7 +1692,7 @@ void CRagEffect::TexturedSpin(const char* name) {
 
 // OFFSET: 0x00C70980
 // FUNCTION: fn_20314
-void CRagEffect::TexturedSpiralSmall(const char* name, int, int) {
+void CRagEffect::DQ9_Charge2(const char* name, int, int) {
   const vector3d& origin = this->parent->placement.position;
   this->placement.position = origin;
 
@@ -1726,7 +1726,7 @@ void CRagEffect::TexturedSpiralSmall(const char* name, int, int) {
 
 // OFFSET: 0x00C70B50
 // FUNCTION: fn_20315
-void CRagEffect::TexturedSpiralTall(const char* name, int, int) {
+void CRagEffect::DQ9_Charge3(const char* name, int, int) {
   const vector3d& origin = this->parent->placement.position;
   this->placement.position = origin;
 
@@ -1761,7 +1761,7 @@ void CRagEffect::TexturedSpiralTall(const char* name, int, int) {
 
 // OFFSET: 0x00C70D30
 // FUNCTION: fn_20316
-void CRagEffect::TexturedSpiralFade(const char* name, int, int) {
+void CRagEffect::DQ9_Charge4(const char* name, int, int) {
   const vector3d& origin = this->parent->placement.position;
   this->placement.position = origin;
 
@@ -1797,7 +1797,7 @@ void CRagEffect::TexturedSpiralFade(const char* name, int, int) {
 
 // OFFSET: 0x00C672B0
 // FUNCTION: fn_20278
-void CRagEffect::TexturedScatter(const char* name, char flag) {
+void CRagEffect::TEIHIT1(const char* name, char flag) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -1828,7 +1828,7 @@ void CRagEffect::TexturedScatter(const char* name, char flag) {
 
 // OFFSET: 0x00C67780
 // FUNCTION: fn_20280
-void CRagEffect::TexturedScatterLow(const char* name, char flag) {
+void CRagEffect::TEIHIT3(const char* name, char flag) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -1858,7 +1858,7 @@ void CRagEffect::TexturedScatterLow(const char* name, char flag) {
 
 // OFFSET: 0x00C6E6F0
 // FUNCTION: fn_20303
-void CRagEffect::TexturedDualSpin(const char* first, const char* second, int) {
+void CRagEffect::WaterFade(const char* first, const char* second, int) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -1866,7 +1866,7 @@ void CRagEffect::TexturedDualSpin(const char* first, const char* second, int) {
     return;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_GROUND_SQUARE_BLEND, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_WATER_FADE, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 2;
@@ -1895,7 +1895,7 @@ void CRagEffect::TexturedDualSpin(const char* first, const char* second, int) {
 
 // OFFSET: 0x00C65330
 // FUNCTION: fn_20268
-void CRagEffect::PurpleSlash(int angle) {
+void CRagEffect::SoulBreaker2(int angle) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -1997,7 +1997,7 @@ void CRagEffect::WaterBall() {
 
 // OFFSET: 0x00C47740
 // FUNCTION: fn_20158
-void CRagEffect::SlashFan(std::int16_t reverse) {
+void CRagEffect::Chemical2(std::int16_t reverse) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -2039,14 +2039,14 @@ void CRagEffect::SlashFan(std::int16_t reverse) {
 
 // OFFSET: 0x00C48C90
 // FUNCTION: fn_20164
-void CRagEffect::TexturedBeams(const char* name, char flag) {
+void CRagEffect::CircleLight(const char* name, char flag) {
   if (this->stateCnt != 0) {
     return;
   }
 
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
-  this->lastPrim = this->LaunchEffectPrim(PP_BOBBING, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_CIRCLELIGHT, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
@@ -2075,13 +2075,13 @@ void CRagEffect::TexturedBeams(const char* name, char flag) {
 
 // OFFSET: 0x00C44940
 // FUNCTION: fn_20144
-void CRagEffect::SaintWing(const char* name) {
+void CRagEffect::FrostMysty(const char* name) {
   CopyVector(this->placement.position, this->parent->placement.position);
   if (this->stateCnt != 0) {
     return;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_RISING_FAN2, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_FROSTMYSTY, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 1;
@@ -2149,7 +2149,7 @@ void CRagEffect::FirstAid() {
 
 // OFFSET: 0x00C5D0B0
 // FUNCTION: fn_20232
-void CRagEffect::ThunderSparks() {
+void CRagEffect::SprinkleSand() {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -2188,7 +2188,7 @@ void CRagEffect::ThunderSparks() {
 
 // OFFSET: 0x00C74BD0
 // FUNCTION: fn_20335
-void CRagEffect::TexturedTwinSpin(const char* name, char kind) {
+void CRagEffect::BeginSpell_N2(const char* name, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -2274,7 +2274,7 @@ void CRagEffect::DigitalSpace(int effectId) {
 
 // OFFSET: 0x00C79CD0
 // FUNCTION: fn_20354
-void CRagEffect::TexturedQuadSpiral(const char* name) {
+void CRagEffect::TheOneFighterRises(const char* name) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -2309,7 +2309,7 @@ void CRagEffect::TexturedQuadSpiral(const char* name) {
 
 // OFFSET: 0x00C708F0
 // FUNCTION: fn_20313
-void CRagEffect::AssassinCloakingClear() {
+void CRagEffect::ShadowForm() {
   if (this->stateCnt == 0) {
     PlayEffectWaveAt(*this, "effect\\assasin_cloaking.wav", 0.0f);
   }
@@ -2320,7 +2320,7 @@ void CRagEffect::AssassinCloakingClear() {
 
 // OFFSET: 0x00C68AF0
 // FUNCTION: fn_20285
-void CRagEffect::NotifyGameMode(char value) {
+void CRagEffect::SayRandomLine(char value) {
   if (this->stateCnt == 0) {
     g_modeMgr.currentMode->SendMsg(MM_SONG_TALK, value, 0, 0, 0);
   }
@@ -2338,7 +2338,7 @@ bool CRagEffect::Concentration() {
 
 // OFFSET: 0x00C0F470
 // FUNCTION: fn_20030
-bool CRagEffect::FirePillarBomb() {
+bool CRagEffect::CrashEarth() {
   if (this->stateCnt == 30) {
     PlayEffectWaveAt(*this, "effect\\wizard_fire_pillar_b.wav", 0.0f);
   }
@@ -2677,7 +2677,7 @@ void CRagEffect::ForestLight(const char* name, char flag) {
 
 // OFFSET: 0x00C41420
 // FUNCTION: fn_20135
-void CRagEffect::WhiteYellowRings() {
+void CRagEffect::AuraBlade() {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt == 0) {
@@ -2704,7 +2704,7 @@ void CRagEffect::BlueSpellRings() {
 
 // OFFSET: 0x00C73B40
 // FUNCTION: fn_20329
-void CRagEffect::WhiteSpellRings() {
+void CRagEffect::GreenSpellRings() {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt == 0) {
@@ -2720,7 +2720,7 @@ void CRagEffect::WhiteSpellRings() {
 
 // OFFSET: 0x00C4A5A0
 // FUNCTION: fn_20169
-void CRagEffect::TexturedSpellRings(const char* name) {
+void CRagEffect::PinkSpellRings(const char* name) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt == 0) {

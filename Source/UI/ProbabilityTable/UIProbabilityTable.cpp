@@ -153,7 +153,7 @@ CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::~CUIListBo
 template <>
 ProbabilityTable::CUIItem* CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::AddNewItem() {
   ProbabilityTable::CUIItem* item = new ProbabilityTable::CUIItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
+  item->CreateWithSize(this->itemWidth, this->rowHeight);
   item->Show(WINDOW_HIDDEN);
   item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
   item->SetOnHover([this](CUIListItem* listItem) {
@@ -228,9 +228,9 @@ CUIItem::~CUIItem() = default;
 // FUNCTION: fn_16118
 void CUIItem::OnCreate(int width, int height) {
   this->nameText = new CUITextViewer();
-  this->nameText->SetSize(231, 29);
+  this->nameText->CreateWithSize(231, 29);
   this->nameText->Move(1, 0);
-  this->nameText->SetTextOffset(0, 6);
+  this->nameText->SetAlign(0, 6);
   this->nameText->SetFont(std::string(OBFUSCATE_KEY_TEXT("Gulim", 0xEDC74F6D13DF71EFULL)));
   this->nameText->SetFontHeight(12);
   this->nameText->SetBold(0);
@@ -247,9 +247,9 @@ void CUIItem::OnCreate(int width, int height) {
   this->AddChild(this->nameText);
 
   this->probabilityText = new CUITextViewer();
-  this->probabilityText->SetSize(78, 29);
+  this->probabilityText->CreateWithSize(78, 29);
   this->probabilityText->Move(233, 0);
-  this->probabilityText->SetTextOffset(2, 6);
+  this->probabilityText->SetAlign(2, 6);
   this->probabilityText->SetFont(std::string(OBFUSCATE_KEY_TEXT("Gulim", 0x03772763F96D9DA5ULL)));
   this->probabilityText->SetFontHeight(12);
   this->probabilityText->SetBold(0);
@@ -456,7 +456,7 @@ CUIProbabilityTable::~CUIProbabilityTable() = default;
 
 // OFFSET: 0x00A4DC90
 // FUNCTION: fn_16195
-void CUIProbabilityTable::OnButtonClick() {
+void CUIProbabilityTable::OnTitleIconClick() {
 }
 
 // OFFSET: 0x00A4E010
@@ -551,7 +551,7 @@ void CUIProbabilityTable::OnInit() {
 
 // OFFSET: 0x00A4E030
 // FUNCTION: fn_16198
-void CUIProbabilityTable::OnPrepareItem(ProbabilityTable::CUIItem*, const ProbabilityTable::CItemData&) {
+void CUIProbabilityTable::OnSelectItem(ProbabilityTable::CUIItem*, const ProbabilityTable::CItemData&) {
 }
 
 // OFFSET: 0x00A4E040
@@ -575,7 +575,7 @@ static void SetDisabled(CUIImageButton* button, unsigned char disabled) {
 // FUNCTION: fn_16119
 void CUIProbabilityTable::OnCreate(int width, int height) {
   this->m_titleBar = new CUITitleBar();
-  this->m_titleBar->SetSize(345, 17);
+  this->m_titleBar->CreateWithSize(345, 17);
   this->m_titleBar->Move(0, 0);
   this->m_titleBar->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x0B7109397F6B1387ULL).DecryptedText(),
@@ -584,7 +584,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->AddChild(this->m_titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(310, 17);
+  title->CreateWithSize(310, 17);
   title->Move(18, 0);
   title->SetText(OBFUSCATE_KEY("확률 공개", 0x9949BFD527532943ULL).DecryptedText());
   title->SetFitText(0);
@@ -598,9 +598,9 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   SetTitleText(this->m_titleBar, title);
 
   CUIImageButton* systemButton = new CUIImageButton();
-  systemButton->SetSize(11, 11);
+  systemButton->CreateWithSize(11, 11);
   systemButton->Move(3, 3);
-  systemButton->SetOnClick([this]() { this->OnButtonClick(); });
+  systemButton->SetOnClick([this]() { this->OnTitleIconClick(); });
   SetDisabled(systemButton, 0);
   systemButton->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x13E33FA1A591AB67ULL).DecryptedText(),
@@ -611,7 +611,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->m_titleBar->AddChild(systemButton);
 
   CUIImageButton* closeButton = new CUIImageButton();
-  closeButton->SetSize(11, 11);
+  closeButton->CreateWithSize(11, 11);
   closeButton->Move(331, 3);
   closeButton->SetOnClick([this]() { this->OnClose(); });
   SetDisabled(closeButton, 0);
@@ -621,10 +621,10 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x83EFBFBB37EDBDBDULL).DecryptedText(),
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xBF2B4B31397FF5A7ULL).DecryptedText()
   );
-  this->m_titleBar->SetSecondButton(closeButton);
+  this->m_titleBar->SetCloseButton(closeButton);
 
   this->m_nameHeader = new CUIStaticText();
-  this->m_nameHeader->SetSize(160, 18);
+  this->m_nameHeader->CreateWithSize(160, 18);
   this->m_nameHeader->Move(10, 30);
   this->m_nameHeader->SetText(OBFUSCATE_KEY("구성품 검색", 0xDD3913D5D7F97BE1ULL).DecryptedText());
   this->m_nameHeader->SetFitText(0);
@@ -653,7 +653,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->AddChild(this->m_searchEdit);
 
   this->m_searchButton = new CUIImageButton();
-  this->m_searchButton->SetSize(25, 18);
+  this->m_searchButton->CreateWithSize(25, 18);
   this->m_searchButton->Move(310, 30);
   this->m_searchButton->SetOnClick([this]() { this->Search(); });
   SetDisabled(this->m_searchButton, 0);
@@ -666,7 +666,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->AddChild(this->m_searchButton);
 
   this->m_itemName = new CUIStaticText();
-  this->m_itemName->SetSize(220, 24);
+  this->m_itemName->CreateWithSize(220, 24);
   this->m_itemName->Move(16, 61);
   this->m_itemName->SetText("");
   this->m_itemName->SetFitText(1);
@@ -680,7 +680,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->AddChild(this->m_itemName);
 
   this->m_probabilityHeader = new CUIStaticText();
-  this->m_probabilityHeader->SetSize(68, 24);
+  this->m_probabilityHeader->CreateWithSize(68, 24);
   this->m_probabilityHeader->Move(248, 61);
   this->m_probabilityHeader->SetText(OBFUSCATE_KEY("확률", 0xE7978FB5A94DD7FDULL).DecryptedText());
   this->m_probabilityHeader->SetFitText(1);
@@ -697,9 +697,9 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->m_list = listBox;
   listBox->itemWidth = 312;
   listBox->rowHeight = 30;
-  listBox->SetSize(325, 360);
+  listBox->CreateWithSize(325, 360);
   this->m_list->Move(10, 85);
-  this->m_list->SetOnSelect([this](ProbabilityTable::CUIItem* item, const ProbabilityTable::CItemData& data) { this->OnPrepareItem(item, data); });
+  this->m_list->SetOnSelect([this](ProbabilityTable::CUIItem* item, const ProbabilityTable::CItemData& data) { this->OnSelectItem(item, data); });
   this->m_list->SetBinder([this](ProbabilityTable::CUIItem* item, const ProbabilityTable::CItemData& data) { this->BindItem(item, data); });
   this->m_list->SetImages("", "", "", "");
   {
@@ -707,7 +707,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
     list->itemX = 0;
     list->itemY = 0;
   }
-  this->m_list->scrollBar->SetSize(13, 360);
+  this->m_list->scrollBar->CreateWithSize(13, 360);
   this->m_list->scrollBar->Move(312, 0);
   this->m_list->scrollBar->step = 30;
   this->m_list->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\scroll0up.bmp", 0x35E5656B5DEDCD75ULL).DecryptedText(),

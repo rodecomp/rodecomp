@@ -35,8 +35,8 @@ public:
   virtual void Animate(double frame);
   virtual void Draw(const float* matrix, unsigned char reversed, bool clip, unsigned char commandMode);
   C3dNode* Find(const char* name);
-  void OverrideColors();
-  void Prepare(const float* matrix, const float* direction, const float* diffuse, const float* ambient, int shade);
+  void SetHalfTransparent();
+  void UpdateFaceColors(const float* matrix, const float* direction, const float* diffuse, const float* ambient, int shade);
   void SampleGroundColors(const class CRenderer* renderer, const float* matrix, const class C3dGround15& ground);
   void AccumulateBounds(float* bounds, const matrix& parent);
 

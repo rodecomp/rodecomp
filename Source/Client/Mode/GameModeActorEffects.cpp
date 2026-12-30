@@ -4,13 +4,13 @@
 
 // OFFSET: 0x00CD6DD0
 // FUNCTION: fn_21289
-void CGameMode::RefreshActorJobEffects(bool playerOnly) {
-  this->scene->player->ResetJobEffects();
+void CGameMode::RefreshMaxLevelAuras(bool playerOnly) {
+  this->scene->player->RemoveMaxLevelAuras();
   this->scene->player->UpdateMaxLevelAura();
   if (!playerOnly) {
     for (std::list<CGameActor*>::iterator it = this->scene->actors.begin(); it != this->scene->actors.end(); ++it) {
       if ((*it)->hasLevelAura != 0) {
-        (*it)->ResetJobEffects();
+        (*it)->RemoveMaxLevelAuras();
         (*it)->UpdateMaxLevelAura();
       }
     }

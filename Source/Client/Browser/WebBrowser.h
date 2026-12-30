@@ -27,14 +27,14 @@ public:
   void Resize(int width, int height);
   void RefreshSize();
   int AuxiliaryHeight();
-  void Normalize();
+  void LeaveFullScreen();
   void Poll();
   void SetCursorState(int value);
   void PollCursor();
-  void EnterInput();
-  void RestoreInput();
+  void ReleaseCursorConfinement();
+  void RestoreCursorConfinement();
   bool Navigate(std::string address);
-  void ShowAuxiliary(unsigned char value);
+  void ShowAddressBar(unsigned char value);
   bool MatchesWindow(HWND window) const;
   int AddressBarHeight();
 
@@ -44,7 +44,7 @@ public:
   /* 000C */ HWND host;
   /* 0010 */ HWND browserWindow;
   /* 0014 */ int cursorState;
-  /* 0018 */ unsigned char auxiliaryVisible;
+  /* 0018 */ unsigned char addressBarVisible;
   /* 0019 */ unsigned char padding_0019[3];
   /* 001C */ int screenWidth;
   /* 0020 */ int screenHeight;

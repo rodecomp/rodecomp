@@ -24,10 +24,10 @@ public:
   ITEM_INFO GetItemAt(int x, int y);
   void SetTabIndex(int index);
   void SetTitle(std::string title);
-  bool Sort2();
-  bool SortReversed2();
-  bool UpdateItemNames2();
-  bool FilterByName2(std::string query);
+  bool Sort();
+  bool SortReversed();
+  bool UpdateItemNames();
+  bool FilterByName(std::string query);
   bool FilterItem(ITEM_INFO& item);
   void OnCreate(int width, int height) override;
 

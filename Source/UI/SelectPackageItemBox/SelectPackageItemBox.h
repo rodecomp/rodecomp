@@ -75,7 +75,7 @@ public:
   void OnInit() override;
   virtual void Initialize();
 
-  void OnCancel();
+  void OnTitleIconClick();
   void OnClickClose();
   void OnClose();
   void OnOk();

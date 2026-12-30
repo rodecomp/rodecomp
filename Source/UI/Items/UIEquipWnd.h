@@ -21,7 +21,7 @@ public:
   const char* OptionOffTooltip();
   const char* CartTooltip();
   bool IsCartHidden() const;
-  bool IsEquipViewHidden() const;
+  bool IsOptionOffButtonHidden() const;
   int DamageSkinSlotAt(int x, int y) const;
   bool NeedsFrameRefresh() override;
   void Move(int x, int y) override;
@@ -118,8 +118,8 @@ public:
   void DrawCharacter();
   void DrawEquipSlots();
   void RefreshTitleList();
-  void NotifyEquipmentChanged();
-  void UpdateCharacterView(int reset);
+  void RefreshSwapWindow();
+  void RequestOptionOff(int reset);
   void RefreshLook();
   ITEM_INFO GetSlotItem(int slot);
   ITEM_INFO ItemIconAt(int x, int y);

@@ -29,7 +29,7 @@ UIBitmapButton* UIFrameWnd::AddBaseButton() {
   button->SetBitmap("유저인터페이스\\basic_interface\\sys_base_off.bmp", BUTTON_STATE_NORMAL, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\sys_base_on.bmp", BUTTON_STATE_HOVER, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\sys_base_on.bmp", BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(3, 3);
   this->AddChild(button);
 
@@ -47,7 +47,7 @@ UIBitmapButton* UIFrameWnd::AddBigCloseButton(const char* tooltip, int width) {
   button->SetBitmap("유저인터페이스\\basic_interface\\big_sys_close_off.bmp", BUTTON_STATE_NORMAL, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\big_sys_close_on.bmp", BUTTON_STATE_HOVER, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\big_sys_close_on.bmp", BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(width - button->BitmapWidth(), 0);
   button->SetId(ID_CLOSE);
   button->SetTooltip(tooltip);
@@ -67,7 +67,7 @@ UIBitmapButton* UIFrameWnd::AddCloseButton(const char* tooltip, int width) {
   button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_off.bmp", BUTTON_STATE_NORMAL, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_HOVER, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(width - 14, 3);
   button->SetId(ID_CLOSE);
   button->SetTooltip(tooltip);
@@ -87,7 +87,7 @@ UIBitmapButton* UIFrameWnd::AddMaximizeButton(const char* tooltip, int width) {
   button->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_out.bmp", BUTTON_STATE_NORMAL, 0);
   button->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_over.bmp", BUTTON_STATE_HOVER, 0);
   button->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_press.bmp", BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(width - 28, 3);
   button->SetId(ID_RESTORE_PARTY_LIST);
   button->SetTooltip(tooltip);
@@ -106,7 +106,7 @@ UIBitmapButton* UIFrameWnd::AddMinimizeButton(const char* tooltip, int width) {
   button->SetBitmap("유저인터페이스\\basic_interface\\sys_mini_off.bmp", BUTTON_STATE_NORMAL, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\sys_mini_on.bmp", BUTTON_STATE_HOVER, 0);
   button->SetBitmap("유저인터페이스\\basic_interface\\sys_mini_on.bmp", BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(width - 28, 3);
   button->SetId(ID_MINI);
   button->SetTooltip(tooltip);
@@ -128,7 +128,7 @@ UIBitmapButton* UIFrameWnd::AddBitmapButton(int id, int x, int y, const char* na
   button->SetBitmap((path + "_out" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   button->SetBitmap((path + "_over" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   button->SetBitmap((path + "_press" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(x, y);
   button->SetId(id);
   button->SetTooltip(tooltip);
@@ -143,7 +143,7 @@ UICheckBox* UIFrameWnd::AddStyledCheckBox(int id, int width, int height, const c
   std::uint32_t color, const char* checkedImage, const char* uncheckedImage
 ) {
   UICheckBox* checkBox = new UICheckBox();
-  checkBox->SetSize(width, height);
+  checkBox->CreateWithSize(width, height);
   checkBox->SetImages(
     checkedImage ? checkedImage : "유저인터페이스\\checkbox_1.bmp", uncheckedImage ? uncheckedImage : "유저인터페이스\\checkbox_0.bmp", text
   );
@@ -162,7 +162,7 @@ UICheckBox* UIFrameWnd::AddStyledCheckBox(int id, int width, int height, const c
 // FUNCTION: fn_12081
 UICheckBox* UIFrameWnd::AddCheckBox(int id, int width, int height, const char* text, int x, int y, int checked, const char* tooltip) {
   UICheckBox* checkBox = new UICheckBox();
-  checkBox->SetSize(width, height);
+  checkBox->CreateWithSize(width, height);
   checkBox->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", text);
   checkBox->Move(x, y);
   checkBox->SetId(id);

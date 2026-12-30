@@ -18,7 +18,7 @@ class CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING : public CSkillAction {
 public:
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_SOA_EXORCISM_OF_MALICIOUS_SOUL : public CSkillAction {
@@ -37,7 +37,7 @@ class CEfstAction_T_FIRST_GOD : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SOA_TALISMAN_OF_WHITE_TIGER : public CSkillAction {
@@ -50,7 +50,7 @@ class CEfstAction_T_SECOND_GOD : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SOA_TALISMAN_OF_RED_PHOENIX : public CSkillAction {
@@ -63,21 +63,21 @@ class CEfstAction_T_THIRD_GOD : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE : public CSkillAction {
 public:
   void OnSkillCast(int level, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CEfstAction_T_FOURTH_GOD : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SOA_TALISMAN_OF_FOUR_BEARING_GOD : public CSkillAction {
@@ -96,7 +96,7 @@ class CEfstAction_T_FIVETH_GOD : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH : public CSkillAction {
@@ -110,7 +110,7 @@ class CEfstAction_HEAVEN_AND_EARTH : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SOA_TALISMAN_OF_PROTECTION : public CSkillAction {
@@ -143,7 +143,7 @@ public:
 class CSkillAction_SOA_TOTEM_OF_TUTELARY : public CSkillAction {
 public:
   void OnSkillCast(int level, CGameActor* source) override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillObjectAction_SOA_TOTEM_OF_TUTELARY : public CSkillObjectAction {
@@ -203,7 +203,7 @@ void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnSkillEffect(int level, CGameA
 
 // OFFSET: 0x0079BC20
 // FUNCTION: fn_08879
-void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_soul_stealing"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -269,7 +269,7 @@ void CEfstAction_T_FIRST_GOD::OnEfstEnd(int efstId, int argument2, int argument3
 
 // OFFSET: 0x0079C2D0
 // FUNCTION: fn_08886
-void CEfstAction_T_FIRST_GOD::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_T_FIRST_GOD::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -311,7 +311,7 @@ void CEfstAction_T_SECOND_GOD::OnEfstEnd(int efstId, int argument2, int argument
 
 // OFFSET: 0x0079C540
 // FUNCTION: fn_08891
-void CEfstAction_T_SECOND_GOD::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_T_SECOND_GOD::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -357,7 +357,7 @@ void CEfstAction_T_THIRD_GOD::OnEfstEnd(int efstId, int argument2, int argument3
 
 // OFFSET: 0x0079C8D0
 // FUNCTION: fn_08896
-void CEfstAction_T_THIRD_GOD::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_T_THIRD_GOD::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -390,7 +390,7 @@ void CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE::OnGroundSkillEffect(vector3d p
 
 // OFFSET: 0x0079CB60
 // FUNCTION: fn_08899
-int CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE::GetSkillScopeType() {
+int CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE::GetSkillScopeSize() {
   return 9;
 }
 
@@ -415,7 +415,7 @@ void CEfstAction_T_FOURTH_GOD::OnEfstEnd(int efstId, int argument2, int argument
 
 // OFFSET: 0x0079CC00
 // FUNCTION: fn_08902
-void CEfstAction_T_FOURTH_GOD::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_T_FOURTH_GOD::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -477,7 +477,7 @@ void CEfstAction_T_FIVETH_GOD::OnEfstEnd(int efstId, int argument2, int argument
 
 // OFFSET: 0x0079D280
 // FUNCTION: fn_08909
-void CEfstAction_T_FIVETH_GOD::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_T_FIVETH_GOD::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -526,7 +526,7 @@ void CEfstAction_HEAVEN_AND_EARTH::OnEfstEnd(int efstId, int argument2, int argu
 
 // OFFSET: 0x0079D740
 // FUNCTION: fn_08915
-void CEfstAction_HEAVEN_AND_EARTH::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_HEAVEN_AND_EARTH::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -628,7 +628,7 @@ void CSkillAction_SOA_TOTEM_OF_TUTELARY::OnSkillCast(int level, CGameActor* sour
 
 // OFFSET: 0x0079DF80
 // FUNCTION: fn_08928
-int CSkillAction_SOA_TOTEM_OF_TUTELARY::GetSkillScopeType() {
+int CSkillAction_SOA_TOTEM_OF_TUTELARY::GetSkillScopeSize() {
   return 7;
 }
 

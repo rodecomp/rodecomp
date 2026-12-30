@@ -155,9 +155,9 @@ EquipmentProperties::CEquipmentPropertiesMgr::~CEquipmentPropertiesMgr() {
 
 // OFFSET: 0x00DDE720
 // FUNCTION: fn_23398
-SessionShop* CSession::FindShop(const int& shopId) {
-  const auto found = this->m_shops.find(shopId);
-  if (found == this->m_shops.end()) {
+SessionShop* CSession::FindModifiedItemSkillList(const int& shopId) {
+  const auto found = this->m_modifiedItemSkillLists.find(shopId);
+  if (found == this->m_modifiedItemSkillLists.end()) {
     return nullptr;
   }
   return &found->second;
@@ -165,7 +165,7 @@ SessionShop* CSession::FindShop(const int& shopId) {
 
 // OFFSET: 0x006AC2A0
 // FUNCTION: fn_06172
-const unsigned int& EquipmentProperties::CEquipmentPropertiesMgr::GetConstantValue(const unsigned int& key) {
+const unsigned int& EquipmentProperties::CEquipmentPropertiesMgr::GetAddDamageSkillId(const unsigned int& key) {
   auto found = this->constantValues.find(key);
   if (this->constantValues.end() == found) {
     return key;
@@ -181,7 +181,7 @@ EquipmentProperties::CEquipment* EquipmentProperties::CEquipmentPropertiesMgr::G
 
 // OFFSET: 0x006AC3C0
 // FUNCTION: fn_06175
-EquipmentProperties::CEquipmentWearable* EquipmentProperties::CEquipmentPropertiesMgr::FindProperty1(const int& key) {
+EquipmentProperties::CEquipmentWearable* EquipmentProperties::CEquipmentPropertiesMgr::FindWearable(const int& key) {
   auto found = this->wearables.find(key);
   if (this->wearables.end() == found) {
     return nullptr;
@@ -975,7 +975,7 @@ std::unordered_map<int, EquipmentValueC>& EquipmentProperties::CEquipmentPropert
 
 // OFFSET: 0x006B0120
 // FUNCTION: fn_06190
-bool EquipmentProperties::CEquipmentPropertiesMgr::HasFunctionPair(const std::uint64_t& key) {
+bool EquipmentProperties::CEquipmentPropertiesMgr::IsIgnoredProperty(const std::uint64_t& key) {
   return this->functionPairs.contains(key);
 }
 
@@ -1680,7 +1680,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::ApplyProperty(const char* nam
 
 // OFFSET: 0x006AB810
 // FUNCTION: fn_06169
-void EquipmentProperties::CEquipmentPropertiesMgr::EquipItem(const int& itemId, bool notify) {
+void EquipmentProperties::CEquipmentPropertiesMgr::AddActiveItem(const int& itemId, bool notify) {
   this->activeItems.emplace(itemId);
 
   auto combinations = this->m_itemCombinations.find(itemId);
@@ -1715,7 +1715,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::EquipItem(const int& itemId, 
 
 // OFFSET: 0x006ABF80
 // FUNCTION: fn_06171
-void EquipmentProperties::CEquipmentPropertiesMgr::UnequipItem(const int& itemId, bool notify) {
+void EquipmentProperties::CEquipmentPropertiesMgr::RemoveActiveItem(const int& itemId, bool notify) {
   this->activeItems.extract(itemId);
 
   auto combinations = this->m_itemCombinations.find(itemId);
@@ -1825,7 +1825,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::AddExpansion(const int& kind,
     break;
   }
   equipment->Load(load);
-  this->EquipItem(equipment->GetId(), load);
+  this->AddActiveItem(equipment->GetId(), load);
 
   this->NotifyWindow();
 }
@@ -1846,7 +1846,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RemoveExpansion(const int& ki
   auto found = this->expansions.find(key);
   auto& expansions = this->expansions;
   if (expansions.end() != found) {
-    this->UnequipItem(found->second->GetId(), true);
+    this->RemoveActiveItem(found->second->GetId(), true);
     found->second->Clear();
     delete found->second;
     expansions.erase(found);
@@ -1871,13 +1871,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshExpansion(const int& k
     return;
   }
 
-  this->m_dirty |= found->second->IsPretend();
+  this->m_dirty |= found->second->ReloadIfPretend();
   auto combinations = this->m_itemCombinations.find(found->second->GetId());
   if (this->m_itemCombinations.end() != combinations) {
     auto& properties = this->combinations;
     for (const unsigned int& combinationId : combinations->second) {
       if (properties.end() != this->combinations.find(combinationId)) {
-        this->combinations[combinationId]->IsPretend();
+        this->combinations[combinationId]->ReloadIfPretend();
       }
     }
   }
@@ -1887,8 +1887,8 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshExpansion(const int& k
 
 // OFFSET: 0x006B7390
 // FUNCTION: fn_06206
-void EquipmentProperties::CEquipmentPropertiesMgr::RefreshShop() {
-  const int shopId = g_session.FindShopId("");
+void EquipmentProperties::CEquipmentPropertiesMgr::RefreshActiveWearables() {
+  const int shopId = g_session.FindModifiedItemSkillListId("");
   if (this->shopId != shopId) {
     for (auto& entry : this->wearables) {
       const bool previous = entry.second->IsActive();
@@ -1896,13 +1896,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshShop() {
       if (previous != entry.second->IsActive()) {
         if (!entry.second->IsActive()) {
           for (CEquipmentAttachable& attachable : entry.second->GetAttachables()) {
-            this->UnequipItem(attachable.GetId(), false);
+            this->RemoveActiveItem(attachable.GetId(), false);
           }
-          this->UnequipItem(entry.second->GetId(), false);
+          this->RemoveActiveItem(entry.second->GetId(), false);
         } else {
-          this->EquipItem(entry.second->GetId(), false);
+          this->AddActiveItem(entry.second->GetId(), false);
           for (CEquipmentAttachable& attachable : entry.second->GetAttachables()) {
-            this->EquipItem(attachable.GetId(), false);
+            this->AddActiveItem(attachable.GetId(), false);
           }
         }
       }
@@ -1927,13 +1927,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::Rebuild() {
   for (auto& entry : this->combinations) {
     *this->store += entry.second->GetProperties();
   }
-  this->store->RemoveDuplicateNames();
+  this->store->RemoveUniqueGroupDuplicates();
   this->m_dirty = false;
 }
 
 // OFFSET: 0x006B75E0
 // FUNCTION: fn_48876
-void EquipmentProperties::CEquipmentPropertiesMgr::SetDisplayValue(const int& key, const unsigned int& value) {
+void EquipmentProperties::CEquipmentPropertiesMgr::SetTempValue(const int& key, const unsigned int& value) {
   this->displayValues[key].value = value;
 }
 
@@ -1948,13 +1948,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::SetCurrentEquipment(CEquipmen
 // FUNCTION: fn_06211
 void EquipmentProperties::CEquipmentPropertiesMgr::RefreshPretend() {
   for (auto& entry : this->wearables) {
-    this->m_dirty |= entry.second->IsPretend();
+    this->m_dirty |= entry.second->ReloadIfPretend();
   }
   for (auto& entry : this->expansions) {
-    this->m_dirty |= entry.second->IsPretend();
+    this->m_dirty |= entry.second->ReloadIfPretend();
   }
   for (auto& entry : this->combinations) {
-    this->m_dirty |= entry.second->IsPretend();
+    this->m_dirty |= entry.second->ReloadIfPretend();
   }
 
   this->NotifyWindow();
@@ -2421,7 +2421,7 @@ int GetEquipArmorLv(lua_State* state) {
 
   EquipmentProperties::CEquipmentPropertiesMgr* mgr = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
   const int itemId = args[0];
-  EquipmentProperties::CEquipmentWearable* wearable = mgr->FindProperty1(itemId);
+  EquipmentProperties::CEquipmentWearable* wearable = mgr->FindWearable(itemId);
   const int value = wearable != nullptr ? wearable->GetValue(2) : 0;
   lua_pushnumber(state, value);
   return 1;
@@ -2444,7 +2444,7 @@ int GetEquipWeaponLv(lua_State* state) {
 
   EquipmentProperties::CEquipmentPropertiesMgr* mgr = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
   const int itemId = args[0];
-  EquipmentProperties::CEquipmentWearable* wearable = mgr->FindProperty1(itemId);
+  EquipmentProperties::CEquipmentWearable* wearable = mgr->FindWearable(itemId);
   const int value = wearable != nullptr ? wearable->GetValue(2) : 0;
   lua_pushnumber(state, value);
   return 1;
@@ -2456,7 +2456,7 @@ int GetLocation(lua_State* state) {
   int index = 0;
   EquipmentProperties::CEquipmentPropertiesMgr* mgr = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
   if (mgr->currentEquipment != 0) {
-    const int location = mgr->currentEquipment->GetType();
+    const int location = mgr->currentEquipment->GetWearLocation();
     index = GetEquipLocationIndex(location);
   }
   lua_pushnumber(state, index);
@@ -2628,7 +2628,7 @@ int GetWeaponClass(lua_State* state) {
 
   EquipmentProperties::CEquipmentPropertiesMgr* mgr = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
   const int itemId = args[0];
-  EquipmentProperties::CEquipmentWearable* wearable = mgr->FindProperty1(itemId);
+  EquipmentProperties::CEquipmentWearable* wearable = mgr->FindWearable(itemId);
   int value;
   if (wearable != nullptr) {
     const int result = wearable->GetValue(1);
@@ -2746,7 +2746,7 @@ void CSession::AddPartyMember(MessengerMember& member) {
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (mode && (mode->scene->isPKZone != 0 || mode->scene->isEventPVPMode != 0)) {
     CAbleToMakeEffect* actor = mode->scene->GetGameActorByAID(member.accountId);
-    if (actor && !actor->HasId(EF_PARTY)) {
+    if (actor && !actor->HasEffect(EF_PARTY)) {
       actor->LaunchEffect(EF_PARTY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
   }
@@ -2886,7 +2886,7 @@ bool CGameMode::GetClosestValidCell(int* x, int* y) {
       for (int i = 0; i < 9; ++i) {
         const TerrainHeightCell* cell = this->scene->terrain->CellAt(cellX + offsets[i][0], cellY + offsets[i][1]);
         if (cell != nullptr && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF &&
-            !this->IsRegisterCell(cellX + offsets[i][0], cellY + offsets[i][1])) {
+            !this->IsCellOccupied(cellX + offsets[i][0], cellY + offsets[i][1])) {
           if (!this->CanFindPath(column, row, subColumn, subRow, cellX + offsets[i][0], cellY + offsets[i][1])) {
             return false;
           }
@@ -2906,7 +2906,7 @@ bool CGameMode::GetClosestValidCell(int* x, int* y) {
       for (int i = 0; i < 9; ++i) {
         const TerrainHeightCell* cell = this->scene->terrain->CellAt(cellX + offsets[i][0], cellY + offsets[i][1]);
         if (cell != nullptr && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF &&
-            !this->IsRegisterCell(cellX + offsets[i][0], cellY + offsets[i][1])) {
+            !this->IsCellOccupied(cellX + offsets[i][0], cellY + offsets[i][1])) {
           if (!this->CanFindPath(column, row, subColumn, subRow, cellX + offsets[i][0], cellY + offsets[i][1])) {
             return false;
           }
@@ -2922,14 +2922,14 @@ bool CGameMode::GetClosestValidCell(int* x, int* y) {
 
 // OFFSET: 0x00CD6E40
 // FUNCTION: fn_21290
-void CGameMode::NotifyItemBounds() {
+void CGameMode::RefreshPlayerHpBars() {
   if (this->playerGaugeWindow) {
     this->playerGaugeWindow->Invalidate();
   }
   if (g_windowMgr.messengerGroupWnd) {
     g_windowMgr.messengerGroupWnd->SendMsg(nullptr, UM_COMMAND, ID_UPDATE_MEMBER_HP, g_session.m_aid, 0, 0);
   }
-  g_windowMgr.NotifyItemWindows(g_session.m_aid, g_session.hp, g_session.maxHp);
+  g_windowMgr.UpdateMiniPartyHp(g_session.m_aid, g_session.hp, g_session.maxHp);
 }
 
 // OFFSET: 0x0069C980
@@ -3193,7 +3193,7 @@ bool CGameMode::IsLineClear(int x1, int y1, int x2, int y2, bool walkableOnly) {
 
 // OFFSET: 0x00CD7180
 // FUNCTION: fn_21291
-bool CGameMode::IsAllowedPair(int kind, int value) {
+bool CGameMode::DropAsksForQuantity(int kind, int value) {
   bool result = false;
   switch (kind) {
   case WID_NCASHWND:
@@ -3284,7 +3284,7 @@ bool CGameMode::IsUnwalkableCell(int x, int y) {
 
 // OFFSET: 0x00CD74B0
 // FUNCTION: fn_21293
-bool CGameMode::IsRegisterCell(int x, int y) {
+bool CGameMode::IsCellOccupied(int x, int y) {
   for (auto it = this->actorPosList.begin(); it != this->actorPosList.end(); ++it) {
     if (it->second.first == x && it->second.second == y) {
       CGameActor* actor = this->scene->GetGameActorByAID(it->first);
@@ -3309,7 +3309,7 @@ bool CGameMode::HasPendingItemPickup(int value) {
 
 // OFFSET: 0x00CD7590
 // FUNCTION: fn_51450
-bool CGameMode::IsReplayMessage(int message, int value) {
+bool CGameMode::IsPetCaptureMessage(int message, int value) {
   return message == MM_USE_SKILL && value == TARGET_SELECTION_SKILL_CAPTURE;
 }
 
@@ -3329,7 +3329,7 @@ bool CGameMode::IsValidCell(int x, int y) {
   int subColumn;
   int subRow;
   this->WorldSubcell(player->placement.position.x, player->placement.position.z, column, row, subColumn, subRow);
-  return this->CanFindPath(column, row, subColumn, subRow, x, y) && !this->IsRegisterCell(x, y);
+  return this->CanFindPath(column, row, subColumn, subRow, x, y) && !this->IsCellOccupied(x, y);
 }
 
 
@@ -3341,47 +3341,47 @@ int CSession::GetNumInventoryItems() const {
 
 // OFFSET: 0x00DDF8C0
 // FUNCTION: fn_23429
-int CSession::GetNumMerchantPurchaseSavedItems() const {
-  return static_cast<int>(this->m_merchantPurchaseSavedItems.size());
+int CSession::GetNumShopMakeItems() const {
+  return static_cast<int>(this->m_shopMakeItems.size());
 }
 
 // OFFSET: 0x00DDF8D0
 // FUNCTION: fn_23430
 int CSession::GetNumMerchantShopItems() const {
-  return static_cast<int>(this->m_merchantShopItems.size());
+  return static_cast<int>(this->m_cartItems.size());
 }
 
 // OFFSET: 0x00DDF8E0
 // FUNCTION: fn_23431
 int CSession::GetNumMerchantMyShopItems() const {
-  return static_cast<int>(this->m_merchantMyShopItems.size());
+  return static_cast<int>(this->m_merchantMirrorItems.size());
 }
 
 // OFFSET: 0x00DDF8F0
 // FUNCTION: fn_23432
-int CSession::GetNumMerchantPurchaseItems() const {
-  return static_cast<int>(this->m_merchantPurchaseItems.size());
+int CSession::GetNumMyShopItems() const {
+  return static_cast<int>(this->m_myShopItems.size());
 }
 
 // OFFSET: 0x00DDF900
 // FUNCTION: fn_23433
-int CSession::GetNumMerchantHopeToSellItems() const {
-  return static_cast<int>(this->m_merchantHopeToSellItems.size());
+int CSession::GetNumShopPurchaseItems() const {
+  return static_cast<int>(this->m_shopPurchaseItems.size());
 }
 
 // OFFSET: 0x00DDF910
 // FUNCTION: fn_23434
-int CSession::GetNumMerchantMirrorItems() const {
-  return static_cast<int>(this->m_merchantMirrorItems.size());
+int CSession::GetNumOtherShopItems() const {
+  return static_cast<int>(this->m_otherShopItems.size());
 }
 
 // OFFSET: 0x00DDF920
 // FUNCTION: fn_23435
-int CSession::GetInventoryCategorySize(int index) const {
-  if (index < 0 || index >= std::size(this->inventoryCategories)) {
+int CSession::GetNumCashShopItems(int index) const {
+  if (index < 0 || index >= std::size(this->cashShopItems)) {
     return 0;
   }
-  return static_cast<int>(this->inventoryCategories[index].size());
+  return static_cast<int>(this->cashShopItems[index].size());
 }
 
 // OFFSET: 0x00DDF9E0
@@ -3392,8 +3392,8 @@ int CSession::GetNumPurchaseItems() const {
 
 // OFFSET: 0x00DDF9F0
 // FUNCTION: fn_23438
-int CSession::GetNumStorageItems() const {
-  return static_cast<int>(this->m_storageItems.size());
+int CSession::GetNumItemsToSell() const {
+  return static_cast<int>(this->m_itemsToSell.size());
 }
 
 // OFFSET: 0x00DDFA00
@@ -3404,8 +3404,8 @@ int CSession::GetNumShopItems() const {
 
 // OFFSET: 0x00DDFA10
 // FUNCTION: fn_23440
-int CSession::GetNumCartItems() const {
-  return static_cast<int>(this->m_cartItems.size());
+int CSession::GetNumStorageItemsPending() const {
+  return static_cast<int>(this->m_storageItems.size());
 }
 
 struct ClientMessengerSelf {
@@ -3543,17 +3543,17 @@ static_assert(offsetof(ShopItemListPacket, entries) == 5);
 
 // OFFSET: 0x00D75840
 // FUNCTION: fn_22148
-void CGameMode::ReceiveShopItemList(const unsigned char* data) {
+void CGameMode::ReceiveModifiedItemSkillList(const unsigned char* data) {
   const ShopItemListPacket* packet = reinterpret_cast<const ShopItemListPacket*>(data);
   const int count = (packet->length - offsetof(ShopItemListPacket, entries)) / sizeof(ShopItemPacketEntry);
-  const int shopId = g_session.FindShopId("");
+  const int shopId = g_session.FindModifiedItemSkillListId("");
   if (shopId != -1) {
-    g_session.SetShopFlag(shopId, packet->flag != 0);
+    g_session.SetModifiedItemSkillListFlag(shopId, packet->flag != 0);
     for (int i = 0; i < count; ++i) {
       const ShopItemPacketEntry& entry = packet->entries[i];
-      g_session.SetShopItem(shopId, entry.index, entry.itemId, entry.first, entry.second);
+      g_session.AddModifiedItemSkillEntry(shopId, entry.index, entry.itemId, entry.first, entry.second);
     }
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshShop();
+    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshActiveWearables();
   }
 }
 
@@ -3609,7 +3609,7 @@ int SetEquipTempValue(lua_State* state) {
     args.push_back(static_cast<int>(lua_tonumber(state, index)));
   }
 
-  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->SetDisplayValue(args[0], args[1]);
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->SetTempValue(args[0], args[1]);
   return 0;
 }
 
@@ -3752,7 +3752,7 @@ void CSession::InitClientData() {
   }
 
   static_cast<void>(CTipBoxMgr::Create());
-  if (!g_itemTagOwner->RegisterLuaFunctions()) {
+  if (!g_itemTagOwner->LoadScript()) {
     const char* caption = OBFUSCATE_KEY_TEXT("Error", 0x4F99DF03C3EF31B7ULL);
     const char* message = OBFUSCATE_KEY_TEXT("TipBox file Init", 0xE52DF30DCBAF7125ULL);
     MessageBoxA(nullptr, message, caption, 0);
@@ -3794,9 +3794,9 @@ void EquipmentProperties::CEquipmentPropertiesMgr::UnequipWearable(const int& ma
   if (wearables.end() != found) {
     auto& wearable = found->second;
     for (CEquipmentAttachable& attachable : wearable->GetAttachables()) {
-      this->UnequipItem(attachable.GetId(), true);
+      this->RemoveActiveItem(attachable.GetId(), true);
     }
-    this->UnequipItem(wearable->GetId(), true);
+    this->RemoveActiveItem(wearable->GetId(), true);
     wearable->Clear();
     delete wearable;
     wearables.erase(found);
@@ -3813,13 +3813,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshWearable(const std::ui
     return;
   }
 
-  found->second->IsPretend();
+  found->second->ReloadIfPretend();
   auto combinations = this->m_itemCombinations.find(found->second->GetId());
   if (this->m_itemCombinations.end() != combinations) {
     auto& properties = this->combinations;
     for (const unsigned int& combinationId : combinations->second) {
       if (properties.end() != this->combinations.find(combinationId)) {
-        this->combinations[combinationId]->IsPretend();
+        this->combinations[combinationId]->ReloadIfPretend();
       }
     }
   }
@@ -4137,9 +4137,9 @@ void EquipmentProperties::CEquipmentPropertiesMgr::EquipWearable(const ITEM_INFO
     wearable->Load(false);
   } else {
     wearable->Load(notify);
-    this->EquipItem(wearable->GetId(), notify);
+    this->AddActiveItem(wearable->GetId(), notify);
     for (CEquipmentAttachable& attachable : wearable->GetAttachables()) {
-      this->EquipItem(attachable.GetId(), notify);
+      this->AddActiveItem(attachable.GetId(), notify);
     }
   }
   this->NotifyWindow();

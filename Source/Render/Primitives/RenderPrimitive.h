@@ -93,7 +93,7 @@ struct RenderCommand {
 
   RenderCommand();
   RenderCommand(RenderVertex* vertices, int vertexCount);
-  void ApplyDepthAlpha();
+  void ApplyFogFactor();
   void FreeVertices();
   void AllocateTriangles(std::uint32_t triangleCount);
   void SetPosition(std::uint32_t index, const float* position);

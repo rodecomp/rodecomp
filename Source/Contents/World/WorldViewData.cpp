@@ -241,7 +241,7 @@ CWorldViewMap* CWorldViewWorld::FindMap(int id) {
 
 // OFFSET: 0x00613E00
 // FUNCTION: fn_04357
-CWorldViewMap* CWorldViewWorld::MapAt(unsigned int& mapIndex, int x, int y) {
+CWorldViewMap* CWorldViewWorld::DungeonMapAt(unsigned int& mapIndex, int x, int y) {
   for (unsigned int index = 0; index < this->maps.size(); ++index) {
     if (this->maps[index]->id < 100) {
       if (this->maps[index]->fields.empty()) {

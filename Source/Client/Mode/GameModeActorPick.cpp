@@ -32,7 +32,7 @@
 
 // OFFSET: 0x00CE18A0
 // FUNCTION: fn_21332
-void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor* actor) {
+void CGameMode::ProcessHoveredTarget(int& handled, ActorPickInfo* pick, CGameActor* actor) {
   const unsigned char selfTargetOption = g_serviceOptions.Get(TT_NOSHIFT_ON_OFF);
   const unsigned char forceOption = g_serviceOptions.Get(TT_NOCTRL_ON_OFF);
   const BOOL skillHanging = this->skillUseType == SUT_TO_CHARACTER || this->skillUseType == SUT_TO_ALL;
@@ -50,13 +50,13 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
     this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
   } else if (actor->objectType == NPC_PET_TYPE) {
     this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-  } else if (g_session.GetMapProperty08() != 0) {
-    if (g_session.IsLocalPlayerAid(actor->GetGdid())) {
+  } else if (g_session.IsHostileOutsideGuild() != 0) {
+    if (g_session.IsMyGuildId(actor->GetGdid())) {
       attack = 0;
       this->SetCursorAction(CURSOR_ACTION_DEFAULT);
     }
   } else if (this->scene->isSiegeMode != 0) {
-    if (g_session.IsLocalPlayerAid(actor->GetGdid())) {
+    if (g_session.IsMyGuildId(actor->GetGdid())) {
       attack = 0;
       this->SetCursorAction(CURSOR_ACTION_DEFAULT);
     }
@@ -144,7 +144,7 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
     g_session.selectMercenaryEnemy = 1;
   }
 
-  if (attack != 0 && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsMercenarySkill(this->skillId)) {
+  if (attack != 0 && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsMercenaryOrElementalSkill(this->skillId)) {
     CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
     if (mercenary && mercenary->HasActiveMercenaryAI()) {
       AiMessage message = {};
@@ -202,7 +202,7 @@ void CGameMode::UpdateBalloons() {
         }
       }
     } else {
-      g_windowMgr.Schedule(this->nameBalloon);
+      g_windowMgr.RetireWindow(this->nameBalloon);
       this->nameBalloon = nullptr;
     }
   }
@@ -224,7 +224,7 @@ void CGameMode::UpdateBalloons() {
         }
       }
     } else {
-      g_windowMgr.Schedule(this->itemNameBalloon);
+      g_windowMgr.RetireWindow(this->itemNameBalloon);
       this->itemNameBalloon = nullptr;
     }
   }
@@ -234,18 +234,18 @@ void CGameMode::UpdateBalloons() {
   int& shownSkill = this->shownSkillId;
   if (this->skillUseType == SUT_NOSKILL) {
     if (skillBalloon) {
-      g_windowMgr.Schedule(skillBalloon);
+      g_windowMgr.RetireWindow(skillBalloon);
       skillBalloon = nullptr;
     }
     if (hintBalloon) {
-      g_windowMgr.Schedule(hintBalloon);
+      g_windowMgr.RetireWindow(hintBalloon);
       hintBalloon = nullptr;
     }
   } else {
     bool created = false;
     if (!skillBalloon) {
       skillBalloon = new UITransBalloonText();
-      skillBalloon->SetSize(8, 8);
+      skillBalloon->CreateWithSize(8, 8);
       g_windowMgr.AddRendered(skillBalloon);
       created = true;
     }
@@ -274,7 +274,7 @@ void CGameMode::UpdateBalloons() {
 
     if (!hintBalloon) {
       this->skillHintBalloon = new UITransBalloonText();
-      this->skillHintBalloon->SetSize(8, 8);
+      this->skillHintBalloon->CreateWithSize(8, 8);
       g_windowMgr.AddRendered(this->skillHintBalloon);
       this->skillHintBalloon->SetText(LookupMessage(MSI_SELECTTARGET), 35);
       this->skillHintBalloon->Move(UIWindowMgr::CenterOnViewportX(320 - this->skillHintBalloon->geometry.width / 2), ScaleByScreenHeight(400));
@@ -287,7 +287,7 @@ void CGameMode::UpdateBalloons() {
     const int x = player->render.screenX - 30;
     const int y = player->render.screenY;
     const int offset = static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * player->render.distanceScale);
-    if (g_session.IsScreenShakeActive()) {
+    if (g_session.IsIllusionActive()) {
       this->playerGaugeWindow->Move(x, y - offset);
     } else {
       this->playerGaugeWindow->Move(x, y + offset);
@@ -295,7 +295,7 @@ void CGameMode::UpdateBalloons() {
   }
 
   if (this->achievementBalloon && timeGetTime() > this->achievementBalloonTick + 10000) {
-    g_windowMgr.Schedule(this->achievementBalloon);
+    g_windowMgr.RetireWindow(this->achievementBalloon);
     this->achievementBalloon = nullptr;
   }
 }
@@ -323,7 +323,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
   if (aid != g_session.m_aid) {
     switch (pick->kind) {
     case ACTOR_PICK_CHARACTER:
-      if (pick->job != JT_WARPNPC && g_session.IsAllyActor(aid, pick->job) == 1) {
+      if (pick->job != JT_WARPNPC && g_session.IsNpcActor(aid, pick->job) == 1) {
         this->SetCursorAction(CURSOR_ACTION_INTERACT);
         if (g_mouse.buttons[0] == MOUSE_BUTTON_HELD) {
           result = MOUSE_INPUT_PASS_THROUGH;
@@ -346,24 +346,24 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
           CGameActor* actor = this->scene->GetGameActorByAID(aid);
           if (this->scene->isBattleFieldMode == 0) {
-            if (g_session.GetMapProperty07()) {
+            if (g_session.IsHostileOutsideParty()) {
               if (!g_session.IsPartyMember(aid, true)) {
                 attack = 1;
               }
-            } else if (g_session.GetMapProperty08() && actor != nullptr) {
-              if (!g_session.IsLocalPlayerAid(actor->GetGdid())) {
+            } else if (g_session.IsHostileOutsideGuild() && actor != nullptr) {
+              if (!g_session.IsMyGuildId(actor->GetGdid())) {
                 attack = 1;
               }
             }
 
             if (this->scene->isSiegeMode != 0) {
               if (actor != nullptr) {
-                if (!g_session.IsLocalPlayerAid(actor->GetGdid()) && !g_guildInfo.HasRelatedGuild(actor->GetGdid())) {
+                if (!g_session.IsMyGuildId(actor->GetGdid()) && !g_guildInfo.IsAlliedGuild(actor->GetGdid())) {
                   attack = 1;
                 } else {
                   attack = 0;
                   if (skillMode) {
-                    bool optionalSelf = IsOptionalSelfTargetSkill(this->skillId);
+                    bool optionalSelf = IsShiftTargetableSkill(this->skillId);
                     if (support) {
                       attack = 1;
                     } else {
@@ -420,10 +420,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           }
 
           CGameActor* actor = this->scene->GetGameActorByAID(aid);
-          if (g_session.GetMapProperty08() && actor != nullptr && g_session.IsLocalPlayerAid(actor->GetGdid())) {
+          if (g_session.IsHostileOutsideGuild() && actor != nullptr && g_session.IsMyGuildId(actor->GetGdid())) {
             attack = 0;
           }
-          if (this->scene->isSiegeMode != 0 && actor != nullptr && g_session.IsLocalPlayerAid(actor->GetGdid())) {
+          if (this->scene->isSiegeMode != 0 && actor != nullptr && g_session.IsMyGuildId(actor->GetGdid())) {
             attack = 0;
           }
 
@@ -561,7 +561,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           if (scene->isPKZone == 1 || g_session.m_isSiegeZone == 1 || scene->isSiegeMode == 1) {
             if (scene->isSiegeMode == 1) {
               CGameActor* owner = scene->GetGameActorByAID(actor->ownerAid);
-              if (owner == nullptr || g_session.IsLocalPlayerAid(owner->GetGdid()) == 1 || g_guildInfo.HasRelatedGuild(owner->GetGdid()) == true) {
+              if (owner == nullptr || g_session.IsMyGuildId(owner->GetGdid()) == 1 || g_guildInfo.IsAlliedGuild(owner->GetGdid()) == true) {
                 break;
               }
             }
@@ -586,12 +586,12 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       return result;
     }
 
-    if (g_session.IsAllyActor(aid, pick->job) == 1) {
+    if (g_session.IsNpcActor(aid, pick->job) == 1) {
       const int state = this->scene->player->render.state;
       if (state != ST_STAND && state != ST_SIT) {
         return result;
       }
-      if (this->IsMenuWindowOpen() == true) {
+      if (this->IsItemWorkWindowOpen() == true) {
         break;
       }
 
@@ -704,7 +704,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         g_session.selectMercenaryEnemy = 1;
       }
 
-      if (attack && g_session.mercenaryAlive && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsMercenarySkill(this->skillId)) {
+      if (attack && g_session.mercenaryAlive && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsMercenaryOrElementalSkill(this->skillId)) {
         CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
         if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
           AiMessage message = {};
@@ -764,7 +764,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       if (g_session.IsHomunculusSkill(this->skillId) && g_session.homunAlive) {
         companion = this->scene->GetGameActorByAID(g_session.m_homunAid);
         active = companion != nullptr && companion->HasActiveHomunculusAI();
-      } else if (g_session.IsMercenarySkill(this->skillId) && g_session.mercenaryAlive) {
+      } else if (g_session.IsMercenaryOrElementalSkill(this->skillId) && g_session.mercenaryAlive) {
         companion = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
         if (companion != nullptr && companion->HasActiveMercenaryAI()) {
           index = 1;
@@ -843,7 +843,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     return result;
   case ACTOR_PICK_COMPANION: {
     this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-    if (g_session.IsMercenaryJob(pick->job)) {
+    if (g_session.IsHomunculusJob(pick->job)) {
       CWorld* scene = this->scene;
       if (
         this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) && !g_session.IsHomunAid(aid))
@@ -886,7 +886,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
 // OFFSET: 0x00CE3D30
 // FUNCTION: fn_21335
-void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* actor) {
+void CGameMode::ProcessHoveredPlayer(int& handled, ActorPickInfo* pick, CGameActor* actor) {
   const unsigned char selfTargetOption = g_serviceOptions.Get(TT_NOSHIFT_ON_OFF);
   const unsigned char forceOption = g_serviceOptions.Get(TT_NOCTRL_ON_OFF);
   int skillMode;
@@ -900,7 +900,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
   unsigned int support = 0;
   bool optionalSelf = false;
   if (skillMode) {
-    optionalSelf = IsOptionalSelfTargetSkill(this->skillId);
+    optionalSelf = IsShiftTargetableSkill(this->skillId);
     support = IsSupportSkill(this->skillId);
   }
   if (support) {
@@ -909,12 +909,12 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
 
   if (pick) {
     if (this->scene->isBattleFieldMode == 0) {
-      if (g_session.GetMapProperty07()) {
+      if (g_session.IsHostileOutsideParty()) {
         if (!g_session.IsPartyMember(actor->render.accountId, true)) {
           attack = 1;
         }
-      } else if (g_session.GetMapProperty08()) {
-        if (!g_session.IsLocalPlayerAid(actor->GetGdid())) {
+      } else if (g_session.IsHostileOutsideGuild()) {
+        if (!g_session.IsMyGuildId(actor->GetGdid())) {
           attack = 1;
         }
       }
@@ -932,7 +932,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
           case NPC_BIONIC_TYPE: {
             CGameActor* summoner = scene->GetGameActorByAID(actor->ownerAid);
             if (summoner) {
-              if (g_session.IsLocalPlayerAid(summoner->GetGdid()) || guildInfo->HasRelatedGuild(summoner->GetGdid())) {
+              if (g_session.IsMyGuildId(summoner->GetGdid()) || guildInfo->IsAlliedGuild(summoner->GetGdid())) {
                 attack = 0;
                 if (skillMode) {
                   if (support) {
@@ -959,7 +959,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
             break;
           }
           default:
-            if (g_session.IsLocalPlayerAid(actor->GetGdid()) || guildInfo->HasRelatedGuild(actor->GetGdid())) {
+            if (g_session.IsMyGuildId(actor->GetGdid()) || guildInfo->IsAlliedGuild(actor->GetGdid())) {
               attack = 0;
               if (skillMode) {
                 if (support) {
@@ -1075,7 +1075,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
     g_session.selectMercenaryEnemy = 1;
   }
 
-  if (attack != 0 && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsMercenarySkill(this->skillId)) {
+  if (attack != 0 && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsMercenaryOrElementalSkill(this->skillId)) {
     CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
     if (mercenary && mercenary->HasActiveMercenaryAI()) {
       AiMessage message = {};
@@ -1125,6 +1125,6 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
 
 // OFFSET: 0x00CEFB30
 // FUNCTION: fn_21404
-void CGameMode::AddNotificationWindow(UIWindow* window) {
+void CGameMode::AddGuildEmblemWindow(UIWindow* window) {
   this->notificationWindows.push_back(window);
 }

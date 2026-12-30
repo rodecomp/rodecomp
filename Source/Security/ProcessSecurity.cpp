@@ -19,7 +19,7 @@ void ProcessModuleApi::TypeEncryptedText(HMODULE module, const BYTE* data, DWORD
   sprintf(secret, "%x", module);
 
   char text[1024];
-  myGPack::DecryptPakData(reinterpret_cast<const BYTE*>(secret), std::strlen(secret), data, reinterpret_cast<BYTE*>(text), size);
+  myGPack::DecryptRc4(reinterpret_cast<const BYTE*>(secret), std::strlen(secret), data, reinterpret_cast<BYTE*>(text), size);
   for (DWORD index = 0; index < size - 1; ++index) {
     g_serverLanguage->Character(text[index], 0);
   }

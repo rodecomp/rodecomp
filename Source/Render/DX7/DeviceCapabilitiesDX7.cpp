@@ -73,7 +73,7 @@ CRenderer* DeviceOwnerDX7::CreateRenderer() {
 
 // OFFSET: 0x0054A5A0
 // FUNCTION: fn_51694
-CSurface* DeviceOwnerDX7::CreateSurface(std::uint32_t width, std::uint32_t height) {
+CSurface* DeviceOwnerDX7::CreateWallpaperSurface(std::uint32_t width, std::uint32_t height) {
   if (width <= this->maxTextureWidth && height <= this->maxTextureHeight) {
     return g_texMgr.CreateTexture(width, height, TextureFormat::A1R5G5B5, false, false);
   }

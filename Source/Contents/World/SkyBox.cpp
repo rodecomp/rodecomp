@@ -109,7 +109,7 @@ CSkyBox::CSkyBox() {
   this->m_actor->SetSpeed(0.1f);
   this->m_actor->Assign(*this->m_model);
 
-  this->m_actor->Prepare(SkyLightVector(0.0f, 1.0f, 0.0f), SkyLightVector(1.0f, 1.0f, 1.0f), SkyLightVector(1.0f, 1.0f, 1.0f));
+  this->m_actor->UpdateFaceColors(SkyLightVector(0.0f, 1.0f, 0.0f), SkyLightVector(1.0f, 1.0f, 1.0f), SkyLightVector(1.0f, 1.0f, 1.0f));
   this->m_actor->Animate(0.0);
   this->m_flare.Init();
 }
@@ -505,7 +505,7 @@ void CLensFlare::Init() {
 // OFFSET: 0x0075EA20
 // FUNCTION: fn_08051
 void CLensFlare::Update(float unused, vector3d eye, vector3d target) {
-  this->m_position = g_weatherEffect.GetWindDirection();
+  this->m_position = g_weatherEffect.GetSunDirection();
   this->m_position.x += eye.x;
   this->m_position.z += eye.z;
 

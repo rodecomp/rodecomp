@@ -576,7 +576,7 @@ HRESULT DeviceOwnerDX7::RestoreSurfaces() {
 
 // OFFSET: 0x00549790
 // FUNCTION: fn_45923
-HRESULT DeviceOwnerDX7::BlitBackBuffer() {
+HRESULT DeviceOwnerDX7::CopyPrimaryToBackBuffer() {
   if (!this->primary) {
     return DeviceError(14);
   }
@@ -660,7 +660,7 @@ HRESULT DeviceOwnerDX7::FlipToGDISurface(int redrawFrame) {
 
 // OFFSET: 0x0054AE90
 // FUNCTION: fn_51695
-HRESULT DeviceOwnerDX7::RestoreDepthBuffer() {
+HRESULT DeviceOwnerDX7::RestoreDepthAndSurfaces() {
   if (this->depthBuffer) {
     this->depthBuffer->Restore();
   }
@@ -817,7 +817,7 @@ HRESULT DeviceOwnerDX7::RestoreAllSurfaces() {
 
 // OFFSET: 0x0054A8D0
 // FUNCTION: fn_45420
-void DeviceOwnerDX7::SetDialogClipper(int enabled) {
+void DeviceOwnerDX7::SetWindowClipper(int enabled) {
   if (!this->fullscreen) {
     return;
   }

@@ -67,7 +67,7 @@ public:
   void OnMouseMove(int x, int y) override;
   void OnLBtnUp(int x, int y) override;
   bool PopulateFieldNames(int x, int y);
-  void SelectRecordAt(int x, int y);
+  void SelectMapAt(int x, int y);
   int CenteredTextX(std::string text, int fontHeight, int bold, int left, int right);
   void OnRBtnUp(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
@@ -75,17 +75,17 @@ public:
   void ResetKafraBounds();
   void UpdateNavigationButtons();
   void DrawHoverTooltip();
-  void DrawMapNames();
+  void DrawDungeonNames();
   void DrawFieldLabels();
-  void DrawRecordBorders();
-  void DrawRecordLabels();
+  void DrawPartyMapBorders();
+  void DrawPartyMapNames();
   void DrawDungeonLinks();
-  void DrawMarks();
+  void DrawRouteMarks();
   void DrawWorldSelection();
-  void DrawLevelAreas();
+  void DrawSearchResults();
   void DrawPreviewOverlay();
-  void DrawRecordFaces(int unused);
-  void DrawRecordAreas();
+  void DrawPartyFaces(int unused);
+  void DrawPartyAreas();
   void DrawSelectedMapPreview();
   void ApplyExceptionMiniMapOffset(WorldViewRecord* record);
   void DrawPreviewTexture();
@@ -94,7 +94,7 @@ public:
     ScreenPoint from, ScreenPoint to, ScreenPoint startMin, ScreenPoint startMax, ScreenPoint endMin, ScreenPoint endMax, int bodyWidth, CTexture* body,
     int headWidth, CTexture* head, float progress, std::uint32_t color
   );
-  void DrawDashedArrow(
+  void DrawFlyingShip(
     ScreenPoint start, ScreenPoint end, int stepWidth, int thickness, CTexture* body, int headSize, CTexture* head, float progress, std::uint32_t color,
     int offset
   );
@@ -102,17 +102,17 @@ public:
   void DrawMapMarker(const RoMapMarker& marker, unsigned char skipSelected);
   void RefreshWorldMapMarks();
   void RefreshWorldMapSelection();
-  void RefreshWorldMapLevels();
+  void RefreshWorldMapSearchResults();
   void UpdateFlyingShipRoute(CFlyingShipRouteInfo* route, float elapsed);
   void DrawWorld();
   void RefreshPartyRecords();
-  bool AddRelatedName(std::string map, std::string name);
+  bool AddPartyMemberName(std::string map, std::string name);
   bool LocateRecord(WorldViewRecord& record);
   bool IsSelectedArea(const WorldViewArea& area) const;
   int MapPositionListAt(int x, int y) const;
   float ElapsedSeconds();
   bool IsKafraServiceMap(std::string mapName);
-  void HoverRecordAt(int x, int y);
+  void HoverPartyMapAt(int x, int y);
   void DrawMapPositions();
 
 private:

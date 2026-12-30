@@ -116,7 +116,7 @@ void UIIngredientInfoWnd::OnMouseHover(int x, int y) {
 // OFFSET: 0x00600770
 // FUNCTION: fn_04161
 void UILapineBoxWnd::OnLBtnDblClk(int x, int y) {
-  const ITEM_INFO item = this->ReadMaterial(x, y);
+  const ITEM_INFO item = this->ItemAt(x, y);
 
   if (item.itemIndex != 0) {
     if (this->ingredientList->AddIngredient(item.itemIndex) == 1) {
@@ -132,7 +132,7 @@ void UILapineBoxWnd::OnLBtnDown(int x, int y) {
     UIFrameWnd::OnLBtnDown(x, y);
   }
 
-  const ITEM_INFO item = this->ReadMaterial(x, y);
+  const ITEM_INFO item = this->ItemAt(x, y);
 
   if (item.itemIndex > 0) {
     g_modeMgr.GetGameMode()->BeginDragItem(DRAG_LAPINE_BOX, item, item.quantity, -1);
@@ -144,7 +144,7 @@ void UILapineBoxWnd::OnLBtnDown(int x, int y) {
 void UILapineBoxWnd::OnMouseHover(int x, int y) {
   this->OnMouseMove(x, y);
 
-  const ITEM_INFO item = this->ReadMaterial(x, y);
+  const ITEM_INFO item = this->ItemAt(x, y);
 
   if (item.itemIndex != 0) {
     int tipX = 0;
@@ -219,7 +219,7 @@ std::pair<int, int> UILapineBoxWnd::MaterialPosition(int index) {
 
 // OFFSET: 0x00602410
 // FUNCTION: fn_04180
-ITEM_INFO UILapineBoxWnd::ReadMaterial(int x, int y) {
+ITEM_INFO UILapineBoxWnd::ItemAt(int x, int y) {
   for (unsigned int index = 0; index < this->items.size(); ++index) {
     const auto position = this->MaterialPosition(index);
     if (x >= position.first && x <= position.first + 24 && y >= position.second && y <= position.second + 24) {
@@ -267,7 +267,7 @@ bool UILapineBox_IngredientListWnd::CanUseIngredient(std::uint32_t identity) {
     this->parent->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_LAPINE_WARNING_REFINING_LEVEL_HIGHER_THAN_NEEDED)), 0, 0, 0);
   }
 
-  if (item.IsEquipment() == true && !item.IsApprenticeItem() && !item.HasSpecialCard()) {
+  if (item.IsEquipment() == true && !item.IsPetItem() && !item.HasCreatorName()) {
     for (int index = 0; index < item.SlotCount(); ++index) {
       if (index < 4 && item.cards[index] > 0) {
         this->parent->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_LAPINE_WARNING_HAS_CARD_OR_ENCHANTED)), 0, 0, 0);
@@ -291,7 +291,7 @@ void UILapineBoxWnd::SetWaiting(unsigned char waiting) {
 // OFFSET: 0x00600C40
 // FUNCTION: fn_04169
 void UILapineBoxWnd::OnRBtnDown(int x, int y) {
-  const ITEM_INFO item = this->ReadMaterial(x, y);
+  const ITEM_INFO item = this->ItemAt(x, y);
 
   if (static_cast<unsigned>(item.itemIndex) > 0) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
@@ -506,7 +506,7 @@ int UILapineBox_IngredientListWnd::SendMsg(UIWindow* sender, int message, std::i
 
 // OFFSET: 0x006016C0
 // FUNCTION: fn_04174
-void UILapineBoxWnd::SetIngredient(int id) {
+void UILapineBoxWnd::SetBoxItem(int id) {
   this->ingredientId = id;
 
   {

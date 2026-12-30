@@ -6,6 +6,6 @@
 struct RenderCommand;
 struct LightmappedPrimitive;
 
-std::uint32_t DepthAlpha(float reciprocalDepth);
+std::uint32_t FogFactor(float reciprocalDepth);
 
 #endif

@@ -4,7 +4,7 @@
 
 // OFFSET: 0x00DE0A70
 // FUNCTION: fn_23467
-float CSession::GetNpcLocationRadius(int job, unsigned char riding) {
+float CSession::GetShadowFactor(int job, unsigned char riding) {
   int key = job;
   if (riding == 1) {
     key = this->GetRidingJob(job);
@@ -440,7 +440,7 @@ int CSession::GetRidingJob(int job) {
 
 // OFFSET: 0x00DF31C0
 // FUNCTION: fn_23504
-void CSession::InitNpcLocationRadius() {
+void CSession::InitShadowFactors() {
   this->m_npcLocationRadius.clear();
   for (int job = 0; job < 32003; ++job) {
     double factor = 0.0;

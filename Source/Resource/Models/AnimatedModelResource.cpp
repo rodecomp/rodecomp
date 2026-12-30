@@ -853,7 +853,7 @@ std::uint32_t ITEM_INFO::Deserialize(const std::vector<unsigned char>& data) {
 
 // OFFSET: 0x006D88D0
 // FUNCTION: fn_06600
-bool ITEM_INFO::HasSpecialCard() const {
+bool ITEM_INFO::HasCreatorName() const {
   const std::uint32_t card = this->cards[0];
   return card == 254 || card == 255;
 }
@@ -888,7 +888,7 @@ bool ITEM_INFO::IsElementalStone() const {
 
 // OFFSET: 0x006D8A50
 // FUNCTION: fn_06605
-bool ITEM_INFO::IsAboveItemId600() const {
+bool ITEM_INFO::ShowsUseEffect() const {
   return std::atoi(this->itemId.c_str()) > 500 && std::atoi(this->itemId.c_str()) > 600;
 }
 
@@ -929,7 +929,7 @@ bool LoadItemIntegerTable(std::vector<int>& values, const char* name) {
   values.clear();
   CFile file;
   if (g_serverLanguage != nullptr) {
-    name = g_serverLanguage->ServiceName(name);
+    name = g_serverLanguage->LocalizedFileName(name);
   }
   if (!file.Open(name, 0, true, false)) {
     MessageBoxA(nullptr, "Can't open file", "ErrorMessage", 0);
@@ -976,15 +976,15 @@ bool LoadItemIntegerTable(std::vector<int>& values, const char* name) {
 
 // OFFSET: 0x00DDA740
 // FUNCTION: fn_23342
-bool CSession::RemoveMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned char refresh) {
-  for (auto it = this->m_merchantMyShopItems.begin(); it != this->m_merchantMyShopItems.end(); ++it) {
+bool CSession::RemoveMerchantMirrorItem(const ITEM_INFO& item, int type, unsigned char refresh) {
+  for (auto it = this->m_merchantMirrorItems.begin(); it != this->m_merchantMirrorItems.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
       if (type != MERCHANT_MIRROR_VENDING) {
-        this->m_merchantMyShopItems.erase(it);
+        this->m_merchantMirrorItems.erase(it);
       } else {
         it->quantity -= item.quantity;
         if (it->quantity <= 0) {
-          this->m_merchantMyShopItems.erase(it);
+          this->m_merchantMirrorItems.erase(it);
         }
       }
 
@@ -1045,7 +1045,7 @@ ITEM_DESC& FindItemDescription(int id, std::map<int, ITEM_DESC>& values) {
 
 // OFFSET: 0x006D3C10
 // FUNCTION: fn_06547
-std::vector<const char*>& EnsureItemDescriptionLines(int id, std::map<int, std::vector<const char*>>& values) {
+std::vector<const char*>& EnsureItemTextLines(int id, std::map<int, std::vector<const char*>>& values) {
   const auto entry = values.find(id);
   if (entry != values.end()) {
     return entry->second;
@@ -1142,7 +1142,7 @@ int ITEM_INFO::WriteText(char* output, int& capacity, const char* text, unsigned
 
 // OFFSET: 0x006D89D0
 // FUNCTION: fn_06603
-bool ITEM_INFO::IsApprenticeItem() const {
+bool ITEM_INFO::IsPetItem() const {
   const int id = std::atoi(this->itemId.c_str());
   if (id >= 9001 && id < 9500) {
     return true;
@@ -1158,7 +1158,7 @@ bool ITEM_INFO::IsApprenticeItem() const {
 bool ITEM_INFO::HasCards() const {
   const bool first = g_itemCardNames.find(CardId(*this, 0)) != g_itemCardNames.end();
 
-  if (this->IsApprenticeItem() || CardId(*this, 0) == 254 || CardId(*this, 0) == 255 || this->IsEquipment() != true) {
+  if (this->IsPetItem() || CardId(*this, 0) == 254 || CardId(*this, 0) == 255 || this->IsEquipment() != true) {
     return first;
   }
 
@@ -1363,12 +1363,12 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
   result.reserve(150);
 
   if (this->identified == 1) {
-    if (this->IsApprenticeItem() && CardId(*this, 3) == 1) {
-      [&](const char* text) { result.append(text, std::strlen(text)); }(this->Apprentice(text, capacity, 0) <= 0 ? "" : text);
+    if (this->IsPetItem() && CardId(*this, 3) == 1) {
+      [&](const char* text) { result.append(text, std::strlen(text)); }(this->NamedPet(text, capacity, 0) <= 0 ? "" : text);
       [&](const char* text) { result.append(text, std::strlen(text)); }(this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
     } else if (CardId(*this, 0) == 254 && CardId(*this, 1) == 0) {
       if (this->refiningLevel > 0) {
-        [&](const char* text) { result.append(text, std::strlen(text)); }(this->Refine(text, capacity, 0) <= 0 ? "" : text);
+        [&](const char* text) { result.append(text, std::strlen(text)); }(this->RefiningLevel(text, capacity, 0) <= 0 ? "" : text);
       }
 
       if (0 < this->grade) {
@@ -1406,7 +1406,7 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
         [&](const char* text) { result.append(text, std::strlen(text)); }(this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
       } else {
         if (this->refiningLevel > 0) {
-          [&](const char* text) { result.append(text, std::strlen(text)); }(this->Refine(text, capacity, 0) <= 0 ? "" : text);
+          [&](const char* text) { result.append(text, std::strlen(text)); }(this->RefiningLevel(text, capacity, 0) <= 0 ? "" : text);
         }
 
         if (0 < this->grade) {
@@ -1484,7 +1484,7 @@ bool IsItemCard(int id) {
 
 // OFFSET: 0x006D7660
 // FUNCTION: fn_06591
-const char* ITEM_INFO::ResourcePath() const {
+const char* ITEM_INFO::ResourceName() const {
   if (this->identified == 1) {
     const int id = std::atoi(this->itemId.c_str());
     return FindItemDescription(id, g_itemDescriptions).identifiedResource;
@@ -1562,7 +1562,7 @@ ItemMoveInfo& FindItemMoveInfo(int id) {
 
 // OFFSET: 0x006D78C0
 // FUNCTION: fn_06596
-void LoadItemNameTables() {
+void LoadItemTables() {
   std::vector<char*> tokens;
   g_itemDescriptions.clear();
   g_itemCardNames.clear();
@@ -1594,7 +1594,7 @@ void LoadItemNameTables() {
 
       char* name = *cursor;
       if (name != nullptr) {
-        g_session.ConvertTooltipText(name, name);
+        g_session.UnderscoreToSpace(name, name);
         name = *cursor;
       }
       desc.identifiedName = name;
@@ -1618,7 +1618,7 @@ void LoadItemNameTables() {
         desc.unidentifiedDescription = desc.identifiedDescription;
         ++cursor;
       } else {
-        g_session.ConvertTooltipText(*cursor, *cursor);
+        g_session.UnderscoreToSpace(*cursor, *cursor);
         desc.unidentifiedName = *cursor;
         cursor += 2;
         if (cursor >= tokens.end()) {
@@ -1642,7 +1642,7 @@ void LoadItemNameTables() {
       g_tableStorage.LoadTokens(tokens, "EventNum2ItemDisplayNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
       for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 2) {
         ITEM_DESC& desc = EnsureItemDescription(std::atoi(*token), g_itemDescriptions);
-        g_session.ConvertTooltipText(token[1], token[1]);
+        g_session.UnderscoreToSpace(token[1], token[1]);
         desc.unidentifiedName = token[1];
       }
     }
@@ -1659,7 +1659,7 @@ void LoadItemNameTables() {
         if (IsDecimalText(text)) {
           id = std::atoi(text);
         } else {
-          DecodeMessageRot(text);
+          DecodeMirroredText(text);
           EnsureItemDescription(id, g_itemDescriptions).unidentifiedDescription.push_back(*token);
         }
       }
@@ -1669,7 +1669,7 @@ void LoadItemNameTables() {
       g_tableStorage.LoadTokens(tokens, "EventIdNum2ItemDisplayNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
       for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 2) {
         ITEM_DESC& desc = EnsureItemDescription(std::atoi(*token), g_itemDescriptions);
-        g_session.ConvertTooltipText(token[1], token[1]);
+        g_session.UnderscoreToSpace(token[1], token[1]);
         desc.identifiedName = token[1];
       }
     }
@@ -1686,7 +1686,7 @@ void LoadItemNameTables() {
         if (IsDecimalText(text)) {
           id = std::atoi(text);
         } else {
-          DecodeMessageRot(text);
+          DecodeMirroredText(text);
           EnsureItemDescription(id, g_itemDescriptions).identifiedDescription.push_back(*token);
         }
       }
@@ -1750,7 +1750,7 @@ void LoadItemNameTables() {
 
   g_tableStorage.LoadTokens(tokens, "BookItemNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
   for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); ++token) {
-    EnsureItemDescriptionLines(std::atoi(*token), g_bookItemNames).push_back(*token);
+    EnsureItemTextLines(std::atoi(*token), g_bookItemNames).push_back(*token);
   }
 
   int metalId = 0;
@@ -1765,7 +1765,7 @@ void LoadItemNameTables() {
       metalId = std::atoi(text);
     } else {
       if (std::strlen(text) != 0) {
-        EnsureItemDescriptionLines(metalId, g_metalProcessItems).push_back(*token);
+        EnsureItemTextLines(metalId, g_metalProcessItems).push_back(*token);
       }
     }
   }
@@ -1823,7 +1823,7 @@ void LoadItemNameTables() {
 
 // OFFSET: 0x006D5650
 // FUNCTION: fn_06575
-std::uint32_t ITEM_INFO::CardColor() const {
+std::uint32_t ITEM_INFO::EnchantNameColor() const {
   const std::uint32_t colors[5] = {0, 0x00ADFF2F, 0x0000BFFF, 0x00FFA500, 0x009400D3};
   if (this->HasCards() == true) {
     int count = 0;
@@ -1931,7 +1931,7 @@ int ITEM_INFO::FormatText(char* output, int& capacity, unsigned char consume, co
 
 // OFFSET: 0x006D6D50
 // FUNCTION: fn_06586
-int ITEM_INFO::Apprentice(char* output, int& capacity, unsigned char consume) const {
+int ITEM_INFO::NamedPet(char* output, int& capacity, unsigned char consume) const {
   const char* text = LookupMessage(MSI_NAMED_PET);
   const int error = strncpy_s(output, capacity, text, _TRUNCATE);
   if (error != 0 && error != 80) {
@@ -1947,7 +1947,7 @@ int ITEM_INFO::Apprentice(char* output, int& capacity, unsigned char consume) co
 
 // OFFSET: 0x006D70A0
 // FUNCTION: fn_06589
-int ITEM_INFO::Refine(char* output, int& capacity, unsigned char consume) const {
+int ITEM_INFO::RefiningLevel(char* output, int& capacity, unsigned char consume) const {
   const int bytes = StringFormat(output, capacity, static_cast<std::size_t>(-1), "+%d ", this->refiningLevel);
 
   if (bytes > 0) {
@@ -2014,7 +2014,7 @@ CWorldViewMgr::CWorldViewMgr() {
 // FUNCTION: fn_46320
 CWorldViewMgr::~CWorldViewMgr() {
   this->ClearMarks();
-  this->ClearLevels();
+  this->ClearSearchResults();
   this->ResetSelection();
   for (auto it = this->worlds.begin(); it != this->worlds.end(); ++it) {
     delete *it;
@@ -2246,7 +2246,7 @@ int CWorldViewMgr::SelectCurrentWorld() {
 
 // OFFSET: 0x006175F0
 // FUNCTION: fn_46322
-WorldViewRecord* CWorldViewMgr::FindLevel(const char* name) {
+WorldViewRecord* CWorldViewMgr::FindSearchResult(const char* name) {
   const std::string key(name);
   for (std::vector<WorldViewRecord>::iterator it = this->levels.begin(); it != this->levels.end(); ++it) {
     if (it->name == key) {
@@ -2259,12 +2259,12 @@ WorldViewRecord* CWorldViewMgr::FindLevel(const char* name) {
 
 // OFFSET: 0x006172E0
 // FUNCTION: fn_04386
-bool CWorldViewMgr::AddLevel(const char* name, int level) {
+bool CWorldViewMgr::AddSearchResult(const char* name, int level) {
   if (!name) {
     return false;
   }
 
-  if (WorldViewRecord* found = this->FindLevel(name)) {
+  if (WorldViewRecord* found = this->FindSearchResult(name)) {
     if (level != 0) {
       const int current = found->level;
       if (level == 10000) {
@@ -2302,13 +2302,13 @@ bool CWorldViewMgr::AddLevel(const char* name, int level) {
 
 // OFFSET: 0x006175D0
 // FUNCTION: fn_04387
-void CWorldViewMgr::ClearLevels() {
+void CWorldViewMgr::ClearSearchResults() {
   this->levels.clear();
 }
 
 // OFFSET: 0x00617730
 // FUNCTION: fn_04388
-int* CWorldViewMgr::LevelAreaAt(int& kind, int index, bool currentWorldOnly) {
+int* CWorldViewMgr::SearchResultAreaAt(int& kind, int index, bool currentWorldOnly) {
   if (index < 0 || this->levels.size() <= index || (currentWorldOnly && this->levels[index].worldIndex != this->currentWorld)) {
     return nullptr;
   }
@@ -2340,7 +2340,7 @@ int* CWorldViewMgr::LevelAreaAt(int& kind, int index, bool currentWorldOnly) {
 
 // OFFSET: 0x00617860
 // FUNCTION: fn_04389
-int CWorldViewMgr::LevelCount() {
+int CWorldViewMgr::SearchResultCount() {
   return static_cast<int>(this->levels.size());
 }
 
@@ -2352,7 +2352,7 @@ CWorldViewWorld* CWorldViewMgr::CurrentWorld() {
 
 // OFFSET: 0x00617950
 // FUNCTION: fn_04391
-bool CWorldViewMgr::IsMapDisplayNameTranslated(const char* mapName) {
+bool CWorldViewMgr::HasMapDisplayName(const char* mapName) {
   const std::string placeholder = LookupMessage(MSI_NOWHERE);
   const std::string displayName = g_session.GetMapDisplayName(mapName);
   const char* translated = displayName.c_str();
@@ -2418,7 +2418,7 @@ void CWorldViewMgr::Load(LuaScript& script) {
           if (!mapName) {
             break;
           }
-          if (this->IsMapDisplayNameTranslated(mapName)) {
+          if (this->HasMapDisplayName(mapName)) {
             CWorldViewField* field = new CWorldViewField(area, mapName, fieldName, description);
             world->AddField(mapId, mapName, field);
           }

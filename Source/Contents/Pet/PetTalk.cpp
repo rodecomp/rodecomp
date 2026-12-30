@@ -9,13 +9,13 @@ void CSession::GetPetTalkText(int job, int hungerState, int action, char* text) 
   *text = '\0';
   char name[256];
   std::strcpy(name, "monster_talk_table");
-  XmlNode* node = this->m_petTalkTable.FindChild(DecodeMessageRot(name));
+  XmlNode* node = this->m_petTalkTable.FindChild(DecodeMirroredText(name));
   if (node == nullptr) {
     return;
   }
 
   std::strcpy(name, g_session.GetPetTalkName(petJob));
-  node = node->FindChild(DecodeMessageRot(name));
+  node = node->FindChild(DecodeMirroredText(name));
   if (node == nullptr) {
     return;
   }
@@ -40,7 +40,7 @@ void CSession::GetPetTalkText(int job, int hungerState, int action, char* text) 
     break;
   }
   std::strcpy(name, hunger);
-  node = node->FindChild(DecodeMessageRot(name));
+  node = node->FindChild(DecodeMirroredText(name));
   if (node == nullptr) {
     return;
   }
@@ -48,7 +48,7 @@ void CSession::GetPetTalkText(int job, int hungerState, int action, char* text) 
   const int actionValue = action;
   const char* actionName = g_session.GetPetTalkActionName(actionValue);
   std::strcpy(name, actionName);
-  XmlNode* entry = node->FindChild(DecodeMessageRot(name));
+  XmlNode* entry = node->FindChild(DecodeMirroredText(name));
   if (entry == nullptr) {
     return;
   }
@@ -57,13 +57,13 @@ void CSession::GetPetTalkText(int job, int hungerState, int action, char* text) 
   do {
     talks.push_back(entry->Text().c_str());
     std::strcpy(name, actionName);
-    entry = entry->FindSibling(DecodeMessageRot(name));
+    entry = entry->FindSibling(DecodeMirroredText(name));
   } while (entry != nullptr);
 
   const int count = static_cast<int>(talks.size());
   if (count != 0) {
     std::strcpy(text, talks[std::rand() % count]);
-    DecodeMessageRot(text);
+    DecodeMirroredText(text);
     talks.clear();
   }
 }

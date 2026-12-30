@@ -102,7 +102,7 @@ CGrannyPc::CGrannyPc() {
   for (i = 0; i < 20; ++i) {
     this->controls[i] = nullptr;
   }
-  this->ResetAppearance();
+  this->Init();
 }
 
 // OFFSET: 0x00DA7700
@@ -111,7 +111,7 @@ CPc::CPc() : footprintPosition({0.0f, 0.0f, 0.0f}) {
   this->outlineColor = 0;
   this->equipSprites.resize(9, nullptr);
   this->equipActions.resize(9, nullptr);
-  this->ResetAppearance();
+  this->Init();
 }
 
 // OFFSET: 0x00DA7AE0
@@ -236,7 +236,7 @@ void CPc::SetBodyCostume(int first, int second) {
     job = this->GetEffectiveJob(-1);
   }
   this->SetSprJob(job);
-  this->SetSprWeapon2(this->weaponPair);
+  this->SetSprWeaponByItem(this->weaponPair);
   this->SetBodyPaletteName();
 }
 
@@ -244,7 +244,7 @@ void CPc::SetBodyCostume(int first, int second) {
 // FUNCTION: fn_22608
 void CPc::SetBodyPalette(int value) {
   this->render.bodyPalette = value;
-  this->render.bodyPalette = g_session.GetBodyStyle(this->job, this->render.bodyPalette, this->bodyCostume);
+  this->render.bodyPalette = g_session.GetBodyPalette(this->job, this->render.bodyPalette, this->bodyCostume);
   this->SetBodyPaletteName();
 }
 
@@ -318,13 +318,13 @@ void CPc::SetRiding(bool value) {
 
 // OFFSET: 0x00DB07E0
 // FUNCTION: fn_22626
-void CGrannyPc::SetSprAccessory2(int value) {
+void CGrannyPc::SetSprAccessoryTop(int value) {
   this->accessory2 = value;
 }
 
 // OFFSET: 0x00DB09D0
 // FUNCTION: fn_22628
-void CGrannyPc::SetSprAccessory3(int value) {
+void CGrannyPc::SetSprAccessoryMid(int value) {
   this->accessory3 = value;
 }
 
@@ -336,7 +336,7 @@ void CGrannyPc::SetSprShield(int) {
 
 // OFFSET: 0x00DB0B40
 // FUNCTION: fn_22630
-void CGrannyPc::SetSprAccessory(int value) {
+void CGrannyPc::SetSprAccessoryBottom(int value) {
   this->accessory = value;
 }
 
@@ -348,9 +348,9 @@ void CGrannyPc::SetSprAct2(int first, int second, int third, std::int64_t weapon
 
 // OFFSET: 0x00DB1960
 // FUNCTION: fn_22636
-void CPc::RefreshAccessory3() {
+void CPc::RefreshAccessoryMid() {
   if (this->accessory3 == ACCESSORY_BATTLEONLINE) {
-    this->SetSprAccessory3(ACCESSORY_BATTLEONLINE);
+    this->SetSprAccessoryMid(ACCESSORY_BATTLEONLINE);
   }
 }
 
@@ -363,12 +363,12 @@ void CGrannyPc::SetSprHead(int value) {
 // OFFSET: 0x00DB1AC0
 // FUNCTION: fn_22639
 void CGrannyPc::SetSprJob(int value) {
-  this->render.shadowScale = g_session.GetNpcLocationRadius(value, false);
+  this->render.shadowScale = g_session.GetShadowFactor(value, false);
 }
 
 // OFFSET: 0x00DB2830
 // FUNCTION: fn_22646
-void CGrannyPc::SetSprWeapon2(std::int64_t) {
+void CGrannyPc::SetSprWeaponByItem(std::int64_t) {
 }
 
 // OFFSET: 0x00DB3720
@@ -449,7 +449,7 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
     if (this->bodyState != OPT1_STONE && this->bodyState != OPT1_FREEZE) {
       this->render.isMotionFreezed = false;
     }
-    const bool weaponAllowed = g_session.IsJobWeaponAllowed(
+    const bool weaponAllowed = g_session.UsesSecondAttackAnimation(
       this->GetEffectiveJob(-1), this->sex,
       this->weaponPair
     );
@@ -458,7 +458,7 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
       attackState = ST_ATTACK2;
     }
     CGameActor::SetState(attackState, resetPosition);
-    this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
+    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     {
       bool usesArrow = false;
       g_session.m_hotkeyScript->Call("IsItemUsingArrow", "d>b", this->weapon, &usesArrow);
@@ -475,7 +475,7 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
     if (this->bodyState != OPT1_STONE && this->bodyState != OPT1_FREEZE) {
       this->render.isMotionFreezed = false;
     }
-    const bool weaponAllowed = g_session.IsJobWeaponAllowed(
+    const bool weaponAllowed = g_session.UsesSecondAttackAnimation(
       this->GetEffectiveJob(-1), this->sex,
       this->weaponPair
     );
@@ -484,7 +484,7 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
       attackState = ST_ATTACK2;
     }
     CGameActor::SetState(attackState, resetPosition);
-    this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
+    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
@@ -637,8 +637,8 @@ void CPc::LoadEquipAction(int slot, const char* name) {
     this->equipActions[slot]->Unlock();
   }
 
-  if (IsMonsterJob(this->render.accountId)) {
-    if (IsObfuscatedMessage(this->render.accountId)) {
+  if (IsYellowNameAccount(this->render.accountId)) {
+    if (IsSecondGameMasterSpriteAccount(this->render.accountId)) {
       switch (slot) {
         case SPRITE_LAYER_BODY:
           if (this->sex != SEX_FEMALE) {
@@ -718,7 +718,7 @@ void CPc::UpdateBodyExtent() {
     return;
   }
 
-  const int baseJob = g_session.BaseJob(this->GetEffectiveJob(-1));
+  const int baseJob = g_session.GetUnmountedJob(this->GetEffectiveJob(-1));
   const int costumeJob = this->GetBodyCostume();
   const std::string actionName = g_session.GetBodyActionResourceName(baseJob, this->sex, costumeJob, 0);
   CActRes* action = static_cast<CActRes*>(ResourceMgr::Instance().Load(actionName));
@@ -752,8 +752,8 @@ void CPc::LoadEquipSprite(int slot, const char* name) {
     this->equipSprites[slot]->Unlock();
   }
 
-  if (IsMonsterJob(this->render.accountId)) {
-    if (IsObfuscatedMessage(this->render.accountId)) {
+  if (IsYellowNameAccount(this->render.accountId)) {
+    if (IsSecondGameMasterSpriteAccount(this->render.accountId)) {
       switch (slot) {
       case SPRITE_LAYER_BODY:
         if (this->sex != SEX_FEMALE) {
@@ -865,7 +865,7 @@ void CPc::SetSex(int value) {
 
 // OFFSET: 0x00DA81E0
 // FUNCTION: fn_51094
-void CPc::UpdateRidingPalette() {
+void CPc::SetDefaultBodyPalette() {
   const int job = this->GetEffectiveJob(-1);
   if (job >= JT_NOVICE_H && job <= JT_CHICKEN2_H) {
     this->render.bodyPalette = 0;
@@ -873,7 +873,7 @@ void CPc::UpdateRidingPalette() {
       this->render.bodyPalette = 1;
     }
   } else {
-    const int bodyJob = g_session.GetBodyStyleJob(job);
+    const int bodyJob = g_session.GetBodyPaletteJob(job);
     this->render.bodyPalette = bodyJob >= JT_NOVICE_H && bodyJob <= JT_THIEF_H ? 1 : 0;
   }
 }
@@ -968,7 +968,7 @@ void CPc::DrawRobe(bool drawOnTop, int, int* order, const float* position, float
       this->ApplyLayerEffects(
         &quad, &cell, 0, &box, scale, bottomRhw, bottomRhw, topRhw, x, y, sprite->palette, image, &blend, 0, 0
       );
-      if (g_session.IsScreenShakeActive()) {
+      if (g_session.IsIllusionActive()) {
         this->DrawFlippedQuad(quad, sprite->palette, blend, x, y, 0);
       } else {
         this->DrawQuad(quad, sprite->palette, blend, 0.0f, 0.0f, 0);
@@ -1019,7 +1019,7 @@ void CPc::OffsetLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float
 // FUNCTION: fn_51339
 void CGrannyPc::ReleaseGaugeAndShadow() {
   if (this->gaugeWindow) {
-    g_windowMgr.Schedule(this->gaugeWindow);
+    g_windowMgr.RetireWindow(this->gaugeWindow);
     this->gaugeWindow = nullptr;
   }
 
@@ -1030,14 +1030,14 @@ void CGrannyPc::ReleaseGaugeAndShadow() {
 // FUNCTION: fn_51340
 void CPc::CloseGaugeWindow() {
   if (this->gaugeWindow) {
-    g_windowMgr.Schedule(this->gaugeWindow);
+    g_windowMgr.RetireWindow(this->gaugeWindow);
     this->gaugeWindow = nullptr;
   }
 }
 
 // OFFSET: 0x00DAB730
 // FUNCTION: fn_51815
-void CGrannyPc::ResetAppearance() {
+void CGrannyPc::Init() {
   this->gaugeWindow = nullptr;
   this->headPalette = 0;
   this->shield = 0;
@@ -1055,7 +1055,7 @@ void CGrannyPc::ResetAppearance() {
 
 // OFFSET: 0x00DAB850
 // FUNCTION: fn_51341
-void CPc::ResetAppearance() {
+void CPc::Init() {
   this->gaugeWindow = nullptr;
   this->headPalette = 0;
   this->shield = 0;
@@ -1111,7 +1111,7 @@ void CPc::RenderBodyOutline(int layer, const float* position, float x, float y, 
 
   int motion;
   if (this->render.state == ST_DEAD || this->isTrickDead != 0) {
-    this->render.previousAnimation = this->ActionBase(this->render.state);
+    this->render.previousAnimation = this->MonsterActionBase(this->render.state);
     motion = action->FrameCount(this->render.previousAnimation) - 1;
     this->render.curMotion = motion;
   } else {
@@ -1156,7 +1156,7 @@ void CPc::RenderBodyOutline(int layer, const float* position, float x, float y, 
       }
     }
 
-    this->RaiseTransformPriority((box.bottom - box.top) / 4);
+    this->RaiseTransformHeight((box.bottom - box.top) / 4);
     quad.image = image;
     quad.color = color;
     if (this->hover.translucentOther[0] == 1) {
@@ -1167,7 +1167,7 @@ void CPc::RenderBodyOutline(int layer, const float* position, float x, float y, 
       bounds.Include(&quad.top);
     }
 
-    if (g_session.IsScreenShakeActive()) {
+    if (g_session.IsIllusionActive()) {
       this->DrawFlippedQuad(quad, sprite->palette, 5, x, y, 0);
     } else {
       this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
@@ -1202,7 +1202,7 @@ bool CPc::IsDrawOnTop() {
 
 // OFFSET: 0x00DA90E0
 // FUNCTION: fn_22568
-const ActionFrame& CPc::SelectStanceFrame(int layer, CActRes* actRes, int* animation, int* frame, bool* replaced) {
+const ActionFrame& CPc::SelectKickHeadFrame(int layer, CActRes* actRes, int* animation, int* frame, bool* replaced) {
   const ActionFrame& current = actRes->Frame(this->render.previousAnimation, this->render.curMotion);
   if (this->isRiding || layer < 1 || layer > 4 || this->render.previousAnimation < 88) {
     return current;
@@ -1573,10 +1573,10 @@ void CPc::ApplyLayerEffects(
     const float scale = this->render.scale;
     for (int step = 1, depth = 3; depth <= 6; ++step, depth += 3) {
       const unsigned char alpha = this->render.outlineAlpha;
-      factor = g_renderer->ScaleDistance(distance);
-      factor = g_session.GetSkillFactor(this->GetEffectiveJob(-1)) * factor * (static_cast<float>(step) * 0.01f + 1.0f);
+      factor = g_renderer->SpriteScaleFromRhw(distance);
+      factor = g_session.GetBabyScale(this->GetEffectiveJob(-1)) * factor * (static_cast<float>(step) * 0.01f + 1.0f);
       const float shift =
-        g_renderer->UiScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * factor;
+        g_renderer->ScreenScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * factor;
       const float top = static_cast<float>(static_cast<double>(cell->y + offsetY) * factor * cell->scaleY * scale + screenY);
       const float bottom = static_cast<float>(
         static_cast<double>((static_cast<short>(image->doubleHeight) + 1) * image->height + cell->y + offsetY) * factor * cell->scaleY *
@@ -1678,7 +1678,7 @@ void CPc::ApplyLayerEffects(
 
 // OFFSET: 0x00DB2840
 // FUNCTION: fn_22647
-void CPc::SetSprWeapon2(std::int64_t weapon) {
+void CPc::SetSprWeaponByItem(std::int64_t weapon) {
   this->weaponPair = weapon;
 
   int job = this->GetEffectiveJob(-1);
@@ -1887,7 +1887,7 @@ void CPc::SetSprWeapon(std::int64_t weapon) {
   this->weaponPair = weapon;
 
   const int job = this->GetEffectiveJob(-1);
-  if (!g_session.IsJobWeaponTypeAllowed(job, weapon)) {
+  if (!g_session.HasJobWeaponSprite(job, weapon)) {
     this->LoadEquipAction(SPRITE_LAYER_WEAPON, "");
     this->LoadEquipSprite(SPRITE_LAYER_WEAPON, "");
     this->LoadEquipAction(SPRITE_LAYER_WEAPON_EFFECT, "");
@@ -1939,14 +1939,14 @@ void CPlayer::RegisterPos() {
 
 // OFFSET: 0x00DB07F0
 // FUNCTION: fn_22627
-void CPc::SetSprAccessory2(int value) {
+void CPc::SetSprAccessoryTop(int value) {
   this->accessory2 = value;
   this->LoadEquipAction(SPRITE_LAYER_HEAD_TOP, g_session.GetAccessoryActName(this->GetEffectiveJob(-1), this->sex, this->head, value).c_str());
   this->LoadEquipSprite(
     SPRITE_LAYER_HEAD_TOP, g_session.GetAccessorySprName(this->GetEffectiveJob(-1), this->sex, this->head, this->accessory2).c_str()
   );
 
-  if (this->HasId(EF_GREEN99_3)) {
+  if (this->HasEffect(EF_GREEN99_3)) {
     this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GREEN99_3, 0, 0, 0, 0, 0);
     this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GREEN99_5, 0, 0, 0, 0, 0);
     this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GREEN99_6, 0, 0, 0, 0, 0);
@@ -1955,7 +1955,7 @@ void CPc::SetSprAccessory2(int value) {
 
 // OFFSET: 0x00DB09E0
 // FUNCTION: fn_22629
-void CPc::SetSprAccessory3(int value) {
+void CPc::SetSprAccessoryMid(int value) {
   this->accessory3 = value;
   this->LoadEquipAction(SPRITE_LAYER_HEAD_MID, g_session.GetAccessoryActName(this->GetEffectiveJob(-1), this->sex, this->head, value).c_str());
   this->LoadEquipSprite(
@@ -1965,7 +1965,7 @@ void CPc::SetSprAccessory3(int value) {
 
 // OFFSET: 0x00DB0B50
 // FUNCTION: fn_22631
-void CPc::SetSprAccessory(int value) {
+void CPc::SetSprAccessoryBottom(int value) {
   this->accessory = value;
   this->LoadEquipAction(SPRITE_LAYER_HEAD_LOW, g_session.GetAccessoryActName(this->GetEffectiveJob(-1), this->sex, this->head, value).c_str());
   this->LoadEquipSprite(
@@ -2099,7 +2099,7 @@ int CPc::GetActionBase(int state) {
   } else if (this->render.frameSequenceActive) {
     action = this->render.sequenceFinished ? this->render.sequenceFinishAnimation : this->render.sequenceAnimation;
   } else if (this->GetMonsterTransformJob() > 0) {
-    action = this->ActionBase(state);
+    action = this->MonsterActionBase(state);
   } else {
     action = this->JobActionBase(state);
   }
@@ -2108,7 +2108,7 @@ int CPc::GetActionBase(int state) {
 
 // OFFSET: 0x00DAA5F0
 // FUNCTION: fn_22573
-int GetSlotLayer(int slot) {
+int GetLayerCellIndex(int slot) {
   switch (slot) {
     case SPRITE_LAYER_HEAD:
       return 1;
@@ -2608,7 +2608,7 @@ void CGrannyPc::RenderCached(const matrix& view, int layer, C3dGrannyModelRes* m
 
 // OFFSET: 0x00DA88D0
 // FUNCTION: fn_22565
-void CPc::DrawBody(int, int layer, const float* position, float x, float y, float distanceScale, float scale, float depth) {
+void CPc::DrawTransformedBody(int, int layer, const float* position, float x, float y, float distanceScale, float scale, float depth) {
   RenderBounds bounds;
   bounds.left = static_cast<float>(g_renderer->viewport.width);
   bounds.top = static_cast<float>(g_renderer->viewport.height);
@@ -2621,7 +2621,7 @@ void CPc::DrawBody(int, int layer, const float* position, float x, float y, floa
 
   int motion;
   if (this->render.state == ST_DEAD || this->isTrickDead != 0) {
-    this->render.previousAnimation = this->ActionBase(this->render.state);
+    this->render.previousAnimation = this->MonsterActionBase(this->render.state);
     motion = action->FrameCount(this->render.previousAnimation) - 1;
     this->render.curMotion = motion;
   } else {
@@ -2658,7 +2658,7 @@ void CPc::DrawBody(int, int layer, const float* position, float x, float y, floa
         }
       }
 
-      this->RaiseTransformPriority((box.bottom - box.top) / 4);
+      this->RaiseTransformHeight((box.bottom - box.top) / 4);
       if (this->hover.translucentOther[0] == 1) {
         quad.color = quad.color & 0xFFFFFF | 0x46000000;
       }
@@ -2675,7 +2675,7 @@ void CPc::DrawBody(int, int layer, const float* position, float x, float y, floa
       }
 
       this->ApplyLayerEffects(&quad, cell, 0, &box, scale, bottomRhw, bottomRhw, topRhw, x, y, palette, image, &blend, 0, 0);
-      if (g_session.IsScreenShakeActive()) {
+      if (g_session.IsIllusionActive()) {
         this->DrawFlippedQuad(quad, palette, 0x101, x, y, 0);
       } else {
         this->DrawQuad(quad, palette, 0x101, 0.0f, 0.0f, 0);
@@ -2691,7 +2691,7 @@ void CPc::DrawBody(int, int layer, const float* position, float x, float y, floa
 
 // OFFSET: 0x00DAD4D0
 // FUNCTION: fn_22598
-void CPc::RenderOverlaySprite(const float* matrix, int) {
+void CPc::RenderBodyOnly(const float* matrix, int) {
   const float* origin = &this->placement.position.x;
   vector3d position;
   position.x = origin[0] * matrix[0] + origin[1] * matrix[3] + origin[2] * matrix[6] + matrix[9];
@@ -2702,10 +2702,10 @@ void CPc::RenderOverlaySprite(const float* matrix, int) {
   float y;
   float reciprocalDepth;
   g_renderer->ProjectViewport(origin, matrix, &x, &y, &reciprocalDepth);
-  const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+  const float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
   this->render.distanceScale = distanceScale / g_heightScale;
   const float scale =
-    g_renderer->UiScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * this->render.distanceScale;
+    g_renderer->ScreenScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * this->render.distanceScale;
 
   RenderBounds bounds;
   bounds.left = static_cast<float>(g_renderer->viewport.width);
@@ -2789,7 +2789,7 @@ void CPc::RenderOverlaySprite(const float* matrix, int) {
 bool CGrannyPc::OnProcess() {
   this->UpdateStateEffects();
   this->ProcessDamageMessages();
-  this->UpdateGaugePositions();
+  this->UpdateActorWindows();
   this->UpdateGaugeWindow();
 
   if (this->render.isSingleColor == true && timeGetTime() > this->render.started + 100) {
@@ -2860,7 +2860,7 @@ bool CGrannyPc::OnProcess() {
 bool CPc::OnProcess() {
   this->UpdateStateEffects();
   this->ProcessDamageMessages();
-  this->UpdateGaugePositions();
+  this->UpdateActorWindows();
   this->UpdateGaugeWindow();
 
   if (this->render.isSingleColor == true && timeGetTime() > this->render.started + 100) {
@@ -2954,8 +2954,8 @@ void CPc::Render(int argument) {
     }
 
     if (this->render.enabled) {
-      if (IsObfuscatedMessage(this->render.accountId)) {
-        this->RenderOverlaySprite(matrix, 0);
+      if (IsSecondGameMasterSpriteAccount(this->render.accountId)) {
+        this->RenderBodyOnly(matrix, 0);
         return;
       }
 
@@ -3039,9 +3039,9 @@ void CPc::SetSprActFull(int first, int second, int third, std::int64_t weapon, i
   this->SetActorJob(job);
   this->SetSprHead(this->head);
   this->SetSprWeapon(this->weaponPair);
-  this->SetSprAccessory(this->accessory);
-  this->SetSprAccessory2(this->accessory2);
-  this->SetSprAccessory3(this->accessory3);
+  this->SetSprAccessoryBottom(this->accessory);
+  this->SetSprAccessoryTop(this->accessory2);
+  this->SetSprAccessoryMid(this->accessory3);
   this->SetSprShield(this->shield);
   this->SetImfFileName();
   this->SetHeadPaletteName();
@@ -3066,7 +3066,7 @@ void CPc::SetSprAct2(int first, int second, int third, std::int64_t weapon, int 
   }
   this->headPalette = ninth;
   this->render.bodyPalette = tenth;
-  this->render.bodyPalette = g_session.GetBodyStyle(first, tenth, this->bodyCostume);
+  this->render.bodyPalette = g_session.GetBodyPalette(first, tenth, this->bodyCostume);
 
   if (IsWeddingDress(eleventh)) {
     this->SetActorJob(JT_MARRIED);
@@ -3100,19 +3100,19 @@ void CPc::SetSprAct2(int first, int second, int third, std::int64_t weapon, int 
       case JT_GUILLOTINE_CROSS_H:
       case JT_GUILLOTINE_CROSS_B:
       case JT_SHADOW_CROSS:
-        this->SetSprWeapon2(weapon);
+        this->SetSprWeaponByItem(weapon);
         break;
       default: {
         const std::int64_t primary = static_cast<int>(weapon);
-        this->SetSprWeapon2(primary);
+        this->SetSprWeaponByItem(primary);
         break;
       }
     }
   }
 
-  this->SetSprAccessory(this->accessory);
-  this->SetSprAccessory2(this->accessory2);
-  this->SetSprAccessory3(this->accessory3);
+  this->SetSprAccessoryBottom(this->accessory);
+  this->SetSprAccessoryTop(this->accessory2);
+  this->SetSprAccessoryMid(this->accessory3);
 
   if (!IsWeddingDress(eleventh) && !IsXmasDress(eleventh) && !IsSummerDress(eleventh) && !IsHanbokDress(eleventh) &&
       !IsOktoberfestDress(eleventh) && this->mountedState != 1 && this->isRiding == 0) {
@@ -3164,7 +3164,7 @@ void CPc::SetSprJob(int job) {
     this->sex = SEX_FEMALE;
   }
 
-  this->render.shadowScale = g_session.GetNpcLocationRadius(job, this->isRiding == 1);
+  this->render.shadowScale = g_session.GetShadowFactor(job, this->isRiding == 1);
 
   if (this->GetMonsterTransformJob() > 0) {
     this->LoadEquipAction(SPRITE_LAYER_BODY, g_session.GetMonsterActName(this->GetMonsterTransformJob()).c_str());
@@ -3193,7 +3193,7 @@ void CPc::SetSprJob(int job) {
     );
     this->LoadEquipSprite(SPRITE_LAYER_BODY, g_session.GetBodySprName(g_session.GetRidingJob(job), this->sex, this->bodyCostume, 0).c_str());
   } else {
-    job = this->GetEffectiveJob(g_session.BaseJob(job));
+    job = this->GetEffectiveJob(g_session.GetUnmountedJob(job));
     switch (job) {
       case JT_MADOGEAR:
       case JT_MADOGEAR_H:
@@ -3235,9 +3235,9 @@ void CGrannyPc::SetSprActFull(int first, int second, int third, std::int64_t wea
   this->SetActorJob(first);
   this->SetSprHead(this->head);
   this->SetSprWeapon(this->weaponPair);
-  this->SetSprAccessory(this->accessory);
-  this->SetSprAccessory2(this->accessory2);
-  this->SetSprAccessory3(this->accessory3);
+  this->SetSprAccessoryBottom(this->accessory);
+  this->SetSprAccessoryTop(this->accessory2);
+  this->SetSprAccessoryMid(this->accessory3);
   this->SetSprShield(this->shield);
   this->SetImfFileName();
   this->SetHeadPaletteName();
@@ -3445,7 +3445,7 @@ bool CPlayer::OnProcess() {
   this->ProcessBodyState();
   this->UpdateStateEffects();
   this->ProcessDamageMessages();
-  this->UpdateGaugePositions();
+  this->UpdateActorWindows();
 
   if (this->render.isSingleColor == true && timeGetTime() > this->render.started + 100) {
     this->render.overrideColor = 0xFFFF0000;
@@ -3484,7 +3484,7 @@ bool CPlayer::OnProcess() {
     this->isPlayHitWave = 0;
   }
 
-  this->UpdateMsgEffect(this->GetMonsterTransformJob() > 0);
+  this->UpdateTransformEffect(this->GetMonsterTransformJob() > 0);
 
   if (g_session.showCameraInfo) {
     UIWindow* window = g_windowMgr.LookupWindow(WID_VIEWCAMERAINFOWND);
@@ -3894,12 +3894,12 @@ void CPlayer::ReapplySkillEffects() {
           level = 5;
         }
         const int effectId = level + EF_DEVIL1 - 1;
-        if (!this->HasId(effectId)) {
+        if (!this->HasEffect(effectId)) {
           this->LaunchEffect(EF_BLACKDEVIL, ZeroVector3d(), 0.0f);
           g_soundMgr->PlayWave("effect\\_blind.wav", 0.0f, -100.0f, 0.0f, 250, 40, 1.0f, 0);
         }
         for (int i = 0; i < 10; ++i) {
-          if (this->HasId(EF_DEVIL1 + i) == true) {
+          if (this->HasEffect(EF_DEVIL1 + i) == true) {
             this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_DEVIL1 + i, 0, 0, 0, 0, 0);
           }
         }
@@ -3931,7 +3931,7 @@ void CPlayer::ReapplySkillEffects() {
       this->LaunchEffect(EF_M04, ZeroVector3d(), 0.0f);
       break;
     case EFST_DUPLELIGHT: {
-      while (this->HasId(EF_CHOOKGI_N)) {
+      while (this->HasEffect(EF_CHOOKGI_N)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI_N, 0, 0, 0, 0, 0);
       }
       CRagEffect* effect = this->LaunchEffect(EF_CHOOKGI_N, ZeroVector3d(), 0.0f);
@@ -3949,7 +3949,7 @@ void CPlayer::ReapplySkillEffects() {
       this->LaunchEffect(EF_REDBODY, ZeroVector3d(), 0.0f);
       break;
     case EFST_STRIKING: {
-      while (this->HasId(EF_MAKEHALLU2)) {
+      while (this->HasEffect(EF_MAKEHALLU2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEHALLU2, 0, 0, 0, 0, 0);
       }
       CRagEffect* effect = this->LaunchEffect(EF_MAKEHALLU2, ZeroVector3d(), 0.0f);
@@ -4051,19 +4051,19 @@ void CPlayer::ReapplySkillEffects() {
       }
       break;
     case EFST_MELODYOFSINK:
-      if (this->HasId(EF_LEXDIVINA) == true) {
+      if (this->HasEffect(EF_LEXDIVINA) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LEXDIVINA, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_LEXDIVINA, ZeroVector3d(), 0.0f);
       break;
     case EFST_BEYOND_OF_WARCRY:
-      if (this->HasId(EF_STASIS) == true) {
+      if (this->HasEffect(EF_STASIS) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_STASIS, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_STASIS, ZeroVector3d(), 0.0f);
       break;
     case EFST_SATURDAY_NIGHT_FEVER:
-      if (this->HasId(EF_ENERVATION7) == true) {
+      if (this->HasEffect(EF_ENERVATION7) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ENERVATION7, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_ENERVATION7, ZeroVector3d(), 0.0f);
@@ -4084,37 +4084,37 @@ void CPlayer::ReapplySkillEffects() {
       this->SendMsg(nullptr, AM_STATUS_CHANGE, type, 1, g_session.cartType, 0, 0, 0);
       break;
     case EFST_TELEKINESIS_INTENSE:
-      while (this->HasId(EF_WL_TELEKINESIS_INTENSE)) {
+      while (this->HasEffect(EF_WL_TELEKINESIS_INTENSE)) {
         this->SendMsg(this, AM_DELETE_EFFECT, EF_WL_TELEKINESIS_INTENSE, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_WL_TELEKINESIS_INTENSE, ZeroVector3d(), 0.0f);
       break;
     case EFST_WIDEWEB:
-      while (this->HasId(EF_BOTTOM_SPIDER)) {
+      while (this->HasEffect(EF_BOTTOM_SPIDER)) {
         this->SendMsg(this, AM_DELETE_EFFECT, EF_BOTTOM_SPIDER, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_BOTTOM_SPIDER, ZeroVector3d(), 0.0f);
       break;
     case EFST_BURNT:
-      while (this->HasId(EF_NPC_BURNT)) {
+      while (this->HasEffect(EF_NPC_BURNT)) {
         this->SendMsg(this, AM_DELETE_EFFECT, EF_NPC_BURNT, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_NPC_BURNT, ZeroVector3d(), 0.0f);
       break;
     case EFST_CHILL:
-      while (this->HasId(EF_NPC_CHILL)) {
+      while (this->HasEffect(EF_NPC_CHILL)) {
         this->SendMsg(this, AM_DELETE_EFFECT, EF_NPC_CHILL, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_NPC_CHILL, ZeroVector3d(), 0.0f);
       break;
     case EFST_OFFERTORIUM:
-      while (this->HasId(EF_AB_OFFERTORIUM_RING)) {
+      while (this->HasEffect(EF_AB_OFFERTORIUM_RING)) {
         this->SendMsg(this, AM_DELETE_EFFECT, EF_AB_OFFERTORIUM_RING, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_AB_OFFERTORIUM_RING, ZeroVector3d(), 0.0f);
       break;
     case EFST_ZANGETSU:
-      while (this->HasId(EF_BLUELIGHTBODY)) {
+      while (this->HasEffect(EF_BLUELIGHTBODY)) {
         this->SendMsg(this, AM_DELETE_EFFECT, EF_BLUELIGHTBODY, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_BLUELIGHTBODY, ZeroVector3d(), 0.0f);
@@ -4127,13 +4127,13 @@ void CPlayer::ReapplySkillEffects() {
           static_cast<CEnergyOrbEffect*>(orb)->SetCount(10);
         }
       }
-      while (this->HasId(EF_GRAYBODY)) {
+      while (this->HasEffect(EF_GRAYBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GRAYBODY, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_GRAYBODY, ZeroVector3d(), 0.0f);
       break;
     case EFST_KAGEMUSYA:
-      while (this->HasId(EF_KAGEMUSYA)) {
+      while (this->HasEffect(EF_KAGEMUSYA)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_KAGEMUSYA, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_KAGEMUSYA, ZeroVector3d(), 0.0f);
@@ -4151,7 +4151,7 @@ void CPlayer::ReapplySkillEffects() {
       }
       break;
     case EFST_DARKCROW:
-      while (this->HasId(EF_GC_DARKCROW)) {
+      while (this->HasEffect(EF_GC_DARKCROW)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GC_DARKCROW, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_GC_DARKCROW, ZeroVector3d(), 0.0f);
@@ -4160,7 +4160,7 @@ void CPlayer::ReapplySkillEffects() {
       break;
     case EFST_HALLUCINATIONWALK:
     case EFST_NPC_HALLUCINATIONWALK: {
-      while (this->HasId(EF_MAKEHALLU)) {
+      while (this->HasEffect(EF_MAKEHALLU)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEHALLU, 0, 0, 0, 0, 0);
       }
       CRagEffect* effect = this->LaunchEffect(EF_MAKEHALLU, ZeroVector3d(), 0.0f);
@@ -4278,7 +4278,7 @@ void CPlayer::ReapplySkillEffects() {
       }
       break;
     case EFST_HANDICAPSTATE_DEEPBLIND:
-      if (this->HasId(EF_BLIND) == true) {
+      if (this->HasEffect(EF_BLIND) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BLIND, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_BLIND, ZeroVector3d(), 0.0f);
@@ -4380,7 +4380,7 @@ void CPlayer::ReapplySkillEffects() {
       }
       break;
     case EFST_HELLS_PLANT_ARMOR:
-      if (!this->HasId(EF_POK_MAGIC)) {
+      if (!this->HasEffect(EF_POK_MAGIC)) {
         this->LaunchEffect(EF_POK_MAGIC, ZeroVector3d(), 0.0f);
       }
       break;
@@ -4398,12 +4398,12 @@ void CPlayer::ReapplySkillEffects() {
       }
       break;
     case EFST_CLOUD_POISON:
-      if (!this->HasId(EF_CLOUD_POISON_BODY)) {
+      if (!this->HasEffect(EF_CLOUD_POISON_BODY)) {
         this->LaunchEffect(EF_CLOUD_POISON_BODY, ZeroVector3d(), 0.0f);
       }
       break;
     case EFST_SPORE_EXPLOSION_DEBUFF:
-      if (!this->HasId(EF_SPORE_EXPLOSION_DEBUFF_BODY)) {
+      if (!this->HasEffect(EF_SPORE_EXPLOSION_DEBUFF_BODY)) {
         this->LaunchEffect(EF_SPORE_EXPLOSION_DEBUFF_BODY, ZeroVector3d(), 0.0f);
       }
       break;
@@ -4439,7 +4439,7 @@ void CPlayer::ReapplySkillEffects() {
         if (!g_skillActionMgr) {
           g_skillActionMgr = new (std::nothrow) CSkillActionMgr;
         }
-        g_skillActionMgr->OnEfstUpdate(type, value, argument3, argument4, this);
+        g_skillActionMgr->OnEfstReapply(type, value, argument3, argument4, this);
         break;
       }
       break;
@@ -4495,7 +4495,7 @@ void CPlayer::SendMsg(
         ->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
       MovementRouteInterpolation route;
       if (g_pathFinder.FindPath(timeGetTime(), column, row, subColumn, subRow, this->gSkillDx, this->gSkillDy, 150, route, 15) == true) {
-        metadata = route.EndMetadata();
+        metadata = route.EndDirection();
       }
       mode->SendMsg(MM_USE_SKILL_TOGROUND, reinterpret_cast<int>(&request), metadata, 0, 0);
     } else {
@@ -5015,7 +5015,7 @@ void CPc::SetState(int state, bool resetPosition) {
   }
 
   if (state == ST_DEAD) {
-    const int job = this->GetEffectiveJob(g_session.BaseJob(this->job));
+    const int job = this->GetEffectiveJob(g_session.GetUnmountedJob(this->job));
     this->LoadEquipAction(SPRITE_LAYER_BODY, g_session.GetBodyActionResourceName(job, this->sex, this->bodyCostume, this->GetMadogearType()).c_str());
     this->LoadEquipSprite(SPRITE_LAYER_BODY, g_session.GetBodySprName(job, this->sex, this->bodyCostume, this->GetMadogearType()).c_str());
   }
@@ -5028,7 +5028,7 @@ void CPc::SetState(int state, bool resetPosition) {
 
   int action;
   if (this->GetMonsterTransformJob() > 0) {
-    action = this->ActionBase(state);
+    action = this->MonsterActionBase(state);
   } else {
     action = this->JobActionBase(state);
   }
@@ -5145,7 +5145,7 @@ void CPc::SetState(int state, bool resetPosition) {
     } else if (this->GetShapeShift() == 2) {
       weaponAllowed = true;
     } else {
-      weaponAllowed = g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, this->weaponPair);
+      weaponAllowed = g_session.UsesSecondAttackAnimation(this->GetEffectiveJob(-1), this->sex, this->weaponPair);
     }
 
     int attackState;
@@ -5176,7 +5176,7 @@ void CPc::SetState(int state, bool resetPosition) {
     }
 
     CGameActor::SetState(attackState, resetPosition);
-    this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
+    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
 
     int weaponView = this->weapon;
     if (weaponView > 105) {
@@ -5209,13 +5209,13 @@ void CPc::SetState(int state, bool resetPosition) {
     if (this->bodyState != OPT1_STONE && this->bodyState != OPT1_FREEZE) {
       this->render.isMotionFreezed = false;
     }
-    const bool weaponAllowed = g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, this->weaponPair);
+    const bool weaponAllowed = g_session.UsesSecondAttackAnimation(this->GetEffectiveJob(-1), this->sex, this->weaponPair);
     int attackState = ST_ATTACK;
     if (weaponAllowed) {
       attackState = ST_ATTACK2;
     }
     CGameActor::SetState(attackState, resetPosition);
-    this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
+    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
@@ -5241,7 +5241,7 @@ void CGrannyPc::Render(int argument) {
   }
 
   GrannyActorLight light;
-  light.direction = g_weatherEffect.GetWindDirection();
+  light.direction = g_weatherEffect.GetSunDirection();
   light.red = 200;
   light.green = 200;
   light.blue = 200;
@@ -5372,18 +5372,18 @@ void CPc::SendMsg(
     break;
   case AM_REMOVEGAGE:
     if (this->gaugeWindow) {
-      g_windowMgr.Schedule(this->gaugeWindow);
+      g_windowMgr.RetireWindow(this->gaugeWindow);
       this->gaugeWindow = nullptr;
     }
     break;
   case AM_UPDATEGAGE: {
     if (!this->gaugeWindow) {
       this->gaugeWindow = new UIPcGage();
-      this->gaugeWindow->SetSize(60, 5);
-      g_windowMgr.AddRenderedFront(this->gaugeWindow);
+      this->gaugeWindow->CreateWithSize(60, 5);
+      g_windowMgr.AddRenderedAtBack(this->gaugeWindow);
     }
     this->gaugeWindow->SetValues(static_cast<int>(b), static_cast<int>(c));
-    this->gaugeWindow->SetLimits(0, 0);
+    this->gaugeWindow->SetSecondaryValues(0, 0);
     const int y = ScaleByScreenHeight(12) + this->render.screenY;
     this->gaugeWindow->Move(this->render.screenX - 30, y);
     break;
@@ -5474,7 +5474,7 @@ void CPc::SendMsg(
     if (static_cast<std::uint64_t>(weapon - 1) <= 103) {
       this->SetSprWeapon(weapon);
     } else {
-      this->SetSprWeapon2(weapon);
+      this->SetSprWeaponByItem(weapon);
     }
     this->SetSprShield(this->shield);
     this->SetHeadPaletteName();
@@ -5797,18 +5797,18 @@ void CGrannyPc::SendMsg(
     break;
   case AM_REMOVEGAGE:
     if (this->gaugeWindow) {
-      g_windowMgr.Schedule(this->gaugeWindow);
+      g_windowMgr.RetireWindow(this->gaugeWindow);
       this->gaugeWindow = nullptr;
     }
     break;
   case AM_UPDATEGAGE: {
     if (!this->gaugeWindow) {
       this->gaugeWindow = new UIPcGage();
-      this->gaugeWindow->SetSize(60, 5);
-      g_windowMgr.AddRenderedFront(this->gaugeWindow);
+      this->gaugeWindow->CreateWithSize(60, 5);
+      g_windowMgr.AddRenderedAtBack(this->gaugeWindow);
     }
     this->gaugeWindow->SetValues(static_cast<int>(b), static_cast<int>(c));
-    this->gaugeWindow->SetLimits(0, 0);
+    this->gaugeWindow->SetSecondaryValues(0, 0);
     const int y = ScaleByScreenHeight(12) + this->render.screenY;
     this->gaugeWindow->Move(this->render.screenX - 30, y);
     break;

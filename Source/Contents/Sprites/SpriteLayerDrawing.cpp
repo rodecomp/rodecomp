@@ -38,16 +38,16 @@ void SpriteLayerRenderer::Render(const float* matrix, int blendMode, char blendV
 
   TransformPoint(this->position, this->pc->placement.position, matrix);
   g_renderer->ProjectViewport(&this->pc->placement.position.x, matrix, &this->x, &this->y, &this->rhw);
-  this->distanceScale = g_renderer->ScaleDistance(this->rhw);
+  this->distanceScale = g_renderer->SpriteScaleFromRhw(this->rhw);
   this->pc->render.distanceScale = this->distanceScale / g_heightScale;
-  this->pc->ScaleByPulse(this->distanceScale);
-  this->distanceScale *= g_session.GetSkillFactor(this->pc->GetEffectiveJob(-1));
-  this->scale = g_renderer->UiScaleX() * (static_cast<float>(this->pc->render.spriteOffsetX) * this->pc->render.scale) *
+  this->pc->ScaleByShrinkAndGrow(this->distanceScale);
+  this->distanceScale *= g_session.GetBabyScale(this->pc->GetEffectiveJob(-1));
+  this->scale = g_renderer->ScreenScaleX() * (static_cast<float>(this->pc->render.spriteOffsetX) * this->pc->render.scale) *
                 this->pc->render.distanceScale;
 
   if (this->pc->HasAppearanceOverride()) {
     const int layer = this->DrawBodyOutline(0);
-    this->pc->DrawBody(
+    this->pc->DrawTransformedBody(
       reinterpret_cast<int>(matrix), layer, &this->position.x, this->x, this->y, this->distanceScale, this->scale, this->rhw
     );
     return;
@@ -64,7 +64,7 @@ void SpriteLayerRenderer::Render(const float* matrix, int blendMode, char blendV
   }
 
   for (int index = 8; index >= 0; --index) {
-    int layer = GetSpriteLayerOrder(this->imf, index, this->pc->render.animation, this->pc->render.previousAnimation, this->pc->render.curMotion);
+    int layer = GetSpriteLayerByOrder(this->imf, index, this->pc->render.animation, this->pc->render.previousAnimation, this->pc->render.curMotion);
     if (!bodyDrawn) {
       bodyDrawn = layer == SPRITE_LAYER_HEAD;
     }
@@ -106,7 +106,7 @@ void SpriteLayerRenderer::Render(const float* matrix, int blendMode, char blendV
     int stanceAnimation;
     int frameIndex = 0;
     bool replaced = false;
-    const ActionFrame& frame = this->pc->SelectStanceFrame(layer, action, &stanceAnimation, &frameIndex, &replaced);
+    const ActionFrame& frame = this->pc->SelectKickHeadFrame(layer, action, &stanceAnimation, &frameIndex, &replaced);
     std::pair<bool, std::string> sound = this->GetLayerSound(layer, action, frame.sound);
     if (sound.first == true) {
       this->pc->isPlayHitWave = 1;
@@ -177,16 +177,16 @@ void SpriteLayerRenderer::DrawLayerOutlines(std::uint32_t color) {
     int animation;
     int frameIndex = 0;
     bool replaced = false;
-    const ActionFrame* frame = &this->pc->SelectStanceFrame(layer, action, &animation, &frameIndex, &replaced);
+    const ActionFrame* frame = &this->pc->SelectKickHeadFrame(layer, action, &animation, &frameIndex, &replaced);
     if (!frame) {
       continue;
     }
 
     int cellIndex;
-    if (g_session.IsSpecialMonsterJob(this->layerViews[layer])) {
-      cellIndex = GetSlotLayer(SPRITE_LAYER_HEAD);
+    if (g_session.IsHeadReplacingHeadgear(this->layerViews[layer])) {
+      cellIndex = GetLayerCellIndex(SPRITE_LAYER_HEAD);
     } else {
-      cellIndex = GetSlotLayer(layer);
+      cellIndex = GetLayerCellIndex(layer);
     }
     const SpriteFrameCell* cell = &frame->Cell(cellIndex);
     if (!cell || !resources.sprite) {
@@ -503,10 +503,10 @@ void SpriteLayerRenderer::DrawLayer(
   int index, int layer, const ActionFrame* frame, SpriteLayerResources resources, int animation, int frameIndex, bool replaced
 ) {
   int cellIndex;
-  if (g_session.IsSpecialMonsterJob(this->layerViews[layer])) {
-    cellIndex = GetSlotLayer(SPRITE_LAYER_HEAD);
+  if (g_session.IsHeadReplacingHeadgear(this->layerViews[layer])) {
+    cellIndex = GetLayerCellIndex(SPRITE_LAYER_HEAD);
   } else {
-    cellIndex = GetSlotLayer(layer);
+    cellIndex = GetLayerCellIndex(layer);
   }
   for (int i = 0; i < frame->cellCount; ++i) {
     if (layer == SPRITE_LAYER_SHIELD) {
@@ -604,7 +604,7 @@ void SpriteLayerRenderer::LoadLayers() {
 
     if (layer == SPRITE_LAYER_HEAD) {
       const ActionFrame& frame = static_cast<CActRes*>(action)->Frame(this->pc->render.previousAnimation, this->pc->render.curMotion);
-      if (frame.Cell(GetSlotLayer(SPRITE_LAYER_HEAD)).image == -1) {
+      if (frame.Cell(GetLayerCellIndex(SPRITE_LAYER_HEAD)).image == -1) {
         this->hideAccessories = true;
       }
 
@@ -623,7 +623,7 @@ void SpriteLayerRenderer::LoadLayers() {
   }
 
   for (int layer = 2; layer <= 4; ++layer) {
-    if (g_session.IsSpecialMonsterJob(this->layerViews[layer]) == true) {
+    if (g_session.IsHeadReplacingHeadgear(this->layerViews[layer]) == true) {
       this->hideHeadLayer = true;
       return;
     }
@@ -652,7 +652,7 @@ std::pair<bool, const ActionFrame*> SpriteLayerRenderer::FindSyncedFrame(int lay
 // OFFSET: 0x00640E60
 // FUNCTION: fn_52163
 int SpriteLayerRenderer::ResolveLayer(int index, bool& headDrawn, bool& swapped) const {
-  int layer = GetSpriteLayerOrder(this->imf, index, this->pc->render.animation, this->pc->render.previousAnimation, this->pc->render.curMotion);
+  int layer = GetSpriteLayerByOrder(this->imf, index, this->pc->render.animation, this->pc->render.previousAnimation, this->pc->render.curMotion);
   if (!headDrawn) {
     headDrawn = layer == SPRITE_LAYER_HEAD;
   }
@@ -764,7 +764,7 @@ void SpriteLayerRenderer::DrawQueuedLayers() {
     SpriteLayerQuad& entry = it->second;
     entry.quad.bottomRhw = entry.quad.bottom * this->depthScale + this->depthBias;
     entry.quad.topRhw = this->depthScale * entry.quad.top + this->depthBias;
-    if (g_session.IsScreenShakeActive() == true) {
+    if (g_session.IsIllusionActive() == true) {
       this->pc->DrawFlippedQuad(entry.quad, entry.palette, entry.blend, this->x, this->y, depth);
     } else {
       this->pc->DrawQuad(entry.quad, entry.palette, entry.blend, 0.0f, 0.0f, depth);
@@ -918,7 +918,7 @@ std::list<int> FuncDrawWNDChar::DrawOrder() {
 // OFFSET: 0x007E4D40
 // FUNCTION: fn_48406
 void FuncDrawWNDChar::DrawLayer(int layer, const SpriteLayerResources& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y) {
-  const SpriteFrameCell& cell = frame->Cell(this->IsSpecialLayer(layer));
+  const SpriteFrameCell& cell = frame->Cell(this->GetCellIndex(layer));
   if (cell.image == -1) {
     return;
   }
@@ -952,7 +952,7 @@ void FuncDrawWNDChar::DrawLayer(int layer, const SpriteLayerResources& resource,
 // OFFSET: 0x007E4E80
 // FUNCTION: fn_48407
 void FuncDrawWNDChar::DrawLayerOverlay(int layer, const SpriteLayerResources& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y) {
-  const SpriteFrameCell& cell = frame->Cell(this->IsSpecialLayer(layer));
+  const SpriteFrameCell& cell = frame->Cell(this->GetCellIndex(layer));
   if (cell.image == -1) {
     return;
   }
@@ -965,7 +965,7 @@ void FuncDrawWNDChar::DrawLayerOverlay(int layer, const SpriteLayerResources& re
     g_renderer->atlas.Insert(image, palette, record);
   }
 
-  float scale = g_session.GetSkillFactor(this->m_job);
+  float scale = g_session.GetBabyScale(this->m_job);
   x = static_cast<int>(static_cast<float>(x) * scale);
   y = static_cast<int>(static_cast<float>(y) * scale);
 
@@ -1013,9 +1013,9 @@ bool FuncDrawWNDChar::DrawOnTop() {
 
 // OFFSET: 0x007E5120
 // FUNCTION: fn_09730
-int FuncDrawWNDChar::IsSpecialLayer(int layer) {
+int FuncDrawWNDChar::GetCellIndex(int layer) {
   const auto found = this->m_layers.find(layer);
-  return found != this->m_layers.end() && g_session.IsSpecialMonsterJob(found->second) == true ? 1 : layer == WNDCHAR_LAYER_HEAD;
+  return found != this->m_layers.end() && g_session.IsHeadReplacingHeadgear(found->second) == true ? 1 : layer == WNDCHAR_LAYER_HEAD;
 }
 
 // OFFSET: 0x007E5190
@@ -1256,7 +1256,7 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
   }
 
   for (int layer = 3; layer <= 5; ++layer) {
-    if (g_session.IsSpecialMonsterJob(this->m_layers[layer]) == true) {
+    if (g_session.IsHeadReplacingHeadgear(this->m_layers[layer]) == true) {
       this->customRendering = 1;
       return;
     }

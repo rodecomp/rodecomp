@@ -29,7 +29,7 @@ CPartialShutDownSchedule::~CPartialShutDownSchedule() {
 
 // OFFSET: 0x00BA8530
 // FUNCTION: fn_19721
-void CPartialShutDownSchedule::UpdateNotice() {
+void CPartialShutDownSchedule::ScheduleNextNotice() {
   while (this->noticeIndex < 6) {
     const int diff = static_cast<int>(this->seconds - s_partialShutDownNoticeSeconds[this->noticeIndex]);
     if (diff > 0) {
@@ -58,7 +58,7 @@ void CPartialShutDownSchedule::SetPeriod(__time32_t endTime, __time32_t startTim
   const __time32_t end = this->endTime->seconds;
   this->seconds = static_cast<int>(_difftime32(end, start));
   if (this->seconds < 3600) {
-    this->UpdateNotice();
+    this->ScheduleNextNotice();
     return;
   }
 
@@ -104,7 +104,7 @@ void CPartialShutDownSchedule::Process(const std::uint64_t& now) {
       );
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
       ++this->noticeIndex;
-      this->UpdateNotice();
+      this->ScheduleNextNotice();
     }
   } else {
     this->active = false;

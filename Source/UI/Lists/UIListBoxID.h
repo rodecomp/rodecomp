@@ -33,7 +33,7 @@ public:
   virtual void Configure(int x, int y, int width, int height, unsigned char transparent);
   virtual void AddLine(const char* text, int id);
   virtual void Clear();
-  virtual void Refresh();
+  virtual void UpdateScrollBar();
 
   int LineAt(int x, int y) const;
 
@@ -75,7 +75,7 @@ public:
   void OnLBtnUp(int x, int y) override;
   void Configure(int x, int y, int width, int height, unsigned char transparent) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-  void Refresh() override;
+  void UpdateScrollBar() override;
   void AddLine(const char* text, int id, int data);
 
   /* 00C0 */ int targetId;

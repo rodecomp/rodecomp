@@ -23,7 +23,7 @@ public:
   void SetAlpha(float alpha) override;
   void SetFlipX(bool flipX) override;
   void SetFlipY(bool flipY) override;
-  void EnableTimeLimit() override;
+  void FadeOut() override;
   void EnableGroundRender() override;
 
   unsigned char IsFinished();

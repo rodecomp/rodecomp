@@ -67,19 +67,19 @@ public:
   virtual void DrawLit(const float* matrix, const int* rectangle, bool clip);
   virtual void CellBounds(int column, int row, float& minimum, float& maximum) const;
   virtual void HeightBounds(const int* rectangle, float& minimum, float& maximum) const;
-  virtual void MarkRay(const float* ray, int column, int row, float limit);
+  virtual void MarkOccludingSurfaces(const float* ray, int column, int row, float limit);
   virtual bool IsNewVer();
   virtual void InitializeLighting();
   virtual int Lighting(int column, int row, float& red, float& green, float& blue) const;
   virtual void ImportWater(const CGndRes& resource);
-  virtual void DrawGrid(const float* matrix, int column, int row, std::uint32_t color) const;
+  virtual void DrawGridCell(const float* matrix, int column, int row, std::uint32_t color) const;
   virtual void SetGndRiseAmount(float alpha, int x, int y);
   virtual void DrawCellDecal(const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv) const;
-  virtual void DrawTerrainOverlay(const float* matrix, int column, int row, std::uint32_t color, CTexture* texture) const;
+  virtual void DrawLargeCellDecal(const float* matrix, int column, int row, std::uint32_t color, CTexture* texture) const;
   virtual bool CellVertices(float* vertices, int column, int row) const;
   virtual void UpdateWater();
 
-  void SpatialCell(float x, float z, int& column, int& row) const;
+  void WorldToCell(float x, float z, int& column, int& row) const;
   CTexture* WaterTexture();
   void SetWater(float level, int type, int animation, int pitch, int phase, float height);
 
@@ -113,15 +113,15 @@ public:
   void DrawLit(const float* matrix, const int* rectangle, bool clip) override;
   void CellBounds(int column, int row, float& minimum, float& maximum) const override;
   void HeightBounds(const int* rectangle, float& minimum, float& maximum) const override;
-  void MarkRay(const float* ray, int column, int row, float limit) override;
+  void MarkOccludingSurfaces(const float* ray, int column, int row, float limit) override;
   bool IsNewVer() override;
   void InitializeLighting() override;
   int Lighting(int column, int row, float& red, float& green, float& blue) const override;
   void SetLighting(int column, int row, float& red, float& green, float& blue);
   void ImportWater(const CGndRes& resource) override;
-  void DrawGrid(const float* matrix, int column, int row, std::uint32_t color) const override;
+  void DrawGridCell(const float* matrix, int column, int row, std::uint32_t color) const override;
   void DrawCellDecal(const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv) const override;
-  void DrawTerrainOverlay(const float* matrix, int column, int row, std::uint32_t color, CTexture* texture) const override;
+  void DrawLargeCellDecal(const float* matrix, int column, int row, std::uint32_t color, CTexture* texture) const override;
   bool CellVertices(float* vertices, int column, int row) const override;
   void UpdateWater() override;
 

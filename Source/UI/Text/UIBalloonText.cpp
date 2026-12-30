@@ -140,7 +140,7 @@ void UINameBalloonText::Paint() {
   int x = 4;
   int y = 4;
   if (this->framed == 1) {
-    CBitmapRes* frame = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\emblem_frame.bmp")));
+    CBitmapRes* frame = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\emblem_frame.bmp")));
     if (frame) {
       this->DrawBitmap(2, (this->geometry.height - frame->image.height) / 2, frame, true);
       x = frame->image.width + 4;
@@ -149,7 +149,7 @@ void UINameBalloonText::Paint() {
 
   if (this->iconName.size() != 0 && ResourceMgr::Instance().Exists(this->iconName.c_str())) {
     if (this->iconName.find(".bmp", 0, 4) != std::string::npos) {
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->iconName.c_str())));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->iconName.c_str())));
       if (bitmap) {
         g_modeMgr.GetGameMode();
         this->DrawBitmap(4, (this->geometry.height - 24) / 2, bitmap, true);
@@ -158,7 +158,7 @@ void UINameBalloonText::Paint() {
         }
       }
     } else if (this->iconName.find(".gif", 0, 4) != std::string::npos) {
-      CGifRes* gif = static_cast<CGifRes*>(ResourceMgr::Instance().Load(Resolve(this->iconName.c_str())));
+      CGifRes* gif = static_cast<CGifRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->iconName.c_str())));
       if (gif) {
         this->DrawBitmap(4, (this->geometry.height - 24) / 2, gif, true);
         if (this->framed == 0) {
@@ -184,7 +184,7 @@ void UINameBalloonText::Paint() {
     }
 
     if (name) {
-      CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+      CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
       if (icon) {
         this->DrawBitmap(0, 0, icon, true);
         x += icon->image.width;
@@ -340,7 +340,7 @@ void UISelectReplayDataWnd::OnCreate(int width, int height) {
     button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], positions[index][1]);
     button->SetId(ids[index]);
     this->AddChild(button);
@@ -354,7 +354,7 @@ void UISelectReplayDataWnd::OnCreate(int width, int height) {
   UIStaticText** text = this->m_texts;
   for (int y = 35; y < 110; y += 15) {
     *text = new UIStaticText();
-    (*text)->SetSize(width - 12, 15);
+    (*text)->CreateWithSize(width - 12, 15);
     (*text)->SetText("", 0);
     (*text)->Move(12, y);
     (*text)->SetColor(100, 100, 200);

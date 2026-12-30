@@ -8,7 +8,7 @@
 
 // OFFSET: 0x00ACE510
 // FUNCTION: fn_17788
-const char* CLanguage::ServiceName(const char* name) {
+const char* CLanguage::LocalizedFileName(const char* name) {
   if (g_serviceType != ServiceKorea && g_serviceType != ServiceJapan && g_serviceType != ServiceEu) {
     // STATIC: 0x016D3860
     // GLOBAL: gl_24372
@@ -27,7 +27,7 @@ const char* CLanguage::ServiceName(const char* name) {
 
 // OFFSET: 0x00B01200
 // FUNCTION: fn_18378
-const char* Resolve(const char* name) {
+const char* ResolveUiFileName(const char* name) {
   if (std::strlen(name) == 0) {
     return name;
   }
@@ -63,8 +63,8 @@ const char* Resolve(const char* name) {
     return name;
   }
 
-  if (ResourceMgr::Instance().Exists(g_serverLanguage->ServiceName(name))) {
-    return g_serverLanguage->ServiceName(name);
+  if (ResourceMgr::Instance().Exists(g_serverLanguage->LocalizedFileName(name))) {
+    return g_serverLanguage->LocalizedFileName(name);
   }
 
   // STATIC: 0x016D58E8

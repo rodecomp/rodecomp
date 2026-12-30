@@ -175,7 +175,7 @@ void CEffectPrim::RenderGroundArc(matrix& wtm) {
 
 // OFFSET: 0x00BEC3D0
 // FUNCTION: fn_19974
-void CEffectPrim::RenderGroundArc2(matrix& wtm) {
+void CEffectPrim::RenderSevereRainstormCylinder(matrix& wtm) {
   vector3d prevB;
   ZeroVector(prevB);
   vector3d curB;
@@ -314,7 +314,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
       float screenY;
       float reciprocalDepth;
       g_renderer->ProjectViewport(&position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
-      const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+      const float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
 
       const ActionFrame& frame = action->Frame(this->render.previousAnimation, this->render.curMotion);
       for (int index = 0; index < frame.cellCount; ++index) {
@@ -1364,7 +1364,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
 
 // OFFSET: 0x00BEEF80
 // FUNCTION: fn_19981
-__declspec(safebuffers) void CEffectPrim::RenderPillarSquares(matrix& wtm) {
+__declspec(safebuffers) void CEffectPrim::RenderDupleLight(matrix& wtm) {
   int rpCnt = 0;
   EffectPrimitiveSlot& slot = this->slots[0];
 
@@ -1479,7 +1479,7 @@ __declspec(safebuffers) void CEffectPrim::RenderPillarSquares(matrix& wtm) {
 
 // OFFSET: 0x00BEF6C0
 // FUNCTION: fn_19982
-void CEffectPrim::RenderBladeFins(matrix& wtm) {
+void CEffectPrim::RenderVBeams(matrix& wtm) {
   vector3d base{};
   vector3d outer{};
   vector3d inner{};
@@ -1553,7 +1553,7 @@ void CEffectPrim::RenderBladeFins(matrix& wtm) {
 
 // OFFSET: 0x00BF1400
 // FUNCTION: fn_19987
-void CEffectPrim::RenderPolygonFrames(matrix& wtm) {
+void CEffectPrim::RenderStandingGlow(matrix& wtm) {
   vector3d p0;
   ZeroVector(p0);
   vector3d p1;
@@ -1786,7 +1786,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSpriteGlow(matrix& wtm) {
       float screenY;
       float reciprocalDepth;
       g_renderer->ProjectViewport(&position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
-      const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+      const float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
 
       const ActionFrame& frame = action->Frame(this->render.previousAnimation, this->render.curMotion);
       const auto drawGlow = [&](const RenderBounds& bounds, const SpriteFrameCell& cell, const SpriteRleImage* image, std::uint32_t color) {
@@ -1871,7 +1871,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSpriteGlow(matrix& wtm) {
 
 // OFFSET: 0x00BF6FD0
 // FUNCTION: fn_20001
-__declspec(safebuffers) void CEffectPrim::RenderTaperedQuad(matrix& wtm) {
+__declspec(safebuffers) void CEffectPrim::RenderStretch(matrix& wtm) {
   vector3d vec1;
   ZeroVector(vec1);
   vector3d vec2;

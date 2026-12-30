@@ -12,7 +12,7 @@ public:
   SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g);
   virtual void Render(int argument);
   virtual int Get8Dir(float angle);
-  int Get8Dir2(float rot, int flag);
+  int Get8DirRounded(float rot, int flag);
   int GetDir(float rot);
 
   /* 0008 */ std::uint64_t identity;

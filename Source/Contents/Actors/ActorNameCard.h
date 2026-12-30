@@ -59,8 +59,8 @@ public:
   virtual ~CActorNameCardHolder();
   std::string Name(std::uint32_t id);
   void SetName(std::uint32_t id, std::string name);
-  void SetValue3(std::uint32_t id, std::string value);
-  void SetValue4(std::uint32_t id, std::string value);
+  void SetClanName(std::uint32_t id, std::string value);
+  void SetTitle(std::uint32_t id, std::string value);
   const CActorNameCard& Lookup(std::uint32_t id);
   std::size_t Save(std::vector<char>& output);
   std::size_t Load(const std::vector<unsigned char>& input);

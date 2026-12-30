@@ -23,7 +23,7 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_MT_MIGHTY_SMASH : public CSkillAction {
@@ -38,7 +38,7 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
@@ -60,7 +60,7 @@ class CEfstAction_GRADUAL_GRAVITY : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 // OFFSET: 0x0078CC40
@@ -109,7 +109,7 @@ void CSkillAction_MT_TRIPLE_LASER::OnSkillEffect(int level, CGameActor* source, 
 
 // OFFSET: 0x0078CF40
 // FUNCTION: fn_08657
-void CSkillAction_MT_TRIPLE_LASER::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_MT_TRIPLE_LASER::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("triple_laser"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -182,7 +182,7 @@ void CSkillAction_MT_ENERGY_CANNONADE::OnSkillEffect(int level, CGameActor* sour
 
 // OFFSET: 0x0078D690
 // FUNCTION: fn_08664
-void CSkillAction_MT_ENERGY_CANNONADE::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_MT_ENERGY_CANNONADE::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("energy_cannonade_hit_big"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -283,7 +283,7 @@ void CEfstAction_GRADUAL_GRAVITY::OnEfstBegin(int efstId, int value, int argumen
 // FUNCTION: fn_08673
 void CEfstAction_GRADUAL_GRAVITY::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    while (static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_AGIUP3)) {
+    while (static_cast<CAbleToMakeEffect*>(actor)->HasEffect(EF_AGIUP3)) {
       actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_AGIUP3, 0, 0, 0, 0, 0);
     }
   }
@@ -291,7 +291,7 @@ void CEfstAction_GRADUAL_GRAVITY::OnEfstEnd(int efstId, int argument2, int argum
 
 // OFFSET: 0x0078E420
 // FUNCTION: fn_08674
-void CEfstAction_GRADUAL_GRAVITY::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_GRADUAL_GRAVITY::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 

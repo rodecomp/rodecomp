@@ -111,12 +111,12 @@ public:
   void ApplyFilter(std::string text);
   void ResetItems();
   void SortItems(bool ascending);
-  void RefreshVisibleEntries();
+  void LoadRecipes();
   void UpdateScrollBar();
   void SetSelectedIndex(int index);
   void OnLBtnUp(int x, int position) override;
   void SelectNextItem(int delta);
-  void ShiftSelectedIndex(int value);
+  void SelectPreviousItem(int value);
   void OnCreate(int width, int height) override;
   const MaterialListEntry* GetEntry(unsigned int index) const;
 

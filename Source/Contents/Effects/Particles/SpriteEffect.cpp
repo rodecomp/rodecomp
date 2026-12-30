@@ -498,7 +498,7 @@ void CSpriteEffect::OnProcess() {
       CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor));
       int height = 8;
       if (actor) {
-        height = static_cast<int>(actor->GetNameOffset() + 8.0f);
+        height = static_cast<int>(actor->GetEffectHeightOffset() + 8.0f);
       }
 
       const vector3d offset = {0.0f, -static_cast<float>(height), 0.0f};
@@ -525,7 +525,7 @@ void CSpriteEffect::OnProcess() {
     case EF_IMMUNE_PROPERTY_UNDEAD: {
       int height = 25;
       if (CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
-        height = static_cast<int>(actor->GetNameOffset() + 25.0f);
+        height = static_cast<int>(actor->GetEffectHeightOffset() + 25.0f);
       }
 
       const vector3d offset = {0.0f, -static_cast<float>(height), 0.0f};
@@ -540,7 +540,7 @@ void CSpriteEffect::OnProcess() {
         break;
       }
 
-      const int height = static_cast<int>(actor->GetNameOffset() + 8.0f);
+      const int height = static_cast<int>(actor->GetEffectHeightOffset() + 8.0f);
       const vector3d offset = {0.0f, static_cast<float>(-height), 0.0f};
       SetOffsetPosition(particle->position, this->position, offset);
       break;
@@ -551,7 +551,7 @@ void CSpriteEffect::OnProcess() {
         break;
       }
 
-      const int height = static_cast<int>(actor->GetNameOffset() + 3.0f);
+      const int height = static_cast<int>(actor->GetEffectHeightOffset() + 3.0f);
       const vector3d offset = {0.0f, static_cast<float>(-height), 0.0f};
       SetOffsetPosition(particle->position, this->position, offset);
       break;
@@ -563,7 +563,7 @@ void CSpriteEffect::OnProcess() {
         break;
       }
 
-      const int height = static_cast<int>(actor->GetNameOffset());
+      const int height = static_cast<int>(actor->GetEffectHeightOffset());
       const vector3d offset = {0.0f, static_cast<float>(-height), 0.0f};
       SetOffsetPosition(particle->position, this->position, offset);
       break;
@@ -574,7 +574,7 @@ void CSpriteEffect::OnProcess() {
         break;
       }
 
-      const vector3d offset = {0.0f, -actor->GetNameOffset(), 0.0f};
+      const vector3d offset = {0.0f, -actor->GetEffectHeightOffset(), 0.0f};
       SetOffsetPosition(particle->position, this->position, offset);
       break;
     }
@@ -584,7 +584,7 @@ void CSpriteEffect::OnProcess() {
         break;
       }
 
-      const vector3d offset = {0.0f, -actor->GetNameOffset(), 0.0f};
+      const vector3d offset = {0.0f, -actor->GetEffectHeightOffset(), 0.0f};
       SetOffsetPosition(particle->position, this->position, offset);
       break;
     }
@@ -594,7 +594,7 @@ void CSpriteEffect::OnProcess() {
         break;
       }
 
-      const float height = actor->GetNameOffset();
+      const float height = actor->GetEffectHeightOffset();
       const float lift = height + (g_session.IsDoramJob(actor->GetEffectiveJob(-1)) ? 13.7f : 17.0f);
       const vector3d offset = {0.0f, -lift, 0.0f};
       SetOffsetPosition(particle->position, this->position, offset);

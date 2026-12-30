@@ -39,13 +39,13 @@ public:
   int DecodeNumber(std::string text);
   void DecodeItemFields(const std::string& text, std::vector<int>& fields);
   bool ItemFromFields(const std::vector<int>& fields, ITEM_INFO& item);
-  void DecodeValues(std::vector<int>& values, const char* text, int& position, const int& end, const char& separator, const char& alternate);
+  void DecodeOptions(std::vector<int>& values, const char* text, int& position, const int& end, const char& separator, const char& alternate);
   int DecodeCards(std::vector<int>& fields, const char* text, int& position, const char& separator, const int& end, int index);
   void AddTagButton(STagInfoV2 tag, int lineCount);
   void SetTagButtonData(UITagButton* button, std::string data, int type);
   std::string ItemName(int id);
   void AppendTaggedText(const char* text, int width);
-  int LineEnd(int end, const std::vector<STagInfoV2>& tags) const;
+  int SnapToTagStart(int end, const std::vector<STagInfoV2>& tags) const;
   void MoveTagButtons();
   int WrappedLineLength(const char* text, int length, int width) const;
   std::pair<unsigned int, int> FindTagPosition(int offset, int lineCount);

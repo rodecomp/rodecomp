@@ -53,7 +53,7 @@ void UICheckAttendanceWnd_Banner::AddBanner(std::string image, std::string url, 
 
 // OFFSET: 0x007DCCE0
 // FUNCTION: fn_09637
-void UICheckAttendanceWnd::VisitChildren() {
+void UICheckAttendanceWnd::DrawOnTop() {
   CTexture* texture = g_texMgr.Load("유저인터페이스\\check_attendance\\bt_slot_off.tga", 0, false, true, false);
   for (int day = 0; day < this->m_checkedDays; ++day) {
     if (texture == nullptr) {
@@ -65,7 +65,7 @@ void UICheckAttendanceWnd::VisitChildren() {
     }
 
     const int bannerHeight = this->BannerHeight();
-    DrawTextureRegion(
+    DrawWholeTexture(
       static_cast<float>(this->geometry.x + (day % 5) * 62 + 26),
       static_cast<float>(bannerHeight + 95 + (day / 5) * 64 + this->geometry.y), static_cast<float>(texture->Width()),
       static_cast<float>(texture->Height()), 0xFFFFFFFF, texture
@@ -129,7 +129,7 @@ void UICheckAttendanceWnd::OnCreate(int, int) {
   this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_normal.bmp", BUTTON_STATE_HOVER, 0);
   this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_notice->SetSize(this->m_notice->BitmapWidth(), this->m_notice->BitmapHeight());
+  this->m_notice->CreateWithSize(this->m_notice->BitmapWidth(), this->m_notice->BitmapHeight());
   SetButtonText(this->m_notice, LookupMessage(MSI_CLOSE));
   this->m_notice->AddTextStyle(BUTTON_STATE_NORMAL, 14, 0x313131, 1, 1, -1000, -1000);
   this->m_notice->AddTextStyle(BUTTON_STATE_HOVER, 14, 0x313131, 1, 1, -1000, -1000);
@@ -139,7 +139,7 @@ void UICheckAttendanceWnd::OnCreate(int, int) {
   this->AddChild(this->m_notice);
 
   this->m_banner = new UICheckAttendanceWnd_Banner();
-  this->m_banner->SetSize(441, 41);
+  this->m_banner->CreateWithSize(441, 41);
   this->m_banner->Move(this->geometry.width / 2 - this->m_banner->geometry.width / 2, 85);
   this->AddChild(this->m_banner);
 }
@@ -156,9 +156,9 @@ inline void DrawDayLabel(UIWindow* window, int x, int y, int day) {
 void UICheckAttendanceWnd::Paint() {
 
   if (this->m_banner->HasEntries()) {
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\check_attendance\\attendance_bg_ad.bmp"))), false);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\check_attendance\\attendance_bg_ad.bmp"))), false);
   } else {
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\check_attendance\\attendance_bg.bmp"))), false);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\check_attendance\\attendance_bg.bmp"))), false);
   }
 
   this->DrawCenteredText(
@@ -206,16 +206,16 @@ void UICheckAttendanceWnd::Paint() {
   }
 
   if (this->m_blinking == 1) {
-    CBitmapRes* slot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\check_attendance\\bt_slot_a.bmp")));
+    CBitmapRes* slot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\check_attendance\\bt_slot_a.bmp")));
     switch (this->m_highlight) {
     case BUTTON_STATE_NORMAL:
-      slot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\check_attendance\\bt_slot_a.bmp")));
+      slot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\check_attendance\\bt_slot_a.bmp")));
       break;
     case BUTTON_STATE_HOVER:
-      slot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\check_attendance\\bt_slot_b.bmp")));
+      slot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\check_attendance\\bt_slot_b.bmp")));
       break;
     case BUTTON_STATE_PRESSED:
-      slot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\check_attendance\\bt_slot_press.bmp")));
+      slot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\check_attendance\\bt_slot_press.bmp")));
       break;
     }
     this->DrawBitmap(this->m_checkedDays % 5 * 62 + 26, this->m_checkedDays / 5 * 64 + 95 + bannerHeight, slot, true);
@@ -242,7 +242,7 @@ void UICheckAttendanceWnd_Banner::Paint() {
     this->DrawBitmap(
       0, 0,
       static_cast<CBitmapRes*>(
-        ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\check_attendance\\" + this->m_entries[this->m_current].image).c_str()))
+        ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\check_attendance\\" + this->m_entries[this->m_current].image).c_str()))
       ),
       false
     );

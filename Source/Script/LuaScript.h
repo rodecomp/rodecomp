@@ -16,7 +16,7 @@ enum LuaTableKeyType : int {
 
 int AddItmeTokafraServiceMapList(lua_State* state);
 int AddItmeToExceptionMiniMapPosList(lua_State* state);
-void RegisterLuaKafraServiceMaps(lua_State* state);
+void RegisterLuaWorldMapFunctions(lua_State* state);
 
 class LuaScript {
 public:
@@ -29,8 +29,8 @@ public:
   bool Load(const char* name, bool resourcePath, bool looseOnly);
   int GlobalInteger(const char* name);
   std::string GlobalString(const char* name);
-  bool HasTable(const char* name);
-  bool HasTable(int keyType, const void* key);
+  bool PushGlobalTable(const char* name);
+  bool PushTableField(int keyType, const void* key);
   bool GlobalBoolean(const char* name);
   void ClearStack();
   lua_State* CreateThread(int* reference);

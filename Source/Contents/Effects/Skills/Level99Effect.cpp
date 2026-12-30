@@ -179,7 +179,7 @@ bool CLevel99Effect::IsAlive() {
 
 // OFFSET: 0x00B6ABC0
 // FUNCTION: fn_52186
-bool CLevel99Effect::IsBaseEffect() const {
+bool CLevel99Effect::IsLevel99() const {
   return this->id == EF_LEVEL99;
 }
 

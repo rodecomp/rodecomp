@@ -19,7 +19,7 @@ namespace {
 // FUNCTION: fn_12085
 void UIWindow::DrawPanelBackground(int y, int width, const char* bitmapName) {
   if (std::strlen(bitmapName) != 0) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(bitmapName)));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(bitmapName)));
     if (bitmap) {
       this->DrawBitmap(0, y, bitmap, false);
     }
@@ -46,7 +46,7 @@ void UIWindow::DrawPanelBackground(int y, int width, const char* bitmapName) {
 // FUNCTION: fn_12086
 void UIWindow::DrawPanelBackgroundAt(int x, int y, int width, const char* bitmapName) {
   if (bitmapName && std::strlen(bitmapName) != 0) {
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(bitmapName)));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(bitmapName)));
     if (bitmap) {
       this->DrawBitmap(x, y, bitmap, false);
     }
@@ -113,7 +113,7 @@ void UIWindow::DrawRobeSprite(int job, int sex, int robe, int x, int y, bool ove
   }
 
   const std::uint32_t color = overlay ? this->Color() : 0;
-  const float factor = overlay ? g_session.GetSkillFactor(job) : 1.0f;
+  const float factor = overlay ? g_session.GetBabyScale(job) : 1.0f;
   if (overlay) {
     this->AddSpriteCellOverlay(
       x, y, reinterpret_cast<int>(action), reinterpret_cast<int>(sprite), image, &cell, factor, 0.0f, color, sprite->palette, 1.0f
@@ -147,7 +147,7 @@ int UIWindow::DrawButtonBar(int style, int width, int rows) {
     name = "유저인터페이스\\basic_interface\\btnbar_left.bmp";
   }
 
-  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   if (left) {
     leftWidth = left->image.width;
     barHeight = left->image.height;
@@ -164,7 +164,7 @@ int UIWindow::DrawButtonBar(int style, int width, int rows) {
     name = "유저인터페이스\\basic_interface\\btnbar_right.bmp";
   }
 
-  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   if (right) {
     rightWidth = right->image.width;
 
@@ -180,7 +180,7 @@ int UIWindow::DrawButtonBar(int style, int width, int rows) {
     name = "유저인터페이스\\basic_interface\\btnbar_mid.bmp";
   }
 
-  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   if (middle) {
     const int remaining = width - rightWidth - leftWidth;
     const int middleWidth = middle->image.width;

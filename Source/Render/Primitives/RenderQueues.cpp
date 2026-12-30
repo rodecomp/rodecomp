@@ -4,7 +4,7 @@
 // FUNCTION: fn_02073
 void CRenderer::Submit(RenderCommand* primitive, int flags) {
   if (this->fog.supported) {
-    primitive->ApplyDepthAlpha();
+    primitive->ApplyFogFactor();
   }
 
   if (flags & RSF_ALPHA) {
@@ -15,7 +15,7 @@ void CRenderer::Submit(RenderCommand* primitive, int flags) {
     };
     if (flags & RSF_CUSTOM_BLEND) {
       if (flags & RSF_TOPMOST) {
-        this->topmostCustomBlendQueue.push_back(primitive);
+        this->floorCustomBlendQueue.push_back(primitive);
       } else if (flags & RSF_NO_DEPTH) {
         this->noDepthCustomBlendQueue.push_back({average(), primitive});
       } else {
@@ -35,7 +35,7 @@ void CRenderer::Submit(RenderCommand* primitive, int flags) {
       this->depthSortedAlphaQueue.push_back({average(), primitive});
     } else if (flags & RSF_NO_DEPTH) {
       if (flags & RSF_TOPMOST) {
-        this->topmostAlphaQueue.push_back({average(), primitive});
+        this->floorAlphaQueue.push_back({average(), primitive});
       } else {
         this->noDepthAlphaQueue.push_back({average(), primitive});
       }

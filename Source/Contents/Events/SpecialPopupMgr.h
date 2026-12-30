@@ -40,7 +40,7 @@ public:
   static int LuaAddMsg(lua_State* state);
 
   void AddDescription(int id, std::string description);
-  void SetMessage(int id, int messageId, unsigned int color);
+  void SetDisplayStyle(int id, int messageId, unsigned int color);
 
   /* 0004 */ bool m_initialized;
   /* 0008 */ std::map<int, PopupData> m_popups;

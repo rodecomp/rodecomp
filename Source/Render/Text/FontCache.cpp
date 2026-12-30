@@ -260,7 +260,7 @@ HFONT FontCache::Get(int family, int height, unsigned charset, unsigned char bol
 
 // OFFSET: 0x0054F830
 // FUNCTION: fn_01959
-int FallbackFontIndex(const std::string& name) {
+int FontIndexByName(const std::string& name) {
   const char* const* entry = std::begin(fallback);
   for (; entry != std::end(fallback); ++entry) {
     if (name == *entry) {

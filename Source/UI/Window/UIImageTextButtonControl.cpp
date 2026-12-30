@@ -82,7 +82,7 @@ void CUIImageButton::Paint() {
 
   if (image) {
     if (this->transparent) {
-      this->DrawAuxiliary(1, 0, 0, image, true, false);
+      this->DrawTintedBitmap(1, 0, 0, image, true, false);
       return;
     }
     this->DrawBitmap(0, 0, image, false);

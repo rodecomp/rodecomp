@@ -600,7 +600,7 @@ static_assert(sizeof(PACKET_ZC_SETTING_WHISPER_PC2) == 0x1C);
 
 // OFFSET: 0x00D40E40
 // FUNCTION: fn_21822
-void CGameMode::ReceiveGroundSkillExtended(const unsigned char* record) {
+void CGameMode::ReceiveSkillEntry5(const unsigned char* record) {
   const GroundSkillPacketExtended& packet = *reinterpret_cast<const GroundSkillPacketExtended*>(record);
   const int skillType = packet.type;
   switch (skillType) {
@@ -716,7 +716,7 @@ struct GameOptionEntry {
 
 // OFFSET: 0x00D3B690
 // FUNCTION: fn_21781
-void CGameMode::ReceivePartyBookingRegisterResult(const unsigned char* packet) {
+void CGameMode::ReceivePartyBookingDeleteResult(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PARTY_BOOKING_ACK_DELETE*>(packet);
   switch (value->result) {
   case PARTY_BOOKING_DELETE_FAILED:
@@ -876,7 +876,7 @@ void CGameMode::ReceiveCashPointUpdate(const unsigned char* packet) {
 // FUNCTION: fn_21792
 void CGameMode::ReceivePcPurchaseItemList2(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PC_PURCHASE_ITEMLIST2*>(packet);
-  g_session.ClearTradeItems();
+  g_session.ClearNpcShopLists();
   const std::int64_t count = (static_cast<std::int64_t>(value->packetLength) - 4) / 19;
   for (std::int64_t index = 0; index < count; ++index) {
     PcPurchaseItemRecord record;
@@ -959,7 +959,7 @@ void CGameMode::ReceivePcPurchaseResult(const unsigned char* data) {
 // FUNCTION: fn_21794
 void CGameMode::ReceivePcSellItemList(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PC_SELL_ITEMLIST*>(packet);
-  g_session.ClearTradeItems();
+  g_session.ClearNpcShopLists();
   const int count = (value->packetLength - 4) / sizeof(PcSellItemRecord);
   for (int i = 0; i < count; ++i) {
     const PcSellItemRecord record = value->items[i];
@@ -1069,7 +1069,7 @@ void CGameMode::PlayBgm(unsigned char type, std::string name) {
   }
   case SOUNT_ACT_STOP: {
     CSoundMgr* soundMgr = g_soundMgr;
-    soundMgr->SetDefaultName(g_session.GetBgmFileName(this->MapName().c_str()));
+    soundMgr->PlayMapMusic(g_session.GetBgmFileName(this->MapName().c_str()));
     g_soundMgr->secondaryEnabled = 0;
     break;
   }
@@ -1137,7 +1137,7 @@ void CGameMode::ReceiveHomunculusInfo(const unsigned char* data) {
 
 // OFFSET: 0x00D3D710
 // FUNCTION: fn_21803
-void CGameMode::ReceiveHomunculusInfo3(const unsigned char* data) {
+void CGameMode::ReceiveHomunculusInfoNoAccessory3(const unsigned char* data) {
   if (!data) {
     return;
   }
@@ -1193,7 +1193,7 @@ void CGameMode::ReceiveHomunculusInfo3(const unsigned char* data) {
 
 // OFFSET: 0x00D3D910
 // FUNCTION: fn_21804
-void CGameMode::ReceiveHomunculusInfo2(const unsigned char* data) {
+void CGameMode::ReceiveHomunculusInfoNoAccessory(const unsigned char* data) {
   const HomunculusInfoPacket2* packet = reinterpret_cast<const HomunculusInfoPacket2*>(data);
   char* name = g_session.m_homunName;
   int* stats = g_session.m_homunStats;
@@ -1240,7 +1240,7 @@ void CGameMode::ReceiveHomunculusInfo2(const unsigned char* data) {
 
 // OFFSET: 0x00D3DC00
 // FUNCTION: fn_21805
-void CGameMode::ReceiveMinimapMarker(const unsigned char* data) {
+void CGameMode::ReceiveQuestNotifyEffect(const unsigned char* data) {
   const MinimapMarkerPacket* packet = reinterpret_cast<const MinimapMarkerPacket*>(data);
   std::int16_t x = packet->x;
   std::int16_t y = packet->y;
@@ -1816,7 +1816,7 @@ void CGameMode::ReceiveSummonHpUpdate(const unsigned char* buffer) {
 // FUNCTION: fn_22001
 void CGameMode::ReceiveClanLeave(const unsigned char* packet) {
   g_clanInfo->Clear();
-  this->nameCard.SetValue3(g_session.m_aid, g_clanInfo->m_clanName);
+  this->nameCard.SetClanName(g_session.m_aid, g_clanInfo->m_clanName);
   if (this->scene->player) {
     this->scene->player->SetClanInfo(0, 0);
   }
@@ -1846,7 +1846,7 @@ void CGameMode::ReceiveClanInfo(const unsigned char* data) {
   char clanName[24] = {};
   strcpy_s(clanName, sizeof(clanName), packet->clanName);
   g_clanInfo->m_clanName = clanName;
-  this->nameCard.SetValue3(g_session.m_aid, g_clanInfo->m_clanName);
+  this->nameCard.SetClanName(g_session.m_aid, g_clanInfo->m_clanName);
   char masterName[24] = {};
   strcpy_s(masterName, sizeof(masterName), packet->masterName);
   g_clanInfo->m_masterName = masterName;
@@ -1930,12 +1930,12 @@ void CGameMode::ReceiveActorGuildPositionName(const unsigned char* data) {
   const char* name = packet->name;
   const int length = packet->length - offsetof(ActorClanNamePacket, name);
   const std::uint32_t aid = packet->aid;
-  this->nameCard.SetValue3(aid, std::string(name, name + length));
+  this->nameCard.SetClanName(aid, std::string(name, name + length));
 }
 
 // OFFSET: 0x00D66470
 // FUNCTION: fn_22013
-void CGameMode::ReceiveRuneRewardPacket(const unsigned char* data) {
+void CGameMode::ReceiveRuneDecomposeResult(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const RuneDecomposeResultPacket*>(data);
   if (!packet) {
     return;
@@ -2238,7 +2238,7 @@ void CGameMode::ApplyRuneSetResult(int result, int tagId, int runeSetId) {
 
 // OFFSET: 0x00D67590
 // FUNCTION: fn_22029
-void CGameMode::ApplyRuneSetResultWithRequest(int result, int tagId, int runeSetId, int grade, int slotCount) {
+void CGameMode::ReceiveCurrentRuneSet(int result, int tagId, int runeSetId, int grade, int slotCount) {
   if (this->HandleRuneResult(result) == RUNE_SYSTEM_SUCCESS) {
     g_runeSystemMgr->SetCurRuneSet(tagId, runeSetId, grade, slotCount);
   }
@@ -2323,7 +2323,7 @@ void CGameMode::ReceiveGradeEnchantResult(const unsigned char* packet) {
     const int result = value->result;
     switch (result) {
     case ENCHANTGRADE_UPGRADE_SUCCESS:
-      window->SetResult(GRADEENCHANT_STATE_RESULT, 0);
+      window->SetState(GRADEENCHANT_STATE_RESULT, 0);
       g_effectMgr->Spawn(g_session.m_aid, EF_GRADE_ENCHANT_INTRO, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       g_effectMgr->Spawn(g_session.m_aid, EF_GRADE_ENCHANT_SUCCESS, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)->SetDelay(2800);
       break;
@@ -2331,7 +2331,7 @@ void CGameMode::ReceiveGradeEnchantResult(const unsigned char* packet) {
     case ENCHANTGRADE_UPGRADE_DOWNGRADE:
     case ENCHANTGRADE_UPGRADE_BREAK:
     case ENCHANTGRADE_UPGRADE_PROTECTED:
-      window->SetResult(GRADEENCHANT_STATE_RESULT, result);
+      window->SetState(GRADEENCHANT_STATE_RESULT, result);
       g_effectMgr->Spawn(g_session.m_aid, EF_GRADE_ENCHANT_INTRO, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       g_effectMgr->Spawn(g_session.m_aid, EF_GRADE_ENCHANT_FAILED, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)->SetDelay(2800);
       break;
@@ -2352,8 +2352,8 @@ void CGameMode::ReceiveAchievementUpdate(
       UIAchBalloonText* balloon =
         new UIAchBalloonText();
       this->achievementBalloon = balloon;
-      balloon->SetSize(g_renderer->viewport.width, 50);
-      g_windowMgr.AddRenderedFront(this->achievementBalloon);
+      balloon->CreateWithSize(g_renderer->viewport.width, 50);
+      g_windowMgr.AddRenderedAtBack(this->achievementBalloon);
     }
 
     AchievementInfo info(id);
@@ -2399,7 +2399,7 @@ void CGameMode::ReceiveAchievementUpdate(
 
 // OFFSET: 0x00D681A0
 // FUNCTION: fn_22039
-void CGameMode::ReceiveAchievementResult(unsigned char result, int id) {
+void CGameMode::ReceiveAchievementRewardResult(unsigned char result, int id) {
   if (result != 0) {
     return;
   }
@@ -2408,9 +2408,9 @@ void CGameMode::ReceiveAchievementResult(unsigned char result, int id) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
 
-  const int index = g_session.AddAchievementJobTitle(id);
+  const int index = g_session.AddAchievementTitle(id);
   if (index != -1) {
-    g_session.AddAchievementId(index);
+    g_session.MarkNewTitle(index);
   }
 }
 
@@ -2419,7 +2419,7 @@ void CGameMode::ReceiveAchievementResult(unsigned char result, int id) {
 void CGameMode::ApplyMailAttachResult(ITEM_INFO reward, unsigned char result, std::uint16_t weight) {
   switch (result) {
   case MAIL_ATTACH_SUCCESS:
-    g_session.AddStackedItem(reward);
+    g_session.AddMailAttachment(reward);
     g_session.RemoveInventoryItem(reward.itemIndex, reward.quantity);
     g_session.rodexAttachedWeight = weight;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SET_ITEMS_TO_MAIL_SUCCEED)), 0x64FFFF, 0, 0, 0);
@@ -2441,7 +2441,7 @@ void CGameMode::ApplyMailAttachResult(ITEM_INFO reward, unsigned char result, st
 
 // OFFSET: 0x00D68200
 // FUNCTION: fn_22040
-void CGameMode::ReceiveItemReward2(const unsigned char* data) {
+void CGameMode::ReceiveMailAttachResult2(const unsigned char* data) {
   const ItemRewardPacket2* packet = reinterpret_cast<const ItemRewardPacket2*>(data);
   ITEM_INFO item;
   if (packet->result == MAIL_ATTACH_SUCCESS) {
@@ -2499,7 +2499,7 @@ void CGameMode::ReceiveMailAttachResult(const unsigned char* data) {
       item.options[index] = packet->options[index];
     }
     item.placeEtcTab = packet->placeEtcTab;
-    g_session.AddStackedItem(item);
+    g_session.AddMailAttachment(item);
     g_session.RemoveInventoryItem(packet->index, packet->quantity);
     g_session.rodexAttachedWeight = packet->weight;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SET_ITEMS_TO_MAIL_SUCCEED)), 0x64FFFF, 0, 0, 0);
@@ -2537,7 +2537,7 @@ void CGameMode::ReceiveGuildEmblemVersion(std::uint32_t aid, int guildId, int em
 
 // OFFSET: 0x00D658B0
 // FUNCTION: fn_22004
-int CGameMode::RejectRequest(int, int, int, int, int) {
+int CGameMode::IgnoreBattlefieldHpSp(int, int, int, int, int) {
   return -1;
 }
 
@@ -2590,7 +2590,7 @@ void CGameMode::RequestRuneSystemWindow(unsigned char enable) {
 
 // OFFSET: 0x00D66A60
 // FUNCTION: fn_22020
-void CGameMode::ShowNoticeText(std::string text) {
+void CGameMode::ShowRodexBlockedNotice(std::string text) {
   g_windowMgr.SendNotice(
     UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_RODEX_SPAMOPTION_USERBLOCK), text.c_str()).c_str()), 0x64FFFF,
     0, 0, 0
@@ -2710,7 +2710,7 @@ void CGameMode::ReceiveStatusChangeEntry(const unsigned char* record) {
 
 // OFFSET: 0x00D66810
 // FUNCTION: fn_22014
-void CGameMode::ReceiveStatusChangeEffect2(const unsigned char* packet) {
+void CGameMode::ReceiveStatusChangeWithDuration(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_MSG_STATE_CHANGE3*>(packet);
   this->ApplyStatusChange(value->targetId, value->state, value->type, value->remainingTime, value->value1, value->value2, value->value3, 0, value->duration);
 }
@@ -2719,7 +2719,7 @@ void CGameMode::ReceiveStatusChangeEffect2(const unsigned char* packet) {
 // FUNCTION: fn_22018
 void CGameMode::ReceiveNotifyEffect4(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_NOTIFY_EFFECT4*>(packet);
-  this->ReceiveActorStatusValue(value->aid, value->type, value->value);
+  this->ApplyActorEffectNumber(value->aid, value->type, value->value);
 }
 
 // OFFSET: 0x00D676C0
@@ -2873,7 +2873,7 @@ void CGameMode::Zc_Skill_Entry2(unsigned char* record) {
 
 // OFFSET: 0x00D40970
 // FUNCTION: fn_21820
-void CGameMode::ReceiveGroundSkill8(const unsigned char* record) {
+void CGameMode::ReceiveSkillEntry3(const unsigned char* record) {
   const GroundSkillPacket8& packet = *reinterpret_cast<const GroundSkillPacket8*>(record);
   if (packet.type == UNT_GRAFFITI) {
     if (packet.length <= 19) {
@@ -2930,7 +2930,7 @@ void CGameMode::ReceiveGroundSkill8(const unsigned char* record) {
 
 // OFFSET: 0x00D40BC0
 // FUNCTION: fn_21821
-void CGameMode::ReceiveGroundSkill32(const unsigned char* record) {
+void CGameMode::ReceiveSkillEntry4(const unsigned char* record) {
   const GroundSkillPacket32& packet = *reinterpret_cast<const GroundSkillPacket32*>(record);
   if (packet.type == UNT_GRAFFITI) {
     if (packet.length <= 22) {
@@ -3030,17 +3030,17 @@ struct TradeItemFilterPacket {
 
 // OFFSET: 0x00D198F0
 // FUNCTION: fn_21612
-void CGameMode::ReceiveTradeItemFilter(const unsigned char* data) {
+void CGameMode::ReceiveItemListWindowOpen(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const TradeItemFilterPacket*>(data);
-  g_session.ClearTradeItems();
+  g_session.ClearNpcShopLists();
   const int count = g_session.GetNumInventoryItems();
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item = g_session.GetInventoryItemAt(i);
     if (item.itemIndex > 0) {
-      if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_1 && !this->IsEffectId994Group(std::atoi(item.itemId.c_str()))) {
+      if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_1 && !this->IsElementalStone(std::atoi(item.itemId.c_str()))) {
         continue;
       }
-      if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_2 && !this->IsEffectId990Group(std::atoi(item.itemId.c_str()))) {
+      if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_2 && !this->IsElementalOre(std::atoi(item.itemId.c_str()))) {
         continue;
       }
       if (item.itemIndex == g_session.equippedArrowIndex) {
@@ -3089,7 +3089,7 @@ void CGameMode::ReceiveCashPointItemList(const unsigned char* packet) {
     return;
   }
 
-  g_session.ClearTradeItems();
+  g_session.ClearNpcShopLists();
   if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("한게임 유저는 12월 3일부로 유료아이템 구매가 불가능합니다."), 0xFF, 0, 0, 0);
@@ -3351,9 +3351,9 @@ namespace {
 
 // OFFSET: 0x00D26600
 // FUNCTION: fn_21680
-void CGameMode::ReceiveActorSequenceDeadline(const unsigned char* packet) {
+void CGameMode::ReceiveComboDelay(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_COMBODELAY*>(packet);
-  g_session.InsertPair(p->aid, p->delay);
+  g_session.SetComboDelay(p->aid, p->delay);
   const std::uint32_t aid = p->aid;
   if (aid == g_session.m_aid) {
     this->scene->player->SetSequenceDeadline(p->delay);
@@ -3375,9 +3375,9 @@ void CGameMode::ReceiveOverweightThreshold(const unsigned char* packet) {
 
 // OFFSET: 0x00D89CA0
 // FUNCTION: fn_22213
-void CGameMode::ResetItemLists(const unsigned char*) {
-  g_session.ResetSwapCostumeItems();
-  g_session.ResetSwapEquippedItems();
+void CGameMode::ClearSwapEquipItemLists(const unsigned char*) {
+  g_session.ResetSwapEquippedItemsPending();
+  g_session.ResetSwapCostumeItemsPending();
 }
 
 // OFFSET: 0x00D7AEE0

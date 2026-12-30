@@ -111,7 +111,7 @@ public:
   virtual void SpawnStart();
   virtual void SpawnLoop();
   virtual void SpawnShock();
-  void Restart();
+  void Finish();
 
   /* 00CC */ std::vector<CEZ2STRParticle*> emitters;
   /* 00D8 */ int spawnPhase;
@@ -431,7 +431,7 @@ public:
   void SetColor(short red, short green, short blue) override;
   void SetParticleTexture(std::string name) override;
   void Close() override;
-  void Init();
+  void AddRings();
   void UpdateRingVertices(CParticle* particle);
   void UpdateParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
@@ -451,11 +451,11 @@ public:
   void Close() override;
   void OpenLights(int count);
   void RenderParticle(CParticle* particle);
-  void ProcessCoin(CParticle* coin);
+  void ProcessLight(CParticle* coin);
   void ProcessParticle(CParticle* particle);
 
   /* 00CC */ std::vector<CParticle*> particles;
-  /* 00D8 */ std::vector<CParticle*> coins;
+  /* 00D8 */ std::vector<CParticle*> lights;
   /* 00E4 */ int coinCount;
 };
 
@@ -510,7 +510,7 @@ public:
   void OnProcess() override;
   void Render() override;
   void Close() override;
-  void OrbitEmitter(CEZ2STRParticle* emitter);
+  void PlaceEmitter(CEZ2STRParticle* emitter);
   void AddWeapon();
   CEZ2STRParticle* CreateShot(float angle, int skill);
   CEZ2STRParticle* CreateCast(float angle);

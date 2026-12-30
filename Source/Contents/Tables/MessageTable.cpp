@@ -4957,7 +4957,7 @@ const char* LookupMessage(int id) {
       // STATIC: 0x016D57C8
       // GLOBAL: gl_24384
       static char buffer[260];
-      _snprintf_s(buffer, sizeof(buffer), _TRUNCATE, "%s%s", g_serverLanguage->Prefix(true), found->second.c_str());
+      _snprintf_s(buffer, sizeof(buffer), _TRUNCATE, "%s%s", g_serverLanguage->CharsetPrefix(true), found->second.c_str());
       cached[id] = buffer;
     }
 
@@ -5019,7 +5019,7 @@ int FindMessageId(const std::string& name) {
 
 // OFFSET: 0x00B00890
 // FUNCTION: fn_18371
-char* DecodeMessageRot(char* str) {
+char* DecodeMirroredText(char* str) {
   if (g_serviceType != ServiceKorea) {
     return str;
   }
@@ -5069,7 +5069,7 @@ void ImportMessageTable() {
 
 // OFFSET: 0x00B00EC0
 // FUNCTION: fn_18375
-bool IsObfuscatedMessage(int id) {
+bool IsSecondGameMasterSpriteAccount(int id) {
   if (g_serviceType != ServiceKorea) {
     return false;
   }

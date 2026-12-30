@@ -84,7 +84,7 @@ public:
   CEntryQueueMgr();
   virtual ~CEntryQueueMgr();
 
-  void SendAdmissionReply(int result);
+  void SendLobbyAdmissionReply(int result);
   void SendApply(std::uint16_t type, const char* name);
   void SendAdmissionReply(const char* name, std::uint8_t result);
   void SendCancel();
@@ -96,10 +96,10 @@ public:
   void OnCancelResult(const EntryQueueNotice* notice);
   void ResetCurrent(int unused);
   void IgnorePacket(const unsigned char* packet);
-  void OnStatus(const EntryQueueStatus* packet);
+  void OnQueueRanking(const EntryQueueStatus* packet);
   void OnReady(const EntryQueueReady* packet);
-  void OnResultNotice(const EntryQueueNotice* notice);
-  void OnNotify(const EntryQueueNotice* notice);
+  void OnAdmissionReplyResult(const EntryQueueNotice* notice);
+  void OnLobbyAdmissionReplyResult(const EntryQueueNotice* notice);
 
   /* 0004 */ EntryQueueName queueName;
   /* 001C */ EntryQueueName characterName;

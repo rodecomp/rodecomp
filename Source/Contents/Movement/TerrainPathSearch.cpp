@@ -176,7 +176,7 @@ void CPriorityQueue::Push(PathNode* node) {
 
 // OFFSET: 0x00AD97C0
 // FUNCTION: fn_17884
-void CPathFinder::Clear() {
+void CPathFinder::ClearAttrCache() {
   for (auto it = this->attrCache.begin(); it != this->attrCache.end(); ++it) {
     delete it->second;
   }

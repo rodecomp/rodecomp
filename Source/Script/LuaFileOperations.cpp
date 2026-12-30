@@ -54,7 +54,7 @@ bool LoadLuaResource(lua_State* state, const std::string& name, unsigned char al
 
 // OFFSET: 0x00933CB0
 // FUNCTION: fn_12736
-void RegisterLuaKafraServiceMaps(lua_State* state) {
+void RegisterLuaWorldMapFunctions(lua_State* state) {
   lua_register(state, "AddItmeTokafraServiceMapList", AddItmeTokafraServiceMapList);
   lua_register(state, "AddItmeToExceptionMiniMapPosList", AddItmeToExceptionMiniMapPosList);
 }

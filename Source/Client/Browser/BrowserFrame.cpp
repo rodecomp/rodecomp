@@ -17,7 +17,7 @@ void CWebBrowser::RefreshSize() {
 
 // OFFSET: 0x00AB2610
 // FUNCTION: fn_17414
-void CWebBrowser::Normalize() {
+void CWebBrowser::LeaveFullScreen() {
   if (!this->externalEvents) {
     return;
   }
@@ -45,7 +45,7 @@ void CWebBrowser::Poll() {
     return;
   }
 
-  this->Normalize();
+  this->LeaveFullScreen();
   this->RefreshSize();
   this->PollCursor();
 }

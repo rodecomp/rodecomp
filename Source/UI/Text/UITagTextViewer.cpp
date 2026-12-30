@@ -225,7 +225,7 @@ int UITagTextViewer::SendMsg(
       OpenTextButtonNavigation(static_cast<UITextButton*>(sender));
       break;
     case LINE_SEGMENT_QUEST:
-      RequestTextButtonService(static_cast<UITextButton*>(sender));
+      ShowTextButtonQuest(static_cast<UITextButton*>(sender));
       break;
     case LINE_SEGMENT_TIPBOX:
       ShowTextButtonTip(static_cast<UITextButton*>(sender));

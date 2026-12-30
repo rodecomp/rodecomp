@@ -146,8 +146,8 @@ public:
   CashEmotionCommand* FindCommand(const std::string& name);
   std::pair<int, int>* FindSearchEntry(const std::string& name);
   void AddSearchKey(int packId, int emotionId, const char* key);
-  void ProcessChatCommand(const char* command);
-  const char* GetPackName(int packId);
+  void UpdateChatSuggestions(const char* command);
+  const char* GetActFileName(int packId);
   std::vector<int> FindBaseEmotions(const char* filter);
   CashEmotionTable* GetBasePackEmotions();
   int GetSpecialEmotion(CashEmotionSpecial type);
@@ -187,14 +187,14 @@ public:
   std::pair<bool, int> RefreshUnownedPacks();
   int GetLocalTime() const;
   void SetServerTime(int param);
-  short GetLocalBias();
+  short GetLocalUtcOffset();
   void SetServerTimeZone(short serverBias);
   bool RemoveExpiredPacks();
   bool UpdatePurchasedPackExpiry();
   void UpdatePackTimes(int offset);
   void ShowMessageBox(const std::string& caption, const std::string& text);
   void ShowErrorMessage(const char* key, int value);
-  void EmptyHandler59D040(int argument1, int argument2);
+  void EmptyHandler(int argument1, int argument2);
   int GetServerTime();
   int ToServerTime(int localTime) const;
   std::string LocalTimeText(const __time32_t* time);

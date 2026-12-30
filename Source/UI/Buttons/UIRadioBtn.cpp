@@ -15,9 +15,9 @@ void UIRadioBtn::Paint() {
 
   if (this->checkedBitmap.size() > 0 && this->uncheckedBitmap.size() > 0) {
     this->ClearSurface(0xFFFF00FF);
-    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->checkedBitmap.c_str())));
+    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->checkedBitmap.c_str())));
     if (this->geometry.state == 0) {
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->uncheckedBitmap.c_str())));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->uncheckedBitmap.c_str())));
     }
 
     if (bitmap) {
@@ -45,7 +45,7 @@ void UIRadioBtn::Paint() {
     name = this->highlighted == 0 ? "유저인터페이스\\radiobtn_on.bmp" : "유저인터페이스\\radiobtn_on1.bmp";
   }
 
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   this->DrawBitmap(0, 0, bitmap, false);
   if (this->enabled != 0) {
     this->DrawTextAt(13, 0, this->text.c_str(), 0, 0, this->fontHeight, this->textColor, 0, 0);

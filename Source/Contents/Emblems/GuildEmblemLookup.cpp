@@ -101,7 +101,7 @@ std::string CGuildMgr::EmblemFilename(std::uint32_t guild, std::uint32_t revisio
 // FUNCTION: fn_05180
 void CGuildMgr::RefreshEmblem(std::uint32_t guild) {
   if (g_modeMgr.GetGameMode()) {
-    g_modeMgr.GetGameMode()->RefreshNotificationWindows(guild);
+    g_modeMgr.GetGameMode()->RefreshGuildEmblemWindows(guild);
   }
 
   UIWindow* window = g_windowMgr.LookupWindow(WID_GUILDINFOMANAGEWND);

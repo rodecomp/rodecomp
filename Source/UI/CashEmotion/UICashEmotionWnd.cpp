@@ -257,7 +257,7 @@ void UICashEmotionListChildWnd_Basic::Refresh(const char* filter) {
       if (!piece) {
         continue;
       }
-      piece->SetSize(40, 40);
+      piece->CreateWithSize(40, 40);
     }
 
     piece->Set(packId, emotionId, false, true, false);
@@ -381,17 +381,17 @@ void UICashEmotionListChildWnd_Purchase::Refresh(const char* filter) {
       if (!pack) {
         continue;
       }
-      pack->SetSize(243, 159);
+      pack->CreateWithSize(243, 159);
       height = pack->SetPack(packId, true, true);
     }
 
     pack->SetSaleBadge(info->saleBadge);
     Timestamp* expiry = g_cashEmotionMgr->FindExpiry(packId);
     if (expiry) {
-      pack->SetTitle(expiryFormat.c_str());
+      pack->SetExpiryFormat(expiryFormat.c_str());
       pack->UpdateExpiry(expiry);
     } else {
-      pack->SetTitle(nullptr);
+      pack->SetExpiryFormat(nullptr);
     }
     pack->m_limited = g_cashEmotionMgr->GetPackPeriod(packId) > 0;
     pack->Move(9, y);
@@ -462,7 +462,7 @@ __declspec(noinline) void UICashEmotionListChildWnd_Search::AddResults(char type
     return;
   }
 
-  pack->SetSize(243, 135);
+  pack->CreateWithSize(243, 135);
   const char* title = nullptr;
   if (type == CASH_EMOTION_SEARCH_PACK_BASIC) {
     title = g_simpleStringMgr->GetString("EMSG_SEARCH_WND_BASIC_TITLE");
@@ -590,17 +590,17 @@ void UICashEmotionListChildWnd_UnPurchased::Refresh(const char* filter) {
       if (!pack) {
         continue;
       }
-      pack->SetSize(243, 159);
+      pack->CreateWithSize(243, 159);
       height = pack->SetPack(packId, false, false);
     }
 
     pack->SetSaleBadge(info->saleBadge);
     const unsigned int endTime = g_cashEmotionMgr->GetPackEndTime(packId);
     if (endTime) {
-      pack->SetTitle(endFormat.c_str());
+      pack->SetExpiryFormat(endFormat.c_str());
       pack->ShowExpiry(endTime);
     } else {
-      pack->SetTitle(nullptr);
+      pack->SetExpiryFormat(nullptr);
     }
     pack->m_limited = g_cashEmotionMgr->GetPackPeriod(packId) > 0;
     pack->Move(9, y);
@@ -673,7 +673,7 @@ UICashEmotionListWnd::~UICashEmotionListWnd() {
 // FUNCTION: fn_46584
 void UICashEmotionListWnd::SetSearchDisabled(bool disabled) {
   if (this->m_searchEdit) {
-    if (g_windowMgr.GetHoverWindow() == this->m_searchEdit) {
+    if (g_windowMgr.GetFocusWindow() == this->m_searchEdit) {
       g_windowMgr.SetFocus(nullptr);
     }
 
@@ -718,12 +718,12 @@ UIBitmapButton* UICashEmotionListWnd::CreateButton(int x, int y, int width, int 
   button->SetBitmap(FormatOwnedString(format, "over").c_str(), BUTTON_STATE_HOVER, 0);
   button->SetBitmap(FormatOwnedString(format, "press").c_str(), BUTTON_STATE_PRESSED, 0);
   if (hasDisabled == true) {
-    std::string name = Resolve(FormatOwnedString(format, "disable").c_str());
+    std::string name = ResolveUiFileName(FormatOwnedString(format, "disable").c_str());
     if (ResourceMgr::Instance().Load(name)) {
       button->SetBitmap(name.c_str(), BUTTON_STATE_DISABLED, 0);
     }
   }
-  button->SetSize(width, height);
+  button->CreateWithSize(width, height);
   button->Move(x, y);
   button->SetId(id);
   this->AddChild(button);
@@ -764,7 +764,7 @@ void UICashEmotionListWnd::OnCreate(int width, int height) {
     this->AddChild(tab);
     this->m_tabs.insert(std::make_pair(id, tab));
 
-    if (CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(normal.c_str())))) {
+    if (CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(normal.c_str())))) {
       x += bitmap->image.height;
     }
   }
@@ -776,7 +776,7 @@ void UICashEmotionListWnd::OnCreate(int width, int height) {
 
   this->m_searchEdit = new (std::nothrow) UIEditCtrl2();
   if (this->m_searchEdit) {
-    this->m_searchEdit->SetSize(160, 16);
+    this->m_searchEdit->CreateWithSize(160, 16);
     this->m_searchEdit->Move(61, 23);
     this->m_searchEdit->maximum = 20;
     this->AddChild(this->m_searchEdit);
@@ -809,7 +809,7 @@ void UICashEmotionListWnd::OnCreate(int width, int height) {
   this->SelectTab(CASH_EMOTION_TAB_BASIC);
 
   this->m_period = new UIStaticText();
-  this->m_period->SetSize(200, 14);
+  this->m_period->CreateWithSize(200, 14);
   this->m_period->Move(39, 359);
   this->m_period->SetColor(214, 24, 16);
   this->m_period->Show(WINDOW_HIDDEN);
@@ -1368,7 +1368,7 @@ void UICashEmotionMiniWnd::OnCreate(int width, int height) {
     UICashEmotionPiece* piece = new (std::nothrow) UICashEmotionPiece();
     slot = piece;
     if (piece) {
-      piece->SetSize(42, 42);
+      piece->CreateWithSize(42, 42);
       piece->Move(x, 1);
       this->AddChild(piece);
       x += 49;
@@ -1380,7 +1380,7 @@ void UICashEmotionMiniWnd::OnCreate(int width, int height) {
     this->m_previous->SetBitmap("유저인터페이스\\cashemotion\\btn_arrow_l_normal.bmp", BUTTON_STATE_NORMAL, 0);
     this->m_previous->SetBitmap("유저인터페이스\\cashemotion\\btn_arrow_l_over.bmp", BUTTON_STATE_HOVER, 0);
     this->m_previous->SetBitmap("유저인터페이스\\cashemotion\\btn_arrow_l_press.bmp", BUTTON_STATE_PRESSED, 0);
-    this->m_previous->SetSize(this->m_previous->BitmapWidth(), this->m_previous->BitmapHeight());
+    this->m_previous->CreateWithSize(this->m_previous->BitmapWidth(), this->m_previous->BitmapHeight());
     this->m_previous->Move(0, 0);
     this->m_previous->SetId(CASH_EMOTION_MINI_PREVIOUS);
     this->AddChild(this->m_previous);
@@ -1392,7 +1392,7 @@ void UICashEmotionMiniWnd::OnCreate(int width, int height) {
     this->m_next->SetBitmap("유저인터페이스\\cashemotion\\bth_arrow_r_over.bmp", BUTTON_STATE_HOVER, 0);
     this->m_next->SetBitmap("유저인터페이스\\cashemotion\\bth_arrow_r_press.bmp", BUTTON_STATE_PRESSED, 0);
     int buttonWidth = this->m_next->BitmapWidth();
-    this->m_next->SetSize(buttonWidth, this->m_next->BitmapHeight());
+    this->m_next->CreateWithSize(buttonWidth, this->m_next->BitmapHeight());
     this->m_next->Move(this->geometry.width - buttonWidth, 0);
     this->m_next->SetId(CASH_EMOTION_MINI_NEXT);
     this->AddChild(this->m_next);
@@ -1404,7 +1404,7 @@ void UICashEmotionMiniWnd::OnCreate(int width, int height) {
 void UICashEmotionMiniWnd::Paint() {
   this->ClearSurface(0xFFFF00FF);
 
-  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashemotion\\bg_preview.bmp")));
+  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashemotion\\bg_preview.bmp")));
   if (background) {
     this->DrawBitmap(0, 0, background, false);
   }
@@ -1423,7 +1423,7 @@ void UICashEmotionMiniWnd::Paint() {
     return;
   }
 
-  auto* highlight = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashemotion\\bg_preview_select.bmp")));
+  auto* highlight = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashemotion\\bg_preview_select.bmp")));
   if (highlight) {
     this->DrawBitmap(piece->geometry.x - 3, 0, highlight, false);
   }
@@ -1641,7 +1641,7 @@ int UICashEmotionPack::SetPack(int packId, bool showTooltip, bool hoverable) {
           continue;
         }
 
-        piece->SetSize(40, 40);
+        piece->CreateWithSize(40, 40);
         piece->Set(it->second.id, it->second.subId, showTooltip, hoverable, false);
         piece->Move(x, y);
         this->AddChild(piece);
@@ -1666,14 +1666,14 @@ int UICashEmotionPack::SetPack(int packId, bool showTooltip, bool hoverable) {
 void UICashEmotionPack::OnCreate(int, int) {
   this->packTitleText = new (std::nothrow) UIStaticText();
   if (this->packTitleText) {
-    this->packTitleText->SetSize(145, 14);
+    this->packTitleText->CreateWithSize(145, 14);
     this->packTitleText->Move(33, 14);
     this->packTitleText->shadow = 1;
     this->AddChild(this->packTitleText);
   }
 
   this->m_titleText = new UIStaticText();
-  this->m_titleText->SetSize(145, 14);
+  this->m_titleText->CreateWithSize(145, 14);
   this->m_titleText->Move(10, 42);
   this->m_titleText->SetColor(214, 24, 16);
   this->m_titleText->SetFont(0, 11, 0, 0);
@@ -1701,7 +1701,7 @@ void UICashEmotionPack::Paint() {
 
   if (this->m_limited) {
     auto* bitmap =
-      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashemotion\\icon_limitemotion.bmp")));
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashemotion\\icon_limitemotion.bmp")));
     if (bitmap) {
       this->DrawBitmap(0, 0, bitmap, true);
     }
@@ -1767,9 +1767,9 @@ int UICashEmotionPack::SendMsg(
 // FUNCTION: fn_09453
 void UICashEmotionPack::SetSaleBadge(char type) {
   if (type == CASH_EMOTION_SALE_BADGE_ACCOUNT) {
-    this->m_saleBadge = Resolve("유저인터페이스\\cashemotion\\sale_account.bmp");
+    this->m_saleBadge = ResolveUiFileName("유저인터페이스\\cashemotion\\sale_account.bmp");
   } else if (type == CASH_EMOTION_SALE_BADGE_CHARACTER) {
-    this->m_saleBadge = Resolve("유저인터페이스\\cashemotion\\sale_char.bmp");
+    this->m_saleBadge = ResolveUiFileName("유저인터페이스\\cashemotion\\sale_char.bmp");
   } else {
     this->m_saleBadge = "";
   }
@@ -1782,7 +1782,7 @@ void UICashEmotionPack::SetSaleBadge(char type) {
 UICashEmotionPack_Purchase::UICashEmotionPack_Purchase() : UICashEmotionPack() {
   this->m_selectAction = new (std::nothrow) CCashEmotionAction_Play;
   this->m_purchaseAction = new (std::nothrow) CCashEmotionAction_Register;
-  this->m_background = Resolve("유저인터페이스\\cashemotion\\bg_list_bought.bmp");
+  this->m_background = ResolveUiFileName("유저인터페이스\\cashemotion\\bg_list_bought.bmp");
 }
 
 // OFFSET: 0x007CABB0
@@ -1892,7 +1892,7 @@ int UICashEmotionPack_Search::SetResults(const char* title, const std::vector<st
       continue;
     }
 
-    piece->SetSize(40, 40);
+    piece->CreateWithSize(40, 40);
     piece->Set(result.first, result.second, false, true, false);
     piece->Move(x, y);
     this->AddChild(piece);
@@ -1921,7 +1921,7 @@ int UICashEmotionPack_Search::SetResults(const char* title, const std::vector<st
 void UICashEmotionPack_Search::Paint() {
   this->ClearSurface(0xFFFF00FF);
 
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashemotion\\bg_list_search.bmp")));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashemotion\\bg_list_search.bmp")));
   if (bitmap) {
     this->DrawBitmap(0, 0, bitmap, false);
   }
@@ -2073,7 +2073,7 @@ void UICashEmotionPiece::Set(int packId, int emotionId, bool showTooltip, bool h
   if (this->m_button) {
     const char* sprite = g_cashEmotionMgr->GetSprFileName(data->actId);
     this->m_button->SetSprite(sprite);
-    const char* action = g_cashEmotionMgr->GetPackName(data->sprId);
+    const char* action = g_cashEmotionMgr->GetActFileName(data->sprId);
     this->m_button->SetActName(action);
     this->m_button->frameIndex = data->frameIndex >= 0 ? data->frameIndex : 0;
     this->m_button->animationIndex = data->actionIndex >= 0 ? data->actionIndex : 0;
@@ -2083,7 +2083,7 @@ void UICashEmotionPiece::Set(int packId, int emotionId, bool showTooltip, bool h
       this->m_button->m_tooltip.clear();
     }
     this->m_button->Enable(1);
-    this->m_button->SetSelected(locked);
+    this->m_button->SetLocked(locked);
     this->m_button->Invalidate();
   }
 
@@ -2095,7 +2095,7 @@ void UICashEmotionPiece::Set(int packId, int emotionId, bool showTooltip, bool h
 void UICashEmotionPiece::OnCreate(int width, int height) {
   this->m_button = new (std::nothrow) UICashEmotionSprBtn(this);
   if (this->m_button) {
-    this->m_button->SetSize(width, height);
+    this->m_button->CreateWithSize(width, height);
     this->m_button->Move(0, 0);
     this->m_button->SetId(ID_BUTTON1);
     this->AddChild(this->m_button);
@@ -2181,9 +2181,9 @@ int UICashEmotionPiece::SendMsg(
 
 // OFFSET: 0x007CBF00
 // FUNCTION: fn_52372
-void UICashEmotionPiece::SetSelected(bool selected) {
+void UICashEmotionPiece::SetGrey(bool selected) {
   if (this->m_button) {
-    this->m_button->SetSelected(selected);
+    this->m_button->SetLocked(selected);
   }
 }
 
@@ -2218,7 +2218,7 @@ void UICashEmotionScrollBar::Paint() {
     name = "유저인터페이스\\cashemotion\\scroll_btn_up_diasble.bmp";
   }
 
-  auto* up = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  auto* up = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   if (up) {
     this->DrawBitmap(0, -1, up, false);
   }
@@ -2232,7 +2232,7 @@ void UICashEmotionScrollBar::Paint() {
                                                       : "유저인터페이스\\cashemotion\\scroll_btn_down_normal.bmp";
   }
 
-  auto* down = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  auto* down = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   if (down) {
     this->DrawBitmap(0, height - this->arrowLength + 1, down, false);
   }
@@ -2245,14 +2245,14 @@ void UICashEmotionScrollBar::Paint() {
   const int length = this->ThumbLength();
   int topHeight = 0;
   const int top = offset - 2;
-  auto* topBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashemotion\\scrollbar_top.bmp")));
+  auto* topBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashemotion\\scrollbar_top.bmp")));
   if (topBar) {
     topHeight = topBar->image.height;
     this->DrawBitmap(0, top, topBar, true);
   }
 
-  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashemotion\\scrollbar_mid.bmp")));
-  auto* bottom = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashemotion\\scrollbar_bottom.bmp")));
+  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashemotion\\scrollbar_mid.bmp")));
+  auto* bottom = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashemotion\\scrollbar_bottom.bmp")));
   const int bottomHeight = bottom ? bottom->image.height : 0;
 
   int end = top + (length + 4);
@@ -2320,7 +2320,7 @@ void UICashEmotionScrollWnd::UpdateScrollRange() {
 void UICashEmotionSprBtn::Paint() {
   this->ClearSurface(0xFFFF00FF);
   if (this->m_selected) {
-    this->PaintSelected();
+    this->PaintGrey();
     return;
   }
 
@@ -2329,7 +2329,7 @@ void UICashEmotionSprBtn::Paint() {
 
 // OFFSET: 0x007CC9C0
 // FUNCTION: fn_45574
-void UICashEmotionSprBtn::PaintSelected() {
+void UICashEmotionSprBtn::PaintGrey() {
   CDC* surface = this->geometry.surface;
   if (!surface) {
     return;

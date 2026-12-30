@@ -38,7 +38,7 @@ std::string CSession::GetRobeSprName(int job, int unused, int sex, int robe, uns
 
 // OFFSET: 0x00E13B20
 // FUNCTION: fn_23827
-std::string CSession::GetRobeName(unsigned int robe) {
+std::string CSession::GetShieldName(unsigned int robe) {
   if (robe >= this->m_robeNames.size()) {
     return this->m_robeNames[0];
   }
@@ -48,7 +48,7 @@ std::string CSession::GetRobeName(unsigned int robe) {
 
 // OFFSET: 0x00E13BF0
 // FUNCTION: fn_23828
-int CSession::GetItemDescription40(int id) {
+int CSession::GetItemViewId(int id) {
   return FindItemDescription(id).viewId;
 }
 
@@ -1242,7 +1242,7 @@ void CSession::GetSkillActionInfo(int skillId, int& effectId, int& motion, int v
 
 // OFFSET: 0x00E15270
 // FUNCTION: fn_23831
-void CSession::GetSkillActionInfo2(int skillId, int& effectId, int& motion) {
+void CSession::GetSkillUseInfo(int skillId, int& effectId, int& motion) {
   effectId = EF_BASH;
   motion = 7;
   const int beginEffect = this->GetBeginEffectId(skillId);

@@ -96,7 +96,7 @@ void UINewSkillListWnd::ApplySkillPoints() {
     for (auto it = this->m_plannedSkillLevels.begin(); it != this->m_plannedSkillLevels.end(); ++it) {
       const int id = it->id;
       const int value = it->value;
-      CSkillInfo* skill = g_session.m_skillBundle.FindGrouped(id);
+      CSkillInfo* skill = g_session.m_skillBundle.FindTreeSkill(id);
       if (skill != nullptr && skill->available != 0) {
         for (int level = skill->learnedLevel + 1; level <= value; ++level) {
           g_modeMgr.currentMode->SendMsg(MM_UPGRADE_SKILLLEVEL, id, 0, 0, 0);
@@ -270,15 +270,15 @@ void UINewSkillListWnd::DrawSkillList() {
       int shade = 0;
       char text[80];
       g_session.ItemBitmapPath(it->name, text);
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
       if (!bitmap) {
         std::sprintf(text, "유저인터페이스\\item\\am_berserkpitcher.bmp");
-        bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+        bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
       }
       if (bitmap) {
         if (level == 0) {
           shade = 120;
-          this->DrawAuxiliary(1, x + 44, y + 34, bitmap, true, false);
+          this->DrawTintedBitmap(1, x + 44, y + 34, bitmap, true, false);
         } else {
           this->DrawBitmap(x + 44, y + 34, bitmap, true);
         }
@@ -378,8 +378,8 @@ int UINewSkillListWnd::LastTab() const {
 // OFFSET: 0x009B0320
 // FUNCTION: fn_45750
 int UINewSkillListWnd::AddedSkillLevel(int id) {
-  const int planned = this->SkillValueOf(id);
-  CSkillInfo* current = g_session.m_skillBundle.FindGrouped(id);
+  const int planned = this->GetPlannedSkillLevel(id);
+  CSkillInfo* current = g_session.m_skillBundle.FindTreeSkill(id);
   if (current != nullptr) {
     const int added = planned - current->learnedLevel;
     return added > 0 ? added : 0;
@@ -389,7 +389,7 @@ int UINewSkillListWnd::AddedSkillLevel(int id) {
 
 // OFFSET: 0x009B0370
 // FUNCTION: fn_13805
-std::string UINewSkillListWnd::ValueText(int id) {
+std::string UINewSkillListWnd::RequiredLevelText(int id) {
   for (const NewSkillListValue& entry : this->m_values) {
     if (entry.id == id) {
       if (entry.value > 0) {
@@ -488,7 +488,7 @@ std::list<CSkillInfo>& UINewSkillListWnd::SkillList(int tab, bool live) {
   }
 
   if (live) {
-    return g_session.m_skillBundle.Group(tab);
+    return g_session.m_skillBundle.TreePage(tab);
   }
 
   return this->m_lists[tab];
@@ -504,7 +504,7 @@ void UINewSkillListWnd::InitTabs() {
   const char* func = OBFUSCATE_KEY("JobSkillTab_GetTabName", 0x03772763F96D9DA5ULL).Text();
   g_session.m_hotkeyScript->Call(func, "d>ssss", 0, &defaultTabs[0], &defaultTabs[1], &defaultTabs[2], &defaultTabs[3]);
 
-  int jobKey = g_session.BaseJob(g_session.GetDisplayJob());
+  int jobKey = g_session.GetUnmountedJob(g_session.GetDisplayJob());
   switch (jobKey) {
   case JT_NOVICE:
   case JT_NOVICE_H:
@@ -719,7 +719,7 @@ void UINewSkillListWnd::InitTabs() {
   g_session.m_hotkeyScript->Call(func, "d>ssss", jobKey, &jobTabs[0], &jobTabs[1], &jobTabs[2], &jobTabs[3]);
 
   for (int i = tabs->labels.size(); i < 4; ++i) {
-    if (g_session.m_skillBundle.GroupSize(i) > 0) {
+    if (g_session.m_skillBundle.TreePageSize(i) > 0) {
       const char* name = jobTabs[i];
       if (!name) {
         name = defaultTabs[i];
@@ -741,7 +741,7 @@ void UINewSkillListWnd::ResetLists() {
   this->m_locked = 0;
   this->m_skillPoints = g_session.m_skillPoint;
   for (unsigned i = 0; i < 4; ++i) {
-    this->m_lists[i] = g_session.m_skillBundle.Group(i);
+    this->m_lists[i] = g_session.m_skillBundle.TreePage(i);
   }
   this->m_plannedSkillLevels.clear();
   g_session.m_skillBundle.MarkLevelChanges();
@@ -749,7 +749,7 @@ void UINewSkillListWnd::ResetLists() {
 
 // OFFSET: 0x009B1020
 // FUNCTION: fn_45774
-bool UINewSkillListWnd::HasSkillValue(int id) {
+bool UINewSkillListWnd::IsHighlightedSkill(int id) {
   for (const NewSkillListValue& entry : this->m_values) {
     if (entry.id == id) {
       return true;
@@ -834,7 +834,7 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
       this->m_btnLevelUp[i]->SetBitmap(normal.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_btnLevelUp[i]->SetBitmap(hover.c_str(), BUTTON_STATE_HOVER, 0);
       this->m_btnLevelUp[i]->SetBitmap(pressed.c_str(), BUTTON_STATE_PRESSED, 0);
-      this->m_btnLevelUp[i]->SetSize(this->m_btnLevelUp[i]->BitmapWidth(), this->m_btnLevelUp[i]->BitmapHeight());
+      this->m_btnLevelUp[i]->CreateWithSize(this->m_btnLevelUp[i]->BitmapWidth(), this->m_btnLevelUp[i]->BitmapHeight());
       this->m_btnLevelUp[i]->Move(78, 21 + i * 32);
       this->m_btnLevelUp[i]->SetId(i + 239);
       this->AddChild(this->m_btnLevelUp[i]);
@@ -847,7 +847,7 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
       this->m_btnSkills[i]->SetBitmap(left.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_btnSkills[i]->SetBitmap(left.c_str(), BUTTON_STATE_HOVER, 0);
       this->m_btnSkills[i]->SetBitmap(left.c_str(), BUTTON_STATE_PRESSED, 0);
-      this->m_btnSkills[i]->SetSize(this->m_btnSkills[i]->BitmapWidth(), this->m_btnSkills[i]->BitmapHeight());
+      this->m_btnSkills[i]->CreateWithSize(this->m_btnSkills[i]->BitmapWidth(), this->m_btnSkills[i]->BitmapHeight());
       this->m_btnSkills[i]->Move(106, 34 + i * 32);
       this->m_btnSkills[i]->SetId(i);
       this->AddChild(this->m_btnSkills[i]);
@@ -860,7 +860,7 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
       this->m_btnSkillUps[i]->SetBitmap(right.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_btnSkillUps[i]->SetBitmap(right.c_str(), BUTTON_STATE_HOVER, 0);
       this->m_btnSkillUps[i]->SetBitmap(right.c_str(), BUTTON_STATE_PRESSED, 0);
-      this->m_btnSkillUps[i]->SetSize(this->m_btnSkillUps[i]->BitmapWidth(), this->m_btnSkillUps[i]->BitmapHeight());
+      this->m_btnSkillUps[i]->CreateWithSize(this->m_btnSkillUps[i]->BitmapWidth(), this->m_btnSkillUps[i]->BitmapHeight());
       this->m_btnSkillUps[i]->Move(198, 34 + i * 32);
       this->m_btnSkillUps[i]->SetId(i + 42);
       this->AddChild(this->m_btnSkillUps[i]);
@@ -883,7 +883,7 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
       this->m_planButtons[i]->SetBitmap((baseDir + buttonNames[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_planButtons[i]->SetBitmap((baseDir + buttonNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       this->m_planButtons[i]->SetBitmap((baseDir + buttonNames[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      this->m_planButtons[i]->SetSize(this->m_planButtons[i]->BitmapWidth(), this->m_planButtons[i]->BitmapHeight());
+      this->m_planButtons[i]->CreateWithSize(this->m_planButtons[i]->BitmapWidth(), this->m_planButtons[i]->BitmapHeight());
       this->m_planButtons[i]->Move(buttonPos[i].x, buttonPos[i].y);
       this->m_planButtons[i]->SetId(buttonIds[i]);
       UIBitmapButton* const created = this->m_planButtons[i];
@@ -894,7 +894,7 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
   }
 
   this->m_resizer = new UIResizer();
-  this->m_resizer->SetSize(16, 16);
+  this->m_resizer->CreateWithSize(16, 16);
   this->m_resizer->SetDirection(RESIZE_BOTTOM);
   this->m_resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -903,7 +903,7 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
 
   this->InitTabs();
   if (!g_session.m_skillBundle.extraIds.empty()) {
-    this->m_tabs->SetFlag(static_cast<int>(this->m_tabs->labels.size()) - 1, true);
+    this->m_tabs->SetNewMark(static_cast<int>(this->m_tabs->labels.size()) - 1, true);
   }
   this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
 }
@@ -918,23 +918,23 @@ void UINewSkillListWnd::Paint() {
   this->DrawRoundedOutline(left + 2, 2, this->geometry.width - left - 4, this->geometry.height - 4, 0xC3C3C3);
 
   CBitmapRes* bitmap =
-    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\skill_upbar_left.bmp")));
+    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\skill_upbar_left.bmp")));
   this->DrawBitmap(left, 0, bitmap, false);
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\skill_upbar_right.bmp")));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\skill_upbar_right.bmp")));
   this->DrawBitmap(this->geometry.width - bitmap->image.width, 0, bitmap, false);
 
   int count = (this->geometry.width - left - 24) / 5 + ((this->geometry.width - left - 24) % 5 != 0);
   for (int i = 0; i < count; ++i) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\skill_upbar_mid.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\skill_upbar_mid.bmp")));
     this->DrawBitmap(left + 12 + i * 5, 0, bitmap, false);
   }
 
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\skill_botbar_left.bmp")));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\skill_botbar_left.bmp")));
   this->DrawBitmap(left, this->geometry.height - bitmap->image.height, bitmap, false);
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\skill_botbar_right.bmp")));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\skill_botbar_right.bmp")));
   this->DrawBitmap(this->geometry.width - bitmap->image.width, this->geometry.height - bitmap->image.height, bitmap, false);
 
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\skill_botbar_mid.bmp")));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\skill_botbar_mid.bmp")));
   count = (this->geometry.width - left - 24) / bitmap->image.width + ((this->geometry.width - left - 24) % bitmap->image.width != 0);
   for (int i = 0; i < count; ++i) {
     this->DrawBitmap(left + 12 + i * 5, this->geometry.height - bitmap->image.height, bitmap, false);
@@ -1018,7 +1018,7 @@ void UINewSkillListWnd::OnLBtnUp(int x, int y) {
   if (gate == 0 && this->IsSkillArea(x, y)) {
     CSkillInfo skill = this->SkillAt(this->m_selectedSkill, false);
     if (skill.canPlanLevel != 0 && skill.available != 0) {
-      if (this->IncreaseSkillLevel(skill.id)) {
+      if (this->PlanSkillLevelUp(skill.id)) {
         this->m_needsRedraw = 1;
         this->m_locked = 1;
         this->LayoutButtons();
@@ -1374,7 +1374,7 @@ int UINewSkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     case ID_LVLUP10:
       if (this->m_skillPoints != 0) {
         CSkillInfo skill = this->SkillAt(this->m_columns * this->m_firstRow + a - ID_LVLUP1, false);
-        if (skill.available != 0 && skill.upgradable != 0 && this->IncreaseSkillLevel(skill.id)) {
+        if (skill.available != 0 && skill.upgradable != 0 && this->PlanSkillLevelUp(skill.id)) {
           this->m_needsRedraw = 1;
           this->m_locked = 1;
           this->LayoutButtons();
@@ -1405,7 +1405,7 @@ int UINewSkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         if (level > skill.level) {
           level = skill.level;
         }
-        g_session.m_skillBundle.SetSkillValue(id, level);
+        g_session.m_skillBundle.SetUseLevel(id, level);
         this->m_needsRedraw = 1;
         this->Invalidate();
       }
@@ -1424,7 +1424,7 @@ int UINewSkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       this->m_tab = a;
       this->m_needsRedraw = 1;
       if (this->IsExtraTab(a) == true) {
-        this->m_tabs->SetFlag(a, false);
+        this->m_tabs->SetNewMark(a, false);
         g_session.m_skillBundle.extraIds.clear();
       }
     }
@@ -1478,7 +1478,7 @@ int UINewSkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     if (!this->IsExtraTab(this->m_tab)) {
       UITabControl* tabs = this->m_tabs;
       const int lastTab = tabs->TabCount() - 1;
-      tabs->SetFlag(lastTab, !g_session.m_skillBundle.extraIds.empty());
+      tabs->SetNewMark(lastTab, !g_session.m_skillBundle.extraIds.empty());
       this->m_tabs->Invalidate();
     }
     break;
@@ -1503,7 +1503,7 @@ void UINewSkillListWnd::SetSkillLevel(int skillId, int level) {
 
 // OFFSET: 0x009B3EB0
 // FUNCTION: fn_13827
-bool UINewSkillListWnd::IncreaseSkillLevel(int skillId) {
+bool UINewSkillListWnd::PlanSkillLevelUp(int skillId) {
   if (this->m_skillPoints <= 0 || this->m_showDetail) {
     return false;
   }
@@ -1516,12 +1516,12 @@ bool UINewSkillListWnd::IncreaseSkillLevel(int skillId) {
       }
 
       const int id = it->id;
-      CSkillInfo* info = g_session.m_skillBundle.FindGrouped(id);
+      CSkillInfo* info = g_session.m_skillBundle.FindTreeSkill(id);
       if (info == nullptr || info->available == 0) {
         continue;
       }
 
-      const int target = id == skillId ? (std::max)(static_cast<int>(info->learnedLevel), this->SkillValueOf(id)) + 1 : it->value;
+      const int target = id == skillId ? (std::max)(static_cast<int>(info->learnedLevel), this->GetPlannedSkillLevel(id)) + 1 : it->value;
       if (id == skillId && info->learnedLevel >= info->maxLevel) {
         return false;
       }
@@ -1596,7 +1596,7 @@ int UINewSkillListWnd::PlannedSkillLevel(int id) {
 
 // OFFSET: 0x009B4130
 // FUNCTION: fn_45775
-int UINewSkillListWnd::SkillValueOf(int id) {
+int UINewSkillListWnd::GetPlannedSkillLevel(int id) {
   for (const NewSkillListValue& entry : this->m_plannedSkillLevels) {
     if (id == entry.id) {
       return entry.value;
@@ -1607,7 +1607,7 @@ int UINewSkillListWnd::SkillValueOf(int id) {
 
 // OFFSET: 0x009B4160
 // FUNCTION: fn_45776
-void UINewSkillListWnd::SetSkillValue(int id, int value) {
+void UINewSkillListWnd::SetPlannedSkillLevel(int id, int value) {
   for (NewSkillListValue& entry : this->m_plannedSkillLevels) {
     if (id == entry.id) {
       entry.value = value;
@@ -1620,7 +1620,7 @@ void UINewSkillListWnd::SetSkillValue(int id, int value) {
 // OFFSET: 0x009AF960
 // FUNCTION: fn_13803
 void UINewSkillListWnd::DrawSkillTree() {
-  CBitmapRes* emptySlot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\no_skill.bmp")));
+  CBitmapRes* emptySlot = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\no_skill.bmp")));
   for (int slot = 0; slot < 42; ++slot) {
     this->DrawBitmap(slot % this->m_columns * 68 + 76, slot / this->m_columns * 56 + 44, emptySlot, true);
   }
@@ -1644,7 +1644,7 @@ void UINewSkillListWnd::DrawSkillTree() {
     const int x = position % this->m_columns * 68 + 72;
     const int y = position / this->m_columns * 56;
 
-    if (!this->IsExtraTab(this->m_tab) && this->HasSkillValue(static_cast<int>(it->id))) {
+    if (!this->IsExtraTab(this->m_tab) && this->IsHighlightedSkill(static_cast<int>(it->id))) {
       this->FillRegion(x + 3, y + 43, 26, 26, 0xCCC0FF);
       this->DrawRoundedOutline(x + 2, y + 42, 28, 28, 0xC1B6FF);
     } else if (this->m_skillPoints != 0 && it->available != 0 && it->upgradable != 0) {
@@ -1657,23 +1657,23 @@ void UINewSkillListWnd::DrawSkillTree() {
     int shade = 102;
     char text[80];
     g_session.ItemBitmapPath(it->name, text);
-    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
     if (!bitmap) {
       std::sprintf(text, "유저인터페이스\\item\\am_berserkpitcher.bmp");
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
     }
     if (bitmap) {
-      if (!this->IsExtraTab(this->m_tab) && this->HasSkillValue(static_cast<int>(it->id))) {
-        this->DrawAuxiliary(2, x + 4, y + 44, bitmap, true, true);
-        const std::string value = this->ValueText(static_cast<int>(it->id));
+      if (!this->IsExtraTab(this->m_tab) && this->IsHighlightedSkill(static_cast<int>(it->id))) {
+        this->DrawTintedBitmap(2, x + 4, y + 44, bitmap, true, true);
+        const std::string value = this->RequiredLevelText(static_cast<int>(it->id));
         if (value.size() != 0) {
           this->DrawOutlinedText(x + 30, y + 58, value.c_str(), 0, 0xFFFFFF, 0, 0, 11, 1, 0);
         }
       } else if (this->m_skillPoints != 0 && it->available != 0 && it->upgradable != 0) {
-        this->DrawAuxiliary(4, x + 4, y + 44, bitmap, true, true);
+        this->DrawTintedBitmap(4, x + 4, y + 44, bitmap, true, true);
       } else if (level == 0) {
         shade = 120;
-        this->DrawAuxiliary(1, x + 4, y + 44, bitmap, true, true);
+        this->DrawTintedBitmap(1, x + 4, y + 44, bitmap, true, true);
       } else {
         this->DrawBitmap(x + 4, y + 44, bitmap, true);
       }
@@ -1715,8 +1715,8 @@ void UINewSkillListWnd::DrawSkillTree() {
         textX += this->TextWidth(" / ", 0, 0, 11, 1, 0);
 
         const std::uint32_t& id = it->id;
-        int target = this->SkillValueOf(static_cast<int>(id));
-        target = std::max(target, g_session.m_skillBundle.GroupedLevel(id));
+        int target = this->GetPlannedSkillLevel(static_cast<int>(id));
+        target = std::max(target, g_session.m_skillBundle.TreeSkillLevel(id));
         const CSkillInfo* extra = g_session.m_skillBundle.FindExtra(id);
         if (extra && target < extra->level) {
           target = extra->level;
@@ -1739,7 +1739,7 @@ void UINewSkillListWnd::DrawSkillTree() {
     );
 
     if (g_session.m_skillBundle.HasHigherLevel(it->id) == true) {
-      CBitmapRes* mark = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\item_skill.bmp")));
+      CBitmapRes* mark = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\item_skill.bmp")));
       this->DrawBitmap(x + 8, y + 58, mark, true);
     }
   }

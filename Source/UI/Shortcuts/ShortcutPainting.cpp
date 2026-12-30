@@ -12,14 +12,14 @@
 namespace {
   // INLINED
   CBitmapRes* Load(const char* path) {
-    return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
   }
 
   // INLINED
   void DrawGradeIcon(UIWindow& window, int x, int y, const ITEM_INFO& item) {
     window.DrawBitmap(
       x, y,
-      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))),
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))),
       true
     );
   }
@@ -139,7 +139,7 @@ void UIShortCutWnd::Paint() {
 
   const std::uint32_t now = CooldownNow();
 
-  for (auto entry = g_session.m_requestTimers.begin(); entry != g_session.m_requestTimers.end();) {
+  for (auto entry = g_session.m_skillCooldowns.begin(); entry != g_session.m_skillCooldowns.end();) {
     if (entry->end > now) {
       for (auto icon = g_session.m_mainCooldownIcons.begin(); icon != g_session.m_mainCooldownIcons.end(); ++icon) {
         if (entry->id == icon->id || (entry->id == 577 && !g_session.IsHomunculusSkill(icon->id))) {
@@ -149,7 +149,7 @@ void UIShortCutWnd::Paint() {
           }
         }
 
-        if ((g_session.IsHomunculusSkill(icon->id) || g_session.IsMercenarySkill(icon->id)) && entry->id == 9999) {
+        if ((g_session.IsHomunculusSkill(icon->id) || g_session.IsMercenaryOrElementalSkill(icon->id)) && entry->id == 9999) {
           const auto previous = std::find_if(entry->main.begin(), entry->main.end(), [&](const CooldownState& state) { return state.slot == icon->slot; });
           if (previous == entry->main.end()) {
             entry->main.push_back(CooldownState(icon->slot, icon->x, icon->y, entry->duration, entry->end - entry->duration, 0, 0));
@@ -163,7 +163,7 @@ void UIShortCutWnd::Paint() {
 
       ++entry;
     } else {
-      entry = g_session.m_requestTimers.erase(entry);
+      entry = g_session.m_skillCooldowns.erase(entry);
     }
   }
 }

@@ -90,7 +90,7 @@ void UILapineUpgradeBoxWnd::OnCreate(int, int) {
   this->closeButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_over.bmp", BUTTON_STATE_HOVER, 0);
   this->closeButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->closeButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_dis.bmp", BUTTON_STATE_DISABLED, 0);
-  this->closeButton->SetSize(this->closeButton->BitmapWidth(), this->closeButton->BitmapHeight());
+  this->closeButton->CreateWithSize(this->closeButton->BitmapWidth(), this->closeButton->BitmapHeight());
   this->closeButton->Move(280, 226);
   this->closeButton->SetId(ID_CLOSE);
   this->AddChild(this->closeButton);
@@ -100,7 +100,7 @@ void UILapineUpgradeBoxWnd::OnCreate(int, int) {
   this->upgradeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_over.bmp", BUTTON_STATE_HOVER, 0);
   this->upgradeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->upgradeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_dis.bmp", BUTTON_STATE_DISABLED, 0);
-  this->upgradeButton->SetSize(this->upgradeButton->BitmapWidth(), this->upgradeButton->BitmapHeight());
+  this->upgradeButton->CreateWithSize(this->upgradeButton->BitmapWidth(), this->upgradeButton->BitmapHeight());
   this->upgradeButton->Move(340, 226);
   this->upgradeButton->SetId(ID_LAPINE_START_UPGRADE);
   this->AddChild(this->upgradeButton);
@@ -110,7 +110,7 @@ void UILapineUpgradeBoxWnd::OnCreate(int, int) {
   this->selectButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_over.bmp", BUTTON_STATE_HOVER, 0);
   this->selectButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->selectButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_dis.bmp", BUTTON_STATE_DISABLED, 0);
-  this->selectButton->SetSize(this->selectButton->BitmapWidth(), this->selectButton->BitmapHeight());
+  this->selectButton->CreateWithSize(this->selectButton->BitmapWidth(), this->selectButton->BitmapHeight());
   this->selectButton->Move(213, 110);
   this->selectButton->SetId(ID_LAPINE_ADD_INGREDIENT);
   this->AddChild(this->selectButton);
@@ -140,7 +140,7 @@ void UILapineUpgradeBox_IngredientListWnd::OnCreate(int width, int height) {
 void UILapineUpgradeBox_IngredientInfoWnd::Paint() {
   this->ClearSurface(0xFFF7F7);
   if (this->selected == 1) {
-    this->DrawBitmap(32, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\list_selected_item.bmp"))), false);
+    this->DrawBitmap(32, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\lapine\\list_selected_item.bmp"))), false);
   }
 
   this->DrawItemIcon(4, 3, this->item, 0);
@@ -151,7 +151,7 @@ void UILapineUpgradeBox_IngredientInfoWnd::Paint() {
 // OFFSET: 0x00603B60
 // FUNCTION: fn_04200
 void UILapineUpgradeBoxWnd::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\bg_lapineUpgrade.bmp"))), true);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\lapine\\bg_lapineUpgrade.bmp"))), true);
 
   if (this->title.size() > 0) {
     this->DrawTitleBar(false, this->title.c_str(), 0);
@@ -165,7 +165,7 @@ void UILapineUpgradeBoxWnd::Paint() {
   }
 
   if (this->noticeTick + this->noticeDuration > timeGetTime()) {
-    this->DrawBitmap(6, 229, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\icon_notify.bmp"))), true);
+    this->DrawBitmap(6, 229, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\lapine\\icon_notify.bmp"))), true);
     this->DrawTextAt(25, 230, this->notice.c_str(), 0, 0, 12, 0xFF0000, 0, 0);
   }
 }
@@ -282,7 +282,7 @@ void UILapineUpgradeBoxWnd::SetWaiting(unsigned char value) {
 
 // OFFSET: 0x006049B0
 // FUNCTION: fn_04217
-void UILapineUpgradeBoxWnd::SetIngredient(int id) {
+void UILapineUpgradeBoxWnd::SetBoxItem(int id) {
   this->ingredientId = id;
 
   {
@@ -555,7 +555,7 @@ bool UILapineUpgradeBox_IngredientListWnd::AddIngredient(std::uint32_t identity)
     return true;
   }
   auto* entry = new UILapineUpgradeBox_IngredientInfoWnd();
-  entry->SetSize(136, 30);
+  entry->CreateWithSize(136, 30);
   entry->SetItem(identity);
   entry->quantity = 1;
   this->AddScrollChild(entry);
@@ -608,7 +608,7 @@ bool UILapineUpgradeBoxWnd::RemoveItemPiece(int itemIndex) {
 
 // OFFSET: 0x00605750
 // FUNCTION: fn_04222
-bool UILapineUpgradeBox_IngredientListWnd::CanUseIngredient(std::uint32_t identity) {
+bool UILapineUpgradeBox_IngredientListWnd::TakeIngredient(std::uint32_t identity) {
   auto entryIt = std::find_if(this->items.begin(), this->items.end(), [identity](UILapineUpgradeBox_IngredientInfoWnd* entry) {
     return identity == entry->item.itemIndex;
   });
@@ -637,7 +637,7 @@ bool UILapineUpgradeBox_IngredientListWnd::CanUseIngredient(std::uint32_t identi
     this->parent->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_LAPINE_WARNING_REFINING_LEVEL_HIGHER_THAN_NEEDED)), 0, 0, 0);
   }
 
-  if (item.IsEquipment() == true && !item.IsApprenticeItem() && !item.HasSpecialCard()) {
+  if (item.IsEquipment() == true && !item.IsPetItem() && !item.HasCreatorName()) {
     if (std::find_if(std::begin(item.cards), std::end(item.cards), [](std::uint32_t card) { return card != 0; }) != std::end(item.cards)) {
       this->parent->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_LAPINE_WARNING_HAS_CARD_OR_ENCHANTED)), 0, 0, 0);
     }
@@ -657,7 +657,7 @@ bool UILapineUpgradeBox_IngredientListWnd::CanUseIngredient(std::uint32_t identi
 int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_REFRESHITEM:
-    this->SetIngredient(a);
+    this->SetBoxItem(a);
     return 0;
   case UM_COMMAND:
     switch (a) {
@@ -686,7 +686,7 @@ int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     }
     break;
   case UM_ADDITEM:
-    if (this->item.itemIndex <= 0 && this->ingredientList->CanUseIngredient(static_cast<std::uint32_t>(a)) == 1) {
+    if (this->item.itemIndex <= 0 && this->ingredientList->TakeIngredient(static_cast<std::uint32_t>(a)) == 1) {
       this->SelectItem(static_cast<std::uint32_t>(a));
       return 0;
     }

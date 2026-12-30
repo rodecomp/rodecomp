@@ -72,7 +72,7 @@ LRESULT CLanguage::Message(HWND, UINT message, WPARAM value, LPARAM flags, std::
     break;
   }
   case WM_IME_STARTCOMPOSITION:
-    this->ResetState();
+    this->StartComposition();
     this->DeleteSelection();
     break;
   case WM_IME_ENDCOMPOSITION:
@@ -82,7 +82,7 @@ LRESULT CLanguage::Message(HWND, UINT message, WPARAM value, LPARAM flags, std::
   case WM_IME_COMPOSITION: {
     if (flags & GCS_COMPSTR) {
       this->RefreshComposition();
-      this->ResetCandidate();
+      this->KeepLastKeyStroke();
     }
 
     if (flags & GCS_CURSORPOS) {

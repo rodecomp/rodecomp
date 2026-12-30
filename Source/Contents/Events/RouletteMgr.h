@@ -93,7 +93,7 @@ public:
   void UpdateFinalCycle();
   void SetAdditionItem(int itemId);
   void StartSpin(int x, int y, int originX, int originY);
-  void SetQuad(int x, int y, int originX, int originY);
+  void PlaceHighlight(int x, int y, int originX, int originY);
   void SetResult(unsigned short index, unsigned char shown, unsigned char bonus);
 };
 

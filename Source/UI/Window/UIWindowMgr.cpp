@@ -255,8 +255,8 @@ void UIWindowMgr::ForgetWindowReferences(UIWindow* removed) {
     this->inputWindow = nullptr;
   }
 
-  if (this->hoverWindow && (this->hoverWindow == removed || this->hoverWindow->IsDescendantOf(removed))) {
-    this->hoverWindow = nullptr;
+  if (this->focusWindow && (this->focusWindow == removed || this->focusWindow->IsDescendantOf(removed))) {
+    this->focusWindow = nullptr;
   }
 
   if (this->previousMouseWnd && (this->previousMouseWnd == removed || this->previousMouseWnd->IsDescendantOf(removed))) {
@@ -289,7 +289,7 @@ void UIWindowMgr::DeferDeletion(UIWindow* window) {
 void UIWindowMgr::DrawWindows() {
   BalloonRectangle rectangle;
 
-  this->DrawOverlays();
+  this->DrawBottomWindows();
 
   for (auto entry = this->rendered.begin(); entry != this->rendered.end(); ++entry) {
     UIWindow* window = *entry;
@@ -348,7 +348,7 @@ void UIWindowMgr::DrawWindows() {
 
       g_renderDiagnostic.line = 3873;
       g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
-      window->VisitChildren();
+      window->DrawOnTop();
       g_renderDiagnostic.line = 3877;
       g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
     }
@@ -360,8 +360,8 @@ void UIWindowMgr::DrawWindows() {
 
 // OFFSET: 0x00AA7670
 // FUNCTION: fn_48729
-void UIWindowMgr::DrawOverlays() {
-  for (auto overlay = this->overlays.begin(); overlay != this->overlays.end(); ++overlay) {
+void UIWindowMgr::DrawBottomWindows() {
+  for (auto overlay = this->bottomWindows.begin(); overlay != this->bottomWindows.end(); ++overlay) {
     overlay->second->Update(0);
     CDC* surface = overlay->second->geometry.surface;
     surface->Draw(
@@ -373,7 +373,7 @@ void UIWindowMgr::DrawOverlays() {
 
 // OFFSET: 0x00A94FD0
 // FUNCTION: fn_17179
-void UIWindowMgr::InitializeWindowPolicy() {
+void UIWindowMgr::InitializeReplayPolicy() {
   for (int i = 0; i < 10041; ++i) {
     this->policy[i] = {};
     this->policy[i].actions[3] = 1;
@@ -626,7 +626,7 @@ void UIWindowMgr::ResetWindows() {
   this->windows.clear();
   this->previousMouseWnd = nullptr;
   this->inputWindow = nullptr;
-  this->hoverWindow = nullptr;
+  this->focusWindow = nullptr;
   this->chatWnd = nullptr;
   this->loadingWnd = 0;
   this->basicInfoWnd = 0;
@@ -791,7 +791,7 @@ void UIWindowMgr::ResetWindows() {
   this->macroReporterWnd = nullptr;
   this->macroUserInfoWnd = nullptr;
   this->macroDetectorEditWnd = nullptr;
-  this->transientWnd = nullptr;
+  this->draggedPartyMemberWnd = nullptr;
   this->cashShopWnd = nullptr;
   this->privateAirplaneWnd = nullptr;
   this->loginWnd = nullptr;
@@ -884,15 +884,15 @@ UIWindowMgr::UIWindowMgr()
   this->replayControlWnd = nullptr;
   this->replayRecordControlWnd = nullptr;
   this->replayMessageBoxWnd = nullptr;
-  this->InitializeWindowPolicy();
+  this->InitializeReplayPolicy();
   this->navigationWnd = nullptr;
   this->activeBrowser = nullptr;
-  this->specialBrowser = nullptr;
+  this->sharedBrowser = nullptr;
   this->currentHitUid = 0;
   this->previousHitUid = 0;
   this->roundBoxTooltipVisible = 0;
   this->macroDetectorWnd = nullptr;
-  this->transientWnd = nullptr;
+  this->draggedPartyMemberWnd = nullptr;
   this->itemStoreWindowCount = 0;
   this->miniPartyWidth = 151;
   this->miniPartyHeight = 37;
@@ -901,12 +901,12 @@ UIWindowMgr::UIWindowMgr()
 
 // OFFSET: 0x00AA9E90
 // FUNCTION: fn_17262
-void UIWindowMgr::RetireTransientWindow() {
-  UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->transientWnd);
+void UIWindowMgr::RemoveDraggedPartyMember() {
+  UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->draggedPartyMemberWnd);
   if (transient && transient->member.valid) {
     transient->geometry.state = 1;
-    this->Schedule(this->transientWnd);
-    this->transientWnd = nullptr;
+    this->RetireWindow(this->draggedPartyMemberWnd);
+    this->draggedPartyMemberWnd = nullptr;
   }
 }
 
@@ -930,7 +930,7 @@ void UIWindowMgr::RefreshGameSettings() {
 // FUNCTION: fn_17279
 void UIWindowMgr::RefreshGameSettingHotkeys() {
   if (auto* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI))) {
-    settings->RefreshHotkeyLabels();
+    settings->RefreshHotkeyTooltips();
   }
 }
 
@@ -948,15 +948,15 @@ void UIWindowMgr::DestroyBrowsers() {
     entry->second = nullptr;
   }
   this->browsers.clear();
-  if (this->specialBrowser) {
-    delete this->specialBrowser;
-    this->specialBrowser = nullptr;
+  if (this->sharedBrowser) {
+    delete this->sharedBrowser;
+    this->sharedBrowser = nullptr;
   }
 }
 
 // OFFSET: 0x00AA66D0
 // FUNCTION: fn_17233
-void UIWindowMgr::Shutdown() {
+void UIWindowMgr::DestroyAllWindows() {
   if (!this->modalWindows.empty() && this->modalWindows.back()) {
     this->modalCloseResponse = ID_CANCEL;
   }
@@ -988,9 +988,9 @@ void UIWindowMgr::Shutdown() {
 
   this->DestroyBrowsers();
 
-  for (auto entry = this->overlays.begin(); entry != this->overlays.end();) {
+  for (auto entry = this->bottomWindows.begin(); entry != this->bottomWindows.end();) {
     delete entry->second;
-    entry = this->overlays.erase(entry);
+    entry = this->bottomWindows.erase(entry);
   }
   this->rendered.erase(this->rendered.begin(), this->rendered.end());
   this->retired.erase(this->retired.begin(), this->retired.end());
@@ -1120,7 +1120,7 @@ void UIWindowMgr::ClearMapWindows() {
     }
     this->snapExcluded.clear();
   } else {
-    this->Shutdown();
+    this->DestroyAllWindows();
   }
 }
 
@@ -1137,7 +1137,7 @@ UIWindowMgr::~UIWindowMgr() {
     Singleton<CMiniPartyWndAreaMgr>::s_instance = nullptr;
   }
 
-  this->Shutdown();
+  this->DestroyAllWindows();
   if (this->backgroundSurface) {
     delete this->backgroundSurface;
     this->backgroundSurface = nullptr;
@@ -1200,15 +1200,15 @@ int UIWindowMgr::ShowWhisperFrom(const char* name, const char* text, int color, 
       label = LookupMessage(MSI_FRIEND);
     } else if (g_session.IsGuildMemberCharacter(accountId)) {
       label = "GuildMember";
-    } else if (g_session.IsFriendNameDifferent(name)) {
+    } else if (g_session.HasSimilarFriendName(name)) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ID_WARNING)), 0xFFFF, 0, 0, 0);
-    } else if (g_session.IsGuildMemberNameDifferent(name)) {
+    } else if (g_session.HasSimilarGuildMemberName(name)) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ID_WARNING_GUILD)), 0xFFFF, 0, 0, 0);
     }
 
     shown = this->SendNotice(
       UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(name), reinterpret_cast<std::intptr_t>(label),
-      reinterpret_cast<std::intptr_t>(g_session.ShortcutFilename(accountId).c_str()), 0, 0
+      reinterpret_cast<std::intptr_t>(g_session.GetCharacterCode(accountId).c_str()), 0, 0
     );
     if (shown) {
       if (ResourceMgr::Instance().Exists(g_newWhisperWave)) {
@@ -1227,7 +1227,7 @@ int UIWindowMgr::ShowWhisperFrom(const char* name, const char* text, int color, 
     g_windowMgr.AddWhisperName(name);
   }
 
-  if (const auto entry = this->namedWindows.find(name); entry != this->namedWindows.end()) {
+  if (const auto entry = this->whisperWindows.find(name); entry != this->whisperWindows.end()) {
     UIWindow* window = entry->second;
     window->SendMsg(nullptr, UM_ADDCHAT, reinterpret_cast<std::intptr_t>(text), color, 2, 0);
     [&](UIWindowMgr& mgr, UIWindow* window) {
@@ -1281,9 +1281,9 @@ int UIWindowMgr::ShowWhisperFrom(const char* name, const char* text, int color, 
 
 // OFFSET: 0x00A919E0
 // FUNCTION: fn_51978
-UIWindow* UIWindowMgr::FindNamedWindow(const char* name) {
-  const auto found = this->namedWindows.find(name);
-  return found != this->namedWindows.end() ? found->second : nullptr;
+UIWindow* UIWindowMgr::FindWhisperWindow(const char* name) {
+  const auto found = this->whisperWindows.find(name);
+  return found != this->whisperWindows.end() ? found->second : nullptr;
 }
 
 // OFFSET: 0x00A8B240
@@ -1322,15 +1322,15 @@ void UIWindowMgr::RefreshFrameSkins() {
 
 // OFFSET: 0x00A8B840
 // FUNCTION: fn_17124
-void UIWindowMgr::RegisterNamedWindow(std::string name, UIWindow* window) {
-  if (const auto entry = this->namedWindows.find(name); entry == this->namedWindows.end()) {
-    this->namedWindows[name] = window;
+void UIWindowMgr::RegisterWhisperWindow(std::string name, UIWindow* window) {
+  if (const auto entry = this->whisperWindows.find(name); entry == this->whisperWindows.end()) {
+    this->whisperWindows[name] = window;
   }
 }
 
 // OFFSET: 0x00AA9B00
 // FUNCTION: fn_17254
-void UIWindowMgr::NotifyMode() {
+void UIWindowMgr::SendNpcMarketClose() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
     mode->SendMsg(MM_NPC_MARKET_CLOSE, 0, 0, 0, 0);
   }
@@ -1338,15 +1338,15 @@ void UIWindowMgr::NotifyMode() {
 
 // OFFSET: 0x00A8AD60
 // FUNCTION: fn_17116
-void UIWindowMgr::ShowTransient(UIWindow* window) {
-  if (this->transientWnd) {
-    this->Schedule(this->transientWnd);
+void UIWindowMgr::ShowDraggedPartyMember(UIWindow* window) {
+  if (this->draggedPartyMemberWnd) {
+    this->RetireWindow(this->draggedPartyMemberWnd);
   }
 
-  this->transientWnd = window;
+  this->draggedPartyMemberWnd = window;
   window->geometry.targetAlpha = 128;
   window->geometry.alphaStart = timeGetTime();
-  window = this->transientWnd;
+  window = this->draggedPartyMemberWnd;
   this->rendered.push_back(window);
 }
 
@@ -1361,13 +1361,13 @@ void UIWindowMgr::RequestAddFriend(const char* name) {
 
 // OFFSET: 0x00A8AE20
 // FUNCTION: fn_17118
-void UIWindowMgr::AddOverlay(int id, UIFrameWnd* window) {
-  this->overlays.insert({id, window});
+void UIWindowMgr::AddBottomWindow(int id, UIFrameWnd* window) {
+  this->bottomWindows.insert({id, window});
 }
 
 // OFFSET: 0x00A8B9F0
 // FUNCTION: fn_17126
-void UIWindowMgr::AddRenderedFront(UIWindow* window) {
+void UIWindowMgr::AddRenderedAtBack(UIWindow* window) {
   this->rendered.push_front(window);
 }
 
@@ -1439,7 +1439,7 @@ bool UIWindowMgr::CancelWindow(WindowId id) {
 
 // OFFSET: 0x00A8C1C0
 // FUNCTION: fn_52202
-bool UIWindowMgr::HasActiveBrowser() {
+bool UIWindowMgr::HasBrowserCursor() {
   const auto end = this->browsers.end();
   for (auto it = this->browsers.begin(); it != end; ++it) {
     if (it->second && it->second->cursorState != 0) {
@@ -1451,13 +1451,13 @@ bool UIWindowMgr::HasActiveBrowser() {
 
 // OFFSET: 0x00A96DE0
 // FUNCTION: fn_52206
-bool UIWindowMgr::NotifyHoverParent() {
-  if (!this->chatWnd || !this->hoverWindow) {
+bool UIWindowMgr::EndFocusedChatTabRename() {
+  if (!this->chatWnd || !this->focusWindow) {
     return false;
   }
 
-  UIWindow* parent = this->hoverWindow->parent;
-  if (!parent || this->hoverWindow->geometry.x == -100) {
+  UIWindow* parent = this->focusWindow->parent;
+  if (!parent || this->focusWindow->geometry.x == -100) {
     return false;
   }
 
@@ -1470,7 +1470,7 @@ bool UIWindowMgr::NotifyHoverParent() {
     return false;
   };
   if (parent == this->chatWnd->m_tabControl || isRetained(parent)) {
-    parent->SendMsg(this->hoverWindow, UM_DEFPUSH, 1, 0, 0, 0);
+    parent->SendMsg(this->focusWindow, UM_DEFPUSH, 1, 0, 0, 0);
     return true;
   }
   return false;
@@ -1505,32 +1505,32 @@ void UIWindowMgr::RemoveSnapRectangle(UIWindow* window) {
 
 // OFFSET: 0x00A8CDE0
 // FUNCTION: fn_17141
-void UIWindowMgr::ReleaseRetainedWindow(int id) {
+void UIWindowMgr::CloseSubChatWindow(int id) {
   if (const auto entry = this->retainedWindows.find(id); entry != this->retainedWindows.end()) {
-    this->Schedule(entry->second);
+    this->RetireWindow(entry->second);
     this->retainedWindows.erase(entry);
   }
 }
 
 // OFFSET: 0x00A8CE50
 // FUNCTION: fn_17142
-void UIWindowMgr::UnregisterNamedWindow(std::string name) {
-  if (const auto entry = this->namedWindows.find(name); entry != this->namedWindows.end()) {
-    this->namedWindows.erase(entry);
+void UIWindowMgr::UnregisterWhisperWindow(std::string name) {
+  if (const auto entry = this->whisperWindows.find(name); entry != this->whisperWindows.end()) {
+    this->whisperWindows.erase(entry);
   }
 }
 
 // OFFSET: 0x00AAD8E0
 // FUNCTION: fn_17285
-void UIWindowMgr::SendMsgToNamedWindow(const char* name) {
-  if (const auto entry = this->namedWindows.find(name); entry != this->namedWindows.end()) {
-    this->namedWindows[name]->SendMsg(nullptr, UM_MENU_SELECTED, 0, 0, 0, 0);
+void UIWindowMgr::WriteWhisperChatToFile(const char* name) {
+  if (const auto entry = this->whisperWindows.find(name); entry != this->whisperWindows.end()) {
+    this->whisperWindows[name]->SendMsg(nullptr, UM_MENU_SELECTED, 0, 0, 0, 0);
   }
 }
 
 // OFFSET: 0x00AAA280
 // FUNCTION: fn_17267
-void UIWindowMgr::SetWindows189Visible(unsigned char show) {
+void UIWindowMgr::SetMerchantShopTitlesVisible(unsigned char show) {
   for (auto it = this->rendered.begin(); this->rendered.end() != it; ++it) {
     if ((*it)->geometry.id == WID_MERCHANTSHOPTITLE) {
       (*it)->Show(show);
@@ -1640,7 +1640,7 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
     if (this->LookupWindow(WID_HOTKEYWND) != nullptr) {
       this->imeInputActive = 0;
     } else if (!this->inputSuggestionsEnabled) {
-      UIWindow* hover = this->hoverWindow;
+      UIWindow* hover = this->focusWindow;
       UIWindow* parent = hover ? hover->parent : nullptr;
       if (!hover || !parent || parent == this->chatWnd || !parent->geometry.visible) {
         this->imeInputActive = 0;
@@ -1658,13 +1658,13 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
       const UIWindow* window = this->chatWnd;
       if (window) {
         const UINewChatWnd* const chat = static_cast<const UINewChatWnd*>(window);
-        if (this->hoverWindow == chat->m_chatEdit || this->hoverWindow == chat->m_whisperEdit) {
+        if (this->focusWindow == chat->m_chatEdit || this->focusWindow == chat->m_whisperEdit) {
           hoverOnButton = true;
         }
       }
     }
     if (!hoverOnButton) {
-      UIWindow* hover = this->hoverWindow;
+      UIWindow* hover = this->focusWindow;
       if (hover) {
         UIWindow* parent = hover->parent;
         if (parent && parent != this->chatWnd && parent->geometry.visible) {
@@ -1725,7 +1725,7 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
         return true;
       }
       if (this->ProcessShortcutKey(action)) {
-        if (this->IsHoverParentVisible() || this->IsHoverOnChatEdit()) {
+        if (this->IsFocusOutsideChat() || this->IsFocusOnChatEdit()) {
           this->imeInputActive = 0;
         }
         return true;
@@ -1733,7 +1733,7 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
     }
   }
 
-  return this->ProcessHotkeyAction(key, pressed);
+  return this->ProcessFixedKey(key, pressed);
 }
 
 // OFFSET: 0x00A8C2B0
@@ -1827,7 +1827,7 @@ void UIWindowMgr::CycleWindowVisibility(int) {
       UIWindow* window = *it;
       if (window->geometry.visible) {
         const int id = window->geometry.id;
-        if (this->IsOrderFixed(id)) {
+        if (this->IsExcludedFromWindowHistory(id)) {
           if (this->hiddenWindows.end() == std::find(this->hiddenWindows.begin(), this->hiddenWindows.end(), window)) {
             this->hiddenWindows.push_back(*it);
           }
@@ -1872,7 +1872,7 @@ void UIWindowMgr::CycleWindowVisibility(int) {
       }
     }
     if (closed) {
-      this->ShowWindows189(0);
+      this->ShowMerchantShopTitles(0);
       if (this->basicInfoWnd) {
         this->basicInfoWnd->SendMsg(nullptr, UM_COMMAND, BASICINFO_BUTTON_CLOSE_ALL, 0, 0, 0);
       }
@@ -1945,16 +1945,16 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
   const char* text = reinterpret_cast<const char*>(a);
   switch (selector) {
   case UIM_RESOLVE_PLAYER_TAGS:
-    for (auto it = this->namedWindows.begin(); it != this->namedWindows.end(); ++it) {
+    for (auto it = this->whisperWindows.begin(); it != this->whisperWindows.end(); ++it) {
       it->second->SendMsg(nullptr, UM_RESOLVE_PLAYER_TAGS, a, 0, 0, 0);
     }
     break;
   case UIM_MAKE_WHISPER_WINDOW: {
     std::string name(text);
-    const auto existing = this->namedWindows.find(name);
-    if (existing == this->namedWindows.end()) {
+    const auto existing = this->whisperWindows.find(name);
+    if (existing == this->whisperWindows.end()) {
       UIWhisperWnd* window = new UIWhisperWnd();
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       UIWindow* const added = window;
       this->rendered.push_back(added);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->m_whisperPlacement), 0, 0, 0);
@@ -1969,7 +1969,7 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
       if (c != 0) {
         SetWhisperCode(window, reinterpret_cast<const char*>(c));
       }
-      const int count = static_cast<int>(this->namedWindows.size());
+      const int count = static_cast<int>(this->whisperWindows.size());
       if (count != 0) {
         const int x = this->m_whisperPlacement.x + count * 17;
         const int y = this->m_whisperPlacement.y + count * 17;
@@ -1991,7 +1991,7 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
           }
         }
       }
-      this->RegisterNamedWindow(name, window);
+      this->RegisterWhisperWindow(name, window);
       this->AddWhisperName(name.c_str());
       return 1;
     }
@@ -2069,11 +2069,11 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
 
 // OFFSET: 0x00AB1120
 // FUNCTION: fn_17332
-bool UIWindowMgr::IsHoverOnChatEdit() {
+bool UIWindowMgr::IsFocusOnChatEdit() {
   const UIWindow* window = this->chatWnd;
   if (window) {
     const UINewChatWnd* const chat = static_cast<const UINewChatWnd*>(window);
-    if (this->hoverWindow == chat->m_chatEdit || this->hoverWindow == chat->m_whisperEdit) {
+    if (this->focusWindow == chat->m_chatEdit || this->focusWindow == chat->m_whisperEdit) {
       return true;
     }
   }
@@ -2225,7 +2225,7 @@ bool UIWindowMgr::ProcessEnterKey() {
 
   bool handled = true;
   if (!this->modalWindows.empty() && this->modalWindows.back() != nullptr) {
-    this->Top()->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
+    this->TopModalWindow()->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
   } else if (this->quitWnd != nullptr) {
     this->quitWnd->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
   } else if (this->npcEditDialogWnd != nullptr) {
@@ -2256,8 +2256,8 @@ bool UIWindowMgr::ProcessEnterKey() {
     this->makeTargetProcessWnd->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
   } else if (this->partySettingWnd != nullptr) {
     this->partySettingWnd->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
-  } else if (this->hoverWindow != nullptr) {
-    if (this->chatWnd != nullptr && this->hoverWindow->parent == this->chatWnd) {
+  } else if (this->focusWindow != nullptr) {
+    if (this->chatWnd != nullptr && this->focusWindow->parent == this->chatWnd) {
       if (this->chatWnd->SuggestionsVisible() &&
           this->chatWnd->m_suggestions != nullptr) {
         this->chatWnd->m_suggestions->SendMsg(nullptr, UM_CASH_EMOTION_KEY, 0xD, 0, 0, 0);
@@ -2266,13 +2266,13 @@ bool UIWindowMgr::ProcessEnterKey() {
       handled = false;
     }
     if (Replay::Instance().state == REPLAY_STATE_RECORDING && handled) {
-      this->hoverWindow->Root()->RecordEditTexts();
+      this->focusWindow->Root()->RecordEditTexts();
     }
     if (g_windowMgr.chatModeChanged == 0) {
       handled = true;
     }
     if (handled) {
-      this->hoverWindow->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
+      this->focusWindow->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
     }
   } else if (this->newSelectCharWnd != nullptr) {
     this->newSelectCharWnd->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
@@ -2315,7 +2315,7 @@ UIWindow* UIWindowMgr::OpenSubChatWindow(int id, int x, int y, int width, int he
   if (window == nullptr) {
     UISubChatHisWnd* created = new UISubChatHisWnd();
     created->m_index = id;
-    created->SetSize(width, height);
+    created->CreateWithSize(width, height);
     created->Move(posX, posY);
     UIWindow* added = created;
     this->rendered.push_back(added);
@@ -2326,13 +2326,15 @@ UIWindow* UIWindowMgr::OpenSubChatWindow(int id, int x, int y, int width, int he
   return window;
 }
 
+// OFFSET: 0x00A47A40
 // FUNCTION: fn_45514
-void CloseWindow10005A() {
+void CancelMacroReportWindow() {
   g_windowMgr.CloseWindow(WID_MACROREPORT);
 }
 
+// OFFSET: 0x00A47C20
 // FUNCTION: fn_45513
-void CloseWindow10005B() {
+void CloseMacroReportWindow() {
   g_windowMgr.CloseWindow(WID_MACROREPORT);
 }
 
@@ -2344,7 +2346,7 @@ void CloseEnchantWindow() {
 
 // OFFSET: 0x00AA76F0
 // FUNCTION: fn_17239
-void UIWindowMgr::DrawLoginOverlay() {
+void UIWindowMgr::DrawLoginBackground() {
   const short quarter = static_cast<short>(g_renderer->viewport.width / 4);
   const short third = static_cast<short>(g_renderer->viewport.height / 3);
   char name[256];
@@ -2493,7 +2495,7 @@ void UIWindowMgr::DrawLoginOverlay() {
 
 // OFFSET: 0x00AA2DB0
 // FUNCTION: fn_17220
-bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
+bool UIWindowMgr::ProcessFixedKey(int action, int pressed) {
   switch (action) {
   case VK_MENU:
     if (this->modifierKey == 0) {
@@ -2517,7 +2519,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
       const auto it = this->windowHistory.begin();
       return it != this->windowHistory.end() && *it == 1;
     };
-    if ((this->IsHoverOnChatEdit() || hoverHistoryCheck()) && this->inputSuggestionsEnabled != 0 &&
+    if ((this->IsFocusOnChatEdit() || hoverHistoryCheck()) && this->inputSuggestionsEnabled != 0 &&
         this->chatModeChanged != 0) {
       UINewChatWnd* suggestions = this->chatWnd;
       if (suggestions && suggestions->SuggestionsVisible()) {
@@ -2530,9 +2532,9 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
       break;
     }
 
-    if (this->chatWnd && this->hoverWindow) {
-      UIWindow* parent = this->hoverWindow->parent;
-      if (parent && this->hoverWindow->geometry.x != -100) {
+    if (this->chatWnd && this->focusWindow) {
+      UIWindow* parent = this->focusWindow->parent;
+      if (parent && this->focusWindow->geometry.x != -100) {
         const auto isRetained = [this](const UIWindow* window) {
           for (auto it = this->retainedWindows.begin(); it != this->retainedWindows.end(); ++it) {
             if (it->second == window) {
@@ -2542,7 +2544,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
           return false;
         };
         if (parent == this->chatWnd->m_tabControl || isRetained(parent)) {
-          parent->SendMsg(this->hoverWindow, UM_DEFPUSH, 1, 0, 0, 0);
+          parent->SendMsg(this->focusWindow, UM_DEFPUSH, 1, 0, 0, 0);
           break;
         }
       }
@@ -2606,7 +2608,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
           g_navigationManager.expandedMap = false;
           g_navigationManager.Reset(true);
           g_worldViewMgr.ClearMarks();
-          g_worldViewMgr.ClearLevels();
+          g_worldViewMgr.ClearSearchResults();
           g_worldViewMgr.ResetSelection();
           g_windowMgr.CloseWindow(WID_NAVIGATIONRUIDEWND);
         }
@@ -2669,14 +2671,14 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
       }
     }
 
-    if (this->hoverWindow) {
+    if (this->focusWindow) {
       if (GetAsyncKeyState(VK_SHIFT)) {
-        if (this->hoverWindow && this->hoverWindow->parent->PreviousFocusable(this->hoverWindow) == nullptr) {
+        if (this->focusWindow && this->focusWindow->parent->PreviousFocusable(this->focusWindow) == nullptr) {
           this->FocusLast();
         } else {
           this->FocusPrevious();
         }
-      } else if (this->hoverWindow && this->hoverWindow->parent->NextFocusable(this->hoverWindow) == nullptr) {
+      } else if (this->focusWindow && this->focusWindow->parent->NextFocusable(this->focusWindow) == nullptr) {
         this->FocusFirst();
       } else {
         this->FocusNext();
@@ -2684,7 +2686,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
       break;
     }
 
-    this->RestoreInput();
+    this->FocusFirstEdit();
     break;
 
   case VK_RETURN:
@@ -2695,28 +2697,28 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
 
   case VK_PRIOR:
     if (this->keyboardCommandRootWnd) {
-      this->keyboardCommandRootWnd->BroadcastMsg3();
+      this->keyboardCommandRootWnd->BroadcastPageUp();
       break;
     }
     break;
 
   case VK_NEXT:
     if (this->keyboardCommandRootWnd) {
-      this->keyboardCommandRootWnd->BroadcastMsg4();
+      this->keyboardCommandRootWnd->BroadcastPageDown();
       break;
     }
     break;
 
   case VK_UP:
-    this->ConfirmActiveDialog();
+    this->SendUpPush();
     break;
 
   case VK_DOWN:
-    this->SubmitActiveDialog();
+    this->SendDownPush();
     break;
 
   case VK_LEFT:
-    this->CancelActiveDialog();
+    this->SendLeftPush();
     break;
 
   case VK_RIGHT:
@@ -2820,7 +2822,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_CHATWND:
     this->CloseWindow(WID_COMBOBOXWND);
     if (this->chatWnd) {
-      this->Schedule(this->chatWnd);
+      this->RetireWindow(this->chatWnd);
       this->chatWnd = nullptr;
       closed = true;
       this->chatWndVisible = 0;
@@ -2828,15 +2830,15 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_BASICINFOWND:
     if (this->basicInfoWnd) {
-      this->Schedule(this->basicInfoWnd);
+      this->RetireWindow(this->basicInfoWnd);
       this->basicInfoWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ITEMWND:
     if (this->itemWnd) {
-      this->itemWnd->ReleaseSelection(0);
-      this->Schedule(this->itemWnd);
+      this->itemWnd->ClearNewItemMarks(0);
+      this->RetireWindow(this->itemWnd);
       this->itemWnd = nullptr;
       closed = true;
       this->itemWndInfo.visible = 0;
@@ -2845,36 +2847,36 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_RUNESYSTEMWND:
     if (UIWindow* found = this->LookupWindow(windowId)) {
       this->CloseWindow(WID_RUNESYSTEM_DECOMRESULTWND);
-      this->Schedule(found);
+      this->RetireWindow(found);
       closed = true;
     }
     break;
   case WID_QUESTDISPLAY:
     if (this->questDisplayWnd) {
-      this->Schedule(this->questDisplayWnd);
+      this->RetireWindow(this->questDisplayWnd);
       this->questDisplayWnd = nullptr;
       closed = true;
     }
     break;
   case WID_EQUIPWND:
     if (this->equipWnd) {
-      this->Schedule(this->equipWnd);
+      this->RetireWindow(this->equipWnd);
       this->equipWnd = nullptr;
       closed = true;
       this->equipWndInfo.visible = 0;
-      g_session.achievementIds.clear();
+      g_session.newTitleIds.clear();
     }
     break;
   case WID_NCASHWND:
     if (this->nCashWnd) {
-      this->Schedule(this->nCashWnd);
+      this->RetireWindow(this->nCashWnd);
       this->nCashWnd = nullptr;
       closed = true;
     }
     break;
   case WID_STATUSWND:
     if (this->statusWnd) {
-      this->Schedule(this->statusWnd);
+      this->RetireWindow(this->statusWnd);
       this->statusWnd = nullptr;
       closed = true;
       this->statusWndInfo.visible = 0;
@@ -2882,91 +2884,91 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_ITEMDROPCNTWND:
     if (this->itemDropCntWnd) {
-      this->Schedule(this->itemDropCntWnd);
+      this->RetireWindow(this->itemDropCntWnd);
       this->itemDropCntWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SAYDIALOGWND_OVERLAY:
     if (this->sayDialogOverlayWnd) {
-      this->Schedule(this->sayDialogOverlayWnd);
+      this->RetireWindow(this->sayDialogOverlayWnd);
       this->sayDialogOverlayWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SAYDIALOGWND:
     if (this->sayDialogWnd) {
-      this->Schedule(this->sayDialogWnd);
+      this->RetireWindow(this->sayDialogWnd);
       this->sayDialogWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CHATROOMWND:
     if (this->chatRoomWnd) {
-      this->Schedule(this->chatRoomWnd);
+      this->RetireWindow(this->chatRoomWnd);
       this->chatRoomWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CHOOSEWARPWND:
     if (this->chooseWarpWnd) {
-      this->Schedule(this->chooseWarpWnd);
+      this->RetireWindow(this->chooseWarpWnd);
       this->chooseWarpWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CHOOSEWND:
     if (this->choose3Wnd) {
-      this->Schedule(this->choose3Wnd);
+      this->RetireWindow(this->choose3Wnd);
       this->choose3Wnd = nullptr;
       closed = true;
     }
     break;
   case WID_ITEMCOMPOSITIONWND:
     if (this->itemCompositionWnd) {
-      this->Schedule(this->itemCompositionWnd);
+      this->RetireWindow(this->itemCompositionWnd);
       this->itemCompositionWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ITEMIDENTIFYWND:
     if (this->itemIdentifyWnd) {
-      this->Schedule(this->itemIdentifyWnd);
+      this->RetireWindow(this->itemIdentifyWnd);
       this->itemIdentifyWnd = nullptr;
       closed = true;
     }
     break;
   case WID_COMBOBOXWND:
     if (this->comboBoxWnd) {
-      this->Schedule(this->comboBoxWnd);
+      this->RetireWindow(this->comboBoxWnd);
       this->comboBoxWnd = nullptr;
       closed = true;
     }
     break;
   case WID_COMBOBOXIDWND:
     if (this->comboBoxIDWnd) {
-      this->Schedule(this->comboBoxIDWnd);
+      this->RetireWindow(this->comboBoxIDWnd);
       this->comboBoxIDWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MENUWND:
     if (this->menuWnd) {
-      this->Schedule(this->menuWnd);
+      this->RetireWindow(this->menuWnd);
       this->menuWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CHATROOMCHANGEWND:
     if (this->chatRoomChangeWnd) {
-      this->Schedule(this->chatRoomChangeWnd);
+      this->RetireWindow(this->chatRoomChangeWnd);
       this->chatRoomChangeWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CHATROOMMAKEWND:
     if (this->chatRoomMakeWnd) {
-      this->Schedule(this->chatRoomMakeWnd);
+      this->RetireWindow(this->chatRoomMakeWnd);
       this->chatRoomMakeWnd = nullptr;
       closed = true;
     }
@@ -2974,7 +2976,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_CHOOSESELLBUYWND:
     if (this->chooseSellBuyWnd) {
       g_modeMgr.currentMode->SendMsg(MM_NPC_TRADE_QUIT, 0, 0, 0, 0);
-      this->Schedule(this->chooseSellBuyWnd);
+      this->RetireWindow(this->chooseSellBuyWnd);
       this->chooseSellBuyWnd = nullptr;
       closed = true;
     }
@@ -2982,21 +2984,21 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_ITEMSELLWND:
     if (this->itemSellWnd) {
       g_modeMgr.currentMode->SendMsg(MM_NPC_TRADE_QUIT, 0, 0, 0, 0);
-      this->Schedule(this->itemSellWnd);
+      this->RetireWindow(this->itemSellWnd);
       this->itemSellWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ITEMSELLWND2:
     if (this->itemSellWnd2) {
-      this->Schedule(this->itemSellWnd2);
+      this->RetireWindow(this->itemSellWnd2);
       this->itemSellWnd2 = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTITEMPURCHASEWND:
     if (this->merchantItemPurchaseWnd) {
-      this->Schedule(this->merchantItemPurchaseWnd);
+      this->RetireWindow(this->merchantItemPurchaseWnd);
       this->merchantItemPurchaseWnd = nullptr;
       closed = true;
     }
@@ -3004,65 +3006,65 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_ITEMPURCHASEWND:
     if (this->itemPurchaseWnd) {
       g_modeMgr.currentMode->SendMsg(MM_NPC_TRADE_QUIT, 0, 0, 0, 0);
-      this->Schedule(this->itemPurchaseWnd);
+      this->RetireWindow(this->itemPurchaseWnd);
       this->itemPurchaseWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTITEMMYSHOPWND:
     if (this->merchantItemMyShopWnd) {
-      this->Schedule(this->merchantItemMyShopWnd);
+      this->RetireWindow(this->merchantItemMyShopWnd);
       this->merchantItemMyShopWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTITEMSHOPWND:
     if (this->merchantItemShopWnd) {
-      this->Schedule(this->merchantItemShopWnd);
+      this->RetireWindow(this->merchantItemShopWnd);
       this->merchantItemShopWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ITEMSHOPWND:
     if (this->itemShopWnd) {
-      this->Schedule(this->itemShopWnd);
+      this->RetireWindow(this->itemShopWnd);
       this->itemShopWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ITEMSHOPWND2:
     if (this->itemShopWnd2) {
-      this->Schedule(this->itemShopWnd2);
+      this->RetireWindow(this->itemShopWnd2);
       this->itemShopWnd2 = nullptr;
       closed = true;
     }
     break;
   case WID_PARAITEMSHOPWND:
     if (this->paraItemShopWnd) {
-      this->Schedule(this->paraItemShopWnd);
+      this->RetireWindow(this->paraItemShopWnd);
       this->paraItemShopWnd = nullptr;
       closed = true;
     }
     break;
   case WID_PARAITEMPURCHASEWND:
     if (this->paraItemPurchaseWnd) {
-      this->NotifyMode();
-      this->Schedule(this->paraItemPurchaseWnd);
+      this->SendNpcMarketClose();
+      this->RetireWindow(this->paraItemPurchaseWnd);
       this->paraItemPurchaseWnd = nullptr;
       closed = true;
     }
     break;
   case WID_PARARESULTWND:
     if (this->paraResultWnd) {
-      this->NotifyMode();
-      this->Schedule(this->paraResultWnd);
+      this->SendNpcMarketClose();
+      this->RetireWindow(this->paraResultWnd);
       this->paraResultWnd = nullptr;
       closed = true;
     }
     break;
   case WID_BARTERMARKETWND:
     if (this->barterMarketWnd) {
-      this->Schedule(this->barterMarketWnd);
+      this->RetireWindow(this->barterMarketWnd);
       this->barterMarketWnd = nullptr;
       closed = true;
     }
@@ -3072,14 +3074,14 @@ bool UIWindowMgr::CloseWindow(int id) {
       if (g_modeMgr.currentMode) {
         g_modeMgr.currentMode->SendMsg(MM_NPC_BARTER_MARKET_CLOSE, 0, 0, 0, 0);
       }
-      this->Schedule(this->barterItemPurchaseWnd);
+      this->RetireWindow(this->barterItemPurchaseWnd);
       this->barterItemPurchaseWnd = nullptr;
       closed = true;
     }
     break;
   case WID_EXPANDEDBARTERMARKETWND:
     if (this->expandedBarterMarketWnd) {
-      this->Schedule(this->expandedBarterMarketWnd);
+      this->RetireWindow(this->expandedBarterMarketWnd);
       closed = true;
       this->expandedBarterMarketWnd = nullptr;
       if (this->expandedBarterItemPurchaseWnd) {
@@ -3092,7 +3094,7 @@ bool UIWindowMgr::CloseWindow(int id) {
       if (g_modeMgr.currentMode) {
         g_modeMgr.currentMode->SendMsg(MM_NPC_EXPANDED_BARTER_MARKET_CLOSE, 0, 0, 0, 0);
       }
-      this->Schedule(this->expandedBarterItemPurchaseWnd);
+      this->RetireWindow(this->expandedBarterItemPurchaseWnd);
       closed = true;
       this->expandedBarterItemPurchaseWnd = nullptr;
       if (this->expandedBarterMarketWnd) {
@@ -3102,63 +3104,63 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_NOTIFYJOBLEVELUPWND:
     if (this->notifyJobLevelUpWnd) {
-      this->Schedule(this->notifyJobLevelUpWnd);
+      this->RetireWindow(this->notifyJobLevelUpWnd);
       this->notifyJobLevelUpWnd = nullptr;
       closed = true;
     }
     break;
   case WID_NOTIFYLEVELUPWND:
     if (this->notifyLevelUpWnd) {
-      this->Schedule(this->notifyLevelUpWnd);
+      this->RetireWindow(this->notifyLevelUpWnd);
       this->notifyLevelUpWnd = nullptr;
       closed = true;
     }
     break;
   case WID_NOTIFYQUESTWND:
     if (this->notifyQuestWnd) {
-      this->Schedule(this->notifyQuestWnd);
+      this->RetireWindow(this->notifyQuestWnd);
       this->notifyQuestWnd = nullptr;
       closed = true;
     }
     break;
   case WID_NCASH_CALLWND:
     if (this->nCashCallWnd) {
-      this->Schedule(this->nCashCallWnd);
+      this->RetireWindow(this->nCashCallWnd);
       this->nCashCallWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CARDITEMILLUSTWND:
     if (this->cardItemIllustWnd) {
-      this->Schedule(this->cardItemIllustWnd);
+      this->RetireWindow(this->cardItemIllustWnd);
       this->cardItemIllustWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MONSTERDISPLAYWND:
     if (this->monsterDisplayWnd) {
-      this->Schedule(this->monsterDisplayWnd);
+      this->RetireWindow(this->monsterDisplayWnd);
       this->monsterDisplayWnd = nullptr;
       closed = true;
     }
     break;
   case WID_RESTARTWND:
     if (this->restartWnd) {
-      this->Schedule(this->restartWnd);
+      this->RetireWindow(this->restartWnd);
       this->restartWnd = nullptr;
       closed = true;
     }
     break;
   case WID_QUITWND:
     if (this->quitWnd) {
-      this->Schedule(this->quitWnd);
+      this->RetireWindow(this->quitWnd);
       this->quitWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SKILLDESCRIBEWND:
     if (this->skillDescribeWnd) {
-      this->Schedule(this->skillDescribeWnd);
+      this->RetireWindow(this->skillDescribeWnd);
       this->skillDescribeWnd = nullptr;
       closed = true;
       this->skillDescriptionVisible = 0;
@@ -3166,21 +3168,21 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_ITEMPARAMCHANGEDISPLAYWND:
     if (this->itemParamChangeDisplayWnd) {
-      this->Schedule(this->itemParamChangeDisplayWnd);
+      this->RetireWindow(this->itemParamChangeDisplayWnd);
       this->itemParamChangeDisplayWnd = nullptr;
       closed = true;
     }
     break;
   case WID_COMBINEDCARDITEMCOLLECTIONWND:
     if (this->combinedCardItemCollectionWnd) {
-      this->Schedule(this->combinedCardItemCollectionWnd);
+      this->RetireWindow(this->combinedCardItemCollectionWnd);
       this->combinedCardItemCollectionWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ITEMCOLLECTIONWND:
     if (this->itemCollectionWnd) {
-      this->Schedule(this->itemCollectionWnd);
+      this->RetireWindow(this->itemCollectionWnd);
       closed = true;
       this->itemCollectionWnd = nullptr;
       if (this->itemCollectionComparisonWnd) {
@@ -3190,7 +3192,7 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_ITEMCOLLECTION_COMPARISONWND:
     if (this->itemCollectionComparisonWnd) {
-      this->Schedule(this->itemCollectionComparisonWnd);
+      this->RetireWindow(this->itemCollectionComparisonWnd);
       closed = true;
       this->itemCollectionComparisonWnd = nullptr;
       if (this->itemCollectionWnd) {
@@ -3200,14 +3202,14 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_COMBINEDCARDITEMCOLLECTION_COMPARISONWND:
     if (this->combinedCardItemCollectionComparisonWnd) {
-      this->Schedule(this->combinedCardItemCollectionComparisonWnd);
+      this->RetireWindow(this->combinedCardItemCollectionComparisonWnd);
       this->combinedCardItemCollectionComparisonWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MINIMAPZOOMWND:
     if (this->minimapZoomWnd) {
-      this->Schedule(this->minimapZoomWnd);
+      this->RetireWindow(this->minimapZoomWnd);
       this->minimapZoomWnd = nullptr;
       closed = true;
     }
@@ -3218,7 +3220,7 @@ bool UIWindowMgr::CloseWindow(int id) {
     }
     this->CloseWindow(WID_SKILLDESCRIBEWND);
     if (this->skillListWnd) {
-      this->Schedule(this->skillListWnd);
+      this->RetireWindow(this->skillListWnd);
       this->skillListWnd = nullptr;
       closed = true;
       this->skillListWndVisible = 0;
@@ -3226,7 +3228,7 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_ITEMSTOREWND:
     if (this->itemStoreWnd) {
-      this->Schedule(this->itemStoreWnd);
+      this->RetireWindow(this->itemStoreWnd);
       this->itemStoreWnd = nullptr;
       closed = true;
     }
@@ -3242,37 +3244,37 @@ bool UIWindowMgr::CloseWindow(int id) {
       }
       closed = groupClosed;
     }
-    g_windowMgr.DismissTransient();
+    g_windowMgr.DiscardDraggedPartyMember();
     break;
   case WID_MESSENGERGROUPWND:
     if (this->messengerGroupWnd) {
-      this->Schedule(this->messengerGroupWnd);
+      this->RetireWindow(this->messengerGroupWnd);
       this->messengerGroupWnd = nullptr;
       this->messengerGroupWndInfo.visible = 0;
       g_windowMgr.CloseWindow(WID_PARTYSETTINGWND_PARTYCOUNT);
       g_windowMgr.CloseWindow(WID_FRIENDOPTIONWND);
-      g_windowMgr.DismissTransient();
+      g_windowMgr.DiscardDraggedPartyMember();
       closed = true;
     }
     break;
   case WID_MERCHANTSHOPMAKEWND:
     this->CloseWindow(WID_MERCHANTMIRRORITEMWND);
     if (this->merchantShopMakeWnd) {
-      this->Schedule(this->merchantShopMakeWnd);
+      this->RetireWindow(this->merchantShopMakeWnd);
       this->merchantShopMakeWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTMIRRORITEMWND:
     if (this->merchantMirrorItemWnd) {
-      this->Schedule(this->merchantMirrorItemWnd);
+      this->RetireWindow(this->merchantMirrorItemWnd);
       this->merchantMirrorItemWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTITEMWND:
     if (this->merchantItemWnd) {
-      this->Schedule(this->merchantItemWnd);
+      this->RetireWindow(this->merchantItemWnd);
       this->merchantItemWnd = nullptr;
       closed = true;
       this->merchantItemWndVisible = 0;
@@ -3280,42 +3282,42 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_CANDIDATEWND:
     if (this->candidateWnd) {
-      this->Schedule(this->candidateWnd);
+      this->RetireWindow(this->candidateWnd);
       this->candidateWnd = nullptr;
       closed = true;
     }
     break;
   case WID_COMPOSITIONWND:
     if (this->compositionWnd) {
-      this->Schedule(this->compositionWnd);
+      this->RetireWindow(this->compositionWnd);
       this->compositionWnd = nullptr;
       closed = true;
     }
     break;
   case WID_NOTIFYITEMOBTAINWND:
     if (this->notifyItemObtainWnd) {
-      this->Schedule(this->notifyItemObtainWnd);
+      this->RetireWindow(this->notifyItemObtainWnd);
       this->notifyItemObtainWnd = nullptr;
       closed = true;
     }
     break;
   case WID_NPCEDITDIALOGWND:
     if (this->npcEditDialogWnd) {
-      this->Schedule(this->npcEditDialogWnd);
+      this->RetireWindow(this->npcEditDialogWnd);
       this->npcEditDialogWnd = nullptr;
       closed = true;
     }
     break;
   case WID_NPCTEXTEDITDIALOGWND:
     if (this->npcTextEditDialogWnd) {
-      this->Schedule(this->npcTextEditDialogWnd);
+      this->RetireWindow(this->npcTextEditDialogWnd);
       this->npcTextEditDialogWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SKILLNAMECHANGEWND:
     if (this->skillNameChangeWnd) {
-      this->Schedule(this->skillNameChangeWnd);
+      this->RetireWindow(this->skillNameChangeWnd);
       this->skillNameChangeWnd = nullptr;
       closed = true;
     }
@@ -3323,28 +3325,28 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_GUILDHELPERWND:
     if (this->guildHelperWnd) {
       this->guildHelperWnd->StoreInfo();
-      this->Schedule(this->guildHelperWnd);
+      this->RetireWindow(this->guildHelperWnd);
       this->guildHelperWnd = nullptr;
       closed = true;
     }
     break;
   case WID_GUILDTIPWND:
     if (this->guildTipWnd) {
-      this->Schedule(this->guildTipWnd);
+      this->RetireWindow(this->guildTipWnd);
       this->guildTipWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CREATEGUILDWND_MODE_0:
     if (this->createGuildWnd) {
-      this->Schedule(this->createGuildWnd);
+      this->RetireWindow(this->createGuildWnd);
       this->createGuildWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CREATEGUILDWND_MODE_1:
     if (this->createGuildAlternateWnd) {
-      this->Schedule(this->createGuildAlternateWnd);
+      this->RetireWindow(this->createGuildAlternateWnd);
       this->createGuildAlternateWnd = nullptr;
       closed = true;
     }
@@ -3382,7 +3384,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_GUILDMEMBERMANAGEWND:
     if (this->guildMemberManageWnd) {
       this->guildMemberManageWnd->StoreInfo();
-      this->Schedule(this->guildMemberManageWnd);
+      this->RetireWindow(this->guildMemberManageWnd);
       this->guildMemberManageWnd = nullptr;
       closed = true;
     }
@@ -3390,7 +3392,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_GUILDPOSITIONMANAGEWND:
     if (this->guildPositionManageWnd) {
       this->guildPositionManageWnd->StoreInfo();
-      this->Schedule(this->guildPositionManageWnd);
+      this->RetireWindow(this->guildPositionManageWnd);
       this->guildPositionManageWnd = nullptr;
       closed = true;
     }
@@ -3398,7 +3400,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_GUILDSKILLWND:
     if (this->guildSkillWnd) {
       this->guildSkillWnd->StoreInfo();
-      this->Schedule(this->guildSkillWnd);
+      this->RetireWindow(this->guildSkillWnd);
       this->guildSkillWnd = nullptr;
       closed = true;
     }
@@ -3406,7 +3408,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_GUILDBANISHEDMEMBERWND:
     if (this->guildBanishedMemberWnd) {
       this->guildBanishedMemberWnd->StoreInfo();
-      this->Schedule(this->guildBanishedMemberWnd);
+      this->RetireWindow(this->guildBanishedMemberWnd);
       this->guildBanishedMemberWnd = nullptr;
       closed = true;
     }
@@ -3414,7 +3416,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_GUILDNOTICEWND:
     if (this->guildNoticeWnd) {
       this->guildNoticeWnd->StoreInfo();
-      this->Schedule(this->guildNoticeWnd);
+      this->RetireWindow(this->guildNoticeWnd);
       this->guildNoticeWnd = nullptr;
       closed = true;
     }
@@ -3422,7 +3424,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_GUILDTOTALINFOWND:
     if (this->guildTotalInfoWnd) {
       this->guildTotalInfoWnd->StoreInfo();
-      this->Schedule(this->guildTotalInfoWnd);
+      this->RetireWindow(this->guildTotalInfoWnd);
       this->guildTotalInfoWnd = nullptr;
       closed = true;
     }
@@ -3430,14 +3432,14 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_GUILDINFOMANAGEWND:
     if (this->guildInfoManageWnd) {
       this->guildInfoManageWnd->StoreInfo();
-      this->Schedule(this->guildInfoManageWnd);
+      this->RetireWindow(this->guildInfoManageWnd);
       this->guildInfoManageWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ILLUSTWND:
     if (this->illustWnd) {
-      this->Schedule(this->illustWnd);
+      this->RetireWindow(this->illustWnd);
       this->illustWnd = nullptr;
       closed = true;
     }
@@ -3453,42 +3455,42 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_MULTIILLUSTWND_SLOT_8:
   case WID_MULTIILLUSTWND_SLOT_9:
     if (this->multiIllustWnds[id - 216]) {
-      this->Schedule(this->multiIllustWnds[id - 216]);
+      this->RetireWindow(this->multiIllustWnds[id - 216]);
       this->multiIllustWnds[id - 216] = nullptr;
       closed = true;
     }
     break;
   case WID_GUILDBANREASONDESCWND:
     if (this->guildBanReasonDescWnd) {
-      this->Schedule(this->guildBanReasonDescWnd);
+      this->RetireWindow(this->guildBanReasonDescWnd);
       this->guildBanReasonDescWnd = nullptr;
       closed = true;
     }
     break;
   case WID_GUILDLEAVEREASONDESCWND:
     if (this->guildLeaveReasonDescWnd) {
-      this->Schedule(this->guildLeaveReasonDescWnd);
+      this->RetireWindow(this->guildLeaveReasonDescWnd);
       this->guildLeaveReasonDescWnd = nullptr;
       closed = true;
     }
     break;
   case WID_FRIENDOPTIONWND:
     if (this->friendOptionWnd) {
-      this->Schedule(this->friendOptionWnd);
+      this->RetireWindow(this->friendOptionWnd);
       this->friendOptionWnd = nullptr;
       closed = true;
     }
     break;
   case WID_PARTYSETTINGWND_PARTYCOUNT:
     if (this->partySettingWnd) {
-      this->Schedule(this->partySettingWnd);
+      this->RetireWindow(this->partySettingWnd);
       this->partySettingWnd = nullptr;
       closed = true;
     }
     break;
   case WID_PARTYINVITATIONTOWND:
     if (this->partyInvitationToWnd) {
-      this->Schedule(this->partyInvitationToWnd);
+      this->RetireWindow(this->partyInvitationToWnd);
       this->partyInvitationToWnd = nullptr;
       closed = true;
     }
@@ -3499,148 +3501,148 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_TIPOFTHEDAYWND:
     if (this->tipOfTheDayWnd) {
-      this->Schedule(this->tipOfTheDayWnd);
+      this->RetireWindow(this->tipOfTheDayWnd);
       this->tipOfTheDayWnd = nullptr;
       closed = true;
     }
     break;
   case WID_JOINGUILDACCEPTWND:
     if (this->joinGuildAcceptWnd) {
-      this->Schedule(this->joinGuildAcceptWnd);
+      this->RetireWindow(this->joinGuildAcceptWnd);
       this->joinGuildAcceptWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ALLYGUILDACCEPTWND:
     if (this->allyGuildAcceptWnd) {
-      this->Schedule(this->allyGuildAcceptWnd);
+      this->RetireWindow(this->allyGuildAcceptWnd);
       this->allyGuildAcceptWnd = nullptr;
       closed = true;
     }
     break;
   case WID_JOINPARTYACCEPTWND:
     if (this->joinPartyAcceptWnd) {
-      this->Schedule(this->joinPartyAcceptWnd);
+      this->RetireWindow(this->joinPartyAcceptWnd);
       this->joinPartyAcceptWnd = nullptr;
       closed = true;
     }
     break;
   case WID_COUPLEACCEPTWND:
     if (this->coupleAcceptWnd) {
-      this->Schedule(this->coupleAcceptWnd);
+      this->RetireWindow(this->coupleAcceptWnd);
       this->coupleAcceptWnd = nullptr;
       closed = true;
     }
     break;
   case WID_STARPLACEACCEPTWND:
     if (this->starPlaceAcceptWnd) {
-      this->Schedule(this->starPlaceAcceptWnd);
+      this->RetireWindow(this->starPlaceAcceptWnd);
       this->starPlaceAcceptWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MIXACCEPTWND:
     if (this->mixAcceptWnd) {
-      this->Schedule(this->mixAcceptWnd);
+      this->RetireWindow(this->mixAcceptWnd);
       this->mixAcceptWnd = nullptr;
       closed = true;
     }
     break;
   case WID_YOURITEMWND:
     if (this->yourItemWnd) {
-      this->Schedule(this->yourItemWnd);
+      this->RetireWindow(this->yourItemWnd);
       this->yourItemWnd = nullptr;
       closed = true;
     }
     break;
   case WID_BABYACCEPTWND:
     if (this->babyAcceptWnd) {
-      this->Schedule(this->babyAcceptWnd);
+      this->RetireWindow(this->babyAcceptWnd);
       this->babyAcceptWnd = nullptr;
       closed = true;
     }
     break;
   case WID_BABYACCEPTWND2:
     if (this->babyAcceptWnd2) {
-      this->Schedule(this->babyAcceptWnd2);
+      this->RetireWindow(this->babyAcceptWnd2);
       this->babyAcceptWnd2 = nullptr;
       closed = true;
     }
     break;
   case WID_EXCHANGEACCEPTWND:
     if (this->exchangeAcceptWnd) {
-      this->Schedule(this->exchangeAcceptWnd);
+      this->RetireWindow(this->exchangeAcceptWnd);
       this->exchangeAcceptWnd = nullptr;
       closed = true;
     }
     break;
   case WID_PASSWORDWND:
     if (this->passwordWnd) {
-      this->Schedule(this->passwordWnd);
+      this->RetireWindow(this->passwordWnd);
       this->passwordWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MAKETARGETLISTWND:
     if (this->makeTargetListWnd) {
-      this->Schedule(this->makeTargetListWnd);
+      this->RetireWindow(this->makeTargetListWnd);
       this->makeTargetListWnd = nullptr;
     }
     break;
   case WID_ITEMREPAIRWND:
     if (this->itemRepairWnd) {
-      this->Schedule(this->itemRepairWnd);
+      this->RetireWindow(this->itemRepairWnd);
       this->itemRepairWnd = nullptr;
     }
     break;
   case WID_WEAPONREFINEWND:
     if (this->weaponRefineWnd) {
-      this->Schedule(this->weaponRefineWnd);
+      this->RetireWindow(this->weaponRefineWnd);
       this->weaponRefineWnd = nullptr;
     }
     break;
   case WID_MAKETARGETPROCESSWND:
     if (this->makeTargetProcessWnd) {
-      this->Schedule(this->makeTargetProcessWnd);
+      this->RetireWindow(this->makeTargetProcessWnd);
       this->makeTargetProcessWnd = nullptr;
     }
     break;
   case WID_MAKETARGETRESULTWND:
     if (this->makeTargetResultWnd) {
-      this->Schedule(this->makeTargetResultWnd);
+      this->RetireWindow(this->makeTargetResultWnd);
       this->makeTargetResultWnd = nullptr;
     }
     break;
   case WID_KEYSTROKEWND:
     if (this->keyStrokeWnd) {
-      this->Schedule(this->keyStrokeWnd);
+      this->RetireWindow(this->keyStrokeWnd);
       this->keyStrokeWnd = nullptr;
     }
     break;
   case WID_EMOTIONWND:
     if (this->emotionWnd) {
-      this->Schedule(this->emotionWnd);
+      this->RetireWindow(this->emotionWnd);
       this->emotionWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CASHEMOTIONLISTWND:
     if (this->cashEmotionListWnd) {
-      this->Schedule(this->cashEmotionListWnd);
+      this->RetireWindow(this->cashEmotionListWnd);
       this->cashEmotionListWnd = nullptr;
       closed = true;
     }
     break;
   case WID_PETINFOWND:
     if (this->petInfoWnd) {
-      this->Schedule(this->petInfoWnd);
+      this->RetireWindow(this->petInfoWnd);
       this->petInfoWnd = nullptr;
       closed = true;
     }
     break;
   case WID_PETEGGLISTWND:
     if (this->petEggListWnd) {
-      this->Schedule(this->petEggListWnd);
+      this->RetireWindow(this->petEggListWnd);
       this->petEggListWnd = nullptr;
       closed = true;
       g_modeMgr.currentMode->SendMsg(MM_PETEGG_SELECT_FROM_LIST, -1, 0, 0, 0);
@@ -3648,77 +3650,77 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_PETTAMINGDECEIVEWND:
     if (this->petTamingDeceiveWnd) {
-      this->Schedule(this->petTamingDeceiveWnd);
+      this->RetireWindow(this->petTamingDeceiveWnd);
       this->petTamingDeceiveWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MAKINGARROWLISTWND:
     if (this->makingArrowListWnd) {
-      this->Schedule(this->makingArrowListWnd);
+      this->RetireWindow(this->makingArrowListWnd);
       this->makingArrowListWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SELECTCARTWND:
     if (this->selectCartWnd) {
-      this->Schedule(this->selectCartWnd);
+      this->RetireWindow(this->selectCartWnd);
       this->selectCartWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SPELLLISTWND:
     if (this->spellListWnd) {
-      this->Schedule(this->spellListWnd);
+      this->RetireWindow(this->spellListWnd);
       this->spellListWnd = nullptr;
       closed = true;
     }
     break;
   case WID_PROHIBITLISTWND:
     if (this->prohibitListWnd) {
-      this->Schedule(this->prohibitListWnd);
+      this->RetireWindow(this->prohibitListWnd);
       this->prohibitListWnd = nullptr;
       closed = true;
     }
     break;
   case WID_BOOKWND:
     if (this->bookWnd) {
-      this->Schedule(this->bookWnd);
+      this->RetireWindow(this->bookWnd);
       this->bookWnd = nullptr;
       closed = true;
     }
     break;
   case WID_JOINFRIENDACCEPTWND:
     if (this->joinFriendAcceptWnd) {
-      this->Schedule(this->joinFriendAcceptWnd);
+      this->RetireWindow(this->joinFriendAcceptWnd);
       this->joinFriendAcceptWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SECONDPASSWORDINPUTWND:
     if (this->secondPasswordInputWnd) {
-      this->Schedule(this->secondPasswordInputWnd);
+      this->RetireWindow(this->secondPasswordInputWnd);
       this->secondPasswordInputWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SECONDPASSWORDEDITWND:
     if (this->secondPasswordEditWnd) {
-      this->Schedule(this->secondPasswordEditWnd);
+      this->RetireWindow(this->secondPasswordEditWnd);
       this->secondPasswordEditWnd = nullptr;
       closed = true;
     }
     break;
   case WID_HOMUNINFOWND:
     if (this->homunInfoWnd) {
-      this->Schedule(this->homunInfoWnd);
+      this->RetireWindow(this->homunInfoWnd);
       this->homunInfoWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SKILLLISTWND_SKILLTAB_0:
     if (this->homunculusSkillWnd) {
-      this->Schedule(this->homunculusSkillWnd);
+      this->RetireWindow(this->homunculusSkillWnd);
       this->homunculusSkillWnd = nullptr;
       closed = true;
       this->homunculusSkillWndVisible = 0;
@@ -3726,39 +3728,39 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_MERINFOWND:
     if (this->mercenaryInfoWnd) {
-      this->Schedule(this->mercenaryInfoWnd);
+      this->RetireWindow(this->mercenaryInfoWnd);
       this->mercenaryInfoWnd = nullptr;
       closed = true;
     }
     break;
   case WID_REPLAYCONTROLWND:
-    this->Schedule(this->replayControlWnd);
+    this->RetireWindow(this->replayControlWnd);
     this->replayControlWnd = nullptr;
     closed = true;
     break;
   case WID_REPLAYRECCONTROLWND:
     if (this->replayRecordControlWnd) {
-      this->Schedule(this->replayRecordControlWnd);
+      this->RetireWindow(this->replayRecordControlWnd);
       this->replayRecordControlWnd = nullptr;
       closed = true;
     }
     break;
   case WID_NAVIGATIONV4WND:
     if (this->navigationWnd) {
-      this->Schedule(this->navigationWnd);
+      this->RetireWindow(this->navigationWnd);
       this->navigationWnd = nullptr;
       closed = true;
     }
     break;
   case WID_NAVIGATIONHELPWND:
     if (UIWindow* found = this->LookupWindow(WID_NAVIGATIONHELPWND)) {
-      this->Schedule(found);
+      this->RetireWindow(found);
       closed = true;
     }
     break;
   case WID_SKILLLISTWND_SKILLTAB_1:
     if (this->mercenarySkillWnd) {
-      this->Schedule(this->mercenarySkillWnd);
+      this->RetireWindow(this->mercenarySkillWnd);
       this->mercenarySkillWnd = nullptr;
       closed = true;
       this->mercenarySkillWndVisible = 0;
@@ -3766,21 +3768,21 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_AUTOMESSAGEWND:
     if (this->autoMessageWnd) {
-      this->Schedule(this->autoMessageWnd);
+      this->RetireWindow(this->autoMessageWnd);
       this->autoMessageWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CHANGENAMEWND:
     if (this->changeNameWnd) {
-      this->Schedule(this->changeNameWnd);
+      this->RetireWindow(this->changeNameWnd);
       this->changeNameWnd = nullptr;
       closed = true;
     }
     break;
   case WID_REBIRTHWND:
     if (this->rebirthWnd) {
-      this->Schedule(this->rebirthWnd);
+      this->RetireWindow(this->rebirthWnd);
       this->rebirthWnd = nullptr;
       closed = true;
     }
@@ -3788,7 +3790,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_SUBCHATHISWND:
     if (this->subChatHistoryWnd) {
       this->subChatHistoryWnd->StoreInfo();
-      this->Schedule(this->subChatHistoryWnd);
+      this->RetireWindow(this->subChatHistoryWnd);
       this->subChatHistoryWnd = nullptr;
       closed = true;
     }
@@ -3796,21 +3798,21 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_SUBCHATHISWND2:
     if (this->secondSubChatHistoryWnd) {
       this->secondSubChatHistoryWnd->StoreInfo();
-      this->Schedule(this->secondSubChatHistoryWnd);
+      this->RetireWindow(this->secondSubChatHistoryWnd);
       this->secondSubChatHistoryWnd = nullptr;
       closed = true;
     }
     break;
   case WID_BATTLEMSGOPTIONWND:
     if (this->battleMsgOptionWnd) {
-      this->Schedule(this->battleMsgOptionWnd);
+      this->RetireWindow(this->battleMsgOptionWnd);
       this->battleMsgOptionWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SUBCHATMINIWND:
     if (this->subChatMiniWnd) {
-      this->Schedule(this->subChatMiniWnd);
+      this->RetireWindow(this->subChatMiniWnd);
       this->subChatMiniWnd = nullptr;
       closed = true;
     }
@@ -3818,7 +3820,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_MEMORIALDUNWND:
     if (this->memorialDunWnd) {
       this->memorialDunWnd->ResetDungeonInfo();
-      this->Schedule(this->memorialDunWnd);
+      this->RetireWindow(this->memorialDunWnd);
       this->memorialDunWnd = nullptr;
       closed = true;
       g_session.memorialWindowOpen = 0;
@@ -3826,14 +3828,14 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_EQUIPWND_VIEWOTHER_1:
     if (this->otherEquipWnd) {
-      this->Schedule(this->otherEquipWnd);
+      this->RetireWindow(this->otherEquipWnd);
       this->otherEquipWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ROMAPWND:
     if (this->roMapWnd) {
-      this->Schedule(this->roMapWnd);
+      this->RetireWindow(this->roMapWnd);
       this->roMapWnd = nullptr;
       closed = true;
       if (this->navigationWnd) {
@@ -3850,7 +3852,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_ITEMSTORESUBWND_TAB_5:
   case WID_ITEMSTORESUBWND_TAB_6:
     if (this->itemStoreTabWnds[id - 146]) {
-      this->Schedule(this->itemStoreTabWnds[id - 146]);
+      this->RetireWindow(this->itemStoreTabWnds[id - 146]);
       this->itemStoreTabWnds[id - 146] = nullptr;
       closed = true;
       if (this->itemStoreWnd) {
@@ -3860,7 +3862,7 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_ITEMSTORESUBWND_TAB_7:
     if (this->itemStoreLastTabWnd) {
-      this->Schedule(this->itemStoreLastTabWnd);
+      this->RetireWindow(this->itemStoreLastTabWnd);
       this->itemStoreLastTabWnd = nullptr;
       closed = true;
       if (this->itemStoreWnd) {
@@ -3870,28 +3872,28 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_ITEMSTOREFINDWND:
     if (this->itemStoreFindWnd) {
-      this->Schedule(this->itemStoreFindWnd);
+      this->RetireWindow(this->itemStoreFindWnd);
       this->itemStoreFindWnd = nullptr;
       closed = true;
     }
     break;
   case WID_PARTYBOOKINGHELPWND:
     if (this->partyBookingHelpWnd) {
-      this->Schedule(this->partyBookingHelpWnd);
+      this->RetireWindow(this->partyBookingHelpWnd);
       this->partyBookingHelpWnd = nullptr;
       closed = true;
     }
     break;
   case WID_JOBLISTWND:
     if (this->jobListWnd) {
-      this->Schedule(this->jobListWnd);
+      this->RetireWindow(this->jobListWnd);
       this->jobListWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SEEKPARTYWND:
     if (this->seekPartyWnd) {
-      this->Schedule(this->seekPartyWnd);
+      this->RetireWindow(this->seekPartyWnd);
       this->seekPartyWnd = nullptr;
       closed = true;
       g_session.m_partyBooking.seekWindowOpen = 0;
@@ -3899,21 +3901,21 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_SEEKPARTYMBWND:
     if (this->seekPartyMessageWnd) {
-      this->Schedule(this->seekPartyMessageWnd);
+      this->RetireWindow(this->seekPartyMessageWnd);
       this->seekPartyMessageWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SEEKPARTYLISTWND:
     if (this->seekPartyListWnd) {
-      this->Schedule(this->seekPartyListWnd);
+      this->RetireWindow(this->seekPartyListWnd);
       this->seekPartyListWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ESCOPTIONWND:
     if (this->escOptionWnd) {
-      this->Schedule(this->escOptionWnd);
+      this->RetireWindow(this->escOptionWnd);
       this->escOptionWnd = nullptr;
       closed = true;
     }
@@ -3929,7 +3931,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_SHOWINFO_TESTLAYER:
   case WID_EXMACRO_SETUPWND:
     if (this->LookupWindow(windowId)) {
-      this->CloseLookedUpWindow(windowId);
+      this->CloseLayoutWindow(windowId);
       closed = true;
     }
     break;
@@ -3944,56 +3946,56 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_RENEWDETAILQUESTINFOWND:
   case WID_RPIMAGEWND2:
     if (UIWindow* found = this->LookupWindow(windowId)) {
-      this->Schedule(found);
+      this->RetireWindow(found);
       closed = true;
     }
     break;
   case WID_MERCHANTSHOPMAKEWND_MODE_1:
     this->CloseWindow(WID_MERCHANTMIRRORITEMWND_MODE_1);
     if (this->buyingShopMakeWnd) {
-      this->Schedule(this->buyingShopMakeWnd);
+      this->RetireWindow(this->buyingShopMakeWnd);
       this->buyingShopMakeWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTMIRRORITEMWND_MODE_1:
     if (this->buyingShopMirrorItemWnd) {
-      this->Schedule(this->buyingShopMirrorItemWnd);
+      this->RetireWindow(this->buyingShopMirrorItemWnd);
       this->buyingShopMirrorItemWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTITEMMYSHOPWND_MODE_1:
     if (this->buyingShopMyItemsWnd) {
-      this->Schedule(this->buyingShopMyItemsWnd);
+      this->RetireWindow(this->buyingShopMyItemsWnd);
       this->buyingShopMyItemsWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTITEMSHOPWND_MODE_1:
     if (this->buyingShopItemsWnd) {
-      this->Schedule(this->buyingShopItemsWnd);
+      this->RetireWindow(this->buyingShopItemsWnd);
       this->buyingShopItemsWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTITEMPURCHASEWND_MODE_1:
     if (this->buyingShopPurchaseWnd) {
-      this->Schedule(this->buyingShopPurchaseWnd);
+      this->RetireWindow(this->buyingShopPurchaseWnd);
       this->buyingShopPurchaseWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MERCHANTMIRRORITEMWND_MODE_2:
     if (this->purchaseMirrorItemWnd) {
-      this->Schedule(this->purchaseMirrorItemWnd);
+      this->RetireWindow(this->purchaseMirrorItemWnd);
       this->purchaseMirrorItemWnd = nullptr;
       closed = true;
     }
     break;
   case WID_COLLECTIONSYSTEMWND:
     if (this->collectionSystemWnd) {
-      this->Schedule(this->collectionSystemWnd);
+      this->RetireWindow(this->collectionSystemWnd);
       this->collectionSystemWnd = nullptr;
       closed = true;
     }
@@ -4001,28 +4003,28 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_CLANINFOMANAGEWND:
     if (this->clanInfoManageWnd) {
       this->clanInfoManageWnd->StoreInfo();
-      this->Schedule(this->clanInfoManageWnd);
+      this->RetireWindow(this->clanInfoManageWnd);
       this->clanInfoManageWnd = nullptr;
       closed = true;
     }
     break;
   case WID_BANK_NEWWND:
     if (this->bankNewWnd) {
-      this->Schedule(this->bankNewWnd);
+      this->RetireWindow(this->bankNewWnd);
       this->bankNewWnd = nullptr;
       closed = true;
     }
     break;
   case WID_GUILD_STORAGE_LOG:
     if (this->guildStorageLogWnd) {
-      this->Schedule(this->guildStorageLogWnd);
+      this->RetireWindow(this->guildStorageLogWnd);
       this->guildStorageLogWnd = nullptr;
       closed = true;
     }
     break;
   case WID_OPENMAILBOXWND:
     if (this->openMailBoxWnd) {
-      this->Schedule(this->openMailBoxWnd);
+      this->RetireWindow(this->openMailBoxWnd);
       this->openMailBoxWnd = nullptr;
       closed = true;
     }
@@ -4032,7 +4034,7 @@ bool UIWindowMgr::CloseWindow(int id) {
       HeaderOnlyPacket packet;
       packet.id = ID_CZ_CLOSE_RODEXBOX;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
-      this->Schedule(this->rodexInboxWnd);
+      this->RetireWindow(this->rodexInboxWnd);
       this->rodexInboxWnd = nullptr;
       closed = true;
       if (this->openMailBoxWnd) {
@@ -4045,31 +4047,31 @@ bool UIWindowMgr::CloseWindow(int id) {
       HeaderOnlyPacket packet;
       packet.id = ID_CZ_REQ_CANCEL_WRITE_RODEX;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
-      g_session.RestoreSelectionItems();
-      g_session.ClearItemQuantities();
-      this->Schedule(this->rodexComposeWnd);
+      g_session.RestoreMailAttachments();
+      g_session.ClearMailAttachments();
+      this->RetireWindow(this->rodexComposeWnd);
       this->rodexComposeWnd = nullptr;
       closed = true;
     }
     break;
   case WID_RODEXCONTENTSWND:
     if (this->rodexContentsWnd) {
-      g_session.ClearItemQuantities();
-      this->Schedule(this->rodexContentsWnd);
+      g_session.ClearMailAttachments();
+      this->RetireWindow(this->rodexContentsWnd);
       this->rodexContentsWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SECONDCOSTUMEWND:
     if (this->secondCostumeWnd) {
-      this->Schedule(this->secondCostumeWnd);
+      this->RetireWindow(this->secondCostumeWnd);
       this->secondCostumeWnd = nullptr;
       closed = true;
     }
     break;
   case WID_OPENROULLETTEWND:
     if (this->openRoulletteWnd) {
-      this->Schedule(this->openRoulletteWnd);
+      this->RetireWindow(this->openRoulletteWnd);
       this->openRoulletteWnd = nullptr;
       closed = true;
     }
@@ -4080,35 +4082,35 @@ bool UIWindowMgr::CloseWindow(int id) {
       packet.id = ID_CZ_REQ_CLOSE_ROULETTE;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
       g_rouletteMgr->Reset();
-      this->Schedule(this->roulletteWnd);
+      this->RetireWindow(this->roulletteWnd);
       this->roulletteWnd = nullptr;
       closed = true;
     }
     break;
   case WID_SHORTCUTWND:
     if (this->shortCutWnd) {
-      this->Schedule(this->shortCutWnd);
+      this->RetireWindow(this->shortCutWnd);
       this->shortCutWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MINIMAPWND:
     if (this->miniMapWnd) {
-      this->Schedule(this->miniMapWnd);
+      this->RetireWindow(this->miniMapWnd);
       this->miniMapWnd = nullptr;
       closed = true;
     }
     break;
   case WID_EDITCTRLWND:
     if (this->editCtrlWnd) {
-      this->Schedule(this->editCtrlWnd);
+      this->RetireWindow(this->editCtrlWnd);
       this->editCtrlWnd = nullptr;
       closed = true;
     }
     break;
   case WID_ROUNDBOXTOOLTIPWND:
     if (this->roundBoxTooltipWnd) {
-      this->Schedule(this->roundBoxTooltipWnd);
+      this->RetireWindow(this->roundBoxTooltipWnd);
       this->roundBoxTooltipWnd = nullptr;
       closed = true;
       this->roundBoxTooltipVisible = 0;
@@ -4116,14 +4118,14 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_CAPTCHAREGISTERWND:
     if (this->captchaRegisterWnd) {
-      this->Schedule(this->captchaRegisterWnd);
+      this->RetireWindow(this->captchaRegisterWnd);
       this->captchaRegisterWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MACRODETECTORWND:
     if (this->macroDetectorWnd) {
-      this->Schedule(this->macroDetectorWnd);
+      this->RetireWindow(this->macroDetectorWnd);
       this->macroDetectorWnd = nullptr;
       closed = true;
       this->macroDetectorEditWnd = nullptr;
@@ -4131,7 +4133,7 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_MACROREPORTERWND:
     if (this->macroReporterWnd) {
-      this->Schedule(this->macroReporterWnd);
+      this->RetireWindow(this->macroReporterWnd);
       this->macroReporterWnd = nullptr;
       closed = true;
       this->macroReporterWndInfo.visible = false;
@@ -4139,28 +4141,28 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_MACROUSERINFOWND:
     if (this->macroUserInfoWnd) {
-      this->Schedule(this->macroUserInfoWnd);
+      this->RetireWindow(this->macroUserInfoWnd);
       this->macroUserInfoWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CAPTCHAPREVIEWWND:
     if (this->captchaPreviewWnd) {
-      this->Schedule(this->captchaPreviewWnd);
+      this->RetireWindow(this->captchaPreviewWnd);
       this->captchaPreviewWnd = nullptr;
       closed = true;
     }
     break;
   case WID_LOGINOTPWND:
     if (UIWindow* found = this->LookupWindow(windowId)) {
-      this->Schedule(found);
+      this->RetireWindow(found);
       this->loginOTPWnd = nullptr;
       closed = true;
     }
     break;
   case WID_CASHSHOP_WND:
     if (this->cashShopWnd) {
-      this->Schedule(this->cashShopWnd);
+      this->RetireWindow(this->cashShopWnd);
       this->cashShopWnd = nullptr;
       closed = true;
       HeaderOnlyPacket packet;
@@ -4170,14 +4172,14 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_TIPBOXWND:
     if (this->tipboxWnd) {
-      this->Schedule(this->tipboxWnd);
+      this->RetireWindow(this->tipboxWnd);
       this->tipboxWnd = nullptr;
       closed = true;
     }
     break;
   case WID_RENEWQUESTWND:
     if (UIWindow* found = this->LookupWindow(windowId)) {
-      this->Schedule(found);
+      this->RetireWindow(found);
       this->questWndVisible = 0;
       closed = true;
     }
@@ -4185,7 +4187,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_ADVENPARTYBOARDWND:
     if (this->advenPartyBoardWnd) {
       this->advenPartyBoardWnd->StoreInfo();
-      this->Schedule(this->advenPartyBoardWnd);
+      this->RetireWindow(this->advenPartyBoardWnd);
       this->advenPartyBoardWnd = nullptr;
       closed = true;
     }
@@ -4193,14 +4195,14 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_REGISTERPARTYWND:
     if (this->registerPartyWnd) {
       this->registerPartyWnd->StoreInfo();
-      this->Schedule(this->registerPartyWnd);
+      this->RetireWindow(this->registerPartyWnd);
       this->registerPartyWnd = nullptr;
       closed = true;
     }
     break;
   case WID_REQUESTJOINPARTYWND:
     if (this->requestJoinPartyWnd) {
-      this->Schedule(this->requestJoinPartyWnd);
+      this->RetireWindow(this->requestJoinPartyWnd);
       this->requestJoinPartyWnd = nullptr;
       closed = true;
     }
@@ -4208,27 +4210,27 @@ bool UIWindowMgr::CloseWindow(int id) {
   case WID_APPLYFORPARTYWND:
     if (this->applyForPartyWnd) {
       this->applyForPartyWnd->StoreInfo();
-      this->Schedule(this->applyForPartyWnd);
+      this->RetireWindow(this->applyForPartyWnd);
       this->applyForPartyWnd = nullptr;
       closed = true;
     }
     break;
   case WID_MACROBLACKLISTCHECKWND:
     if (this->macroBlackListCheckWnd) {
-      this->Schedule(this->macroBlackListCheckWnd);
+      this->RetireWindow(this->macroBlackListCheckWnd);
       this->macroBlackListCheckWnd = nullptr;
     }
     break;
   case WID_WAITDBSAVEWND:
     if (this->waitDBSaveWnd) {
-      this->Schedule(this->waitDBSaveWnd);
+      this->RetireWindow(this->waitDBSaveWnd);
       this->waitDBSaveWnd = nullptr;
       closed = true;
     }
     break;
   default:
     if (UIWindow* found = this->LookupWindow(windowId)) {
-      this->Schedule(found);
+      this->RetireWindow(found);
       closed = true;
     }
     break;
@@ -4240,7 +4242,7 @@ bool UIWindowMgr::CloseWindow(int id) {
   }
 
   if (closed) {
-    this->RemoveOrder(id);
+    this->RemoveFromWindowHistory(id);
   }
 
   return closed;
@@ -4326,7 +4328,7 @@ void UIWindowMgr::ShowWaitDBSaveWindow() {
   }
 
   this->waitDBSaveWnd = new UIWaitDBSaveWnd();
-  this->waitDBSaveWnd->SetSize(g_renderer->viewport.width, g_renderer->viewport.height);
+  this->waitDBSaveWnd->CreateWithSize(g_renderer->viewport.width, g_renderer->viewport.height);
   this->waitDBSaveWnd->Move(0, 0);
   this->waitDBSaveWnd->SetId(WID_WAITDBSAVEWND);
   UIWindow* added = this->waitDBSaveWnd;
@@ -4561,7 +4563,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     break;
   case HK_EXEWND_ONOFF + 100:
     if (this->basicInfoWnd) {
-      this->ToggleGameSettingsTab4();
+      this->ToggleGameSettingsEtcTab();
     }
     break;
   case HK_ALLWND_OFF + 100:
@@ -4663,10 +4665,10 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     g_session.m_showEffects = 1 - g_session.m_showEffects;
     break;
   case HK_CHATMODE_ONOFF + 100:
-    if (this->basicInfoWnd && this->chatModeChanged && this->chatWnd && (this->IsHoverOnChatEdit() || this->hoverWindow == nullptr)) {
+    if (this->basicInfoWnd && this->chatModeChanged && this->chatWnd && (this->IsFocusOnChatEdit() || this->focusWindow == nullptr)) {
       this->chatWnd->ToggleInput();
-      if (this->hoverWindow) {
-        this->hoverWindow->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
+      if (this->focusWindow) {
+        this->focusWindow->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
       }
     }
     break;
@@ -4762,7 +4764,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     break;
   case HK_SINGLEMAP_ONOFF + 100:
     if (g_modeMgr.GetGameMode()->canRotateView != 0) {
-      if (!g_session.IsNavigationAllowed()) {
+      if (!g_session.IsMinimapAllowed()) {
         g_windowMgr.Confirm(LookupMessage(MSI_MINIMAP_MSG_16), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       } else if (!g_windowMgr.CloseWindow(WID_MINIMAPWND)) {
         g_windowMgr.EnsureWindow(WID_MINIMAPWND);
@@ -4838,7 +4840,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
   case HK_FLAG_8 + 200:
   case HK_FLAG_9 + 200:
   case HK_FLAG_10 + 200:
-    this->SendFlagEffect(hotkey);
+    this->SendFlagEmotion(hotkey);
     return true;
   default:
     goto fail;
@@ -4853,7 +4855,7 @@ fail:
 // STATIC: 0x014576A0
 // OFFSET: 0x00A96A60
 // FUNCTION: fn_17192
-bool UIWindowMgr::IsOrderFixed(int id) {
+bool UIWindowMgr::IsExcludedFromWindowHistory(int id) {
   switch (id) {
   case WID_BASICINFOWND:
   case WID_CHATWND:
@@ -5003,8 +5005,8 @@ bool UIWindowMgr::IsOrderFixed(int id) {
 
 // OFFSET: 0x00A8F720
 // FUNCTION: fn_17144
-void UIWindowMgr::RemoveOrder(int id) {
-  if (this->IsOrderFixed(id)) {
+void UIWindowMgr::RemoveFromWindowHistory(int id) {
+  if (this->IsExcludedFromWindowHistory(id)) {
     return;
   }
 
@@ -5018,12 +5020,12 @@ void UIWindowMgr::RemoveOrder(int id) {
 
 // OFFSET: 0x00A95540
 // FUNCTION: fn_17180
-void UIWindowMgr::BringToFront(int id) {
-  if (this->IsOrderFixed(id)) {
+void UIWindowMgr::AddToWindowHistory(int id) {
+  if (this->IsExcludedFromWindowHistory(id)) {
     return;
   }
 
-  this->RemoveOrder(id);
+  this->RemoveFromWindowHistory(id);
   if (id == WID_NAVIGATIONV4WND) {
     this->windowHistory.push_back(id);
   } else {
@@ -5045,14 +5047,14 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       return left->renderLayer > right->renderLayer;
     }
   };
-  UIWindow* transient = this->transientWnd;
+  UIWindow* transient = this->draggedPartyMemberWnd;
   if (transient && static_cast<UIDragMiniPartyWnd*>(transient)->member.valid && transient->geometry.state == 0) {
     bool behavior = false;
     g_session.m_hotkeyScript->Call("IsBeHaviorOfWindow", "d>b", this->GetHotkeyBehavior(), &behavior);
-    if (behavior && this->transientWnd && static_cast<UIDragMiniPartyWnd*>(this->transientWnd)->member.valid) {
-      this->transientWnd->geometry.state = 1;
-      this->Schedule(this->transientWnd);
-      this->transientWnd = nullptr;
+    if (behavior && this->draggedPartyMemberWnd && static_cast<UIDragMiniPartyWnd*>(this->draggedPartyMemberWnd)->member.valid) {
+      this->draggedPartyMemberWnd->geometry.state = 1;
+      this->RetireWindow(this->draggedPartyMemberWnd);
+      this->draggedPartyMemberWnd = nullptr;
     }
   }
 
@@ -5071,7 +5073,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
   }
 
-  this->BringToFront(id);
+  this->AddToWindowHistory(id);
 
   UIWindow* window = nullptr;
   switch (id) {
@@ -5081,10 +5083,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = new UIBasicInfoWnd();
       this->basicInfoWnd = static_cast<UIBasicInfoWnd*>(window);
       int height = 55;
-      if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
+      if (g_session.IsFourthJob(g_session.GetDisplayJob()) == true) {
         height = 71;
       }
-      window->SetSize(220, height);
+      window->CreateWithSize(220, height);
       window->Move(0, 0);
       this->AddRendered(window);
       this->basicInfoWnd->SendMsg(this->basicInfoWnd, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->basicInfoWndInfo), 0, 0, 0);
@@ -5155,7 +5157,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->chatWnd == nullptr) {
       window = new UINewChatWnd();
       this->chatWnd = static_cast<UINewChatWnd*>(window);
-      window->SetSize(600, this->chatWndHeight);
+      window->CreateWithSize(600, this->chatWndHeight);
       this->AddRendered(window);
     } else {
       window = this->chatWnd;
@@ -5164,7 +5166,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_SELECTSERVERWND:
     window = new UISelectServerWnd();
-    window->SetSize(280, 200);
+    window->CreateWithSize(280, 200);
     window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 80);
     this->AddRendered(window);
     break;
@@ -5172,7 +5174,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->LookupWindow(WID_RPIMAGEWND2) == nullptr) {
       window = new UIRPImageWnd2();
       this->rpImageWnd2 = static_cast<UIRPImageWnd2*>(window);
-      window->SetSize(301, 132);
+      window->CreateWithSize(301, 132);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
     } else {
@@ -5182,26 +5184,26 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_LOGINWND:
     window = new UILoginWnd();
       this->loginWnd = static_cast<UILoginWnd*>(window);
-    window->SetSize(301, 132);
+    window->CreateWithSize(301, 132);
     window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
     this->AddRendered(window);
     break;
   case WID_LOGINOTPWND:
     window = new UILoginOTPWnd();
       this->loginOTPWnd = static_cast<UILoginOTPWnd*>(window);
-    window->SetSize(280, 142);
+    window->CreateWithSize(280, 142);
     window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
     this->AddRendered(window);
     break;
   case WID_NOTICEWND:
     window = new UINoticeWnd();
-    window->SetSize(600, 400);
+    window->CreateWithSize(600, 400);
     window->Move(CenterOnViewportX(33), CenterOnViewportY(40));
     this->AddRendered(window);
     break;
   case WID_MAKECHARWND:
     window = new UIMakeCharWnd();
-    window->SetSize(150, 286);
+    window->CreateWithSize(150, 286);
     window->Move((g_renderer->viewport.width - 150) / 2, (g_renderer->viewport.height - 286) / 2);
     this->AddRendered(window);
     break;
@@ -5209,17 +5211,17 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = new UINewSelectCharWnd();
       this->newSelectCharWnd = static_cast<UINewSelectCharWnd*>(window);
     UIWindow* background = new UIRPImageWnd("유저인터페이스\\select_character_ver3\\bg_back1.tga", 5);
-    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\select_character_ver3\\bg_back1.tga")));
+    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\select_character_ver3\\bg_back1.tga")));
     if (background && bitmap) {
-      background->SetSize(bitmap->image.width, bitmap->image.height);
+      background->CreateWithSize(bitmap->image.width, bitmap->image.height);
       background->Move((g_renderer->viewport.width - background->geometry.width) / 2, (g_renderer->viewport.height - background->Height()) / 2);
       this->AddRendered(background);
-      window->SetSize(background->geometry.width, background->geometry.height);
+      window->CreateWithSize(background->geometry.width, background->geometry.height);
       window->Move((g_renderer->viewport.width - background->geometry.width) / 2, (g_renderer->viewport.height - background->Height()) / 2);
       this->AddRendered(window);
     }
     g_activeSkillEffects.erase(g_activeSkillEffects.begin(), g_activeSkillEffects.end());
-    g_session.m_requestTimers.erase(g_session.m_requestTimers.begin(), g_session.m_requestTimers.end());
+    g_session.m_skillCooldowns.erase(g_session.m_skillCooldowns.begin(), g_session.m_skillCooldowns.end());
     if (g_session.m_passwordWndMode == PASSWORDWND_MODE_PASSED) {
       this->newSelectCharWnd->EnableButtonById(SELECTCHAR_BUTTON_CHECK_SECOND_PASSWORD);
     } else {
@@ -5232,10 +5234,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_NEWMAKECHARWND: {
     window = new UINewMakeCharWnd();
     UIWindow* background = new UIRPImageWnd("유저인터페이스\\make_character_ver2\\bg_back2.tga", 1);
-    background->SetSize(1028, 768);
+    background->CreateWithSize(1028, 768);
     background->Move((g_renderer->viewport.width - 1028) / 2 - 2, (g_renderer->viewport.height - 768) / 2);
     this->AddRendered(background);
-    window->SetSize(794, 422);
+    window->CreateWithSize(794, 422);
     window->Move((g_renderer->viewport.width - 794) / 2, (g_renderer->viewport.height - 422) / 2 - 70);
     this->AddRendered(window);
     break;
@@ -5243,10 +5245,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_ITEMWND:
     window = this->itemWnd;
     if (window == nullptr) {
-      this->RecordWindowPacket(WID_ITEMWND);
+      this->RecordOpenWindow(WID_ITEMWND);
       window = new UIItemWnd();
       this->itemWnd = static_cast<UIItemWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(0, 120);
       this->AddRendered(window);
       this->itemWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemWndInfo.x), 0, 0, 0);
@@ -5272,7 +5274,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_WAITWND:
     window = new UIWaitWnd();
-    window->SetSize(280, 120);
+    window->CreateWithSize(280, 120);
     window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
     this->AddRendered(window);
     break;
@@ -5281,7 +5283,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UILoadingWnd();
       this->loadingWnd = static_cast<UILoadingWnd*>(window);
-      window->SetSize(240, 15);
+      window->CreateWithSize(240, 15);
       window->Move(g_renderer->viewport.width / 2 - 100, g_renderer->viewport.height / 2 + 160);
       this->AddRendered(window);
     }
@@ -5289,7 +5291,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_TOOLTIPWND:
     window = new UIToolTipWnd();
-    window->SetSize(200, 120);
+    window->CreateWithSize(200, 120);
     window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
     this->AddRendered(window);
     break;
@@ -5298,7 +5300,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIShortCutWnd();
       this->shortCutWnd = static_cast<UIShortCutWnd*>(window);
-      window->SetSize(290, 34);
+      window->CreateWithSize(290, 34);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->shortCutWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->m_normalItemSlotWindow), 0, 0, 0);
@@ -5312,7 +5314,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = equipment;
       this->equipWnd = equipment;
       equipment->m_viewOther = 0;
-      window->SetSize(280, 167);
+      window->CreateWithSize(280, 167);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
       this->equipWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->equipWndInfo.x), 0, 0, 0);
@@ -5326,7 +5328,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UInCashWnd();
       this->nCashWnd = static_cast<UInCashWnd*>(window);
-      window->SetSize(640, 540);
+      window->CreateWithSize(640, 540);
       window->Move(CenterOnViewportX(0), ScaleByScreenHeight(30));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->nCashWndInfo.x), 0, 0, 0);
@@ -5339,7 +5341,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIStatusWnd();
       this->statusWnd = static_cast<UIStatusWnd*>(window);
-      window->SetSize(280, 141);
+      window->CreateWithSize(280, 141);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
       this->statusWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->statusWndInfo.x), 0, 0, 0);
@@ -5357,7 +5359,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UINewSkillListWnd();
       this->skillListWnd = static_cast<UINewSkillListWnd*>(window);
-      window->SetSize(560, 400);
+      window->CreateWithSize(560, 400);
       window->Move(CenterOnViewportX(50), ScaleByScreenHeight(50));
       this->AddRendered(window);
       this->skillListWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->skillListWndInfo.x), 0, 0, 0);
@@ -5374,7 +5376,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemStoreWnd();
       this->itemStoreWnd = static_cast<UIItemStoreWnd*>(window);
-      window->SetSize(280, 458);
+      window->CreateWithSize(280, 458);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->itemStoreWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemStoreFindListInfo.x), 0, 0, 0);
@@ -5403,7 +5405,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       } else if (id == WID_ITEMSTORESUBWND_TAB_5 || id == WID_ITEMSTORESUBWND_TAB_6) {
         message = tab + 0x5B8;
       }
-      window->SetSize(140, 145);
+      window->CreateWithSize(140, 145);
       static_cast<UIItemStoreSubWnd*>(this->itemStoreTabWnds[tab])->SetTitle(LookupMessage(message));
       this->AddRendered(window);
       this->itemStoreTabWnds[tab]->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(this->itemStoreFindSlots + tab), 0, 0, 0);
@@ -5422,7 +5424,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       if (id == WID_ITEMSTORESUBWND_TAB_7) {
         message = MSI_STORE_TABNAME_6;
       }
-      window->SetSize(140, 145);
+      window->CreateWithSize(140, 145);
       static_cast<UIItemStoreSubWnd*>(this->itemStoreLastTabWnd)->SetTitle(LookupMessage(message));
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
@@ -5435,7 +5437,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemStoreFindWnd();
       this->itemStoreFindWnd = static_cast<UIItemStoreFindWnd*>(window);
-      window->SetSize(140, 145);
+      window->CreateWithSize(140, 145);
       this->itemStoreFindWnd->SetTitle(LookupMessage(MSI_AUCTION_SEARCH));
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
@@ -5447,7 +5449,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->partyBookingHelpWnd == nullptr) {
       window = new UIPartyBookingHelpWnd();
       this->partyBookingHelpWnd = static_cast<UIPartyBookingHelpWnd*>(window);
-      window->SetSize(320, 199);
+      window->CreateWithSize(320, 199);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5456,7 +5458,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->jobListWnd == nullptr) {
       window = new UIJobListWnd();
       this->jobListWnd = static_cast<UIJobListWnd*>(window);
-      window->SetSize(152, 199);
+      window->CreateWithSize(152, 199);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->jobListWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->jobListWndInfo.x), 0, 0, 0);
@@ -5467,7 +5469,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISeekPartyWnd();
       this->seekPartyWnd = static_cast<UISeekPartyWnd*>(window);
-      window->SetSize(152, 199);
+      window->CreateWithSize(152, 199);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->seekPartyWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->seekPartyWndInfo.x), 0, 0, 0);
@@ -5480,7 +5482,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       if (this->seekPartyMessageWnd == nullptr) {
         window = new UISeekPartyMBWnd();
       this->seekPartyMessageWnd = static_cast<UISeekPartyMBWnd*>(window);
-        window->SetSize(360, 350);
+        window->CreateWithSize(360, 350);
         window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
         this->AddRendered(window);
         this->seekPartyMessageWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->seekPartyMBWndInfo.x), 0, 0, 0);
@@ -5493,7 +5495,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->seekPartyListWnd == nullptr) {
       window = new UISeekPartyListWnd();
       this->seekPartyListWnd = static_cast<UISeekPartyListWnd*>(window);
-      window->SetSize(550, 350);
+      window->CreateWithSize(550, 350);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->seekPartyListWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->seekPartyListWndInfo.x), 0, 0, 0);
@@ -5517,7 +5519,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMessengerGroupWnd();
       this->messengerGroupWnd = static_cast<UIMessengerGroupWnd*>(window);
-      window->SetSize(273, 326);
+      window->CreateWithSize(273, 326);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->messengerGroupWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->messengerGroupWndInfo.x), 0, 0, 0);
@@ -5529,7 +5531,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->merchantShopMakeWnd;
     if (window == nullptr) {
       window = this->merchantShopMakeWnd = new UIMerchantShopMakeWnd(0);
-      window->SetSize(400, 260);
+      window->CreateWithSize(400, 260);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(200));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->merchantShopMakeWndInfo.x), 0, 0, 0);
@@ -5541,7 +5543,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->merchantMirrorItemWnd;
     if (window == nullptr) {
       window = this->merchantMirrorItemWnd = new UIMerchantMirrorItemWnd(MERCHANT_MIRROR_VENDING);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(0), ScaleByScreenHeight(120));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->merchantMirrorItemWndInfo), 0, 0, 0);
@@ -5558,7 +5560,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMerchantItemWnd();
       this->merchantItemWnd = static_cast<UIMerchantItemWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->merchantItemWndInfo), 0, 0, 0);
@@ -5571,7 +5573,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UINotifyItemObtainWnd();
       this->notifyItemObtainWnd = static_cast<UINotifyItemObtainWnd*>(window);
-      window->SetSize(180, 32);
+      window->CreateWithSize(180, 32);
       window->Move(CenterOnViewportX(220), 75);
       this->AddRendered(window);
     }
@@ -5582,7 +5584,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UINpcEditDialogWnd();
       this->npcEditDialogWnd = static_cast<UINpcEditDialogWnd*>(window);
-      window->SetSize(176, 46);
+      window->CreateWithSize(176, 46);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5593,7 +5595,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UINpcTextEditDialogWnd();
       this->npcTextEditDialogWnd = static_cast<UINpcTextEditDialogWnd*>(window);
-      window->SetSize(346, 46);
+      window->CreateWithSize(346, 46);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5604,7 +5606,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISkillNameChangeWnd();
       this->skillNameChangeWnd = static_cast<UISkillNameChangeWnd*>(window);
-      window->SetSize(280, 48);
+      window->CreateWithSize(280, 48);
       window->Move(CenterOnViewportX(185), CenterOnViewportY(180));
       this->AddRendered(window);
     }
@@ -5615,7 +5617,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildHelperWnd();
       this->guildHelperWnd = static_cast<UIGuildHelperWnd*>(window);
-      window->SetSize(200, 100);
+      window->CreateWithSize(200, 100);
       window->Move(CenterOnViewportX(220), CenterOnViewportY(120));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildHelperWndInfo), 0, 0, 0);
@@ -5627,7 +5629,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildTipWnd();
       this->guildTipWnd = static_cast<UIGuildTipWnd*>(window);
-      window->SetSize(330, 230);
+      window->CreateWithSize(330, 230);
       this->AddRendered(window);
     }
     window->Show(WINDOW_VISIBLE);
@@ -5636,7 +5638,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->createGuildWnd;
     if (window == nullptr) {
       window = this->createGuildWnd = new UICreateGuildWnd(0);
-      window->SetSize(150, 100);
+      window->CreateWithSize(150, 100);
       window->Move(CenterOnViewportX(200), CenterOnViewportY(120));
       this->AddRendered(window);
     }
@@ -5646,7 +5648,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->createGuildAlternateWnd;
     if (window == nullptr) {
       window = this->createGuildAlternateWnd = new UICreateGuildWnd(1);
-      window->SetSize(150, 100);
+      window->CreateWithSize(150, 100);
       window->Move(CenterOnViewportX(200), CenterOnViewportY(120));
       this->AddRendered(window);
     }
@@ -5687,7 +5689,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildMemberManageWnd();
       this->guildMemberManageWnd = static_cast<UIGuildMemberManageWnd*>(window);
-      window->SetSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
+      window->CreateWithSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
       window->Move(ScaleToViewportWidth(0), 147);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildWndInfo.x), 0, 0, 0);
@@ -5699,7 +5701,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildPositionManageWnd();
       this->guildPositionManageWnd = static_cast<UIGuildPositionManageWnd*>(window);
-      window->SetSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
+      window->CreateWithSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
       window->Move(ScaleToViewportWidth(0), 147);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildWndInfo.x), 0, 0, 0);
@@ -5711,7 +5713,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildSkillWnd();
       this->guildSkillWnd = static_cast<UIGuildSkillWnd*>(window);
-      window->SetSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
+      window->CreateWithSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
       window->Move(ScaleToViewportWidth(0), 147);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildWndInfo.x), 0, 0, 0);
@@ -5723,7 +5725,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildBanishedMemberWnd();
       this->guildBanishedMemberWnd = static_cast<UIGuildBanishedMemberWnd*>(window);
-      window->SetSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
+      window->CreateWithSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
       window->Move(ScaleToViewportWidth(0), 147);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildWndInfo.x), 0, 0, 0);
@@ -5735,7 +5737,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildNoticeWnd();
       this->guildNoticeWnd = static_cast<UIGuildNoticeWnd*>(window);
-      window->SetSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
+      window->CreateWithSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
       window->Move(ScaleToViewportWidth(0), 147);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildWndInfo.x), 0, 0, 0);
@@ -5747,7 +5749,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildTotalInfoWnd();
       this->guildTotalInfoWnd = static_cast<UIGuildTotalInfoWnd*>(window);
-      window->SetSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
+      window->CreateWithSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
       window->Move(ScaleToViewportWidth(0), 147);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildWndInfo.x), 0, 0, 0);
@@ -5759,7 +5761,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildInfoManageWnd();
       this->guildInfoManageWnd = static_cast<UIGuildInfoManageWnd*>(window);
-      window->SetSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
+      window->CreateWithSize(g_defaultPlacementWidth, g_defaultPlacementHeight);
       window->Move(ScaleToViewportWidth(0), 147);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildWndInfo.x), 0, 0, 0);
@@ -5771,7 +5773,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildLeaveReasonDescWnd();
       this->guildLeaveReasonDescWnd = static_cast<UIGuildLeaveReasonDescWnd*>(window);
-      window->SetSize(280, 80);
+      window->CreateWithSize(280, 80);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRendered(window);
     }
@@ -5782,9 +5784,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIIllustWnd();
       this->illustWnd = static_cast<UIIllustWnd*>(window);
-      window->SetSize(4, 4);
+      window->CreateWithSize(4, 4);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
-      this->AddRenderedFront(window);
+      this->AddRenderedAtBack(window);
       this->illustWnd->renderLayer = 2;
       this->rendered.sort(WindowLayerGreater());
     } else {
@@ -5806,9 +5808,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMultiIllustWnd();
       this->multiIllustWnds[id - 216] = window;
-      window->SetSize(4, 4);
+      window->CreateWithSize(4, 4);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
-      this->AddOverlay(id - 216, static_cast<UIFrameWnd*>(window));
+      this->AddBottomWindow(id - 216, static_cast<UIFrameWnd*>(window));
     }
     window->Show(WINDOW_VISIBLE);
     break;
@@ -5817,7 +5819,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuildBanReasonDescWnd();
       this->guildBanReasonDescWnd = static_cast<UIGuildBanReasonDescWnd*>(window);
-      window->SetSize(280, 80);
+      window->CreateWithSize(280, 80);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRendered(window);
     }
@@ -5828,7 +5830,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIFriendOptionWnd();
       this->friendOptionWnd = static_cast<UIFriendOptionWnd*>(window);
-      window->SetSize(213, 90);
+      window->CreateWithSize(213, 90);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->friendOptionWndInfo), 0, 0, 0);
@@ -5840,7 +5842,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIPartySettingWnd();
       this->partySettingWnd = static_cast<UIPartySettingWnd*>(window);
-      window->SetSize(130, g_session.PartyCount() ? 245 : 180);
+      window->CreateWithSize(130, g_session.PartyCount() ? 245 : 180);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->partySettingWndInfo.x), 0, 0, 0);
@@ -5852,7 +5854,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIPartySettingWnd();
       this->partySettingWnd = static_cast<UIPartySettingWnd*>(window);
-      window->SetSize(130, 220);
+      window->CreateWithSize(130, 220);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->partySettingWndInfo.x), 0, 0, 0);
@@ -5864,7 +5866,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIPartyInvitationToWnd();
       this->partyInvitationToWnd = static_cast<UIPartyInvitationToWnd*>(window);
-      window->SetSize(150, 100);
+      window->CreateWithSize(150, 100);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRendered(window);
     }
@@ -5875,7 +5877,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UICompositionWnd();
       this->compositionWnd = static_cast<UICompositionWnd*>(window);
-      window->SetSize(34, 34);
+      window->CreateWithSize(34, 34);
       window->Move(0, 0);
       this->AddRendered(window);
     }
@@ -5892,7 +5894,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
         width = 120;
         height = 212;
       }
-      window->SetSize(width, height);
+      window->CreateWithSize(width, height);
       window->Move(g_renderer->viewport.width - width, g_renderer->viewport.height - height);
       this->AddRendered(window);
     }
@@ -5903,7 +5905,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UITipOfTheDayWnd();
       this->tipOfTheDayWnd = static_cast<UITipOfTheDayWnd*>(window);
-      window->SetSize(280, 180);
+      window->CreateWithSize(280, 180);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRendered(window);
     }
@@ -5914,7 +5916,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIJoinGuildAcceptWnd();
       this->joinGuildAcceptWnd = static_cast<UIJoinGuildAcceptWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5925,7 +5927,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIAllyGuildAcceptWnd();
       this->allyGuildAcceptWnd = static_cast<UIAllyGuildAcceptWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5936,7 +5938,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIJoinPartyAcceptWnd();
       this->joinPartyAcceptWnd = static_cast<UIJoinPartyAcceptWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5947,7 +5949,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UICoupleAcceptWnd();
       this->coupleAcceptWnd = static_cast<UICoupleAcceptWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5958,7 +5960,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIStarPlaceAcceptWnd();
       this->starPlaceAcceptWnd = static_cast<UIStarPlaceAcceptWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5969,7 +5971,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMixAcceptWnd();
       this->mixAcceptWnd = static_cast<UIMixAcceptWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5980,7 +5982,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIYourItemWnd();
       this->yourItemWnd = static_cast<UIYourItemWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -5991,7 +5993,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIBabyAcceptWnd();
       this->babyAcceptWnd = static_cast<UIBabyAcceptWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -6002,7 +6004,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIBabyAcceptWnd2();
       this->babyAcceptWnd2 = static_cast<UIBabyAcceptWnd2*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -6013,7 +6015,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIExchangeAcceptWnd();
       this->exchangeAcceptWnd = static_cast<UIExchangeAcceptWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->exchangeAcceptWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->exchangeAcceptWndInfo.x), 0, 0, 0);
@@ -6025,7 +6027,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIPasswordWnd();
       this->passwordWnd = static_cast<UIPasswordWnd*>(window);
-      window->SetSize(176, 46);
+      window->CreateWithSize(176, 46);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -6036,7 +6038,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemDropCntWnd();
       this->itemDropCntWnd = static_cast<UIItemDropCntWnd*>(window);
-      window->SetSize(182, 46);
+      window->CreateWithSize(182, 46);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -6046,7 +6048,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISayDialogWnd();
       this->sayDialogWnd = static_cast<UISayDialogWnd*>(window);
-      window->SetSize(280, 180);
+      window->CreateWithSize(280, 180);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(100));
       this->AddRendered(window);
       this->sayDialogWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->sayDialogWndInfo.x), 0, 0, 0);
@@ -6060,9 +6062,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISayDialogWnd();
       this->sayDialogOverlayWnd = static_cast<UISayDialogWnd*>(window);
-      window->SetSize(g_renderer->viewport.width, 100);
+      window->CreateWithSize(g_renderer->viewport.width, 100);
       window->Move(0, g_renderer->viewport.height - 100);
-      this->AddOverlay(WID_COMBINEDCARDITEMCOLLECTION_COMPARISONWND, static_cast<UIFrameWnd*>(window));
+      this->AddBottomWindow(WID_COMBINEDCARDITEMCOLLECTION_COMPARISONWND, static_cast<UIFrameWnd*>(window));
     }
     window->Show(WINDOW_VISIBLE);
     break;
@@ -6071,7 +6073,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIChatRoomWnd();
       this->chatRoomWnd = static_cast<UIChatRoomWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(300));
       this->AddRendered(window);
       this->chatRoomWnd->SendMsg(nullptr, UM_SETINFO2, reinterpret_cast<std::intptr_t>(&this->chatRoomWndInfo.x), 0, 0, 0);
@@ -6083,7 +6085,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIChooseWarpWnd();
       this->chooseWarpWnd = static_cast<UIChooseWarpWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6094,7 +6096,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIChoose3Wnd();
       this->choose3Wnd = static_cast<UIChoose3Wnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(300));
       this->AddRendered(window);
       this->choose3Wnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->chooseWndInfo.x), 0, 0, 0);
@@ -6106,7 +6108,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemCompositionWnd();
       this->itemCompositionWnd = static_cast<UIItemCompositionWnd*>(window);
-      window->SetSize(200, 200);
+      window->CreateWithSize(200, 200);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->itemCompositionWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemCompositionWndInfo.x), 0, 0, 0);
@@ -6118,7 +6120,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemIdentifyWnd();
       this->itemIdentifyWnd = static_cast<UIItemIdentifyWnd*>(window);
-      window->SetSize(200, 200);
+      window->CreateWithSize(200, 200);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->itemIdentifyWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemIdentifyWndInfo.x), 0, 0, 0);
@@ -6130,7 +6132,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIComboBoxWnd();
       this->comboBoxWnd = static_cast<UIComboBoxWnd*>(window);
-      window->SetSize(16, 16);
+      window->CreateWithSize(16, 16);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6141,7 +6143,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIComboBoxIDWnd();
       this->comboBoxIDWnd = static_cast<UIComboBoxIDWnd*>(window);
-      window->SetSize(16, 16);
+      window->CreateWithSize(16, 16);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6152,7 +6154,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMenuWnd();
       this->menuWnd = static_cast<UIMenuWnd*>(window);
-      window->SetSize(4, 4);
+      window->CreateWithSize(4, 4);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6163,7 +6165,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMinimapZoomWnd();
       this->minimapZoomWnd = static_cast<UIMinimapZoomWnd*>(window);
-      window->SetSize(128, 140);
+      window->CreateWithSize(128, 140);
       const int x = g_renderer->viewport.width - 145;
       window->Move(x, 17);
       this->AddRendered(window);
@@ -6175,7 +6177,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIChatRoomChangeWnd();
       this->chatRoomChangeWnd = static_cast<UIChatRoomChangeWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6186,7 +6188,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIChatRoomMakeWnd();
       this->chatRoomMakeWnd = static_cast<UIChatRoomMakeWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6197,7 +6199,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIChooseSellBuyWnd();
       this->chooseSellBuyWnd = static_cast<UIChooseSellBuyWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6208,7 +6210,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemSellWnd();
       this->itemSellWnd = static_cast<UIItemSellWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(300, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemSellWndInfo.x), 0, 0, 0);
@@ -6220,7 +6222,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemSellWnd2();
       this->itemSellWnd2 = static_cast<UIItemSellWnd2*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(300, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemSellWndInfo.x), 0, 0, 0);
@@ -6231,7 +6233,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->merchantItemPurchaseWnd;
     if (window == nullptr) {
       window = this->merchantItemPurchaseWnd = new UIMerchantItemPurchaseWnd(0);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(300, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->merchantItemPurchaseWndInfo.x), 0, 0, 0);
@@ -6243,7 +6245,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemPurchaseWnd();
       this->itemPurchaseWnd = static_cast<UIItemPurchaseWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(300, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemPurchaseWndInfo.x), 0, 0, 0);
@@ -6255,7 +6257,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->merchantItemMyShopWnd;
     if (window == nullptr) {
       window = this->merchantItemMyShopWnd = new UIMerchantItemMyShopWnd(0);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(0, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->merchantItemMyShopWndInfo.x), 0, 0, 0);
@@ -6266,7 +6268,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->merchantItemShopWnd;
     if (window == nullptr) {
       window = this->merchantItemShopWnd = new UIMerchantItemShopWnd(0);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(0, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->merchantItemShopWndInfo.x), 0, 0, 0);
@@ -6278,7 +6280,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemShopWnd();
       this->itemShopWnd = static_cast<UIItemShopWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(0, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemShopWndInfo.x), 0, 0, 0);
@@ -6290,7 +6292,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemShopWnd2();
       this->itemShopWnd2 = static_cast<UIItemShopWnd2*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(0, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemShopWndInfo.x), 0, 0, 0);
@@ -6302,7 +6304,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIParaItemShopWnd();
       this->paraItemShopWnd = static_cast<UIParaItemShopWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(0, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemShopWndInfo.x), 0, 0, 0);
@@ -6314,7 +6316,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIParaItemPurchaseWnd();
       this->paraItemPurchaseWnd = static_cast<UIParaItemPurchaseWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(300, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemPurchaseWndInfo.x), 0, 0, 0);
@@ -6326,7 +6328,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIParaResultWnd();
       this->paraResultWnd = static_cast<UIParaResultWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(300, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, 0, 0, 0, 0);
@@ -6337,7 +6339,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->notifyJobLevelUpWnd;
     if (window == nullptr) {
       window = this->notifyJobLevelUpWnd = new UINotifyJobLevelUpWnd;
-      window->SetSize(43, 43);
+      window->CreateWithSize(43, 43);
       window->Move(0, g_renderer->viewport.height - 43);
       this->AddRendered(window);
     }
@@ -6348,7 +6350,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UINotifyLevelUpWnd();
       this->notifyLevelUpWnd = static_cast<UINotifyLevelUpWnd*>(window);
-      window->SetSize(43, 43);
+      window->CreateWithSize(43, 43);
       window->Move(g_renderer->viewport.width - 43, g_renderer->viewport.height - 43);
       this->AddRendered(window);
     }
@@ -6359,7 +6361,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UINotifyQuestWnd();
       this->notifyQuestWnd = static_cast<UINotifyQuestWnd*>(window);
-      window->SetSize(43, 43);
+      window->CreateWithSize(43, 43);
       window->Move(g_renderer->viewport.width - 43, g_renderer->viewport.height - 43);
       this->AddRendered(window);
     }
@@ -6370,7 +6372,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UInCash_CallWnd();
       this->nCashCallWnd = static_cast<UInCash_CallWnd*>(window);
-      window->SetSize(43, 43);
+      window->CreateWithSize(43, 43);
       window->Move(g_renderer->viewport.width - 187, 16);
       this->AddRendered(window);
     }
@@ -6381,7 +6383,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UICardItemIllustWnd();
       this->cardItemIllustWnd = static_cast<UICardItemIllustWnd*>(window);
-      window->SetSize(300, 417);
+      window->CreateWithSize(300, 417);
       window->Move(CenterOnViewportX(0), ScaleByScreenHeight(0));
       this->AddRendered(window);
     }
@@ -6392,7 +6394,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMonsterDisplayWnd();
       this->monsterDisplayWnd = static_cast<UIMonsterDisplayWnd*>(window);
-      window->SetSize(100, 150);
+      window->CreateWithSize(100, 150);
       window->Move(CenterOnViewportX(0), ScaleByScreenHeight(0));
       this->AddRendered(window);
     }
@@ -6403,7 +6405,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIRestartWnd();
       this->restartWnd = static_cast<UIRestartWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6414,7 +6416,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIQuitWnd();
       this->quitWnd = static_cast<UIQuitWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6425,7 +6427,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISkillDescribeWnd();
       this->skillDescribeWnd = static_cast<UISkillDescribeWnd*>(window);
-      window->SetSize(304, 120);
+      window->CreateWithSize(304, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 120);
       this->AddRendered(window);
     }
@@ -6436,7 +6438,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemParamChangeDisplayWnd();
       this->itemParamChangeDisplayWnd = static_cast<UIItemParamChangeDisplayWnd*>(window);
-      window->SetSize(280, 34);
+      window->CreateWithSize(280, 34);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 34);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemParamChangeDisplayWndInfo.x), 0, 0, 0);
@@ -6448,7 +6450,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UICombinedCardItemCollectionWnd();
       this->combinedCardItemCollectionWnd = static_cast<UICombinedCardItemCollectionWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->combinedCardItemCollectionWndInfo.x), 0, 0, 0);
@@ -6460,7 +6462,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemCollectionWnd();
       this->itemCollectionWnd = static_cast<UIItemCollectionWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemCollectionWndInfo.x), 0, 0, 0);
@@ -6472,7 +6474,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemCollection_ComparisonWnd();
       this->itemCollectionComparisonWnd = static_cast<UIItemCollection_ComparisonWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       this->AddRendered(window);
     }
     window->SendMsg(nullptr, UM_SETINFO, 0, 0, 0, 0);
@@ -6483,7 +6485,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UICombinedCardItemCollection_ComparisonWnd();
       this->combinedCardItemCollectionComparisonWnd = static_cast<UICombinedCardItemCollection_ComparisonWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->combinedCardItemCollectionWndInfo.x), 0, 0, 0);
@@ -6492,19 +6494,19 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_NOTICECONFIRMWND:
     window = new UINoticeConfirmWnd();
-    window->SetSize(280, 120);
+    window->CreateWithSize(280, 120);
     window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
     this->AddRendered(window);
     break;
   case WID_DISCONNECTEDSERVERMSGWND:
     window = new UIDisconnectedServerMsgWnd();
-    window->SetSize(280, 120);
+    window->CreateWithSize(280, 120);
     window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
     this->AddRendered(window);
     break;
   case WID_MONSTERINFOWND:
     window = new UIMonsterInfoWnd();
-    window->SetSize(400, 200);
+    window->CreateWithSize(400, 200);
     window->Move(0, 0);
     this->AddRendered(window);
     break;
@@ -6513,7 +6515,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMakeTargetListWnd();
       this->makeTargetListWnd = static_cast<UIMakeTargetListWnd*>(window);
-      window->SetSize(280, 150);
+      window->CreateWithSize(280, 150);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 60);
       this->AddRendered(window);
     }
@@ -6524,7 +6526,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIItemRepairWnd();
       this->itemRepairWnd = static_cast<UIItemRepairWnd*>(window);
-      window->SetSize(280, 150);
+      window->CreateWithSize(280, 150);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 60);
       this->AddRendered(window);
     }
@@ -6535,7 +6537,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIWeaponRefineWnd();
       this->weaponRefineWnd = static_cast<UIWeaponRefineWnd*>(window);
-      window->SetSize(280, 150);
+      window->CreateWithSize(280, 150);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 60);
       this->AddRendered(window);
     }
@@ -6546,7 +6548,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMakeTargetProcessWnd();
       this->makeTargetProcessWnd = static_cast<UIMakeTargetProcessWnd*>(window);
-      window->SetSize(280, 150);
+      window->CreateWithSize(280, 150);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 60);
       this->AddRendered(window);
     }
@@ -6557,7 +6559,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMakeTargetResultWnd();
       this->makeTargetResultWnd = static_cast<UIMakeTargetResultWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 60);
       this->AddRendered(window);
     }
@@ -6565,7 +6567,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_TALKBOXTRAPINPUTWND:
     window = new UITalkboxTrapInputWnd();
-    window->SetSize(280, 120);
+    window->CreateWithSize(280, 120);
     window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 60);
     this->AddRendered(window);
     break;
@@ -6574,7 +6576,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIKeyStrokeWnd();
       this->keyStrokeWnd = static_cast<UIKeyStrokeWnd*>(window);
-      window->SetSize(60, 18);
+      window->CreateWithSize(60, 18);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 60);
       this->AddRendered(window);
     }
@@ -6585,7 +6587,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIEmotionWnd();
       this->emotionWnd = static_cast<UIEmotionWnd*>(window);
-      window->SetSize(375, 260);
+      window->CreateWithSize(375, 260);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 60);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->emotionWndInfo.x), 0, 0, 0);
       this->AddRendered(window);
@@ -6599,7 +6601,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       if (window == nullptr) {
         return nullptr;
       }
-      window->SetSize(298, 380);
+      window->CreateWithSize(298, 380);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(400) - 60);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->cashEmotionListWndInfo.x), 0, 0, 0);
       this->AddRendered(window);
@@ -6614,7 +6616,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIPetInfoWnd();
       this->petInfoWnd = static_cast<UIPetInfoWnd*>(window);
-      window->SetSize(280, 180);
+      window->CreateWithSize(280, 180);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(400) - 60);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->petInfoWndInfo.x), 0, 0, 0);
       this->AddRendered(window);
@@ -6626,7 +6628,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIPetEggListWnd();
       this->petEggListWnd = static_cast<UIPetEggListWnd*>(window);
-      window->SetSize(200, 200);
+      window->CreateWithSize(200, 200);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -6637,7 +6639,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIPetTamingDeceiveWnd();
       this->petTamingDeceiveWnd = static_cast<UIPetTamingDeceiveWnd*>(window);
-      window->SetSize(196, 256);
+      window->CreateWithSize(196, 256);
       window->Move(g_renderer->viewport.width / 2 - 98, g_renderer->viewport.height / 2 - 128);
       this->AddRendered(window);
     }
@@ -6648,7 +6650,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMakingArrowListWnd();
       this->makingArrowListWnd = static_cast<UIMakingArrowListWnd*>(window);
-      window->SetSize(200, 200);
+      window->CreateWithSize(200, 200);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -6659,7 +6661,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISelectCartWnd();
       this->selectCartWnd = static_cast<UISelectCartWnd*>(window);
-      window->SetSize(385, 98);
+      window->CreateWithSize(385, 98);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -6667,19 +6669,19 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_SPELLLISTWND:
     if (this->spellListWnd) {
-      this->Schedule(this->spellListWnd);
+      this->RetireWindow(this->spellListWnd);
       this->spellListWnd = nullptr;
     }
     window = new UISpellListWnd();
       this->spellListWnd = static_cast<UISpellListWnd*>(window);
-    window->SetSize(200, 200);
+    window->CreateWithSize(200, 200);
     window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
     this->AddRendered(window);
     window->Show(WINDOW_VISIBLE);
     break;
   case WID_GRAFFISTRBOXWND:
     window = new UIGraffiStrboxWnd();
-    window->SetSize(280, 120);
+    window->CreateWithSize(280, 120);
     window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 60);
     this->AddRendered(window);
     break;
@@ -6688,7 +6690,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIProhibitListWnd();
       this->prohibitListWnd = static_cast<UIProhibitListWnd*>(window);
-      window->SetSize(500, 400);
+      window->CreateWithSize(500, 400);
       window->Move(CenterOnViewportX(100), ScaleByScreenHeight(100));
       this->AddRendered(window);
     }
@@ -6699,7 +6701,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIBookWnd();
       this->bookWnd = static_cast<UIBookWnd*>(window);
-      window->SetSize(600, 420);
+      window->CreateWithSize(600, 420);
       window->Move(CenterOnViewportX(0), ScaleByScreenHeight(0));
       this->AddRendered(window);
     }
@@ -6710,7 +6712,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIJoinFriendAcceptWnd();
       this->joinFriendAcceptWnd = static_cast<UIJoinFriendAcceptWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -6724,7 +6726,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIHomunInfoWnd();
       this->homunInfoWnd = static_cast<UIHomunInfoWnd*>(window);
-      window->SetSize(280, 208);
+      window->CreateWithSize(280, 208);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(400) - 60);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->homunInfoWndInfo.x), 0, 0, 0);
       this->AddRendered(window);
@@ -6737,7 +6739,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = skillList;
       this->homunculusSkillWnd = skillList;
       skillList->skillTab = SKILL_LIST_TAB_HOMUNCULUS;
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->homunculusSkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->homunculusSkillWndInfo), 0, 0, 0);
@@ -6756,7 +6758,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMerInfoWnd();
       this->mercenaryInfoWnd = static_cast<UIMerInfoWnd*>(window);
-      window->SetSize(280, 180);
+      window->CreateWithSize(280, 180);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(400) - 60);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->merInfoWndInfo.x), 0, 0, 0);
       this->AddRendered(window);
@@ -6765,7 +6767,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_SELECTREPLAYDATAWND:
     window = new UISelectReplayDataWnd();
-    window->SetSize(280, 311);
+    window->CreateWithSize(280, 311);
     window->Move(CenterOnViewportX(320) - 140, CenterOnViewportY(240) - 160);
     this->AddRendered(window);
     break;
@@ -6773,7 +6775,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->replayControlWnd == nullptr) {
       window = new UIReplayControlWnd();
       this->replayControlWnd = static_cast<UIReplayControlWnd*>(window);
-      window->SetSize(197, 138);
+      window->CreateWithSize(197, 138);
       window->Move(ScaleToViewportWidth(640) - 197, ScaleByScreenHeight(480) - 138);
       window->renderLayer = 0;
       this->rendered.sort(WindowLayerGreater());
@@ -6787,7 +6789,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       } else {
         window = this->replayRecordControlWnd = new UIReplayRECControlWnd(REPLAY_RECORDING_WINDOW_MODE_IDLE);
       }
-      window->SetSize(194, 34);
+      window->CreateWithSize(194, 34);
       window->Move(CenterOnViewportX(259), CenterOnViewportY(230));
       this->AddRendered(window);
       this->replayRecordControlWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->replayRecControlWndInfo), 0, 0, 0);
@@ -6795,11 +6797,11 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_NAVIGATIONV4WND:
     if (this->navigationWnd == nullptr) {
-      this->RecordWindowPacket(WID_NAVIGATIONV4WND);
+      this->RecordOpenWindow(WID_NAVIGATIONV4WND);
       g_navigationManager.hideWindow = false;
       window = new UINavigationV4Wnd();
       this->navigationWnd = static_cast<UINavigationV4Wnd*>(window);
-      window->SetSize(272, 338);
+      window->CreateWithSize(272, 338);
       this->navigationWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->navigationWindowInfo.x), 0, 0, 0);
       this->AddRendered(window);
     }
@@ -6807,7 +6809,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_NAVIGATIONHELPWND:
     if (this->LookupWindow(WID_NAVIGATIONHELPWND) == nullptr) {
       window = new UINavigationHelpWnd();
-      window->SetSize(310, 200);
+      window->CreateWithSize(310, 200);
       window->Move(100, 100);
       this->AddRendered(window);
     }
@@ -6821,7 +6823,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
         y = this->navigationWnd->geometry.y;
       }
       window = new UINavigationroadiconWnd();
-      window->SetSize(158, 102);
+      window->CreateWithSize(158, 102);
       window->Move(x + 113, y + 211);
       this->AddRendered(window);
     }
@@ -6835,7 +6837,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
         y = this->navigationWnd->geometry.y;
       }
       window = new UINavigationRuideWnd();
-      window->SetSize(150, 338);
+      window->CreateWithSize(150, 338);
       window->Move(x + 272, y);
       this->AddRendered(window);
     }
@@ -6846,7 +6848,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = skillList;
       this->mercenarySkillWnd = skillList;
       skillList->skillTab = SKILL_LIST_TAB_MERCENARY;
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->mercenarySkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->mercenarySkillWndInfo), 0, 0, 0);
@@ -6862,7 +6864,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIAutoMessageWnd();
       this->autoMessageWnd = static_cast<UIAutoMessageWnd*>(window);
-      window->SetSize(280, 48);
+      window->CreateWithSize(280, 48);
       window->Move(CenterOnViewportX(185), CenterOnViewportY(180));
       this->AddRendered(window);
     }
@@ -6872,7 +6874,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     const int width = g_session.characterCount > 12 ? 783 : 540;
     window = new UISelCharForUServerWnd();
       this->selCharForUServerWnd = static_cast<UISelCharForUServerWnd*>(window);
-    window->SetSize(width, 400);
+    window->CreateWithSize(width, 400);
     window->Move((g_renderer->viewport.width - width) / 2, (g_renderer->viewport.height - 400) / 2);
     this->AddRendered(window);
     break;
@@ -6882,7 +6884,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIChangeNameWnd();
       this->changeNameWnd = static_cast<UIChangeNameWnd*>(window);
-      window->SetSize(184, 105);
+      window->CreateWithSize(184, 105);
       window->Move(CenterOnViewportX(260), CenterOnViewportY(180));
       this->AddRendered(window);
     }
@@ -6893,7 +6895,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIRebirthWnd();
       this->rebirthWnd = static_cast<UIRebirthWnd*>(window);
-      window->SetSize(280, 143);
+      window->CreateWithSize(280, 143);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -6904,7 +6906,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISubChatHisWnd();
       this->subChatHistoryWnd = static_cast<UISubChatHisWnd*>(window);
-      window->SetSize(300, 95);
+      window->CreateWithSize(300, 95);
       this->AddRendered(window);
       this->subChatHistoryWnd->SetId(WID_SUBCHATHISWND);
       this->subChatHistoryWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->subChatHisWndInfo[0].x), 0, 0, 0);
@@ -6916,7 +6918,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISubChatHisWnd();
       this->secondSubChatHistoryWnd = static_cast<UISubChatHisWnd*>(window);
-      window->SetSize(300, 95);
+      window->CreateWithSize(300, 95);
       this->AddRendered(window);
       this->secondSubChatHistoryWnd->SetId(WID_SUBCHATHISWND2);
       this->secondSubChatHistoryWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->subChatHisWndInfo[1].x), 0, 0, 0);
@@ -6928,7 +6930,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIBattleMsgOptionWnd();
       this->battleMsgOptionWnd = static_cast<UIBattleMsgOptionWnd*>(window);
-      window->SetSize(280, 200);
+      window->CreateWithSize(280, 200);
       window->Move(CenterOnViewportX(400), ScaleByScreenHeight(200));
       this->AddRendered(window);
     }
@@ -6939,7 +6941,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISubChatMiniWnd();
       this->subChatMiniWnd = static_cast<UISubChatMiniWnd*>(window);
-      window->SetSize(5, 5);
+      window->CreateWithSize(5, 5);
       this->AddRendered(window);
     }
     window->Show(WINDOW_VISIBLE);
@@ -6952,7 +6954,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMemorialDunWnd();
       this->memorialDunWnd = static_cast<UIMemorialDunWnd*>(window);
-      window->SetSize(200, 150);
+      window->CreateWithSize(200, 150);
       if (g_session.memorialWindowX >= 0 && g_session.memorialWindowY >= 0) {
         window->Move(g_session.memorialWindowX, g_session.memorialWindowY);
       } else {
@@ -6970,7 +6972,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = equipment;
       this->otherEquipWnd = equipment;
       equipment->m_viewOther = 1;
-      window->SetSize(280, 167);
+      window->CreateWithSize(280, 167);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
       g_snapMgr.Add(window);
@@ -6982,7 +6984,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       this->roMapWnd = new UIRoMapWnd();
       window = this->roMapWnd;
-      window->SetSize(g_renderer->viewport.width, g_renderer->viewport.height);
+      window->CreateWithSize(g_renderer->viewport.width, g_renderer->viewport.height);
       window->Move(0, 0);
       this->AddRendered(window);
     }
@@ -6998,7 +7000,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIEscOptionWnd();
       this->escOptionWnd = static_cast<UIEscOptionWnd*>(window);
-      window->SetSize(280, 143);
+      window->CreateWithSize(280, 143);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
     }
@@ -7023,7 +7025,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_JOINTO_BATTLEFIELDWND);
     if (window == nullptr) {
       window = new UIEntryQueueWnd();
-      window->SetSize(350, 350);
+      window->CreateWithSize(350, 350);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->entryQueueWndInfo), 0, 0, 0);
     }
@@ -7053,7 +7055,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_ENTRYQUEUEHELPWND);
     if (window == nullptr) {
       window = new UIEntryQueueHelpWnd();
-      window->SetSize(100, 100);
+      window->CreateWithSize(100, 100);
       this->AddRendered(window);
     }
     window->Show(WINDOW_VISIBLE);
@@ -7062,7 +7064,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->buyingShopMakeWnd;
     if (window == nullptr) {
       window = this->buyingShopMakeWnd = new UIMerchantShopMakeWnd(1);
-      window->SetSize(360, 289);
+      window->CreateWithSize(360, 289);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(200));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->buyingShopMakeWndInfo.x), 0, 0, 0);
@@ -7074,7 +7076,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->buyingShopMirrorItemWnd;
     if (window == nullptr) {
       window = this->buyingShopMirrorItemWnd = new UIMerchantMirrorItemWnd(MERCHANT_MIRROR_BUYING);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(0), ScaleByScreenHeight(120));
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->buyingMirrorItemWndInfo.x), 0, 0, 0);
@@ -7085,7 +7087,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->buyingShopMyItemsWnd;
     if (window == nullptr) {
       window = this->buyingShopMyItemsWnd = new UIMerchantItemMyShopWnd(1);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(0, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->buyingItemMyShopWndInfo.x), 0, 0, 0);
@@ -7096,7 +7098,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->buyingShopItemsWnd;
     if (window == nullptr) {
       window = this->buyingShopItemsWnd = new UIMerchantItemShopWnd(1);
-      window->SetSize(350, 120);
+      window->CreateWithSize(350, 120);
       window->Move(0, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->buyingItemShopWndInfo.x), 0, 0, 0);
@@ -7107,7 +7109,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->buyingShopPurchaseWnd;
     if (window == nullptr) {
       window = this->buyingShopPurchaseWnd = new UIMerchantItemPurchaseWnd(1);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(300, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->buyingItemPurchaseWndInfo.x), 0, 0, 0);
@@ -7118,7 +7120,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->purchaseMirrorItemWnd;
     if (window == nullptr) {
       window = this->purchaseMirrorItemWnd = new UIMerchantMirrorItemWnd(MERCHANT_MIRROR_PURCHASE);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(300, 0);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->buyingMirrorItemWndInfo2.x), 0, 0, 0);
@@ -7130,7 +7132,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new CUICollectionSystemWnd();
       this->collectionSystemWnd = static_cast<CUICollectionSystemWnd*>(window);
-      window->SetSize(196, 256);
+      window->CreateWithSize(196, 256);
       window->Move(g_renderer->viewport.width / 2 - 98, g_renderer->viewport.height / 2 - 128);
       this->AddRendered(window);
     }
@@ -7145,7 +7147,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISecondPasswordInputWnd();
       this->secondPasswordInputWnd = static_cast<UISecondPasswordInputWnd*>(window);
-      window->SetSize(540, 365);
+      window->CreateWithSize(540, 365);
       int x;
       int y;
       for (;;) {
@@ -7173,7 +7175,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->secondPasswordEditWnd;
     if (window == nullptr) {
       window = this->secondPasswordEditWnd = new UISecondPasswordEditWnd;
-      window->SetSize(540, 365);
+      window->CreateWithSize(540, 365);
       int x;
       int y;
       for (;;) {
@@ -7197,7 +7199,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_MERGEITEMWND);
     if (window == nullptr) {
       window = new CMergeItemWnd();
-      window->SetSize(1, 1);
+      window->CreateWithSize(1, 1);
       window->Show(WINDOW_VISIBLE);
       window->Move(static_cast<int>(g_renderer->viewport.width * 0.5), static_cast<int>(g_renderer->viewport.height * 0.5));
       this->AddRendered(window);
@@ -7211,7 +7213,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       break;
     }
-    window->SetSize(300, 150);
+    window->CreateWithSize(300, 150);
     window->Move((g_renderer->viewport.width - window->geometry.width) / 2, (g_renderer->viewport.height - window->Height()) / 2);
     window->Show(WINDOW_VISIBLE);
     this->AddRendered(window);
@@ -7221,7 +7223,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIClanInfoManageWnd();
       this->clanInfoManageWnd = static_cast<UIClanInfoManageWnd*>(window);
-      window->SetSize(400, 317);
+      window->CreateWithSize(400, 317);
       window->Move(ScaleToViewportWidth(0), 147);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->clanInfoManageWndInfo), 0, 0, 0);
@@ -7257,7 +7259,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIBank_NewWnd();
       this->bankNewWnd = static_cast<UIBank_NewWnd*>(window);
-      window->SetSize(280, 153);
+      window->CreateWithSize(280, 153);
       window->Move(static_cast<int>(g_renderer->viewport.width * 0.5 - 140.0), static_cast<int>(g_renderer->viewport.height * 0.5 - 77.0));
       this->AddRendered(window);
     }
@@ -7268,7 +7270,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIGuild_Storage_Log();
       this->guildStorageLogWnd = static_cast<UIGuild_Storage_Log*>(window);
-      window->SetSize(400, 250);
+      window->CreateWithSize(400, 250);
       window->Move(static_cast<int>(g_renderer->viewport.width * 0.5 - 300.0), static_cast<int>(g_renderer->viewport.height * 0.5 - 225.0));
       this->AddRendered(window);
     }
@@ -7283,7 +7285,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       } else {
         window = new UIMerchantItemLogWnd(0);
       }
-      window->SetSize(450, 152);
+      window->CreateWithSize(450, 152);
       window->Move(0, 200);
       window->Show(WINDOW_HIDDEN);
       this->AddRendered(window);
@@ -7294,7 +7296,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIOpenMailBoxWnd();
       this->openMailBoxWnd = static_cast<UIOpenMailBoxWnd*>(window);
-      window->SetSize(43, 43);
+      window->CreateWithSize(43, 43);
       window->Move(g_renderer->viewport.width - 234, 16);
       this->AddRendered(window);
     }
@@ -7305,7 +7307,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIRodexInboxWnd();
       this->rodexInboxWnd = static_cast<UIRodexInboxWnd*>(window);
-      window->SetSize(309, 416);
+      window->CreateWithSize(309, 416);
       window->Move(CenterOnViewportX(100), ScaleByScreenHeight(100));
       this->AddRendered(window);
     }
@@ -7316,7 +7318,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIRodexComposeWnd();
       this->rodexComposeWnd = static_cast<UIRodexComposeWnd*>(window);
-      window->SetSize(300, 400);
+      window->CreateWithSize(300, 400);
       window->Move(CenterOnViewportX(120), ScaleByScreenHeight(120));
       this->AddRendered(window);
     }
@@ -7327,7 +7329,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIRodexContentsWnd();
       this->rodexContentsWnd = static_cast<UIRodexContentsWnd*>(window);
-      window->SetSize(300, 400);
+      window->CreateWithSize(300, 400);
       window->Move(CenterOnViewportX(120), ScaleByScreenHeight(120));
       this->AddRendered(window);
     }
@@ -7337,7 +7339,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_PETEVOLUTIONWND);
     if (window == nullptr) {
       window = new UIPetEvolutionWnd();
-      window->SetSize(290, 400);
+      window->CreateWithSize(290, 400);
       window->Move(static_cast<int>((g_renderer->viewport.width - 290) * 0.5), static_cast<int>((g_renderer->viewport.height - 400) * 0.5));
       this->AddRendered(window);
     }
@@ -7348,7 +7350,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UISecondCostumeWnd();
       this->secondCostumeWnd = static_cast<UISecondCostumeWnd*>(window);
-      window->SetSize(395, 205);
+      window->CreateWithSize(395, 205);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200) + 46);
       window->Show(WINDOW_VISIBLE);
       this->AddRendered(window);
@@ -7358,12 +7360,12 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_MILEAGEWND);
     if (window == nullptr) {
       window = new UIMileageWnd();
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\mileage_bg1.bmp")));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\mileage_bg1.bmp")));
       if (bitmap == nullptr) {
-        window->SetSize(150, 70);
+        window->CreateWithSize(150, 70);
         window->Move(g_renderer->viewport.width - 480, 12);
       } else {
-        window->SetSize(bitmap->image.width, bitmap->image.height);
+        window->CreateWithSize(bitmap->image.width, bitmap->image.height);
         if (this->nCashCallWnd) {
           window->Move(g_renderer->viewport.width - 292, 11);
         } else {
@@ -7379,7 +7381,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIOpenRoulletteWnd();
       this->openRoulletteWnd = static_cast<UIOpenRoulletteWnd*>(window);
-      window->SetSize(43, 43);
+      window->CreateWithSize(43, 43);
       window->Move(g_renderer->viewport.width - 187, 71);
       this->AddRendered(window);
     }
@@ -7391,7 +7393,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       UIRoulletteWnd* roulette = new UIRoulletteWnd();
       window = roulette;
       this->roulletteWnd = roulette;
-      window->SetSize(640, 497);
+      window->CreateWithSize(640, 497);
       window->Move(static_cast<int>(g_renderer->viewport.width * 0.5 - 320.0), static_cast<int>(g_renderer->viewport.height * 0.5 - 240.0));
       this->AddRendered(window);
     }
@@ -7401,7 +7403,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = dynamic_cast<UIFrameWnd*>(this->LookupWindow(WID_ACHIEVEMENTWND));
     if (window == nullptr) {
       window = new UIAchievementWnd();
-      window->SetSize(750, 468);
+      window->CreateWithSize(750, 468);
       window->Move((g_renderer->viewport.width - 750) / 2, (g_renderer->viewport.height - 468) / 2);
       window->Show(WINDOW_VISIBLE);
       this->AddRendered(window);
@@ -7414,7 +7416,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = dynamic_cast<UIFrameWnd*>(this->LookupWindow(WID_ACHTRACINGWND));
     if (window == nullptr) {
       window = new UIAchTracingWnd();
-      window->SetSize(300, 150);
+      window->CreateWithSize(300, 150);
       window->Move(g_renderer->viewport.width - 350, (g_renderer->viewport.height - 150) / 2);
       window->Show(WINDOW_VISIBLE);
       window->renderLayer = 5;
@@ -7427,7 +7429,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->miniMapWnd == nullptr) {
       window = new UIMiniMapWnd();
       this->miniMapWnd = static_cast<UIMiniMapWnd*>(window);
-      window->SetSize(this->miniMapWndInfo.width, this->miniMapWndInfo.height);
+      window->CreateWithSize(this->miniMapWndInfo.width, this->miniMapWndInfo.height);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->miniMapWndInfo), 0, 0, 0);
       window->Show(WINDOW_VISIBLE);
       this->AddRendered(window);
@@ -7437,7 +7439,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->editCtrlWnd == nullptr) {
       window = new UIEditctrlWnd();
       this->editCtrlWnd = static_cast<UIEditctrlWnd*>(window);
-      window->SetSize(250, 42);
+      window->CreateWithSize(250, 42);
       window->Move(g_mouse.x, g_mouse.y);
       window->Show(WINDOW_VISIBLE);
       this->AddRendered(window);
@@ -7447,7 +7449,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->LookupWindow(WID_ROUNDBOXTOOLTIPWND) == nullptr) {
       window = new UIRoundBoxTooltipWnd();
       this->roundBoxTooltipWnd = static_cast<UIRoundBoxTooltipWnd*>(window);
-      window->SetSize(100, 200);
+      window->CreateWithSize(100, 200);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 120);
       this->AddRendered(window);
     } else {
@@ -7459,7 +7461,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_STYLINGSHOPWND);
     if (window == nullptr) {
       window = new UIStylingShopWnd();
-      window->SetSize(480, 330);
+      window->CreateWithSize(480, 330);
       window->Move((g_renderer->viewport.width - 480) / 2, (g_renderer->viewport.height - 330) / 2);
       this->AddRendered(window);
     }
@@ -7470,7 +7472,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UICaptchaRegisterWnd();
       this->captchaRegisterWnd = static_cast<UICaptchaRegisterWnd*>(window);
-      window->SetSize(290, 211);
+      window->CreateWithSize(290, 211);
       window->Move((g_renderer->viewport.width - 290) / 2, (g_renderer->viewport.height - 211) / 2);
       this->AddRendered(window);
     }
@@ -7481,7 +7483,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMacroDetectorWnd();
       this->macroDetectorWnd = static_cast<UIMacroDetectorWnd*>(window);
-      window->SetSize(340, 312);
+      window->CreateWithSize(340, 312);
       window->Move((g_renderer->viewport.width - 340) / 2, (g_renderer->viewport.height - 312) / 2);
       this->AddRendered(window);
     }
@@ -7493,7 +7495,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMacroReporterWnd();
       this->macroReporterWnd = static_cast<UIMacroReporterWnd*>(window);
-      window->SetSize(249, 308);
+      window->CreateWithSize(249, 308);
       window->Move(g_renderer->viewport.width - 299, (g_renderer->viewport.height - 308) / 2);
       this->AddRendered(window);
     }
@@ -7506,7 +7508,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMacroUserInfoWnd();
       this->macroUserInfoWnd = static_cast<UIMacroUserInfoWnd*>(window);
-      window->SetSize(200, 37);
+      window->CreateWithSize(200, 37);
       window->Move((g_renderer->viewport.width - 200) / 2, (g_renderer->viewport.height - 37) / 2);
       this->AddRendered(window);
     }
@@ -7517,7 +7519,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UICaptchaPreviewWnd();
       this->captchaPreviewWnd = static_cast<UICaptchaPreviewWnd*>(window);
-      window->SetSize(220, 90);
+      window->CreateWithSize(220, 90);
       window->Move((g_renderer->viewport.width - 220) / 2, (g_renderer->viewport.height - 90) / 2);
       this->AddRendered(window);
     }
@@ -7529,7 +7531,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       int x = g_renderer->viewport.width - 200;
       int y = 200;
       window = new UIViewCameraInfoWnd();
-      window->SetSize(150, 100);
+      window->CreateWithSize(150, 100);
       if (this->miniMapWnd) {
         x = this->miniMapWnd->geometry.x;
         y = this->miniMapWnd->geometry.height + 20 + this->miniMapWnd->geometry.y;
@@ -7544,7 +7546,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_LAPINEBOXWND:
     if (this->LookupWindow(WID_LAPINEBOXWND) == nullptr) {
       window = new UILapineBoxWnd();
-      window->SetSize(400, 250);
+      window->CreateWithSize(400, 250);
       window->Move((g_renderer->viewport.width - 400) / 2, (g_renderer->viewport.height - 250) / 2);
       this->AddRendered(window);
     }
@@ -7553,7 +7555,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_TRANSMENUWND);
     if (window == nullptr) {
       window = new UITransMenuWnd();
-      window->SetSize(30, 40);
+      window->CreateWithSize(30, 40);
       this->AddRendered(window);
     } else {
       window->Show(WINDOW_VISIBLE);
@@ -7563,7 +7565,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_PREVIEWEQUIPWND:
     if (this->LookupWindow(WID_PREVIEWEQUIPWND) == nullptr) {
       window = new UIPreviewEquipWnd();
-      window->SetSize(280, 260);
+      window->CreateWithSize(280, 260);
       window->Move(
         static_cast<int>((g_renderer->viewport.width - 280) * 0.5f), static_cast<int>((g_renderer->viewport.height - 260) * 0.5f)
       );
@@ -7592,7 +7594,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     if (this->LookupWindow(WID_REFININGWND) == nullptr) {
       window = new UIRefiningWnd();
-      window->SetSize(264, 346);
+      window->CreateWithSize(264, 346);
       window->Move(x, y);
       this->AddRendered(window);
     } else {
@@ -7603,7 +7605,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_LAPINEUPGRADEBOXWND:
     if (this->LookupWindow(WID_LAPINEUPGRADEBOXWND) == nullptr) {
       window = new UILapineUpgradeBoxWnd();
-      window->SetSize(400, 250);
+      window->CreateWithSize(400, 250);
       window->Move((g_renderer->viewport.width - 400) / 2, (g_renderer->viewport.height - 250) / 2);
       this->AddRendered(window);
     } else {
@@ -7613,7 +7615,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_HOTKEYGUIDEWND:
     if (this->LookupWindow(WID_HOTKEYGUIDEWND) == nullptr) {
       window = new UIHotkeyGuideWnd();
-      window->SetSize(934, 498);
+      window->CreateWithSize(934, 498);
       window->Move((g_renderer->viewport.width - 934) / 2, (g_renderer->viewport.height - 498) / 2);
       this->AddRendered(window);
     } else {
@@ -7624,7 +7626,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     UIVideoWnd* video = static_cast<UIVideoWnd*>(this->LookupWindow(WID_VIDEOWND));
     if (video == nullptr) {
       video = new UIVideoWnd();
-      video->SetSize(g_renderer->viewport.width, g_renderer->viewport.height);
+      video->CreateWithSize(g_renderer->viewport.width, g_renderer->viewport.height);
       video->Move(0, 0);
       this->AddRendered(video);
     }
@@ -7634,7 +7636,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_MENUICONWND:
     if (this->LookupWindow(WID_MENUICONWND) == nullptr) {
       window = new UIMenuIconWnd();
-      window->SetSize(220, 197);
+      window->CreateWithSize(220, 197);
       window->Move(0, 225);
       this->AddRendered(window);
     } else {
@@ -7644,7 +7646,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_SHOWWARPWND:
     if (this->LookupWindow(WID_SHOWWARPWND) == nullptr) {
       window = new UIShowWarpWnd();
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(300));
       this->AddRendered(window);
     } else {
@@ -7656,7 +7658,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->LookupWindow(WID_TIPBOXWND) == nullptr) {
       window = new UITipboxWnd();
       this->tipboxWnd = static_cast<UITipboxWnd*>(window);
-      window->SetSize(480, 365);
+      window->CreateWithSize(480, 365);
       window->Move(CenterOnViewportX(120), ScaleByScreenHeight(120));
       this->AddRendered(window);
     } else {
@@ -7668,7 +7670,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->LookupWindow(WID_CASHSHOP_WND) == nullptr) {
       window = new UICashShopWnd();
       this->cashShopWnd = static_cast<UICashShopWnd*>(window);
-      window->SetSize(723, 540);
+      window->CreateWithSize(723, 540);
       window->Move(static_cast<int>((g_renderer->viewport.width - 723) * 0.5), static_cast<int>((g_renderer->viewport.height - 540) * 0.5));
       window->SendMsg(nullptr, UM_SETINFO, 0, 0, 0, 0);
       this->AddRendered(window);
@@ -7677,11 +7679,11 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     break;
   case WID_RENEWQUESTWND:
-    this->RecordWindowPacket(WID_RENEWQUESTWND);
+    this->RecordOpenWindow(WID_RENEWQUESTWND);
     window = this->LookupWindow(static_cast<WindowId>(id));
     if (window == nullptr) {
       window = new UIRenewQuestWnd();
-      window->SetSize(381, 466);
+      window->CreateWithSize(381, 466);
       window->Move((g_renderer->viewport.width - 381) / 2, (g_renderer->viewport.height - 466) / 2);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->questWndPlacement[0]), 0, 0, 0);
@@ -7692,11 +7694,11 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     this->questWndVisible = 1;
     break;
   case WID_RENEWDETAILQUESTINFOWND:
-    this->RecordWindowPacket(WID_RENEWQUESTWND);
+    this->RecordOpenWindow(WID_RENEWQUESTWND);
     window = this->LookupWindow(static_cast<WindowId>(id));
     if (window == nullptr) {
       window = new UIRenewDetailQuestInfoWnd();
-      window->SetSize(342, 412);
+      window->CreateWithSize(342, 412);
       if (UIWindow* quest = this->LookupWindow(WID_RENEWQUESTWND)) {
         window->Move(WindowRight(quest), quest->geometry.y);
       } else {
@@ -7710,7 +7712,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_CHECKATTENDANCEWND:
     if (this->LookupWindow(WID_CHECKATTENDANCEWND) == nullptr) {
       window = new UICheckAttendanceWnd();
-      window->SetSize(488, 413);
+      window->CreateWithSize(488, 413);
       window->Move(static_cast<int>((g_renderer->viewport.width - 488) * 0.5), static_cast<int>((g_renderer->viewport.height - 413) * 0.5));
       this->AddRendered(window);
     } else {
@@ -7721,7 +7723,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->LookupWindow(WID_BARTERMARKETWND) == nullptr) {
       window = new UIBartermarketWnd();
       this->barterMarketWnd = static_cast<UIBartermarketWnd*>(window);
-      window->SetSize(280, 400);
+      window->CreateWithSize(280, 400);
       window->Move(0, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemShopWndInfo.x), 0, 0, 0);
@@ -7733,7 +7735,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->LookupWindow(WID_BARTERITEMPURCHASEWND) == nullptr) {
       window = new UIBarterItemPurchaseWnd();
       this->barterItemPurchaseWnd = static_cast<UIBarterItemPurchaseWnd*>(window);
-      window->SetSize(280, 120);
+      window->CreateWithSize(280, 120);
       window->Move(300, 200);
       this->AddRendered(window);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemPurchaseWndInfo.x), 0, 0, 0);
@@ -7751,7 +7753,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->LookupWindow(WID_EXPANDEDBARTERMARKETWND) == nullptr) {
       window = new UIExpandedBartermarketWnd();
       this->expandedBarterMarketWnd = static_cast<UIExpandedBartermarketWnd*>(window);
-      window->SetSize(366, 366);
+      window->CreateWithSize(366, 366);
       window->Move(200, 200);
       this->AddRendered(window);
     } else {
@@ -7765,7 +7767,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->LookupWindow(WID_EXPANDEDBARTERITEMPURCHASEWND) == nullptr) {
       window = new UIExpandedBarterItemPurchaseWnd();
       this->expandedBarterItemPurchaseWnd = static_cast<UIExpandedBarterItemPurchaseWnd*>(window);
-      window->SetSize(366, 366);
+      window->CreateWithSize(366, 366);
       window->Move(586, 200);
       this->AddRendered(window);
     } else {
@@ -7775,7 +7777,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_NOTEWND:
     if (this->LookupWindow(WID_NOTEWND) == nullptr) {
       window = new UINoteWnd();
-      window->SetSize(358, 275);
+      window->CreateWithSize(358, 275);
       if (UIWindow* shop = this->merchantShopMakeWnd) {
         window->Move(shop->geometry.width + shop->geometry.x + 5, shop->geometry.y);
       } else {
@@ -7791,7 +7793,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_ACCOUNTLIMITEDTOOLWND);
     if (window == nullptr) {
       window = new UIAccountLimitedToolWnd();
-      window->SetSize(390, 350);
+      window->CreateWithSize(390, 350);
       window->Move(g_renderer->viewport.centerX - window->geometry.width / 2, g_renderer->viewport.centerY - window->Height() / 2);
       window->Show(WINDOW_VISIBLE);
       this->AddRendered(window);
@@ -7816,7 +7818,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     if (this->LookupWindow(WID_GRADEENCHANTWND) == nullptr) {
       window = new UIGradeEnchantWnd();
-      window->SetSize(400, 330);
+      window->CreateWithSize(400, 330);
       window->Move(x, y);
       this->AddRendered(window);
     } else {
@@ -7828,7 +7830,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_CHANGEMATERIALWND);
     if (window == nullptr) {
       window = new UIChangeMaterialWnd();
-      window->SetSize(500, 314);
+      window->CreateWithSize(500, 314);
       window->Move(static_cast<int>((g_renderer->viewport.width - 500) * 0.5), static_cast<int>((g_renderer->viewport.height - 314) * 0.5));
       window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       this->AddRendered(window);
@@ -7840,7 +7842,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIAdvenPartyBoardWnd();
       this->advenPartyBoardWnd = static_cast<UIAdvenPartyBoardWnd*>(window);
-      window->SetSize(480, 340);
+      window->CreateWithSize(480, 340);
       window->Move(g_renderer->viewport.centerX - window->geometry.width / 2, g_renderer->viewport.centerY - window->Height() / 2);
       this->AddRendered(window);
       this->advenPartyBoardWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->advenPartyBoardWndInfo.x), 0, 0, 0);
@@ -7851,7 +7853,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIRegisterPartyWnd();
       this->registerPartyWnd = static_cast<UIRegisterPartyWnd*>(window);
-      window->SetSize(220, 215);
+      window->CreateWithSize(220, 215);
       window->Move(g_renderer->viewport.centerX + 240, g_renderer->viewport.centerY + 170);
       this->AddRendered(window);
       this->registerPartyWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->registerPartyWndInfo.x), 0, 0, 0);
@@ -7862,7 +7864,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIRequestJoinPartyWnd();
       this->requestJoinPartyWnd = static_cast<UIRequestJoinPartyWnd*>(window);
-      window->SetSize(220, 160);
+      window->CreateWithSize(220, 160);
       window->Move(g_renderer->viewport.centerX - window->geometry.width / 2, g_renderer->viewport.centerY - window->Height() / 2);
       this->AddRendered(window);
     }
@@ -7872,7 +7874,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIApplyForPartyWnd();
       this->applyForPartyWnd = static_cast<UIApplyForPartyWnd*>(window);
-      window->SetSize(220, 190);
+      window->CreateWithSize(220, 190);
       window->Move(g_renderer->viewport.centerX + 240, g_renderer->viewport.centerY - 170);
       this->AddRendered(window);
       this->applyForPartyWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->applyForPartyWndInfo.x), 0, 0, 0);
@@ -7882,7 +7884,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_REPUTEWND);
     if (window == nullptr) {
       window = new UIReputeWnd();
-      window->SetSize(640, 450);
+      window->CreateWithSize(640, 450);
       window->Move(static_cast<int>((g_renderer->viewport.width - 640u) * 0.5), static_cast<int>((g_renderer->viewport.height - 450u) * 0.5));
       this->AddRendered(window);
     }
@@ -7891,7 +7893,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_ITEMREFORMWND);
     if (window == nullptr) {
       window = new UIItemReformWnd();
-      window->SetSize(440, 260);
+      window->CreateWithSize(440, 260);
       window->Move(static_cast<int>((g_renderer->viewport.width - 440u) * 0.5), static_cast<int>((g_renderer->viewport.height - 260u) * 0.5));
       this->AddRendered(window);
     }
@@ -7900,7 +7902,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_BALLOONOPENBTN);
     if (window == nullptr) {
       window = new UIBalloonOpenBtn();
-      window->SetSize(18, 18);
+      window->CreateWithSize(18, 18);
       window->Move(g_renderer->viewport.width - 200, static_cast<int>(g_renderer->viewport.height * 0.5));
       this->AddRendered(window);
     }
@@ -7910,7 +7912,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIMacroBlackListCheckWnd();
       this->macroBlackListCheckWnd = static_cast<UIMacroBlackListCheckWnd*>(window);
-      window->SetSize(540, 365);
+      window->CreateWithSize(540, 365);
       window->Move((g_renderer->viewport.width - 540) / 2, (g_renderer->viewport.height - 365) / 2);
       this->AddRendered(window);
     }
@@ -7931,7 +7933,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
         this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_CLOSE_BANKING)), 255, 0, 0, 0);
       }
       window = new UIRuneSystemWnd();
-      window->SetSize(910, 539);
+      window->CreateWithSize(910, 539);
       window->Move(
         static_cast<int>((g_renderer->viewport.width - window->geometry.width) * 0.5), static_cast<int>((g_renderer->viewport.height - window->Height()) * 0.5)
       );
@@ -7943,7 +7945,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->LookupWindow(WID_RUNESYSTEM_DECOMRESULTWND);
     if (window == nullptr) {
       window = new UIRuneSystem_DecomResultWnd();
-      window->SetSize(240, 180);
+      window->CreateWithSize(240, 180);
       if (UIWindow* runeSystem = this->LookupWindow(WID_RUNESYSTEMWND)) {
         window->Move(runeSystem->geometry.x + 478, runeSystem->geometry.y + 129);
       }
@@ -7955,7 +7957,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_DEBUFFREMOVEWND:
     if (this->LookupWindow(WID_DEBUFFREMOVEWND) == nullptr) {
       window = new UIDebuffRemoveWnd();
-      window->SetSize(180, 47);
+      window->CreateWithSize(180, 47);
       window->Move(static_cast<int>((g_renderer->viewport.width - 180) * 0.5), static_cast<int>((g_renderer->viewport.height - 47) * 0.5));
       this->AddRendered(window);
     }
@@ -8035,13 +8037,13 @@ void UIWindowMgr::NotifyAcceptWindow(int id) {
 // OFFSET: 0x00A8BA50
 // FUNCTION: fn_51151
 void UIWindowMgr::SendCancel() {
-  if (this->hoverWindow) {
-    this->hoverWindow->SendMsg(nullptr, UM_CANCELPUSH, 0, 0, 0, 0);
+  if (this->focusWindow) {
+    this->focusWindow->SendMsg(nullptr, UM_CANCELPUSH, 0, 0, 0, 0);
     return;
   }
 
   if (this->HasModalWindow()) {
-    this->Top()->SendMsg(nullptr, UM_CANCELPUSH, 0, 0, 0, 0);
+    this->TopModalWindow()->SendMsg(nullptr, UM_CANCELPUSH, 0, 0, 0, 0);
     return;
   }
 
@@ -8054,15 +8056,15 @@ void UIWindowMgr::SendCancel() {
 
 // OFFSET: 0x00A8F670
 // FUNCTION: fn_51152
-void UIWindowMgr::CloseLookedUpWindow(WindowId id) {
+void UIWindowMgr::CloseLayoutWindow(WindowId id) {
   if (UIWindow* found = this->LookupWindow(id)) {
     switch (id) {
     case WID_HOTKEYWND:
-      this->Schedule(this->hotkeyWnd);
+      this->RetireWindow(this->hotkeyWnd);
       this->hotkeyWnd = nullptr;
       break;
     case WID_SEARCH_STORE_INFO:
-      this->Schedule(found);
+      this->RetireWindow(found);
       g_session.ClearStoreSearchResults();
       break;
     case WID_JOINTO_BATTLEFIELDWND:
@@ -8074,7 +8076,7 @@ void UIWindowMgr::CloseLookedUpWindow(WindowId id) {
     case WID_UNKNOWN_171:
     case WID_SHOWINFO_TESTLAYER:
     case WID_EXMACRO_SETUPWND:
-      this->Schedule(found);
+      this->RetireWindow(found);
       break;
     }
   }
@@ -8082,7 +8084,7 @@ void UIWindowMgr::CloseLookedUpWindow(WindowId id) {
 
 // OFFSET: 0x00AA8110
 // FUNCTION: fn_17241
-void UIWindowMgr::CloseWindowExcept251(int id) {
+void UIWindowMgr::CloseWindowFromReplay(int id) {
   if (id != 251) {
     this->CloseWindow(id);
   }
@@ -8090,7 +8092,7 @@ void UIWindowMgr::CloseWindowExcept251(int id) {
 
 // OFFSET: 0x00AA8A90
 // FUNCTION: fn_17246
-void UIWindowMgr::RecordWindowPacket(int argument) {
+void UIWindowMgr::RecordOpenWindow(int argument) {
   if (Replay::Instance().state == REPLAY_STATE_RECORDING &&
       Replay::Instance().header.options.Get(ReplayRecordOption::Item) &&
       Replay::Instance().header.options.Get(ReplayRecordOption::BasicInfo) &&
@@ -8132,7 +8134,7 @@ int UIWindowMgr::GetHotkeyBehavior() {
   }
 
   if (this->modifierKey == VK_SHIFT && !g_windowMgr.inputSuggestionsEnabled) {
-    UIWindow* parent = this->hoverWindow ? this->hoverWindow->parent : nullptr;
+    UIWindow* parent = this->focusWindow ? this->focusWindow->parent : nullptr;
     if (!parent || parent == this->chatWnd || parent->geometry.visible == 0) {
       const int count = g_session.HotkeyCount(0);
       for (int index = 0; index < count; ++index) {
@@ -8149,7 +8151,7 @@ int UIWindowMgr::GetHotkeyBehavior() {
 
 // OFFSET: 0x00A914A0
 // FUNCTION: fn_17161
-void UIWindowMgr::ConstrainSnap(UIWindow* window, int& dx, int& dy, int groupMember) {
+void UIWindowMgr::FindSnapOffset(UIWindow* window, int& dx, int& dy, int groupMember) {
   bool needsHorizontalSnap = true, needsVerticalSnap = true;
   dx = 0;
   dy = 0;
@@ -8221,8 +8223,8 @@ void UIWindowMgr::RemoveBrowser(HWND window) {
   const auto found = this->browsers.find(window);
   if (found != this->browsers.end()) {
     CWebBrowser* browser = found->second;
-    if (browser && browser == this->specialBrowser) {
-      this->specialBrowser = nullptr;
+    if (browser && browser == this->sharedBrowser) {
+      this->sharedBrowser = nullptr;
     }
 
     delete browser;
@@ -8231,24 +8233,24 @@ void UIWindowMgr::RemoveBrowser(HWND window) {
     return;
   }
 
-  if (window == this->specialBrowser->host) {
-    delete this->specialBrowser;
-    this->specialBrowser = nullptr;
+  if (window == this->sharedBrowser->host) {
+    delete this->sharedBrowser;
+    this->sharedBrowser = nullptr;
   }
 }
 
 // OFFSET: 0x00A8C960
 // FUNCTION: fn_17138
-CWebBrowser* UIWindowMgr::EnsureSpecialBrowser(int width, int height) {
-  if (!this->specialBrowser) {
-    this->specialBrowser = new CWebBrowser();
-    if (this->specialBrowser && this->specialBrowser->Create(hWnd, g_instance, width, height)) {
-      CWebBrowser* browser = this->specialBrowser;
+CWebBrowser* UIWindowMgr::EnsureSharedBrowser(int width, int height) {
+  if (!this->sharedBrowser) {
+    this->sharedBrowser = new CWebBrowser();
+    if (this->sharedBrowser && this->sharedBrowser->Create(hWnd, g_instance, width, height)) {
+      CWebBrowser* browser = this->sharedBrowser;
       this->browsers.insert(std::pair<HWND, CWebBrowser*>(browser->host, browser));
     }
   }
 
-  return this->specialBrowser;
+  return this->sharedBrowser;
 }
 
 // OFFSET: 0x00A954C0
@@ -8319,7 +8321,7 @@ UIWindow* UIWindowMgr::CreateLayoutWindow(int id) {
     }
 
     window->SetId(id);
-    window->SetSize(width, height);
+    window->CreateWithSize(width, height);
     if (savedX >= 0 && savedX <= g_renderer->viewport.width - window->geometry.width && savedY >= 0 &&
         savedY <= g_renderer->viewport.height - window->geometry.height) {
       x = savedX;
@@ -8358,7 +8360,7 @@ template std::list<CooldownState>::iterator std::find_if<std::list<CooldownState
 namespace {
   // INLINED
   inline std::list<ShortcutCooldownRecord>::iterator FindCooldownRecord(std::list<ShortcutCooldownRecord>& records, const int& id) {
-    if (!g_session.IsHomunculusSkill(id) && !g_session.IsMercenarySkill(id)) {
+    if (!g_session.IsHomunculusSkill(id) && !g_session.IsMercenaryOrElementalSkill(id)) {
       return std::find_if(records.begin(), records.end(), [&](const ShortcutCooldownRecord& entry) { return entry.id == id; });
     }
 
@@ -8422,12 +8424,12 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
                 }
               }
             }
-          }(g_session.m_requestTimers, index);
+          }(g_session.m_skillCooldowns, index);
         }
 
-        std::list<ShortcutCooldownRecord>& records = g_session.m_requestTimers;
+        std::list<ShortcutCooldownRecord>& records = g_session.m_skillCooldowns;
         std::list<ShortcutCooldownRecord>::iterator record;
-        if (!g_session.IsHomunculusSkill(skill.id) && !g_session.IsMercenarySkill(skill.id)) {
+        if (!g_session.IsHomunculusSkill(skill.id) && !g_session.IsMercenaryOrElementalSkill(skill.id)) {
           record = std::find_if(records.begin(), records.end(), CooldownIdMatches{skill.id});
         } else {
           record = std::find_if(records.begin(), records.end(), [](const ShortcutCooldownRecord& entry) { return entry.id == 9999; });
@@ -8455,9 +8457,9 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       }
     } else if (value.slot != -1) {
       CSkillInfo skill = g_session.LookupSkill(id);
-      std::list<ShortcutCooldownRecord>& records = g_session.m_requestTimers;
+      std::list<ShortcutCooldownRecord>& records = g_session.m_skillCooldowns;
       std::list<ShortcutCooldownRecord>::iterator record;
-      if (!g_session.IsHomunculusSkill(skill.id) && !g_session.IsMercenarySkill(skill.id)) {
+      if (!g_session.IsHomunculusSkill(skill.id) && !g_session.IsMercenaryOrElementalSkill(skill.id)) {
         record = std::find_if(records.begin(), records.end(), CooldownIdMatches{skill.id});
       } else {
         record = std::find(records.begin(), records.end(), 9999);
@@ -8561,7 +8563,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
                 }
               }
             }
-          }(g_session.m_requestTimers, index);
+          }(g_session.m_skillCooldowns, index);
         }
 
         window.SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -8580,7 +8582,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
 // FUNCTION: fn_12588
 void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
   const ModeDragState& value = *reinterpret_cast<const ModeDragState*>(dragState);
-  std::list<ShortcutCooldownRecord>& records = g_session.m_requestTimers;
+  std::list<ShortcutCooldownRecord>& records = g_session.m_skillCooldowns;
 
   if (value.skill != 0) {
     const std::string copiedName = value.skillName;
@@ -8603,7 +8605,7 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
               }
             }
           }
-        }(g_session.m_requestTimers, value, slot);
+        }(g_session.m_skillCooldowns, value, slot);
 
         const std::list<ShortcutCooldownRecord>::iterator record = FindCooldownRecord(records, skill.id);
         if (record != records.end() && record->end > timeGetTime()) {
@@ -8628,7 +8630,7 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
     } else if (value.slot != -1) {
       CSkillInfo skill = g_session.LookupSkill(value.id);
       std::list<ShortcutCooldownRecord>::iterator record;
-      if (!g_session.IsHomunculusSkill(skill.id) && !g_session.IsMercenarySkill(skill.id)) {
+      if (!g_session.IsHomunculusSkill(skill.id) && !g_session.IsMercenaryOrElementalSkill(skill.id)) {
         record = std::find_if(records.begin(), records.end(), CooldownIdMatches{skill.id});
       } else {
         record = std::find_if(records.begin(), records.end(), [](const ShortcutCooldownRecord& entry) { return entry.id == 9999; });
@@ -8686,7 +8688,7 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
                 }
               }
             }
-          }(g_session.m_requestTimers, value, slot);
+          }(g_session.m_skillCooldowns, value, slot);
           this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
           this->Invalidate();
         }
@@ -8709,7 +8711,7 @@ void UIShortCutWnd::OnCreate(int, int) {
   std::memset(this->m_slots, 0, sizeof(this->m_slots));
 
   this->m_bank = new (std::nothrow) UICheckBox();
-  this->m_bank->SetSize(10, 26);
+  this->m_bank->CreateWithSize(10, 26);
   this->m_bank->SetImages(
     "유저인터페이스\\shortcut_2_bts.bmp",
     "유저인터페이스\\shortcut_1_bts.bmp", ""
@@ -8724,7 +8726,7 @@ void UIShortCutWnd::OnCreate(int, int) {
   this->m_decrease->SetBitmap("유저인터페이스\\Shortcut\\btn_minus_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_decrease->SetBitmap("유저인터페이스\\Shortcut\\btn_minus_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_decrease->SetBitmap("유저인터페이스\\Shortcut\\btn_minus_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_decrease->SetSize(this->m_decrease->BitmapWidth(), this->m_decrease->BitmapHeight());
+  this->m_decrease->CreateWithSize(this->m_decrease->BitmapWidth(), this->m_decrease->BitmapHeight());
   this->m_decrease->SetId(ID_MINUS);
   UIBitmapButton* decreaseButton = this->m_decrease;
   decreaseButton->SetDisabled(0);
@@ -8738,7 +8740,7 @@ void UIShortCutWnd::OnCreate(int, int) {
   this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_disable.bmp", BUTTON_STATE_DISABLED, 0);
-  this->m_increase->SetSize(this->m_increase->BitmapWidth(), this->m_increase->BitmapHeight());
+  this->m_increase->CreateWithSize(this->m_increase->BitmapWidth(), this->m_increase->BitmapHeight());
   this->m_increase->SetId(ID_PLUS);
   UIBitmapButton* increaseButton = this->m_increase;
   increaseButton->SetDisabled(0);
@@ -8753,7 +8755,7 @@ void UIShortCutWnd::OnCreate(int, int) {
   this->m_showItems->SetBitmap("유저인터페이스\\Shortcut\\btn_open_itemslot_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_showItems->SetBitmap("유저인터페이스\\Shortcut\\btn_open_itemslot_normal.bmp", BUTTON_STATE_HOVER, 0);
   this->m_showItems->SetBitmap("유저인터페이스\\Shortcut\\btn_open_itemslot_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_showItems->SetSize(this->m_showItems->BitmapWidth(), this->m_showItems->BitmapHeight());
+  this->m_showItems->CreateWithSize(this->m_showItems->BitmapWidth(), this->m_showItems->BitmapHeight());
   this->m_showItems->SetId(ID_SHOW_ITEM_SLOTS);
   UIBitmapButton* showItemsButton = this->m_showItems;
   showItemsButton->SetDisabled(1);
@@ -8766,7 +8768,7 @@ void UIShortCutWnd::OnCreate(int, int) {
   this->m_hideItems->SetBitmap("유저인터페이스\\Shortcut\\btn_close_itemslot_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_hideItems->SetBitmap("유저인터페이스\\Shortcut\\btn_close_itemslot_normal.bmp", BUTTON_STATE_HOVER, 0);
   this->m_hideItems->SetBitmap("유저인터페이스\\Shortcut\\btn_close_itemslot_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_hideItems->SetSize(this->m_hideItems->BitmapWidth(), this->m_hideItems->BitmapHeight());
+  this->m_hideItems->CreateWithSize(this->m_hideItems->BitmapWidth(), this->m_hideItems->BitmapHeight());
   this->m_hideItems->SetId(ID_HIDE_ITEM_SLOTS);
   UIBitmapButton* hideItemsButton = this->m_hideItems;
   hideItemsButton->SetDisabled(0);
@@ -8841,7 +8843,7 @@ void UINewSkillListWnd::OnLBtnDblClk(int x, int y) {
 
 // OFFSET: 0x00A90950
 // FUNCTION: fn_17154
-bool UIWindowMgr::ProcessDialogKey(int, int key) {
+bool UIWindowMgr::UseShortcutByScanCode(int, int key) {
   if (g_session.quitBlocked == 0 || g_session.quitAllowed != 0 || !this->shortCutWnd) {
     return false;
   }
@@ -8935,7 +8937,7 @@ bool UIWindowMgr::ProcessDialogKey(int, int key) {
 
 // OFFSET: 0x00A90D50
 // FUNCTION: fn_52160
-bool UIWindowMgr::ProcessDialogCharacter(int character, int) {
+bool UIWindowMgr::UseShortcutByCharacter(int character, int) {
   if (g_session.quitBlocked == 0 || g_session.quitAllowed != 0 || !this->shortCutWnd) {
     return false;
   }
@@ -9056,7 +9058,7 @@ bool UIWindowMgr::ProcessDialogCharacter(int character, int) {
 
 // OFFSET: 0x00A91120
 // FUNCTION: fn_17155
-void UIWindowMgr::RestoreInput() {
+void UIWindowMgr::FocusFirstEdit() {
   for (std::list<UIWindow*>::iterator it = this->rendered.begin(); it != this->rendered.end(); ++it) {
     UIWindow* window = *it;
     if (window->geometry.visible == 0) {
@@ -9069,14 +9071,14 @@ void UIWindowMgr::RestoreInput() {
         continue;
       }
 
-      if (this->hoverWindow) {
-        this->hoverWindow->OnFinishEdit(child == nullptr ? false : child->GetEditWindow() == this->hoverWindow);
+      if (this->focusWindow) {
+        this->focusWindow->OnFinishEdit(child == nullptr ? false : child->GetEditWindow() == this->focusWindow);
       }
 
-      this->hoverWindow = child->GetEditWindow();
+      this->focusWindow = child->GetEditWindow();
 
-      if (this->hoverWindow) {
-        this->hoverWindow->OnBeginEdit();
+      if (this->focusWindow) {
+        this->focusWindow->OnBeginEdit();
       }
 
       return;
@@ -9091,9 +9093,9 @@ static __forceinline int WaitModal(UIWindowMgr* manager) {
 
     do {
       if (manager->modalCloseResponse != 0) {
-        if (UIWindow* active = manager->Top()) {
+        if (UIWindow* active = manager->TopModalWindow()) {
           active->Show(WINDOW_HIDDEN);
-          manager->Schedule(active);
+          manager->RetireWindow(active);
           manager->modalWindows.pop_back();
         }
 
@@ -9107,9 +9109,9 @@ static __forceinline int WaitModal(UIWindowMgr* manager) {
       }
 
       if (manager->modalResponse != 0) {
-        if (UIWindow* active = manager->Top()) {
+        if (UIWindow* active = manager->TopModalWindow()) {
           active->Show(WINDOW_HIDDEN);
-          manager->Schedule(active);
+          manager->RetireWindow(active);
           manager->modalWindows.pop_back();
         }
 
@@ -9128,7 +9130,7 @@ static __forceinline int WaitModal(UIWindowMgr* manager) {
         manager->modalResponse = 0;
 
         while (!manager->modalWindows.empty()) {
-          manager->Schedule(manager->modalWindows.back());
+          manager->RetireWindow(manager->modalWindows.back());
           manager->modalWindows.pop_back();
         }
 
@@ -9187,11 +9189,11 @@ int UIWindowMgr::Confirm(
 
   this->inputWindow = nullptr;
 
-  if (this->hoverWindow) {
-    this->hoverWindow->OnFinishEdit(0);
+  if (this->focusWindow) {
+    this->focusWindow->OnFinishEdit(0);
   }
 
-  this->hoverWindow = nullptr;
+  this->focusWindow = nullptr;
 
   int response;
   if (box == nullptr) {
@@ -9206,9 +9208,9 @@ int UIWindowMgr::Confirm(
       }
 
       if (this->modalCloseResponse != 0) {
-        if (UIWindow* active = this->Top()) {
+        if (UIWindow* active = this->TopModalWindow()) {
           active->Show(WINDOW_HIDDEN);
-          this->Schedule(active);
+          this->RetireWindow(active);
           this->modalWindows.pop_back();
         }
 
@@ -9222,9 +9224,9 @@ int UIWindowMgr::Confirm(
       }
 
       if (this->modalResponse != 0) {
-        if (UIWindow* active = this->Top()) {
+        if (UIWindow* active = this->TopModalWindow()) {
           active->Show(WINDOW_HIDDEN);
-          this->Schedule(active);
+          this->RetireWindow(active);
           this->modalWindows.pop_back();
         }
 
@@ -9242,7 +9244,7 @@ int UIWindowMgr::Confirm(
         this->modalResponse = 0;
 
         while (!this->modalWindows.empty()) {
-          this->Schedule(this->modalWindows.back());
+          this->RetireWindow(this->modalWindows.back());
           this->modalWindows.pop_back();
         }
 
@@ -9252,7 +9254,7 @@ int UIWindowMgr::Confirm(
     }
   }
 
-  this->RestoreInput();
+  this->FocusFirstEdit();
   return response;
 }
 
@@ -9278,10 +9280,10 @@ int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
   }
   this->inputWindow = nullptr;
 
-  if (this->hoverWindow) {
-    this->hoverWindow->OnFinishEdit(0);
+  if (this->focusWindow) {
+    this->focusWindow->OnFinishEdit(0);
   }
-  this->hoverWindow = nullptr;
+  this->focusWindow = nullptr;
 
   int response;
   if (box == nullptr) {
@@ -9296,9 +9298,9 @@ int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
       }
 
       if (this->modalCloseResponse != 0) {
-        if (UIWindow* active = this->Top()) {
+        if (UIWindow* active = this->TopModalWindow()) {
           active->Show(WINDOW_HIDDEN);
-          this->Schedule(active);
+          this->RetireWindow(active);
           this->modalWindows.pop_back();
         }
 
@@ -9312,9 +9314,9 @@ int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
       }
 
       if (this->modalResponse != 0) {
-        if (UIWindow* active = this->Top()) {
+        if (UIWindow* active = this->TopModalWindow()) {
           active->Show(WINDOW_HIDDEN);
-          this->Schedule(active);
+          this->RetireWindow(active);
           this->modalWindows.pop_back();
         }
 
@@ -9332,7 +9334,7 @@ int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
         this->modalResponse = 0;
 
         while (!this->modalWindows.empty()) {
-          this->Schedule(this->modalWindows.back());
+          this->RetireWindow(this->modalWindows.back());
           this->modalWindows.pop_back();
         }
 
@@ -9342,7 +9344,7 @@ int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
     }
   }
 
-  this->RestoreInput();
+  this->FocusFirstEdit();
   return response;
 }
 
@@ -9366,11 +9368,11 @@ void UIWindowMgr::AddMessageBox(
 
   this->inputWindow = nullptr;
 
-  if (this->hoverWindow) {
-    this->hoverWindow->OnFinishEdit(0);
+  if (this->focusWindow) {
+    this->focusWindow->OnFinishEdit(0);
   }
 
-  this->hoverWindow = nullptr;
+  this->focusWindow = nullptr;
 }
 
 // OFFSET: 0x00AA2230
@@ -9386,15 +9388,15 @@ int UIWindowMgr::RunModal(UIWindow* window) {
 
   this->inputWindow = nullptr;
 
-  if (this->hoverWindow) {
-    this->hoverWindow->OnFinishEdit(0);
+  if (this->focusWindow) {
+    this->focusWindow->OnFinishEdit(0);
   }
 
-  this->hoverWindow = nullptr;
+  this->focusWindow = nullptr;
   this->modalResponse = 0;
   this->modalWindows.push_back(window);
 
   const int response = WaitModal(this);
-  this->RestoreInput();
+  this->FocusFirstEdit();
   return response;
 }

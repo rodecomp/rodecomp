@@ -17,7 +17,7 @@ struct CRagEffect;
 class CMsgEffect;
 class UIPcGage;
 
-int GetSlotLayer(int slot);
+int GetLayerCellIndex(int slot);
 bool IsReadyOrAttackAction(int action);
 
 class CPc : public CGameActor {
@@ -43,10 +43,10 @@ public:
   void SetSprJob(int job) override;
   void SetSprHead(int value) override;
   void SetSprWeapon(std::int64_t weapon) override;
-  void SetSprWeapon2(std::int64_t weapon) override;
-  void SetSprAccessory(int value) override;
-  void SetSprAccessory2(int value) override;
-  void SetSprAccessory3(int value) override;
+  void SetSprWeaponByItem(std::int64_t weapon) override;
+  void SetSprAccessoryBottom(int value) override;
+  void SetSprAccessoryTop(int value) override;
+  void SetSprAccessoryMid(int value) override;
   void SetSprShield(int value) override;
   void SetSprShoe(int value) override;
   void SetImfFileName() override;
@@ -67,7 +67,7 @@ public:
   void SetMadogearType(int value) override;
   bool IsArrowEffectSuppressed() override;
   void SetArrowEffectSuppressed(bool value) override;
-  void RefreshAccessory3() override;
+  void RefreshAccessoryMid() override;
   void SetSex(int value) override;
 
   float CalcMotionSpeedScale(int speed);
@@ -75,7 +75,7 @@ public:
   void AddMsgEffect(CGameObject* effect);
   void RenderBodyOutline(int layer, const float* position, float x, float y, float distanceScale, float scale, float depth, std::uint32_t color);
   bool IsDrawOnTop();
-  const ActionFrame& SelectStanceFrame(int layer, CActRes* actRes, int* animation, int* frame, bool* replaced);
+  const ActionFrame& SelectKickHeadFrame(int layer, CActRes* actRes, int* animation, int* frame, bool* replaced);
   void ApplyLayerEffects(
     SpriteQuad* quad, const SpriteFrameCell* cell, int layer, const tagRECT* box, float shiftX, float distance, float bottomRhw,
     float topRhw, float screenX, float screenY, const std::uint32_t* palette, const SpriteRleImage* image, int* blend, int offsetX,
@@ -96,23 +96,23 @@ public:
   int GetMotionFrameCount(int state);
   int GetActionBase(int state);
   void OffsetLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth);
-  void ResetAppearance();
+  void Init();
   void CloseGaugeWindow();
   CRes* LoadFirstJobAction();
   CRes* LoadFirstJobSprite();
   bool IsTopLayerRobe();
-  void UpdateRidingPalette();
+  void SetDefaultBodyPalette();
   void OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth);
   void DrawRobe(bool drawOnTop, int argument, int* order, const float* position, float x, float y, float distanceScale, float scale, float depth);
   bool IsCostumeOutfit() const;
   int GetDualWieldWeaponType(int first, int second);
   bool HasAppearanceOverride();
-  void DrawBody(int argument, int layer, const float* position, float x, float y, float distanceScale, float scale, float depth);
-  void RenderOverlaySprite(const float* matrix, int);
+  void DrawTransformedBody(int argument, int layer, const float* position, float x, float y, float distanceScale, float scale, float depth);
+  void RenderBodyOnly(const float* matrix, int);
   void UpdateGaugeWindow();
   void DrawLayers(const float* matrix, int blendMode, char blendVariant);
 
-  float* GetExtent(float* extent) const override;
+  float* GetHeadDisplacement(float* extent) const override;
 
   /* 0410 */ unsigned char padding_0410[4];
   /* 0414 */ CMsgEffect* msgEffect;
@@ -238,7 +238,7 @@ public:
   void RegisterPos() override;
   void UnRegisterPos() override;
   void RelaunchStatusStateEffect();
-  void UpdateMsgEffect(bool show);
+  void UpdateTransformEffect(bool show);
   void ApplyFollowOffset(CGameActor* target, float x, float z, int* row, int* column);
   float AdjustFollowDistance(CGameActor* target, float distance);
   void UpdatePendingAction();
@@ -291,10 +291,10 @@ public:
   void SetSprJob(int value) override;
   void SetSprHead(int value) override;
   void SetSprWeapon(std::int64_t weapon) override;
-  void SetSprWeapon2(std::int64_t weapon) override;
-  void SetSprAccessory(int value) override;
-  void SetSprAccessory2(int value) override;
-  void SetSprAccessory3(int value) override;
+  void SetSprWeaponByItem(std::int64_t weapon) override;
+  void SetSprAccessoryBottom(int value) override;
+  void SetSprAccessoryTop(int value) override;
+  void SetSprAccessoryMid(int value) override;
   void SetSprShield(int value) override;
   void SetImfFileName() override;
   void SetHeadPaletteName() override;
@@ -305,7 +305,7 @@ public:
 
   void PlayMotion(int repeat);
   void ReleaseMeshes();
-  void ResetAppearance();
+  void Init();
   void ReleaseGaugeAndShadow();
   void UpdateGaugeWindow();
   granny_world_pose* UpdateAnimation(C3dGrannyModelRes* model);

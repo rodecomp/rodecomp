@@ -55,7 +55,7 @@ void UICaptchaRegisterWnd::OnCreate(int width, int height) {
   directory = static_cast<const std::string&>(FormatOwnedString("%s\\captcha\\", g_applicationDirectory));
 
   this->m_pathText = new UIStaticText();
-  this->m_pathText->SetSize(240, 16);
+  this->m_pathText->CreateWithSize(240, 16);
   this->m_pathText->Move(25, 27);
   this->m_pathText->SetTextFitted(directory.c_str());
   this->AddChild(this->m_pathText);
@@ -64,13 +64,13 @@ void UICaptchaRegisterWnd::OnCreate(int width, int height) {
   EnumerateFileNames(files, directory.c_str(), "*.bmp");
 
   this->m_captchaBitmap = new UIStaticBitmap();
-  this->m_captchaBitmap->SetSize(220, 90);
+  this->m_captchaBitmap->CreateWithSize(220, 90);
   this->m_captchaBitmap->Move(35, 81);
   this->AddChild(this->m_captchaBitmap);
 
   this->m_fileComboBox = new UIComboBoxDefWnd();
   this->m_fileComboBox->dropdownHeight = 80;
-  this->m_fileComboBox->SetSize(240, 18);
+  this->m_fileComboBox->CreateWithSize(240, 18);
   this->m_fileComboBox->Move(25, 53);
   this->m_fileComboBox->SetBorderColor(100, 100, 100);
   this->m_fileComboBox->SetColor(232, 232, 232);
@@ -82,7 +82,7 @@ void UICaptchaRegisterWnd::OnCreate(int width, int height) {
   }
 
   this->m_editCtrl = new UIEditCtrl();
-  this->m_editCtrl->SetSize(200, 16);
+  this->m_editCtrl->CreateWithSize(200, 16);
   this->m_editCtrl->Move(30, 183);
   this->m_editCtrl->maximum = 16;
   this->m_editCtrl->Background(255, 255, 255);
@@ -97,7 +97,7 @@ void UICaptchaRegisterWnd::OnCreate(int width, int height) {
   this->registerButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", BUTTON_STATE_HOVER, 0);
   this->registerButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->registerButton->SetBitmap("유저인터페이스\\btn_ok_dis.bmp", BUTTON_STATE_DISABLED, 0);
-  this->registerButton->SetSize(this->registerButton->BitmapWidth(), this->registerButton->BitmapHeight());
+  this->registerButton->CreateWithSize(this->registerButton->BitmapWidth(), this->registerButton->BitmapHeight());
   this->registerButton->Move(238, 181);
   this->registerButton->SetId(ID_SEND);
   this->AddChild(this->registerButton);

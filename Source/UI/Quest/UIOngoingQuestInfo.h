@@ -19,7 +19,7 @@ public:
   CUIOngoingQuestInfo();
   void OnCreate(int width, int height) override;
   void OnInit() override;
-  void OnFirstAction();
+  void OnTitleIconClick();
   void OnClose();
   virtual void Initialize();
   void UpdateHuntInfo();
@@ -87,7 +87,7 @@ public:
   void Paint() override;
 
   void SetRewardNpc(const std::string& sprite, const std::string& map, int x, int y);
-  void OnPrepareItem(CUIRewardItem* item, const CRewardItemData& data);
+  void OnSelectItem(CUIRewardItem* item, const CRewardItemData& data);
   void OnBindItem(CUIRewardItem* item, const CRewardItemData& data);
   void UpdateHeight();
 

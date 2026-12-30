@@ -7,7 +7,7 @@
 
 // OFFSET: 0x00970E60
 // FUNCTION: fn_13262
-void UIMerchantShopMakeWnd::Refresh() {
+void UIMerchantShopMakeWnd::RestoreSavedShop() {
   CMCStoreInfoBackup& backup = g_session.m_storeInfoBackup;
 
   if ([](const CMCStoreInfoBackup& backup) { return backup.title; }(backup).empty()) {
@@ -33,14 +33,14 @@ void UIMerchantShopMakeWnd::Refresh() {
     }
   }
 
-  const int count = g_session.GetNumMerchantPurchaseSavedItems();
+  const int count = g_session.GetNumShopMakeItems();
 
   for (int index = 0; index < count; ++index) {
-    const ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(index);
-    g_session.AddMerchantMyShopItem(item, this->mode, 0);
+    const ITEM_INFO item = g_session.GetShopMakeItemInfoBySequence(index);
+    g_session.AddMerchantMirrorItem(item, this->mode, 0);
   }
 
-  g_session.ClearMerchantPurchaseSavedItems();
+  g_session.ClearShopMakeItems();
   backup.Restore(this->mode != 0, this->slotCount);
 
   int index = 0;

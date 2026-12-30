@@ -26,7 +26,7 @@ static inline void SetIdentity(CParticle* particle, int id, int group, int colum
 
 // OFFSET: 0x00B6DAC0
 // FUNCTION: fn_46117
-CMapMagicZoneEffect::CMapMagicZoneEffect() : CEffect(EF_MAP_MAGICZONE), spinners(), petals(), ribbon() {
+CMapMagicZoneEffect::CMapMagicZoneEffect() : CEffect(EF_MAP_MAGICZONE), spinners(), sparkles(), ribbon() {
 }
 
 // OFFSET: 0x00B6DB90
@@ -70,10 +70,10 @@ void CMapMagicZoneEffect::Close() {
   }
   this->spinners.clear();
 
-  for (std::vector<CParticle*>::iterator it = this->petals.begin(); it != this->petals.end(); ++it) {
+  for (std::vector<CParticle*>::iterator it = this->sparkles.begin(); it != this->sparkles.end(); ++it) {
     FreeParticle(*it);
   }
-  this->petals.clear();
+  this->sparkles.clear();
 
   for (std::vector<CParticle*>::iterator it = this->ribbon.begin(); it != this->ribbon.end(); ++it) {
     FreeParticle(*it);
@@ -83,7 +83,7 @@ void CMapMagicZoneEffect::Close() {
 
 // OFFSET: 0x00B6DDA0
 // FUNCTION: fn_46225
-inline void CMapMagicZoneEffect::AddPetals() {
+inline void CMapMagicZoneEffect::AddSparkles() {
   for (int index = 0; index < 2; ++index) {
     CParticle* particle = CreateParticle(&this->positionVector, 5);
     if (particle) {
@@ -99,7 +99,7 @@ inline void CMapMagicZoneEffect::AddPetals() {
       particle->alpha = 25;
       particle->animationParameter = -1.0f;
       particle->InitParticleQuad(particle->vertices);
-      this->petals.push_back(particle);
+      this->sparkles.push_back(particle);
     }
   }
 }
@@ -132,7 +132,7 @@ inline void CMapMagicZoneEffect::AddRibbon() {
 void CMapMagicZoneEffect::Open() {
   this->AddSpinner(0);
   this->AddSpinner(1);
-  this->AddPetals();
+  this->AddSparkles();
   this->AddRibbon();
 }
 
@@ -144,7 +144,7 @@ bool CMapMagicZoneEffect::IsAlive() {
 
 // OFFSET: 0x00B6EB70
 // FUNCTION: fn_46228
-inline void CMapMagicZoneEffect::UpdatePetal(CParticle* particle) {
+inline void CMapMagicZoneEffect::UpdateSparkle(CParticle* particle) {
   if (particle) {
     ZoneVector3d corners[4];
     const int angle = particle->columnIndex * 23;
@@ -245,12 +245,12 @@ void CMapMagicZoneEffect::OnProcess() {
     this->UpdateSpinner(particle);
   }
 
-  for (std::vector<CParticle*>::iterator it = this->petals.begin(); it != this->petals.end(); ++it) {
+  for (std::vector<CParticle*>::iterator it = this->sparkles.begin(); it != this->sparkles.end(); ++it) {
     CParticle* particle = *it;
     particle->position = this->positionVector;
     ++particle->elapsedFrames;
 
-    this->UpdatePetal(particle);
+    this->UpdateSparkle(particle);
   }
 
   for (std::vector<CParticle*>::iterator it = this->ribbon.begin(); it != this->ribbon.end(); ++it) {
@@ -419,8 +419,8 @@ void CMapMagicZoneEffect::Render() {
     this->RenderSpinner(*it);
   }
 
-  for (std::vector<CParticle*>::iterator it = this->petals.begin(); it != this->petals.end(); ++it) {
-    this->RenderPetal(*it);
+  for (std::vector<CParticle*>::iterator it = this->sparkles.begin(); it != this->sparkles.end(); ++it) {
+    this->RenderSparkle(*it);
   }
 
   for (std::vector<CParticle*>::iterator it = this->ribbon.begin(); it != this->ribbon.end(); ++it) {
@@ -439,7 +439,7 @@ void CMapMagicZoneEffect::RenderSpinner(CParticle* particle) {
 
 // OFFSET: 0x00B6F1B0
 // FUNCTION: fn_46084
-void CMapMagicZoneEffect::RenderPetal(CParticle* particle) {
+void CMapMagicZoneEffect::RenderSparkle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }

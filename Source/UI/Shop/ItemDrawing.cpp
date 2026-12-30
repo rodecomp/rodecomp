@@ -6,14 +6,14 @@
 
 // OFFSET: 0x008A8D30
 // FUNCTION: fn_11716
-void UIWindow::DrawItemAndQuantityAuxiliary(
+void UIWindow::DrawTintedItemAndQuantity(
   int mode, int x, int y, const ITEM_INFO& item,
   unsigned char identified, unsigned char plain
 ) {
   char text[128] = {};
   g_session.IconPath(item.itemId.c_str(), text, identified);
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
-  this->DrawAuxiliary(mode, x, y, bitmap, true, false);
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
+  this->DrawTintedBitmap(mode, x, y, bitmap, true, false);
 
   if (item.quantity == 0) {
     return;
@@ -43,7 +43,7 @@ void UIWindow::DrawItemIcon(int x, int y, const ITEM_INFO& item, unsigned char i
 void UIWindow::DrawItemIconFromId(int x, int y, const char* id, unsigned char identified) {
   char path[128];
   g_session.IconPath(id, path, identified);
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
 
   if (bitmap) {
     this->DrawBitmap(x, y, bitmap, true);
@@ -53,7 +53,7 @@ void UIWindow::DrawItemIconFromId(int x, int y, const char* id, unsigned char id
 // OFFSET: 0x008A9000
 // FUNCTION: fn_11719
 void UIWindow::DrawItemSlotFrame(int x, int y) {
-  this->DrawBitmap(x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_mid.bmp"))), false);
+  this->DrawBitmap(x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_mid.bmp"))), false);
 }
 
 // OFFSET: 0x008A9040

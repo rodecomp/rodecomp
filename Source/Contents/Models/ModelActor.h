@@ -19,12 +19,12 @@ public:
   virtual void Assign(const C3dModelRes& resource);
   virtual void UpdateMatrix();
   virtual void UpdateBounds();
-  virtual void Prepare(const float* direction, const float* diffuse, const float* ambient);
+  virtual void UpdateFaceColors(const float* direction, const float* diffuse, const float* ambient);
   virtual void Animate(double frame);
   virtual void Update();
   virtual void Draw(const float* matrix, bool clip);
   virtual C3dNode* Find(const char* name);
-  virtual void MarkOccluded(const float* ray);
+  virtual void MarkIfOccluding(const float* ray);
   virtual void SetSpeed(float speed);
   void CopyVolumes(const std::list<ModelVolume*>& source);
   void Fade();
@@ -86,7 +86,7 @@ public:
   ~C3dActorV1() override;
   void Assign(const C3dModelRes& resource) override;
   void UpdateBounds() override;
-  void Prepare(const float* direction, const float* diffuse, const float* ambient) override;
+  void UpdateFaceColors(const float* direction, const float* diffuse, const float* ambient) override;
   void Animate(double frame) override;
   void Update() override;
   void Draw(const float* matrix, bool clip) override;
@@ -105,7 +105,7 @@ public:
   void Assign(const C3dModelRes& resource) override;
   void UpdateMatrix() override;
   void UpdateBounds() override;
-  void Prepare(const float* direction, const float* diffuse, const float* ambient) override;
+  void UpdateFaceColors(const float* direction, const float* diffuse, const float* ambient) override;
   void Animate(double frame) override;
   void Update() override;
   void Draw(const float* matrix, bool clip) override;

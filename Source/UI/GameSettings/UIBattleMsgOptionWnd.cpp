@@ -76,7 +76,7 @@ void UIBattleMsgOptionWnd::OnCreate(int, int height) {
   this->AddBaseButton();
   this->AddCloseButton("ESC", 0);
   this->m_allCheckBox = new UICheckBox();
-  this->m_allCheckBox->SetSize(70, 12);
+  this->m_allCheckBox->CreateWithSize(70, 12);
   this->m_allCheckBox->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", " all on");
   this->m_allCheckBox->Move(20, this->geometry.height - 16);
   this->m_allCheckBox->SetChecked(this->allChecked);
@@ -87,7 +87,7 @@ void UIBattleMsgOptionWnd::OnCreate(int, int height) {
 
 // OFFSET: 0x0091BA20
 // FUNCTION: fn_12606
-int UIBattleMsgOptionWnd::RowAt(int x, int y) {
+int UIBattleMsgOptionWnd::OptionAt(int x, int y) {
   if (x >= 0 && y >= 17 && y < this->m_visibleRows * 20 + 17) {
     const int column = x / this->geometry.width;
     const int target = (y - 17) / 20;
@@ -123,7 +123,7 @@ void UIBattleMsgOptionWnd::OnLBtnDown(int x, int y) {
   }
 
   const int previous = this->hoveredOption;
-  this->hoveredOption = this->RowAt(x, y);
+  this->hoveredOption = this->OptionAt(x, y);
   if (previous != this->hoveredOption) {
     this->Invalidate();
   }
@@ -155,7 +155,7 @@ void UIBattleMsgOptionWnd::OnLBtnDown(int x, int y) {
 // FUNCTION: fn_12707
 void UIBattleMsgOptionWnd::OnMouseHover(int x, int y) {
   const int previous = this->hoveredOption;
-  this->hoveredOption = this->RowAt(x, y);
+  this->hoveredOption = this->OptionAt(x, y);
   if (previous != this->hoveredOption) {
     this->Invalidate();
   }
@@ -198,14 +198,14 @@ void UIBattleMsgOptionWnd::Paint() {
   const int leftHeight = this->geometry.height - 42;
   const int leftCount = leftHeight / 8 + (leftHeight % 8 != 0);
   for (int i = 0; i < leftCount; ++i) {
-    auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+    auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
     this->DrawBitmap(0, 19 + i * 8, left, false);
   }
 
   const int rightHeight = this->geometry.height - 38;
   const int rightCount = rightHeight / 8 + (rightHeight % 8 != 0);
   for (int i = 0; i < rightCount; ++i) {
-    auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+    auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
     this->DrawBitmap(this->geometry.width - right->image.width, 17 + i * 8, right, false);
   }
 
@@ -239,7 +239,7 @@ void UIBattleMsgOptionWnd::Paint() {
     this->DrawTextAt(50, y, *it, 0, 0, 12, 0, 0, 0);
     const bool online = this->optionStates[index] != 0;
     auto* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(
-      Resolve(!online ? "유저인터페이스\\basic_interface\\grp_offline.bmp" : "유저인터페이스\\basic_interface\\grp_online.bmp")
+      ResolveUiFileName(!online ? "유저인터페이스\\basic_interface\\grp_offline.bmp" : "유저인터페이스\\basic_interface\\grp_online.bmp")
     ));
     this->DrawBitmap(27, y, icon, true);
 

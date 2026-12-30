@@ -27,7 +27,7 @@ static void SetLabelFont(UIStaticText* label, int family, int height) {
 // FUNCTION: fn_10788
 void UIMerchantShopTitle::OnCreate(int, int) {
   this->label = new UIStaticText();
-  this->label->SetSize(this->geometry.width - 34, 15);
+  this->label->CreateWithSize(this->geometry.width - 34, 15);
   this->label->Move(31, 8);
   this->label->SetTextFitted("");
   SetLabelFont(this->label, 0, 12);
@@ -42,7 +42,7 @@ void UIMerchantShopTitle::Paint() {
   this->DrawFilledRoundedOutline(0, 0, this->geometry.width, this->geometry.height - 6, color);
   this->DrawRoundedOutline(2, 2, this->geometry.width - 4, this->geometry.height - 10, 0xC3C3C3);
   const int buying = this->buyingShop;
-  CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(buying == 0 ? "유저인터페이스\\shop.bmp" : "유저인터페이스\\buyingshop.bmp")));
+  CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(buying == 0 ? "유저인터페이스\\shop.bmp" : "유저인터페이스\\buyingshop.bmp")));
   this->DrawBitmap(3, 3, icon, true);
 }
 
@@ -91,7 +91,7 @@ void UIMerchantShopTitle::ResetCursor(int x, int y) {
 void UIMerchantShopTitle::OnRBtnDown(int, int) {
   if (g_serviceOptions.Get(TT_SHOPPING_ON_OFF)) {
     g_modeMgr.currentMode->SendMsg(MM_RELEASE_QUEST_SH, 0, 0, 0, 0);
-    g_session.ClearItems1760And1748();
+    g_session.ClearOtherShopLists();
   }
 }
 

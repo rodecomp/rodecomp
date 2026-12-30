@@ -1,7 +1,7 @@
 #include "Render/Primitives/LightmappedPrimitive.h"
 #include "Render/Primitives/TextureQuad.h"
 
-std::uint32_t DepthAlpha(float reciprocalDepth);
+std::uint32_t FogFactor(float reciprocalDepth);
 
 // OFFSET: 0x0055D120
 // FUNCTION: fn_45881
@@ -14,7 +14,7 @@ float DepthToRhw(float depth) {
 
 // OFFSET: 0x0055D190
 // FUNCTION: fn_02100
-std::uint32_t DepthAlpha(float reciprocalDepth) {
+std::uint32_t FogFactor(float reciprocalDepth) {
   float value = ((1.0f / reciprocalDepth) - 10.0f) / 1490.0f;
   const float range = g_depthEnd - g_depthStart;
 

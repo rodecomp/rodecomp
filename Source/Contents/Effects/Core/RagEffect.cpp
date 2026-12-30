@@ -264,7 +264,7 @@ __declspec(safebuffers) void CRagEffect::Endure() {
 
 // OFFSET: 0x00C121A0
 // FUNCTION: fn_20040
-void CRagEffect::BloodDrain() {
+void CRagEffect::EnergyDrain() {
   if (this->stateCnt != 0) {
     return;
   }
@@ -351,7 +351,7 @@ void CRagEffect::FireBall() {
 
 // OFFSET: 0x00C147D0
 // FUNCTION: fn_20047
-void CRagEffect::FireSparks() {
+void CRagEffect::FireFly() {
   if (this->stateCnt != 0) {
     return;
   }
@@ -1101,7 +1101,7 @@ void CRagEffect::SpearBmr() {
     }
   }
 
-  const int direction = this->Get8Dir2(this->parent->render.angle, 1);
+  const int direction = this->Get8DirRounded(this->parent->render.angle, 1);
   this->SetAction(direction, 1, 1);
   this->lastPrim->SetSpriteName("이팩트\\창.spr");
   this->lastPrim->SetActionName("이팩트\\창.act");
@@ -1976,7 +1976,7 @@ bool CRagEffect::EZ2STROnlyEffect() {
 
 // OFFSET: 0x00C153A0
 // FUNCTION: fn_20049
-bool CRagEffect::ProcessEZ2STRC153A0() {
+bool CRagEffect::FireWall() {
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
 
@@ -2019,20 +2019,20 @@ void CRagEffect::Steal() {
 
 // OFFSET: 0x00C3CC40
 // FUNCTION: fn_20112
-bool CRagEffect::ProcessEZ2STRC3CC40() {
+bool CRagEffect::StoneCurse() {
   return this->EZ2STROnlyEffect();
 }
 
 // OFFSET: 0x00C3FE00
 // FUNCTION: fn_20123
-bool CRagEffect::ProcessEZ2STRC3FE00() {
+bool CRagEffect::ProcessEZ2STRAtFeet() {
   return this->ProcessEZ2STR(0.0f, 0.0f, 0.0f) ? true : false;
 }
 
 
 // OFFSET: 0x00C15990
 // FUNCTION: fn_20051
-bool CRagEffect::ProcessEZ2STRC15990() {
+bool CRagEffect::Freeze() {
   if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
     this->stateCnt = 9999;
     return false;
@@ -2043,7 +2043,7 @@ bool CRagEffect::ProcessEZ2STRC15990() {
 
 // OFFSET: 0x00C159D0
 // FUNCTION: fn_20052
-bool CRagEffect::ProcessEZ2STRC159D0() {
+bool CRagEffect::Freezed() {
   if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
     this->stateCnt = 9999;
     return false;
@@ -2719,7 +2719,7 @@ void CRagEffect::SMA(char flag) {
 
 // OFFSET: 0x00C47E10
 // FUNCTION: fn_20160
-void CRagEffect::ShockwaveRing(std::int16_t angle) {
+void CRagEffect::ChemicalProtection(std::int16_t angle) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -2745,7 +2745,7 @@ void CRagEffect::ShockwaveRing(std::int16_t angle) {
 
 // OFFSET: 0x00C552F0
 // FUNCTION: fn_20202
-void CRagEffect::TexturedPulse(const char* name) {
+void CRagEffect::HalfSphere(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -2810,7 +2810,7 @@ void CRagEffect::ColoredFlash(unsigned char flag, unsigned char red, unsigned ch
 
 // OFFSET: 0x00C6F710
 // FUNCTION: fn_20309
-void CRagEffect::TexturedBeam(char flag, const char* name) {
+void CRagEffect::Chemical_V(char flag, const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -2899,7 +2899,7 @@ void CRagEffect::ElementalOrbitSquares(char kind) {
 
 // OFFSET: 0x00C6E370
 // FUNCTION: fn_20302
-void CRagEffect::TorchDustRing(const char* name, char kind, std::int16_t angle) {
+void CRagEffect::Bottom_Ani(const char* name, char kind, std::int16_t angle) {
   char path[64];
 
   CopyVector(this->placement.position, this->parent->placement.position);
@@ -2970,7 +2970,7 @@ void CRagEffect::TorchDustRing(const char* name, char kind, std::int16_t angle) 
 
 // OFFSET: 0x00C6E8F0
 // FUNCTION: fn_20304
-void CRagEffect::TexturedDrop(const char* name, char flag) {
+void CRagEffect::BottomReverb(const char* name, char flag) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -3006,7 +3006,7 @@ void CRagEffect::TexturedDrop(const char* name, char flag) {
 
 // OFFSET: 0x00C549C0
 // FUNCTION: fn_20199
-void CRagEffect::BlackMaximize(const char* name) {
+void CRagEffect::Guard2(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -3091,7 +3091,7 @@ void CRagEffect::WaterBallBurst() {
 
 // OFFSET: 0x00C5A550
 // FUNCTION: fn_20218
-void CRagEffect::TexturedDoubleRing(const char* name, char level) {
+void CRagEffect::Level99GroundGlow(const char* name, char level) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -3140,7 +3140,7 @@ void CRagEffect::TexturedDoubleRing(const char* name, char level) {
 
 // OFFSET: 0x00C41470
 // FUNCTION: fn_20136
-void CRagEffect::TexturedQuadSpin(const char* name, char phase, char kind) {
+void CRagEffect::Bash3D(const char* name, char phase, char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -3177,7 +3177,7 @@ void CRagEffect::TexturedQuadSpin(const char* name, char phase, char kind) {
 
 // OFFSET: 0x00C425A0
 // FUNCTION: fn_45478
-void CRagEffect::TexturedFourRing(const char* name, char kind) {
+void CRagEffect::SquareLightWalls(const char* name, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -3372,7 +3372,7 @@ void CRagEffect::TexturedSkillIcon(const char* name, std::int16_t level, std::in
 
 // OFFSET: 0x00C59960
 // FUNCTION: fn_20214
-void CRagEffect::TrackTarget() {
+void CRagEffect::LineLink2() {
   CGameMode* gameMode = g_modeMgr.GetGameMode();
   const CRenderObject* target = nullptr;
   const CRenderObject& parent = *this->parent;
@@ -3417,7 +3417,7 @@ void CRagEffect::TrackTarget() {
 
 // OFFSET: 0x00C59B80
 // FUNCTION: fn_20215
-void CRagEffect::TrackTargetWide() {
+void CRagEffect::LineLink3() {
   CGameMode* gameMode = g_modeMgr.GetGameMode();
   const CRenderObject* target = nullptr;
   const CRenderObject& parent = *this->parent;
@@ -3462,7 +3462,7 @@ void CRagEffect::TrackTargetWide() {
 
 // OFFSET: 0x00C59DA0
 // FUNCTION: fn_20216
-void CRagEffect::TrackCloud(char kind) {
+void CRagEffect::LineLink(char kind) {
   float scale = 0.0f;
   CGameMode* gameMode = g_modeMgr.GetGameMode();
   const CRenderObject* target = nullptr;
@@ -3513,7 +3513,7 @@ void CRagEffect::TrackCloud(char kind) {
 
 // OFFSET: 0x00C64590
 // FUNCTION: fn_20261
-void CRagEffect::TexturedSlashFan(const char* name) {
+void CRagEffect::Stin(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -3550,7 +3550,7 @@ void CRagEffect::TexturedSlashFan(const char* name) {
 
 // OFFSET: 0x00C66460
 // FUNCTION: fn_20274
-void CRagEffect::TexturedMark(const char* name, char kind) {
+void CRagEffect::Whirlwind(const char* name, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -3597,7 +3597,7 @@ void CRagEffect::TexturedMark(const char* name, char kind) {
 
 // OFFSET: 0x00C61830
 // FUNCTION: fn_20247
-void CRagEffect::TexturedSpray(const char* name) {
+void CRagEffect::RG_Coin(const char* name) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -3630,7 +3630,7 @@ void CRagEffect::TexturedSpray(const char* name) {
 
 // OFFSET: 0x00C54770
 // FUNCTION: fn_20198
-void CRagEffect::TexturedLevelRing(const char* name, int process, char level) {
+void CRagEffect::GroundShockWave(const char* name, int process, char level) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -3679,7 +3679,7 @@ void CRagEffect::TexturedLevelRing(const char* name, int process, char level) {
 
 // OFFSET: 0x00C65F80
 // FUNCTION: fn_20272
-void CRagEffect::FeatherBurst(const char* name, std::int16_t angle, char) {
+void CRagEffect::Baby(const char* name, std::int16_t angle, char) {
   const vector3d& origin = this->parent->placement.position;
   this->placement.position = origin;
 
@@ -3716,7 +3716,7 @@ void CRagEffect::FeatherBurst(const char* name, std::int16_t angle, char) {
 
 // OFFSET: 0x00C661F0
 // FUNCTION: fn_20273
-void CRagEffect::FeatherRing(const char* name, std::int16_t angle, char large) {
+void CRagEffect::SphereWind(const char* name, std::int16_t angle, char large) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -3756,7 +3756,7 @@ void CRagEffect::FeatherRing(const char* name, std::int16_t angle, char large) {
 
 // OFFSET: 0x00C6CB70
 // FUNCTION: fn_20297
-void CRagEffect::TexturedSlam(const char* name, std::int16_t kind, char) {
+void CRagEffect::HaloPicture(const char* name, std::int16_t kind, char) {
   const vector3d& origin = this->parent->placement.position;
   this->placement.position = origin;
 
@@ -3764,7 +3764,7 @@ void CRagEffect::TexturedSlam(const char* name, std::int16_t kind, char) {
     return;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_RISING_FAN, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_HALO_LAYERS, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 1;
@@ -3801,7 +3801,7 @@ void CRagEffect::TexturedSlam(const char* name, std::int16_t kind, char) {
 
 // OFFSET: 0x00C6CDE0
 // FUNCTION: fn_20298
-void CRagEffect::BubbleSpiral(std::int16_t angle, const char*, char flag) {
+void CRagEffect::BeginSpell_150(std::int16_t angle, const char*, char flag) {
   char name[64];
 
   const CRenderObject& parent = *this->parent;
@@ -3815,7 +3815,7 @@ void CRagEffect::BubbleSpiral(std::int16_t angle, const char*, char flag) {
     this->duration = 100;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_GROUND_ARC, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_BEGINSPELL_150, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 27;
@@ -3886,7 +3886,7 @@ void CRagEffect::BubbleSpiral(std::int16_t angle, const char*, char flag) {
 
 // OFFSET: 0x00C6D2C0
 // FUNCTION: fn_20299
-void CRagEffect::BubbleSpiralKind(std::int16_t angle, const char*, char kind) {
+void CRagEffect::BeginSpell_N1(std::int16_t angle, const char*, char kind) {
   char name[64];
 
   const CRenderObject& parent = *this->parent;
@@ -3900,7 +3900,7 @@ void CRagEffect::BubbleSpiralKind(std::int16_t angle, const char*, char kind) {
     this->duration = 100;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_GROUND_ARC_STEP, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_BEGINSPELL_N1, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
 
@@ -4047,7 +4047,7 @@ void CRagEffect::KyrieGuard(const char* name, char kind) {
 
 // OFFSET: 0x00C719E0
 // FUNCTION: fn_20320
-void CRagEffect::TexturedColumn(const char* name, char kind) {
+void CRagEffect::EpiclesisTree(const char* name, char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -4095,7 +4095,7 @@ void CRagEffect::TexturedColumn(const char* name, char kind) {
 
 // OFFSET: 0x00C5B2F0
 // FUNCTION: fn_20220
-void CRagEffect::TexturedSparkle(const char* name) {
+void CRagEffect::LightSphere(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -4136,7 +4136,7 @@ void CRagEffect::TexturedSparkle(const char* name) {
 
 // OFFSET: 0x00C615A0
 // FUNCTION: fn_20246
-void CRagEffect::TexturedSprayKind(const char* name, float spin, char kind) {
+void CRagEffect::RG_Coin2(const char* name, float spin, char kind) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -4181,7 +4181,7 @@ void CRagEffect::TexturedSprayKind(const char* name, float spin, char kind) {
 
 // OFFSET: 0x00C64040
 // FUNCTION: fn_20259
-void CRagEffect::TexturedSlashWave(const char* name, char kind) {
+void CRagEffect::Stin4(const char* name, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -4262,7 +4262,7 @@ void CRagEffect::TexturedSwirl(unsigned char clockwise, const char* name) {
 
 // OFFSET: 0x00C470D0
 // FUNCTION: fn_20155
-void CRagEffect::TexturedFlare(const char* name, char size, float, float) {
+void CRagEffect::BottomElementalField(const char* name, char size, float, float) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -4298,7 +4298,7 @@ void CRagEffect::TexturedFlare(const char* name, char size, float, float) {
 
 // OFFSET: 0x00C45200
 // FUNCTION: fn_20148
-void CRagEffect::TexturedHalo(const char* name, char kind) {
+void CRagEffect::GroundPicture(const char* name, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -4361,7 +4361,7 @@ void CRagEffect::TexturedHalo(const char* name, char kind) {
 
 // OFFSET: 0x00C642E0
 // FUNCTION: fn_20260
-void CRagEffect::TexturedSlashCross(const char* name) {
+void CRagEffect::Stin5(const char* name) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt >= 5) {
@@ -4414,7 +4414,7 @@ void CRagEffect::TexturedSlashCross(const char* name) {
 
 // OFFSET: 0x00C65820
 // FUNCTION: fn_20270
-void CRagEffect::TexturedOrbit(const char* name) {
+void CRagEffect::SoulLink(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -4453,7 +4453,7 @@ void CRagEffect::TexturedOrbit(const char* name) {
 
 // OFFSET: 0x00C612D0
 // FUNCTION: fn_20245
-void CRagEffect::TexturedCross(const char* name, char kind) {
+void CRagEffect::Providence(const char* name, char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -4492,7 +4492,7 @@ void CRagEffect::TexturedCross(const char* name, char kind) {
 
 // OFFSET: 0x00C63D60
 // FUNCTION: fn_20258
-void CRagEffect::TexturedSlashLevel(const char* name, char kind) {
+void CRagEffect::Stin2(const char* name, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -4639,7 +4639,7 @@ void CRagEffect::Magnum2(const char* name) {
 
 // OFFSET: 0x00C69350
 // FUNCTION: fn_20288
-void CRagEffect::TexturedCrossLevel(const char* name, char level) {
+void CRagEffect::GumGang2(const char* name, char level) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -4675,7 +4675,7 @@ void CRagEffect::TexturedCrossLevel(const char* name, char level) {
 
 // OFFSET: 0x00C51AA0
 // FUNCTION: fn_20190
-void CRagEffect::TexturedCrossFade(const char* name) {
+void CRagEffect::GI_Explosion(const char* name) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -4710,7 +4710,7 @@ void CRagEffect::TexturedCrossFade(const char* name) {
 
 // OFFSET: 0x00C5D540
 // FUNCTION: fn_20234
-void CRagEffect::TexturedRain(const char* name, char kind) {
+void CRagEffect::FallingObject(const char* name, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -4775,7 +4775,7 @@ void CRagEffect::TexturedRain(const char* name, char kind) {
 
 // OFFSET: 0x00C65540
 // FUNCTION: fn_20269
-void CRagEffect::SonicWave(char sonic) {
+void CRagEffect::SoulBreaker(char sonic) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -4824,7 +4824,7 @@ void CRagEffect::SonicWave(char sonic) {
 
 // OFFSET: 0x00C69620
 // FUNCTION: fn_20289
-void CRagEffect::TexturedCrossKind(const char* name, char level) {
+void CRagEffect::LightFunnel(const char* name, char level) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -4871,7 +4871,7 @@ void CRagEffect::TexturedCrossKind(const char* name, char level) {
 
 // OFFSET: 0x00C454C0
 // FUNCTION: fn_20149
-void CRagEffect::TexturedGlow(const char* name, char size) {
+void CRagEffect::BottomLightShaft(const char* name, char size) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -4907,7 +4907,7 @@ void CRagEffect::TexturedGlow(const char* name, char size) {
 
 // OFFSET: 0x00C5E240
 // FUNCTION: fn_20238
-void CRagEffect::TexturedScatterArc(const char* name, std::int16_t angle, char phase) {
+void CRagEffect::Peong(const char* name, std::int16_t angle, char phase) {
   std::int16_t startCnt;
   const char kind = phase;
   if (kind == 0) {
@@ -5029,7 +5029,7 @@ void CRagEffect::LineStreak(std::int16_t kind) {
 
 // OFFSET: 0x00C6EAF0
 // FUNCTION: fn_20305
-void CRagEffect::LineStreakKind(std::int16_t kind) {
+void CRagEffect::Chemical3S(std::int16_t kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -5121,7 +5121,7 @@ void CRagEffect::TexturedShieldThrow(const char* name) {
 
 // OFFSET: 0x00C5B580
 // FUNCTION: fn_20221
-void CRagEffect::TexturedCrossStaged(const char* name, char level) {
+void CRagEffect::MapPillar(const char* name, char level) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -5170,7 +5170,7 @@ void CRagEffect::TexturedCrossStaged(const char* name, char level) {
 
 // OFFSET: 0x00C4E3F0
 // FUNCTION: fn_20177
-void CRagEffect::ElectricArc(char kind, std::int16_t) {
+void CRagEffect::Electric2(char kind, std::int16_t) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -5215,7 +5215,7 @@ void CRagEffect::ElectricArc(char kind, std::int16_t) {
 
 // OFFSET: 0x00C63A10
 // FUNCTION: fn_20257
-void CRagEffect::BlueRingStack() {
+void CRagEffect::SMA_Black2() {
   if (this->stateCnt != 0) {
     return;
   }
@@ -5259,7 +5259,7 @@ void CRagEffect::BlueRingStack() {
 
 // OFFSET: 0x00C58F80
 // FUNCTION: fn_20210
-void CRagEffect::WhiteSpray(char kind) {
+void CRagEffect::Intimidate(char kind) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -5311,7 +5311,7 @@ void CRagEffect::WhiteSpray(char kind) {
 
 // OFFSET: 0x00C5D810
 // FUNCTION: fn_20235
-void CRagEffect::TexturedComet(const char* name, char kind) {
+void CRagEffect::SMA3(const char* name, char kind) {
   if (static_cast<std::uint32_t>(this->stateCnt) > 0) {
     return;
   }
@@ -5407,7 +5407,7 @@ void CRagEffect::PokBurst() {
 
 // OFFSET: 0x00C5DB70
 // FUNCTION: fn_20236
-void CRagEffect::TexturedTumble(const char* name, char) {
+void CRagEffect::CartTermination(const char* name, char) {
   const vector3d& origin = this->parent->placement.position;
   this->placement.position = origin;
 
@@ -5501,7 +5501,7 @@ void CRagEffect::LineStreakTextured(std::int16_t kind, const char* name) {
 
 // OFFSET: 0x00C6FC10
 // FUNCTION: fn_20310
-void CRagEffect::ThunderFreeze(int) {
+void CRagEffect::ChookGi_N(int) {
   const vector3d& origin = this->parent->placement.position;
   this->placement.position = origin;
 
@@ -5520,7 +5520,7 @@ void CRagEffect::ThunderFreeze(int) {
   const vector3d offset = {0.0f, 0.0f, 0.0f};
 
   for (int bolt = 0; bolt < total; ++bolt) {
-    this->lastPrim = this->LaunchEffectPrim(PP_DRIFTING_SPARKS, vector3d{offset.x, offset.y, offset.z});
+    this->lastPrim = this->LaunchEffectPrim(PP_DUPLELIGHT, vector3d{offset.x, offset.y, offset.z});
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
     this->lastPrim->duration = this->duration;
     this->lastPrim->slots[0].life = 1;
@@ -5554,7 +5554,7 @@ void CRagEffect::ThunderFreeze(int) {
 
 // OFFSET: 0x00C4A220
 // FUNCTION: fn_20168
-void CRagEffect::WeddingBurst(const char* name, char silent) {
+void CRagEffect::ColorPaper(const char* name, char silent) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -5592,7 +5592,7 @@ void CRagEffect::WeddingBurst(const char* name, char silent) {
 
 // OFFSET: 0x00C5C6B0
 // FUNCTION: fn_20228
-void CRagEffect::TexturedOrbitDust(const char* name, char rise, char kind) {
+void CRagEffect::Map_Particle(const char* name, char rise, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -5644,7 +5644,7 @@ void CRagEffect::TexturedOrbitDust(const char* name, char rise, char kind) {
 
 // OFFSET: 0x00C74DF0
 // FUNCTION: fn_20336
-void CRagEffect::TexturedScatterSphere(const char* name, char flag, int) {
+void CRagEffect::PrimeCharge(const char* name, char flag, int) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -5685,14 +5685,14 @@ void CRagEffect::TexturedScatterSphere(const char* name, char flag, int) {
 
 // OFFSET: 0x00C75AC0
 // FUNCTION: fn_20339
-void CRagEffect::TexturedFloatingDust(const char* name, int) {
+void CRagEffect::RainParticle(const char* name, int) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt >= 1000 || this->stateCnt % 10 != 0) {
     return;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_ORBIT_FADE, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_RAIN_PARTICLE, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
@@ -5763,7 +5763,7 @@ void CRagEffect::Mavka(char flag) {
 
 // OFFSET: 0x00C77600
 // FUNCTION: fn_20345
-void CRagEffect::TexturedFanSweep(const char* name, char wide) {
+void CRagEffect::NewSonicWave(const char* name, char wide) {
   if (this->stateCnt != 0 && this->stateCnt != 20 && this->stateCnt != 40) {
     return;
   }
@@ -5860,7 +5860,7 @@ void CRagEffect::BubbleFanSweep(const char*, char rising) {
 
 // OFFSET: 0x00C76820
 // FUNCTION: fn_20342
-void CRagEffect::TexturedDoubleSpiral(const char* name, int, int) {
+void CRagEffect::SelfScroll(const char* name, int, int) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -5923,7 +5923,7 @@ void CRagEffect::TexturedDoubleSpiral(const char* name, int, int) {
 
 // OFFSET: 0x00C77260
 // FUNCTION: fn_20344
-void CRagEffect::SnowFall(const char*, char kind) {
+void CRagEffect::FrostMistySnow(const char*, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -5977,14 +5977,14 @@ void CRagEffect::SnowFall(const char*, char kind) {
 
 // OFFSET: 0x00C74750
 // FUNCTION: fn_20333
-void CRagEffect::ElectricFan(const char*, std::int16_t fade) {
+void CRagEffect::InfraredScan(const char*, std::int16_t fade) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
     return;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_TRAIL_SHIFT, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_INFRAREDSCAN, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 1;
@@ -6034,7 +6034,7 @@ void CRagEffect::ElectricFan(const char*, std::int16_t fade) {
 
 // OFFSET: 0x00C778B0
 // FUNCTION: fn_20346
-void CRagEffect::TexturedTumbleOrb(const char* name, char flag) {
+void CRagEffect::LinkParticle(const char* name, char flag) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -6074,7 +6074,7 @@ void CRagEffect::TexturedTumbleOrb(const char* name, char flag) {
 
 // OFFSET: 0x00C755E0
 // FUNCTION: fn_20338
-void CRagEffect::TexturedSpread(const char* name, char kind) {
+void CRagEffect::TetraVortexBeams(const char* name, char kind) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -6148,7 +6148,7 @@ void CRagEffect::TexturedSpread(const char* name, char kind) {
 
 // OFFSET: 0x00C75D20
 // FUNCTION: fn_20340
-void CRagEffect::WhiteRingRipple(char size) {
+void CRagEffect::GroundRipples(char size) {
   if (this->stateCnt % 100 != 0) {
     return;
   }
@@ -6224,7 +6224,7 @@ void CRagEffect::WhiteRingRipple(char size) {
 
 // OFFSET: 0x00C762A0
 // FUNCTION: fn_20341
-void CRagEffect::WhiteRingRippleSized(char size) {
+void CRagEffect::GroundRipplesTinted(char size) {
   if (this->stateCnt % 100 != 0) {
     return;
   }
@@ -6296,7 +6296,7 @@ void CRagEffect::WhiteRingRippleSized(char size) {
 
 // OFFSET: 0x00C75050
 // FUNCTION: fn_20337
-void CRagEffect::TexturedSpreadFlat(const char* name, char kind) {
+void CRagEffect::LightBeams(const char* name, char kind) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -6435,7 +6435,7 @@ __declspec(safebuffers) void CRagEffect::RisingSparkles(char colorMode) {
 
 // OFFSET: 0x00C735B0
 // FUNCTION: fn_20328
-void CRagEffect::TexturedTripleOrbit(const char* name) {
+void CRagEffect::GradiusLaser(const char* name) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -6581,14 +6581,14 @@ void CRagEffect::TexturedRisingOrbs(const char* name, char kind) {
 
 // OFFSET: 0x00C76BE0
 // FUNCTION: fn_20343
-void CRagEffect::TexturedForkBolt(const char* name, char flag) {
+void CRagEffect::FlyingNotes(const char* name, char flag) {
   this->placement.position = this->parent->placement.position;
 
   if (this->stateCnt >= 30 || this->stateCnt % 10 != 0) {
     return;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_WANDERING_FLAMES, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_FLYING_NOTES, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
@@ -6837,7 +6837,7 @@ void CRagEffect::MonsterSpriteBurst(char kind) {
 
 // OFFSET: 0x00C78A40
 // FUNCTION: fn_20350
-__declspec(safebuffers) bool CRagEffect::AgilityChange(char increase, const std::string& textureName) {
+__declspec(safebuffers) bool CRagEffect::StatusChange(char increase, const std::string& textureName) {
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
   RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0u, 0xFF000000u, 0.0f, 0.0f};
   g_renderer->Project(&this->parent->placement.position.x, view, vertex);
@@ -6932,7 +6932,7 @@ __declspec(safebuffers) bool CRagEffect::AgilityChange(char increase, const std:
 
 // OFFSET: 0x00C79130
 // FUNCTION: fn_20351
-void CRagEffect::TexturedDescendingRings(const char* name, char flag) {
+void CRagEffect::Stretch(const char* name, char flag) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -6941,7 +6941,7 @@ void CRagEffect::TexturedDescendingRings(const char* name, char flag) {
   }
 
   CopyVector(this->placement.position, this->parent->placement.position);
-  this->lastPrim = this->LaunchEffectPrim(PP_RISE_FOLLOW, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_STRETCH, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
@@ -6983,7 +6983,7 @@ void CRagEffect::TexturedDescendingRings(const char* name, char flag) {
 
 // OFFSET: 0x00C79F10
 // FUNCTION: fn_20355
-void CRagEffect::TexturedRisingPillar(const char* name, char) {
+void CRagEffect::GThunder(const char* name, char) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -6991,7 +6991,7 @@ void CRagEffect::TexturedRisingPillar(const char* name, char) {
     return;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_RANDOM_SPIN, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_SPIN_SQUARES, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 1;
@@ -7023,7 +7023,7 @@ void CRagEffect::TexturedRisingPillar(const char* name, char) {
 
 // OFFSET: 0x00C793A0
 // FUNCTION: fn_20352
-void CRagEffect::CloudBurst() {
+void CRagEffect::TripleAttack4() {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt <= 1) {
@@ -7071,7 +7071,7 @@ void CRagEffect::CloudBurst() {
 
 // OFFSET: 0x00C79820
 // FUNCTION: fn_20353
-void CRagEffect::CloudSpread() {
+void CRagEffect::DarkPiercing() {
   this->placement.position.x = this->parent->placement.position.x;
   this->placement.position.y = this->parent->placement.position.y;
   this->placement.position.z = this->parent->placement.position.z;
@@ -7127,13 +7127,13 @@ void CAbleToMakeEffect::LaunchGreenCasting() {
 
 // OFFSET: 0x00C7A170
 // FUNCTION: fn_20356
-void CRagEffect::FrostSplash(int, int) {
+void CRagEffect::WaterSmoke(int, int) {
   if (this->stateCnt != 0) {
     return;
   }
 
   this->placement.position = this->parent->placement.position;
-  this->lastPrim = this->LaunchEffectPrim(PP_FALLING_PETALS2, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_WATER_SMOKE, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 1;
@@ -7249,7 +7249,7 @@ void CRagEffect::FrostSplash(int, int) {
 
 // OFFSET: 0x00C710C0
 // FUNCTION: fn_20318
-__declspec(safebuffers) void CRagEffect::TintedRisingSparkles(char) {
+__declspec(safebuffers) void CRagEffect::Enervation(char) {
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
   RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0u, 0xFF000000u, 0.0f, 0.0f};
   auto& state = *this;
@@ -7299,7 +7299,7 @@ __declspec(safebuffers) void CRagEffect::TintedRisingSparkles(char) {
 
 // OFFSET: 0x00C71C60
 // FUNCTION: fn_20321
-void CRagEffect::SpriteRing(char kind) {
+void CRagEffect::SprLightPrint(char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -7457,7 +7457,7 @@ void CRagEffect::GreenRocketPunch() {
 
 // OFFSET: 0x00C6FF90
 // FUNCTION: fn_20311
-void CRagEffect::TexturedQuadRing(std::int16_t baseAlpha, const char* name, char kind) {
+void CRagEffect::CastingWall(std::int16_t baseAlpha, const char* name, char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -7566,7 +7566,7 @@ void CRagEffect::TexturedQuadRing(std::int16_t baseAlpha, const char* name, char
 
 // OFFSET: 0x00C704E0
 // FUNCTION: fn_20312
-void CRagEffect::TexturedTwinkleRing(const char* name, char level) {
+void CRagEffect::CirclePower2(const char* name, char level) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -7713,7 +7713,7 @@ void CRagEffect::TetraVortexPillar(char kind) {
 
 // OFFSET: 0x00C721A0
 // FUNCTION: fn_20323
-void CRagEffect::BlueFireballVolley() {
+void CRagEffect::FireBall4() {
   if (this->stateCnt == 5) {
     g_soundMgr->PlayWave("effect\\EF_FireBall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
@@ -7835,7 +7835,7 @@ void CRagEffect::BlueFireballVolley() {
 
 // OFFSET: 0x00C72960
 // FUNCTION: fn_20324
-void CRagEffect::PaleFireballVolley() {
+void CRagEffect::FireBall5() {
   if (this->stateCnt == 5) {
     g_soundMgr->PlayWave("effect\\EF_FireBall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
@@ -7958,7 +7958,7 @@ void CRagEffect::PaleFireballVolley() {
 
 // OFFSET: 0x00C68200
 // FUNCTION: fn_20283
-void CRagEffect::AlphaCenterStream() {
+void CRagEffect::TripleAttack3() {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt > 8) {
@@ -8001,7 +8001,7 @@ void CRagEffect::AlphaCenterStream() {
 
 // OFFSET: 0x00C68600
 // FUNCTION: fn_20284
-void CRagEffect::CloudDrift() {
+void CRagEffect::TripleAttack() {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt <= 1) {
@@ -8054,7 +8054,7 @@ void CRagEffect::CloudDrift() {
 
 // OFFSET: 0x00C68F20
 // FUNCTION: fn_20287
-void CRagEffect::ScatterItemIcons(char kind) {
+void CRagEffect::Twilight(char kind) {
   const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
   this->placement.position.x = player->placement.position.x;
   this->placement.position.y = player->placement.position.y;
@@ -8157,7 +8157,7 @@ void CRagEffect::Vallentine(char kind) {
 
 // OFFSET: 0x00C6C6A0
 // FUNCTION: fn_20296
-void CRagEffect::TexturedSpinShards(const char* name, char kind) {
+void CRagEffect::WanderingNotes(const char* name, char kind) {
   this->placement.position.x = this->parent->placement.position.x;
   this->placement.position.y = this->parent->placement.position.y;
   this->placement.position.z = this->parent->placement.position.z;
@@ -8166,7 +8166,7 @@ void CRagEffect::TexturedSpinShards(const char* name, char kind) {
     return;
   }
 
-  CEffectPrim* prim = this->LaunchEffectPrim(PP_WANDERING_FLAMES2, vector3d{0.0f, 0.0f, 0.0f});
+  CEffectPrim* prim = this->LaunchEffectPrim(PP_SWARMING_NOTES, vector3d{0.0f, 0.0f, 0.0f});
   if (prim == nullptr) {
     return;
   }
@@ -8232,7 +8232,7 @@ void CRagEffect::TexturedSpinShards(const char* name, char kind) {
 
 // OFFSET: 0x00C69B00
 // FUNCTION: fn_20291
-void CRagEffect::HealCloudRings() {
+void CRagEffect::Wind() {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -8314,7 +8314,7 @@ void CRagEffect::HealCloudRings() {
 
 // OFFSET: 0x00C6BF40
 // FUNCTION: fn_20295
-void CRagEffect::WhiteLightSparkle(char kind) {
+void CRagEffect::YellowFly(char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -8409,10 +8409,10 @@ void CRagEffect::WhiteLightSparkle(char kind) {
 
 // OFFSET: 0x00C6B780
 // FUNCTION: fn_20294
-void CRagEffect::FrostScatter(char swapAxes, char narrow) {
+void CRagEffect::WaterfallSpray(char swapAxes, char narrow) {
   if (this->stateCnt == 0) {
     this->placement.position = this->parent->placement.position;
-    this->lastPrim = this->LaunchEffectPrim(PP_FALLING_PETALS, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim = this->LaunchEffectPrim(PP_WATERFALL_SPRAY, vector3d{0.0f, 0.0f, 0.0f});
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
     this->lastPrim->duration = this->duration;
     this->lastPrim->totalTexture = 1;
@@ -8516,7 +8516,7 @@ void CRagEffect::FrostScatter(char swapAxes, char narrow) {
 
 // OFFSET: 0x00C6A1E0
 // FUNCTION: fn_20292
-void CRagEffect::AlphaDownRipples(const char* name, char kind) {
+void CRagEffect::WarpZone2(const char* name, char kind) {
   int slot;
   if (this->stateCnt == 99999998) {
     this->stateCnt = 0;
@@ -8833,7 +8833,7 @@ __declspec(safebuffers) void CRagEffect::ColdHit() {
 
 // OFFSET: 0x00C3D100
 // FUNCTION: fn_20114
-bool CRagEffect::ProcessEZ2STRAtTarget() {
+bool CRagEffect::Suicide() {
   this->deltaPos2 = this->parent->placement.position;
   this->parent->placement.position = this->deltaPos;
   if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
@@ -8940,7 +8940,7 @@ __declspec(safebuffers) void CRagEffect::TurnUndead() {
 
 // OFFSET: 0x00C59610
 // FUNCTION: fn_20213
-void CRagEffect::SakuraFireArrow() {
+void CRagEffect::Kouenka() {
   auto stored = [&]() -> CEffectPrim* { return this->lastPrim; };
   CopyVector(this->placement.position, this->parent->placement.position);
 
@@ -9156,7 +9156,7 @@ void CRagEffect::SevereRainstormCylinder(int, const char*, char alpha, float dis
 
 // OFFSET: 0x00C1E4A0
 // FUNCTION: fn_20078
-bool CRagEffect::ProcessEZ2STRRaised() {
+bool CRagEffect::LightBolt() {
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
 
@@ -9447,7 +9447,7 @@ void CRagEffect::SpawnActorHallucination() {
 
 // OFFSET: 0x00C1FE80
 // FUNCTION: fn_20085
-void CRagEffect::NapalmFragments() {
+void CRagEffect::NapalmBeat() {
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
   const RagEffectFaceVertex vertex = ProjectFaceVertex(view, this->parent->placement.position);
   this->tlvertX = vertex.x;
@@ -9496,7 +9496,7 @@ bool CRagEffect::OnProcess2() {
     this->Demonstration();
     break;
   case EF_TELEPORTATION2:
-    this->TeleportRings("effect\\Magic_Violet.tga", 0);
+    this->Teleportation2("effect\\Magic_Violet.tga", 0);
     break;
   case EF_PHARMACY_OK:
     if (this->stateCnt == 0) {
@@ -9521,49 +9521,49 @@ bool CRagEffect::OnProcess2() {
   case EF_WATERFALL:
     this->Waterfall("", 0, 0, 0);
     for (int index = 0; index < 40; ++index) {
-      this->FrostScatter(0, 0);
+      this->WaterfallSpray(0, 0);
     }
     break;
   case EF_WATERFALL_90:
     this->Waterfall("", 1, 0, 0);
     for (int index = 0; index < 40; ++index) {
-      this->FrostScatter(1, 0);
+      this->WaterfallSpray(1, 0);
     }
     break;
   case EF_WATERFALL_SMALL:
     this->Waterfall("", 0, 1, 0);
     for (int index = 0; index < 20; ++index) {
-      this->FrostScatter(0, 1);
+      this->WaterfallSpray(0, 1);
     }
     break;
   case EF_WATERFALL_SMALL_90:
     this->Waterfall("", 1, 1, 0);
     for (int index = 0; index < 20; ++index) {
-      this->FrostScatter(1, 1);
+      this->WaterfallSpray(1, 1);
     }
     break;
   case EF_WATERFALL_T2:
     this->Waterfall("", 0, 0, 1);
     for (int index = 0; index < 40; ++index) {
-      this->FrostScatter(0, 0);
+      this->WaterfallSpray(0, 0);
     }
     break;
   case EF_WATERFALL_T2_90:
     this->Waterfall("", 1, 0, 1);
     for (int index = 0; index < 40; ++index) {
-      this->FrostScatter(1, 0);
+      this->WaterfallSpray(1, 0);
     }
     break;
   case EF_WATERFALL_SMALL_T2:
     this->Waterfall("", 0, 1, 1);
     for (int index = 0; index < 20; ++index) {
-      this->FrostScatter(0, 1);
+      this->WaterfallSpray(0, 1);
     }
     break;
   case EF_WATERFALL_SMALL_T2_90:
     this->Waterfall("", 1, 1, 1);
     for (int index = 0; index < 20; ++index) {
-      this->FrostScatter(1, 1);
+      this->WaterfallSpray(1, 1);
     }
     break;
   case EF_FORESTLIGHT:
@@ -9586,7 +9586,7 @@ bool CRagEffect::OnProcess2() {
     break;
   case EF_SPRINKLESAND:
     for (int index = 0; index < 20; ++index) {
-      this->ThunderSparks();
+      this->SprinkleSand();
     }
     break;
   case EF_LOUD:
@@ -9606,7 +9606,7 @@ bool CRagEffect::OnProcess2() {
     this->HealRingSparkle("effect\\ring_white.tga", 0);
     break;
   case EF_EXIT2:
-    this->TeleportSpiral("effect\\ring_purple.tga");
+    this->Exit2("effect\\ring_purple.tga");
     break;
   case EF_GLASSWALL2:
     if (!this->GlassWallRising("effect\\alpha_down.tga")) {
@@ -9614,10 +9614,10 @@ bool CRagEffect::OnProcess2() {
     }
     break;
   case EF_READYPORTAL2:
-    this->BlueRingWave();
+    this->ReadyPortal2();
     break;
   case EF_PORTAL2:
-    this->VioletRingCloud(0);
+    this->Portal2(0);
     break;
   case EF_BOTTOM_MAG:
     this->TexturedPulseKind("effect\\ring_red.tga", 0);
@@ -9629,25 +9629,25 @@ bool CRagEffect::OnProcess2() {
     this->HealBurst("effect\\alpha_down.tga", 1);
     break;
   case EF_WARPZONE2:
-    this->AlphaDownRipples("effect\\ring_blue.tga", 0);
+    this->WarpZone2("effect\\ring_blue.tga", 0);
     break;
   case EF_HEAL4:
     this->HealRingSparkle("effect\\ring_white.tga", 1);
     break;
   case EF_FOOT:
-    this->TexturedRise("effect\\foot_l_b.tga", 0);
+    this->Foot("effect\\foot_l_b.tga", 0);
     break;
   case EF_FOOT2:
-    this->TexturedRise("effect\\foot_r_b.tga", 0);
+    this->Foot("effect\\foot_r_b.tga", 0);
     break;
   case EF_BEGINASURA:
     this->BeginAsura(0);
     break;
   case EF_TRIPLEATTACK:
-    this->CloudDrift();
+    this->TripleAttack();
     break;
   case EF_HITLINE:
-    this->WhiteSparks(0);
+    this->HitLine(0);
     break;
   case EF_HPTIME:
     this->TexturedRisingOrbs("effect\\white02.bmp", 0);
@@ -9684,10 +9684,10 @@ bool CRagEffect::OnProcess2() {
     this->CALLZONE("effect\\white02.bmp");
     break;
   case EF_PORTAL3:
-    this->VioletRingCloud(3);
+    this->Portal2(3);
     break;
   case EF_COUPLECASTING:
-    this->TexturedSpellRings("effect\\ring_red.tga");
+    this->PinkSpellRings("effect\\ring_red.tga");
     break;
   case EF_HEARTCASTING:
     if (this->stateCnt == 0) {
@@ -9695,48 +9695,48 @@ bool CRagEffect::OnProcess2() {
       PlayEffectWaveAt<66>(*this, "effect\\EF_BeginSpell.wav", 0.0f);
 
       const float cell = 0.27f;
-      this->RingRedPulse("effect\\ring_red.tga", 0 * cell, 37 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", -13 * cell, 44 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", -29 * cell, 48 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", -46 * cell, 42 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", -56 * cell, 26 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", -57 * cell, 6 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", -51 * cell, -12 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", -40 * cell, -26 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", -25 * cell, -38 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", -10 * cell, -47 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 0 * cell, -60 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 11 * cell, -47 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 26 * cell, -38 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 41 * cell, -26 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 52 * cell, -12 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 58 * cell, 6 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 57 * cell, 26 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 47 * cell, 42 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 30 * cell, 48 * cell);
-      this->RingRedPulse("effect\\ring_red.tga", 14 * cell, 44 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 0 * cell, 37 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", -13 * cell, 44 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", -29 * cell, 48 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", -46 * cell, 42 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", -56 * cell, 26 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", -57 * cell, 6 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", -51 * cell, -12 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", -40 * cell, -26 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", -25 * cell, -38 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", -10 * cell, -47 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 0 * cell, -60 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 11 * cell, -47 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 26 * cell, -38 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 41 * cell, -26 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 52 * cell, -12 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 58 * cell, 6 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 57 * cell, 26 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 47 * cell, 42 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 30 * cell, 48 * cell);
+      this->HeartCastingPillar("effect\\ring_red.tga", 14 * cell, 44 * cell);
     }
     break;
   case EF_ENTRY2:
-    this->PortalRings();
+    this->Entry2();
     break;
   case EF_SAINTWING:
     this->TexturedPair("effect\\wing003.bmp");
     break;
   case EF_SPHEREWIND:
     for (int angle = 0; angle < 45; angle += 9) {
-      this->FeatherRing("effect\\blue_ivy.bmp", static_cast<std::int16_t>(angle), 0);
+      this->SphereWind("effect\\blue_ivy.bmp", static_cast<std::int16_t>(angle), 0);
     }
     break;
   case EF_COLORPAPER:
     for (int index = 0; index < 50; ++index) {
-      this->WeddingBurst("effect\\white02.bmp", 0);
+      this->ColorPaper("effect\\white02.bmp", 0);
     }
     break;
   case EF_LIGHTSPHERE:
-    this->TexturedAura("effect\\thunder_center.bmp", 0);
+    this->FacingTexture("effect\\thunder_center.bmp", 0);
     for (int index = 0; index < 80; ++index) {
-      this->TexturedSparkle("effect\\white02.bmp");
+      this->LightSphere("effect\\white02.bmp");
     }
     break;
   case EF_GHOST:
@@ -9759,10 +9759,10 @@ bool CRagEffect::OnProcess2() {
       }
       this->parent->SetColor(-1, 255, 0, 255);
     }
-    this->SonicWave(0);
+    this->SoulBreaker(0);
     break;
   case EF_LEVEL99_4:
-    this->FreezingCircle(1);
+    this->FloatingMotes(1);
     break;
   case EF_VALLENTINE:
     this->Vallentine(0);
@@ -9775,8 +9775,8 @@ bool CRagEffect::OnProcess2() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<68>(*this, "effect\\프레셔.wav", 0.0f);
     }
-    this->TexturedRain("effect\\cross_old.bmp", 0);
-    this->TexturedLevelRing("effect\\explosive_1_128.bmp", -28, 0);
+    this->FallingObject("effect\\cross_old.bmp", 0);
+    this->GroundShockWave("effect\\explosive_1_128.bmp", -28, 0);
     break;
   case EF_BASH3D:
     if (this->stateCnt == 22) {
@@ -9784,7 +9784,7 @@ bool CRagEffect::OnProcess2() {
       PlayEffectWaveAt<69>(*this, "effect\\세크리파이스.wav", 0.0f);
     }
     for (int phase = 0; phase < 5; ++phase) {
-      this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 0);
+      this->Bash3D("effect\\alpha_center.tga", static_cast<char>(phase), 0);
     }
     if (this->stateCnt >= 20 && this->stateCnt <= 40) {
       if ((this->parent->render.flags & 8) == 0) {
@@ -9794,10 +9794,10 @@ bool CRagEffect::OnProcess2() {
     }
     break;
   case EF_POKJUK_SOUND:
-    this->Fireworks();
+    this->FireworksSound();
     break;
   case EF_AURABLADE:
-    this->WhiteYellowRings();
+    this->AuraBlade();
     break;
   case EF_REDBODY:
     if ((this->parent->render.flags & 1) == 0) {
@@ -9829,12 +9829,12 @@ bool CRagEffect::OnProcess2() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<71>(*this, "apocalips_attack.wav", 0.0f);
     }
-    this->ShockwaveRing(30);
-    this->ShockwaveRing(60);
+    this->ChemicalProtection(30);
+    this->ChemicalProtection(60);
     break;
   case EF_CHEMICAL2:
-    this->SlashFan(0);
-    this->SlashFan(1);
+    this->Chemical2(0);
+    this->Chemical2(1);
     if (this->stateCnt == 44) {
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
       this->placement.position = this->parent->placement.position;
@@ -9854,7 +9854,7 @@ bool CRagEffect::OnProcess2() {
 
 // OFFSET: 0x00C35160
 // FUNCTION: fn_20089
-__declspec(safebuffers) void CRagEffect::StoneCurseRing() {
+__declspec(safebuffers) void CRagEffect::OverThrust() {
   if (this->stateCnt == 0) {
     PlayEffectWaveAt<73>(*this, "effect\\black_overthrust.wav", 0.0f);
   }
@@ -10052,14 +10052,14 @@ void CRagEffect::SkyCloud(char kind) {
 
 // OFFSET: 0x00C49E60
 // FUNCTION: fn_20167
-void CRagEffect::SnowDrift(char flag) {
+void CRagEffect::ColdThrow(char flag) {
   CopyVector(this->placement.position, this->parent->placement.position);
   if (this->stateCnt != 0) {
     return;
   }
 
   CopyVector(this->placement.position, this->parent->placement.position);
-  this->lastPrim = this->LaunchEffectPrim(PP_BLADE_TRAIL, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_COLDTHROW, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 4;
@@ -10103,7 +10103,7 @@ void CRagEffect::SnowDrift(char flag) {
 
 // OFFSET: 0x00C4E730
 // FUNCTION: fn_20178
-void CRagEffect::ElectricRingEarly(char kind, std::int16_t angle) {
+void CRagEffect::Electric3(char kind, std::int16_t angle) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt < 0 || this->stateCnt > 3) {
@@ -10149,7 +10149,7 @@ void CRagEffect::ElectricRingEarly(char kind, std::int16_t angle) {
 
 // OFFSET: 0x00C4EAF0
 // FUNCTION: fn_20179
-void CRagEffect::ElectricRing(char kind, std::int16_t angle) {
+void CRagEffect::Electric4(char kind, std::int16_t angle) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -10195,7 +10195,7 @@ void CRagEffect::ElectricRing(char kind, std::int16_t angle) {
 
 // OFFSET: 0x00C4EEA0
 // FUNCTION: fn_20180
-void CRagEffect::ElectricRingLate(char kind, std::int16_t angle) {
+void CRagEffect::Electric(char kind, std::int16_t angle) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -10241,7 +10241,7 @@ void CRagEffect::ElectricRingLate(char kind, std::int16_t angle) {
 
 // OFFSET: 0x00C58BB0
 // FUNCTION: fn_20209
-void CRagEffect::WhiteSparks(char kind) {
+void CRagEffect::HitLine(char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt < 0 || this->stateCnt > 3) {
@@ -10282,7 +10282,7 @@ void CRagEffect::WhiteSparks(char kind) {
 
 // OFFSET: 0x00C67E30
 // FUNCTION: fn_20282
-void CRagEffect::AlphaCenterTrail() {
+void CRagEffect::TripleAttack2() {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -10725,7 +10725,7 @@ __declspec(safebuffers) void CRagEffect::Sightrasher() {
 
 // OFFSET: 0x00C35610
 // FUNCTION: fn_20090
-void CRagEffect::RingBurstSparks() {
+void CRagEffect::Pierce() {
   if (this->stateCnt % 20 != 0 || this->stateCnt >= this->level * 20) {
     return;
   }
@@ -10802,13 +10802,13 @@ void CRagEffect::RingBurstSparks() {
 
 // OFFSET: 0x00C7AB90
 // FUNCTION: fn_20357
-void CRagEffect::WaterBubble(int) {
+void CRagEffect::WaterfallAni(int) {
   if (this->stateCnt != 0) {
     return;
   }
 
   CopyVector(this->placement.position, this->parent->placement.position);
-  this->lastPrim = this->LaunchEffectPrim(PP_WATERFALL_PANELS, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_WATERFALL_ANI, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 117;
@@ -11374,7 +11374,7 @@ void CRagEffect::ShieldBoomerang3(const char* name) {
 
 // OFFSET: 0x00C5DEC0
 // FUNCTION: fn_20237
-void CRagEffect::ParticleTime(const char* name, char kind) {
+void CRagEffect::ParticleUp(const char* name, char kind) {
   this->placement.position = this->parent->placement.position;
 
   const int minCount = kind != 2 ? 0 : 40;
@@ -12110,7 +12110,7 @@ void CRagEffect::HealSP() {
 
 // OFFSET: 0x00C0D2C0
 // FUNCTION: fn_20021
-void CRagEffect::RedParticleSpray(int count) {
+void CRagEffect::BloodDrain(int count) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -12266,7 +12266,7 @@ void CRagEffect::StoneWall() {
 
 // OFFSET: 0x00C13D80
 // FUNCTION: fn_20045
-void CRagEffect::ShadedFireballVolley() {
+void CRagEffect::FireBall2() {
   if (this->stateCnt == 5) {
     g_soundMgr->PlayWave("effect\\EF_FireBall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
@@ -12540,7 +12540,7 @@ void CRagEffect::PoisonAttack(char flag) {
 
 // OFFSET: 0x00C586B0
 // FUNCTION: fn_20208
-void CRagEffect::WhiteSparkRing(char kind) {
+void CRagEffect::HitLine5(char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt < 0 || this->stateCnt > 2) {
@@ -12602,7 +12602,7 @@ void CRagEffect::WhiteSparkRing(char kind) {
 }
 // OFFSET: 0x00C5E740
 // FUNCTION: fn_20239
-void CRagEffect::WhiteLightTrail(const char* name, char kind) {
+void CRagEffect::PeongUp(const char* name, char kind) {
   std::int16_t limit;
   if (kind == 0) {
     limit = 35;
@@ -12671,7 +12671,7 @@ void CRagEffect::WhiteLightTrail(const char* name, char kind) {
 }
 // OFFSET: 0x00C482B0
 // FUNCTION: fn_20162
-void CRagEffect::ElementalOrbit(char kind) {
+void CRagEffect::ChookGi(char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -12782,7 +12782,7 @@ void CRagEffect::ElementalOrbit(char kind) {
 }
 // OFFSET: 0x00C62260
 // FUNCTION: fn_20250
-void CRagEffect::WhiteRingWave() {
+void CRagEffect::GlassWallRipples() {
   if (this->stateCnt % 100 != 0) {
     return;
   }
@@ -12848,7 +12848,7 @@ void CRagEffect::WhiteRingWave() {
 }
 // OFFSET: 0x00C59FD0
 // FUNCTION: fn_20217
-void CRagEffect::TripleRingStack(const char* name, char large) {
+void CRagEffect::Level99(const char* name, char large) {
   const CRenderObject& parent = *this->parent;
   this->placement.position.x = parent.placement.position.x;
   this->placement.position.y = parent.placement.position.y;
@@ -12928,7 +12928,7 @@ void CRagEffect::TripleRingStack(const char* name, char large) {
 
 // OFFSET: 0x00C5BED0
 // FUNCTION: fn_20226
-void CRagEffect::WideTripleRingStack(const char* name) {
+void CRagEffect::Map_MagicZoneRings(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -12998,7 +12998,7 @@ void CRagEffect::WideTripleRingStack(const char* name) {
 }
 // OFFSET: 0x00C42E80
 // FUNCTION: fn_20140
-void CRagEffect::BeginAsura2(int) {
+void CRagEffect::SoulLinkWords(int) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -13068,7 +13068,7 @@ void CRagEffect::BeginAsura2(int) {
 }
 // OFFSET: 0x00C57CA0
 // FUNCTION: fn_20206
-void CRagEffect::WhiteSparkStreak(char kind) {
+void CRagEffect::HitLine3(char kind) {
   int limit = 0;
   CopyVector(this->placement.position, this->parent->placement.position);
 
@@ -13153,7 +13153,7 @@ void CRagEffect::WhiteSparkStreak(char kind) {
 }
 // OFFSET: 0x00C61C50
 // FUNCTION: fn_20249
-void CRagEffect::BlueRingWave() {
+void CRagEffect::ReadyPortal2() {
   if (this->stateCnt % 14 == 0) {
     CopyVector(this->placement.position, this->parent->placement.position);
     PlayEffectWaveAt<94>(*this, "effect\\EF_ReadyPortal.wav", 0.0f);
@@ -13224,7 +13224,7 @@ void CRagEffect::BlueRingWave() {
 }
 // OFFSET: 0x00C4A650
 // FUNCTION: fn_20170
-void CRagEffect::QuadRingStack(const char* name) {
+void CRagEffect::GuardWall(const char* name) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -13761,7 +13761,7 @@ static void SetAniClipCorners(RenderVertex* vertices, const EZeffectTransform& t
 // FUNCTION: fn_20097
 void CRagEffect::Render(int argument) {
   const matrix& view = *reinterpret_cast<const matrix*>(argument);
-  if (!g_session.IsEffectRenderEnabled() || !this->PartyEffectVisible() ||
+  if (!g_session.IsEffectRenderEnabled() || !this->IsEffectVisible() ||
       !this->resourceData || !this->parent) {
     return;
   }
@@ -13782,7 +13782,7 @@ void CRagEffect::RenderAniClip(EZeffectClip* clip, const EZeffectTransform* tran
   float screenY;
   float rhw;
   g_renderer->ProjectViewport(&this->parent->placement.position.x, view.values, &screenX, &screenY, &rhw);
-  const float scale = g_renderer->ScaleDistance(rhw);
+  const float scale = g_renderer->SpriteScaleFromRhw(rhw);
 
   RenderPrimitive* primitive = static_cast<PrimitivePoolAccess&>(g_renderer->primitives).AcquireLocal();
   RenderVertex* vertices = primitive->vertices;
@@ -13812,7 +13812,7 @@ void CRagEffect::RenderAniClip(EZeffectClip* clip, const EZeffectTransform* tran
     const float rotated = tx * sine + ty * cosine;
     vertices[i].x = ((transform->x - 320.0f) + rx) * scale + this->tlvertX;
 
-    if (g_session.IsScreenShakeActive()) {
+    if (g_session.IsIllusionActive()) {
       const float shake = screenY - this->tlvertY;
       vertices[i].y = (this->tlvertY - ((transform->y - 240.0f) + rotated) * scale) + (shake + shake);
     } else {
@@ -13854,7 +13854,7 @@ void CRagEffect::RenderAniClip(EZeffectClip* clip, const EZeffectTransform* tran
 
 // OFFSET: 0x00C38AD0
 // FUNCTION: fn_20099
-__declspec(safebuffers) void CRagEffect::SandScatter() {
+__declspec(safebuffers) void CRagEffect::SandWind() {
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
   RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0u, 0xFF000000u, 0.0f, 0.0f};
   g_renderer->Project(&this->parent->placement.position.x, view, vertex);
@@ -14058,7 +14058,7 @@ __declspec(safebuffers) void CRagEffect::Sight() {
 }
 // OFFSET: 0x00C3D190
 // FUNCTION: fn_20115
-__declspec(safebuffers) void CRagEffect::AlphaCenterRise() {
+__declspec(safebuffers) void CRagEffect::SummonSlave() {
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
   RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0u, 0xFF000000u, 0.0f, 0.0f};
   g_renderer->Project(&this->parent->placement.position.x, view, vertex);
@@ -14095,7 +14095,7 @@ __declspec(safebuffers) void CRagEffect::AlphaCenterRise() {
 }
 // OFFSET: 0x00C36710
 // FUNCTION: fn_20093
-bool CRagEffect::Potion_Awakening() {
+bool CRagEffect::Potion_Berserk2() {
   if (this->stateCnt == 0) {
     this->parent->SendMsg(nullptr, AM_CHANGE_COLOR, 250, 250, 200, 0, 0, 0);
     this->PotionPillar(1.0f, 50);
@@ -14423,7 +14423,7 @@ void CRagEffect::TexturedSkillAura(char type) {
 
 // OFFSET: 0x00C5F010
 // FUNCTION: fn_20242
-void CRagEffect::VioletRingCloud(char type) {
+void CRagEffect::Portal2(char type) {
   int i;
   if (this->stateCnt == 0) {
     g_modeMgr.GetGameMode();
@@ -14648,7 +14648,7 @@ void CRagEffect::VioletRingCloud(char type) {
 
 // OFFSET: 0x00C41690
 // FUNCTION: fn_20137
-void CRagEffect::TexturedRisingRing(const char* name) {
+void CRagEffect::BlackDevil(const char* name) {
   const CRenderObject& parent = *this->parent;
   this->placement.position.x = parent.placement.position.x;
   this->placement.position.y = parent.placement.position.y;
@@ -14792,7 +14792,7 @@ void CRagEffect::TexturedRisingRing(const char* name) {
 
 // OFFSET: 0x00C52D20
 // FUNCTION: fn_20196
-bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
+bool CRagEffect::GlassWall3(const char* name, char level) {
   int slot;
   this->placement.position = this->parent->placement.position;
 
@@ -15049,7 +15049,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
 
 // OFFSET: 0x00C60EE0
 // FUNCTION: fn_20244
-void CRagEffect::Cloud11Burst(char kind) {
+void CRagEffect::TurningClouds(char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -15112,7 +15112,7 @@ void CRagEffect::Cloud11Burst(char kind) {
 
 // OFFSET: 0x00C582B0
 // FUNCTION: fn_20207
-void CRagEffect::White02Burst(char kind) {
+void CRagEffect::HitLine4(char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
@@ -15286,7 +15286,7 @@ void CRagEffect::WaterfallSheets(char first, char second, char third) {
 
 // OFFSET: 0x00C63400
 // FUNCTION: fn_20255
-void CRagEffect::TexturedBlueRing(const char* name) {
+void CRagEffect::SMA2(const char* name) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -15354,7 +15354,7 @@ void CRagEffect::TexturedBlueRing(const char* name) {
 
 // OFFSET: 0x00C48ED0
 // FUNCTION: fn_20165
-void CRagEffect::EmpShockBurst(const char* name, char flag) {
+void CRagEffect::CirclePower(const char* name, char flag) {
   vector3d& position = this->placement.position;
   position.x = this->parent->placement.position.x;
   position.y = this->parent->placement.position.y;
@@ -15421,7 +15421,7 @@ void CPc::SetSprShoe(int value) {
 
 // OFFSET: 0x00C48820
 // FUNCTION: fn_20163
-__declspec(safebuffers) void CRagEffect::IncAgilityCenter(char kind) {
+__declspec(safebuffers) void CRagEffect::AgiUp(char kind) {
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
   RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0u, 0xFF000000u, 0.0f, 0.0f};
   g_renderer->Project(&this->parent->placement.position.x, view, vertex);
@@ -15474,7 +15474,7 @@ __declspec(safebuffers) void CRagEffect::IncAgilityCenter(char kind) {
 
 // OFFSET: 0x00C4F650
 // FUNCTION: fn_20182
-void CRagEffect::SonicSlashFan(char kind) {
+void CRagEffect::EnergyDrain3(char kind) {
   if (this->stateCnt > 4) {
     return;
   }
@@ -15532,7 +15532,7 @@ void CRagEffect::SonicSlashFan(char kind) {
 
 // OFFSET: 0x00C65AD0
 // FUNCTION: fn_20271
-void CRagEffect::TexturedStorm2(const char* name, char kind) {
+void CRagEffect::SoulLight(const char* name, char kind) {
   this->placement.position.x = this->parent->placement.position.x;
   this->placement.position.y = this->parent->placement.position.y;
   this->placement.position.z = this->parent->placement.position.z;
@@ -15592,7 +15592,7 @@ void CRagEffect::TexturedStorm2(const char* name, char kind) {
 
 // OFFSET: 0x00C57830
 // FUNCTION: fn_20205
-void CRagEffect::RingRedPulse(const char* name, float x, float z) {
+void CRagEffect::HeartCastingPillar(const char* name, float x, float z) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -15649,7 +15649,7 @@ void CRagEffect::RingRedPulse(const char* name, float x, float z) {
 
 // OFFSET: 0x00C47990
 // FUNCTION: fn_20159
-void CRagEffect::LineStreakLayered(short kind) {
+void CRagEffect::Chemical3(short kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -15709,7 +15709,7 @@ void CRagEffect::LineStreakLayered(short kind) {
 
 // OFFSET: 0x00C50980
 // FUNCTION: fn_20185
-void CRagEffect::TorchRedRing(char kind) {
+void CRagEffect::FireThrow(char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -15718,7 +15718,7 @@ void CRagEffect::TorchRedRing(char kind) {
 
   CopyVector(this->placement.position, this->parent->placement.position);
 
-  this->lastPrim = this->LaunchEffectPrim(PP_ANIMATED_FLASH, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_FIRETHROW, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->totalTexture = 13;
@@ -15745,7 +15745,7 @@ void CRagEffect::TorchRedRing(char kind) {
   this->lastPrim->slots[0].life = 1;
   this->lastPrim->slots[0].distance = 12.0f;
   this->lastPrim->slots[0].vecBPre.y = this->placement.position.y - 12.0f;
-  this->lastPrim->slots[0].flag1[2] = SPIRAL_BLADE_TORCH_RED;
+  this->lastPrim->slots[0].flag1[2] = FIRE_THROW_TORCH_RED;
   this->lastPrim->slots[0].height[10] = 0.0f;
   this->lastPrim->slots[0].fullDisplayAngle = 135;
   this->lastPrim->slots[0].height[8] = 0.0f;
@@ -15772,7 +15772,7 @@ void CRagEffect::TorchRedRing(char kind) {
 
 // OFFSET: 0x00C510C0
 // FUNCTION: fn_20187
-void CRagEffect::TexturedSlashAir(const char* name, char size, char phase) {
+void CRagEffect::FlowerCast(const char* name, char size, char phase) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -15851,7 +15851,7 @@ void CRagEffect::TexturedSlashAir(const char* name, char size, char phase) {
 
 // OFFSET: 0x00C54E60
 // FUNCTION: fn_20201
-void CRagEffect::SuperSlashFan(char count, char value) {
+void CRagEffect::GumGang(char count, char value) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -15903,7 +15903,7 @@ void CRagEffect::SuperSlashFan(char count, char value) {
 
 // OFFSET: 0x00C4AF00
 // FUNCTION: fn_20173
-void CRagEffect::SuperSlashSpread(char count, char value) {
+void CRagEffect::DoubleGumGang(char count, char value) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -16030,7 +16030,7 @@ void CPlayer::RelaunchStatusStateEffect() {
 
 // OFFSET: 0x00C4FAB0
 // FUNCTION: fn_20183
-void CRagEffect::PortalRings() {
+void CRagEffect::Entry2() {
   this->placement.position.x = this->parent->placement.position.x;
   this->placement.position.y = this->parent->placement.position.y;
   this->placement.position.z = this->parent->placement.position.z;
@@ -16129,7 +16129,7 @@ void CRagEffect::PortalRings() {
 
 // OFFSET: 0x00C46860
 // FUNCTION: fn_20154
-void CRagEffect::TexturedGroundRing(const char* name, char flag, float unused1, float unused2) {
+void CRagEffect::WaterBarrier(const char* name, char flag, float unused1, float unused2) {
   this->placement.position = this->parent->placement.position;
 
   if (this->stateCnt > 3) {
@@ -16489,7 +16489,7 @@ void CRagEffect::TexturedQuadRingSized(std::int16_t baseAlpha, const char* name,
 
 // OFFSET: 0x00C43B90
 // FUNCTION: fn_20142
-void CRagEffect::TexturedFireWall(const char* name, int unused) {
+void CRagEffect::AcidDemon(const char* name, int unused) {
   if (this->stateCnt != 0) {
     return;
   }
@@ -16575,7 +16575,7 @@ void CRagEffect::TexturedFireWall(const char* name, int unused) {
 
 // OFFSET: 0x00C4B390
 // FUNCTION: fn_20174
-void CRagEffect::TexturedAura(const char* name, char kind) {
+void CRagEffect::FacingTexture(const char* name, char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -17253,7 +17253,7 @@ void CRagEffect::RisingPokOrbs(const char* name, char kind) {
 
 // OFFSET: 0x00C5A760
 // FUNCTION: fn_20219
-void CRagEffect::FreezingCircle(char kind) {
+void CRagEffect::FloatingMotes(char kind) {
   const char& kindRef = kind;
   this->placement.position = this->parent->placement.position;
 
@@ -17559,10 +17559,10 @@ void CRagEffect::TorchDust(char kind) {
 
 // OFFSET: 0x00C4C730
 // FUNCTION: fn_20176
-void CRagEffect::TexturedClassChange(char kind) {
+void CRagEffect::PlaySprite(char kind) {
   this->placement.position = this->parent->placement.position;
 
-  const int stage = kind != TCC_TRIPLEACTION ? 0 : 30;
+  const int stage = kind != PSK_TRIPLEACTION ? 0 : 30;
   if (this->stateCnt == 0x5F5E0FE) {
     this->stateCnt = 0;
   }
@@ -17580,36 +17580,36 @@ void CRagEffect::TexturedClassChange(char kind) {
   this->lastPrim->alphaSpeed = 0.0f;
 
   switch (kind) {
-  case TCC_HAMICASTLE:
+  case PSK_HAMICASTLE:
     this->lastPrim->SetSpriteName("이팩트\\캐슬링.spr");
     this->lastPrim->SetActionName("이팩트\\캐슬링.act");
     break;
-  case TCC_HAMIBLOOD:
+  case PSK_HAMIBLOOD:
     PlayEffectWaveAt<104>(*this, "effect\\h_blood_lust.wav", 0.0f);
     this->lastPrim->SetSpriteName("이팩트\\블러드러스트.spr");
     this->lastPrim->SetActionName("이팩트\\블러드러스트.act");
     break;
-  case TCC_ITEM_THUNDER:
+  case PSK_ITEM_THUNDER:
     this->lastPrim->SetSpriteName("이팩트\\item_thunder.spr");
     this->lastPrim->SetActionName("이팩트\\item_thunder.act");
     break;
-  case TCC_ITEM_CLOUD:
+  case PSK_ITEM_CLOUD:
     this->lastPrim->SetSpriteName("이팩트\\item_cloud.spr");
     this->lastPrim->SetActionName("이팩트\\item_cloud.act");
     break;
-  case TCC_ITEM_CURSE:
+  case PSK_ITEM_CURSE:
     this->lastPrim->SetSpriteName("이팩트\\item_curse.spr");
     this->lastPrim->SetActionName("이팩트\\item_curse.act");
     break;
-  case TCC_ITEM_ZZZ:
+  case PSK_ITEM_ZZZ:
     this->lastPrim->SetSpriteName("이팩트\\item_zzz.spr");
     this->lastPrim->SetActionName("이팩트\\item_zzz.act");
     break;
-  case TCC_ITEM_RAIN:
+  case PSK_ITEM_RAIN:
     this->lastPrim->SetSpriteName("이팩트\\item_rain.spr");
     this->lastPrim->SetActionName("이팩트\\item_rain.act");
     break;
-  case TCC_M01:
+  case PSK_M01:
     PlayEffectWaveAt<105>(*this, "effect\\ef_firehit.wav", 0.0f);
     this->lastPrim->animSpeed = 3;
     this->lastPrim->pattern = 0;
@@ -17617,7 +17617,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetSpriteName("이팩트\\m_ef01.spr");
     this->lastPrim->SetActionName("이팩트\\m_ef01.act");
     break;
-  case TCC_M02: {
+  case PSK_M02: {
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\m_ef02.spr");
     this->lastPrim->SetActionName("이팩트\\m_ef02.act");
@@ -17640,37 +17640,37 @@ void CRagEffect::TexturedClassChange(char kind) {
     }
     break;
   }
-  case TCC_M04:
+  case PSK_M04:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\m_ef04.spr");
     this->lastPrim->SetActionName("이팩트\\m_ef04.act");
     this->lastPrim->repeatAnim = 1;
     break;
-  case TCC_M03:
+  case PSK_M03:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\m_ef03.spr");
     this->lastPrim->SetActionName("이팩트\\m_ef03.act");
     break;
-  case TCC_M05:
+  case PSK_M05:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\m_ef05.spr");
     this->lastPrim->SetActionName("이팩트\\m_ef05.act");
     break;
-  case TCC_M06:
+  case PSK_M06:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\m_ef06.spr");
     this->lastPrim->SetActionName("이팩트\\m_ef06.act");
     break;
-  case TCC_M07:
+  case PSK_M07:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\m_ef07.spr");
     this->lastPrim->SetActionName("이팩트\\m_ef07.act");
     break;
-  case TCC_HAPGYEOK:
+  case PSK_HAPGYEOK:
     this->lastPrim->SetSpriteName("이팩트\\합격_.spr");
     this->lastPrim->SetActionName("이팩트\\합격_.act");
     break;
-  case TCC_KIRIKAGE:
+  case PSK_KIRIKAGE:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\그림자베기.spr");
     this->lastPrim->SetActionName("이팩트\\그림자베기.act");
@@ -17680,7 +17680,7 @@ void CRagEffect::TexturedClassChange(char kind) {
       this->lastPrim->SetAction(0, 16, 1);
     }
     break;
-  case TCC_TATAMI:
+  case PSK_TATAMI:
     this->lastPrim->deltaPos2.y = -6.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->animSpeed = 6;
@@ -17688,7 +17688,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\다다미.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_KASUMIKIRI:
+  case PSK_KASUMIKIRI:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\안개베기.spr");
     this->lastPrim->SetActionName("이팩트\\안개베기.act");
@@ -17698,14 +17698,14 @@ void CRagEffect::TexturedClassChange(char kind) {
       this->lastPrim->SetAction(0, 16, 1);
     }
     break;
-  case TCC_ISSEN:
+  case PSK_ISSEN:
     this->lastPrim->deltaPos2.y = -6.0f;
     this->lastPrim->animSpeed = 2;
     this->lastPrim->SetSpriteName("이팩트\\일섬.spr");
     this->lastPrim->SetActionName("이팩트\\일섬.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_KAEN:
+  case PSK_KAEN:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->animSpeed = ClampedRandom(5) + 3;
@@ -17714,13 +17714,13 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\화염진.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_DESPERADO:
+  case PSK_DESPERADO:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\데스페라도.spr");
     this->lastPrim->SetActionName("이팩트\\데스페라도.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_LIGHTNING_S:
+  case PSK_LIGHTNING_S:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17728,7 +17728,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\라이트닝스피어.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_BLIND_S:
+  case PSK_BLIND_S:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17736,7 +17736,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\블라인드스피어.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_POISON_S:
+  case PSK_POISON_S:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17744,7 +17744,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\포이즌스피어.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_FREEZING_S:
+  case PSK_FREEZING_S:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17752,7 +17752,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\프리징스피어.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_FLARE_S:
+  case PSK_FLARE_S:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17760,19 +17760,19 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\플레어스피어.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_RAPIDSHOWER:
+  case PSK_RAPIDSHOWER:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\래피드샤워.spr");
     this->lastPrim->SetActionName("이팩트\\래피드샤워.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_MAGICALBULLET:
+  case PSK_MAGICALBULLET:
     this->lastPrim->animSpeed = 2;
     this->lastPrim->SetSpriteName("이팩트\\매지컬불릿.spr");
     this->lastPrim->SetActionName("이팩트\\매지컬불릿.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_SPREADATTACK: {
+  case PSK_SPREADATTACK: {
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\스프레드.spr");
     this->lastPrim->SetActionName("이팩트\\스프레드.act");
@@ -17795,80 +17795,80 @@ void CRagEffect::TexturedClassChange(char kind) {
     }
     break;
   }
-  case TCC_TRACKING:
+  case PSK_TRACKING:
     this->lastPrim->animSpeed = 2;
     this->lastPrim->SetSpriteName("이팩트\\트래킹.spr");
     this->lastPrim->SetActionName("이팩트\\트래킹.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_TRIPLEACTION:
+  case PSK_TRIPLEACTION:
     this->lastPrim->animSpeed = 2;
     this->lastPrim->SetSpriteName("이팩트\\트리플액션.spr");
     this->lastPrim->SetActionName("이팩트\\트리플액션.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_NPC_EARTHQUAKE:
+  case PSK_NPC_EARTHQUAKE:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\어스퀘이크.spr");
     this->lastPrim->SetActionName("이팩트\\어스퀘이크.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_POK_LOVE:
+  case PSK_POK_LOVE:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\폭죽_러브.spr");
     this->lastPrim->SetActionName("이팩트\\폭죽_러브.act");
     this->lastPrim->SetAction(0, 16, 1);
     g_soundMgr->PlayWave("effect\\itempokjuk.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     break;
-  case TCC_POK_WHITE:
+  case PSK_POK_WHITE:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\폭죽_화이트데이.spr");
     this->lastPrim->SetActionName("이팩트\\폭죽_화이트데이.act");
     this->lastPrim->SetAction(0, 16, 1);
     g_soundMgr->PlayWave("effect\\itempokjuk.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     break;
-  case TCC_POK_VALEN:
+  case PSK_POK_VALEN:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\폭죽_발렌타인.spr");
     this->lastPrim->SetActionName("이팩트\\폭죽_발렌타인.act");
     this->lastPrim->SetAction(0, 16, 1);
     g_soundMgr->PlayWave("effect\\itempokjuk.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     break;
-  case TCC_POK_BIRTH:
+  case PSK_POK_BIRTH:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\폭죽_생일.spr");
     this->lastPrim->SetActionName("이팩트\\폭죽_생일.act");
     this->lastPrim->SetAction(0, 16, 1);
     g_soundMgr->PlayWave("effect\\itempokjuk.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     break;
-  case TCC_POK_CHRISTMAS:
+  case PSK_POK_CHRISTMAS:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\폭죽_크리스마스.spr");
     this->lastPrim->SetActionName("이팩트\\폭죽_크리스마스.act");
     this->lastPrim->SetAction(0, 16, 1);
     g_soundMgr->PlayWave("effect\\itempokjuk.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     break;
-  case TCC_ITEM318:
+  case PSK_ITEM318:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\mobile_ef04.spr");
     this->lastPrim->SetActionName("이팩트\\mobile_ef04.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_SPR_MASH:
+  case PSK_SPR_MASH:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\mashofa.spr");
     this->lastPrim->SetActionName("이팩트\\mashofa.act");
     this->lastPrim->SetAction(0, 16, 1);
     g_soundMgr->PlayWave("effect\\t_에너지방출.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     break;
-  case TCC_SPR_SOULE:
+  case PSK_SPR_SOULE:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\soule.spr");
     this->lastPrim->SetActionName("이팩트\\soule.act");
     this->lastPrim->SetAction(0, 16, 1);
     g_soundMgr->PlayWave("effect\\매직 크래쉬.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     break;
-  case TCC_NORMAL_TRAP:
+  case PSK_NORMAL_TRAP:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17876,7 +17876,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\기본트랩.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_MAIZE_TRAP:
+  case PSK_MAIZE_TRAP:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17884,7 +17884,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\담황색트랩.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_COBALT_TRAP:
+  case PSK_COBALT_TRAP:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17892,7 +17892,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\암청색트랩.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_MAGENTA_TRAP:
+  case PSK_MAGENTA_TRAP:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17900,7 +17900,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\자홍색트랩.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_VERDURE_TRAP:
+  case PSK_VERDURE_TRAP:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -17908,7 +17908,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\청록색트랩.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_STONERING:
+  case PSK_STONERING:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("몬스터\\stapo.spr");
     this->lastPrim->SetActionName("몬스터\\stapo.act");
@@ -17919,7 +17919,7 @@ void CRagEffect::TexturedClassChange(char kind) {
       this->lastPrim->SetAction(7, 16, 1);
     }
     break;
-  case TCC_WALLOFTHORN:
+  case PSK_WALLOFTHORN:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
     this->lastPrim->repeatAnim = 1;
@@ -17934,7 +17934,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("몬스터\\Ancient_tree.act");
     this->lastPrim->SetAction(rand() % 8, 16, 1);
     break;
-  case TCC_IFRIT:
+  case PSK_IFRIT:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
     this->lastPrim->repeatAnim = 1;
@@ -17949,7 +17949,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("몬스터\\ifrit.act");
     this->lastPrim->SetAction(rand() % 8 + 0x20, 16, 1);
     break;
-  case TCC_MAVKA_BULLET:
+  case PSK_MAVKA_BULLET:
     this->lastPrim->deltaPos2.y = -12.0f;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
     this->lastPrim->repeatAnim = 1;
@@ -17964,7 +17964,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("몬스터\\mavka_bullet.act");
     this->lastPrim->SetAction(rand() % 8, 16, 1);
     break;
-  case TCC_VACUUM_ACTION0:
+  case PSK_VACUUM_ACTION0:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
     this->lastPrim->repeatAnim = 1;
@@ -17979,7 +17979,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("몬스터\\breeze.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_VACUUM_ACTION4:
+  case PSK_VACUUM_ACTION4:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
     this->lastPrim->repeatAnim = 1;
@@ -17994,79 +17994,79 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("몬스터\\breeze.act");
     this->lastPrim->SetAction(4, 16, 1);
     break;
-  case TCC_EL_GUST:
+  case PSK_EL_GUST:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\거스트.spr");
     this->lastPrim->SetActionName("이팩트\\거스트.act");
     break;
-  case TCC_EL_BLAST:
+  case PSK_EL_BLAST:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\블래스트.spr");
     this->lastPrim->SetActionName("이팩트\\블래스트.act");
     break;
-  case TCC_EL_AQUAPLAY:
+  case PSK_EL_AQUAPLAY:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\아쿠아플레이.spr");
     this->lastPrim->SetActionName("이팩트\\아쿠아플레이.act");
     break;
-  case TCC_EL_UPHEAVAL:
+  case PSK_EL_UPHEAVAL:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\업히벌.spr");
     this->lastPrim->SetActionName("이팩트\\업히벌.act");
     break;
-  case TCC_EL_WILD_STORM:
+  case PSK_EL_WILD_STORM:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\와일드스톰.spr");
     this->lastPrim->SetActionName("이팩트\\와일드스톰.act");
     break;
-  case TCC_EL_CHILLY_AIR:
+  case PSK_EL_CHILLY_AIR:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\칠리에어.spr");
     this->lastPrim->SetActionName("이팩트\\칠리에어.act");
     break;
-  case TCC_EL_CURSED_SOIL:
+  case PSK_EL_CURSED_SOIL:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\커즈드소일.spr");
     this->lastPrim->SetActionName("이팩트\\커즈드소일.act");
     break;
-  case TCC_EL_COOLER:
+  case PSK_EL_COOLER:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\쿨러.spr");
     this->lastPrim->SetActionName("이팩트\\쿨러.act");
     break;
-  case TCC_EL_TROPIC:
+  case PSK_EL_TROPIC:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\트로픽.spr");
     this->lastPrim->SetActionName("이팩트\\트로픽.act");
     break;
-  case TCC_EL_PYROTECHNIC:
+  case PSK_EL_PYROTECHNIC:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\파이로테크닉.spr");
     this->lastPrim->SetActionName("이팩트\\파이로테크닉.act");
     break;
-  case TCC_EL_PETROLOGY:
+  case PSK_EL_PETROLOGY:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\페트롤로지.spr");
     this->lastPrim->SetActionName("이팩트\\페트롤로지.act");
     break;
-  case TCC_EL_HEATER:
+  case PSK_EL_HEATER:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\히터.spr");
     this->lastPrim->SetActionName("이팩트\\히터.act");
     break;
-  case TCC_SILENT_BREEZE:
+  case PSK_SILENT_BREEZE:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\silent_brz.spr");
     this->lastPrim->SetActionName("이팩트\\silent_brz.act");
     break;
-  case TCC_MAGMA_FLOW:
+  case PSK_MAGMA_FLOW:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->repeatAnim = 0;
     this->lastPrim->SetSpriteName("이팩트\\magma_flow.spr");
     this->lastPrim->SetActionName("이팩트\\magma_flow.act");
     break;
-  case TCC_ICEMINE:
+  case PSK_ICEMINE:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->animSpeed = 10;
@@ -18074,7 +18074,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetSpriteName("이팩트\\icemine.spr");
     this->lastPrim->SetActionName("이팩트\\icemine.act");
     break;
-  case TCC_ICEMINE_1:
+  case PSK_ICEMINE_1:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->animSpeed = 10;
@@ -18083,23 +18083,23 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\icemine_.act");
     this->lastPrim->SetAction(0, 10, 1);
     break;
-  case TCC_RK_DRAGONBREATH_WATER:
+  case PSK_RK_DRAGONBREATH_WATER:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\RK_DRAGONBREATH_WATER.spr");
     this->lastPrim->SetActionName("이팩트\\RK_DRAGONBREATH_WATER.act");
     break;
-  case TCC_NPC_WIDEWEB:
+  case PSK_NPC_WIDEWEB:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\wideweb.spr");
     this->lastPrim->SetActionName("이팩트\\wideweb.act");
     break;
-  case TCC_NPC_BURNT:
+  case PSK_NPC_BURNT:
     this->lastPrim->animSpeed = 4;
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->SetSpriteName("이팩트\\burnt.spr");
     this->lastPrim->SetActionName("이팩트\\burnt.act");
     break;
-  case TCC_SU_LUNATIC_CARROT_BEAT:
+  case PSK_SU_LUNATIC_CARROT_BEAT:
     this->lastPrim->deltaPos2.y = -1.0f;
     this->lastPrim->renderFlag = RSF_ALPHA;
     this->lastPrim->repeatAnim = 1;
@@ -18107,91 +18107,91 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->lastPrim->SetActionName("이팩트\\그라운드드리프트.act");
     this->lastPrim->SetAction(0, 16, 1);
     break;
-  case TCC_POK_THUNDER:
+  case PSK_POK_THUNDER:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->deltaPos2.y = -4.0f;
     this->lastPrim->SetSpriteName("이팩트\\나뭇잎_완성.spr");
     this->lastPrim->SetActionName("이팩트\\나뭇잎_완성.act");
     break;
-  case TCC_BLACK_THUNDER:
+  case PSK_BLACK_THUNDER:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->deltaPos2.y = -4.0f;
     this->lastPrim->SetSpriteName("이팩트\\Black_Thunder\\Black_Thunder.spr");
     this->lastPrim->SetActionName("이팩트\\Black_Thunder\\Black_Thunder.act");
     break;
-  case TCC_BLACK_THUNDER_DARK:
+  case PSK_BLACK_THUNDER_DARK:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->deltaPos2.y = -4.0f;
     this->lastPrim->SetSpriteName("이팩트\\Black_Thunder\\Black_Thunder_Dark.spr");
     this->lastPrim->SetActionName("이팩트\\Black_Thunder\\Black_Thunder_Dark.act");
     break;
-  case TCC_ANGEL_MAGIC_CIRCLE:
+  case PSK_ANGEL_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Angel_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Angel_Magic_Circle.act");
     break;
-  case TCC_ANIMAL_MAGIC_CIRCLE:
+  case PSK_ANIMAL_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Animal_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Animal_Magic_Circle.act");
     break;
-  case TCC_DEVIL_MAGIC_CIRCLE:
+  case PSK_DEVIL_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Devil_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Devil_Magic_Circle.act");
     break;
-  case TCC_DRAGON_MAGIC_CIRCLE:
+  case PSK_DRAGON_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Dragon_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Dragon_Magic_Circle.act");
     break;
-  case TCC_FISH_MAGIC_CIRCLE:
+  case PSK_FISH_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Fish_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Fish_Magic_Circle.act");
     break;
-  case TCC_HUMAN_MAGIC_CIRCLE:
+  case PSK_HUMAN_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Human_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Human_Magic_Circle.act");
     break;
-  case TCC_INSECT_MAGIC_CIRCLE:
+  case PSK_INSECT_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Insect_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Insect_Magic_Circle.act");
     break;
-  case TCC_NOTHING_MAGIC_CIRCLE:
+  case PSK_NOTHING_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Nothing_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Nothing_Magic_Circle.act");
     break;
-  case TCC_PLANT_MAGIC_CIRCLE:
+  case PSK_PLANT_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Plant_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Plant_Magic_Circle.act");
     break;
-  case TCC_UNDEAD_MAGIC_CIRCLE:
+  case PSK_UNDEAD_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
     this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     this->lastPrim->animSpeed = 4;
@@ -18272,8 +18272,8 @@ bool CRagEffect::KingsGrace() {
 void CRagEffect::BubbleSpiralPair() {
   CopyVector(this->placement.position, this->parent->placement.position);
   if (this->stateCnt == 0) {
-    this->BubbleSpiralKind(45, "", 0);
-    this->BubbleSpiralKind(25, "", 0);
+    this->BeginSpell_N1(45, "", 0);
+    this->BeginSpell_N1(25, "", 0);
   }
 }
 
@@ -18298,49 +18298,49 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_EL_GUST:
-    this->TexturedClassChange(70);
+    this->PlaySprite(70);
     break;
   case EF_GRAYBODY:
     this->parent->SetColor(-1, 105, 105, 105);
     break;
   case EF_SILENT_BREEZE:
-    this->TexturedClassChange(82);
+    this->PlaySprite(82);
     break;
   case EF_MAGMA_FLOW:
-    this->TexturedClassChange(83);
+    this->PlaySprite(83);
     break;
   case EF_EL_BLAST:
-    this->TexturedClassChange(71);
+    this->PlaySprite(71);
     break;
   case EF_EL_AQUAPLAY:
-    this->TexturedClassChange(72);
+    this->PlaySprite(72);
     break;
   case EF_EL_UPHEAVAL:
-    this->TexturedClassChange(73);
+    this->PlaySprite(73);
     break;
   case EF_EL_WILD_STORM:
-    this->TexturedClassChange(74);
+    this->PlaySprite(74);
     break;
   case EF_EL_CHILLY_AIR:
-    this->TexturedClassChange(75);
+    this->PlaySprite(75);
     break;
   case EF_EL_CURSED_SOIL:
-    this->TexturedClassChange(76);
+    this->PlaySprite(76);
     break;
   case EF_EL_COOLER:
-    this->TexturedClassChange(77);
+    this->PlaySprite(77);
     break;
   case EF_EL_TROPIC:
-    this->TexturedClassChange(78);
+    this->PlaySprite(78);
     break;
   case EF_EL_PYROTECHNIC:
-    this->TexturedClassChange(79);
+    this->PlaySprite(79);
     break;
   case EF_EL_PETROLOGY:
-    this->TexturedClassChange(80);
+    this->PlaySprite(80);
     break;
   case EF_EL_HEATER:
-    this->TexturedClassChange(81);
+    this->PlaySprite(81);
     break;
   case EF_CLOUD9:
     for (int index = 0; index < 65; ++index) {
@@ -18351,13 +18351,13 @@ bool CRagEffect::OnProcess3() {
     this->WaterBallBurst();
     break;
   case EF_SPR_LIGHTPRINT3:
-    this->SpriteRing(20);
+    this->SprLightPrint(20);
     break;
   case EF_BOTTOM_DE2:
-    this->TexturedGroundRing("effect\\ring_blue.tga", 0, 0.0f, 0.0f);
+    this->WaterBarrier("effect\\ring_blue.tga", 0, 0.0f, 0.0f);
     break;
   case EF_PNG_TEST:
-    this->TexturedAura("pe_fur1_01.bmp", 1);
+    this->FacingTexture("pe_fur1_01.bmp", 1);
     break;
   case EF_SHOCKWAVE2:
     if (!this->ShockWave2()) {
@@ -18365,7 +18365,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_FIREWALL2:
-    if (!this->ShieldCharge()) {
+    if (!this->FireWall2()) {
       return false;
     }
     break;
@@ -18373,7 +18373,7 @@ bool CRagEffect::OnProcess3() {
     this->ThrowItem("유저인터페이스\\item\\폭탄버섯포자.bmp", 1);
     break;
   case EF_GREENCASTING:
-    this->WhiteSpellRings();
+    this->GreenSpellRings();
     break;
   case EF_RG_COIN7:
     if (this->stateCnt == 26) {
@@ -18386,8 +18386,8 @@ bool CRagEffect::OnProcess3() {
       }
     }
     for (int index = 0; index < 4; ++index) {
-      this->TexturedSprayKind("effect\\shield.bmp", 5.0f, 7);
-      this->TexturedSprayKind("effect\\sword.bmp", 9.0f, 7);
+      this->RG_Coin2("effect\\shield.bmp", 5.0f, 7);
+      this->RG_Coin2("effect\\sword.bmp", 9.0f, 7);
     }
     break;
   case EF_PRESSURE2:
@@ -18399,8 +18399,8 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<109>(*this, "effect\\LG_SHIELDPRESS.wav", 0.0f);
     }
-    this->TexturedRain("effect\\shield.bmp", 0);
-    this->TexturedLevelRing("effect\\explosive_1_128.bmp", -28, 0);
+    this->FallingObject("effect\\shield.bmp", 0);
+    this->GroundShockWave("effect\\explosive_1_128.bmp", -28, 0);
     break;
   case EF_PRESSURE3:
     if (this->stateCnt == 3) {
@@ -18411,10 +18411,10 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<111>(*this, "effect\\S바레티르스피어.wav", 0.0f);
     }
-    this->TexturedRain("유저인터페이스\\item\\스피어.bmp", 4);
-    this->TexturedRain("유저인터페이스\\item\\파이크.bmp", 4);
-    this->TexturedRain("유저인터페이스\\item\\궁그닐.bmp", 4);
-    this->TexturedLevelRing("effect\\explosive_1_128.bmp", -28, 0);
+    this->FallingObject("유저인터페이스\\item\\스피어.bmp", 4);
+    this->FallingObject("유저인터페이스\\item\\파이크.bmp", 4);
+    this->FallingObject("유저인터페이스\\item\\궁그닐.bmp", 4);
+    this->GroundShockWave("effect\\explosive_1_128.bmp", -28, 0);
     break;
   case EF_CHEMICAL2DASH4:
     for (int index = 0; index < 4; ++index) {
@@ -18426,43 +18426,43 @@ bool CRagEffect::OnProcess3() {
     this->BeginSpellSwirl(45, "", 10);
     break;
   case EF_SPR_MASH:
-    this->TexturedClassChange(38);
+    this->PlaySprite(38);
     break;
   case EF_SPR_LIGHTPRINT:
-    this->SpriteRing(9);
+    this->SprLightPrint(9);
     break;
   case EF_SPR_LIGHTPRINT2:
-    this->SpriteRing(10);
+    this->SprLightPrint(10);
     break;
   case EF_GROUNDSHAKE:
     if (this->stateCnt == 3) {
       this->placement.position = this->parent->placement.position;
     }
-    this->TexturedLevelRing("effect\\explosive_1_128.bmp", 0, 4);
+    this->GroundShockWave("effect\\explosive_1_128.bmp", 0, 4);
     break;
   case EF_GROUNDSHAKE2:
     if (this->stateCnt == 3) {
       this->placement.position = this->parent->placement.position;
     }
-    this->TexturedLevelRing("effect\\explosive_1_128.bmp", 0, 10);
+    this->GroundShockWave("effect\\explosive_1_128.bmp", 0, 10);
     break;
   case EF_CHEMICAL3S:
     for (int index = 0; index < 4; ++index) {
-      this->LineStreakKind(0);
-      this->LineStreakKind(1);
+      this->Chemical3S(0);
+      this->Chemical3S(1);
     }
     break;
   case EF_TRIPLEATTACK4:
-    this->CloudBurst();
+    this->TripleAttack4();
     break;
   case EF_DARKPIERCING:
-    this->CloudSpread();
+    this->DarkPiercing();
     break;
   case EF_FIREBALL4:
-    this->BlueFireballVolley();
+    this->FireBall4();
     break;
   case EF_FIREBALL5:
-    this->PaleFireballVolley();
+    this->FireBall5();
     break;
   case EF_SPINMOVE:
     if (this->stateCnt <= 7) {
@@ -18495,23 +18495,23 @@ bool CRagEffect::OnProcess3() {
         count = 6;
       }
       for (int index = 0; index < count; ++index) {
-        this->TexturedScatter("effect\\alpha_center.tga", 2);
+        this->TEIHIT1("effect\\alpha_center.tga", 2);
       }
     }
     break;
   case EF_ELECTRIC4:
-    this->ElectricRing(0, 0);
-    this->ElectricRing(0, 180);
+    this->Electric4(0, 0);
+    this->Electric4(0, 180);
     break;
   case EF_HITLINE8:
-    this->WhiteSparks(8);
+    this->HitLine(8);
     break;
   case EF_GUMGANG5:
     if (this->stateCnt >= 0) {
       this->parent->render.flags |= 0x1000;
       this->parent->render.effectPhase = static_cast<short>(this->stateCnt);
     }
-    this->TexturedCrossKind("effect\\ring_blue.tga", 3);
+    this->LightFunnel("effect\\ring_blue.tga", 3);
     if (this->stateCnt <= 30) {
       if ((this->parent->render.flags & 1) == 0) {
         this->parent->render.flags += 1;
@@ -18527,7 +18527,7 @@ bool CRagEffect::OnProcess3() {
       this->parent->render.flags |= 0x1000;
       this->parent->render.effectPhase = static_cast<short>(this->stateCnt);
     }
-    this->TexturedCrossKind("effect\\ring_brown.tga", 4);
+    this->LightFunnel("effect\\ring_brown.tga", 4);
     if (this->stateCnt <= 30) {
       if ((this->parent->render.flags & 1) == 0) {
         this->parent->render.flags += 1;
@@ -18543,7 +18543,7 @@ bool CRagEffect::OnProcess3() {
       this->parent->render.flags |= 0x1000;
       this->parent->render.effectPhase = static_cast<short>(this->stateCnt);
     }
-    this->TexturedCrossKind("effect\\ring_yellow.tga", 4);
+    this->LightFunnel("effect\\ring_yellow.tga", 4);
     if (this->stateCnt <= 30) {
       if ((this->parent->render.flags & 1) == 0) {
         this->parent->render.flags += 1;
@@ -18559,7 +18559,7 @@ bool CRagEffect::OnProcess3() {
       this->parent->render.flags |= 0x1000;
       this->parent->render.effectPhase = static_cast<short>(this->stateCnt);
     }
-    this->TexturedCrossKind("effect\\ring_red.tga", 4);
+    this->LightFunnel("effect\\ring_red.tga", 4);
     if (this->stateCnt <= 30) {
       if ((this->parent->render.flags & 1) == 0) {
         this->parent->render.flags += 1;
@@ -18571,7 +18571,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_GUMGANG6:
-    this->TexturedCrossKind("effect\\ring_white.tga", 4);
+    this->LightFunnel("effect\\ring_white.tga", 4);
     if (this->stateCnt >= 10 && this->stateCnt <= 34 && this->stateCnt % 4 < 2) {
       if ((this->parent->render.flags & 1) == 0) {
         this->parent->render.flags += 1;
@@ -18587,7 +18587,7 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<113>(*this, "effect\\mon_맹룡과강.wav", 0.0f);
     }
     for (int index = 0; index < 8; ++index) {
-      this->TexturedQuadSpin("effect\\alpha_center.tga", index, 6);
+      this->Bash3D("effect\\alpha_center.tga", index, 6);
     }
     break;
   case EF_PRIMECHARGE:
@@ -18596,7 +18596,7 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<114>(*this, "effect\\LG_EXEEDBREAK.wav", 0.0f);
     }
     for (int index = 0; index < 40; ++index) {
-      this->TexturedScatterSphere("effect\\alpha_center.tga", BLADE_QUAD_CYAN_AND_RED, 0);
+      this->PrimeCharge("effect\\alpha_center.tga", BLADE_QUAD_CYAN_AND_RED, 0);
     }
     break;
   case EF_PRIMECHARGE2:
@@ -18604,7 +18604,7 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
     }
     for (int index = 0; index < 40; ++index) {
-      this->TexturedScatterSphere("effect\\alpha_center.tga", BLADE_QUAD_WHITE_AND_YELLOW, 0);
+      this->PrimeCharge("effect\\alpha_center.tga", BLADE_QUAD_WHITE_AND_YELLOW, 0);
     }
     break;
   case EF_PRIMECHARGE3:
@@ -18613,7 +18613,7 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<115>(*this, "effect\\LG_BANDING.wav", 0.0f);
     }
     for (int index = 0; index < 40; ++index) {
-      this->TexturedScatterSphere("effect\\alpha_center.tga", BLADE_QUAD_RED_AND_PINK, 0);
+      this->PrimeCharge("effect\\alpha_center.tga", BLADE_QUAD_RED_AND_PINK, 0);
     }
     break;
   case EF_PRIMECHARGE4:
@@ -18622,88 +18622,88 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<116>(*this, "effect\\LG_INSPIRATION.wav", 0.0f);
     }
     for (int index = 0; index < 40; ++index) {
-      this->TexturedScatterSphere("effect\\alpha_center.tga", BLADE_QUAD_PALE_BLUE_AND_BLUE, 0);
+      this->PrimeCharge("effect\\alpha_center.tga", BLADE_QUAD_PALE_BLUE_AND_BLUE, 0);
     }
     break;
   case EF_DQ9_CHARGE:
-    this->TexturedSpiral("effect\\alpha_center.tga", 0, 0);
+    this->DQ9_Charge("effect\\alpha_center.tga", 0, 0);
     break;
   case EF_DQ9_CHARGE2:
-    this->TexturedSpiralSmall("effect\\shockwave_c.bmp", 0, 0);
+    this->DQ9_Charge2("effect\\shockwave_c.bmp", 0, 0);
     break;
   case EF_DQ9_CHARGE3:
-    this->TexturedSpiralTall("effect\\shockwave_c.bmp", 0, 0);
+    this->DQ9_Charge3("effect\\shockwave_c.bmp", 0, 0);
     break;
   case EF_DQ9_CHARGE4:
-    this->TexturedSpiralFade("effect\\shockwave_c.bmp", 0, 0);
+    this->DQ9_Charge4("effect\\shockwave_c.bmp", 0, 0);
     break;
   case EF_SELFSCROLL:
-    this->TexturedDoubleSpiral("effect\\shockwave_c.bmp", 0, 0);
+    this->SelfScroll("effect\\shockwave_c.bmp", 0, 0);
     break;
   case EF_LEVEL99_150:
-    this->TexturedDoubleRing("effect\\emp shock.tga", 2);
-    this->TexturedDoubleRing("effect\\cir0002.bmp", 3);
+    this->Level99GroundGlow("effect\\emp shock.tga", 2);
+    this->Level99GroundGlow("effect\\cir0002.bmp", 3);
     break;
   case EF_CIRCLEPOWER2:
-    this->TexturedTwinkleRing("effect\\freeze_a.bmp", 2);
+    this->CirclePower2("effect\\freeze_a.bmp", 2);
     break;
   case EF_CIRCLEPOWER3:
-    this->TexturedTwinkleRing("effect\\freeze_a.bmp", 3);
+    this->CirclePower2("effect\\freeze_a.bmp", 3);
     break;
   case EF_CIRCLEPOWER4:
-    this->TexturedTwinkleRing("effect\\freeze_a.bmp", 4);
+    this->CirclePower2("effect\\freeze_a.bmp", 4);
     break;
   case EF_CIRCLEPOWER5:
-    this->TexturedTwinkleRing("effect\\freeze_a.bmp", 5);
+    this->CirclePower2("effect\\freeze_a.bmp", 5);
     break;
   case EF_CIRCLEPOWER6:
-    this->TexturedTwinkleRing("effect\\freeze_a.bmp", 6);
+    this->CirclePower2("effect\\freeze_a.bmp", 6);
     break;
   case EF_CIRCLEPOWER7:
-    this->TexturedTwinkleRing("effect\\freeze_a.bmp", 7);
+    this->CirclePower2("effect\\freeze_a.bmp", 7);
     break;
   case EF_CIRCLEPOWER8:
-    this->TexturedTwinkleRing("effect\\freeze_a.bmp", 8);
+    this->CirclePower2("effect\\freeze_a.bmp", 8);
     break;
   case EF_BOT_REVERB:
-    this->TexturedDrop("effect\\melody_a.bmp", JITTER_QUAD_WHITE_WITH_ADDITIVE_GLOW);
+    this->BottomReverb("effect\\melody_a.bmp", JITTER_QUAD_WHITE_WITH_ADDITIVE_GLOW);
     break;
   case EF_BOT_REVERB2:
-    this->TexturedDrop("effect\\melody_a.bmp", JITTER_QUAD_BLUE_GLOW);
+    this->BottomReverb("effect\\melody_a.bmp", JITTER_QUAD_BLUE_GLOW);
     break;
   case EF_RAIN_PARTICLE:
-    this->TexturedFloatingDust("effect\\번개1.bmp", 0);
+    this->RainParticle("effect\\번개1.bmp", 0);
     break;
   case EF_RAIN_PARTICLE2:
     if (this->stateCnt == 1) {
       g_soundMgr->PlayWave("effect\\매직 크래쉬.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
-    this->TexturedFloatingDust("effect\\stone_part.bmp", 0);
+    this->RainParticle("effect\\stone_part.bmp", 0);
     break;
   case EF_CHEMICAL_V:
-    this->TexturedBeam(0, "effect\\line3.tga");
-    this->TexturedForkBolt("effect\\melody_a.bmp", 0);
-    this->TexturedForkBolt("effect\\melody_b.bmp", 0);
+    this->Chemical_V(0, "effect\\line3.tga");
+    this->FlyingNotes("effect\\melody_a.bmp", 0);
+    this->FlyingNotes("effect\\melody_b.bmp", 0);
     break;
   case EF_CHEMICAL_V2:
-    this->TexturedBeam(1, "effect\\line3.tga");
-    this->TexturedForkBolt("effect\\melody_a.bmp", 1);
-    this->TexturedForkBolt("effect\\melody_b.bmp", 1);
+    this->Chemical_V(1, "effect\\line3.tga");
+    this->FlyingNotes("effect\\melody_a.bmp", 1);
+    this->FlyingNotes("effect\\melody_b.bmp", 1);
     break;
   case EF_CHEMICAL_ALLRANGE:
-    this->TexturedSpinShards("effect\\melody_a.bmp", 1);
-    this->TexturedSpinShards("effect\\melody_b.bmp", 1);
-    this->TexturedSpinShards("effect\\melody_a.bmp", 1);
-    this->TexturedSpinShards("effect\\melody_b.bmp", 1);
+    this->WanderingNotes("effect\\melody_a.bmp", 1);
+    this->WanderingNotes("effect\\melody_b.bmp", 1);
+    this->WanderingNotes("effect\\melody_a.bmp", 1);
+    this->WanderingNotes("effect\\melody_b.bmp", 1);
     break;
   case EF_CHEMICAL_V3:
-    this->TexturedBeam(2, "effect\\line3.tga");
+    this->Chemical_V(2, "effect\\line3.tga");
     break;
   case EF_SECRA:
-    this->TexturedSlam("effect\\priest_spell.bmp", 1, 0);
+    this->HaloPicture("effect\\priest_spell.bmp", 1, 0);
     break;
   case EF_SECRA2:
-    this->TexturedSlam("effect\\priest_spell.bmp", 2, 0);
+    this->HaloPicture("effect\\priest_spell.bmp", 2, 0);
     break;
   case EF_SPR_PARTICLE:
     this->Mavka(0);
@@ -18745,17 +18745,17 @@ bool CRagEffect::OnProcess3() {
     this->MonsterSpriteBurst(14);
     break;
   case EF_LINKPARTICLE:
-    this->TexturedTumbleOrb("effect\\whitelight.tga", 0);
+    this->LinkParticle("effect\\whitelight.tga", 0);
     break;
   case EF_LINKPARTICLE2:
-    this->TexturedTumbleOrb("effect\\whitelight.tga", 2);
-    this->TexturedTumbleOrb("effect\\whitelight.tga", 1);
+    this->LinkParticle("effect\\whitelight.tga", 2);
+    this->LinkParticle("effect\\whitelight.tga", 1);
     break;
   case EF_SOULLIGHT2:
-    this->TexturedStorm2("effect\\whitelight.tga", 2);
+    this->SoulLight("effect\\whitelight.tga", 2);
     break;
   case EF_SOULLIGHT3:
-    this->TexturedStorm2("effect\\whitelight.tga", 3);
+    this->SoulLight("effect\\whitelight.tga", 3);
     break;
   case EF_CHEMICAL2DASH3:
     for (int index = 0; index < 4; ++index) {
@@ -18765,8 +18765,8 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_CHEMICAL2DASH2:
     for (int index = 0; index < 4; ++index) {
-      this->LineStreakLayered(10);
-      this->LineStreakLayered(11);
+      this->Chemical3(10);
+      this->Chemical3(11);
     }
     if (this->stateCnt == 44) {
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
@@ -18783,7 +18783,7 @@ bool CRagEffect::OnProcess3() {
     this->JobLvUp50(45);
     break;
   case EF_CHOOKGI_N:
-    this->ThunderFreeze(3);
+    this->ChookGi_N(3);
     break;
   case EF_HEAL_N:
     if (this->stateCnt >= 4 && this->stateCnt <= 52) {
@@ -18821,16 +18821,16 @@ bool CRagEffect::OnProcess3() {
     if (this->stateCnt == 1) {
       g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
-    this->BubbleSpiralKind(45, "", 1);
-    this->BubbleSpiralKind(25, "", 0);
+    this->BeginSpell_N1(45, "", 1);
+    this->BeginSpell_N1(25, "", 0);
     break;
   case EF_BEGINSPELL_150:
-    this->BubbleSpiral(45, "", 1);
-    this->BubbleSpiral(25, "", 1);
+    this->BeginSpell_150(45, "", 1);
+    this->BeginSpell_150(25, "", 1);
     break;
   case EF_BEGINSPELL_N2:
     this->BeginSpellSwirl(45, "", 0);
-    this->TexturedTwinSpin("effect\\cir0002.bmp", 3);
+    this->BeginSpell_N2("effect\\cir0002.bmp", 3);
     break;
   case EF_BEGINSPELL_N3:
     this->BeginSpellSwirl(45, "", 3);
@@ -18861,8 +18861,8 @@ bool CRagEffect::OnProcess3() {
       g_soundMgr->PlayWave("effect\\dimension.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
     this->ForestLight("effect\\cloud11.tga", 13);
-    this->TexturedHalo("effect\\구체15.bmp", 4);
-    this->WhiteRingRipple(0);
+    this->GroundPicture("effect\\구체15.bmp", 4);
+    this->GroundRipples(0);
     break;
   case EF_MANHOLE:
     if ((this->parent->render.flags & 0x100000) == 0) {
@@ -18870,42 +18870,42 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_BOTTOM_MANHOLE:
-    this->TexturedHalo("effect\\twirl.bmp", 4);
-    this->WhiteRingRipple(0);
+    this->GroundPicture("effect\\twirl.bmp", 4);
+    this->GroundRipples(0);
     break;
   case EF_BOTTOM_MAELSTROM:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      this->TexturedHalo("effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_flare_00.bmp", 10);
-      this->TexturedHalo("effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_ring_00.tga", 11);
-      this->TexturedHalo("effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_ring_01.tga", 12);
+      this->GroundPicture("effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_flare_00.bmp", 10);
+      this->GroundPicture("effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_ring_00.tga", 11);
+      this->GroundPicture("effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_ring_01.tga", 12);
     } else {
-      this->TexturedHalo("effect\\new_maelstrom\\new_maelstrom\\mae_flare_00.bmp", 10);
-      this->TexturedHalo("effect\\new_maelstrom\\new_maelstrom\\mae_ring_00.tga", 11);
-      this->TexturedHalo("effect\\new_maelstrom\\new_maelstrom\\mae_ring_01.tga", 12);
+      this->GroundPicture("effect\\new_maelstrom\\new_maelstrom\\mae_flare_00.bmp", 10);
+      this->GroundPicture("effect\\new_maelstrom\\new_maelstrom\\mae_ring_00.tga", 11);
+      this->GroundPicture("effect\\new_maelstrom\\new_maelstrom\\mae_ring_01.tga", 12);
     }
     break;
   case EF_BOTTOM_BLOODYLUST:
-    this->TorchDustRing("", 1, 0);
-    this->TorchDustRing("", 1, 120);
-    this->TorchDustRing("", 1, 240);
-    this->WhiteRingRipple(2);
+    this->Bottom_Ani("", 1, 0);
+    this->Bottom_Ani("", 1, 120);
+    this->Bottom_Ani("", 1, 240);
+    this->GroundRipples(2);
     break;
   case EF_BOTTOM_ANI:
-    this->TorchDustRing("", 0, 0);
-    this->WhiteRingRipple(1);
+    this->Bottom_Ani("", 0, 0);
+    this->GroundRipples(1);
     break;
   case EF_WATERFALL_ANI:
-    this->WaterBubble(0);
+    this->WaterfallAni(0);
     break;
   case EF_WATER_BELOW:
-    this->TorchDustRing("", 2, 0);
+    this->Bottom_Ani("", 2, 0);
     break;
   case EF_WATER_FADE:
-    this->TexturedDualSpin("effect\\W_Comp_00.tga", "effect\\W_Comp_24.tga", 0);
+    this->WaterFade("effect\\W_Comp_00.tga", "effect\\W_Comp_24.tga", 0);
     break;
   case EF_WATER_SMOKE:
     for (int index = 0; index < 40; ++index) {
-      this->FrostSplash(0, 0);
+      this->WaterSmoke(0, 0);
     }
     break;
   case EF_RG_COIN5:
@@ -18913,14 +18913,14 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<117>(*this, "effect\\복호격.wav", 0.0f);
     }
-    this->TexturedSprayKind("유저인터페이스\\item\\갈색반지.bmp", 5.0f, 1);
-    this->TexturedSprayKind("유저인터페이스\\item\\금반지.bmp", 5.0f, 1);
-    this->TexturedSprayKind("유저인터페이스\\item\\금방울.bmp", 5.0f, 1);
-    this->TexturedSprayKind("유저인터페이스\\item\\꽃반지.bmp", 5.0f, 1);
-    this->TexturedSprayKind("유저인터페이스\\item\\낡은펜던트.bmp", 5.0f, 1);
-    this->TexturedSprayKind("유저인터페이스\\item\\눈구슬반지.bmp", 5.0f, 1);
-    this->TexturedSprayKind("유저인터페이스\\item\\상자.bmp", 4.0f, 1);
-    this->TexturedSprayKind("유저인터페이스\\item\\수제초콜렛.bmp", 5.0f, 1);
+    this->RG_Coin2("유저인터페이스\\item\\갈색반지.bmp", 5.0f, 1);
+    this->RG_Coin2("유저인터페이스\\item\\금반지.bmp", 5.0f, 1);
+    this->RG_Coin2("유저인터페이스\\item\\금방울.bmp", 5.0f, 1);
+    this->RG_Coin2("유저인터페이스\\item\\꽃반지.bmp", 5.0f, 1);
+    this->RG_Coin2("유저인터페이스\\item\\낡은펜던트.bmp", 5.0f, 1);
+    this->RG_Coin2("유저인터페이스\\item\\눈구슬반지.bmp", 5.0f, 1);
+    this->RG_Coin2("유저인터페이스\\item\\상자.bmp", 4.0f, 1);
+    this->RG_Coin2("유저인터페이스\\item\\수제초콜렛.bmp", 5.0f, 1);
     break;
   case EF_RG_COIN6:
     if (this->stateCnt == 1 || this->stateCnt == 11 || this->stateCnt == 21 || this->stateCnt == 31) {
@@ -18929,39 +18929,39 @@ bool CRagEffect::OnProcess3() {
     }
     for (int index = 0; index < 2; ++index) {
       if (index % 2 == 0) {
-        this->TexturedSprayKind("effect\\melody_a.bmp", 6.0f, 1);
-        this->TexturedSprayKind("effect\\melody_b.bmp", 6.0f, 1);
+        this->RG_Coin2("effect\\melody_a.bmp", 6.0f, 1);
+        this->RG_Coin2("effect\\melody_b.bmp", 6.0f, 1);
       } else {
-        this->TexturedSprayKind("effect\\melody_a.bmp", 6.0f, 1);
-        this->TexturedSprayKind("effect\\melody_b.bmp", 6.0f, 1);
+        this->RG_Coin2("effect\\melody_a.bmp", 6.0f, 1);
+        this->RG_Coin2("effect\\melody_b.bmp", 6.0f, 1);
       }
     }
     break;
   case EF_LINELINK4:
-    this->TrackCloud(2);
+    this->LineLink(2);
     break;
   case EF_ENERVATION:
-    this->TintedRisingSparkles(0);
+    this->Enervation(0);
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_ENERVATION2:
-    this->TintedRisingSparkles(1);
+    this->Enervation(1);
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_ENERVATION3:
-    this->TintedRisingSparkles(2);
+    this->Enervation(2);
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_ENERVATION4:
-    this->TintedRisingSparkles(3);
+    this->Enervation(3);
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_ENERVATION5:
-    this->TintedRisingSparkles(4);
+    this->Enervation(4);
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_ENERVATION6:
-    this->TintedRisingSparkles(5);
+    this->Enervation(5);
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_ENERVATION7:
@@ -18976,7 +18976,7 @@ bool CRagEffect::OnProcess3() {
       }
     }
     this->RisingSparkles(2);
-    this->TintedRisingSparkles(6);
+    this->Enervation(6);
     break;
   case EF_DANCE1:
     if (this->stateCnt >= 4 && this->stateCnt <= 90) {
@@ -19021,10 +19021,10 @@ bool CRagEffect::OnProcess3() {
     this->TexturedSkillAura(6);
     break;
   case EF_STRETCH:
-    this->TexturedDescendingRings("effect\\freezing_stick.bmp", 0);
+    this->Stretch("effect\\freezing_stick.bmp", 0);
     break;
   case EF_CLOAKING3:
-    this->AssassinCloakingClear();
+    this->ShadowForm();
     break;
   case EF_RECOGNIZED2:
     for (int index = 0; index < 5; ++index) {
@@ -19036,7 +19036,7 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<119>(*this, "effect\\triangle.wav", 0.0f);
     }
     for (int index = 0; index < 10; ++index) {
-      this->WhiteSpray(4);
+      this->Intimidate(4);
     }
     break;
   case EF_INTIMIDATE3:
@@ -19048,7 +19048,7 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<121>(*this, "effect\\rog_intimidate.wav", 0.0f);
     }
     for (int index = 0; index < 20; ++index) {
-      this->WhiteSpray(3);
+      this->Intimidate(3);
     }
     break;
   case EF_FIREBALL3:
@@ -19069,8 +19069,8 @@ bool CRagEffect::OnProcess3() {
     } else {
       this->parent->SetColor(-1, rand() % 256, rand() % 256, rand() % 256);
     }
-    this->TexturedQuadRing(25, "effect\\ring_white.tga", 0);
-    this->TexturedQuadRing(45, "effect\\ring_white.tga", 0);
+    this->CastingWall(25, "effect\\ring_white.tga", 0);
+    this->CastingWall(45, "effect\\ring_white.tga", 0);
     break;
   case EF_TETRA:
   case EF_TETRA_FIRE:
@@ -19086,7 +19086,7 @@ bool CRagEffect::OnProcess3() {
     }
     this->TetraVortexPillar(4);
     for (int index = 0; index < 7; ++index) {
-      this->TexturedSpread("effect\\ring_red.tga", 10);
+      this->TetraVortexBeams("effect\\ring_red.tga", 10);
     }
     break;
   case EF_RECOGNIZED:
@@ -19098,20 +19098,20 @@ bool CRagEffect::OnProcess3() {
     if (this->stateCnt == 6) {
       g_soundMgr->PlayWave("effect\\wl_whiteimprison.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
-    this->TexturedFourRing("effect\\alpha_down.tga", 20);
-    this->TexturedFourRing("effect\\alpha_down.tga", 21);
+    this->SquareLightWalls("effect\\alpha_down.tga", 20);
+    this->SquareLightWalls("effect\\alpha_down.tga", 21);
     break;
   case EF_FROSTDIVER3:
     this->FrostDiver(3);
     break;
   case EF_REDLINE:
     for (int index = 0; index < 3; ++index) {
-      this->TexturedSpreadFlat("effect\\ring_red.tga", 3);
+      this->LightBeams("effect\\ring_red.tga", 3);
     }
     break;
   case EF_BLUELINE:
     for (int index = 0; index < 6; ++index) {
-      this->TexturedSpreadFlat("effect\\ring_blue.tga", 12);
+      this->LightBeams("effect\\ring_blue.tga", 12);
     }
     break;
   case EF_STASIS:
@@ -19128,30 +19128,30 @@ bool CRagEffect::OnProcess3() {
         this->parent->SetColor(-1, 255, 255, 255);
       }
     }
-    this->TexturedLevelRing("effect\\thunder_ball_0001.bmp", -10, 3);
-    this->TexturedLevelRing("effect\\thunder_ball_0002.bmp", -14, 3);
-    this->TexturedLevelRing("effect\\thunder_ball_0003.bmp", -18, 3);
-    this->TexturedLevelRing("effect\\thunder_ball_0004.bmp", -22, 3);
-    this->TexturedLevelRing("effect\\thunder_ball_0005.bmp", -26, 3);
-    this->TexturedLevelRing("effect\\thunder_ball_0006.bmp", -30, 3);
+    this->GroundShockWave("effect\\thunder_ball_0001.bmp", -10, 3);
+    this->GroundShockWave("effect\\thunder_ball_0002.bmp", -14, 3);
+    this->GroundShockWave("effect\\thunder_ball_0003.bmp", -18, 3);
+    this->GroundShockWave("effect\\thunder_ball_0004.bmp", -22, 3);
+    this->GroundShockWave("effect\\thunder_ball_0005.bmp", -26, 3);
+    this->GroundShockWave("effect\\thunder_ball_0006.bmp", -30, 3);
     break;
   case EF_INTIMIDATE2:
     for (int index = 0; index < 16; ++index) {
-      this->WhiteSpray(2);
+      this->Intimidate(2);
     }
     break;
   case EF_STONERING:
     if (this->stateCnt == 0) {
       g_soundMgr->PlayWave("effect\\wl_siennaexecrate.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
-    this->TexturedClassChange(60);
+    this->PlaySprite(60);
     break;
   case EF_GTHUNDER:
-    this->TexturedMark("effect\\storm2.tga", STACKED_RING_PALE_BLUE_ADDITIVE);
-    this->TexturedRisingPillar("effect\\white01.bmp", 0);
+    this->Whirlwind("effect\\storm2.tga", STACKED_RING_PALE_BLUE_ADDITIVE);
+    this->GThunder("effect\\white01.bmp", 0);
     break;
   case EF_CRASHAXE:
-    if (!this->FirePillarBomb()) {
+    if (!this->CrashEarth()) {
       return false;
     }
     break;
@@ -19159,8 +19159,8 @@ bool CRagEffect::OnProcess3() {
     if (this->stateCnt == 0) {
       g_soundMgr->PlayWave("effect\\INFRAREDSCAN.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
-    this->ElectricFan(nullptr, 0);
-    this->ElectricFan(nullptr, 1);
+    this->InfraredScan(nullptr, 0);
+    this->InfraredScan(nullptr, 1);
     break;
   case EF_HALLUTIME:
     this->TexturedRisingOrbs("effect\\white02.bmp", 3);
@@ -19202,9 +19202,9 @@ bool CRagEffect::OnProcess3() {
         this->parent->SetColor(-1, 255, 255, 255);
       }
     }
-    this->SnowDrift(0);
-    this->SnowDrift(0);
-    this->SnowDrift(0);
+    this->ColdThrow(0);
+    this->ColdThrow(0);
+    this->ColdThrow(0);
     break;
   case EF_COLDTHROW2:
     if (this->stateCnt >= 6 && this->stateCnt <= 40) {
@@ -19220,12 +19220,12 @@ bool CRagEffect::OnProcess3() {
         this->parent->SetColor(-1, 255, 255, 255);
       }
     }
-    this->SnowDrift(0);
-    this->SnowDrift(0);
-    this->SnowDrift(0);
+    this->ColdThrow(0);
+    this->ColdThrow(0);
+    this->ColdThrow(0);
     break;
   case EF_FIRETHROW:
-    this->TorchRedRing(0);
+    this->FireThrow(0);
     break;
   case EF_NC_ANAL:
     if (this->stateCnt >= 10 && this->stateCnt <= 90) {
@@ -19239,19 +19239,19 @@ bool CRagEffect::OnProcess3() {
       }
     }
     this->TexturedSkillAura(5);
-    this->TexturedAura("effect\\target3.bmp", 21);
+    this->FacingTexture("effect\\target3.bmp", 21);
     break;
   case EF_REPAIRTIME:
     this->TexturedRisingOrbs("유저인터페이스\\item\\스패너.bmp", 2);
     break;
   case EF_BOTTOM_STEALTH:
-    this->TexturedGlow("effect\\썬더스톰파티클.tga", 8);
+    this->BottomLightShaft("effect\\썬더스톰파티클.tga", 8);
     break;
   case EF_BOTTOM_BARRIER:
-    this->TexturedGlow("effect\\slash01.tga", 8);
+    this->BottomLightShaft("effect\\slash01.tga", 8);
     break;
   case EF_GUARD4:
-    this->BlackMaximize("effect\\성체강복.tga");
+    this->Guard2("effect\\성체강복.tga");
     if (this->stateCnt >= 10 && this->stateCnt <= 30) {
       if (this->stateCnt % 2 == 0) {
         if ((this->parent->render.flags & 1) == 0) {
@@ -19268,8 +19268,8 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<122>(*this, "effect\\MAGNETICFIELD.wav", 0.0f);
     }
-    this->ElectricRingEarly(0, 0);
-    this->ElectricRingEarly(0, 180);
+    this->Electric3(0, 0);
+    this->Electric3(0, 180);
     break;
   case EF_DETECT4:
     this->TexturedSkillAura(4);
@@ -19291,7 +19291,7 @@ bool CRagEffect::OnProcess3() {
         this->parent->SetColor(-1, 255, 255, 255);
       }
     }
-    this->IncAgilityCenter(3);
+    this->AgiUp(3);
     break;
   case EF_AGIUP2:
     if (this->stateCnt < 61) {
@@ -19307,7 +19307,7 @@ bool CRagEffect::OnProcess3() {
         this->parent->SetColor(-1, 255, 255, 255);
       }
     }
-    this->IncAgilityCenter(2);
+    this->AgiUp(2);
     break;
   case EF_CASTSPIN2:
     if (this->stateCnt == 0) {
@@ -19342,7 +19342,7 @@ bool CRagEffect::OnProcess3() {
     this->TexturedShieldThrow("유저인터페이스\\item\\배틀액스.bmp");
     break;
   case EF_GUMGANG4:
-    this->TexturedCrossKind("effect\\ring_purple.tga", 1);
+    this->LightFunnel("effect\\ring_purple.tga", 1);
     break;
   case EF_POISONWAV:
     if (this->stateCnt == 1) {
@@ -19364,47 +19364,47 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<124>(*this, "effect\\복호격.wav", 0.0f);
     }
-    this->TexturedSprayKind("유저인터페이스\\item\\루드라의활.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\아트로스의흉기.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\모닝스타.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\바스타드소드.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\글레이브.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\블레이드휩.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\드래곤슬레이어.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\배틀액스.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\루드라의활.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\아트로스의흉기.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\모닝스타.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\바스타드소드.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\글레이브.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\블레이드휩.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\드래곤슬레이어.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\배틀액스.bmp", 5.0f, 0);
     break;
   case EF_ROLLING1:
-    this->TexturedSlam("effect\\회전카운터1.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터1.tga", 0, 0);
     break;
   case EF_ROLLING2:
-    this->TexturedSlam("effect\\회전카운터2.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터2.tga", 0, 0);
     break;
   case EF_ROLLING3:
-    this->TexturedSlam("effect\\회전카운터3.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터3.tga", 0, 0);
     break;
   case EF_ROLLING4:
-    this->TexturedSlam("effect\\회전카운터4.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터4.tga", 0, 0);
     break;
   case EF_ROLLING5:
-    this->TexturedSlam("effect\\회전카운터5.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터5.tga", 0, 0);
     break;
   case EF_ROLLING6:
-    this->TexturedSlam("effect\\회전카운터6.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터6.tga", 0, 0);
     break;
   case EF_ROLLING7:
-    this->TexturedSlam("effect\\회전카운터7.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터7.tga", 0, 0);
     break;
   case EF_ROLLING8:
-    this->TexturedSlam("effect\\회전카운터8.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터8.tga", 0, 0);
     break;
   case EF_ROLLING9:
-    this->TexturedSlam("effect\\회전카운터9.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터9.tga", 0, 0);
     break;
   case EF_ROLLING10:
-    this->TexturedSlam("effect\\회전카운터10.tga", 0, 0);
+    this->HaloPicture("effect\\회전카운터10.tga", 0, 0);
     break;
   case EF_HEARTASURA:
-    this->TexturedSlam("effect\\kiss2.bmp", 2, 0);
+    this->HaloPicture("effect\\kiss2.bmp", 2, 0);
     break;
   case EF_STIN6:
     if (this->stateCnt == 5 || this->stateCnt == 20 || this->stateCnt == 35 || this->stateCnt == 50 || this->stateCnt == 65) {
@@ -19418,48 +19418,48 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_POTION_BERSERK2:
-    if (!this->Potion_Awakening()) {
+    if (!this->Potion_Berserk2()) {
       return false;
     }
     break;
   case EF_ORATIO:
-    this->TexturedAura("effect\\마법진1-3.bmp", 19);
+    this->FacingTexture("effect\\마법진1-3.bmp", 19);
     break;
   case EF_VENOMIMPRESS:
-    this->TexturedAura("effect\\베놈_상태.bmp", 22);
+    this->FacingTexture("effect\\베놈_상태.bmp", 22);
     break;
   case EF_FROSTMISTY:
-    this->TexturedAura("effect\\빙결_상태.bmp", 22);
+    this->FacingTexture("effect\\빙결_상태.bmp", 22);
     break;
   case EF_COLDSTATUS:
-    this->TexturedAura("effect\\얼음결정체1.tga", 22);
+    this->FacingTexture("effect\\얼음결정체1.tga", 22);
     break;
   case EF_BURNING:
-    this->TexturedAura("effect\\발화_상태.bmp", 22);
+    this->FacingTexture("effect\\발화_상태.bmp", 22);
     break;
   case EF_GLASSWALL3:
-    this->WhiteRingWave();
-    if (!this->TexturedRisingRingStages("effect\\alpha_down.tga", 0)) {
+    this->GlassWallRipples();
+    if (!this->GlassWall3("effect\\alpha_down.tga", 0)) {
       return false;
     }
     break;
   case EF_GLASSWALL4:
-    this->TexturedColumn("effect\\ef_epitree.tga", 30);
-    this->WhiteRingWave();
-    this->TexturedRisingRingStages("effect\\alpha_down.tga", 1);
+    this->EpiclesisTree("effect\\ef_epitree.tga", 30);
+    this->GlassWallRipples();
+    this->GlassWall3("effect\\alpha_down.tga", 1);
     break;
   case EF_GRADIUS_LASER:
-    this->TexturedTripleOrbit("effect\\white02.bmp");
+    this->GradiusLaser("effect\\white02.bmp");
     break;
   case EF_CLEARTIME:
     if (this->stateCnt == 1) {
       PlayEffectWaveAt<125>(*this, "effect\\샤프슈팅.wav", 0.0f);
     }
     this->TexturedRisingOrbs("effect\\white02.bmp", 1);
-    this->TexturedMark("effect\\storm2.tga", STACKED_RING_FAINT_PALE_BLUE);
+    this->Whirlwind("effect\\storm2.tga", STACKED_RING_FAINT_PALE_BLUE);
     break;
   case EF_FIREBALL2:
-    this->ShadedFireballVolley();
+    this->FireBall2();
     break;
   case EF_CONCENTRATION2:
     if (this->stateCnt >= 10 && this->stateCnt <= 40) {
@@ -19504,37 +19504,37 @@ bool CRagEffect::OnProcess3() {
     this->AssassinCloaking();
     break;
   case EF_MAGENTA_TRAP:
-    this->TexturedClassChange(53);
+    this->PlaySprite(53);
     break;
   case EF_COBALT_TRAP:
-    this->TexturedClassChange(52);
+    this->PlaySprite(52);
     break;
   case EF_MAIZE_TRAP:
-    this->TexturedClassChange(51);
+    this->PlaySprite(51);
     break;
   case EF_VERDURE_TRAP:
-    this->TexturedClassChange(54);
+    this->PlaySprite(54);
     break;
   case EF_NORMAL_TRAP:
-    this->TexturedClassChange(50);
+    this->PlaySprite(50);
     break;
   case EF_EARTHWALL:
     this->StoneWall();
     break;
   case EF_SPR_SOULE:
-    this->TexturedClassChange(39);
+    this->PlaySprite(39);
     break;
   case EF_CHOOKGI_FIRE:
-    this->ElementalOrbit(ELEMENTAL_ORBIT_FIRE);
+    this->ChookGi(ELEMENTAL_ORBIT_FIRE);
     break;
   case EF_CHOOKGI_WIND:
-    this->ElementalOrbit(ELEMENTAL_ORBIT_LIGHTNING);
+    this->ChookGi(ELEMENTAL_ORBIT_LIGHTNING);
     break;
   case EF_CHOOKGI_WATER:
-    this->ElementalOrbit(ELEMENTAL_ORBIT_WATER);
+    this->ChookGi(ELEMENTAL_ORBIT_WATER);
     break;
   case EF_CHOOKGI_GROUND:
-    this->ElementalOrbit(ELEMENTAL_ORBIT_STONE);
+    this->ChookGi(ELEMENTAL_ORBIT_STONE);
     break;
   case EF_SOULBREAKER4:
     if (this->stateCnt == 20) {
@@ -19547,7 +19547,7 @@ bool CRagEffect::OnProcess3() {
       }
       this->parent->SetColor(-1, 155, 155, 255);
     }
-    this->SonicWave(1);
+    this->SoulBreaker(1);
     break;
   case EF_CHIMTO2:
     {
@@ -19567,8 +19567,8 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<130>(*this, "effect\\t_에너지방출.wav", 0.0f);
     }
-    this->SaintWing("effect\\freeze_a.bmp");
-    this->SnowFall("", 1);
+    this->FrostMysty("effect\\freeze_a.bmp");
+    this->FrostMistySnow("", 1);
     break;
   case EF_DETECT2:
     this->TexturedSkillAura(2);
@@ -19616,52 +19616,52 @@ bool CRagEffect::OnProcess3() {
       }
       this->parent->SetColor(-1, 205, 205, 0);
     }
-    this->SonicWave(1);
+    this->SoulBreaker(1);
     break;
   case EF_FORESTLIGHT5:
     this->ForestLight("effect\\cloud11.tga", 12);
     break;
   case EF_FIREPILLARON2:
-    this->RingStack(1);
+    this->FirePillarOn(1);
     for (int index = 0; index < 3; ++index) {
-      this->TexturedSpreadFlat("effect\\ring_white.tga", 11);
+      this->LightBeams("effect\\ring_white.tga", 11);
     }
     break;
   case EF_BOTTOM_BLUE:
   case EF_BOTTOM_BLUE2:
-    this->TexturedFourRing("effect\\ring_blue.tga", 10);
-    this->TexturedFourRing("effect\\ring_blue.tga", 11);
+    this->SquareLightWalls("effect\\ring_blue.tga", 10);
+    this->SquareLightWalls("effect\\ring_blue.tga", 11);
     break;
   case EF_YELLOWFLY1:
-    this->WhiteLightSparkle(0);
+    this->YellowFly(0);
     break;
   case EF_YELLOWFLY2:
-    this->WhiteLightSparkle(1);
+    this->YellowFly(1);
     break;
   case EF_YELLOWFLY3:
-    this->WhiteLightSparkle(2);
+    this->YellowFly(2);
     break;
   case EF_MAP_MAGICWALL:
     this->WaterfallSheets(0, 10, 10);
     for (int index = 0; index < 2; ++index) {
       if (index % 2 == 0) {
-        this->FreezingCircle(6);
+        this->FloatingMotes(6);
       } else {
-        this->FreezingCircle(6);
+        this->FloatingMotes(6);
       }
     }
     break;
   case EF_MAP_GREENLIGHT:
-    this->TexturedAura("effect\\b.bmp", 18);
-    this->TexturedAura("effect\\glow02.bmp", 16);
-    this->TexturedAura("effect\\glow02.bmp", 17);
-    this->FreezingCircle(5);
+    this->FacingTexture("effect\\b.bmp", 18);
+    this->FacingTexture("effect\\glow02.bmp", 16);
+    this->FacingTexture("effect\\glow02.bmp", 17);
+    this->FloatingMotes(5);
     break;
   case EF_MAP_GREENLIGHT2:
-    this->TexturedAura("effect\\b.bmp", 18);
-    this->TexturedAura("effect\\glow03.bmp", 16);
-    this->TexturedAura("effect\\glow03.bmp", 17);
-    this->FreezingCircle(7);
+    this->FacingTexture("effect\\b.bmp", 18);
+    this->FacingTexture("effect\\glow03.bmp", 16);
+    this->FacingTexture("effect\\glow03.bmp", 17);
+    this->FloatingMotes(7);
     break;
   case EF_STORM_MIN:
     if (this->stateCnt == 0) {
@@ -19670,11 +19670,11 @@ bool CRagEffect::OnProcess3() {
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_CIRCLELIGHT:
-    this->TexturedBeams("effect\\alpha_upper.tga", 0);
-    this->FreezingCircle(4);
+    this->CircleLight("effect\\alpha_upper.tga", 0);
+    this->FloatingMotes(4);
     break;
   case EF_ITEM318:
-    this->TexturedClassChange(37);
+    this->PlaySprite(37);
     break;
   case EF_CLOUD7:
     for (int index = 0; index < 80; ++index) {
@@ -19687,25 +19687,25 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_GLOW1:
-    this->TexturedAura("effect\\glow01.bmp", 14);
+    this->FacingTexture("effect\\glow01.bmp", 14);
     break;
   case EF_GLOW2:
-    this->TexturedAura("effect\\glow02.bmp", 14);
+    this->FacingTexture("effect\\glow02.bmp", 14);
     break;
   case EF_GLOW11:
-    this->TexturedAura("effect\\glow11.bmp", 15);
+    this->FacingTexture("effect\\glow11.bmp", 15);
     break;
   case EF_GLOW12:
-    this->TexturedAura("effect\\glow12b .bmp", 14);
+    this->FacingTexture("effect\\glow12b .bmp", 14);
     break;
   case EF_GLOW4:
     this->Map_MagicZone("effect\\glow04.bmp", 5);
     for (int index = 2; index < 21; index += 2) {
-      this->TexturedOrbitDust("effect\\mpa3.tga", index, 2);
+      this->Map_Particle("effect\\mpa3.tga", index, 2);
     }
     break;
   case EF_MAP_GHOST:
-    this->FreezingCircle(3);
+    this->FloatingMotes(3);
     break;
   case EF_DUST:
     this->TorchDust(0);
@@ -19723,13 +19723,13 @@ bool CRagEffect::OnProcess3() {
     this->Map_MagicZone("effect\\mjin2.tga", 0);
     this->Map_MagicZone("effect\\mjin.tga", 1);
     this->Map_Pika("effect\\pikapika2.bmp");
-    this->WideTripleRingStack("effect\\ring_blue.tga");
+    this->Map_MagicZoneRings("effect\\ring_blue.tga");
     break;
   case EF_MAP_MAGICZONE2:
     this->Map_MagicZone("effect\\mjin2.tga", 2);
     this->Map_MagicZone("effect\\mjin.tga", 3);
     for (int index = 2; index < 21; index += 2) {
-      this->TexturedOrbitDust("effect\\mpa3.tga", index, 0);
+      this->Map_Particle("effect\\mpa3.tga", index, 0);
     }
     break;
   case EF_MAP_MAGICZONE3:
@@ -19743,40 +19743,40 @@ bool CRagEffect::OnProcess3() {
     this->Map_MagicZone("effect\\마법진2-3.bmp", 4);
     break;
   case EF_POK_LOVE:
-    this->TexturedClassChange(32);
+    this->PlaySprite(32);
     break;
   case EF_POK_WHITE:
-    this->TexturedClassChange(33);
+    this->PlaySprite(33);
     break;
   case EF_POK_VALEN:
-    this->TexturedClassChange(34);
+    this->PlaySprite(34);
     break;
   case EF_POK_BIRTH:
-    this->TexturedClassChange(35);
+    this->PlaySprite(35);
     break;
   case EF_POK_CHRISTMAS:
-    this->TexturedClassChange(36);
+    this->PlaySprite(36);
     break;
   case EF_MAPSPHERE:
-    this->TexturedAura("effect\\구체2.bmp", 12);
-    this->TexturedAura("effect\\구체3.bmp", 13);
-    this->TexturedAura("effect\\구체4.bmp", 11);
-    this->TexturedAura("effect\\구체5.bmp", 10);
+    this->FacingTexture("effect\\구체2.bmp", 12);
+    this->FacingTexture("effect\\구체3.bmp", 13);
+    this->FacingTexture("effect\\구체4.bmp", 11);
+    this->FacingTexture("effect\\구체5.bmp", 10);
     break;
   case EF_MAPSPHERE2:
-    this->TexturedAura("effect\\구체12.bmp", 12);
-    this->TexturedAura("effect\\구체3.bmp", 13);
-    this->TexturedAura("effect\\구체14.bmp", 11);
-    this->TexturedAura("effect\\구체15.bmp", 10);
+    this->FacingTexture("effect\\구체12.bmp", 12);
+    this->FacingTexture("effect\\구체3.bmp", 13);
+    this->FacingTexture("effect\\구체14.bmp", 11);
+    this->FacingTexture("effect\\구체15.bmp", 10);
     break;
   case EF_GREEN99_3:
-    this->FreezingCircle(2);
+    this->FloatingMotes(2);
     break;
   case EF_GREEN99_5:
-    this->TripleRingStack("effect\\ring_white.tga", 1);
+    this->Level99("effect\\ring_white.tga", 1);
     break;
   case EF_GREEN99_6:
-    this->TexturedDoubleRing("effect\\pikapika2.bmp", 1);
+    this->Level99GroundGlow("effect\\pikapika2.bmp", 1);
     break;
   case EF_CRITICALWOUND:
     if (this->stateCnt == 1) {
@@ -19786,7 +19786,7 @@ bool CRagEffect::OnProcess3() {
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_NPC_SLOWCAST:
-    this->TexturedAura("effect\\blast_mine##clock.bmp", 4);
+    this->FacingTexture("effect\\blast_mine##clock.bmp", 4);
     if (this->stateCnt == 10) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<138>(*this, "effect\\EF_DecAgility.wav", 0.0f);
@@ -19799,10 +19799,10 @@ bool CRagEffect::OnProcess3() {
     this->Bottom_Music("effect\\curse.bmp", 6);
     break;
   case EF_BOTTOM_RUNNER:
-    this->TexturedHalo("effect\\hanmoon1.tga", 3);
+    this->GroundPicture("effect\\hanmoon1.tga", 3);
     break;
   case EF_BOTTOM_TRANSFER:
-    this->TexturedHalo("effect\\hanmoon2.tga", 3);
+    this->GroundPicture("effect\\hanmoon2.tga", 3);
     break;
   case EF_DA_SPACE:
     if ((this->parent->render.flags & 2) == 0) {
@@ -19819,7 +19819,7 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<139>(*this, "effect\\earth_quake.wav", 0.0f);
     }
-    this->TexturedClassChange(31);
+    this->PlaySprite(31);
     if (this->stateCnt == 0 || this->stateCnt == 35 || this->stateCnt == 70) {
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
     }
@@ -19850,21 +19850,21 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<140>(*this, "effect\\일섬.wav", 0.0f);
     }
-    this->TexturedClassChange(18);
+    this->PlaySprite(18);
     break;
   case EF_KASUMIKIRI:
     if (this->stateCnt == 0) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<141>(*this, "effect\\안개베기.wav", 0.0f);
     }
-    this->TexturedClassChange(17);
+    this->PlaySprite(17);
     break;
   case EF_KIRIKAGE:
     if (this->stateCnt == 0) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<142>(*this, "effect\\그림자베기.wav", 0.0f);
     }
-    this->TexturedClassChange(15);
+    this->PlaySprite(15);
     break;
   case EF_DAMAGE1:
     if (this->stateCnt == 0) {
@@ -19884,21 +19884,21 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_SPREADATTACK:
-    this->TexturedClassChange(28);
+    this->PlaySprite(28);
     break;
   case EF_RAPIDSHOWER:
     if (this->stateCnt == 20) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<144>(*this, "effect\\래피드샤워.wav", 0.0f);
     }
-    this->TexturedClassChange(26);
+    this->PlaySprite(26);
     break;
   case EF_MAGICALBULLET:
     if (this->stateCnt == 0) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<145>(*this, "effect\\매지컬블릿.wav", 0.0f);
     }
-    this->TexturedClassChange(27);
+    this->PlaySprite(27);
     break;
   case EF_TRIPLEACTION:
     if (this->stateCnt == 25) {
@@ -19906,20 +19906,20 @@ bool CRagEffect::OnProcess3() {
       g_modeMgr.GetGameMode();
       g_soundMgr->PlayWave("effect\\트리플액션.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
-    this->TexturedClassChange(30);
+    this->PlaySprite(30);
     break;
   case EF_TRACKING:
-    this->TexturedClassChange(29);
+    this->PlaySprite(29);
     break;
   case EF_LIGHTNING_S:
-    this->TexturedClassChange(21);
+    this->PlaySprite(21);
     break;
   case EF_WALLOFTHORN:
-    this->TexturedClassChange(61);
+    this->PlaySprite(61);
     break;
   case EF_VACUUM:
-    this->TexturedClassChange(64);
-    this->TexturedClassChange(65);
+    this->PlaySprite(64);
+    this->PlaySprite(65);
     break;
   case EF_DEMONICFIRE:
     this->MonsterSpriteBurst(10);
@@ -19934,22 +19934,22 @@ bool CRagEffect::OnProcess3() {
     this->MonsterSpriteBurst(15);
     break;
   case EF_BLIND_S:
-    this->TexturedClassChange(22);
+    this->PlaySprite(22);
     break;
   case EF_POISON_S:
-    this->TexturedClassChange(23);
+    this->PlaySprite(23);
     break;
   case EF_FREEZING_S:
-    this->TexturedClassChange(24);
+    this->PlaySprite(24);
     break;
   case EF_FLARE_S:
-    this->TexturedClassChange(25);
+    this->PlaySprite(25);
     break;
   case EF_SU_LUNATIC_CARROT_BEAT:
-    this->TexturedClassChange(90);
+    this->PlaySprite(90);
     break;
   case EF_TATAMI:
-    this->TexturedClassChange(16);
+    this->PlaySprite(16);
     break;
   case EF_BAKU:
     if (this->stateCnt == 0) {
@@ -19966,17 +19966,17 @@ bool CRagEffect::OnProcess3() {
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_KAEN:
-    this->TexturedClassChange(19);
+    this->PlaySprite(19);
     break;
   case EF_DESPERADO:
     if (this->stateCnt == 10) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<148>(*this, "effect\\데스페라도.wav", 0.0f);
     }
-    this->TexturedClassChange(20);
+    this->PlaySprite(20);
     break;
   case EF_CHOOKGI3:
-    this->ElementalOrbit(ELEMENTAL_ORBIT_SPIRIT_SPHERE3);
+    this->ChookGi(ELEMENTAL_ORBIT_SPIRIT_SPHERE3);
     break;
   case EF_BASH3D5:
     if (this->stateCnt == 0) {
@@ -19984,7 +19984,7 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<149>(*this, "effect\\더스트샷.wav", 0.0f);
     }
     for (int index = 0; index < 6; ++index) {
-      this->TexturedQuadSpin("effect\\alpha_center.tga", index, 5);
+      this->Bash3D("effect\\alpha_center.tga", index, 5);
     }
     break;
   case EF_RG_COIN3:
@@ -19992,17 +19992,17 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<150>(*this, "effect\\디스암.wav", 0.0f);
     }
-    this->TexturedSprayKind("유저인터페이스\\item\\골드룩스.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\더개리슨.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\더블샷건.bmp", 5.0f, 0);
-    this->TexturedSprayKind("유저인터페이스\\item\\더스크.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\골드룩스.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\더개리슨.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\더블샷건.bmp", 5.0f, 0);
+    this->RG_Coin2("유저인터페이스\\item\\더스크.bmp", 5.0f, 0);
     break;
   case EF_STIN5:
     if (this->stateCnt == 1) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<151>(*this, "effect\\t_바람방출.wav", 0.0f);
     }
-    this->TexturedSlashCross("effect\\270바람.tga");
+    this->Stin5("effect\\270바람.tga");
     break;
   case EF_CHEMICAL4:
     if (this->stateCnt == 28) {
@@ -20010,8 +20010,8 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<152>(*this, "effect\\피어싱샷.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
-      this->LineStreakLayered(20);
-      this->LineStreakLayered(21);
+      this->Chemical3(20);
+      this->Chemical3(21);
     }
     break;
   case EF_THUNDERSTORM2:
@@ -20023,7 +20023,7 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<153>(*this, "effect\\풍인.wav", 0.0f);
     }
     for (int index = 0; index < this->count; ++index) {
-      this->TexturedSlashWave("effect\\270바람.tga", index % 2);
+      this->Stin4("effect\\270바람.tga", index % 2);
     }
     break;
   case EF_THROWITEM6:
@@ -20042,15 +20042,15 @@ bool CRagEffect::OnProcess3() {
     this->ThrowItem("effect\\coin_a.bmp", 3);
     break;
   case EF_BOTTOM_SUITON:
-    this->TexturedFlare("effect\\ring_blue.tga", 14, 0.0f, 0.0f);
+    this->BottomElementalField("effect\\ring_blue.tga", 14, 0.0f, 0.0f);
     break;
   case EF_HYOUSENSOU:
     this->EarthSpike(2);
     break;
   case EF_KOUENKA:
-    this->SakuraFireArrow();
+    this->Kouenka();
     for (int index = 0; index < 2; ++index) {
-      this->TexturedQuadSpin("effect\\alpha_center.tga", index, 2);
+      this->Bash3D("effect\\alpha_center.tga", index, 2);
     }
     break;
   case EF_BUNSINJYUTSU:
@@ -20082,14 +20082,14 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<156>(*this, "_heal_effect.wav", 0.0f);
     }
-    this->TexturedAura("effect\\success.bmp", 3);
+    this->FacingTexture("effect\\success.bmp", 3);
     break;
   case EF_TEMP_FAIL:
     if (this->stateCnt == 0) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<157>(*this, "caramel_die.wav", 0.0f);
     }
-    this->TexturedAura("effect\\failed.bmp", 3);
+    this->FacingTexture("effect\\failed.bmp", 3);
     break;
   case EF_FVOICE:
     this->CHIMTO(2);
@@ -20136,8 +20136,8 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_KAIZEL:
     if (this->stateCnt == 15) {
-      this->JobLvUp50_2(0);
-      this->JobLvUp50_2(45);
+      this->Kaizel(0);
+      this->Kaizel(45);
     }
     break;
   case EF_ANGEL3:
@@ -20146,17 +20146,17 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_TWILIGHT1:
     for (int index = 0; index < 80; ++index) {
-      this->ScatterItemIcons(0);
+      this->Twilight(0);
     }
     break;
   case EF_TWILIGHT2:
     for (int index = 0; index < 80; ++index) {
-      this->ScatterItemIcons(1);
+      this->Twilight(1);
     }
     break;
   case EF_TWILIGHT3:
     for (int index = 0; index < 80; ++index) {
-      this->ScatterItemIcons(2);
+      this->Twilight(2);
     }
     break;
   case EF_BLUEBODY:
@@ -20191,14 +20191,14 @@ bool CRagEffect::OnProcess3() {
         this->parent->render.tintPhase = static_cast<unsigned char>(175 - this->stateCnt);
       }
     }
-    this->ParticleTime("effect\\white02.bmp", 1);
+    this->ParticleUp("effect\\white02.bmp", 1);
     break;
   case EF_HATED2:
     if (this->stateCnt == 10) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<158>(*this, "effect\\T_따듯한마법.wav", 0.0f);
     }
-    this->ParticleTime("effect\\white02.bmp", 3);
+    this->ParticleUp("effect\\white02.bmp", 3);
     break;
   case EF_BABYBODY_BACK:
     if (this->stateCnt <= 15 && (this->parent->render.flags & 16) == 0) {
@@ -20247,7 +20247,7 @@ bool CRagEffect::OnProcess3() {
     if (this->stateCnt == 5) {
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
     }
-    this->TexturedFireWall("effect\\ring_black.tga", 33);
+    this->AcidDemon("effect\\ring_black.tga", 33);
     break;
   case EF_CLOUD4:
     for (int index = 0; index < 80; ++index) {
@@ -20265,46 +20265,46 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_TAROTCARD1:
-    this->TexturedAura("effect\\Tarot01.tga", 1);
+    this->FacingTexture("effect\\Tarot01.tga", 1);
     break;
   case EF_TAROTCARD2:
-    this->TexturedAura("effect\\Tarot02.tga", 1);
+    this->FacingTexture("effect\\Tarot02.tga", 1);
     break;
   case EF_TAROTCARD3:
-    this->TexturedAura("effect\\Tarot03.tga", 1);
+    this->FacingTexture("effect\\Tarot03.tga", 1);
     break;
   case EF_TAROTCARD4:
-    this->TexturedAura("effect\\Tarot04.tga", 1);
+    this->FacingTexture("effect\\Tarot04.tga", 1);
     break;
   case EF_TAROTCARD5:
-    this->TexturedAura("effect\\Tarot05.tga", 1);
+    this->FacingTexture("effect\\Tarot05.tga", 1);
     break;
   case EF_TAROTCARD6:
-    this->TexturedAura("effect\\Tarot06.tga", 1);
+    this->FacingTexture("effect\\Tarot06.tga", 1);
     break;
   case EF_TAROTCARD7:
-    this->TexturedAura("effect\\Tarot07.tga", 1);
+    this->FacingTexture("effect\\Tarot07.tga", 1);
     break;
   case EF_TAROTCARD8:
-    this->TexturedAura("effect\\Tarot08.tga", 1);
+    this->FacingTexture("effect\\Tarot08.tga", 1);
     break;
   case EF_TAROTCARD9:
-    this->TexturedAura("effect\\Tarot09.tga", 1);
+    this->FacingTexture("effect\\Tarot09.tga", 1);
     break;
   case EF_TAROTCARD10:
-    this->TexturedAura("effect\\Tarot10.tga", 1);
+    this->FacingTexture("effect\\Tarot10.tga", 1);
     break;
   case EF_TAROTCARD11:
-    this->TexturedAura("effect\\Tarot11.tga", 1);
+    this->FacingTexture("effect\\Tarot11.tga", 1);
     break;
   case EF_TAROTCARD12:
-    this->TexturedAura("effect\\Tarot12.tga", 1);
+    this->FacingTexture("effect\\Tarot12.tga", 1);
     break;
   case EF_TAROTCARD13:
-    this->TexturedAura("effect\\Tarot13.tga", 1);
+    this->FacingTexture("effect\\Tarot13.tga", 1);
     break;
   case EF_TAROTCARD14:
-    this->TexturedAura("effect\\Tarot14.tga", 1);
+    this->FacingTexture("effect\\Tarot14.tga", 1);
     break;
   case EF_GRAVITATION:
     this->Gravitation();
@@ -20330,16 +20330,16 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<159>(*this, "effect\\wizard_fire_pillar_b.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
-      this->TexturedTumble("effect\\whitelight.tga", 0);
+      this->CartTermination("effect\\whitelight.tga", 0);
     }
     break;
   case EF_BOTTOM_HERMODE:
-    this->TexturedSpin("effect\\white02.bmp");
+    this->Bottom_Hermode("effect\\white02.bmp");
     break;
   case EF_CHEMICAL2DASH:
     for (int index = 0; index < 4; ++index) {
-      this->LineStreakLayered(10);
-      this->LineStreakLayered(11);
+      this->Chemical3(10);
+      this->Chemical3(11);
     }
     if (this->stateCnt == 44) {
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
@@ -20357,7 +20357,7 @@ bool CRagEffect::OnProcess3() {
     this->GROUNDSAMPLE();
     break;
   case EF_GI_EXPLOSION:
-    this->TexturedCrossFade("effect\\ring_blue.tga");
+    this->GI_Explosion("effect\\ring_blue.tga");
     break;
   case EF_BEGINASURA11:
     this->BeginAsura(1);
@@ -20399,19 +20399,19 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_CHOOKGI2:
-    this->ElementalOrbit(ELEMENTAL_ORBIT_SPIRIT_SPHERE2);
+    this->ChookGi(ELEMENTAL_ORBIT_SPIRIT_SPHERE2);
     break;
   case EF_SLIM:
-    this->TexturedRain("유저인터페이스\\item\\레드슬림포션.bmp", 1);
-    this->TexturedLevelRing("effect\\bbbb.bmp", -16, 1);
+    this->FallingObject("유저인터페이스\\item\\레드슬림포션.bmp", 1);
+    this->GroundShockWave("effect\\bbbb.bmp", -16, 1);
     break;
   case EF_SLIM2:
-    this->TexturedRain("유저인터페이스\\item\\옐로우슬림포션.bmp", 2);
-    this->TexturedLevelRing("effect\\bbbb.bmp", -16, 2);
+    this->FallingObject("유저인터페이스\\item\\옐로우슬림포션.bmp", 2);
+    this->GroundShockWave("effect\\bbbb.bmp", -16, 2);
     break;
   case EF_SLIM3:
-    this->TexturedRain("유저인터페이스\\item\\화이트슬림포션.bmp", 3);
-    this->TexturedLevelRing("effect\\bbbb.bmp", -16, 0);
+    this->FallingObject("유저인터페이스\\item\\화이트슬림포션.bmp", 3);
+    this->GroundShockWave("effect\\bbbb.bmp", -16, 0);
     break;
   case EF_SOULLINK:
     {
@@ -20430,11 +20430,11 @@ bool CRagEffect::OnProcess3() {
         );
       }
     }
-    this->TexturedOrbit("effect\\whitelight.tga");
-    this->BeginAsura2(0);
+    this->SoulLink("effect\\whitelight.tga");
+    this->SoulLinkWords(0);
     break;
   case EF_SOULLIGHT:
-    this->TexturedStorm2("effect\\whitelight.tga", 0);
+    this->SoulLight("effect\\whitelight.tga", 0);
     break;
   case EF_AUTOSHADOWSPELL_ACTIVE:
     if (this->stateCnt == 0) {
@@ -20505,7 +20505,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_GUARD2:
-    this->BlackMaximize("effect\\a01.bmp");
+    this->Guard2("effect\\a01.bmp");
     if (this->stateCnt >= 10 && this->stateCnt <= 30) {
       if (this->stateCnt % 2 == 0) {
         if ((this->parent->render.flags & 1) == 0) {
@@ -20523,8 +20523,8 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<166>(*this, "effect\\복호격.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
-      this->TexturedSprayKind("effect\\shield.bmp", 5.0f, 0);
-      this->TexturedSprayKind("effect\\sword.bmp", 9.0f, 0);
+      this->RG_Coin2("effect\\shield.bmp", 5.0f, 0);
+      this->RG_Coin2("effect\\sword.bmp", 9.0f, 0);
     }
     break;
   case EF_SHIELDBOOMERANG2:
@@ -20574,10 +20574,10 @@ bool CRagEffect::OnProcess3() {
     this->WaterfallSheets(1, 1, 0);
     break;
   case EF_BIG_PORTAL:
-    this->TexturedMagicRing(0);
+    this->BigPortal(0);
     break;
   case EF_BIG_PORTAL2:
-    this->TexturedMagicRing(1);
+    this->BigPortal(1);
     break;
   case EF_SCREEN_QUAKE:
     if (this->stateCnt < 100 && this->stateCnt % 5 == 0) {
@@ -20585,7 +20585,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_HITTEXTURE:
-    this->TexturedAura("effect\\freeze_a.bmp", 2);
+    this->FacingTexture("effect\\freeze_a.bmp", 2);
     break;
   case EF_STIN3:
     if (this->stateCnt == 0) {
@@ -20598,10 +20598,10 @@ bool CRagEffect::OnProcess3() {
     this->SMA(0);
     break;
   case EF_SMA2:
-    this->TexturedBlueRing("effect\\ring_blue.tga");
+    this->SMA2("effect\\ring_blue.tga");
     break;
   case EF_SMA3:
-    this->TexturedComet("effect\\thunder_ball_0001.bmp", 1);
+    this->SMA3("effect\\thunder_ball_0001.bmp", 1);
     break;
   case EF_QUAKEBODY3:
     if (this->stateCnt >= 31 && this->stateCnt <= 50) {
@@ -20651,14 +20651,14 @@ bool CRagEffect::OnProcess3() {
     this->Vallentine(4);
     break;
   case EF_SMA_READY:
-    this->ParticleTime("effect\\white02.bmp", 2);
+    this->ParticleUp("effect\\white02.bmp", 2);
     break;
   case EF_STIN:
     if (this->stateCnt == 10) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<169>(*this, "effect\\T_바람마법.wav", 0.0f);
     }
-    this->TexturedSlashFan("effect\\270바람.tga");
+    this->Stin("effect\\270바람.tga");
     break;
   case EF_STIN2:
     if (this->stateCnt == 5 || this->stateCnt == 20 || this->stateCnt == 35 || this->stateCnt == 50 || this->stateCnt == 65) {
@@ -20670,11 +20670,11 @@ bool CRagEffect::OnProcess3() {
         g_soundMgr->PlayWave("effect\\T_날라차기.wav", 0.0f, -50.0f, 0.0f, 250, 40, 1.0f, 0);
       }
     }
-    this->TexturedSlashLevel("effect\\270바람.tga", 0);
-    this->TexturedSlashLevel("effect\\270바람.tga", 1);
+    this->Stin2("effect\\270바람.tga", 0);
+    this->Stin2("effect\\270바람.tga", 1);
     break;
   case EF_HOMUNCASTING:
-    this->TexturedSpellRings("effect\\ring_red.tga");
+    this->PinkSpellRings("effect\\ring_red.tga");
     break;
   case EF_HFLIMOON1:
     if (this->stateCnt == 0) {
@@ -20730,56 +20730,56 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_HAMICASTLE:
-    this->TexturedClassChange(0);
+    this->PlaySprite(0);
     break;
   case EF_HAMIBLOOD:
-    this->TexturedClassChange(1);
+    this->PlaySprite(1);
     break;
   case EF_ITEM_THUNDER:
-    this->TexturedClassChange(2);
+    this->PlaySprite(2);
     break;
   case EF_ITEM_CLOUD:
-    this->TexturedClassChange(3);
+    this->PlaySprite(3);
     break;
   case EF_ITEM_CURSE:
-    this->TexturedClassChange(4);
+    this->PlaySprite(4);
     break;
   case EF_ITEM_ZZZ:
-    this->TexturedClassChange(5);
+    this->PlaySprite(5);
     break;
   case EF_ITEM_RAIN:
-    this->TexturedClassChange(6);
+    this->PlaySprite(6);
     break;
   case EF_ITEM_LIGHT:
     this->ForestLight("effect\\cloud11.tga", 11);
     break;
   case EF_M01:
-    this->TexturedClassChange(7);
+    this->PlaySprite(7);
     break;
   case EF_M02:
     if (this->stateCnt == 5) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt<175>(*this, "effect\\풀버스터.wav", 0.0f);
     }
-    this->TexturedClassChange(8);
+    this->PlaySprite(8);
     break;
   case EF_M03:
-    this->TexturedClassChange(9);
+    this->PlaySprite(9);
     break;
   case EF_M04:
-    this->TexturedClassChange(10);
+    this->PlaySprite(10);
     break;
   case EF_M05:
-    this->TexturedClassChange(11);
+    this->PlaySprite(11);
     break;
   case EF_M06:
-    this->TexturedClassChange(12);
+    this->PlaySprite(12);
     break;
   case EF_M07:
-    this->TexturedClassChange(13);
+    this->PlaySprite(13);
     break;
   case EF_HAPGYEOK:
-    this->TexturedClassChange(14);
+    this->PlaySprite(14);
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_DRAGONFEAR:
@@ -20838,10 +20838,10 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_ICEMINE:
-    this->TexturedClassChange(84);
+    this->PlaySprite(84);
     break;
   case EF_ICEMINE_1:
-    this->TexturedClassChange(85);
+    this->PlaySprite(85);
     break;
   case EF_MAXPAIN:
     this->KyrieGuard("effect\\guardK.tga", 3);
@@ -20851,7 +20851,7 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_COLORPAPER2:
     for (int index = 0; index < 50; ++index) {
-      this->WeddingBurst("effect\\white02.bmp", 1);
+      this->ColorPaper("effect\\white02.bmp", 1);
     }
     break;
   case EF_GC_DARKCROW:
@@ -20860,7 +20860,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_RK_DRAGONBREATH_WATER:
-    this->TexturedClassChange(86);
+    this->PlaySprite(86);
     break;
   case EF_ALL_FULL_THROTTLE:
     if (!this->FullThrottle()) {
@@ -20944,13 +20944,13 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_BLOODDRAIN2:
-    this->RedParticleSpray(1);
+    this->BloodDrain(1);
     break;
   case EF_NPC_WIDEWEB:
-    this->TexturedClassChange(87);
+    this->PlaySprite(87);
     break;
   case EF_NPC_BURNT:
-    this->TexturedClassChange(88);
+    this->PlaySprite(88);
     break;
   case EF_WHITEBODY:
     if ((this->parent->render.flags & 1) == 0) {
@@ -21001,7 +21001,7 @@ bool CRagEffect::OnProcess3() {
       }
       this->parent->SetColor(-1, 0, 255, 0);
     }
-    this->SonicWave(2);
+    this->SoulBreaker(2);
     break;
   case EF_POWER_OF_GAIA:
     this->TexturedPulseKind("effect\\ring_yellow.tga", 4);
@@ -21019,7 +21019,7 @@ bool CRagEffect::OnProcess3() {
       this->stateCnt = 0;
     }
   case EF_CIRCLEPOWER:
-    this->EmpShockBurst("effect\\emp shock.tga", 0);
+    this->CirclePower("effect\\emp shock.tga", 0);
     break;
   case EF_SU_SPIRIT_OF_LIFE:
     if (EffectLifetime(EF_SU_SPIRIT_OF_LIFE) - 1 <= this->stateCnt) {
@@ -21037,7 +21037,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_RL_B_TRAP:
-    this->ElementalOrbit(ELEMENTAL_ORBIT_RICH_COIN);
+    this->ChookGi(ELEMENTAL_ORBIT_RICH_COIN);
     break;
   case EF_RL_HAMMER_OF_GOD:
     for (int index = 0; index < 65; ++index) {
@@ -21052,23 +21052,23 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_MOVE_COORDINATE:
     for (int index = 0; index < 30; ++index) {
-      this->WhiteLightTrail("effect\\whitelight.tga", 1);
+      this->PeongUp("effect\\whitelight.tga", 1);
     }
     for (int index = 0; index < 4; ++index) {
-      this->TexturedScatterArc("effect\\peong1.tga", index * 90, 1);
-      this->TexturedScatterArc("effect\\peong2.tga", index * 90, 1);
-      this->TexturedScatterArc("effect\\peong3.tga", index * 90, 1);
-      this->TexturedScatterArc("effect\\peong2.tga", index * 90, 1);
+      this->Peong("effect\\peong1.tga", index * 90, 1);
+      this->Peong("effect\\peong2.tga", index * 90, 1);
+      this->Peong("effect\\peong3.tga", index * 90, 1);
+      this->Peong("effect\\peong2.tga", index * 90, 1);
     }
     break;
   case EF_WARPZONE3:
-    this->AlphaDownRipples("effect\\ring_red.tga", 1);
+    this->WarpZone2("effect\\ring_red.tga", 1);
     break;
   case EF_SMA_BLACK:
     this->SMA(99);
     break;
   case EF_SMA_BLACK2:
-    this->BlueRingStack();
+    this->SMA_Black2();
     break;
   case EF_STIN_BLACK:
     if (this->stateCnt == 5 || this->stateCnt == 20 || this->stateCnt == 35 || this->stateCnt == 50 || this->stateCnt == 65) {
@@ -21080,11 +21080,11 @@ bool CRagEffect::OnProcess3() {
         g_soundMgr->PlayWave("effect\\T_날라차기.wav", 0.0f, -50.0f, 0.0f, 250, 40, 1.0f, 0);
       }
     }
-    this->TexturedSlashLevel("effect\\270바람.tga", 4);
-    this->TexturedSlashLevel("effect\\270바람.tga", 5);
+    this->Stin2("effect\\270바람.tga", 4);
+    this->Stin2("effect\\270바람.tga", 5);
     break;
   case EF_PEONG_BLACK:
-    this->SonicSlashFan(1);
+    this->EnergyDrain3(1);
     if (this->stateCnt >= 50 && this->stateCnt <= 80) {
       if ((this->parent->render.flags & 8) == 0) {
         this->parent->render.flags += 8;
@@ -21093,7 +21093,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_ENERGYDRAIN_BLACK:
-    this->SonicSlashFan(2);
+    this->EnergyDrain3(2);
     if (this->stateCnt >= 50 && this->stateCnt <= 80) {
       if ((this->parent->render.flags & 8) == 0) {
         this->parent->render.flags += 8;
@@ -21117,7 +21117,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_LINELINK5:
-    this->TrackCloud(0);
+    this->LineLink(0);
     break;
   case EF_SOLAR_EXPLOSION:
     if (this->stateCnt == 5) {
@@ -21158,7 +21158,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_NEW_HEAVENS_DRIVE:
-    this->StoneSpike();
+    this->HeavensDrive();
     break;
   case EF_NEW_TRIPLEATTACK:
     for (int index = 0; index < 4; ++index) {
@@ -21242,10 +21242,10 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_WHITEIMPRISON_STATE:
-    this->TexturedAura("effect\\Buff_Prison.bmp", 31);
+    this->FacingTexture("effect\\Buff_Prison.bmp", 31);
     break;
   case EF_POK_THUNDER:
-    this->TexturedClassChange(91);
+    this->PlaySprite(91);
     break;
   case EF_NEW_MAGNUM_BREAK:
     if (this->stateCnt >= 0) {
@@ -21401,39 +21401,39 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_NEW_METALLICSOUND_LINE:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      this->TexturedBeam(2, "effect\\mineffect\\new_metalicsound\\new_metalicsound_line\\met_damege_line_1.tga");
-      this->TexturedForkBolt("effect\\mineffect\\new_metalicsound\\new_metalicsound_icon\\met_particle_1.tga", 2);
-      this->TexturedForkBolt("effect\\mineffect\\new_metalicsound\\new_metalicsound_icon\\met_particle_2.tga", 2);
-      this->TexturedForkBolt("effect\\mineffect\\new_metalicsound\\new_metalicsound_icon\\met_particle_3.tga", 2);
+      this->Chemical_V(2, "effect\\mineffect\\new_metalicsound\\new_metalicsound_line\\met_damege_line_1.tga");
+      this->FlyingNotes("effect\\mineffect\\new_metalicsound\\new_metalicsound_icon\\met_particle_1.tga", 2);
+      this->FlyingNotes("effect\\mineffect\\new_metalicsound\\new_metalicsound_icon\\met_particle_2.tga", 2);
+      this->FlyingNotes("effect\\mineffect\\new_metalicsound\\new_metalicsound_icon\\met_particle_3.tga", 2);
     } else {
-      this->TexturedBeam(2, "effect\\new_metalicsound\\new_metalicsound_line\\met_damege_line_1.tga");
-      this->TexturedForkBolt("effect\\new_metalicsound\\new_metalicsound_icon\\met_particle_1.tga", 2);
-      this->TexturedForkBolt("effect\\new_metalicsound\\new_metalicsound_icon\\met_particle_2.tga", 2);
-      this->TexturedForkBolt("effect\\new_metalicsound\\new_metalicsound_icon\\met_particle_3.tga", 2);
+      this->Chemical_V(2, "effect\\new_metalicsound\\new_metalicsound_line\\met_damege_line_1.tga");
+      this->FlyingNotes("effect\\new_metalicsound\\new_metalicsound_icon\\met_particle_1.tga", 2);
+      this->FlyingNotes("effect\\new_metalicsound\\new_metalicsound_icon\\met_particle_2.tga", 2);
+      this->FlyingNotes("effect\\new_metalicsound\\new_metalicsound_icon\\met_particle_3.tga", 2);
     }
     break;
   case EF_NEW_REVERBERATION:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      this->TexturedDrop("effect\\mineffect\\new_reverberation\\melody_a.bmp", JITTER_QUAD_WHITE_ADDITIVE);
+      this->BottomReverb("effect\\mineffect\\new_reverberation\\melody_a.bmp", JITTER_QUAD_WHITE_ADDITIVE);
     } else {
-      this->TexturedDrop("effect\\new_reverberation\\melody_a.bmp", JITTER_QUAD_WHITE_ADDITIVE);
+      this->BottomReverb("effect\\new_reverberation\\melody_a.bmp", JITTER_QUAD_WHITE_ADDITIVE);
     }
-    this->WhiteRingRippleSized(28);
+    this->GroundRipplesTinted(28);
     break;
   case EF_NEW_REVERBERATION_NOTE:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      this->TexturedSpinShards("effect\\mineffect\\new_reverberation\\rev_note_01.tga", 3);
-      this->TexturedSpinShards("effect\\mineffect\\new_reverberation\\rev_note_02.tga", 3);
+      this->WanderingNotes("effect\\mineffect\\new_reverberation\\rev_note_01.tga", 3);
+      this->WanderingNotes("effect\\mineffect\\new_reverberation\\rev_note_02.tga", 3);
     } else {
-      this->TexturedSpinShards("effect\\new_reverberation\\rev_note_01.tga", 3);
-      this->TexturedSpinShards("effect\\new_reverberation\\rev_note_02.tga", 3);
+      this->WanderingNotes("effect\\new_reverberation\\rev_note_01.tga", 3);
+      this->WanderingNotes("effect\\new_reverberation\\rev_note_02.tga", 3);
     }
     break;
   case EF_GUARD5:
     this->KyrieGuard("effect\\guardK.tga", 5);
     break;
   case EF_MAGIC_CIRCLE_1:
-    this->TexturedAura("effect\\마법진1-3.bmp", 32);
+    this->FacingTexture("effect\\마법진1-3.bmp", 32);
     break;
   case EF_BIO5_PLANT_GREEN:
   case EF_BIO5_PLANT_BLUE:
@@ -21465,13 +21465,13 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_HELLSPLANT:
   case EF_POK_MAGIC:
-    this->TexturedClassChange(63);
+    this->PlaySprite(63);
     break;
   case EF_NEW_EPICLESIS_AURA:
-    this->WhiteRingRippleSized(29);
+    this->GroundRipplesTinted(29);
     break;
   case EF_NEW_SANCTUARY:
-    this->BeginSpell8();
+    this->BeginSpellEarthGrave();
     break;
   case EF_NEW_SAFETYWALL:
     this->placement.position = this->parent->placement.position;
@@ -21488,8 +21488,8 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_NEW_SONICWAVE:
-    this->TexturedFanSweep("effect\\new_sonicwave\\new_sonicwave\\son_wave_01.tga", 1);
-    this->TexturedFanSweep("effect\\new_sonicwave\\new_sonicwave\\son_wave_00.tga", 0);
+    this->NewSonicWave("effect\\new_sonicwave\\new_sonicwave\\son_wave_01.tga", 1);
+    this->NewSonicWave("effect\\new_sonicwave\\new_sonicwave\\son_wave_00.tga", 0);
     break;
   case EF_NEW_EARTHDRIVE_CAST:
     this->BeginSpellEarthDrive();
@@ -21607,75 +21607,75 @@ bool CRagEffect::OnProcess3() {
     this->parent->SetColor(-1, 251, 200, 4);
     break;
   case EF_STATUS_CRATE_UP:
-    return this->AgilityChange(1, "effect\\status_effect\\C_rate_Up.bmp");
+    return this->StatusChange(1, "effect\\status_effect\\C_rate_Up.bmp");
   case EF_STATUS_CRATE_DOWN:
-    return this->AgilityChange(0, "effect\\status_effect\\C_rate_Down.bmp");
+    return this->StatusChange(0, "effect\\status_effect\\C_rate_Down.bmp");
   case EF_STATUS_HPLUS_UP:
-    return this->AgilityChange(1, "effect\\status_effect\\H_plus_Up.bmp");
+    return this->StatusChange(1, "effect\\status_effect\\H_plus_Up.bmp");
   case EF_STATUS_HPLUS_DOWN:
-    return this->AgilityChange(0, "effect\\status_effect\\H_plus_Down.bmp");
+    return this->StatusChange(0, "effect\\status_effect\\H_plus_Down.bmp");
   case EF_STATUS_MRES_UP:
-    return this->AgilityChange(1, "effect\\status_effect\\Mres_Up.bmp");
+    return this->StatusChange(1, "effect\\status_effect\\Mres_Up.bmp");
   case EF_STATUS_MRES_DOWN:
-    return this->AgilityChange(0, "effect\\status_effect\\Mres_Down.bmp");
+    return this->StatusChange(0, "effect\\status_effect\\Mres_Down.bmp");
   case EF_STATUS_PATK_UP:
-    return this->AgilityChange(1, "effect\\status_effect\\P_atk_Up.bmp");
+    return this->StatusChange(1, "effect\\status_effect\\P_atk_Up.bmp");
   case EF_STATUS_PATK_DOWN:
-    return this->AgilityChange(0, "effect\\status_effect\\P_atk_Down.bmp");
+    return this->StatusChange(0, "effect\\status_effect\\P_atk_Down.bmp");
   case EF_STATUS_RES_UP:
-    return this->AgilityChange(1, "effect\\status_effect\\Res_Up.bmp");
+    return this->StatusChange(1, "effect\\status_effect\\Res_Up.bmp");
   case EF_STATUS_RES_DOWN:
-    return this->AgilityChange(0, "effect\\status_effect\\Res_Down.bmp");
+    return this->StatusChange(0, "effect\\status_effect\\Res_Down.bmp");
   case EF_STATUS_SMATK_UP:
-    return this->AgilityChange(1, "effect\\status_effect\\S_matk_Up.bmp");
+    return this->StatusChange(1, "effect\\status_effect\\S_matk_Up.bmp");
   case EF_STATUS_SMATK_DOWN:
-    return this->AgilityChange(0, "effect\\status_effect\\S_matk_Down.bmp");
+    return this->StatusChange(0, "effect\\status_effect\\S_matk_Down.bmp");
   case EF_STATUS_PATK_SMATK_UP:
-    return this->AgilityChange(1, "effect\\status_effect\\P_atk_S_matk_Up.bmp");
+    return this->StatusChange(1, "effect\\status_effect\\P_atk_S_matk_Up.bmp");
   case EF_THE_ONE_FIGHTER_RISES:
     this->placement.position = this->parent->placement.position;
     if (this->stateCnt == 0) {
-      this->TexturedQuadSpiral("effect\\the_one_fighter_rises\\the_one_fighter_rises\\the_ring_00.tga");
+      this->TheOneFighterRises("effect\\the_one_fighter_rises\\the_one_fighter_rises\\the_ring_00.tga");
     }
     break;
   case EF_POK_94:
-    this->TexturedClassChange(94);
+    this->PlaySprite(94);
     break;
   case EF_POK_95:
-    this->TexturedClassChange(95);
+    this->PlaySprite(95);
     break;
   case EF_POK_96:
-    this->TexturedClassChange(96);
+    this->PlaySprite(96);
     break;
   case EF_POK_97:
-    this->TexturedClassChange(97);
+    this->PlaySprite(97);
     break;
   case EF_POK_98:
-    this->TexturedClassChange(98);
+    this->PlaySprite(98);
     break;
   case EF_POK_99:
-    this->TexturedClassChange(99);
+    this->PlaySprite(99);
     break;
   case EF_POK_100:
-    this->TexturedClassChange(100);
+    this->PlaySprite(100);
     break;
   case EF_POK_101:
-    this->TexturedClassChange(101);
+    this->PlaySprite(101);
     break;
   case EF_POK_102:
-    this->TexturedClassChange(102);
+    this->PlaySprite(102);
     break;
   case EF_POK_103:
-    this->TexturedClassChange(103);
+    this->PlaySprite(103);
     break;
   case EF_POK_104:
-    this->TexturedClassChange(104);
+    this->PlaySprite(104);
     break;
   case EF_POK_105:
-    this->TexturedClassChange(105);
+    this->PlaySprite(105);
     break;
   case EF_BEGINSPELL_RING_YELLOW:
-    this->BeginSpell9();
+    this->BeginSpellRingYellow();
     break;
   case EF_BEGINSPELL_SWIRL:
     this->BeginSpellSwirl(45, "", 11);
@@ -21684,15 +21684,15 @@ bool CRagEffect::OnProcess3() {
     if (this->stateCnt == 0) {
       g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
-    this->TexturedQuadRing(25, "effect\\ring_white.tga", 0);
-    this->TexturedQuadRing(45, "effect\\ring_white.tga", 0);
+    this->CastingWall(25, "effect\\ring_white.tga", 0);
+    this->CastingWall(45, "effect\\ring_white.tga", 0);
     break;
   case EF_VOLCANO_BLACK:
     if (this->stateCnt >= 0) {
       this->parent->render.flags |= 0x1000;
       this->parent->render.effectPhase = static_cast<short>(this->stateCnt);
     }
-    this->TexturedCrossKind("effect\\ring_black.tga", 4);
+    this->LightFunnel("effect\\ring_black.tga", 4);
     if (this->stateCnt <= 30) {
       if ((this->parent->render.flags & 1) == 0) {
         this->parent->render.flags += 1;
@@ -21707,14 +21707,14 @@ bool CRagEffect::OnProcess3() {
     if (this->stateCnt >= this->duration - 1) {
       this->stateCnt = 0;
     }
-    this->TexturedFourRing("effect\\alpha_down.tga", 0);
-    this->TexturedFourRing("effect\\alpha_down.tga", 1);
+    this->SquareLightWalls("effect\\alpha_down.tga", 0);
+    this->SquareLightWalls("effect\\alpha_down.tga", 1);
     this->SendMsg(this, AM_CHANGE_COLOR, 255, 115, 0);
     break;
   case EF_GLOW_BLACK:
     this->Map_MagicZone("effect\\glow04_bk.bmp", 5);
     for (int index = 2; index < 21; index += 2) {
-      this->TexturedOrbitDust("effect\\mpa3.tga", index, 2);
+      this->Map_Particle("effect\\mpa3.tga", index, 2);
     }
     this->SendMsg(this, AM_CHANGE_COLOR, 255, 115, 0);
     break;
@@ -21723,7 +21723,7 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
     }
     for (int index = 0; index < 12; ++index) {
-      this->TexturedQuadSpin("effect\\WINDHAWK\\WH_WILD_WALK\\alpha_center_green.tga", index, 3);
+      this->Bash3D("effect\\WINDHAWK\\WH_WILD_WALK\\alpha_center_green.tga", index, 3);
     }
     break;
   case EF_FORCE_ANIM_27:
@@ -21782,8 +21782,8 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<202>(*this, "effect\\복호격.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
-      this->TexturedSprayKind("effect\\shield.bmp", 5.0f, 8);
-      this->TexturedSprayKind("effect\\sword.bmp", 9.0f, 8);
+      this->RG_Coin2("effect\\shield.bmp", 5.0f, 8);
+      this->RG_Coin2("effect\\sword.bmp", 9.0f, 8);
     }
     break;
   case EF_RG_COIN_BLUE_2:
@@ -21801,8 +21801,8 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt<206>(*this, "effect\\복호격.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
-      this->TexturedSprayKind("effect\\shield.bmp", 5.0f, 9);
-      this->TexturedSprayKind("effect\\sword.bmp", 9.0f, 9);
+      this->RG_Coin2("effect\\shield.bmp", 5.0f, 9);
+      this->RG_Coin2("effect\\sword.bmp", 9.0f, 9);
     }
     break;
   }
@@ -22791,7 +22791,7 @@ bool CRagEffect::VenomDust() {
 
 // OFFSET: 0x00C0C140
 // FUNCTION: fn_48878
-void CRagEffect::BeginSpell8() {
+void CRagEffect::BeginSpellEarthGrave() {
   this->placement.position = this->parent->placement.position;
   if (this->stateCnt == 0) {
     PlayEffectWaveAt<246>(*this, "effect\\EF_BeginSpell.wav", 0.0f);
@@ -22801,7 +22801,7 @@ void CRagEffect::BeginSpell8() {
 
 // OFFSET: 0x00C0C1E0
 // FUNCTION: fn_48879
-void CRagEffect::BeginSpell9() {
+void CRagEffect::BeginSpellRingYellow() {
   this->placement.position = this->parent->placement.position;
   if (this->stateCnt == 0) {
     PlayEffectWaveAt<247>(*this, "effect\\EF_BeginSpell.wav", 0.0f);
@@ -23015,11 +23015,11 @@ bool CRagEffect::OnProcess() {
       this->HealRingSparkle("effect\\ring_blue.tga", 2);
       break;
     case EF_HALFSPHERE:
-      this->TexturedPulse("effect\\white02.bmp");
+      this->HalfSphere("effect\\white02.bmp");
       break;
     case EF_ATTACKENERGY:
-      this->TexturedPulse("effect\\white02.bmp");
-      this->TexturedBurst("effect\\ring_blue.tga");
+      this->HalfSphere("effect\\white02.bmp");
+      this->AttackEnergy("effect\\ring_blue.tga");
       break;
     case EF_ATTACKENERGY2:
       if (this->stateCnt == 0) {
@@ -23030,7 +23030,7 @@ bool CRagEffect::OnProcess() {
       break;
     case EF_SPHEREWIND2:
       for (int angle = 0; angle < 45; angle += 9) {
-        this->FeatherRing("effect\\fire_ivy.bmp", static_cast<std::int16_t>(angle), 1);
+        this->SphereWind("effect\\fire_ivy.bmp", static_cast<std::int16_t>(angle), 1);
       }
       break;
     case EF_WARP:
@@ -23104,7 +23104,7 @@ bool CRagEffect::OnProcess() {
       this->FireArrow();
       break;
     case EF_NAPALMBEAT:
-      this->NapalmFragments();
+      this->NapalmBeat();
       break;
     case EF_NAPALMVALCAN:
       if (this->stateCnt == 20 || this->stateCnt == 30 || this->stateCnt == 40 || this->stateCnt == 50 || this->stateCnt == 60) {
@@ -23114,7 +23114,7 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_PORTAL4:
-      this->Cloud11Burst(0);
+      this->TurningClouds(0);
       if (this->stateCnt == 0) {
         this->placement.position = this->parent->placement.position;
         PlayEffectWaveAt<253>(*this, "effect\\윈드워크.wav", 0.0f);
@@ -23127,7 +23127,7 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_PORTAL5:
-      this->Cloud11Burst(1);
+      this->TurningClouds(1);
       if (this->stateCnt >= 5 && this->stateCnt <= 65) {
         if ((this->parent->render.flags & 1) == 0) {
           this->parent->render.flags += 1;
@@ -23144,11 +23144,11 @@ bool CRagEffect::OnProcess() {
         PlayEffectWaveAt<254>(*this, "effect\\EF_Blessing.wav", 0.0f);
       }
       for (int angle = 0; angle < 45; angle += 9) {
-        this->FeatherBurst("effect\\fire_ivy.bmp", static_cast<std::int16_t>(angle), 0);
+        this->Baby("effect\\fire_ivy.bmp", static_cast<std::int16_t>(angle), 0);
       }
       break;
     case EF_AGIUP:
-      this->IncAgilityCenter(0);
+      this->AgiUp(0);
       break;
     case EF_REJECTSWORD:
       if (this->stateCnt == 0) {
@@ -23187,10 +23187,10 @@ bool CRagEffect::OnProcess() {
       this->Smoke();
       break;
     case EF_FIREFLY:
-      this->FireSparks();
+      this->FireFly();
       break;
     case EF_SANDWIND:
-      this->SandScatter();
+      this->SandWind();
       break;
     case EF_TORCH:
       this->Torch();
@@ -23226,37 +23226,37 @@ bool CRagEffect::OnProcess() {
       this->PokBurst();
       break;
     case EF_MAPPILLAR:
-      this->TexturedCrossStaged("effect\\ring_blue.tga", 0);
+      this->MapPillar("effect\\ring_blue.tga", 0);
       break;
     case EF_MAPPILLAR3:
-      this->TexturedCrossStaged("effect\\magic_green.tga", 2);
+      this->MapPillar("effect\\magic_green.tga", 2);
       break;
     case EF_MAPPILLAR4:
-      this->TexturedCrossStaged("effect\\ring_red.tga", 3);
+      this->MapPillar("effect\\ring_red.tga", 3);
       break;
     case EF_MAPPILLAR2:
-      this->TexturedCrossStaged("effect\\ring_blue.tga", 1);
+      this->MapPillar("effect\\ring_blue.tga", 1);
       break;
     case EF_VOLCANO:
-      this->TexturedCrossKind("effect\\ring_red.tga", 0);
+      this->LightFunnel("effect\\ring_red.tga", 0);
       break;
     case EF_DELUGE:
-      this->TexturedCrossKind("effect\\ring_blue.tga", 0);
+      this->LightFunnel("effect\\ring_blue.tga", 0);
       break;
     case EF_VIOLENTGALE:
-      this->TexturedCrossKind("effect\\magic_green.tga", 0);
+      this->LightFunnel("effect\\magic_green.tga", 0);
       break;
     case EF_LANDPROTECTOR:
-      this->TexturedCrossKind("effect\\ring_white.tga", 0);
+      this->LightFunnel("effect\\ring_white.tga", 0);
       break;
     case EF_GANBANTEIN:
-      this->TexturedCrossKind("effect\\ring_white.tga", 2);
+      this->LightFunnel("effect\\ring_white.tga", 2);
       break;
     case EF_GUMGANG2:
-      this->TexturedCrossLevel("effect\\ring_yellow.tga", 0);
+      this->GumGang2("effect\\ring_yellow.tga", 0);
       break;
     case EF_GUMGANG3:
-      this->TexturedCrossKind("effect\\ring_yellow.tga", 1);
+      this->LightFunnel("effect\\ring_yellow.tga", 1);
       break;
     case EF_FIRESPLASHHIT:
       this->FireSplashHit();
@@ -23304,8 +23304,8 @@ bool CRagEffect::OnProcess() {
           this->parent->render.outlineAlpha = static_cast<unsigned char>(400 - this->stateCnt);
         }
       }
-      this->TexturedSlashAir("effect\\ring_blue.tga", 4, 0);
-      this->TexturedSlashAir("effect\\ring_blue.tga", 4, 1);
+      this->FlowerCast("effect\\ring_blue.tga", 4, 0);
+      this->FlowerCast("effect\\ring_blue.tga", 4, 1);
       break;
     case EF_RUN:
       if ((this->parent->render.flags & 0x8000) == 0) {
@@ -23335,28 +23335,28 @@ bool CRagEffect::OnProcess() {
       this->TexturedSkillIcon("effect\\hanmoon6.tga", 0, 0);
       break;
     case EF_HITLINE3:
-      this->WhiteSparkStreak(0);
+      this->HitLine3(0);
       break;
     case EF_HITLINE4:
-      this->White02Burst(3);
+      this->HitLine4(3);
       break;
     case EF_HITLINE5:
-      this->WhiteSparkRing(3);
+      this->HitLine5(3);
       break;
     case EF_HITLINE6:
-      this->WhiteSparkStreak(3);
+      this->HitLine3(3);
       break;
     case EF_HITLINE7:
-      this->WhiteSparkStreak(1);
+      this->HitLine3(1);
       break;
     case EF_STORMKICK:
       if (this->stateCnt == 5) {
         this->placement.position = this->parent->placement.position;
         PlayEffectWaveAt<257>(*this, "effect\\T_회오리차기.wav", 0.0f);
       }
-      this->TexturedMark("effect\\storm2.tga", STACKED_RING_BLUE_ADDITIVE);
-      this->Cloud11Burst(2);
-      this->Cloud11Burst(3);
+      this->Whirlwind("effect\\storm2.tga", STACKED_RING_BLUE_ADDITIVE);
+      this->TurningClouds(2);
+      this->TurningClouds(3);
       if (this->stateCnt <= 47) {
         this->parent->render.angle += 30.0f;
         if (this->parent->render.angle > 360.0f) {
@@ -23365,9 +23365,9 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_STORMKICK1:
-      this->TexturedMark("effect\\storm2.tga", STACKED_RING_GOLD);
-      this->Cloud11Burst(2);
-      this->Cloud11Burst(3);
+      this->Whirlwind("effect\\storm2.tga", STACKED_RING_GOLD);
+      this->TurningClouds(2);
+      this->TurningClouds(3);
       if (this->stateCnt <= 50) {
         this->parent->render.angle += 14.0f;
         if (this->parent->render.angle > 360.0f) {
@@ -23380,14 +23380,14 @@ bool CRagEffect::OnProcess() {
         this->placement.position = this->parent->placement.position;
         PlayEffectWaveAt<258>(*this, "ice_titan_attack.wav", 0.0f);
       }
-      this->TexturedMark("effect\\storm2.tga", STACKED_RING_WHITE);
-      this->Cloud11Burst(2);
-      this->Cloud11Burst(3);
+      this->Whirlwind("effect\\storm2.tga", STACKED_RING_WHITE);
+      this->TurningClouds(2);
+      this->TurningClouds(3);
       break;
     case EF_STORMKICK3:
-      this->TexturedMark("effect\\storm2.tga", STACKED_RING_BLUE_ALPHA_BLEND);
-      this->Cloud11Burst(2);
-      this->Cloud11Burst(3);
+      this->Whirlwind("effect\\storm2.tga", STACKED_RING_BLUE_ALPHA_BLEND);
+      this->TurningClouds(2);
+      this->TurningClouds(3);
       break;
     case EF_STORMKICK4:
       if (this->stateCnt == 15) {
@@ -23395,7 +23395,7 @@ bool CRagEffect::OnProcess() {
         PlayEffectWaveAt<259>(*this, "effect\\T_회피.wav", 0.0f);
       }
       for (int index = 0; index < 30; ++index) {
-        this->WhiteLightTrail("effect\\whitelight.tga", 1);
+        this->PeongUp("effect\\whitelight.tga", 1);
       }
       break;
     case EF_STORMKICK5:
@@ -23406,7 +23406,7 @@ bool CRagEffect::OnProcess() {
         this->parent->SetFrameSequence(0x60, 2, 2, 0x60, 2, 1, 25, 0);
       }
       for (int index = 0; index < 30; ++index) {
-        this->WhiteLightTrail("effect\\whitelight.tga", 1);
+        this->PeongUp("effect\\whitelight.tga", 1);
       }
       break;
     case EF_STORMKICK6:
@@ -23414,29 +23414,29 @@ bool CRagEffect::OnProcess() {
         this->placement.position = this->parent->placement.position;
         PlayEffectWaveAt<261>(*this, "effect\\REVERBERATION.wav", 0.0f);
       }
-      this->TexturedMark("effect\\storm2.tga", STACKED_RING_RED_WITH_WHITE_GLOW);
-      this->Cloud11Burst(2);
-      this->Cloud11Burst(3);
+      this->Whirlwind("effect\\storm2.tga", STACKED_RING_RED_WITH_WHITE_GLOW);
+      this->TurningClouds(2);
+      this->TurningClouds(3);
       break;
     case EF_STORMKICK7:
-      this->TexturedMark("effect\\storm2.tga", STACKED_RING_GREEN);
-      this->Cloud11Burst(2);
-      this->Cloud11Burst(3);
+      this->Whirlwind("effect\\storm2.tga", STACKED_RING_GREEN);
+      this->TurningClouds(2);
+      this->TurningClouds(3);
       break;
     case EF_ELECTRIC:
       if (this->stateCnt == 25) {
         this->placement.position = this->parent->placement.position;
         PlayEffectWaveAt<262>(*this, "effect\\T_전기.wav", 0.0f);
       }
-      this->ElectricRingLate(0, 0);
-      this->ElectricRingLate(0, 180);
+      this->Electric(0, 0);
+      this->Electric(0, 180);
       break;
     case EF_ELECTRIC2:
-      this->ElectricArc(0, 0);
-      this->ElectricArc(0, 0);
+      this->Electric2(0, 0);
+      this->Electric2(0, 0);
       break;
     case EF_HITLINE2:
-      this->WhiteSparks(2);
+      this->HitLine(2);
       if (this->stateCnt >= 10 && this->stateCnt <= 20) {
         if ((this->parent->render.flags & 8) == 0) {
           this->parent->render.flags += 8;
@@ -23502,7 +23502,7 @@ bool CRagEffect::OnProcess() {
       this->PoisonAttack(0);
       break;
     case EF_OVERTHRUST:
-      this->StoneCurseRing();
+      this->OverThrust();
       break;
     case EF_LOCKON:
       this->LockOnMarker();
@@ -23535,7 +23535,7 @@ bool CRagEffect::OnProcess() {
       this->SpearBmr();
       break;
     case EF_PIERCE:
-      this->RingBurstSparks();
+      this->Pierce();
       break;
     case EF_TURNUNDEAD:
       this->TurnUndead();
@@ -23599,28 +23599,28 @@ bool CRagEffect::OnProcess() {
       this->TexturedPulseKind("effect\\ring_white.tga", 2);
       break;
     case EF_BOTTOM_VO:
-      this->TexturedFlare("effect\\ring_red.tga", 0, 0.0f, 0.0f);
+      this->BottomElementalField("effect\\ring_red.tga", 0, 0.0f, 0.0f);
       break;
     case EF_BOTTOM_DE:
-      this->TexturedFlare("effect\\ring_blue.tga", 0, 0.0f, 0.0f);
+      this->BottomElementalField("effect\\ring_blue.tga", 0, 0.0f, 0.0f);
       break;
     case EF_BOTTOM_VI:
-      this->TexturedFlare("effect\\magic_green.tga", 0, 0.0f, 0.0f);
+      this->BottomElementalField("effect\\magic_green.tga", 0, 0.0f, 0.0f);
       break;
     case EF_BOTTOM_LA:
-      this->TexturedHalo("effect\\aaa copy.bmp", 1);
+      this->GroundPicture("effect\\aaa copy.bmp", 1);
       break;
     case EF_BOTTOM_DONTFORGETME:
-      this->TexturedMagicRing("effect\\magic_green.tga", 2);
+      this->SongAreaSheets("effect\\magic_green.tga", 2);
       break;
     case EF_BOTTOM_FORTUNEKISS:
       this->Bottom_Music("effect\\kiss.bmp", 4);
       break;
     case EF_BOTTOM_SERVICEFORYOU:
-      this->TexturedMagicRing("effect\\safeline.bmp", 4);
+      this->SongAreaSheets("effect\\safeline.bmp", 4);
       break;
     case EF_BOTTOM_DISSONANCE:
-      this->TexturedMagicRing("effect\\ring_blue.tga", 0);
+      this->SongAreaSheets("effect\\ring_blue.tga", 0);
       break;
     case EF_BOTTOM_LULLABY:
       this->Bottom_Music("effect\\zz.bmp", 1);
@@ -23629,7 +23629,7 @@ bool CRagEffect::OnProcess() {
       this->Bottom_Music("effect\\pocket.bmp", 3);
       break;
     case EF_BOTTOM_ETERNALCHAOS:
-      this->TexturedGlow("effect\\twirl.bmp", 8);
+      this->BottomLightShaft("effect\\twirl.bmp", 8);
       break;
     case EF_BOTTOM_DRUMBATTLEFIELD:
       this->Bottom_Music("", 2);
@@ -23644,13 +23644,13 @@ bool CRagEffect::OnProcess() {
       this->Bottom_Music("", 5);
       break;
     case EF_BOTTOM_SIEGFRIED:
-      this->TexturedGlow("effect\\twirl.bmp", 4);
+      this->BottomLightShaft("effect\\twirl.bmp", 4);
       break;
     case EF_BOTTOM_WHISTLE:
       this->Bottom_Music("effect\\melody_b.bmp", 0);
       break;
     case EF_BOTTOM_ASSASSINCROSS:
-      this->TexturedMagicRing("effect\\ring_red.tga", 1);
+      this->SongAreaSheets("effect\\ring_red.tga", 1);
       break;
     case EF_BOTTOM_POEMBRAGI:
       this->Bottom_Music("", 8);
@@ -23659,35 +23659,35 @@ bool CRagEffect::OnProcess() {
       this->Bottom_Music("effect\\idun_apple.bmp", 6);
       break;
     case EF_BOTTOM_UGLYDANCE:
-      this->TexturedMagicRing("effect\\ring_red.tga", 0);
+      this->SongAreaSheets("effect\\ring_red.tga", 0);
       break;
     case EF_BOTTOM_HUMMING:
       this->Bottom_Music("effect\\melody_a.bmp", 0);
       break;
     case EF_BOTTOM_SPIDER:
-      this->TexturedHalo("effect\\spiderweb.tga", 2);
+      this->GroundPicture("effect\\spiderweb.tga", 2);
       break;
     case EF_BOTTOM_BASILICA:
-      this->TexturedFourRing("effect\\alpha_down.tga", 0);
-      this->TexturedFourRing("effect\\alpha_down.tga", 1);
+      this->SquareLightWalls("effect\\alpha_down.tga", 0);
+      this->SquareLightWalls("effect\\alpha_down.tga", 1);
       break;
     case EF_NPC_STOP:
       this->NpcStop(0);
       break;
     case EF_TALK_FROSTJOKE:
-      this->NotifyGameMode(1);
+      this->SayRandomLine(1);
       break;
     case EF_TALK_SCREAM:
-      this->NotifyGameMode(0);
+      this->SayRandomLine(0);
       break;
     case EF_FIREPILLARON:
-      this->RingStack(0);
+      this->FirePillarOn(0);
       break;
     case EF_REVIVE:
       this->Revive();
       break;
     case EF_HEAVENSDRIVE:
-      this->StoneSpike();
+      this->HeavensDrive();
       break;
     case EF_TOPRANK:
       this->TopRank();
@@ -23702,37 +23702,37 @@ bool CRagEffect::OnProcess() {
       this->SpawnBlurAfterimage();
       break;
     case EF_LEVEL99_3:
-      this->FreezingCircle(0);
+      this->FloatingMotes(0);
       break;
     case EF_LEVEL99:
-      this->TripleRingStack("effect\\ring_blue.tga", 0);
+      this->Level99("effect\\ring_blue.tga", 0);
       break;
     case EF_LEVEL99_5:
-      this->TripleRingStack("effect\\ring_blue.tga", 0);
+      this->Level99("effect\\ring_blue.tga", 0);
       break;
     case EF_LEVEL99_2:
-      this->TexturedDoubleRing("effect\\pikapika2.bmp", 0);
+      this->Level99GroundGlow("effect\\pikapika2.bmp", 0);
       break;
     case EF_LEVEL99_6:
-      this->TexturedDoubleRing("effect\\pikapika2.bmp", 0);
+      this->Level99GroundGlow("effect\\pikapika2.bmp", 0);
       break;
     case EF_GUMGANG:
-      this->SuperSlashFan(1, 0);
+      this->GumGang(1, 0);
       break;
     case EF_GUMGANGNPC:
-      this->SuperSlashFan(2, 1);
+      this->GumGang(2, 1);
       break;
     case EF_DOUBLEGUMGANG:
-      this->SuperSlashSpread(2, 2);
+      this->DoubleGumGang(2, 2);
       break;
     case EF_DOUBLEGUMGANG2:
-      this->SuperSlashSpread(2, 1);
+      this->DoubleGumGang(2, 1);
       break;
     case EF_DOUBLEGUMGANG3:
-      this->SuperSlashSpread(2, 0);
+      this->DoubleGumGang(2, 0);
       break;
     case EF_STEELBODY:
-      this->SuperSlashFan(4, 0);
+      this->GumGang(4, 0);
       break;
     case EF_AURABLADE2:
       if ((this->parent->render.flags & 2) == 0) {
@@ -23745,13 +23745,13 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_DEFENDER:
-      this->QuadRingStack("effect\\ring_black.tga");
+      this->GuardWall("effect\\ring_black.tga");
       break;
     case EF_REFLECTSHIELD:
-      this->QuadRingStack("effect\\ring_yellow.tga");
+      this->GuardWall("effect\\ring_yellow.tga");
       break;
     case EF_WIND:
-      this->HealCloudRings();
+      this->Wind();
       break;
     case EF_GRANDCROSS:
       this->GrandCrossRings(0, 0);
@@ -23770,17 +23770,17 @@ bool CRagEffect::OnProcess() {
         PlayEffectWaveAt<267>(*this, "effect\\rog_intimidate.wav", 0.0f);
       }
       for (int index = 0; index < 20; ++index) {
-        this->WhiteSpray(0);
+        this->Intimidate(0);
       }
       break;
     case EF_TEIHIT1:
       for (int index = 0; index < 20; ++index) {
-        this->TexturedScatter("effect\\alpha_center.tga", 0);
+        this->TEIHIT1("effect\\alpha_center.tga", 0);
       }
       break;
     case EF_TEIHIT1X:
       for (int index = 0; index < 24; ++index) {
-        this->TexturedScatter("effect\\lens1.tga", 1);
+        this->TEIHIT1("effect\\lens1.tga", 1);
       }
       break;
     case EF_TEIHIT2:
@@ -23812,7 +23812,7 @@ bool CRagEffect::OnProcess() {
         PlayEffectWaveAt<269>(*this, "effect\\헤드 크러쉬.wav", 0.0f);
       }
       for (int phase = 0; phase < 6; ++phase) {
-        this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 4);
+        this->Bash3D("effect\\alpha_center.tga", static_cast<char>(phase), 4);
       }
       if (this->stateCnt >= 20 && this->stateCnt <= 50) {
         if ((this->parent->render.flags & 8) == 0) {
@@ -23827,7 +23827,7 @@ bool CRagEffect::OnProcess() {
         PlayEffectWaveAt<270>(*this, "effect\\비트 조인트.wav", 0.0f);
       }
       for (int phase = 0; phase < 6; ++phase) {
-        this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 5);
+        this->Bash3D("effect\\alpha_center.tga", static_cast<char>(phase), 5);
       }
       if (this->stateCnt >= 20 && this->stateCnt <= 50) {
         if ((this->parent->render.flags & 8) == 0) {
@@ -23842,19 +23842,19 @@ bool CRagEffect::OnProcess() {
         PlayEffectWaveAt<271>(*this, "effect\\hunter_detecting.wav", 0.0f);
       }
       for (int phase = 0; phase < 12; ++phase) {
-        this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 3);
+        this->Bash3D("effect\\alpha_center.tga", static_cast<char>(phase), 3);
       }
       break;
     case EF_PEONG:
       for (int index = 0; index < 30; ++index) {
-        this->WhiteLightTrail("effect\\whitelight.tga", 0);
+        this->PeongUp("effect\\whitelight.tga", 0);
       }
       for (int quarter = 0; quarter < 4; ++quarter) {
         const int angle = quarter * 90;
-        this->TexturedScatterArc("effect\\peong1.tga", static_cast<std::int16_t>(angle), 0);
-        this->TexturedScatterArc("effect\\peong2.tga", static_cast<std::int16_t>(angle), 0);
-        this->TexturedScatterArc("effect\\peong3.tga", static_cast<std::int16_t>(angle), 0);
-        this->TexturedScatterArc("effect\\peong2.tga", static_cast<std::int16_t>(angle), 0);
+        this->Peong("effect\\peong1.tga", static_cast<std::int16_t>(angle), 0);
+        this->Peong("effect\\peong2.tga", static_cast<std::int16_t>(angle), 0);
+        this->Peong("effect\\peong3.tga", static_cast<std::int16_t>(angle), 0);
+        this->Peong("effect\\peong2.tga", static_cast<std::int16_t>(angle), 0);
       }
       break;
     case EF_BASH3D2:
@@ -23863,7 +23863,7 @@ bool CRagEffect::OnProcess() {
         PlayEffectWaveAt<272>(*this, "effect\\mon_맹룡과강.wav", 0.0f);
       }
       for (int phase = 0; phase < 8; ++phase) {
-        this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 2);
+        this->Bash3D("effect\\alpha_center.tga", static_cast<char>(phase), 2);
       }
       if (this->stateCnt >= 5 && this->stateCnt <= 35 && (this->parent->render.flags & 1) == 0) {
         this->parent->render.flags += 1;
@@ -23893,12 +23893,12 @@ bool CRagEffect::OnProcess() {
         this->parent->SetColor(-1, 255, 0, 255);
       }
       for (int angle = 0; angle < 360; angle += 45) {
-        this->PurpleSlash(angle);
+        this->SoulBreaker2(angle);
       }
       break;
     case EF_TEIHIT3:
       for (int index = 0; index < 20; ++index) {
-        this->TexturedScatterLow("effect\\lens2.tga", 2);
+        this->TEIHIT3("effect\\lens2.tga", 2);
       }
       break;
     case EF_TRIPLEATTACK2:
@@ -23906,19 +23906,19 @@ bool CRagEffect::OnProcess() {
         this->placement.position = this->parent->placement.position;
         PlayEffectWaveAt<275>(*this, "effect\\샤프슈팅.wav", 0.0f);
       }
-      this->AlphaCenterTrail();
+      this->TripleAttack2();
       break;
     case EF_TRIPLEATTACK3:
       if (this->stateCnt == 30) {
         this->placement.position = this->parent->placement.position;
         PlayEffectWaveAt<276>(*this, "effect\\애로우 발칸.wav", 0.0f);
       }
-      this->AlphaCenterStream();
+      this->TripleAttack3();
       break;
     case EF_CHEMICAL3:
       for (int index = 0; index < 4; ++index) {
-        this->LineStreakLayered(0);
-        this->LineStreakLayered(1);
+        this->Chemical3(0);
+        this->Chemical3(1);
       }
       break;
     case EF_DEVIL1:
@@ -23952,7 +23952,7 @@ bool CRagEffect::OnProcess() {
       this->BLIND(10);
       break;
     case EF_BLACKDEVIL:
-      this->TexturedRisingRing("effect\\ring_black.tga");
+      this->BlackDevil("effect\\ring_black.tga");
       break;
     case EF_CHAINCOMBO:
       if (this->stateCnt == 0) {
@@ -23964,24 +23964,24 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_CHOOKGI:
-      this->ElementalOrbit(ELEMENTAL_ORBIT_SPIRIT_SPHERE);
+      this->ChookGi(ELEMENTAL_ORBIT_SPIRIT_SPHERE);
       break;
     case EF_LINELINK:
-      this->TrackCloud(0);
+      this->LineLink(0);
       break;
     case EF_LINELINK2:
       if (this->stateCnt == 0) {
         this->placement.position = this->parent->placement.position;
         PlayEffectWaveAt<278>(*this, "effect\\소울 체인지.wav", 0.0f);
       }
-      this->TrackTarget();
+      this->LineLink2();
       break;
     case EF_LINELINK3:
       if (this->stateCnt == 0) {
         this->placement.position = this->parent->placement.position;
         PlayEffectWaveAt<279>(*this, "effect\\소울 체인지.wav", 0.0f);
       }
-      this->TrackTargetWide();
+      this->LineLink3();
       break;
     case EF_LINKLIGHT:
       if (this->stateCnt >= 40 && this->stateCnt <= 70) {
@@ -24162,25 +24162,25 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_PROVIDENCE:
-      this->TexturedCross("effect\\ring_yellow.tga", 0);
+      this->Providence("effect\\ring_yellow.tga", 0);
       if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
         return false;
       }
       break;
     case EF_FIREWALL:
-      if (!this->ProcessEZ2STRC153A0()) {
+      if (!this->FireWall()) {
         return false;
       }
       break;
     case EF_LIGHTBOLT:
-      if (!this->ProcessEZ2STRRaised()) {
+      if (!this->LightBolt()) {
         return false;
       }
       break;
     case EF_LIGHTSPHERE2:
-      this->TexturedAura("effect\\thunder_center.bmp", 0);
+      this->FacingTexture("effect\\thunder_center.bmp", 0);
       for (int index = 0; index < 80; ++index) {
-        this->TexturedSparkle("effect\\white02.bmp");
+        this->LightSphere("effect\\white02.bmp");
       }
       break;
     case EF_RAINBOW:
@@ -24238,13 +24238,13 @@ bool CRagEffect::OnProcess() {
       this->DarkBreath();
       break;
     case EF_SUMMONSLAVE:
-      this->AlphaCenterRise();
+      this->SummonSlave();
       break;
     case EF_BLOODDRAIN:
-      this->RedParticleSpray(3);
+      this->BloodDrain(3);
       break;
     case EF_ENERGYDRAIN:
-      this->BloodDrain();
+      this->EnergyDrain();
       break;
     case EF_ENERGYDRAIN2:
       this->EnergyDrain2();
@@ -24256,7 +24256,7 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_ENERGYDRAIN3:
-      this->SonicSlashFan(0);
+      this->EnergyDrain3(0);
       if (this->stateCnt >= 50 && this->stateCnt <= 80) {
         if ((this->parent->render.flags & 8) == 0) {
           this->parent->render.flags += 8;
@@ -24398,7 +24398,7 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_CRASHEARTH:
-      if (!this->FirePillarBomb()) {
+      if (!this->CrashEarth()) {
         return false;
       }
       break;
@@ -24463,12 +24463,12 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_FREEZE:
-      if (!this->ProcessEZ2STRC15990()) {
+      if (!this->Freeze()) {
         return false;
       }
       break;
     case EF_FREEZED:
-      if (!this->ProcessEZ2STRC159D0()) {
+      if (!this->Freezed()) {
         return false;
       }
       break;
@@ -24531,17 +24531,17 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_SUICIDE:
-      if (!this->ProcessEZ2STRAtTarget()) {
+      if (!this->Suicide()) {
         return false;
       }
       break;
     case EF_STONECURSE:
-      if (!this->ProcessEZ2STRC3CC40()) {
+      if (!this->StoneCurse()) {
         return false;
       }
       break;
     case EF_PETRIFYATTACK:
-      if (!this->ProcessEZ2STRC3CC40()) {
+      if (!this->StoneCurse()) {
         return false;
       }
       break;
@@ -24602,10 +24602,10 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_FOOT3:
-      this->TexturedRise("effect\\foot_l2.tga", 1);
+      this->Foot("effect\\foot_l2.tga", 1);
       break;
     case EF_FOOT4:
-      this->TexturedRise("effect\\foot_r2.tga", 1);
+      this->Foot("effect\\foot_r2.tga", 1);
       break;
     case EF_WINDHIT:
       if (!this->EZ2STROnlyEffect()) {
@@ -24830,7 +24830,7 @@ bool CRagEffect::OnProcess() {
         PlayEffectWaveAt<291>(*this, "effect\\rog_steal coin.wav", 0.0f);
       }
       for (int index = 0; index < 30; ++index) {
-        this->TexturedSpray("effect\\coin_a.bmp");
+        this->RG_Coin("effect\\coin_a.bmp");
       }
       break;
     case EF_SHIELDCHARGE:
@@ -24897,7 +24897,7 @@ bool CRagEffect::OnProcess() {
 
 // OFFSET: 0x00C46410
 // FUNCTION: fn_20153
-void CRagEffect::TexturedMagicRing(const char* name, char kind) {
+void CRagEffect::SongAreaSheets(const char* name, char kind) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {

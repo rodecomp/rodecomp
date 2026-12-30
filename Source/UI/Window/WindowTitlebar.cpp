@@ -14,19 +14,19 @@ int UIWindow::DrawTitleBar(bool closeButton, const char* title, int width) {
   int left = 0;
   int right = 0;
   int titleHeight = 0;
-  auto* leftBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_left.bmp")));
+  auto* leftBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_left.bmp")));
   if (leftBar) {
     this->DrawBitmap(0, 0, leftBar, false);
     left = leftBar->image.width;
   }
 
-  auto* rightBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_right.bmp")));
+  auto* rightBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_right.bmp")));
   if (rightBar) {
     right = rightBar->image.width;
     this->DrawBitmap(width - right, 0, rightBar, false);
   }
 
-  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_mid.bmp")));
+  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_mid.bmp")));
   if (middle) {
     const int middleWidth = middle->image.width;
     titleHeight = middle->image.height;
@@ -43,7 +43,7 @@ int UIWindow::DrawTitleBar(bool closeButton, const char* title, int width) {
   this->DrawTextAt(18, titleHeight - 14, title, 0, TEXT_FONT_FAMILY_DEFAULT, 12, 0, 0, 0);
 
   if (closeButton) {
-    auto* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sys_base_off.bmp")));
+    auto* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sys_base_off.bmp")));
     this->DrawBitmap(3, 3, icon, true);
   }
 
@@ -60,19 +60,19 @@ int UIWindow::DrawTitleBarAt(int x, int width, bool closeButton, const char* tit
   int left = 0;
   int right = 0;
   int titleHeight = 0;
-  auto* leftBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_left.bmp")));
+  auto* leftBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_left.bmp")));
   if (leftBar) {
     this->DrawBitmap(x, 0, leftBar, false);
     left = leftBar->image.width;
   }
 
-  auto* rightBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_right.bmp")));
+  auto* rightBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_right.bmp")));
   if (rightBar) {
     right = rightBar->image.width;
     this->DrawBitmap(x - right + width, 0, rightBar, false);
   }
 
-  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_mid.bmp")));
+  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_mid.bmp")));
   if (middle) {
     const int middleWidth = middle->image.width;
     titleHeight = middle->image.height;
@@ -89,7 +89,7 @@ int UIWindow::DrawTitleBarAt(int x, int width, bool closeButton, const char* tit
   this->DrawTextAt(x + 18, titleHeight - 14, title, 0, TEXT_FONT_FAMILY_DEFAULT, 12, 0, 0, 0);
 
   if (closeButton) {
-    auto* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sys_base_off.bmp")));
+    auto* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sys_base_off.bmp")));
     if (icon) {
       this->DrawBitmap(x + 3, 3, icon, true);
     }
@@ -105,14 +105,14 @@ void UIWindow::DrawFixedTitleBar(bool closeButton, const char* title, bool showT
 
   if (showTitle) {
     UIStaticText* shadow = new UIStaticText();
-    shadow->SetSize(150, 20);
+    shadow->CreateWithSize(150, 20);
     shadow->SetText(title, 0);
     shadow->SetColor(255, 255, 255);
     shadow->Move(17, 4);
     this->AddChild(shadow);
 
     UIStaticText* text = new UIStaticText();
-    text->SetSize(150, 20);
+    text->CreateWithSize(150, 20);
     text->SetText(title, 0);
     text->Move(16, 3);
     this->AddChild(text);

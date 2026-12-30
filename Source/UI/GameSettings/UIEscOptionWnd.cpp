@@ -35,7 +35,7 @@ void UIEscOptionWnd::OnCreate(int, int) {
     this->m_buttons[i]->SetBitmap((prefix + names[i] + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_buttons[i]->SetBitmap((prefix + names[i] + "b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_buttons[i]->SetBitmap((prefix + names[i] + "c.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_buttons[i]->SetSize(this->m_buttons[i]->BitmapWidth(), this->m_buttons[i]->BitmapHeight());
+    this->m_buttons[i]->CreateWithSize(this->m_buttons[i]->BitmapWidth(), this->m_buttons[i]->BitmapHeight());
     this->m_buttons[i]->Move(-100, -100);
     this->m_buttons[i]->SetId(ids[i]);
     this->AddChild(this->m_buttons[i]);
@@ -48,7 +48,7 @@ void UIEscOptionWnd::OnCreate(int, int) {
 // FUNCTION: fn_12662
 void UIEscOptionWnd::Paint() {
   this->m_titleHeight =
-    this->DrawTitleBar(true, FormatOwnedString("%s (%s)", LookupMessage(MSI_ESC_OPTIONWND), g_session.ShortcutFilename(g_session.m_gid).c_str()).c_str(), 0);
+    this->DrawTitleBar(true, FormatOwnedString("%s (%s)", LookupMessage(MSI_ESC_OPTIONWND), g_session.GetCharacterCode(g_session.m_gid).c_str()).c_str(), 0);
 
   this->DrawPanelBackground(this->m_titleHeight, 0, "");
 }

@@ -1,6 +1,6 @@
 #ifndef RAGNAROK_SOURCE_RESOURCE_BITMAP_TEXTURENAMES_H
 #define RAGNAROK_SOURCE_RESOURCE_BITMAP_TEXTURENAMES_H
 
-const char* Resolve(const char* name);
+const char* ResolveUiFileName(const char* name);
 
 #endif

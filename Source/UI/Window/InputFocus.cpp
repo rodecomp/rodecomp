@@ -4,26 +4,26 @@
 // OFFSET: 0x00AA9B40
 // FUNCTION: fn_17256
 void UIWindowMgr::SetFocus(UIWindow* value) {
-  if (this->hoverWindow) {
-    this->hoverWindow->OnFinishEdit(value == nullptr ? false : value->GetEditWindow() == this->hoverWindow);
+  if (this->focusWindow) {
+    this->focusWindow->OnFinishEdit(value == nullptr ? false : value->GetEditWindow() == this->focusWindow);
   }
 
   if (value) {
-    this->hoverWindow = value->GetEditWindow();
+    this->focusWindow = value->GetEditWindow();
 
-    if (this->hoverWindow) {
-      this->hoverWindow->OnBeginEdit();
+    if (this->focusWindow) {
+      this->focusWindow->OnBeginEdit();
     }
   } else {
-    this->hoverWindow = nullptr;
+    this->focusWindow = nullptr;
   }
 }
 
 // OFFSET: 0x00AA9BC0
 // FUNCTION: fn_17257
 void UIWindowMgr::FocusFirst() {
-  if (this->hoverWindow) {
-    UIWindow* parent = this->hoverWindow->parent;
+  if (this->focusWindow) {
+    UIWindow* parent = this->focusWindow->parent;
 
     for (auto it = parent->m_children.begin(); it != parent->m_children.end(); ++it) {
       UIWindow* child = *it;
@@ -40,8 +40,8 @@ void UIWindowMgr::FocusFirst() {
 // OFFSET: 0x00AA9C70
 // FUNCTION: fn_17258
 void UIWindowMgr::FocusLast() {
-  if (this->hoverWindow) {
-    UIWindow* parent = this->hoverWindow->parent;
+  if (this->focusWindow) {
+    UIWindow* parent = this->focusWindow->parent;
 
     for (auto it = parent->m_children.rbegin(); it != parent->m_children.rend(); ++it) {
       UIWindow* child = *it;
@@ -58,11 +58,11 @@ void UIWindowMgr::FocusLast() {
 // OFFSET: 0x00AA9D20
 // FUNCTION: fn_17259
 void UIWindowMgr::FocusNext() {
-  if (!this->hoverWindow) {
+  if (!this->focusWindow) {
     return;
   }
 
-  UIWindow* next = this->hoverWindow->parent->NextFocusable(this->hoverWindow);
+  UIWindow* next = this->focusWindow->parent->NextFocusable(this->focusWindow);
   if (next) {
     if (next->IsEditable()) {
       this->SetFocus(next);
@@ -102,11 +102,11 @@ bool UIWindowMgr::IsBlockedByMacroCheck(const int& id) {
 // OFFSET: 0x00AA9DC0
 // FUNCTION: fn_17260
 void UIWindowMgr::FocusPrevious() {
-  if (!this->hoverWindow) {
+  if (!this->focusWindow) {
     return;
   }
 
-  UIWindow* previous = this->hoverWindow->parent->PreviousFocusable(this->hoverWindow);
+  UIWindow* previous = this->focusWindow->parent->PreviousFocusable(this->focusWindow);
   if (previous) {
     if (previous->IsEditable()) {
       this->SetFocus(previous);
@@ -123,7 +123,7 @@ void SetPressedWindowRoot(UIWindow*& pressedRoot, UIWindow* window) {
 
 // OFFSET: 0x00AA9E60
 // FUNCTION: fn_17261
-void UIWindowMgr::SetPressedWindowRoot(UIWindow* window) {
+void UIWindowMgr::SetKeyboardCommandRoot(UIWindow* window) {
   if (window == nullptr) {
     this->keyboardCommandRootWnd = window;
     return;

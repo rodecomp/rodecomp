@@ -12,13 +12,13 @@ bool IsAdminAccount(int aid) {
 
 // OFFSET: 0x00AD1C10
 // FUNCTION: fn_17813
-int MonsterJobColor(int) {
+int SpecialNameColor(int) {
   return 0;
 }
 
 // OFFSET: 0x00AD1C20
 // FUNCTION: fn_17814
-bool IsMonsterJob(int job) {
+bool IsYellowNameAccount(int job) {
   return std::find(g_monsterJobs.begin(), g_monsterJobs.end(), job) != g_monsterJobs.end();
 }
 
@@ -29,7 +29,7 @@ void CSession::GetMonsterSkillInfo(const char* monster, int skill, int* action, 
 
   char tableName[256];
   std::strcpy(tableName, "Monster_Action_Table");
-  XmlNode* table = this->m_monsterSkillInfo.FindChild(DecodeMessageRot(tableName));
+  XmlNode* table = this->m_monsterSkillInfo.FindChild(DecodeMirroredText(tableName));
   if (!table) {
     return;
   }
@@ -44,20 +44,20 @@ void CSession::GetMonsterSkillInfo(const char* monster, int skill, int* action, 
   char monsterName[256];
   std::strcpy(monsterName, monster);
   _strlwr(monsterName);
-  XmlNode* entry = table->FindChild(DecodeMessageRot(monsterName));
+  XmlNode* entry = table->FindChild(DecodeMirroredText(monsterName));
   if (!entry) {
     return;
   }
 
-  XmlNode* skillNode = entry->FindChild(DecodeMessageRot(skillName));
+  XmlNode* skillNode = entry->FindChild(DecodeMirroredText(skillName));
   if (!skillNode) {
     return;
   }
 
   std::strcpy(tableName, "action");
-  XmlNode* actionNode = skillNode->FindChild(DecodeMessageRot(tableName));
+  XmlNode* actionNode = skillNode->FindChild(DecodeMirroredText(tableName));
   std::strcpy(tableName, "loopType");
-  XmlNode* loopNode = skillNode->FindChild(DecodeMessageRot(tableName));
+  XmlNode* loopNode = skillNode->FindChild(DecodeMirroredText(tableName));
 
   if (g_session.IsAdminSubMode(ADMIN_SUBMODE_MONSTER_ACTION_VALIDATION) && (!actionNode || !loopNode)) {
     *action = 0;
@@ -68,8 +68,8 @@ void CSession::GetMonsterSkillInfo(const char* monster, int skill, int* action, 
   } else {
     char actionText[8];
     char loopText[8];
-    std::sprintf(actionText, DecodeMessageRot(const_cast<char*>(actionNode->Text().c_str())));
-    std::sprintf(loopText, DecodeMessageRot(const_cast<char*>(loopNode->Text().c_str())));
+    std::sprintf(actionText, DecodeMirroredText(const_cast<char*>(actionNode->Text().c_str())));
+    std::sprintf(loopText, DecodeMirroredText(const_cast<char*>(loopNode->Text().c_str())));
     *action = std::atoi(actionText);
     *loopType = std::atoi(loopText);
   }

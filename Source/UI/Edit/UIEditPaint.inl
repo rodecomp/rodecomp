@@ -16,7 +16,7 @@ __forceinline void UIEditCtrl::PaintTextWithPolicy(const std::string* placeholde
   }
 
   std::string display;
-  if (g_windowMgr.GetHoverWindow() == this) {
+  if (g_windowMgr.GetFocusWindow() == this) {
     this->Synchronize();
     unsigned begin;
     unsigned end;
@@ -25,7 +25,7 @@ __forceinline void UIEditCtrl::PaintTextWithPolicy(const std::string* placeholde
       begin = std::min(this->anchor, this->cursor);
       end = std::max(this->anchor, this->cursor);
     } else {
-      const char* prefix = g_serverLanguage->Prefix(false);
+      const char* prefix = g_serverLanguage->CharsetPrefix(false);
       display = prefix + this->text;
       begin = std::min(this->anchor, this->cursor) + std::strlen(prefix);
       end = std::max(this->anchor, this->cursor) + g_serverLanguage->candidate.size() + std::strlen(prefix);
@@ -58,7 +58,7 @@ __forceinline void UIEditCtrl::PaintTextWithPolicy(const std::string* placeholde
       } else {
         this->DrawEmboldenedText(x, this->textY, display.c_str(), this->textColor, this->secondColor, 0, 0, 12);
       }
-      if (((timeGetTime() / 500) & 1) == 0 && IsInputSuggestionAllowed()) {
+      if (((timeGetTime() / 500) & 1) == 0 && ShouldDrawCaret()) {
         this->DrawTextAt(left + x - 2, this->textY, "|", 0, 0, 12, this->textColor, 0, 0);
       }
       if (this->invalidatesParent != 0 && this->parent) {

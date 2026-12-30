@@ -79,7 +79,7 @@ private:
 };
 
 void DecryptAESBlocks(const char* input, char* output, unsigned int length);
-void DecryptAES(const char* input, char* output, unsigned int length);
+void EncryptAES(const char* input, char* output, unsigned int length);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CAES) == 0x474);

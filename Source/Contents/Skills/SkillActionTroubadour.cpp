@@ -14,7 +14,7 @@ class CSkillAction_TR_ROSEBLOSSOM : public CSkillAction {
 public:
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
@@ -110,7 +110,7 @@ class CEfstAction_MYSTIC_SYMPHONY : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
   EfstActionMessage GetEfstBeginMessage() override;
   EfstActionMessage GetEfstEndMessage() override;
 };
@@ -120,7 +120,7 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_TR_ROKI_CAPRICCIO : public CSkillAction {
@@ -131,7 +131,7 @@ public:
 
 // OFFSET: 0x007A20F0
 // FUNCTION: fn_08975
-void CSkillAction_TR_ROSEBLOSSOM::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_TR_ROSEBLOSSOM::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (source) {
     source->SetFrameSequence(96, 1, 3, 96, 3, 1, 500, 0);
   }
@@ -483,7 +483,7 @@ void CEfstAction_MYSTIC_SYMPHONY::OnEfstEnd(int efstId, int argument2, int argum
 
 // OFFSET: 0x007A48E0
 // FUNCTION: fn_09011
-void CEfstAction_MYSTIC_SYMPHONY::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_MYSTIC_SYMPHONY::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
@@ -542,7 +542,7 @@ void CSkillAction_TR_RHYTHMSHOOTING::OnSkillEffect(int level, CGameActor* source
 
 // OFFSET: 0x007A4E00
 // FUNCTION: fn_09017
-void CSkillAction_TR_RHYTHMSHOOTING::OnSkillHit(CGameActor*, CGameActor* target, CRenderObject*) {
+void CSkillAction_TR_RHYTHMSHOOTING::OnNotifySkill(CGameActor*, CGameActor* target, CRenderObject*) {
   if (target) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("rhythmshooting_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);

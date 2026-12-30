@@ -87,7 +87,7 @@ UINoteWnd::UINoteWnd()
 // FUNCTION: fn_46568
 inline void UINoteWnd_Scroll::SetNote(std::string text) {
   this->m_text = new UIStaticText_LF(0);
-  this->m_text->SetSize(this->geometry.width - 13, 12);
+  this->m_text->CreateWithSize(this->geometry.width - 13, 12);
   this->m_text->Move(0, 0);
   this->m_text->SetText(text);
   this->AddScrollChild(this->m_text);

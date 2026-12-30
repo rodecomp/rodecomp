@@ -142,7 +142,7 @@ void UIListBox::Resize(int width, int height) {
   this->verticalBar->Move((width - scrollbarInset), 0);
   this->horizontalBar->Resize((width - scrollbarInset), scrollbarThickness);
   this->horizontalBar->Move(0, (height - scrollbarInset));
-  this->Refresh();
+  this->UpdateScrollBar();
   this->topLine = 0;
 }
 
@@ -263,7 +263,7 @@ void UIListBox::AddLine(const char* text) {
   this->lines.push_back(std::string(text));
   const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   this->contentWidth = std::max(this->contentWidth, width);
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x00879F80
@@ -276,7 +276,7 @@ void UIListBox::Clear() {
   this->verticalOverflow = 0;
   this->bottomMargin = 0;
   this->lines.clear();
-  this->Refresh();
+  this->UpdateScrollBar();
   this->Invalidate();
 }
 
@@ -286,7 +286,7 @@ void UIListBox::SetScrollPosition(int value) {
   if (this->verticalOverflow != 0) {
     this->verticalBar->position = value;
   }
-  this->Refresh();
+  this->UpdateScrollBar();
 }
 
 // OFFSET: 0x00890570
@@ -383,7 +383,7 @@ int UIListBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, s
     }
 
     this->Invalidate();
-    this->Refresh();
+    this->UpdateScrollBar();
     break;
 
   case UM_UPPUSH:
@@ -398,7 +398,7 @@ int UIListBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, s
     }
 
     this->Invalidate();
-    this->Refresh();
+    this->UpdateScrollBar();
     break;
 
   case UM_DOWNPUSH:
@@ -412,7 +412,7 @@ int UIListBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, s
     }
 
     this->Invalidate();
-    this->Refresh();
+    this->UpdateScrollBar();
     break;
 
   case UM_SCROLLVERT:
@@ -534,7 +534,7 @@ void UIChatHisBox::CopyHistory(const UIChatHisBox& other) {
   this->historyTexts = other.historyTexts;
   this->historyColors = other.historyColors;
   this->historyItemIds = other.historyItemIds;
-  this->RebuildHistory();
+  this->RebuildLines();
 }
 
 // OFFSET: 0x0086D8C0

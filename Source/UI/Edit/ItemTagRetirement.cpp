@@ -12,7 +12,7 @@
 // OFFSET: 0x00896EB0
 // FUNCTION: fn_11519
 void UIItemTagCtrl::RemoveTagChild(UIWindow* child) {
-  UIWindow* hoverWindow = g_windowMgr.GetHoverWindow();
+  UIWindow* hoverWindow = g_windowMgr.GetFocusWindow();
   if (hoverWindow) {
     hoverWindow->RemoveChild(child, 1);
   }
@@ -29,7 +29,7 @@ void UIItemTagOnChat::RemoveTagChild(UIWindow* child) {
     }
   }
 
-  UIWindow* hoverWindow = g_windowMgr.GetHoverWindow();
+  UIWindow* hoverWindow = g_windowMgr.GetFocusWindow();
   if (hoverWindow != nullptr && std::find(hoverWindow->m_children.begin(), hoverWindow->m_children.end(), child) != hoverWindow->m_children.end()) {
     hoverWindow->RemoveChild(child, 1);
   }
@@ -91,7 +91,7 @@ UIItemTagOnMegaPhone::~UIItemTagOnMegaPhone() {
 // OFFSET: 0x00879830
 // FUNCTION: fn_11218
 bool UIItemTagOnChat::CanInsertTag(const std::string& name, int width) {
-  if (g_windowMgr.GetHoverWindow()->geometry.id != ID_WHISPER_EDIT && g_windowMgr.GetHoverWindow()->geometry.id != ID_CHATROOM_EDIT &&
+  if (g_windowMgr.GetFocusWindow()->geometry.id != ID_WHISPER_EDIT && g_windowMgr.GetFocusWindow()->geometry.id != ID_CHATROOM_EDIT &&
       !g_windowMgr.inputSuggestionsEnabled) {
     this->ClearTags();
     return false;
@@ -106,7 +106,7 @@ bool UIItemTagOnChat::CanInsertTag(const std::string& name, int width) {
   tag += this->FitTextToWidth(name, this->tagWidth / 2);
   tag += ">";
 
-  UIEditCtrl* edit = static_cast<UIEditCtrl*>(g_windowMgr.GetHoverWindow());
+  UIEditCtrl* edit = static_cast<UIEditCtrl*>(g_windowMgr.GetFocusWindow());
   this->taggedText = edit->text;
   const std::string text = this->taggedText += tag;
   const unsigned int maximum = static_cast<unsigned int>(edit->maximum);
@@ -310,7 +310,7 @@ void UIItemTagCtrl::SetTaggedText(const std::string& text, int width) {
 // FUNCTION: fn_45601
 unsigned int UIItemTagCtrl::GetVisibleTagPrefix(std::string& visible, const std::string& text) {
   unsigned int firstVisible = 0;
-  UIWindow* hover = g_windowMgr.GetHoverWindow();
+  UIWindow* hover = g_windowMgr.GetFocusWindow();
   if (hover == nullptr) {
     return 0;
   }
@@ -386,10 +386,10 @@ bool UIItemTagCtrl::RemoveInvalidTag(std::list<ItemTagRecord>::iterator& entry) 
 
     bool atCursor;
     if (before.find("<") != std::string::npos && after.find(">") == std::string::npos) {
-      atCursor = (!g_windowMgr.rodexComposeWnd || g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) &&
+      atCursor = (!g_windowMgr.rodexComposeWnd || g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetFocusWindow()) &&
                  absolute + bytes == g_serverLanguage->cursor;
     } else if (before.find("<") == std::string::npos && after.find(">") != std::string::npos) {
-      atCursor = (!g_windowMgr.rodexComposeWnd || g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) &&
+      atCursor = (!g_windowMgr.rodexComposeWnd || g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetFocusWindow()) &&
                  absolute == g_serverLanguage->cursor;
     } else if (before.find("<") != std::string::npos && after.find(">") != std::string::npos) {
       ++count;
@@ -444,7 +444,7 @@ bool UIItemTagCtrl::RemoveInvalidTag(std::list<ItemTagRecord>::iterator& entry) 
 // OFFSET: 0x0087DE90
 // FUNCTION: fn_51889
 void UIItemTagCtrl::SnapTagSelection(const std::string& prefix, const int& bytes, int) {
-  if (g_windowMgr.rodexComposeWnd && g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetHoverWindow()) {
+  if (g_windowMgr.rodexComposeWnd && g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetFocusWindow()) {
     return;
   }
 
@@ -498,7 +498,7 @@ void UIItemTagCtrl::UpdateItemTags() {
         }
 
         const int bytes = static_cast<int>(std::strlen(fitted.c_str()));
-        if (!g_windowMgr.rodexComposeWnd || g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) {
+        if (!g_windowMgr.rodexComposeWnd || g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetFocusWindow()) {
           const int cursor = g_serverLanguage->cursor;
           int position = static_cast<int>(prefix.size()) + bytes + 2;
           if (cursor > static_cast<int>(prefix.size()) && cursor < position) {

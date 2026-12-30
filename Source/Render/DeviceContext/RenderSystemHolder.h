@@ -16,8 +16,8 @@ struct RenderSystemHolder {
   CSurface* CreateSurfaceOrTexture(std::uint32_t width, std::uint32_t height);
   HRESULT Close();
   void DestroyRenderer(CRenderer* renderer);
-  void UpdateOption();
-  void RestoreDisplayMode();
+  void UpdateMipmapFiltering();
+  void EvictManagedTextures();
   void PrepareErrorDialog();
   std::int32_t Backend() const;
   const char* BackendName() const;
@@ -35,11 +35,11 @@ struct RenderSystemHolder {
     }
   }
 
-  CTexture* BackBufferTexture() const;
+  CTexture* DefaultTexture() const;
   int Width() const;
   int Height() const;
-  bool IsWindowed() const;
-  HRESULT TestDevice() const;
+  bool IsFullscreen() const;
+  HRESULT RestoreAfterActivation() const;
   HRESULT Present(bool option) const;
   HRESULT Initialize(int backend, HWND window);
   std::shared_ptr<CSurface> BackBufferSurface() const;

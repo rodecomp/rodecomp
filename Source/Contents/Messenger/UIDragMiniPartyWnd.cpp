@@ -71,7 +71,7 @@ void UIDragMiniPartyWnd::OnCreate(int, int) {
 
   if (!this->gauge) {
     this->gauge = new UIPcGage();
-    this->gauge->SetSize(60, 5);
+    this->gauge->CreateWithSize(60, 5);
     this->gauge->Move(54, 25);
     this->AddChild(this->gauge);
   }
@@ -107,13 +107,13 @@ void UIDragMiniPartyWnd::Paint() {
   this->DrawBitmap(
     this->iconPositions[this->sizeMode].x,
     this->iconPositions[this->sizeMode].y + yOffset,
-    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path))),
+    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path))),
     true
   );
 
   if (this->member.leader == 0) {
     sprintf(path, "%sico_partyCrown.bmp", prefix.c_str());
-    CBitmapRes* crownBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    CBitmapRes* crownBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
     this->DrawBitmap(this->iconPositions[this->sizeMode].x + 2, 0, crownBmp, true);
   }
 
@@ -163,7 +163,7 @@ void UIDragMiniPartyWnd::Paint() {
     sprintf(text, "%sicon_party_off.bmp", prefix.c_str());
   }
 
-  CBitmapRes* statusBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+  CBitmapRes* statusBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
   if (this->gauge) {
     const int statusY = this->gauge->geometry.y - 5;
     const int statusX = static_cast<int>(this->geometry.width * 0.8f);

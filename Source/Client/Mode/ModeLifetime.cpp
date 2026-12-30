@@ -5,7 +5,7 @@
 
 // OFFSET: 0x00AD5290
 // FUNCTION: fn_17819
-int CSession::SetServiceFlags(int first, int second) {
+int CSession::SetNameBalloonStyle(int first, int second) {
   const int serviceType = g_serviceType;
   if (
     serviceType == ServiceKorea || serviceType == ServiceIndonesia || serviceType == ServiceGermany || serviceType == ServiceBrazil ||

@@ -149,7 +149,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
 
 // OFFSET: 0x00BF7370
 // FUNCTION: fn_20002
-void CEffectPrim::RenderStandingPanels(matrix& wtm) {
+void CEffectPrim::RenderWaterFallAni(matrix& wtm) {
   constexpr int panelTextureFrameCount = 30;
   constexpr int insetTextureFrameCount = 27;
   vector3d vec2;

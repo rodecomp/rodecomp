@@ -53,9 +53,9 @@ bool UIWindowMgr::IsFirstFocus(UIWindow* value) {
 
 // OFFSET: 0x00A96E60
 // FUNCTION: fn_17194
-bool UIWindowMgr::IsHoverParentVisible() {
-  if (this->hoverWindow) {
-    UIWindow* parent = this->hoverWindow->parent;
+bool UIWindowMgr::IsFocusOutsideChat() {
+  if (this->focusWindow) {
+    UIWindow* parent = this->focusWindow->parent;
     return parent && parent != this->chatWnd && parent->geometry.visible;
   }
 
@@ -70,7 +70,7 @@ int UIWindowMgr::IsFriend(const char* name) {
 
 // OFFSET: 0x00A96EB0
 // FUNCTION: fn_17196
-bool UIWindowMgr::IsSharedWindowId(int id) {
+bool UIWindowMgr::IsKeyAllowedWithoutModifier(int id) {
   switch (id) {
   case WID_TOOLTIPWND:
   case WID_OPTIONWND:
@@ -99,14 +99,14 @@ bool UIWindowMgr::IsSharedWindowId(int id) {
 
 // OFFSET: 0x00A97070
 // FUNCTION: fn_17198
-bool UIWindowMgr::HasNavigationBlocker() {
+bool UIWindowMgr::IsBarterWindowOpen() {
   return this->barterMarketWnd || this->barterItemPurchaseWnd || this->expandedBarterMarketWnd || this->expandedBarterItemPurchaseWnd;
 }
 
 // OFFSET: 0x00A97380
 // FUNCTION: fn_17202
-int UIWindowMgr::Window4F250Ready() {
-  UIWindow* window = this->transientWnd;
+int UIWindowMgr::IsDraggingPartyMember() {
+  UIWindow* window = this->draggedPartyMemberWnd;
   if (window == nullptr) {
     return false;
   }
@@ -144,7 +144,7 @@ static C3dAttr*& LocateOnTerrain(const CRenderObject* actor, int& column, int& r
   int x = 0;
   int y = 0;
   C3dAttr*& terrain = g_modeMgr.GetGameMode()->scene->terrain;
-  terrain->SpatialCell(actor->placement.position.x, actor->placement.position.z, x, y);
+  terrain->WorldToCell(actor->placement.position.x, actor->placement.position.z, x, y);
   column = x;
   row = y;
   return terrain;
@@ -169,7 +169,7 @@ bool UIWindowMgr::HasTitleAtActorCell(std::uint32_t aid) {
           return true;
         }
 
-        terrain->SpatialCell(owner->placement.position.x, owner->placement.position.z, titleColumn, titleRow);
+        terrain->WorldToCell(owner->placement.position.x, owner->placement.position.z, titleColumn, titleRow);
         if (titleColumn == column && titleRow == row) {
           return true;
         }
@@ -189,7 +189,7 @@ bool UIWindowMgr::HasTitleAtActorCell(std::uint32_t aid) {
           return true;
         }
 
-        terrain->SpatialCell(owner->placement.position.x, owner->placement.position.z, titleColumn, titleRow);
+        terrain->WorldToCell(owner->placement.position.x, owner->placement.position.z, titleColumn, titleRow);
         if (titleColumn == column && titleRow == row) {
           return true;
         }
@@ -202,7 +202,7 @@ bool UIWindowMgr::HasTitleAtActorCell(std::uint32_t aid) {
 
 // OFFSET: 0x00A97490
 // FUNCTION: fn_17204
-void UIWindowMgr::CancelActiveDialog() {
+void UIWindowMgr::SendLeftPush() {
   UIWindow* window = this->changeNameWnd ? static_cast<UIWindow*>(this->changeNameWnd) : this->bookWnd;
   if (window) {
     window->SendMsg(nullptr, UM_LEFTPUSH, 0, 0, 0, 0);

@@ -22,7 +22,7 @@ void CView::Forward(float* output) const {
 
 // OFFSET: 0x00ADBB60
 // FUNCTION: fn_17925
-matrix CView::AlternateView(float yaw) const {
+matrix CView::ViewMatrixForYaw(float yaw) const {
   constexpr float pi = 3.141592f;
   matrix orbit;
   orbit.MakeXRotation((this->camera.pitch / 180.0f) * pi);

@@ -16,20 +16,20 @@ public:
   std::int32_t Backend() override;
   HRESULT Initialize(HWND window) override;
   HRESULT Close() override;
-  bool IsWindowed() override;
+  bool IsFullscreen() override;
   std::uint32_t Width() override;
   std::uint32_t Height() override;
   CRenderer* CreateRenderer() override;
   void DestroyRenderer(CRenderer* renderer) override;
   CSurface* CreateSurface(std::uint32_t width, std::uint32_t height) override;
   CTexture* CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool option1, bool option2) override;
-  CSurface* CreateSurfaceOrTexture(std::uint32_t width, std::uint32_t height) override;
-  CTexture* BackBufferTexture() override;
+  CSurface* CreateWallpaperSurface(std::uint32_t width, std::uint32_t height) override;
+  CTexture* DefaultTexture() override;
   std::shared_ptr<CSurface> BackBufferSurface() override;
-  void UpdateOption() override;
-  void RestoreDisplayMode() override;
+  void UpdateMipmapFiltering() override;
+  void EvictManagedTextures() override;
   void PrepareErrorDialog() override;
-  HRESULT TestDevice() override;
+  HRESULT RestoreAfterActivation() override;
   HRESULT Present(bool option) override;
 
   // INLINED

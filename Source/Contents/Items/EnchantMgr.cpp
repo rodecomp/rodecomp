@@ -1141,7 +1141,7 @@ namespace EnchantUI {
 // FUNCTION: fn_14812
 CUIIngredient* CUIEnchantPage::CreateIngredient() {
   CUIIngredient* ingredient = new CUIIngredient();
-  ingredient->SetSize(70, 50);
+  ingredient->CreateWithSize(70, 50);
   ingredient->Move(4, 200);
   this->AddChild(ingredient);
   return ingredient;

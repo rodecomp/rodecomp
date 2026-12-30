@@ -60,7 +60,7 @@ UIWaitDBSaveWnd::~UIWaitDBSaveWnd() {
 // FUNCTION: fn_17448
 void UIWaitDBSaveWnd::OnCreate(int width, int height) {
   UIButton* button = new UIButton();
-  button->SetSize(width, height);
+  button->CreateWithSize(width, height);
   button->Move(0, 0);
   button->SetId(0);
   button->SetDrawLabel(0);
@@ -82,7 +82,7 @@ void UIWaitDBSaveWnd::Paint() {
   this->ClearSurface(0xFFFF00FF);
   ResourceMgr& resources = ResourceMgr::Instance();
   CBitmapRes* background = static_cast<CBitmapRes*>(
-    resources.Load(Resolve(OBFUSCATE_KEY_TEXT_NAMED("유저인터페이스\\WaitDBSave\\loading.bmp", 0x9B5B959B954D9333ULL, backgroundName)))
+    resources.Load(ResolveUiFileName(OBFUSCATE_KEY_TEXT_NAMED("유저인터페이스\\WaitDBSave\\loading.bmp", 0x9B5B959B954D9333ULL, backgroundName)))
   );
   if (background) {
     this->DrawBitmap(
@@ -135,11 +135,11 @@ void UIWaitDBSaveWnd::OnProcess() {
     return;
   }
 
-  if (!this->m_action || 0.0f == this->m_action->Speed(this->m_animation)) {
+  if (!this->m_action || 0.0f == this->m_action->FrameDelay(this->m_animation)) {
     return;
   }
 
-  const unsigned frames = static_cast<unsigned>(static_cast<float>(timeGetTime() - this->m_startTime) / (this->m_action->Speed(this->m_animation) * 24.0f));
+  const unsigned frames = static_cast<unsigned>(static_cast<float>(timeGetTime() - this->m_startTime) / (this->m_action->FrameDelay(this->m_animation) * 24.0f));
   if (this->m_loopLimit != 0) {
     if (this->m_loop > this->m_loopLimit) {
       return;

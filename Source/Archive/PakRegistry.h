@@ -14,7 +14,7 @@ public:
   void* ReadArchive(const char* filename, std::uint32_t* size);
   void* ReadLooseResource(const char* filename, std::uint32_t* size);
   BOOL Free(void* buffer);
-  void ApplyAuxiliary(std::span<const std::uint8_t> data);
+  void ApplyNewestArchiveKeyBlock(std::span<const std::uint8_t> data);
 
 private:
   /* 0000 */ std::list<std::pair<CMemMapPakFile*, CGPak*>> m_archives;

@@ -41,7 +41,7 @@ void UITextViewer::Activate(UITextButton* button, int id) {
   switch (id) {
   case LINE_SEGMENT_URL:
     if (button) {
-      const std::string& url = button->GetLine(0);
+      const std::string& url = button->GetLinkArgument(0);
 
       if (!url.empty()) {
         ShellExecuteA(hWnd, "open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
@@ -50,8 +50,8 @@ void UITextViewer::Activate(UITextButton* button, int id) {
 
     break;
   case LINE_SEGMENT_TIPBOX:
-    if (button && button->GetLinesCount() != 0) {
-      const std::string& tip = button->GetLine(0);
+    if (button && button->GetLinkArgumentCount() != 0) {
+      const std::string& tip = button->GetLinkArgument(0);
 
       if (UIWindow* window = g_windowMgr.EnsureWindow(WID_TIPBOXWND)) {
         static_cast<UITipboxWnd*>(window)->ShowTip(std::atoi(tip.c_str()));
@@ -64,19 +64,19 @@ void UITextViewer::Activate(UITextButton* button, int id) {
       break;
     }
 
-    const int count = button->GetLinesCount();
+    const int count = button->GetLinkArgumentCount();
 
     if (count == 0) {
       break;
     }
 
-    const std::string& map = button->GetLine(0);
-    const int x = std::atoi(button->GetLine(1).c_str());
-    const int y = std::atoi(button->GetLine(2).c_str());
+    const std::string& map = button->GetLinkArgument(0);
+    const int x = std::atoi(button->GetLinkArgument(1).c_str());
+    const int y = std::atoi(button->GetLinkArgument(2).c_str());
 
     if (count > 3) {
-      const int type = std::atoi(button->GetLine(3).c_str());
-      int policy = std::atoi(button->GetLine(4).c_str());
+      const int type = std::atoi(button->GetLinkArgument(3).c_str());
+      int policy = std::atoi(button->GetLinkArgument(4).c_str());
 
       if (policy == -222) {
         std::string name = "$$DB ";
@@ -90,8 +90,8 @@ void UITextViewer::Activate(UITextButton* button, int id) {
         break;
       }
 
-      const int option = std::atoi(button->GetLine(5).c_str());
-      const int target = std::atoi(button->GetLine(6).c_str());
+      const int option = std::atoi(button->GetLinkArgument(5).c_str());
+      const int target = std::atoi(button->GetLinkArgument(6).c_str());
       unsigned char flag = 0;
 
       if (policy >= 100) {
@@ -116,21 +116,21 @@ void UITextViewer::Activate(UITextButton* button, int id) {
     break;
   }
   case LINE_SEGMENT_ITEM: {
-    if (!button || button->GetLinesCount() == 0) {
+    if (!button || button->GetLinkArgumentCount() == 0) {
       break;
     }
 
     int idValue = 0;
 
-    if (!button->GetLine(1).empty()) {
-      idValue = std::atoi(button->GetLine(1).c_str());
+    if (!button->GetLinkArgument(1).empty()) {
+      idValue = std::atoi(button->GetLinkArgument(1).c_str());
     }
 
     ITEM_INFO item;
     item.identified = 1;
     item.itemType = static_cast<unsigned>(idValue);
     item.refiningLevel = 0;
-    item.itemId = button->GetLine(0);
+    item.itemId = button->GetLinkArgument(0);
 
     if (UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)) {
       window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
@@ -140,7 +140,7 @@ void UITextViewer::Activate(UITextButton* button, int id) {
   }
   case LINE_SEGMENT_QUEST:
     if (button) {
-      const int value = std::atoi(button->GetLine(0).c_str());
+      const int value = std::atoi(button->GetLinkArgument(0).c_str());
       static_cast<CGameMode*>(g_modeMgr.GetGameMode())->ReceiveUiOpen2(6, value);
     }
 
@@ -189,18 +189,18 @@ int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       if (HasTextLinks(text)) {
         const std::string expanded = ExpandTextEscapes(text);
         strcpy_s(text, std::strlen(text) + 1, expanded.c_str());
-        std::string display = DisplayUrlTextTag(text);
-        display = DisplayNavigationTextTag(display);
-        display = DisplayTipBoxTextTag(display);
-        display = DisplayItemTextTag(display);
+        std::string display = StripUrlTextTag(text);
+        display = StripNavigationTextTag(display);
+        display = StripTipBoxTextTag(display);
+        display = StripItemTextTag(display);
         display = RemoveTextLinkInfo(display);
 
         if (g_windowMgr.chatWnd) {
-          display = g_windowMgr.chatWnd->ConvertChat(display);
+          display = g_windowMgr.chatWnd->ResolveTextLinks(display);
         }
 
         display = GetNavigationLinkParser()->DisplayNavigationLink(display);
-        display = DisplayQuestTextTag(display);
+        display = StripQuestTextTag(display);
 
         if (pixels) {
           int scrollWidth = 0;
@@ -288,7 +288,7 @@ int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
   switch (id) {
   case LINE_SEGMENT_URL:
     if (button) {
-      const std::string& url = button->GetLine(0);
+      const std::string& url = button->GetLinkArgument(0);
 
       if (!url.empty()) {
         ShellExecuteA(hWnd, "open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
@@ -297,8 +297,8 @@ int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 
     break;
   case LINE_SEGMENT_TIPBOX:
-    if (button && button->GetLinesCount() != 0) {
-      const std::string& tip = button->GetLine(0);
+    if (button && button->GetLinkArgumentCount() != 0) {
+      const std::string& tip = button->GetLinkArgument(0);
 
       if (UIWindow* window = g_windowMgr.EnsureWindow(WID_TIPBOXWND)) {
         static_cast<UITipboxWnd*>(window)->ShowTip(std::atoi(tip.c_str()));
@@ -311,19 +311,19 @@ int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       break;
     }
 
-    const int count = button->GetLinesCount();
+    const int count = button->GetLinkArgumentCount();
 
     if (count == 0) {
       break;
     }
 
-    const std::string& map = button->GetLine(0);
-    const int x = std::atoi(button->GetLine(1).c_str());
-    const int y = std::atoi(button->GetLine(2).c_str());
+    const std::string& map = button->GetLinkArgument(0);
+    const int x = std::atoi(button->GetLinkArgument(1).c_str());
+    const int y = std::atoi(button->GetLinkArgument(2).c_str());
 
     if (count > 3) {
-      const int type = std::atoi(button->GetLine(3).c_str());
-      int policy = std::atoi(button->GetLine(4).c_str());
+      const int type = std::atoi(button->GetLinkArgument(3).c_str());
+      int policy = std::atoi(button->GetLinkArgument(4).c_str());
 
       if (policy == -222) {
         std::string name = "$$DB ";
@@ -337,8 +337,8 @@ int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
         break;
       }
 
-      const int option = std::atoi(button->GetLine(5).c_str());
-      const int target = std::atoi(button->GetLine(6).c_str());
+      const int option = std::atoi(button->GetLinkArgument(5).c_str());
+      const int target = std::atoi(button->GetLinkArgument(6).c_str());
       unsigned char flag = 0;
 
       if (policy >= 100) {
@@ -363,21 +363,21 @@ int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     break;
   }
   case LINE_SEGMENT_ITEM: {
-    if (!button || button->GetLinesCount() == 0) {
+    if (!button || button->GetLinkArgumentCount() == 0) {
       break;
     }
 
     int idValue = 0;
 
-    if (!button->GetLine(1).empty()) {
-      idValue = std::atoi(button->GetLine(1).c_str());
+    if (!button->GetLinkArgument(1).empty()) {
+      idValue = std::atoi(button->GetLinkArgument(1).c_str());
     }
 
     ITEM_INFO item;
     item.identified = 1;
     item.itemType = static_cast<unsigned>(idValue);
     item.refiningLevel = 0;
-    item.itemId = button->GetLine(0);
+    item.itemId = button->GetLinkArgument(0);
 
     if (UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)) {
       window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
@@ -387,7 +387,7 @@ int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
   }
   case LINE_SEGMENT_QUEST:
     if (button) {
-      const int value = std::atoi(button->GetLine(0).c_str());
+      const int value = std::atoi(button->GetLinkArgument(0).c_str());
       static_cast<CGameMode*>(g_modeMgr.GetGameMode())->ReceiveUiOpen2(6, value);
     }
 

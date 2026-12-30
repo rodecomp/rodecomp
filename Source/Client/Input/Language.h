@@ -10,15 +10,15 @@ class UIWindow;
 class CLanguage {
 public:
   virtual ~CLanguage();
-  virtual const char* DisplayText() const;
-  virtual int DisplayLength() const;
+  virtual const char* KeyStrokeText() const;
+  virtual int KeyStrokeLength() const;
   virtual void ProcessKey(unsigned char virtualKey);
   virtual LRESULT Message(HWND window, UINT message, WPARAM value, LPARAM flags, std::uint8_t& handled);
   virtual const char* NextChar(const char* current, int remaining);
   virtual void RefreshComposition();
-  virtual void ResetState();
+  virtual void StartComposition();
   virtual void EndComposition();
-  virtual void ResetCandidate();
+  virtual void KeepLastKeyStroke();
   /* 0004 */ std::deque<unsigned int> fakeInput;
   /* 0018 */ CANDIDATELIST* candidateList;
   /* 001C */ int candidateCount;
@@ -44,10 +44,10 @@ public:
 
   CLanguage();
   const char* Candidate(int index) const;
-  const char* Prefix(bool alternate) const;
-  const char* ServiceName(const char* name);
+  const char* CharsetPrefix(bool alternate) const;
+  const char* LocalizedFileName(const char* name);
   unsigned CodePage(unsigned fallback) const;
-  void SetServicePrefix(std::string prefix);
+  void SetLanguageFolder(std::string prefix);
   void DeleteSelection();
   void ReadCompositionResult();
   void ReadCompositionCursor();
@@ -89,8 +89,8 @@ public:
 // OFFSET: 0x00ACEEB0
 // FUNCTION: fn_45450
 inline void CLanguage::SuggestChatCommand(const char* text) {
-  if (text && g_windowMgr.inputSuggestionsEnabled && ChatWindow() && ChatWindow()->m_chatEdit && g_windowMgr.GetHoverWindow() == ChatWindow()->m_chatEdit) {
-    g_cashEmotionMgr->ProcessChatCommand(text);
+  if (text && g_windowMgr.inputSuggestionsEnabled && ChatWindow() && ChatWindow()->m_chatEdit && g_windowMgr.GetFocusWindow() == ChatWindow()->m_chatEdit) {
+    g_cashEmotionMgr->UpdateChatSuggestions(text);
   }
 }
 

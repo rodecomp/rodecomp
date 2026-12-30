@@ -4,7 +4,7 @@
 // OFFSET: 0x00E2F770
 // FUNCTION: fn_45609
 int CSession::GetJobMountType(int job) {
-  if (this->GetRidingJob(this->BaseJob(job)) == job) {
+  if (this->GetRidingJob(this->GetUnmountedJob(job)) == job) {
     return 1;
   }
 
@@ -35,7 +35,7 @@ int CSession::GetJobMountType(int job) {
 
 // OFFSET: 0x00E31360
 // FUNCTION: fn_48996
-int CSession::GetChickenJob(int job) {
+int CSession::GetClassMountJob(int job) {
   switch (job) {
   case JT_KNIGHT:
     return JT_CHICKEN;
@@ -173,7 +173,7 @@ int CSession::GetSpriteJob(int job, int costumeJob, bool spriteIndex) {
   if (mount == 1) {
     costumeJob = g_session.GetRidingJob(costumeJob);
   } else if (mount == 2) {
-    costumeJob = g_session.GetChickenJob(costumeJob);
+    costumeJob = g_session.GetClassMountJob(costumeJob);
   } else {
     if (job == JT_MADOGEAR || job == JT_MADOGEAR_H || job == JT_MADOGEAR_B || job == JT_MEISTER_MADOGEAR) {
       switch (costumeJob) {

@@ -25,7 +25,7 @@ public:
   unsigned int GetVisibleTagPrefix(std::string& visible, const std::string& text);
   void AddItemTag(const ITEM_INFO& item, unsigned int color);
   std::string ItemLinkNumberText(int value);
-  std::string AddSkillTag(int tagId, unsigned int color);
+  std::string AddTipTag(int tagId, unsigned int color);
 
   /* 011C */ int previousTagCount;
   /* 0120 */ std::list<ItemTagRecord> tags;

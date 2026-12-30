@@ -105,7 +105,7 @@ void UIRoulletteWnd::OnCreate(int, int) {
   this->m_startButton->SetBitmap("유저인터페이스\\basic_interface\\roullette\\StartRoullette_a.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_startButton->SetBitmap("유저인터페이스\\basic_interface\\roullette\\StartRoullette_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_startButton->SetBitmap("유저인터페이스\\basic_interface\\roullette\\StartRoullette_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_startButton->SetSize(this->m_startButton->BitmapWidth(), this->m_startButton->BitmapHeight());
+  this->m_startButton->CreateWithSize(this->m_startButton->BitmapWidth(), this->m_startButton->BitmapHeight());
   this->m_startButton->Move(-100, -100);
   this->m_startButton->SetId(ID_ROULETTE_GENERATE);
   this->AddChild(this->m_startButton);
@@ -114,7 +114,7 @@ void UIRoulletteWnd::OnCreate(int, int) {
     this->m_startSprite = new UISpriteButton();
     this->m_startSprite->SetSprite("roullette\\Start.spr");
     this->m_startSprite->SetActName("roullette\\Start.act");
-    this->m_startSprite->SetSize(99, 99);
+    this->m_startSprite->CreateWithSize(99, 99);
     this->m_startSprite->Move(-100, -100);
     this->m_startSprite->animationIndex = 0;
     this->m_startSprite->frameIndex = 0;
@@ -124,7 +124,7 @@ void UIRoulletteWnd::OnCreate(int, int) {
     this->m_prizeSprite = new UISpriteButton();
     this->m_prizeSprite->SetSprite("roullette\\GetWinPrize.spr");
     this->m_prizeSprite->SetActName("roullette\\GetWinPrize.act");
-    this->m_prizeSprite->SetSize(99, 99);
+    this->m_prizeSprite->CreateWithSize(99, 99);
     this->m_prizeSprite->Move(-100, -100);
     this->m_prizeSprite->animationIndex = 0;
     this->m_prizeSprite->frameIndex = 0;
@@ -134,7 +134,7 @@ void UIRoulletteWnd::OnCreate(int, int) {
     this->m_stageArrow = new UISpriteButton();
     this->m_stageArrow->SetSprite("roullette\\stageArrow.spr");
     this->m_stageArrow->SetActName("roullette\\stageArrow.act");
-    this->m_stageArrow->SetSize(35, 40);
+    this->m_stageArrow->CreateWithSize(35, 40);
     this->m_stageArrow->Move(-100, -100);
     this->m_stageArrow->animationIndex = 0;
     this->m_stageArrow->frameIndex = 0;
@@ -146,25 +146,25 @@ void UIRoulletteWnd::OnCreate(int, int) {
   this->m_prizeButton->SetBitmap("유저인터페이스\\basic_interface\\roullette\\GetWinPrize_a.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_prizeButton->SetBitmap("유저인터페이스\\basic_interface\\roullette\\GetWinPrize_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_prizeButton->SetBitmap("유저인터페이스\\basic_interface\\roullette\\GetWinPrize_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_prizeButton->SetSize(this->m_prizeButton->BitmapWidth(), this->m_prizeButton->BitmapHeight());
+  this->m_prizeButton->CreateWithSize(this->m_prizeButton->BitmapWidth(), this->m_prizeButton->BitmapHeight());
   this->m_prizeButton->Move(-100, -100);
   this->m_prizeButton->SetId(ID_ROULETTE_RECEIVE_ITEM);
   this->AddChild(this->m_prizeButton);
 
   this->m_goldText = new UIStaticText();
-  this->m_goldText->SetSize(25, 12);
+  this->m_goldText->CreateWithSize(25, 12);
   this->m_goldText->Move(575, 134);
   this->m_goldText->SetColor(0, 0, 0);
   this->AddChild(this->m_goldText);
 
   this->m_silverText = new UIStaticText();
-  this->m_silverText->SetSize(25, 12);
+  this->m_silverText->CreateWithSize(25, 12);
   this->m_silverText->Move(575, 218);
   this->m_silverText->SetColor(0, 0, 0);
   this->AddChild(this->m_silverText);
 
   this->m_bronzeText = new UIStaticText();
-  this->m_bronzeText->SetSize(25, 12);
+  this->m_bronzeText->CreateWithSize(25, 12);
   this->m_bronzeText->Move(575, 302);
   this->m_bronzeText->SetColor(0, 0, 0);
   this->AddChild(this->m_bronzeText);
@@ -186,7 +186,7 @@ void UIRoulletteWnd::Paint() {
 
   if (g_rouletteMgr->m_spinning != 0 || (g_rouletteMgr->m_resultShown == 1 && g_rouletteMgr->m_bonus == 0)) {
     CBitmapRes* arrow =
-      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\roullette\\stageArrow.bmp")));
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\roullette\\stageArrow.bmp")));
     this->DrawBitmap(482, 344 - g_rouletteMgr->m_stage * 40, arrow, true);
   }
 
@@ -200,7 +200,7 @@ void UIRoulletteWnd::Paint() {
     if (g_rouletteMgr->m_stage == row && (g_rouletteMgr->m_resultShown != 0 || g_rouletteMgr->m_spinning != 0)) {
       this->DrawItemAndQuantity(x, y, it->second, 0, 0);
     } else {
-      this->DrawItemAndQuantityAuxiliary(1, x, y, it->second, 0, 0);
+      this->DrawTintedItemAndQuantity(1, x, y, it->second, 0, 0);
     }
   }
 
@@ -256,12 +256,12 @@ void UIRoulletteWnd::OnProcess() {
   if (g_effectDetailLevel != SPRITE_QUALITY_HIGH) {
     if (this->m_startButton->geometry.state == BUTTON_STATE_HOVER && this->m_enabled == 1) {
       if (g_rouletteMgr->m_spinning == 0) {
-        this->DrawBitmap(480, 337 - (this->CoinType() + g_rouletteMgr->m_stage) * 40,
-                         static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\roullette\\stageArrow.bmp"))), true);
+        this->DrawBitmap(480, 337 - (this->NextStageOffset() + g_rouletteMgr->m_stage) * 40,
+                         static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\roullette\\stageArrow.bmp"))), true);
       }
       if (g_rouletteMgr->m_resultShown == 1 && g_rouletteMgr->m_bonus == 0) {
         CBitmapRes* arrow =
-          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\roullette\\stageArrow.bmp")));
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\roullette\\stageArrow.bmp")));
         this->DrawBitmap(480, 297 - g_rouletteMgr->m_stage * 40, arrow, true);
       }
       this->m_startButton->SetState(BUTTON_STATE_NORMAL);
@@ -273,7 +273,7 @@ void UIRoulletteWnd::OnProcess() {
     if (g_rouletteMgr->m_spinning == 0) {
       this->m_startSprite->Move(339, 398);
       this->m_startSprite->SetTooltip(LookupMessage(MSI_NOTICE_NEXT_ROULLETE_STAGE));
-      this->m_stageArrow->Move(480, 337 - (this->CoinType() + g_rouletteMgr->m_stage) * 40);
+      this->m_stageArrow->Move(480, 337 - (this->NextStageOffset() + g_rouletteMgr->m_stage) * 40);
     }
     if (g_rouletteMgr->m_resultShown == 1 && g_rouletteMgr->m_bonus == 0) {
       this->m_stageArrow->Move(480, 297 - g_rouletteMgr->m_stage * 40);
@@ -427,7 +427,7 @@ void UIRoulletteWnd::UpdateButtons() {
 
 // OFFSET: 0x0080CE40
 // FUNCTION: fn_10094
-int UIRoulletteWnd::CoinType() const {
+int UIRoulletteWnd::NextStageOffset() const {
   const CRoulletteMgr* roulette = g_rouletteMgr;
   int type = 0;
 

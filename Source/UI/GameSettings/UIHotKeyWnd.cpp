@@ -27,7 +27,7 @@ void UINewChatWnd::ToggleInput() {
     if (strlen(this->m_chatEdit->Text()) == 0) {
       g_windowMgr.inputSuggestionsEnabled = false;
       this->ApplyInputLayout();
-      g_windowMgr.SetPressedWindowRoot(nullptr);
+      g_windowMgr.SetKeyboardCommandRoot(nullptr);
     }
   } else {
     g_windowMgr.inputSuggestionsEnabled = true;
@@ -39,7 +39,7 @@ void UINewChatWnd::ToggleInput() {
       this->ResizeRows(this->geometry.state);
     }
 
-    g_windowMgr.SetPressedWindowRoot(this->m_inputEdit);
+    g_windowMgr.SetKeyboardCommandRoot(this->m_inputEdit);
   }
 
   if (UIItemTagOnChat* tags = this->m_chatEdit->itemTags) {
@@ -55,7 +55,7 @@ void UIHotKeyWnd::OnCreate(int, int) {
   this->AddCloseButton("", 0);
 
   this->m_balloon = new UITransBalloonText();
-  this->m_balloon->SetSize(this->geometry.width, 20);
+  this->m_balloon->CreateWithSize(this->geometry.width, 20);
   this->m_balloon->SetText(LookupMessage(MSI_HOTKEYWND_NOTICE1), 60);
   this->m_balloon->Show(WINDOW_HIDDEN);
   g_windowMgr.AddRendered(this->m_balloon);
@@ -82,7 +82,7 @@ void UIHotKeyWnd::OnCreate(int, int) {
       button->SetBitmap((path + names[index] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((path + names[index] + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((path + names[index] + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
 
       const int id = ids[index];
       button->SetId(id);
@@ -102,7 +102,7 @@ void UIHotKeyWnd::OnCreate(int, int) {
   }
 
   this->m_optionCheckBox = new UICheckBox();
-  this->m_optionCheckBox->SetSize(150, 12);
+  this->m_optionCheckBox->CreateWithSize(150, 12);
   this->m_optionCheckBox->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_CHATMODE_ONOFF));
   this->m_optionCheckBox->Move(80, this->geometry.height - 22);
   this->m_optionCheckBox->SetChecked(g_windowMgr.chatModeChanged);
@@ -112,7 +112,7 @@ void UIHotKeyWnd::OnCreate(int, int) {
   this->m_prevButton->SetBitmap("유저인터페이스\\basic_interface\\arw_left.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_prevButton->SetBitmap("유저인터페이스\\basic_interface\\arw_left.bmp", BUTTON_STATE_HOVER, 0);
   this->m_prevButton->SetBitmap("유저인터페이스\\basic_interface\\arw_left.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_prevButton->SetSize(this->m_prevButton->BitmapWidth(), this->m_prevButton->BitmapHeight());
+  this->m_prevButton->CreateWithSize(this->m_prevButton->BitmapWidth(), this->m_prevButton->BitmapHeight());
   this->m_prevButton->Move(this->geometry.width - 80, 25);
   this->m_prevButton->Enable(0);
   this->m_prevButton->SetTooltip(LookupMessage(MSI_PREV_PAGE));
@@ -123,7 +123,7 @@ void UIHotKeyWnd::OnCreate(int, int) {
   this->m_nextButton->SetBitmap("유저인터페이스\\basic_interface\\arw_right.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_nextButton->SetBitmap("유저인터페이스\\basic_interface\\arw_right.bmp", BUTTON_STATE_HOVER, 0);
   this->m_nextButton->SetBitmap("유저인터페이스\\basic_interface\\arw_right.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_nextButton->SetSize(this->m_nextButton->BitmapWidth(), this->m_nextButton->BitmapHeight());
+  this->m_nextButton->CreateWithSize(this->m_nextButton->BitmapWidth(), this->m_nextButton->BitmapHeight());
   this->m_nextButton->Move(this->geometry.width - 20, 25);
   this->m_nextButton->Enable(0);
   this->m_nextButton->SetTooltip(LookupMessage(MSI_NEXT_PAGE));
@@ -165,7 +165,7 @@ UIHotKeyWnd::~UIHotKeyWnd() {
   for (int tab = 0; tab < 4; ++tab) {
     this->hotkeys[tab].clear();
   }
-  g_windowMgr.Schedule(this->m_balloon);
+  g_windowMgr.RetireWindow(this->m_balloon);
 }
 
 // OFFSET: 0x00916760
@@ -469,7 +469,7 @@ void UIHotKeyWnd::Paint() {
 
 // OFFSET: 0x0091CA10
 // FUNCTION: fn_12620
-void UIHotKeyWnd::ReloadHotkeys() {
+void UIHotKeyWnd::ResetHotkeys() {
   this->m_selectedRow = -1;
   auto* tables = this->hotkeys.data();
   for (int tab = 0; tab < 4; ++tab) {
@@ -506,7 +506,7 @@ void UIHotKeyWnd::ReloadHotkeys() {
 
 // OFFSET: 0x00916820
 // FUNCTION: fn_45678
-int UIHotKeyWnd::ValidateSpecialHotkeyMode(int mode) {
+int UIHotKeyWnd::ValidateChatModeHotkey(int mode) {
   if (this->m_tab == HOTKEY_TAB_INTERFACE && g_session.HotkeyIndex(HOTKEY_TAB_INTERFACE, this->m_selectedRow) + 100 == HK_CHATMODE_ONOFF + 100) {
     const int key = g_windowMgr.keyCode;
     if (
@@ -520,7 +520,7 @@ int UIHotKeyWnd::ValidateSpecialHotkeyMode(int mode) {
       return g_windowMgr.modifierKey != 0 ? HOTKEY_ASSIGN_CHECK_CONFLICT : HOTKEY_ASSIGN_INCOMPLETE;
     }
 
-    if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT && (key == VK_CAPITAL || (g_windowMgr.modifierKey == 0 && !g_windowMgr.IsSharedWindowId(key)))) {
+    if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT && (key == VK_CAPITAL || (g_windowMgr.modifierKey == 0 && !g_windowMgr.IsKeyAllowedWithoutModifier(key)))) {
       return HOTKEY_ASSIGN_INVALID;
     }
   }
@@ -565,7 +565,7 @@ bool UIHotKeyWnd::AssignSelectedHotkey(int mode) {
         mode = HOTKEY_ASSIGN_CHECK_CONFLICT;
       }
     } else if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT) {
-      if (key == VK_CAPITAL || (g_windowMgr.modifierKey == 0 && !g_windowMgr.IsSharedWindowId(key))) {
+      if (key == VK_CAPITAL || (g_windowMgr.modifierKey == 0 && !g_windowMgr.IsKeyAllowedWithoutModifier(key))) {
         mode = HOTKEY_ASSIGN_INVALID;
       }
     }
@@ -675,7 +675,7 @@ int UIHotKeyWnd::CheckHotkeyConflict() {
 // FUNCTION: fn_52453
 void UIHotKeyWnd::EndRollingCutterOption(int skillId1, int skillId2) {
   if (skillId1 == GC_ROLLINGCUTTER || skillId2 == GC_ROLLINGCUTTER) {
-    g_session.EndSkillOption();
+    g_session.EndRollingCutter();
   }
 }
 
@@ -735,7 +735,7 @@ int UIHotKeyWnd::SendMsg(
       g_windowMgr.CloseWindow(WID_HOTKEYWND);
       break;
     case ID_RESET:
-      this->ReloadHotkeys();
+      this->ResetHotkeys();
       break;
     case ID_CHECK:
       if (sender == this->m_optionCheckBox) {

@@ -76,7 +76,7 @@ void CGameMode::WorldSubcell(float x, float z, int& column, int& row, int& subCo
 
 // OFFSET: 0x00A8C790
 // FUNCTION: fn_17135
-void C3dAttr::SpatialCell(float x, float z, int& column, int& row) const {
+void C3dAttr::WorldToCell(float x, float z, int& column, int& row) const {
   const int halfRows = 2 * (this->height / 4);
   const float first = std::floor(x / static_cast<float>(this->cellSize));
   const int firstCell = static_cast<int>(first);

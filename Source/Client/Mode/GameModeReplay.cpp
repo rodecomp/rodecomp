@@ -74,7 +74,7 @@ void CGameMode::RecordWhisper(const void* info, const unsigned char* data) {
 
 // OFFSET: 0x00CE8FC0
 // FUNCTION: fn_21345
-bool CGameMode::RecordReplayMessage(int message, int value, int first, int second) {
+bool CGameMode::RecordPetCapture(int message, int value, int first, int second) {
   if (Replay::Instance().state != REPLAY_STATE_RECORDING || message != 0x45 || value != TARGET_SELECTION_SKILL_CAPTURE) {
     return false;
   }
@@ -97,7 +97,7 @@ std::uint32_t CGameMode::StopReplayRecording() {
   if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
     Replay::Instance().SetState(REPLAY_STATE_IDLE);
     Replay::Instance().UpdateDuration();
-    const std::uint32_t duration = Replay::Instance().Duration();
+    const std::uint32_t duration = Replay::Instance().PackedDuration();
     Replay::Instance().CloseFile();
     return duration;
   }

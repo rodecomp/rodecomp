@@ -13,7 +13,7 @@ public:
   SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) override;
   void Render(int argument) override;
 
-  int SkillScopeType(int skillId);
+  int GetSkillScopeSize(int skillId);
 
   /* 0158 */ int m_masterGid;
   /* 015C */ int m_cellX;

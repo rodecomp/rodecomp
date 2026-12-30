@@ -33,7 +33,7 @@ void UIJobListWnd::OnCreate(int width, int height) {
   char title[9] = {};
   std::sprintf(title, "Job List");
   this->m_title = new UIStaticText();
-  this->m_title->SetSize(this->geometry.width - 32, 15);
+  this->m_title->CreateWithSize(this->geometry.width - 32, 15);
   this->m_title->SetTextFitted(title);
   this->m_title->Move(16, 2);
   this->m_title->shadow = 1;
@@ -46,7 +46,7 @@ void UIJobListWnd::OnCreate(int width, int height) {
     this->m_okButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_okButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_okButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_okButton->SetSize(this->m_okButton->BitmapWidth(), this->m_okButton->BitmapHeight());
+    this->m_okButton->CreateWithSize(this->m_okButton->BitmapWidth(), this->m_okButton->BitmapHeight());
     this->m_okButton->Move(this->geometry.width - 92, this->geometry.height - 24);
     this->m_okButton->SetId(ID_OK);
     this->AddChild(this->m_okButton);
@@ -155,7 +155,7 @@ void UIJobListWnd::RefreshJobs() {
   int index = 0;
   for (auto it = g_partyBookingJobs.begin(); it != end; ++it, ++index) {
     this->m_jobChecks[index] = new UICheckBox();
-    this->m_jobChecks[index]->SetSize(120, 15);
+    this->m_jobChecks[index]->CreateWithSize(120, 15);
     if (it->first == -1) {
       continue;
     }

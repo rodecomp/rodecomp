@@ -34,7 +34,7 @@ public:
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   void LoadPage(int page);
-  void Registration(bool registered);
+  void UpdateRegistrationState(bool registered);
   void SetOwnParty(CAdvenPartyInfo value);
 
   /* 00B4 */ UIStaticText* pageText;

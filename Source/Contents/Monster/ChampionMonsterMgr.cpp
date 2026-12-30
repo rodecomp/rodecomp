@@ -128,7 +128,7 @@ int CChampionMonsterMgr::ApplyEffects(int id, CGameActor* actor, int aid) {
       if (g_effectMgr->Find(aid, effects[i]) == nullptr) {
         CEffectMgr* effectMgr = g_effectMgr;
         if (effectMgr->Spawn(aid, effects[i], actor->placement.position, 0, -1, 0, 0) == nullptr &&
-            !actor->HasId(effects[i])) {
+            !actor->HasEffect(effects[i])) {
           actor->LaunchEffect(it->second.m_effects[i], actor->placement.position, 0.0f);
         }
       }
@@ -157,7 +157,7 @@ static std::string FormatChampionMessage(const char* format, ...) {
 
 // OFFSET: 0x00ADE9D0
 // FUNCTION: fn_17958
-float CChampionMonsterMgr::GetValue(int id) {
+float CChampionMonsterMgr::GetSizeFactor(int id) {
   if (!this->m_items.empty()) {
     std::map<int, lcData>::iterator it = this->m_items.find(id);
     if (it != this->m_items.end()) {

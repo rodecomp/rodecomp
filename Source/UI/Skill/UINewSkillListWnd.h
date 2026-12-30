@@ -35,7 +35,7 @@ public:
   void OnWheel(int delta) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
-  std::string ValueText(int id);
+  std::string RequiredLevelText(int id);
   CSkillInfo VisibleSkill(int row);
   std::list<CSkillInfo>& SkillList(int tab, bool live);
   bool IsExtraTab(int tab);
@@ -53,11 +53,11 @@ public:
   int SkillIndexAt(int x, int y);
   int LastTab() const;
   int AddedSkillLevel(int id);
-  bool HasSkillValue(int id);
-  int SkillValueOf(int id);
+  bool IsHighlightedSkill(int id);
+  int GetPlannedSkillLevel(int id);
   int PlannedSkillLevel(int id);
-  void SetSkillValue(int id, int value);
-  bool IncreaseSkillLevel(int skillId);
+  void SetPlannedSkillLevel(int id, int value);
+  bool PlanSkillLevelUp(int skillId);
   void DrawCharacter();
   void DrawSkillList();
   void DrawSkillTree();

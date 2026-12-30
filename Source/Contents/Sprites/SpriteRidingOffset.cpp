@@ -9,7 +9,7 @@ int SpriteRidingOffset(const ActionFrame* frame, unsigned animation, unsigned mo
     return 0;
   }
 
-  const int baseJob = g_session.BaseJob(job);
+  const int baseJob = g_session.GetUnmountedJob(job);
   std::string name = g_session.GetBodyActionResourceName(baseJob, sex, costumeJob, 0);
   CActRes* action = static_cast<CActRes*>(ResourceMgr::Instance().Load(name));
   if (!action) {

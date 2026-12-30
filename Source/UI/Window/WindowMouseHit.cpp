@@ -78,8 +78,8 @@ int UIWindowMgr::ProcessMouse() {
       if (this->inputWindow && (this->inputWindow == window || this->inputWindow->IsDescendantOf(window))) {
         this->inputWindow = nullptr;
       }
-      if (this->hoverWindow && (this->hoverWindow == window || this->hoverWindow->IsDescendantOf(window))) {
-        this->hoverWindow = nullptr;
+      if (this->focusWindow && (this->focusWindow == window || this->focusWindow->IsDescendantOf(window))) {
+        this->focusWindow = nullptr;
       }
       if (this->previousMouseWnd && (this->previousMouseWnd == window || this->previousMouseWnd->IsDescendantOf(window))) {
         this->previousMouseWnd = nullptr;
@@ -407,9 +407,9 @@ int UIWindowMgr::ProcessMouse() {
     }
   }
 
-  if (this->hoverWindow) {
-    this->hoverWindow->Invalidate();
-    UIWindow* root = this->hoverWindow->Root();
+  if (this->focusWindow) {
+    this->focusWindow->Invalidate();
+    UIWindow* root = this->focusWindow->Root();
     if (root && root != this->guildPositionManageWnd) {
       root->Invalidate();
     }

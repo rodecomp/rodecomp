@@ -273,7 +273,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     button->SetBitmap("유저인터페이스\\select_character_ver3\\img_slot2_over.bmp", 1, 0);
     button->SetBitmap("유저인터페이스\\select_character_ver3\\img_slot2_press.bmp", 2, 0);
     button->SetBitmap("유저인터페이스\\select_character_ver3\\img_slot_lock.bmp", 3, 0);
-    button->SetSize(161, 197);
+    button->CreateWithSize(161, 197);
     button->Move((index % 5) * 157 + 10, (index / 5) * 195 + 21);
     button->SetId(ID_SLOT);
     button->SetSlot(slot, -1);
@@ -284,7 +284,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
 
   UIStaticBitmap* info = new UIStaticBitmap();
   info->SetBitmap("유저인터페이스\\select_character_ver3\\img_info.bmp");
-  info->SetSize(info->geometry.width, info->geometry.height);
+  info->CreateWithSize(info->geometry.width, info->geometry.height);
   info->Move(809, 26);
   this->AddChild(info);
 
@@ -292,7 +292,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   closeButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_close2_normal.bmp", 0, 0);
   closeButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_close2_over.bmp", 1, 0);
   closeButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_close2_press.bmp", 2, 0);
-  closeButton->SetSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
+  closeButton->CreateWithSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
   closeButton->Move(this->geometry.width - 52, 5);
   closeButton->SetId(ID_CANCEL);
   this->AddChild(closeButton);
@@ -301,7 +301,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   this->m_textButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_normal.bmp", 0, 0);
   this->m_textButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_over.bmp", 1, 0);
   this->m_textButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_press.bmp", 2, 0);
-  this->m_textButton->SetSize(this->m_textButton->BitmapWidth(), this->m_textButton->BitmapHeight());
+  this->m_textButton->CreateWithSize(this->m_textButton->BitmapWidth(), this->m_textButton->BitmapHeight());
   this->m_textButton->Move(830, 351);
   this->m_textButton->SetText(LookupMessage(MSI_SELECTCHARWND_NOTICE));
   this->m_textButton->AddTextStyle(0, 12, 0x313131, 0, 1, -1000, -1000);
@@ -316,7 +316,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   this->m_windowC0->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_over.bmp", 1, 0);
   this->m_windowC0->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_press.bmp", 2, 0);
   this->m_windowC0->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_normal.bmp", 3, 0);
-  this->m_windowC0->SetSize(this->m_windowC0->BitmapWidth(), this->m_windowC0->BitmapHeight());
+  this->m_windowC0->CreateWithSize(this->m_windowC0->BitmapWidth(), this->m_windowC0->BitmapHeight());
   this->m_windowC0->Move(830, 322);
   this->m_windowC0->SetText(LookupMessage(MSI_SELECTCHARWND_RESERVE_TO_DEL_CHAR));
   this->m_windowC0->AddTextStyle(0, 12, 0x313131, 0, 1, -1000, -1000);
@@ -336,7 +336,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   this->m_windowC4->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_normal.bmp", 0, 0);
   this->m_windowC4->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_over.bmp", 1, 0);
   this->m_windowC4->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_press.bmp", 2, 0);
-  this->m_windowC4->SetSize(this->m_windowC4->BitmapWidth(), this->m_windowC4->BitmapHeight());
+  this->m_windowC4->CreateWithSize(this->m_windowC4->BitmapWidth(), this->m_windowC4->BitmapHeight());
   this->m_windowC4->Move(830, 322);
   this->m_windowC4->SetText(LookupMessage(MSI_SELECTCHARWND_CANCEL_TO_RESERVE_CHAR));
   this->m_windowC4->AddTextStyle(0, 12, 0x313131, 0, 1, -1000, -1000);
@@ -351,7 +351,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   this->m_windowFC->SetBitmap("유저인터페이스\\select_character_ver3\\bt_gameStart_over.bmp", 1, 0);
   this->m_windowFC->SetBitmap("유저인터페이스\\select_character_ver3\\bt_gameStart_press.bmp", 2, 0);
   this->m_windowFC->SetBitmap("유저인터페이스\\select_character_ver3\\bt_gameStart_off.bmp", 3, 0);
-  this->m_windowFC->SetSize(this->m_windowFC->BitmapWidth(), this->m_windowFC->BitmapHeight());
+  this->m_windowFC->CreateWithSize(this->m_windowFC->BitmapWidth(), this->m_windowFC->BitmapHeight());
   this->m_windowFC->Move(816, 407);
   this->m_windowFC->SetId(ID_OK);
   this->m_windowFC->SetText(LookupMessage(MSI_SELECTCHARWND_START_GAME));
@@ -365,7 +365,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   this->m_window100->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_normal.bmp", 0, 0);
   this->m_window100->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_over.bmp", 1, 0);
   this->m_window100->SetBitmap("유저인터페이스\\select_character_ver3\\bt_info_press.bmp", 2, 0);
-  this->m_window100->SetSize(this->m_window100->BitmapWidth(), this->m_window100->BitmapHeight());
+  this->m_window100->CreateWithSize(this->m_window100->BitmapWidth(), this->m_window100->BitmapHeight());
   this->m_window100->Move(830, 351);
   this->m_window100->SetText(LookupMessage(MSI_SELECTCHARWND_DELETE));
   this->m_window100->AddTextStyle(0, 12, 0x313131, 0, 1, -1000, -1000);
@@ -379,7 +379,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   this->m_button416->SetBitmap("유저인터페이스\\btn_make.bmp", 0, 0);
   this->m_button416->SetBitmap("유저인터페이스\\btn_make_a.bmp", 1, 0);
   this->m_button416->SetBitmap("유저인터페이스\\btn_make_b.bmp", 2, 0);
-  this->m_button416->SetSize(this->m_button416->BitmapWidth(), this->m_button416->BitmapHeight());
+  this->m_button416->CreateWithSize(this->m_button416->BitmapWidth(), this->m_button416->BitmapHeight());
   this->m_button416->Move(200, 334);
   this->m_button416->SetId(SELECTCHAR_BUTTON_CHANGE_SECOND_PASSWORD);
   this->m_button416->Enable(0);
@@ -389,7 +389,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   this->m_button417->SetBitmap("유저인터페이스\\btn_del.bmp", 0, 0);
   this->m_button417->SetBitmap("유저인터페이스\\btn_del_a.bmp", 1, 0);
   this->m_button417->SetBitmap("유저인터페이스\\btn_del_b.bmp", 2, 0);
-  this->m_button417->SetSize(this->m_button417->BitmapWidth(), this->m_button417->BitmapHeight());
+  this->m_button417->CreateWithSize(this->m_button417->BitmapWidth(), this->m_button417->BitmapHeight());
   this->m_button417->Move(200, 334);
   this->m_button417->SetId(SELECTCHAR_BUTTON_EDIT_SECOND_PASSWORD);
   this->m_button417->Enable(0);
@@ -407,7 +407,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_over.bmp", 1, 0);
     this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_press.bmp", 2, 0);
   }
-  this->m_prevPageButton->SetSize(this->m_prevPageButton->BitmapWidth(), this->m_prevPageButton->BitmapHeight());
+  this->m_prevPageButton->CreateWithSize(this->m_prevPageButton->BitmapWidth(), this->m_prevPageButton->BitmapHeight());
   this->m_prevPageButton->Move(830, 558);
   this->m_prevPageButton->SetId(ID_PREV_PAGE);
   this->AddChild(this->m_prevPageButton);
@@ -422,14 +422,14 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_over.bmp", 1, 0);
     this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_press.bmp", 2, 0);
   }
-  this->m_nextPageButton->SetSize(this->m_nextPageButton->BitmapWidth(), this->m_nextPageButton->BitmapHeight());
+  this->m_nextPageButton->CreateWithSize(this->m_nextPageButton->BitmapWidth(), this->m_nextPageButton->BitmapHeight());
   this->m_nextPageButton->Move(939, 558);
   this->m_nextPageButton->SetId(ID_NEXT_PAGE);
   this->AddChild(this->m_nextPageButton);
 
   UIStaticText* pageTitle = new UIStaticText();
   const int titleWidth = this->TextWidth(LookupMessage(MSI_SELECTCHARWND_CHARACTER_LIST), 0, 0, 12, 1, 0);
-  pageTitle->SetSize(titleWidth, this->TextHeight(LookupMessage(MSI_SELECTCHARWND_CHARACTER_LIST), 0, 0, 12, 1, 0));
+  pageTitle->CreateWithSize(titleWidth, this->TextHeight(LookupMessage(MSI_SELECTCHARWND_CHARACTER_LIST), 0, 0, 12, 1, 0));
   pageTitle->SetText(LookupMessage(MSI_SELECTCHARWND_CHARACTER_LIST), 0);
   pageTitle->SetColor(0x57, 0x66, 0x91);
   pageTitle->Move(896 - titleWidth / 2, 538);
@@ -439,7 +439,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   std::sprintf(pageText, "%d / %d", this->m_page + 1, this->m_pageCount);
   this->m_pageText = new UIStaticText();
   const int pageWidth = this->TextWidth(pageText, 0, 0, 18, 1, 0);
-  this->m_pageText->SetSize(pageWidth, this->TextHeight(pageText, 0, 0, 18, 1, 0));
+  this->m_pageText->CreateWithSize(pageWidth, this->TextHeight(pageText, 0, 0, 18, 1, 0));
   this->m_pageText->SetText(pageText, 0);
   this->m_pageText->SetFont(0, 18, 1, 0);
   this->m_pageText->SetColor(0xFF, 0xFF, 0xFF);
@@ -450,10 +450,10 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     this->m_slotButtons[index] = new UIStaticText();
     this->m_slotButtons[index]->SetFont(0, 11, 0, 0);
     if (index == 11) {
-      this->m_slotButtons[index]->SetSize(107, 15);
+      this->m_slotButtons[index]->CreateWithSize(107, 15);
       this->m_slotButtons[index]->Move(868, 116);
     } else {
-      this->m_slotButtons[index]->SetSize(107, 15);
+      this->m_slotButtons[index]->CreateWithSize(107, 15);
       this->m_slotButtons[index]->Move(868, index * 17 + 133);
     }
     this->AddChild(this->m_slotButtons[index]);
@@ -466,7 +466,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
         character->sex = static_cast<unsigned char>(g_session.m_sex);
       }
 
-      if (g_session.IsListedId(character->job, character->sex) == 1) {
+      if (g_session.IsJobOfOtherSex(character->job, character->sex) == 1) {
         char message[260];
         std::memset(message, 0, sizeof(message));
         std::sprintf(message, LookupMessage(MSI_CHARACTERERROR_JOB), index, 0x9C41);
@@ -518,7 +518,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
         this->m_charSlotInfos[slot].spriteNames[4] =
           static_cast<const std::string&>(g_session.GetAccessorySprName(character->job, character->sex, head, character->accessory));
 
-        this->m_charSlotInfos[slot].bodyPalette = g_session.GetBodyStyle(character->job, character->bodyStyle, character->bodyCostume);
+        this->m_charSlotInfos[slot].bodyPalette = g_session.GetBodyPalette(character->job, character->bodyStyle, character->bodyCostume);
         if (this->m_charSlotInfos[slot].bodyPalette != 0) {
           this->m_charSlotInfos[slot].bodyPaletteName = static_cast<const std::string&>(
             g_session.GetBodyPalName(character->job, character->sex, this->m_charSlotInfos[slot].bodyPalette, character->bodyCostume, 0, 0)
@@ -546,7 +546,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
       column = index % (this->m_page * this->m_slotsPerPage);
     }
     UIStaticText* name = new UIStaticText();
-    name->SetSize(100, 20);
+    name->CreateWithSize(100, 20);
     name->Move((column % 5) * 157 + 88, (column / 5) * 195 + 21);
     name->SetFont(0, 11, 1, 0);
     name->SetColor(0x37, 0x41, 0x77);
@@ -643,11 +643,11 @@ int UINewSelectCharWnd::SendMsg(
           break;
         }
 
-        g_session.SetPlayerNameKey(reinterpret_cast<const unsigned char*>(info->name));
+        g_session.SetPlayerName(reinterpret_cast<const unsigned char*>(info->name));
         if (info->sex != 'c') {
-          g_session.SetFlag(info->sex);
+          g_session.SetSex(info->sex);
         } else {
-          g_session.SetFlag(g_session.m_sex);
+          g_session.SetSex(g_session.m_sex);
         }
         this->m_navigationBlocked = true;
         const BlockedCharacter* blocked = g_session.m_blockedCharacters;
@@ -727,7 +727,7 @@ int UINewSelectCharWnd::SendMsg(
         this->m_navigationBlocked = true;
         if (g_windowMgr.RunEmailAddress() == ID_OK) {
           g_modeMgr.currentMode->SendMsg(MM_COMMAND, LMM_DELETE_CHARACTER, 0, 0, 0);
-          g_windowMgr.Schedule(this);
+          g_windowMgr.RetireWindow(this);
         }
         this->m_navigationBlocked = false;
       }
@@ -741,7 +741,7 @@ int UINewSelectCharWnd::SendMsg(
         }
       } else if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
-        g_windowMgr.Schedule(this);
+        g_windowMgr.RetireWindow(this);
       }
       break;
     case ID_SLOT: {
@@ -773,15 +773,15 @@ int UINewSelectCharWnd::SendMsg(
         if (this->m_slotMoveSource != selected && selected < this->m_maxCharacters) {
           if (info != nullptr) {
             if (info->slotChangeCount > 0) {
-              shown = g_modeMgr.GetLoginMode()->ShowNotice(LOGIN_NOTICE_RESERVE_CHANGE_CHARACTER_SLOT, false);
+              shown = g_modeMgr.GetLoginMode()->AddCharacterSlotMenuItem(LOGIN_NOTICE_RESERVE_CHANGE_CHARACTER_SLOT, false);
             }
           } else if (this->m_slotMoveSource != -1) {
-            g_modeMgr.GetLoginMode()->ShowNotice(LOGIN_NOTICE_CHARACTER_SLOT_CHANGE, false);
+            g_modeMgr.GetLoginMode()->AddCharacterSlotMenuItem(LOGIN_NOTICE_CHARACTER_SLOT_CHANGE, false);
           }
         }
 
         if (info != nullptr && info->nameChangeCount > 0) {
-          g_modeMgr.GetLoginMode()->ShowNotice(LOGIN_NOTICE_CHANGE_CHARACTER_NAME, shown);
+          g_modeMgr.GetLoginMode()->AddCharacterSlotMenuItem(LOGIN_NOTICE_CHANGE_CHARACTER_NAME, shown);
         }
       }
 

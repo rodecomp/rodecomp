@@ -56,7 +56,7 @@ void CUIEditCtrlEx::RefreshPlaceholder() {
 
 // OFFSET: 0x009E43F0
 // FUNCTION: fn_51763
-void CUIEditCtrlEx::ResetSelection() {
+void CUIEditCtrlEx::ClearHighlight() {
   this->drawOutline = 0;
   this->outlineColor = 0;
   this->Invalidate();
@@ -64,8 +64,8 @@ void CUIEditCtrlEx::ResetSelection() {
 
 // OFFSET: 0x009E43D0
 // FUNCTION: fn_14431
-void CUIEditBoxEx::ResetSelection() {
-  this->edit->ResetSelection();
+void CUIEditBoxEx::ClearHighlight() {
+  this->edit->ClearHighlight();
 }
 
 // OFFSET: 0x009E45E0
@@ -224,13 +224,13 @@ void CUIEditCtrlEx::UpdateScrollBar() {
 // OFFSET: 0x009E5050
 // FUNCTION: fn_14446
 void CUIEditCtrlEx::Synchronize() {
-  if (this == g_windowMgr.GetHoverWindow()) {
+  if (this == g_windowMgr.GetFocusWindow()) {
     g_serverLanguage->CopyDisplayText(this->text);
     this->RefreshPlaceholder();
   }
   this->Trim();
 
-  const std::string prefix = g_serverLanguage->Prefix(false);
+  const std::string prefix = g_serverLanguage->CharsetPrefix(false);
   const std::string fullText = prefix + this->text;
   std::vector<bool> breaks;
   std::vector<std::string> lines;
@@ -320,7 +320,7 @@ void CUIEditCtrlEx::Synchronize() {
 
 // OFFSET: 0x009E5A60
 // FUNCTION: fn_14447
-void CUIEditCtrlEx::ResetDragState() {
+void CUIEditCtrlEx::ResetVerticalMove() {
   this->previousCursorLine = -1;
   this->cursorAdvance = 0;
   this->wrapPending = 0;
@@ -466,7 +466,7 @@ void CUIEditCtrlEx::HandleKeyDown(int key, std::intptr_t lparam) {
     return;
   }
 
-  this->ResetDragState();
+  this->ResetVerticalMove();
 }
 
 // OFFSET: 0x009E5B20
@@ -639,7 +639,7 @@ void CUIEditBoxEx::SetBorderWidth(int width) {
 
 // OFFSET: 0x009E6400
 // FUNCTION: fn_52445
-void CUIEditBoxEx::SetTextAlignment(int value) {
+void CUIEditBoxEx::SetInputFilter(int value) {
   if (CUIEditCtrlEx* edit = dynamic_cast<CUIEditCtrlEx*>(this->GetEditWindow())) {
     edit->textAlignment = value;
   }
@@ -689,7 +689,7 @@ static const std::string s_editExItemLinkClose = "</ITEML>";
 void CUIEditCtrlEx::SetText(const char* value) {
   this->text.assign(value);
 
-  if (this == g_windowMgr.GetHoverWindow()) {
+  if (this == g_windowMgr.GetFocusWindow()) {
     g_serverLanguage->ReplaceInput(this->text.c_str());
     g_serverLanguage->Select(0, static_cast<int>(g_serverLanguage->text.size()));
   }
@@ -706,12 +706,12 @@ void CUIEditCtrlEx::SetText(const char* value) {
 void CUIEditBoxEx::Create(int width, int height, bool withScrollBar) {
   this->RemoveChild(this->edit, 1);
   this->edit = new CUIEditCtrlEx();
-  this->edit->SetSize(width, height);
+  this->edit->CreateWithSize(width, height);
   if (withScrollBar) {
     this->edit->multiline = 1;
   }
   this->AddChild(this->edit);
-  this->SetSize(width, height);
+  this->CreateWithSize(width, height);
 }
 
 // OFFSET: 0x009E4660
@@ -754,7 +754,7 @@ void CUIEditCtrlEx::PaintText() {
     int y = (lineIndex - firstLine) * this->lineHeight + this->verticalPadding;
 
     if (!line.text.empty()) {
-      if (this == g_windowMgr.GetHoverWindow() && line.selectionEnd - line.selectionBegin > 0) {
+      if (this == g_windowMgr.GetFocusWindow() && line.selectionEnd - line.selectionBegin > 0) {
         const int selectionBeginWidth =
           line.selectionBegin > 0 ? this->TextWidth(line.text.c_str(), line.selectionBegin, 0, 12, 0, 0) : 0;
         const int selectionEndWidth =
@@ -773,7 +773,7 @@ void CUIEditCtrlEx::PaintText() {
       this->PlaceTags(x, y, firstLine, endLine, lineIndex, this->lineCount);
     }
 
-    if (this == g_windowMgr.GetHoverWindow() && lineIndex == this->line) {
+    if (this == g_windowMgr.GetFocusWindow() && lineIndex == this->line) {
       const int caretOffset = this->column > 0 ? this->TextWidth(line.text.c_str(), this->column, 0, 12, 0, 0) : 0;
       this->DrawCaret(x - 2 + caretOffset, y);
     }
@@ -824,7 +824,7 @@ CUIEditCtrlEx::CUIEditCtrlEx(const CUIEditCtrlEx& other)
 // FUNCTION: fn_14434
 void CUIEditCtrlEx::DrawCaret(int x, int y) {
   const int elapsed = static_cast<int>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now() - this->caretStart).count());
-  if (((elapsed / 500) & 1) == 0 && IsInputSuggestionAllowed()) {
+  if (((elapsed / 500) & 1) == 0 && ShouldDrawCaret()) {
     this->DrawTextAt(x, y, "|", 0, 0, 12, this->textColor, 0, 0);
   }
 }

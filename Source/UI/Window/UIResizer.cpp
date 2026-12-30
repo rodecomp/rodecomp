@@ -10,7 +10,7 @@
 // FUNCTION: fn_10929
 void UIResizer::SetBitmapName(const char* name) {
   this->bitmapName = name;
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->bitmapName.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->bitmapName.c_str())));
   this->geometry.width = bitmap->image.width;
   this->geometry.height = bitmap->image.height;
 }
@@ -27,7 +27,7 @@ void UIResizer::SetColors(std::uint32_t line, std::uint32_t background) {
 // FUNCTION: fn_10815
 void UIResizer::Paint() {
   if (!this->bitmapName.empty()) {
-    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->bitmapName.c_str())));
+    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->bitmapName.c_str())));
     this->DrawBitmap(0, 0, bitmap, false);
     return;
   }

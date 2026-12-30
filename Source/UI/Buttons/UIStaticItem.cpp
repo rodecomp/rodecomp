@@ -31,11 +31,11 @@ void UIStaticItem::Configure(const ITEM_INFO& item) {
   this->m_item = item;
   char path[260] = {};
   g_session.IconPath(this->m_item.itemId.c_str(), path, this->m_item.identified);
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
   if (!bitmap) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\item\\사과.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\item\\사과.bmp")));
   }
-  this->SetSize(bitmap->image.width, bitmap->image.height);
+  this->CreateWithSize(bitmap->image.width, bitmap->image.height);
 }
 
 // OFFSET: 0x0087BC70
@@ -45,23 +45,23 @@ void UIStaticItem::Configure(int itemId, bool identified) {
   this->m_item.identified = identified;
   char path[260] = {};
   g_session.IconPath(this->m_item.itemId.c_str(), path, this->m_item.identified);
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
   if (!bitmap) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\item\\사과.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\item\\사과.bmp")));
   }
-  this->SetSize(bitmap->image.width, bitmap->image.height);
+  this->CreateWithSize(bitmap->image.width, bitmap->image.height);
 }
 
 // OFFSET: 0x0087BD40
 // FUNCTION: fn_51829
 void UIStaticItem_Illust::Configure(const ITEM_INFO& item) {
   this->m_item = item;
-  std::string path = "유저인터페이스\\collection\\" + std::string(this->m_item.ResourcePath()) + ".bmp";
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+  std::string path = "유저인터페이스\\collection\\" + std::string(this->m_item.ResourceName()) + ".bmp";
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path.c_str())));
   if (!bitmap) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\collection\\사과.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\collection\\사과.bmp")));
   }
-  this->SetSize(bitmap->image.width, bitmap->image.height);
+  this->CreateWithSize(bitmap->image.width, bitmap->image.height);
 }
 
 // OFFSET: 0x0087BFF0
@@ -69,10 +69,10 @@ void UIStaticItem_Illust::Configure(const ITEM_INFO& item) {
 void UIStaticItem::SetItem(int itemId, bool identified) {
   this->m_item.SetItemId(itemId);
   this->m_item.identified = identified;
-  std::string path = "유저인터페이스\\collection\\" + std::string(this->m_item.ResourcePath()) + ".bmp";
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+  std::string path = "유저인터페이스\\collection\\" + std::string(this->m_item.ResourceName()) + ".bmp";
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path.c_str())));
   if (!bitmap) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\collection\\사과.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\collection\\사과.bmp")));
   }
-  this->SetSize(bitmap->image.width, bitmap->image.height);
+  this->CreateWithSize(bitmap->image.width, bitmap->image.height);
 }

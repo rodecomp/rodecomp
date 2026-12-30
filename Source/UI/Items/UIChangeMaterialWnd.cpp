@@ -357,7 +357,7 @@ void UIChangeMaterialWnd::SelectEntry(const MaterialListEntry* entry) {
 
 // OFFSET: 0x005E30B0
 // FUNCTION: fn_03892
-void UIChangeMaterialWnd_List::RefreshVisibleEntries() {
+void UIChangeMaterialWnd_List::LoadRecipes() {
   this->m_entries.clear();
 
   std::map<MaterialKey, ChangeMaterialRecipeList, MaterialKeyLess> library = g_changeMaterialMgr->GetLibrary();
@@ -445,7 +445,7 @@ int UIChangeMaterialWnd::SendMsg(
     this->itemList->SendMsg(nullptr, UM_DOWNPUSH, 0, 0, 0, 0);
     break;
   case UM_DEFPUSH:
-    if (sender == this->searchEdit && this->searchEdit == g_windowMgr.GetHoverWindow()) {
+    if (sender == this->searchEdit && this->searchEdit == g_windowMgr.GetFocusWindow()) {
       this->itemList->SendMsg(nullptr, UM_COMMAND, ID_SEARCH, reinterpret_cast<std::intptr_t>(this->searchEdit->Text()), 0, 0);
     }
     break;
@@ -523,16 +523,16 @@ int UIChangeMaterialWnd_List::SendMsg(
 ) {
   switch (message) {
   case UM_REFRESHITEM:
-    this->RefreshVisibleEntries();
+    this->LoadRecipes();
     break;
   case UM_UPPUSH:
-    this->ShiftSelectedIndex(1);
+    this->SelectPreviousItem(1);
     break;
   case UM_DOWNPUSH:
     this->SelectNextItem(1);
     break;
   case UM_PAGEUPPUSH:
-    this->ShiftSelectedIndex(this->m_pageSize);
+    this->SelectPreviousItem(this->m_pageSize);
     break;
   case UM_PAGEDOWNPUSH:
     this->SelectNextItem(this->m_pageSize);
@@ -583,7 +583,7 @@ void UIChangeMaterialWnd_List::SortItems(bool ascending) {
 
 // OFFSET: 0x005E44C0
 // FUNCTION: fn_03898
-void UIChangeMaterialWnd_List::ShiftSelectedIndex(int value) {
+void UIChangeMaterialWnd_List::SelectPreviousItem(int value) {
   const int index = static_cast<int>(std::max<int64_t>(0, this->m_selectedIndex - value));
   if (index < this->m_scrollOffset || this->m_scrollOffset + this->m_pageSize <= index) {
     int newOffset = this->m_previousScrollOffset;
@@ -602,17 +602,17 @@ void UIChangeMaterialWnd_List::ShiftSelectedIndex(int value) {
 // FUNCTION: fn_03878
 void UIChangeMaterialWnd::Paint() {
 
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\ChangeMaterial\\bg_ChangeMaterial.bmp"))), true);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\ChangeMaterial\\bg_ChangeMaterial.bmp"))), true);
 
   const std::string mixName = FormatOwnedString("유저인터페이스\\ChangeMaterial\\bg_mix_%d.bmp", static_cast<int>(this->m_materials.size()));
-  this->DrawBitmap(80, 30, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(mixName.c_str()))), true);
+  this->DrawBitmap(80, 30, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(mixName.c_str()))), true);
 
   int slot = 0;
   for (auto it = this->m_materials.begin(); it != this->m_materials.end(); ++it, ++slot) {
     if (it->identified == 1) {
       this->DrawItemAndQuantity(this->m_materialPos[slot].x, this->m_materialPos[slot].y, *it, 1, 0);
     } else {
-      this->DrawItemAndQuantityAuxiliary(1, this->m_materialPos[slot].x, this->m_materialPos[slot].y, *it, 1, 0);
+      this->DrawTintedItemAndQuantity(1, this->m_materialPos[slot].x, this->m_materialPos[slot].y, *it, 1, 0);
     }
   }
 
@@ -646,7 +646,7 @@ void UIChangeMaterialWnd_List::Paint() {
         bitmap = "유저인터페이스\\ChangeMaterial\\btn_material_out.bmp";
       }
 
-      CRes* background = ResourceMgr::Instance().Load(Resolve(bitmap));
+      CRes* background = ResourceMgr::Instance().Load(ResolveUiFileName(bitmap));
       this->DrawBitmap(0, this->rowHeight * row, static_cast<CBitmapRes*>(background), true);
 
       ITEM_INFO item;
@@ -664,12 +664,12 @@ void UIChangeMaterialWnd_List::Paint() {
         this->DrawTextAt(30, this->rowHeight * row + 6, name.c_str(), 0, 0, 12, 0, 0, 0);
         this->DrawRightAlignedText(163, this->rowHeight * row + 6, FormatOwnedString(LookupMessage(MSI_EA), item.quantity).c_str(), 0, 0, 12, 0, 0);
       } else {
-        this->DrawItemAndQuantityAuxiliary(1, 0, this->rowHeight * row, item, 1, 0);
+        this->DrawTintedItemAndQuantity(1, 0, this->rowHeight * row, item, 1, 0);
         this->DrawTextAt(30, this->rowHeight * row + 6, name.c_str(), 0, 0, 12, 0xAAAAAA, 0, 0);
         this->DrawRightAlignedText(163, this->rowHeight * row + 6, FormatOwnedString(LookupMessage(MSI_EA), item.quantity).c_str(), 0, 0, 12, 0xAAAAAA, 0);
       }
     } else {
-      CRes* disabled = ResourceMgr::Instance().Load(Resolve("유저인터페이스\\ChangeMaterial\\btn_material_disable.bmp"));
+      CRes* disabled = ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\ChangeMaterial\\btn_material_disable.bmp"));
       this->DrawBitmap(0, this->rowHeight * row, static_cast<CBitmapRes*>(disabled), true);
     }
   }
@@ -686,9 +686,9 @@ void UIChangeMaterialWnd_ScrollBar::Paint() {
 
   switch (this->vertical) {
   case SCROLLBAR_VERTICAL: {
-    CBitmapRes* up = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\ChangeMaterial\\scroll_arrow_up_br.bmp")));
-    CBitmapRes* down = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\ChangeMaterial\\scroll_arrow_down_br.bmp")));
-    CBitmapRes* track = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\ChangeMaterial\\scroll_bg_br.bmp")));
+    CBitmapRes* up = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\ChangeMaterial\\scroll_arrow_up_br.bmp")));
+    CBitmapRes* down = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\ChangeMaterial\\scroll_arrow_down_br.bmp")));
+    CBitmapRes* track = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\ChangeMaterial\\scroll_bg_br.bmp")));
 
     this->DrawBitmap(0, 0, up, true);
 
@@ -700,7 +700,7 @@ void UIChangeMaterialWnd_ScrollBar::Paint() {
     this->DrawBitmap(0, this->geometry.height - track->image.height - down->image.height, track, true);
     this->DrawBitmap(0, this->geometry.height - down->image.height, down, true);
 
-    CBitmapRes* thumb = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\ChangeMaterial\\scroll_btn_br.bmp")));
+    CBitmapRes* thumb = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\ChangeMaterial\\scroll_btn_br.bmp")));
     const int available = this->geometry.height - thumb->image.height - down->image.height - up->image.height;
     const int maxVal = std::max(0, this->total - this->visible);
     const int y = static_cast<int>(
@@ -762,13 +762,13 @@ void UIChangeMaterialWnd::OnCreate(int width, int height) {
   close->SetBitmap("유저인터페이스\\basic_interface\\sys_close_off.bmp", BUTTON_STATE_NORMAL, 0);
   close->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_HOVER, 0);
   close->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_PRESSED, 0);
-  close->SetSize(close->BitmapWidth(), close->BitmapHeight());
+  close->CreateWithSize(close->BitmapWidth(), close->BitmapHeight());
   close->Move(480, 16);
   close->SetId(ID_CLOSE);
   this->AddChild(close);
 
   this->searchEdit = new UIEditCtrl();
-  this->searchEdit->SetSize(118, 13);
+  this->searchEdit->CreateWithSize(118, 13);
   this->searchEdit->Move(313, 262);
   this->searchEdit->maximum = 20;
   this->searchEdit->preserveInput = 1;
@@ -783,7 +783,7 @@ void UIChangeMaterialWnd::OnCreate(int width, int height) {
   search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search_over.bmp", BUTTON_STATE_HOVER, 0);
   search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search_press.bmp", BUTTON_STATE_PRESSED, 0);
   search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search_disable.bmp", BUTTON_STATE_DISABLED, 0);
-  search->SetSize(search->BitmapWidth(), search->BitmapHeight());
+  search->CreateWithSize(search->BitmapWidth(), search->BitmapHeight());
   SetButtonText(search, LookupMessage(MSI_SEARCH));
   search->Move(432, 259);
   search->SetId(ID_SEARCH);
@@ -794,13 +794,13 @@ void UIChangeMaterialWnd::OnCreate(int width, int height) {
   refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh_over.bmp", BUTTON_STATE_HOVER, 0);
   refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh_press.bmp", BUTTON_STATE_PRESSED, 0);
   refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh_disable.bmp", BUTTON_STATE_DISABLED, 0);
-  refresh->SetSize(refresh->BitmapWidth(), refresh->BitmapHeight());
+  refresh->CreateWithSize(refresh->BitmapWidth(), refresh->BitmapHeight());
   refresh->Move(476, 259);
   refresh->SetId(ID_REFRESH);
   this->AddChild(refresh);
 
   this->m_sortBox = new UIChangeMaterialWnd_CheckBox();
-  this->m_sortBox->SetSize(74, 14);
+  this->m_sortBox->CreateWithSize(74, 14);
   this->m_sortBox->SetBitmaps("유저인터페이스\\ChangeMaterial\\btn_sort_up.bmp", "유저인터페이스\\ChangeMaterial\\btn_sort_down.bmp");
   this->m_sortBox->SetLabels(LookupMessage(MSI_CHANGE_MATERIAL_SORT), LookupMessage(MSI_CHANGE_MATERIAL_INVSORT));
   this->m_sortBox->Move(316, 24);
@@ -813,7 +813,7 @@ void UIChangeMaterialWnd::OnCreate(int width, int height) {
   this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_disable.bmp", BUTTON_STATE_DISABLED, 0);
-  this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
+  this->m_button->CreateWithSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
   this->m_button->Move(140, 171);
   this->m_button->SetId(ID_OK);
   this->AddChild(this->m_button);
@@ -826,7 +826,7 @@ void UIChangeMaterialWnd::OnCreate(int width, int height) {
   this->AddChild(cancel);
 
   this->itemList = new UIChangeMaterialWnd_List();
-  this->itemList->SetSize(186, 216);
+  this->itemList->CreateWithSize(186, 216);
   this->itemList->Move(310, 41);
   this->AddChild(this->itemList);
   this->itemList->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -849,12 +849,12 @@ void UIChangeMaterialWnd_CheckBox::Paint() {
   }
 
   if (this->geometry.state == CHECKBOX_UNCHECKED) {
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_unchecked.c_str()))), false);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_unchecked.c_str()))), false);
     if (!this->ascendingText.empty()) {
       this->DrawTextAt(12, 1, this->ascendingText.c_str(), 0, 0, 12, 0, 0, 0);
     }
   } else if (this->geometry.state == CHECKBOX_CHECKED) {
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_checked.c_str()))), false);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_checked.c_str()))), false);
     if (!this->descendingText.empty()) {
       this->DrawTextAt(12, 1, this->descendingText.c_str(), 0, 0, 12, 0, 0, 0);
     }

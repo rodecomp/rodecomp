@@ -31,7 +31,7 @@ public:
   CWeatherEffect();
 
   void AddMapWeather(std::string mapName, std::string weather);
-  vector3d GetWindDirection() const;
+  vector3d GetSunDirection() const;
   void Play(char kind);
   void StartDarken();
   void StopDarken();
@@ -46,7 +46,7 @@ public:
   void Process();
   void ResetEffect();
   void ApplyMapWeather(std::string mapName);
-  void ExtendEffect();
+  void StopSnow();
   void Unused();
 
   /* 0000 */ unsigned char darken;
@@ -87,6 +87,6 @@ extern float g_depthAverageHalf;
 template <>
 CMapSkyMgr* Singleton<CMapSkyMgr>::s_instance;
 
-void IgnoreNull();
+void OnUnhandledException();
 
 #endif

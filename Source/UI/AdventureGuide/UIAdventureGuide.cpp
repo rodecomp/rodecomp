@@ -291,13 +291,13 @@ template int CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::Ad
 // FUNCTION: fn_13999
 void CUIAdventureGuide::OnCreate(int width, int height) {
   this->background = new CUIStaticImage();
-  this->background->SetSize(750, 468);
+  this->background->CreateWithSize(750, 468);
   this->background->Move(0, 0);
   this->background->SetImage(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\bg_guide.bmp", 0xB3CF9BEB7963DB89ULL).Text());
   this->AddChild(this->background);
 
   this->titleBar = new CUITitleBar();
-  this->titleBar->SetSize(750, 17);
+  this->titleBar->CreateWithSize(750, 17);
   this->titleBar->Move(0, 0);
   this->titleBar->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x1FDB81175D1557E3ULL).Text(),
@@ -307,7 +307,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(100, 17);
+  title->CreateWithSize(100, 17);
   title->Move(18, 0);
   title->SetText("");
   title->SetFitText(0);
@@ -325,9 +325,9 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   }
 
   CUIImageButton* menuButton = new CUIImageButton();
-  menuButton->SetSize(11, 11);
+  menuButton->CreateWithSize(11, 11);
   menuButton->Move(3, 3);
-  menuButton->SetOnClick([this]() { this->OnButtonClick(); });
+  menuButton->SetOnClick([this]() { this->OnTitleIconClick(); });
   menuButton->disabled = 0;
   menuButton->Invalidate();
   menuButton->SetImages(
@@ -339,7 +339,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->titleBar->AddChild(menuButton);
 
   CUIImageButton* closeButton = new CUIImageButton();
-  closeButton->SetSize(11, 11);
+  closeButton->CreateWithSize(11, 11);
   closeButton->Move(736, 3);
   closeButton->SetOnClick([this]() { this->OnClose(); });
   closeButton->disabled = 0;
@@ -350,15 +350,15 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x1F1D51274373C1FDULL).Text(),
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x5DAD2D25D9259B93ULL).Text()
   );
-  this->titleBar->SetSecondButton(closeButton);
+  this->titleBar->SetCloseButton(closeButton);
 
   this->characterInfo = new AdventureGuide::CUICharacterInfo();
-  this->characterInfo->SetSize(161, 41);
+  this->characterInfo->CreateWithSize(161, 41);
   this->characterInfo->Move(1, 19);
   this->AddChild(this->characterInfo);
 
   this->titleText = new CUIStaticText();
-  this->titleText->SetSize(104, 20);
+  this->titleText->CreateWithSize(104, 20);
   this->titleText->Move(362, 28);
   this->titleText->SetText("");
   this->titleText->SetFitText(0);
@@ -372,28 +372,28 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->AddChild(this->titleText);
 
   this->intro = new AdventureGuide::CUIIntro();
-  this->intro->SetSize(637, 373);
+  this->intro->CreateWithSize(637, 373);
   this->intro->Move(112, 63);
   this->AddChild(this->intro);
 
   this->quest = new AdventureGuide::CUIQuest();
-  this->quest->SetSize(627, 387);
+  this->quest->CreateWithSize(627, 387);
   this->quest->Move(122, 81);
   this->AddChild(this->quest);
 
   this->monster = new AdventureGuide::CUIMonster();
-  this->monster->SetSize(627, 387);
+  this->monster->CreateWithSize(627, 387);
   this->monster->Move(122, 81);
   this->AddChild(this->monster);
 
   this->item = new AdventureGuide::CUIItem();
   auto& item = this->item;
-  item->SetSize(627, 387);
+  item->CreateWithSize(627, 387);
   item->Move(122, 81);
   this->AddChild(item);
 
   this->tabs = new CUIListBox<AdventureGuide::CUITab>();
-  this->tabs->SetSize(106, 372);
+  this->tabs->CreateWithSize(106, 372);
   this->tabs->Move(1, 63);
   this->tabs->SetOnSelect([this](AdventureGuide::CUITab* tab) { this->OnSelectTab(tab); });
   {
@@ -415,7 +415,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
     tabs->itemX = 8;
     tabs->itemY = 0;
   }
-  this->tabs->scrollBar->SetSize(8, 372);
+  this->tabs->scrollBar->CreateWithSize(8, 372);
   this->tabs->scrollBar->Move(0, 0);
   this->tabs->scrollBar->step = 20;
   {
@@ -505,7 +505,7 @@ void CUIAdventureGuide::Initialize() {
 
 // OFFSET: 0x009DB710
 // FUNCTION: fn_14308
-void CUIAdventureGuide::OnButtonClick() {
+void CUIAdventureGuide::OnTitleIconClick() {
 }
 
 // OFFSET: 0x009DBFD0
@@ -638,25 +638,25 @@ void CUIQuest::BindQuestInfo(CUIQuestInfo* owner, const CQuestInfo& data) {
   switch (data.type) {
   case ADVENTURE_GUIDE_EPISODE:
     owner->SetTitle(data.id);
-    owner->SetViewerLines(data.contents.values);
+    owner->SetRewardLines(data.contents.values);
     owner->title = data.contents.first;
     owner->SetStatusLine(data.contents.second);
     owner->questId = data.contents.questId;
     {
-      const bool isNew = g_renewQuestMgr->IsNewQuest(data.contents.questId);
+      const bool isNew = g_renewQuestMgr->IsQuestCompleted(data.contents.questId);
       owner->stampImage->Show(isNew);
     }
     break;
   case ADVENTURE_GUIDE_QUEST:
     owner->SetTitle(data.id);
-    owner->SetViewerLines(data.contents.values);
+    owner->SetRewardLines(data.contents.values);
     owner->title = data.contents.first;
     owner->SetStatusLine(data.contents.second);
     owner->stampImage->Show(WINDOW_HIDDEN);
     return;
   case ADVENTURE_GUIDE_DUNGEON:
     owner->SetTip(data.id);
-    owner->SetViewerLines(data.contents.values);
+    owner->SetRewardLines(data.contents.values);
     owner->title = data.contents.first;
     owner->SetStatusLine(data.contents.second);
     owner->stampImage->Show(WINDOW_HIDDEN);
@@ -761,7 +761,7 @@ void CUIItemInfo::SetDescription(int type, const std::vector<const char*>& descr
 // FUNCTION: fn_14335
 void CUIMonster::OnInit() {
   std::list<AdventureGuideEpisode> episodes;
-  g_adventureGuideMgr->GetEpisodeList(episodes);
+  g_adventureGuideMgr->GetMonsterList(episodes);
   for (const AdventureGuideEpisode& episode : episodes) {
     CMonsterData data;
     data.name = episode.name;
@@ -879,7 +879,7 @@ void CUIItemInfo::SetStatusLines(unsigned char first, unsigned char second, unsi
 
 // OFFSET: 0x009E07B0
 // FUNCTION: fn_14362
-void CUIQuestInfo::SetViewerLines(const std::vector<std::string>& lines) {
+void CUIQuestInfo::SetRewardLines(const std::vector<std::string>& lines) {
   this->linesViewer->Clear();
   for (const std::string& line : lines) {
     this->linesViewer->AddLine(line);
@@ -897,7 +897,7 @@ void CUIItem::LoadPage(int type, int id) {
   this->itemList->ClearData();
   this->location = id;
   std::list<std::pair<int, AdventureGuideEntry>> entries;
-  g_adventureGuideMgr->GetEntryList(entries, type, id);
+  g_adventureGuideMgr->GetGearList(entries, type, id);
   for (const auto& [key, entry] : entries) {
     CItemData data;
     data.id = key;
@@ -948,7 +948,7 @@ void CUIQuest::LoadPage(int type, int id) {
     data.contents = content;
     data.type = type;
     this->questList->AddData(data, false);
-    if (type == ADVENTURE_GUIDE_EPISODE && !g_renewQuestMgr->IsNewQuest(content.questId)) {
+    if (type == ADVENTURE_GUIDE_EPISODE && !g_renewQuestMgr->IsQuestCompleted(content.questId)) {
       g_renewQuestMgr->AddStatusRequest(content.questId);
     }
   }
@@ -1118,7 +1118,7 @@ void CUIAdventureGuide::OnInit() {
         subTab->id = id;
         subTab->questId = detail.questId;
         if (tab->type == ADVENTURE_GUIDE_EPISODE) {
-          const bool isNew = g_renewQuestMgr->IsNewQuest(detail.questId);
+          const bool isNew = g_renewQuestMgr->IsQuestCompleted(detail.questId);
           subTab->stampImage->Show(isNew);
           if (!isNew) {
             g_renewQuestMgr->AddStatusRequest(detail.questId);
@@ -1282,13 +1282,13 @@ CUIQuestInfo::CUIQuestInfo()
 // FUNCTION: fn_14000
 void CUICharacterInfo::OnCreate(int width, int height) {
   this->jobIcon = new CUIStaticImage();
-  this->jobIcon->SetSize(25, 25);
+  this->jobIcon->CreateWithSize(25, 25);
   this->jobIcon->Move(10, 8);
   this->jobIcon->SetImage(std::string(""));
   this->AddChild(this->jobIcon);
 
   this->level = new CUIStaticText();
-  this->level->SetSize(50, 12);
+  this->level->CreateWithSize(50, 12);
   this->level->Move(46, 6);
   this->level->SetText("");
   this->level->SetFitText(0);
@@ -1303,7 +1303,7 @@ void CUICharacterInfo::OnCreate(int width, int height) {
   this->AddChild(this->level);
 
   this->jobLevel = new CUIStaticText();
-  this->jobLevel->SetSize(50, 12);
+  this->jobLevel->CreateWithSize(50, 12);
   this->jobLevel->Move(97, 6);
   this->jobLevel->SetText("");
   this->jobLevel->SetFitText(0);
@@ -1318,7 +1318,7 @@ void CUICharacterInfo::OnCreate(int width, int height) {
   this->AddChild(this->jobLevel);
 
   this->name = new CUIStaticText();
-  this->name->SetSize(100, 12);
+  this->name->CreateWithSize(100, 12);
   this->name->Move(45, 22);
   this->name->SetText("");
   this->name->SetFitText(1);
@@ -1339,13 +1339,13 @@ void CUICharacterInfo::OnCreate(int width, int height) {
 // FUNCTION: fn_14003
 void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->image = new CUIStaticImage();
-  this->image->SetSize(75, 100);
+  this->image->CreateWithSize(75, 100);
   this->image->Move(45, 14);
   this->image->SetImage(std::string(""));
   this->AddChild(this->image);
 
   this->nameText = new CUIStaticText();
-  this->nameText->SetSize(280, 12);
+  this->nameText->CreateWithSize(280, 12);
   this->nameText->Move(165, 13);
   this->nameText->SetText("");
   this->nameText->SetFitText(0);
@@ -1359,9 +1359,9 @@ void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->AddChild(this->nameText);
 
   this->descriptionViewer = new CUITextViewer();
-  this->descriptionViewer->SetSize(173, 97);
+  this->descriptionViewer->CreateWithSize(173, 97);
   this->descriptionViewer->Move(165, 26);
-  this->descriptionViewer->SetTextOffset(0, 6);
+  this->descriptionViewer->SetAlign(0, 6);
   this->descriptionViewer->SetFont(OBFUSCATE_KEY("Gulim", 0xB3E307A5F753D5E3ULL).Text());
   this->descriptionViewer->SetFontHeight(12);
   this->descriptionViewer->SetBold(0);
@@ -1385,9 +1385,9 @@ void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->AddChild(this->descriptionViewer);
 
   this->optionsViewer = new CUITextViewer();
-  this->optionsViewer->SetSize(115, 90);
+  this->optionsViewer->CreateWithSize(115, 90);
   this->optionsViewer->Move(338, 26);
-  this->optionsViewer->SetTextOffset(0, 8);
+  this->optionsViewer->SetAlign(0, 8);
   this->optionsViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x114901C7E37F6D49ULL).Text());
   this->optionsViewer->SetFontHeight(12);
   this->optionsViewer->SetBold(0);
@@ -1411,9 +1411,9 @@ void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->AddChild(this->optionsViewer);
 
   this->sourcesViewer = new CUITextViewer();
-  this->sourcesViewer->SetSize(108, 118);
+  this->sourcesViewer->CreateWithSize(108, 118);
   this->sourcesViewer->Move(480, 5);
-  this->sourcesViewer->SetTextOffset(0, 6);
+  this->sourcesViewer->SetAlign(0, 6);
   this->sourcesViewer->SetFont(OBFUSCATE_KEY("Gulim", 0xB195637DAFCB0D59ULL).Text());
   this->sourcesViewer->SetFontHeight(12);
   this->sourcesViewer->SetBold(0);
@@ -1443,7 +1443,7 @@ namespace AdventureGuide {
 // FUNCTION: fn_14005
 void CUIMonsterInfo::OnCreate(int width, int height) {
   this->nameText = new CUIStaticText();
-  this->nameText->SetSize(280, 12);
+  this->nameText->CreateWithSize(280, 12);
   this->nameText->Move(165, 19);
   this->nameText->SetText("");
   this->nameText->SetFitText(0);
@@ -1457,9 +1457,9 @@ void CUIMonsterInfo::OnCreate(int width, int height) {
   this->AddChild(this->nameText);
 
   this->detailsViewer = new CUITextViewer();
-  this->detailsViewer->SetSize(288, 84);
+  this->detailsViewer->CreateWithSize(288, 84);
   this->detailsViewer->Move(165, 39);
-  this->detailsViewer->SetTextOffset(0, 6);
+  this->detailsViewer->SetAlign(0, 6);
   this->detailsViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x39A39F87DD5F535BULL).Text());
   this->detailsViewer->SetFontHeight(12);
   this->detailsViewer->SetBold(0);
@@ -1483,9 +1483,9 @@ void CUIMonsterInfo::OnCreate(int width, int height) {
   this->AddChild(this->detailsViewer);
 
   this->valuesViewer = new CUITextViewer();
-  this->valuesViewer->SetSize(108, 118);
+  this->valuesViewer->CreateWithSize(108, 118);
   this->valuesViewer->Move(480, 5);
-  this->valuesViewer->SetTextOffset(0, 6);
+  this->valuesViewer->SetAlign(0, 6);
   this->valuesViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x271B45771F83DD9FULL).Text());
   this->valuesViewer->SetFontHeight(12);
   this->valuesViewer->SetBold(0);
@@ -1513,15 +1513,15 @@ void CUIMonsterInfo::OnCreate(int width, int height) {
 // FUNCTION: fn_14007
 void CUIQuestInfo::OnCreate(int width, int height) {
   this->stampImage = new CUIStaticImage();
-  this->stampImage->SetSize(85, 70);
+  this->stampImage->CreateWithSize(85, 70);
   this->stampImage->Move(250, 10);
   this->stampImage->SetImage(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\stamp_completed.bmp", 0xF14F79170939C7F1ULL).Text());
   this->AddChild(this->stampImage);
 
   this->titleViewer = new CUITextViewer();
-  this->titleViewer->SetSize(360, 57);
+  this->titleViewer->CreateWithSize(360, 57);
   this->titleViewer->Move(25, 13);
-  this->titleViewer->SetTextOffset(0, 0);
+  this->titleViewer->SetAlign(0, 0);
   this->titleViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x35E5656B5DEDCD75ULL).Text());
   this->titleViewer->SetFontHeight(12);
   this->titleViewer->SetBold(1);
@@ -1545,9 +1545,9 @@ void CUIQuestInfo::OnCreate(int width, int height) {
   this->AddChild(this->titleViewer);
 
   this->linesViewer = new CUITextViewer();
-  this->linesViewer->SetSize(200, 87);
+  this->linesViewer->CreateWithSize(200, 87);
   this->linesViewer->Move(400, 5);
-  this->linesViewer->SetTextOffset(0, 6);
+  this->linesViewer->SetAlign(0, 6);
   this->linesViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x2F8B0F37118D157FULL).Text());
   this->linesViewer->SetFontHeight(12);
   this->linesViewer->SetBold(1);
@@ -1571,9 +1571,9 @@ void CUIQuestInfo::OnCreate(int width, int height) {
   this->AddChild(this->linesViewer);
 
   this->statusViewer = new CUITextViewer();
-  this->statusViewer->SetSize(360, 13);
+  this->statusViewer->CreateWithSize(360, 13);
   this->statusViewer->Move(25, 73);
-  this->statusViewer->SetTextOffset(0, 0);
+  this->statusViewer->SetAlign(0, 0);
   this->statusViewer->SetFont(OBFUSCATE_KEY("Gulim", 0xE55723712993051DULL).Text());
   this->statusViewer->SetFontHeight(12);
   this->statusViewer->SetBold(0);
@@ -1762,7 +1762,7 @@ namespace AdventureGuide {
 // FUNCTION: fn_13992
 CUIListBox<CUISubTab>* CUITab::CreateSubTabList() {
   this->subTabs = new CUIListBox<CUISubTab>();
-  this->subTabs->SetSize(98, 26);
+  this->subTabs->CreateWithSize(98, 26);
   this->subTabs->Move(0, 40);
   this->subTabs->SetOnSelect([this](CUISubTab* subTab) { this->OnSelectSubTab(subTab); });
 
@@ -1785,7 +1785,7 @@ CUIListBox<CUISubTab>* CUITab::CreateSubTabList() {
     subTabs->itemX = 0;
     subTabs->itemY = 0;
   }
-  this->subTabs->scrollBar->SetSize(9, 26);
+  this->subTabs->scrollBar->CreateWithSize(9, 26);
   this->subTabs->scrollBar->Move(89, 0);
   this->subTabs->scrollBar->step = 20;
   {
@@ -1877,7 +1877,7 @@ CUITabInfo::CUITabInfo() : CUIListItem(), titleText(nullptr), descriptionText(nu
 template <>
 AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::AddNewItem() {
   AdventureGuide::CUISubTab* item = new AdventureGuide::CUISubTab();
-  item->SetSize(this->itemWidth, this->rowHeight);
+  item->CreateWithSize(this->itemWidth, this->rowHeight);
   item->Show(WINDOW_HIDDEN);
   item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
   item->SetOnHover([this](CUIListItem* listItem) {
@@ -1900,7 +1900,7 @@ AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::AddNewItem() {
 template <>
 AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::AddNewItem() {
   AdventureGuide::CUITab* item = new AdventureGuide::CUITab();
-  item->SetSize(this->itemWidth, this->rowHeight);
+  item->CreateWithSize(this->itemWidth, this->rowHeight);
   item->Show(WINDOW_HIDDEN);
   item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
   item->SetOnHover([this](CUIListItem* listItem) {
@@ -1962,7 +1962,7 @@ void CUIQuest::RequestNavigation() {
 
 // OFFSET: 0x009DBB80
 // FUNCTION: fn_14311
-void CUIItem::SearchNavigation() {
+void CUIItem::RequestPrivateAirplane() {
   const std::size_t comma = this->navigationTarget.find(',');
   if (comma == std::string::npos) {
     return;
@@ -1973,7 +1973,7 @@ void CUIItem::SearchNavigation() {
   g_navigationManager.UpdateSearchResults();
   g_navigationManager.selectedPath = 0;
   g_navigationManager.selectedPathNode = 0;
-  g_navigationManager.SelectNodeState();
+  g_navigationManager.SelectGroupResult();
 
   UIWindow* window = g_windowMgr.LookupWindow(WID_NAVIGATIONV4WND);
   if (!window) {
@@ -1984,7 +1984,7 @@ void CUIItem::SearchNavigation() {
 
 // OFFSET: 0x009DBCB0
 // FUNCTION: fn_14312
-void CUIQuest::SearchNavigation() {
+void CUIQuest::RequestPrivateAirplane() {
   const std::size_t comma = this->navigationTarget.find(',');
   if (comma == std::string::npos) {
     return;
@@ -1995,7 +1995,7 @@ void CUIQuest::SearchNavigation() {
   g_navigationManager.UpdateSearchResults();
   g_navigationManager.selectedPath = 0;
   g_navigationManager.selectedPathNode = 0;
-  if (!g_navigationManager.SelectNodeState()) {
+  if (!g_navigationManager.SelectGroupResult()) {
     this->RequestNavigation();
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_MOVE_INDOOR_MAP)), 0, 0, 0, 0);
     return;
@@ -2017,7 +2017,7 @@ namespace AdventureGuide {
 // FUNCTION: fn_14008
 void CUISubTab::OnCreate(int width, int height) {
   this->labelText = new CUIStaticText();
-  this->labelText->SetSize(98, 26);
+  this->labelText->CreateWithSize(98, 26);
   this->labelText->Move(0, 0);
   this->labelText->SetText("");
   this->labelText->SetFitText(0);
@@ -2031,7 +2031,7 @@ void CUISubTab::OnCreate(int width, int height) {
   this->AddChild(this->labelText);
 
   this->stampImage = new CUIStaticImage();
-  this->stampImage->SetSize(40, 26);
+  this->stampImage->CreateWithSize(40, 26);
   this->stampImage->Move(58, 0);
   this->stampImage->SetImage(OBFUSCATE_KEY_TEXT_NAMED("유저인터페이스\\AdventureGuide\\stamp_completed_sub.bmp", 0x0F61499B4973EB5DULL, stampName));
   this->AddChild(this->stampImage);
@@ -2041,7 +2041,7 @@ void CUISubTab::OnCreate(int width, int height) {
 // FUNCTION: fn_14009
 void CUITab::OnCreate(int width, int height) {
   this->labelText = new CUIStaticText();
-  this->labelText->SetSize(98, 40);
+  this->labelText->CreateWithSize(98, 40);
   this->labelText->Move(0, 0);
   this->labelText->SetText("");
   this->labelText->SetFitText(0);
@@ -2062,7 +2062,7 @@ void CUITab::OnCreate(int width, int height) {
 // FUNCTION: fn_14010
 void CUITabInfo::OnCreate(int width, int height) {
   this->titleText = new CUIStaticText();
-  this->titleText->SetSize(90, 44);
+  this->titleText->CreateWithSize(90, 44);
   this->titleText->Move(32, 0);
   this->titleText->SetText("");
   this->titleText->SetFitText(0);
@@ -2076,7 +2076,7 @@ void CUITabInfo::OnCreate(int width, int height) {
   this->AddChild(this->titleText);
 
   this->descriptionText = new CUIStaticText();
-  this->descriptionText->SetSize(442, 44);
+  this->descriptionText->CreateWithSize(442, 44);
   this->descriptionText->Move(140, 0);
   this->descriptionText->SetText("");
   this->descriptionText->SetFitText(1);
@@ -2094,7 +2094,7 @@ void CUITabInfo::OnCreate(int width, int height) {
 // FUNCTION: fn_14001
 void CUIIntro::OnCreate(int width, int height) {
   this->banner = new CUIStaticImage();
-  this->banner->SetSize(630, 216);
+  this->banner->CreateWithSize(630, 216);
   this->banner->Move(0, 0);
   {
     this->banner->SetImage(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\bg_banner.bmp", 0xC517FB932D95BB6DULL)));
@@ -2102,7 +2102,7 @@ void CUIIntro::OnCreate(int width, int height) {
   this->AddChild(this->banner);
 
   this->image = new CUIStaticImage();
-  this->image->SetSize(583, 162);
+  this->image->CreateWithSize(583, 162);
   this->image->Move(22, 27);
   this->image->SetImage(std::string(""));
   this->AddChild(this->image);
@@ -2111,7 +2111,7 @@ void CUIIntro::OnCreate(int width, int height) {
   this->contents = contents;
   contents->itemWidth = 603;
   contents->rowHeight = 44;
-  contents->SetSize(603, 166);
+  contents->CreateWithSize(603, 166);
   this->contents->Move(10, 207);
   this->contents->SetOnSelect([this](CUITabInfo* item, const Guide_Intro::Contents& contents) { this->OnSelectContents(item, contents); });
   this->contents->SetBinder([this](CUITabInfo* item, const Guide_Intro::Contents& contents) { this->BindContents(item, contents); });
@@ -2128,7 +2128,7 @@ void CUIIntro::OnCreate(int width, int height) {
     contents->itemX = 0;
     contents->itemY = 0;
   }
-  this->contents->scrollBar->SetSize(8, 166);
+  this->contents->scrollBar->CreateWithSize(8, 166);
   this->contents->scrollBar->Move(595, 0);
   this->contents->scrollBar->step = 44;
   {
@@ -2158,7 +2158,7 @@ void CUIItem::OnCreate(int width, int height) {
   this->itemList = itemList;
   itemList->itemWidth = 603;
   itemList->rowHeight = 128;
-  itemList->SetSize(627, 355);
+  itemList->CreateWithSize(627, 355);
   this->itemList->Move(0, 0);
   this->itemList->SetOnSelect([this](CUIItemInfo* item, const CItemData& data) { this->OnSelectItem(item, data); });
   this->itemList->SetBinder([this](CUIItemInfo* item, const CItemData& data) { this->BindItem(item, data); });
@@ -2175,7 +2175,7 @@ void CUIItem::OnCreate(int width, int height) {
     itemList->itemX = 0;
     itemList->itemY = 0;
   }
-  this->itemList->scrollBar->SetSize(8, 355);
+  this->itemList->scrollBar->CreateWithSize(8, 355);
   this->itemList->scrollBar->Move(619, 0);
   this->itemList->scrollBar->step = 20;
   {
@@ -2198,7 +2198,7 @@ void CUIItem::OnCreate(int width, int height) {
   this->AddChild(this->itemList);
 
   this->findButton = new CUIImageButton();
-  this->findButton->SetSize(62, 20);
+  this->findButton->CreateWithSize(62, 20);
   this->findButton->Move(471, 363);
   this->findButton->SetOnClick([this]() { this->RequestNavigation(); });
   {
@@ -2217,9 +2217,9 @@ void CUIItem::OnCreate(int width, int height) {
   this->AddChild(this->findButton);
 
   this->navigationButton = new CUIImageButton();
-  this->navigationButton->SetSize(62, 20);
+  this->navigationButton->CreateWithSize(62, 20);
   this->navigationButton->Move(540, 363);
-  this->navigationButton->SetOnClick([this]() { this->SearchNavigation(); });
+  this->navigationButton->SetOnClick([this]() { this->RequestPrivateAirplane(); });
   {
     CUIImageButton* button = this->navigationButton;
     button->disabled = 0;
@@ -2243,7 +2243,7 @@ void CUIQuest::OnCreate(int width, int height) {
   this->questList = questList;
   questList->itemWidth = 603;
   questList->rowHeight = 97;
-  questList->SetSize(627, 355);
+  questList->CreateWithSize(627, 355);
   this->questList->Move(0, 0);
   this->questList->SetOnSelect([this](CUIQuestInfo* item, const CQuestInfo& data) { this->OnSelectQuest(item, data); });
   this->questList->SetBinder([this](CUIQuestInfo* item, const CQuestInfo& data) { this->BindQuestInfo(item, data); });
@@ -2260,7 +2260,7 @@ void CUIQuest::OnCreate(int width, int height) {
     questList->itemX = 0;
     questList->itemY = 0;
   }
-  this->questList->scrollBar->SetSize(8, 355);
+  this->questList->scrollBar->CreateWithSize(8, 355);
   this->questList->scrollBar->Move(619, 0);
   this->questList->scrollBar->step = 20;
   {
@@ -2283,7 +2283,7 @@ void CUIQuest::OnCreate(int width, int height) {
   this->AddChild(this->questList);
 
   this->findButton = new CUIImageButton();
-  this->findButton->SetSize(62, 20);
+  this->findButton->CreateWithSize(62, 20);
   this->findButton->Move(471, 363);
   this->findButton->SetOnClick([this]() { this->RequestNavigation(); });
   {
@@ -2302,9 +2302,9 @@ void CUIQuest::OnCreate(int width, int height) {
   this->AddChild(this->findButton);
 
   this->navigationButton = new CUIImageButton();
-  this->navigationButton->SetSize(62, 20);
+  this->navigationButton->CreateWithSize(62, 20);
   this->navigationButton->Move(540, 363);
-  this->navigationButton->SetOnClick([this]() { this->SearchNavigation(); });
+  this->navigationButton->SetOnClick([this]() { this->RequestPrivateAirplane(); });
   {
     CUIImageButton* button = this->navigationButton;
     button->disabled = 0;
@@ -2328,7 +2328,7 @@ void CUIMonster::OnCreate(int width, int height) {
   this->monsterList = monsterList;
   monsterList->itemWidth = 603;
   monsterList->rowHeight = 128;
-  monsterList->SetSize(627, 355);
+  monsterList->CreateWithSize(627, 355);
   this->monsterList->Move(0, 0);
   this->monsterList->SetOnSelect([this](CUIMonsterInfo* item, const CMonsterData& data) { this->OnSelectMonster(item, data); });
   this->monsterList->SetBinder([this](CUIMonsterInfo* item, const CMonsterData& data) { this->BindMonster(item, data); });
@@ -2343,7 +2343,7 @@ void CUIMonster::OnCreate(int width, int height) {
     monsterList->itemX = 0;
     monsterList->itemY = 0;
   }
-  this->monsterList->scrollBar->SetSize(8, 355);
+  this->monsterList->scrollBar->CreateWithSize(8, 355);
   this->monsterList->scrollBar->Move(619, 0);
   this->monsterList->scrollBar->step = 20;
   this->monsterList->SetScrollBarButtonImages(
@@ -2360,7 +2360,7 @@ void CUIMonster::OnCreate(int width, int height) {
   this->AddChild(this->monsterList);
 
   this->navigationButton = new CUIImageButton();
-  this->navigationButton->SetSize(62, 20);
+  this->navigationButton->CreateWithSize(62, 20);
   this->navigationButton->Move(540, 363);
   this->navigationButton->SetOnClick([this]() { this->SearchNavigation(); });
   {
@@ -2384,7 +2384,7 @@ void CUIMonster::SearchNavigation() {
   g_navigationManager.UpdateSearchResults();
   g_navigationManager.selectedPath = 0;
   g_navigationManager.selectedPathNode = 0;
-  g_navigationManager.SelectNodeState();
+  g_navigationManager.SelectGroupResult();
   if (g_windowMgr.LookupWindow(WID_NAVIGATIONV4WND)) {
     g_navigationManager.SetViewMode(NAVIGATION_VIEW_SEARCH);
     g_navigationManager.ClearSavedTarget();

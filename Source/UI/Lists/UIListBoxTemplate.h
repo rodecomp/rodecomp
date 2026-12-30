@@ -126,7 +126,7 @@ public:
   void SetTitle(int id);
   void SetTip(int id);
   void SetStatusLine(const std::string& line);
-  void SetViewerLines(const std::vector<std::string>& lines);
+  void SetRewardLines(const std::vector<std::string>& lines);
 
   /* 00E8 */ CUIStaticImage* stampImage;
   /* 00EC */ CUITextViewer* titleViewer;
@@ -602,7 +602,7 @@ private:
   // FUNCTION: fn_49499
   T* AddNewItem() {
     T* item = new T();
-    item->SetSize(this->itemWidth, this->rowHeight);
+    item->CreateWithSize(this->itemWidth, this->rowHeight);
     item->Show(WINDOW_HIDDEN);
     item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
     item->SetOnHover([this](CUIListItem* listItem) {

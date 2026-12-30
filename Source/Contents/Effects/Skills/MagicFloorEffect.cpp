@@ -88,7 +88,7 @@ void CMagicFloorEffect::AddClouds(int layer) {
 
 // OFFSET: 0x00B48A00
 // FUNCTION: fn_46255
-void CMagicFloorEffect::UpdateRingVertices(CParticle* particle) {
+void CMagicFloorEffect::UpdateStackedSquareVertices(CParticle* particle) {
   if (!particle) {
     return;
   }

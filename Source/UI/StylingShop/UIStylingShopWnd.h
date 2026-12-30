@@ -53,8 +53,8 @@ public:
   void UpdateFavoriteButton(const bool& favorite);
   void SetHighlighted(bool highlighted);
   void SetStyle(int head, int job, int bodyStyle, int headPalette, int topAccessory, int middleAccessory, int bottomAccessory, int robe);
-  void SelectNextJob();
-  void SelectPreviousJob();
+  void SelectNextCostume();
+  void SelectPreviousCostume();
   void ToggleTopAccessory(const int& accessory, const int& itemId);
   void ToggleMiddleAccessory(const int& accessory, const int& itemId);
   void ToggleBottomAccessory(const int& accessory, const int& itemId);
@@ -93,7 +93,7 @@ public:
   ~UIShowInfoWnd() override;
   void ResetCheckBoxes();
   void ArrangeCheckBoxes(const int& layout);
-  void CheckColoringGoods(bool* coloring);
+  void ClearOutdatedChanges(bool* coloring);
   bool CheckZeny(int zeny, int index);
   bool CheckPayment(const int& index, const int& zeny, const int& itemId, const int& costumeItemId);
   void GetPayment(const int& type, int* zeny, int* itemId, int* costumeItemId);
@@ -254,7 +254,7 @@ public:
   ~UIMyStyleWnd() override;
   UIMyStyleWnd();
   bool IsBuyable() const;
-  void RemoveSelectedStyle();
+  void BuySelectedStyle();
   bool AddStyle(UIDisplayCharacter* display);
   bool IsSavedStyle(const UIDisplayCharacter* display) const;
   bool IsFull() const;

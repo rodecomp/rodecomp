@@ -339,7 +339,7 @@ void UIChooseSellBuyWnd::OnCreate(int width, int height) {
     button->SetBitmap((buttonPrefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((buttonPrefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((buttonPrefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
     this->AddChild(button);
@@ -361,7 +361,7 @@ void UIChooseSellBuyWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_12163
 void UIChooseWarpWnd::OnCreate(int width, int height) {
   auto* title = new UIStaticText();
-  title->SetSize(this->geometry.width - 30, 15);
+  title->CreateWithSize(this->geometry.width - 30, 15);
   title->Move(12, 9);
   title->SetText(LookupMessage(MSI_SELECTWHERETOWARP), 0);
   title->SetFont(0, 12, 0, 0);
@@ -394,7 +394,7 @@ void UIChooseWarpWnd::OnCreate(int width, int height) {
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
     this->AddChild(button);
@@ -419,7 +419,7 @@ void UIChooseWnd::OnCreate(int width, int height) {
   this->m_okButton->SetBitmap("유저인터페이스\\btn_ok.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_okButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_okButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_okButton->SetSize(this->m_okButton->BitmapWidth(), this->m_okButton->BitmapHeight());
+  this->m_okButton->CreateWithSize(this->m_okButton->BitmapWidth(), this->m_okButton->BitmapHeight());
   this->m_okButton->Move(this->geometry.width - 92, this->geometry.height - 24);
   this->m_okButton->SetId(ID_OK);
   this->AddChild(this->m_okButton);
@@ -428,7 +428,7 @@ void UIChooseWnd::OnCreate(int width, int height) {
   this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_cancelButton->SetSize(this->m_cancelButton->BitmapWidth(), this->m_cancelButton->BitmapHeight());
+  this->m_cancelButton->CreateWithSize(this->m_cancelButton->BitmapWidth(), this->m_cancelButton->BitmapHeight());
   this->m_cancelButton->Move(this->geometry.width - 46, this->geometry.height - 24);
   this->m_cancelButton->SetId(ID_CANCEL);
   this->AddChild(this->m_cancelButton);
@@ -441,7 +441,7 @@ void UIDisconnectedServerMsgWnd::OnCreate(int width, int height) {
   button->SetBitmap("유저인터페이스\\btn_ok.bmp", BUTTON_STATE_NORMAL, 0);
   button->SetBitmap("유저인터페이스\\btn_ok_a.bmp", BUTTON_STATE_HOVER, 0);
   button->SetBitmap("유저인터페이스\\btn_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(234, 96);
   button->SetId(ID_OK);
   this->AddChild(button);
@@ -461,7 +461,7 @@ void UIDisconnectedServerMsgWnd::OnCreate(int width, int height) {
 void UIEmailAddressWnd::OnCreate(int, int) {
   g_modeMgr.currentMode->SendMsg(LMM_GET_EMAIL_ADDRESS, 0, 0, 0, 0);
   this->m_edit = new UIEditCtrl();
-  this->m_edit->SetSize(this->geometry.width - 77, 16);
+  this->m_edit->CreateWithSize(this->geometry.width - 77, 16);
   this->m_edit->Move(15, 22);
   this->m_edit->maximum = 49;
   this->m_edit->Background(232, 232, 232);
@@ -479,7 +479,7 @@ void UIEmailAddressWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, y);
     button->SetId(ID_OK);
     this->AddChild(button);
@@ -496,20 +496,20 @@ void UIStorePasswordInputWnd::OnCreate(int, int) {
 // FUNCTION: fn_12214
 void UIChooseSellBuyWnd::Paint() {
   auto* bitmap = static_cast<CBitmapRes*>(
-    ResourceMgr::Instance().Load(Resolve("유저인터페이스\\win_msgbox.bmp")));
+    ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\win_msgbox.bmp")));
   this->DrawBitmap(0, 0, bitmap, false);
 }
 
 // OFFSET: 0x008ED170
 // FUNCTION: fn_12215
 void UIChooseWarpWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
 }
 
 // OFFSET: 0x008ED180
 // FUNCTION: fn_12216
 void UIChooseWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
 }
 
 // OFFSET: 0x008ED190
@@ -527,14 +527,14 @@ void UIComboBoxWnd::Paint() {
 // OFFSET: 0x008ED1B0
 // FUNCTION: fn_12219
 void UIDisconnectedServerMsgWnd::Paint() {
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\win_msgbox.bmp")));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\win_msgbox.bmp")));
   this->DrawBitmap(0, 0, bitmap, false);
 }
 
 // OFFSET: 0x008ED1F0
 // FUNCTION: fn_12220
 void UIEmailAddressWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
   const char* text = LookupMessage(g_serviceType == ServiceKorea ? MSI_ENTER_PEOPLE_BIRTH : MSI_ENTER_EMAIL);
   this->DrawTextAt(15, 6, text, 0, 0, 12, 0, 0, 0);
 }
@@ -542,7 +542,7 @@ void UIEmailAddressWnd::Paint() {
 // OFFSET: 0x008ED240
 // FUNCTION: fn_12221
 void UIEquipWnd::Paint() {
-  if (CBitmapRes* titleBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_fix.bmp")))) {
+  if (CBitmapRes* titleBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_fix.bmp")))) {
     this->DrawBitmap(0, 0, titleBar, false);
   }
   this->DrawPanelBackground(17, 0, "");
@@ -565,7 +565,7 @@ void UIEquipWnd::Paint() {
   const int viewOther = this->m_viewOther;
   if (
     CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(
-      Resolve(viewOther != 0 ? "유저인터페이스\\basic_interface\\equipwin_bg.bmp" : "유저인터페이스\\basic_interface\\equipwin_bg2.bmp")
+      ResolveUiFileName(viewOther != 0 ? "유저인터페이스\\basic_interface\\equipwin_bg.bmp" : "유저인터페이스\\basic_interface\\equipwin_bg2.bmp")
     ))
   ) {
     this->DrawBitmap(0, this->m_contentTop + 17, bitmap, false);
@@ -574,7 +574,7 @@ void UIEquipWnd::Paint() {
   if (this->m_page == EQUIPMENT_PAGE_TITLE) {
     this->FillRegion(1, this->m_contentTop + 15, this->geometry.width - 2, 131, 0xFFFFFF);
     this->DrawRectOutline(2, this->m_contentTop + 38, this->geometry.width - 4, 107, 0x646464);
-    const std::string jobTitle = g_session.GetJobTitleString(g_session.jobTitle);
+    const std::string jobTitle = g_session.GetTitleString(g_session.jobTitle);
     this->DrawCenteredText(1, this->m_contentTop + 20, jobTitle.c_str(), this->geometry.width - 2, 0, 13, 0, 1);
   }
   if (this->m_page == EQUIPMENT_PAGE_DAMAGE_SKIN) {
@@ -582,7 +582,7 @@ void UIEquipWnd::Paint() {
   }
 
   if (this->m_page == EQUIPMENT_PAGE_NORMAL || this->m_page == EQUIPMENT_PAGE_COSTUME) {
-    if (CBitmapRes* invert = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\item_invert.bmp")))) {
+    if (CBitmapRes* invert = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\item_invert.bmp")))) {
       int columns[2] = {4, 248};
       constexpr int highlightCount = sizeof(this->m_highlight) / sizeof(this->m_highlight[0]);
       for (int i = 0; i < highlightCount; ++i) {
@@ -654,7 +654,7 @@ void UIGraffiStrboxWnd::Paint() {
 // FUNCTION: fn_12227
 void UIItemParamChangeDisplayWnd::Paint() {
   char text[128];
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
   std::sprintf(text, LookupMessage(MSI_ATK));
   this->DrawTextAt(20, 10, text, 0, 0, 12, 0, 0, 0);
   std::sprintf(text, "%d", this->m_before);
@@ -703,13 +703,13 @@ void UIMenuWnd::Paint() {
     this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 2, RGB(fillRed, fillGreen, fillBlue));
   }
 
-  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
+  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
   this->DrawBitmap(0, 0, leftUp, false);
-  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
+  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
   this->DrawBitmap(0, this->geometry.height - leftDown->image.height, leftDown, false);
-  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
+  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
   this->DrawBitmap(this->geometry.width - rightUp->image.width, 0, rightUp, false);
-  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
+  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
   this->DrawBitmap(this->geometry.width - rightDown->image.width, this->geometry.height - rightDown->image.height, rightDown, false);
 
   g_skinInfo.PaletteChannels(6, 2, red, green, blue);
@@ -776,7 +776,7 @@ __forceinline UIBitmapButton* UIFrameWnd::AddNumberedButton(int id, int x, int y
   button->SetBitmap((path + "_1" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   button->SetBitmap((path + "_2" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   button->SetBitmap((path + "_3" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(x, y);
   button->SetId(id);
   button->SetTooltip(tooltip);
@@ -830,7 +830,7 @@ int UIMinimapZoomWnd::SendMsg(
 
   switch (argument1) {
   case ID_BUTTON1:
-    if (!g_session.IsNavigationAllowed()) {
+    if (!g_session.IsMinimapAllowed()) {
       g_windowMgr.Confirm(LookupMessage(MSI_MINIMAP_MSG_16), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     } else if (!g_windowMgr.CloseWindow(WID_MINIMAPWND)) {
       g_windowMgr.EnsureWindow(WID_MINIMAPWND);
@@ -912,7 +912,7 @@ void UIMinimapZoomWnd::AddTownButton(int index, TownInfo town) {
   button->SetBitmap(town.image.c_str(), BUTTON_STATE_NORMAL, 0);
   button->SetBitmap(town.image.c_str(), BUTTON_STATE_HOVER, 0);
   button->SetBitmap(town.image.c_str(), BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(0, 0);
   button->Enable(0);
   button->SetId(index + 1000);
@@ -1016,7 +1016,7 @@ void UIMonsterDisplayWnd::Paint() {
 // OFFSET: 0x008EF590
 // FUNCTION: fn_12233
 void UINoticeConfirmWnd::Paint() {
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\win_msgbox.bmp")));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\win_msgbox.bmp")));
   this->DrawBitmap(0, 0, bitmap, false);
 }
 
@@ -1033,14 +1033,14 @@ void UINotifyQuestWnd::Paint() {
 // OFFSET: 0x008EF810
 // FUNCTION: fn_12237
 void UINpcEditDialogWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
   this->DrawTextAt(15, 6, g_serviceType == ServiceBrazil ? "Insira o Numero" : "Input number ", 0, 0, 12, 0, 0, 0);
 }
 
 // OFFSET: 0x008EF850
 // FUNCTION: fn_12238
 void UINpcTextEditDialogWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
   if (!this->m_tagCtrl) {
     return;
   }
@@ -1187,7 +1187,7 @@ void UIPartySettingWnd::Paint() {
 // OFFSET: 0x008EFAF0
 // FUNCTION: fn_12241
 void UIPasswordWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
 }
 
 // OFFSET: 0x009002D0
@@ -1362,9 +1362,9 @@ void UIProhibitListWnd::Paint() {
   const int titleHeight = this->DrawTitleBar(true, LookupMessage(MSI_PROHIBIT_LIST), 0);
   this->DrawPanelBackground(titleHeight, 0, "");
   const char* cornerNames[3] = {"유저인터페이스\\sysboxs_ld.bmp", "유저인터페이스\\sysboxs_rd.bmp"};
-  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(cornerNames[0])));
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(cornerNames[0])));
   this->DrawBitmap(0, this->geometry.height - left->image.height, left, false);
-  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(cornerNames[1])));
+  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(cornerNames[1])));
   this->DrawBitmap(this->geometry.width - right->image.width, this->geometry.height - right->image.height, right, false);
 
   int y = 0;
@@ -1397,21 +1397,21 @@ void UIProhibitListWnd::Paint() {
 // OFFSET: 0x008EFF60
 // FUNCTION: fn_12245
 void UIQuitWnd::Paint() {
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\win_msgbox.bmp")));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\win_msgbox.bmp")));
   this->DrawBitmap(0, 0, bitmap, false);
 }
 
 // OFFSET: 0x008EFFA0
 // FUNCTION: fn_12246
 void UIRestartWnd::Paint() {
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\win_msgbox.bmp")));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\win_msgbox.bmp")));
   this->DrawBitmap(0, 0, bitmap, false);
 }
 
 // OFFSET: 0x008EFFE0
 // FUNCTION: fn_12247
 void UISayDialogWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
 }
 
 // OFFSET: 0x008F0350
@@ -1420,9 +1420,9 @@ void UISelectCartWnd::Paint() {
   const int titleHeight = this->DrawTitleBar(true, LookupMessage(MSI_CART_LIST), 0);
   this->DrawPanelBackground(titleHeight, 0, "");
   const char* cornerNames[3] = {"유저인터페이스\\sysboxs_ld.bmp", "유저인터페이스\\sysboxs_rd.bmp"};
-  CBitmapRes* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(cornerNames[0])));
+  CBitmapRes* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(cornerNames[0])));
   this->DrawBitmap(0, this->geometry.height - left->image.height, left, false);
-  CBitmapRes* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(cornerNames[1])));
+  CBitmapRes* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(cornerNames[1])));
   this->DrawBitmap(this->geometry.width - right->image.width, this->geometry.height - right->image.height, right, false);
 }
 
@@ -1441,7 +1441,7 @@ void UISkillDescribeWnd::Paint() {
 // OFFSET: 0x008F04B0
 // FUNCTION: fn_12251
 void UISkillNameChangeWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
   this->DrawTextAt(15, 6, this->m_name.c_str(), 0, 0, 12, 0, 0, 0);
 }
 
@@ -1546,7 +1546,7 @@ void UISpellListWnd::Paint() {
     skill.id = this->m_skills[position];
     char path[256];
     g_session.ItemBitmapPath(skill.IdName(), path);
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
     this->DrawBitmap(8, y, bitmap, 1);
     this->DrawTextAt(40, y + 4, name, 0, 0, 12, 0, 0, 0);
 
@@ -1569,13 +1569,13 @@ void UITipOfTheDayWnd::Paint() {
 
   int rows = (this->geometry.height - 38) / 8 + ((this->geometry.height - 38) % 8 != 0);
   for (int i = 0; i < rows; ++i) {
-    auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+    auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
     this->DrawBitmap(0, i * 8 + 17, left, false);
   }
 
   rows = (this->geometry.height - 38) / 8 + ((this->geometry.height - 38) % 8 != 0);
   for (int i = 0; i < rows; ++i) {
-    auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+    auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
     this->DrawBitmap(this->geometry.width - right->image.width, i * 8 + 17, right, false);
   }
 
@@ -1605,13 +1605,13 @@ void UITipOfTheDayWnd::Paint() {
 // OFFSET: 0x008F2A80
 // FUNCTION: fn_12257
 void UIToolTipWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
 }
 
 // OFFSET: 0x008F2A90
 // FUNCTION: fn_12258
 void UIWaitWnd::Paint() {
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\win_msgbox.bmp")));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\win_msgbox.bmp")));
   this->DrawBitmap(0, 0, bitmap, false);
 }
 
@@ -1652,9 +1652,9 @@ void UIStatusWnd::Paint() {
   }
 
   if (this->m_extended == 1) {
-    this->DrawBitmap(0, this->m_titleHeight, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\statuswnd\\w_ex_statwin_bg.bmp"))), true);
+    this->DrawBitmap(0, this->m_titleHeight, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\statuswnd\\w_ex_statwin_bg.bmp"))), true);
   } else {
-    this->DrawBitmap(0, this->m_titleHeight, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\statuswnd\\w_statwin_bg.bmp"))), true);
+    this->DrawBitmap(0, this->m_titleHeight, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\statuswnd\\w_statwin_bg.bmp"))), true);
   }
 
   const int stats[6][2] = {
@@ -2014,7 +2014,7 @@ void UISelectCartWnd::AddCart(int index, int type) {
   UISpriteButton* button = new UISpriteButton();
   button->SetSprite((std::string("이팩트\\") + name + std::string(".spr")).c_str());
   button->SetActName((std::string("이팩트\\") + name + std::string(".act")).c_str());
-  button->SetSize(100, 100);
+  button->CreateWithSize(100, 100);
   button->Move(x, y);
   button->animationIndex = 0;
   button->frameIndex = 0;
@@ -2180,7 +2180,7 @@ void UIMenuWnd::OnLBtnUp(int x, int y) {
 
   const int separators = this->CountSeparators(this->m_selected);
   const int choice = (this->m_selected - separators) / 2;
-  UIWindow* target = this->m_menuId == WID_MINIPARTYWND ? g_windowMgr.FindSnapExcludedWindow(static_cast<int>(this->m_targetWindowId))
+  UIWindow* target = this->m_menuId == WID_MINIPARTYWND ? g_windowMgr.FindMiniPartyWindowByCell(static_cast<int>(this->m_targetWindowId))
                                                       : g_windowMgr.LookupWindow(static_cast<WindowId>(this->m_menuId));
   if (target) {
     target->SendMsg(nullptr, UM_MENU_SELECTED, choice, 0, 0, 0);
@@ -2211,7 +2211,7 @@ void UIItemCollectionWnd::OnMouseHover(int x, int y) {
   CMode* tooltip = g_modeMgr.currentMode;
   std::uint32_t color = 0xFFFFFFFF;
   if (index >= this->m_item.SlotCount()) {
-    color = this->m_item.CardColor();
+    color = this->m_item.EnchantNameColor();
   }
 
   tooltip->ShowTooltip(card.DisplayName(0).c_str(), slotX, slotY, color, 0, 1);
@@ -2539,11 +2539,11 @@ void UIEquipWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     break;
   case DRAG_SWAP_EQUIP:
     fromStorage = true;
-    item = g_session.GetSwapCostumeItem(drag->slot);
+    item = g_session.GetSwapEquippedItemPending(drag->slot);
     break;
   case DRAG_SWAP_EQUIP_COSTUME:
     fromStorage = true;
-    item = g_session.GetSwapEquippedItem(drag->slot);
+    item = g_session.GetSwapCostumeItemPending(drag->slot);
     break;
   }
 
@@ -2637,7 +2637,7 @@ void UIExchangeWnd::LayoutButtons() {
 
 // OFFSET: 0x008DA2E0
 // FUNCTION: fn_12142
-void UIEquipWnd::NotifyEquipmentChanged() {
+void UIEquipWnd::RefreshSwapWindow() {
   if (this->swapWindow) {
     this->swapWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
@@ -2694,7 +2694,7 @@ void UINpcTextEditDialogWnd::InsertItemTag(const ITEM_INFO& item) {
 
 // OFFSET: 0x008DACF0
 // FUNCTION: fn_12149
-void UINpcTextEditDialogWnd::InsertSkillTag(int tagId) {
+void UINpcTextEditDialogWnd::InsertTipTag(int tagId) {
   if (!this->m_tagCtrl) {
     this->m_tagCtrl = new UIItemTagOnMegaPhone;
     if (!this->m_tagCtrl) {
@@ -2706,7 +2706,7 @@ void UINpcTextEditDialogWnd::InsertSkillTag(int tagId) {
     return;
   }
 
-  std::string tag = this->m_tagCtrl->AddSkillTag(tagId, 0xD630A9);
+  std::string tag = this->m_tagCtrl->AddTipTag(tagId, 0xD630A9);
   {
     auto* const tagCtrl = this->m_tagCtrl;
     std::string text = this->edit->Text();
@@ -2956,7 +2956,7 @@ void UIBookWnd::SaveBookmark(const char* name, std::uint32_t page) {
 
 // OFFSET: 0x008F6640
 // FUNCTION: fn_12319
-void UIExchangeWnd::CancelInput() {
+void UIExchangeWnd::CloseZenyInput() {
   if (this->isLocalTrader == 0) {
     return;
   }
@@ -2977,7 +2977,7 @@ void UIExchangeWnd::CancelInput() {
 void UIComboBoxIDWnd::Resize(int width, int height) {
   this->UIFrameWnd::Resize(width, height);
   this->m_list->Resize(width, height);
-  this->m_list->Refresh();
+  this->m_list->UpdateScrollBar();
   this->m_list->Invalidate();
 }
 
@@ -2986,7 +2986,7 @@ void UIComboBoxIDWnd::Resize(int width, int height) {
 void UIComboBoxWnd::Resize(int width, int height) {
   this->UIFrameWnd::Resize(width, height);
   this->m_list->Resize(width, height);
-  this->m_list->Refresh();
+  this->m_list->UpdateScrollBar();
   this->m_list->Invalidate();
 }
 
@@ -3417,7 +3417,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     const int height = this->contentOffset + 167;
     const int viewButtonY = height - this->contentOffset - 40;
     const int width = this->geometry.width;
-    this->m_viewButton->Move(width / 2 - 18, this->IsEquipViewHidden() * 230 + viewButtonY);
+    this->m_viewButton->Move(width / 2 - 18, this->IsOptionOffButtonHidden() * 230 + viewButtonY);
     const int& otherX = this->geometry.width / 2 - 14;
     const int bottom = height - this->contentOffset;
     this->m_otherButton->Move(otherX, g_session.cartType > 0 ? bottom - 60 : bottom + 170);
@@ -3495,13 +3495,13 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         }
         menu->Move(x, y);
       } else {
-        this->UpdateCharacterView(0);
+        this->RequestOptionOff(0);
       }
 
       const int half = this->geometry.width / 2;
       const int bottom = this->geometry.height - this->contentOffset;
       const int otherX = half - 14;
-      this->m_viewButton->Move(half - 18, this->IsEquipViewHidden() * 230 + bottom - 40);
+      this->m_viewButton->Move(half - 18, this->IsOptionOffButtonHidden() * 230 + bottom - 40);
       this->m_otherButton->Move(otherX, bottom + (g_session.cartType > 0 ? -60 : 170));
       this->Invalidate();
       break;
@@ -3550,7 +3550,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       if (!this->swapWindow) {
         UISwapEquipmentWnd* created = new (std::nothrow) UISwapEquipmentWnd();
         this->swapWindow = created;
-        created->SetSize(280, 179);
+        created->CreateWithSize(280, 179);
         if (this->m_page == EQUIPMENT_PAGE_NORMAL) {
           this->swapWindow->equipmentPage = 1;
         } else if (this->m_page == EQUIPMENT_PAGE_COSTUME) {
@@ -3639,7 +3639,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     }
     break;
   case UM_MENU_SELECTED:
-    this->UpdateCharacterView(a);
+    this->RequestOptionOff(a);
     break;
   case UM_SCROLLHORZ: {
     const int previous = this->m_firstSlot;
@@ -3679,14 +3679,14 @@ void UIEquipWnd::OnCreate(int width, int height) {
 
   if (this->m_viewOther == 0) {
     this->allowViewCheck = new UICheckBox();
-    this->allowViewCheck->SetSize(80, 12);
+    this->allowViewCheck->CreateWithSize(80, 12);
     this->allowViewCheck->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_OPEN_EQUIPED_ITEM));
     this->allowViewCheck->Move(10, this->geometry.height - 15);
     this->allowViewCheck->SetChecked(g_session.m_allowEquipView);
     this->AddChild(this->allowViewCheck);
 
     this->swapModeCheck = new UICheckBox();
-    this->swapModeCheck->SetSize(80, 12);
+    this->swapModeCheck->CreateWithSize(80, 12);
     this->swapModeCheck->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_VIEW_COSTUME));
     this->swapModeCheck->SetChecked(g_session.m_hideCostumes == 0);
     this->swapModeCheck->Show(WINDOW_HIDDEN);
@@ -3708,8 +3708,8 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_viewButton->SetSize(this->m_viewButton->BitmapWidth(), this->m_viewButton->BitmapHeight());
-    this->m_viewButton->Move(x, this->IsEquipViewHidden() * 230 + bottom - 40);
+    this->m_viewButton->CreateWithSize(this->m_viewButton->BitmapWidth(), this->m_viewButton->BitmapHeight());
+    this->m_viewButton->Move(x, this->IsOptionOffButtonHidden() * 230 + bottom - 40);
     this->m_viewButton->SetId(ID_EQUIP_OPTION_OFF);
 
     UIBitmapButton* const viewButton = this->m_viewButton;
@@ -3725,7 +3725,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->m_otherButton->SetBitmap((prefix + "btn_items_off" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_otherButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_otherButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_otherButton->SetSize(this->m_otherButton->BitmapWidth(), this->m_otherButton->BitmapHeight());
+    this->m_otherButton->CreateWithSize(this->m_otherButton->BitmapWidth(), this->m_otherButton->BitmapHeight());
     this->m_otherButton->Move(x, g_session.cartType > 0 ? bottom - 60 : bottom + 170);
     this->m_otherButton->SetId(ID_EQUIP_OPTION_OPEN);
     this->m_otherButton->SetTooltip(this->CartTooltip());
@@ -3762,7 +3762,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->swapButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_change_a.bmp", BUTTON_STATE_NORMAL, 0);
     this->swapButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_change_b.bmp", BUTTON_STATE_HOVER, 0);
     this->swapButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_change_b.bmp", BUTTON_STATE_PRESSED, 0);
-    this->swapButton->SetSize(this->swapButton->BitmapWidth(), this->swapButton->BitmapHeight());
+    this->swapButton->CreateWithSize(this->swapButton->BitmapWidth(), this->swapButton->BitmapHeight());
     this->swapButton->Move(193, 167);
     this->swapButton->SetId(ID_SWAP_EQUIPMENT);
     this->swapButton->SetTooltip(LookupMessage(MSI_SWAP_EQUIPITEM_EQUIPMENTSET));
@@ -3774,7 +3774,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
   this->unequipButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_off_b.bmp", BUTTON_STATE_HOVER, 0);
   this->unequipButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_off_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->unequipButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_off_c.bmp", BUTTON_STATE_DISABLED, 0);
-  this->unequipButton->SetSize(this->unequipButton->BitmapWidth(), this->unequipButton->BitmapHeight());
+  this->unequipButton->CreateWithSize(this->unequipButton->BitmapWidth(), this->unequipButton->BitmapHeight());
   this->unequipButton->Move(235, 167);
   this->unequipButton->SetId(ID_TAKEOFF_ALL);
   this->unequipButton->SetTooltip(LookupMessage(MSI_TAKEOFF_ALL));
@@ -3789,7 +3789,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     apply->SetBitmap("유저인터페이스\\btn_apply.bmp", BUTTON_STATE_NORMAL, 0);
     apply->SetBitmap("유저인터페이스\\btn_apply_a.bmp", BUTTON_STATE_HOVER, 0);
     apply->SetBitmap("유저인터페이스\\btn_apply_b.bmp", BUTTON_STATE_PRESSED, 0);
-    apply->SetSize(apply->BitmapWidth(), apply->BitmapHeight());
+    apply->CreateWithSize(apply->BitmapWidth(), apply->BitmapHeight());
     apply->Move(160, 167);
     apply->SetId(ID_APPLY);
     apply->Enable(0);
@@ -3800,7 +3800,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     close->SetBitmap("유저인터페이스\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
     close->SetBitmap("유저인터페이스\\btn_close_a.bmp", BUTTON_STATE_HOVER, 0);
     close->SetBitmap("유저인터페이스\\btn_close_b.bmp", BUTTON_STATE_PRESSED, 0);
-    close->SetSize(close->BitmapWidth(), close->BitmapHeight());
+    close->CreateWithSize(close->BitmapWidth(), close->BitmapHeight());
     close->Move(220, 167);
     close->SetId(ID_CLOSE);
     close->Enable(0);
@@ -3831,7 +3831,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     constexpr int damageSkinRadioCount = sizeof(this->damageSkinRadios) / sizeof(this->damageSkinRadios[0]);
     for (int index = 0; index < damageSkinRadioCount; ++index) {
       this->damageSkinRadios[index] = new UIRadioBtn();
-      this->damageSkinRadios[index]->SetSize(60, 12);
+      this->damageSkinRadios[index]->CreateWithSize(60, 12);
       if (index == 0) {
         this->damageSkinRadios[index]->Move(8, this->m_contentTop + 20);
       } else {
@@ -3854,7 +3854,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->abilityButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_ability_a.bmp", BUTTON_STATE_NORMAL, 0);
     this->abilityButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_ability_b.bmp", BUTTON_STATE_HOVER, 0);
     this->abilityButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_ability_b.bmp", BUTTON_STATE_PRESSED, 0);
-    this->abilityButton->SetSize(this->abilityButton->BitmapWidth(), this->abilityButton->BitmapHeight());
+    this->abilityButton->CreateWithSize(this->abilityButton->BitmapWidth(), this->abilityButton->BitmapHeight());
     this->abilityButton->Move(g_equipAbilityButtonPosition[0], g_equipAbilityButtonPosition[1]);
     this->abilityButton->SetId(ID_EQUIPMENT_PROPERTIES);
     this->abilityButton->SetTooltip(LookupMessage(MSI_EQUIPMENT_PROPERTIES));
@@ -4070,7 +4070,7 @@ int UIBookWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     CFile file;
     const char* fileName = path;
     if (g_serverLanguage) {
-      fileName = g_serverLanguage->ServiceName(fileName);
+      fileName = g_serverLanguage->LocalizedFileName(fileName);
     }
     if (file.Open(fileName, 0, true, false)) {
       const std::uint32_t size = file.GetSize();
@@ -4110,7 +4110,7 @@ int UIBookWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     this->m_autoRead = 0;
     this->Show(WINDOW_VISIBLE);
     if (this->m_balloon) {
-      g_windowMgr.Schedule(this->m_balloon);
+      g_windowMgr.RetireWindow(this->m_balloon);
       this->m_balloon = nullptr;
     }
 
@@ -4132,7 +4132,7 @@ int UIBookWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
 
       if (g_inlineCharset) {
         char* text = new char[this->m_lines[line].size() + 17];
-        std::sprintf(text, "%s%s", g_serverLanguage->Prefix(true), this->m_lines[line].c_str());
+        std::sprintf(text, "%s%s", g_serverLanguage->CharsetPrefix(true), this->m_lines[line].c_str());
         this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text), 100, 0, 0);
       } else {
         this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(this->m_lines[line].c_str()), 100, 0, 0);
@@ -4165,7 +4165,7 @@ int UIBookWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
 
   case UM_ENDPUSH:
     if (this->m_balloon) {
-      g_windowMgr.Schedule(this->m_balloon);
+      g_windowMgr.RetireWindow(this->m_balloon);
       this->m_balloon = nullptr;
     }
     g_windowMgr.CloseWindow(WID_BOOKWND);
@@ -4201,7 +4201,7 @@ int UIChooseSellBuyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
         return 0;
       }
 
-      g_session.ClearTradeItems();
+      g_session.ClearNpcShopLists();
     }
 
     return 0;
@@ -4275,7 +4275,7 @@ void UIBookWnd::OnCreate(int width, int height) {
     this->m_buttons[index] = new UISpriteButton();
     this->m_buttons[index]->SetSprite((prefix + names[index] + ".spr").c_str());
     this->m_buttons[index]->SetActName((prefix + names[index] + ".act").c_str());
-    this->m_buttons[index]->SetSize(this->m_buttons[index]->FrameWidth(0, 0), this->m_buttons[index]->FrameHeight(0, 0));
+    this->m_buttons[index]->CreateWithSize(this->m_buttons[index]->FrameWidth(0, 0), this->m_buttons[index]->FrameHeight(0, 0));
     this->m_buttons[index]->Move(positions[index].x, positions[index].y);
     this->m_buttons[index]->SetId(ids[index]);
     this->m_buttons[index]->SetTooltip(tooltips[index]);
@@ -4306,7 +4306,7 @@ void UIItemCollectionWnd::OnCreate(int width, int height) {
   this->m_viewButton->SetBitmap((path + "btn_view" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   this->m_viewButton->SetBitmap((path + "btn_view_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   this->m_viewButton->SetBitmap((path + "btn_view_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  this->m_viewButton->SetSize(this->m_viewButton->BitmapWidth(), this->m_viewButton->BitmapHeight());
+  this->m_viewButton->CreateWithSize(this->m_viewButton->BitmapWidth(), this->m_viewButton->BitmapHeight());
   this->m_viewButton->Move(6, 6);
   this->m_viewButton->SetId(ID_CARDITEM);
   this->AddChild(this->m_viewButton);
@@ -4320,7 +4320,7 @@ void UIItemCollectionWnd::OnCreate(int width, int height) {
     this->m_readButtons[index] = new UISpriteButton();
     this->m_readButtons[index]->SetSprite((prefix + names[index] + ".spr").c_str());
     this->m_readButtons[index]->SetActName((prefix + names[index] + ".act").c_str());
-    this->m_readButtons[index]->SetSize(this->m_readButtons[index]->FrameWidth(0, 0), this->m_readButtons[index]->FrameHeight(0, 0));
+    this->m_readButtons[index]->CreateWithSize(this->m_readButtons[index]->FrameWidth(0, 0), this->m_readButtons[index]->FrameHeight(0, 0));
     this->m_readButtons[index]->Move(-100, -100);
     this->m_readButtons[index]->SetId(ids[index]);
     this->m_readButtons[index]->SetTooltip(tooltips[index]);
@@ -4328,7 +4328,7 @@ void UIItemCollectionWnd::OnCreate(int width, int height) {
   }
 
   this->m_resizer = new UIResizer();
-  this->m_resizer->SetSize(16, 16);
+  this->m_resizer->CreateWithSize(16, 16);
   this->m_resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->m_resizer->SetBitmapName(
     this->m_kind != WID_ITEMCOLLECTION_COMPARISONWND ? "유저인터페이스\\btn_resize.bmp" : "유저인터페이스\\basic_interface\\btn_comparison_resize.bmp"
@@ -4354,7 +4354,7 @@ void UIItemCollectionWnd::OnCreate(int width, int height) {
   this->m_helpButton->SetBitmap("유저인터페이스\\basic_interface\\btn_help_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_helpButton->SetBitmap("유저인터페이스\\basic_interface\\btn_help_pressed.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_helpButton->SetBitmap("유저인터페이스\\basic_interface\\btn_help_disabled.bmp", BUTTON_STATE_DISABLED, 0);
-  this->m_helpButton->SetSize(this->m_helpButton->BitmapWidth(), this->m_helpButton->BitmapHeight());
+  this->m_helpButton->CreateWithSize(this->m_helpButton->BitmapWidth(), this->m_helpButton->BitmapHeight());
   this->m_helpButton->Move(10, 10);
   this->m_helpButton->SetId(ID_HELP);
   this->m_helpButton->SetTooltip(LookupMessage(MSI_CHECK_PROBABILITY));
@@ -4425,7 +4425,7 @@ void UIItemIdentifyWnd::OnCreate(int, int) {
     button->SetBitmap((okPrefix + okNames[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((okPrefix + okNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((okPrefix + okNames[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(okPositions[i][0], okPositions[i][1]);
     button->SetId(okIds[i]);
     this->AddChild(button);
@@ -4442,7 +4442,7 @@ void UIItemIdentifyWnd::OnCreate(int, int) {
     button->SetBitmap((cancelPrefix + cancelNames[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((cancelPrefix + cancelNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((cancelPrefix + cancelNames[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(cancelPositions[i][0], cancelPositions[i][1]);
     button->SetId(cancelIds[i]);
     this->AddChild(button);
@@ -4489,7 +4489,7 @@ void UISkillDescribeWnd::OnCreate(int width, int height) {
   this->m_delayButton->SetBitmap("유저인터페이스\\skilldelayinfo\\btn_sd_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_delayButton->SetBitmap("유저인터페이스\\skilldelayinfo\\btn_sd_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_delayButton->SetBitmap("유저인터페이스\\skilldelayinfo\\btn_sd_pressed.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_delayButton->SetSize(this->m_delayButton->BitmapWidth(), this->m_delayButton->BitmapHeight());
+  this->m_delayButton->CreateWithSize(this->m_delayButton->BitmapWidth(), this->m_delayButton->BitmapHeight());
   this->m_delayButton->Move(this->geometry.width - this->m_delayButton->BitmapWidth() - 4, 18);
   this->m_delayButton->SetId(ID_HELP);
   this->m_delayButton->SetTooltip(LookupMessage(MSI_SKILL_DELAY_INFO));
@@ -4514,7 +4514,7 @@ void UIStatusWnd::OnCreate(int, int) {
       this->m_statButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_statButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_HOVER, 0);
       this->m_statButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_PRESSED, 0);
-      this->m_statButtons[i]->SetSize(this->m_statButtons[0]->BitmapWidth(), this->m_statButtons[0]->BitmapHeight());
+      this->m_statButtons[i]->CreateWithSize(this->m_statButtons[0]->BitmapWidth(), this->m_statButtons[0]->BitmapHeight());
       this->m_statButtons[i]->Move(78, 24 + i * 16);
       this->m_statButtons[i]->SetId(ids[i]);
       this->AddChild(this->m_statButtons[i]);
@@ -4530,7 +4530,7 @@ void UIStatusWnd::OnCreate(int, int) {
       this->m_extendedButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_extendedButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_HOVER, 0);
       this->m_extendedButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_PRESSED, 0);
-      this->m_extendedButtons[i]->SetSize(this->m_extendedButtons[0]->BitmapWidth(), this->m_extendedButtons[0]->BitmapHeight());
+      this->m_extendedButtons[i]->CreateWithSize(this->m_extendedButtons[0]->BitmapWidth(), this->m_extendedButtons[0]->BitmapHeight());
       this->m_extendedButtons[i]->Move(78, 145 + i * 16);
       this->m_extendedButtons[i]->SetId(ids[i]);
       this->AddChild(this->m_extendedButtons[i]);
@@ -4544,7 +4544,7 @@ void UIStatusWnd::OnCreate(int, int) {
   this->m_expandButton->AddTextStyle(BUTTON_STATE_NORMAL, 12, 0, 0, 1, 16, 3);
   this->m_expandButton->AddTextStyle(BUTTON_STATE_HOVER, 12, 0, 0, 1, 16, 3);
   this->m_expandButton->AddTextStyle(BUTTON_STATE_PRESSED, 12, 0, 0, 1, 16, 3);
-  this->m_expandButton->SetSize(this->m_expandButton->BitmapWidth(), this->m_expandButton->BitmapHeight());
+  this->m_expandButton->CreateWithSize(this->m_expandButton->BitmapWidth(), this->m_expandButton->BitmapHeight());
   this->m_expandButton->SetText(LookupMessage(MSI_ADVANCED_STATUS));
   this->m_expandButton->Move(2, 121);
   this->m_expandButton->SetId(ID_TOGGLE_STATUS_EXPAND);
@@ -4556,7 +4556,7 @@ void UIStatusWnd::OnCreate(int, int) {
 // FUNCTION: fn_12200
 void UISkillNameChangeWnd::OnCreate(int, int) {
   this->m_edit = new UIEditCtrl();
-  this->m_edit->SetSize(this->geometry.width - 77, 16);
+  this->m_edit->CreateWithSize(this->geometry.width - 77, 16);
   this->m_edit->Move(15, 22);
   this->m_edit->maximum = 29;
   this->m_edit->Background(232, 232, 232);
@@ -4573,7 +4573,7 @@ void UISkillNameChangeWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, y);
     button->SetId(ID_OK);
     this->AddChild(button);
@@ -4611,7 +4611,7 @@ void UIToolTipWnd::OnCreate(int width, int height) {
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
     this->AddChild(button);
@@ -4625,7 +4625,7 @@ void UIProhibitListWnd::OnCreate(int, int) {
   char tooltip[] = "Command";
 
   auto* area = new UINoneVisibleButton();
-  area->SetSize(120, 18);
+  area->CreateWithSize(120, 18);
   area->Move(350, 59);
   area->SetId(ID_COMMAND_MENU);
   this->AddChild(area);
@@ -4635,7 +4635,7 @@ void UIProhibitListWnd::OnCreate(int, int) {
   button->SetBitmap((prefix + "txtbox_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   button->SetBitmap((prefix + "txtbox_btn_b" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   button->SetBitmap((prefix + "txtbox_btn_c" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(270 - button->BitmapWidth(), 44);
   button->SetTooltip(tooltip);
   button->SetId(ID_COMMAND_MENU);
@@ -4669,7 +4669,7 @@ void UIItemIdentifyWnd::Paint() {
       this->DrawBitmap(
         8, y + 12,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
         ),
         true
       );
@@ -4708,9 +4708,9 @@ void UInCashWnd::DrawItems() {
 
     const int x = row >= 4 ? 257 : 71;
     const int y = (row < 4 ? row : row - 4) * this->m_rowHeight + this->m_listTop;
-    const std::string path = "유저인터페이스\\collection\\" + std::string(it->ResourcePath()) + ".bmp";
+    const std::string path = "유저인터페이스\\collection\\" + std::string(it->ResourceName()) + ".bmp";
     if (!path.empty()) {
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path.c_str())));
       this->DrawBitmap(x, y, bitmap, true);
     }
 
@@ -4737,9 +4737,9 @@ void UInCashWnd::DrawItems() {
       continue;
     }
 
-    const std::string path = "유저인터페이스\\collection\\" + std::string(it->ResourcePath()) + ".bmp";
+    const std::string path = "유저인터페이스\\collection\\" + std::string(it->ResourceName()) + ".bmp";
     if (!path.empty()) {
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path.c_str())));
       this->DrawBitmap(453, y, bitmap, true);
     }
 
@@ -4906,7 +4906,7 @@ int UIWindow::DrawItemNameSegments(
     const char* end = *it;
     while (text < end) {
       const char* next = CharNextExA(static_cast<WORD>(g_textCodePage), text, 0);
-      if (g_inlineCharset && !TextContext::Marker(text, static_cast<unsigned>(std::strlen(text)))) {
+      if (g_inlineCharset && !TextContext::FindCharsetMarker(text, static_cast<unsigned>(std::strlen(text)))) {
         text += 3;
         continue;
       }
@@ -4971,7 +4971,7 @@ int UIWhisperWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         break;
       }
 
-      if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(text)) {
+      if (g_serviceType == ServiceAmerica && !g_session.IsAsciiText(text)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENGLISHONLY)), 0xFF, 0, 0, 0);
         break;
       }
@@ -5001,7 +5001,7 @@ int UIWhisperWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       }
 
       if (talkType == TT_EX_EXIT_CHAT_ROOM) {
-        g_windowMgr.Schedule(this);
+        g_windowMgr.RetireWindow(this);
       } else if (talkType == TT_EX_SAVE_CHAT) {
         this->WriteChatToFile();
       } else {
@@ -5010,7 +5010,7 @@ int UIWhisperWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       break;
     }
     case ID_CLOSE:
-      g_windowMgr.Schedule(this);
+      g_windowMgr.RetireWindow(this);
       break;
     }
     break;
@@ -5070,7 +5070,7 @@ int UIWhisperWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     } else {
       this->m_chatHistory->AddTextWrapped(line, color, nullptr);
     }
-    this->m_chatHistory->AddLinkRecord(line, color, "");
+    this->m_chatHistory->AddMessageRecord(line, color, "");
     break;
   }
   case UM_PAGEUPPUSH:
@@ -5251,7 +5251,7 @@ int UInCash_CallWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
 
 // OFFSET: 0x009098A0
 // FUNCTION: fn_12393
-void UIEquipWnd::UpdateCharacterView(int reset) {
+void UIEquipWnd::RequestOptionOff(int reset) {
   CMode* mode = g_modeMgr.currentMode;
   if (!reset && g_session.cartType > 0) {
     mode->SendMsg(MM_REQ_CARTOFF, UNINSTALLATION_CART, 0, 0, 0);
@@ -5506,7 +5506,7 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     button->SetBitmap((prefix + name + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + name + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(this->ButtonX(button), this->geometry.height - 24);
     button->SetId(static_cast<int>(a));
     this->AddChild(button);
@@ -5522,7 +5522,7 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     for (auto it = this->m_buttons.begin(); it != this->m_buttons.end(); ++it) {
       if ((*it)->geometry.id == a) {
         (*it)->Move(-100, -100);
-        g_windowMgr.Schedule(*it);
+        g_windowMgr.RetireWindow(*it);
         this->m_buttons.erase(it);
         break;
       }
@@ -5590,12 +5590,12 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     break;
   case UM_MYDRAGCLOSED:
     this->isLocalTrader = 1;
-    this->CancelInput();
+    this->CloseZenyInput();
     this->LayoutButtons();
     break;
   case UM_OTHERDRAGCLOSED:
     this->localConfirmed = 1;
-    this->CancelInput();
+    this->CloseZenyInput();
     this->LayoutButtons();
     break;
   case UM_COMMAND: {
@@ -5611,7 +5611,7 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       if (this->zenyEdit) {
         char text[24];
         std::sprintf(text, "%s ", this->zenyEdit->Text());
-        if (!g_session.IsNumberWithCommas(text)) {
+        if (!g_session.RemoveNumberCommas(text)) {
           g_windowMgr.Confirm(LookupMessage(MSI_CAN_INPUT_NUMBER_ONLY), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
           break;
         }
@@ -5627,7 +5627,7 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
           amount = g_session.m_zeny;
         }
         mode->SendMsg(MM_ADD_EXCHANGE_ITEM, 0, g_session.exchangeMoney + amount, 0, 0);
-        this->CancelInput();
+        this->CloseZenyInput();
       }
       mode->SendMsg(MM_CONCLUDE_EXCHANGE_ITEM, 0, 0, 0, 0);
       this->remoteConfirmed = 1;
@@ -5663,7 +5663,7 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         amount = g_session.m_zeny;
       }
       mode->SendMsg(MM_ADD_EXCHANGE_ITEM, 0, g_session.exchangeMoney + amount, 0, 0);
-      this->CancelInput();
+      this->CloseZenyInput();
       break;
     }
     }
@@ -5677,7 +5677,7 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       if (item.quantity != 0) {
         this->m_myItems.push_back(item);
       }
-      ITEM_INFO slot = g_session.GetItemSlot(index);
+      ITEM_INFO slot = g_session.GetOtherExchangeItem(index);
       if (slot.quantity != 0) {
         this->m_otherItems.push_back(slot);
       }
@@ -5793,7 +5793,7 @@ int UIGraffiStrboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
       [[fallthrough]];
     case ID_CANCEL:
-      g_windowMgr.Schedule(this);
+      g_windowMgr.RetireWindow(this);
       break;
     }
     return 0;
@@ -5915,7 +5915,7 @@ bool UITipboxWnd::BuildAnimations() {
 
 // OFFSET: 0x008D36C0
 // FUNCTION: fn_12102
-void UIStatusWnd::ValidatePlacement() {
+void UIStatusWnd::RefreshTraits() {
   if (!this->m_info->IsValid()) {
     this->m_info->Reset();
     this->m_expandedHeight = this->m_info->expandedHeight;
@@ -5948,7 +5948,7 @@ int UINpcTextEditDialogWnd::MeasureText(const std::string& text, const unsigned&
 // FUNCTION: fn_12197
 void UISayDialogWnd::OnCreate(int width, int height) {
   this->m_viewer = new UITagTextViewer();
-  this->m_viewer->SetSize(width - 20, height - 40);
+  this->m_viewer->CreateWithSize(width - 20, height - 40);
   UITagTextViewer* viewer = this->m_viewer;
   viewer->m_backgroundColor = 0xFFF2F2F2;
   viewer->Invalidate();
@@ -6020,14 +6020,14 @@ void UIExchangeWnd::OnCreate(int, int) {
     this->m_buttons[index]->SetBitmap((path + names[index] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_buttons[index]->SetBitmap((path + names[index] + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_buttons[index]->SetBitmap((path + names[index] + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_buttons[index]->SetSize(this->m_buttons[index]->BitmapWidth(), this->m_buttons[index]->BitmapHeight());
+    this->m_buttons[index]->CreateWithSize(this->m_buttons[index]->BitmapWidth(), this->m_buttons[index]->BitmapHeight());
     this->m_buttons[index]->Move(x[index], this->geometry.height - 23 + y[index]);
     this->m_buttons[index]->SetId(ids[index]);
     this->AddChild(this->m_buttons[index]);
   }
 
   this->zenyEdit = new UIEditCtrl();
-  this->zenyEdit->SetSize(88, 16);
+  this->zenyEdit->CreateWithSize(88, 16);
   this->zenyEdit->Move(145, 330);
   this->zenyEdit->maximum = 13;
   this->zenyEdit->Background(0xE8, 0xE8, 0xE8);
@@ -6037,7 +6037,7 @@ void UIExchangeWnd::OnCreate(int, int) {
   this->zenyEdit->SelectAll();
 
   this->screenshotCheckBox = new UICheckBox();
-  this->screenshotCheckBox->SetSize(48, 12);
+  this->screenshotCheckBox->CreateWithSize(48, 12);
   this->screenshotCheckBox->SetBitmaps("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp");
   this->screenshotCheckBox->Move(105, this->geometry.height - 19);
   this->screenshotCheckBox->SetChecked(this->takeScreenshot);
@@ -6056,7 +6056,7 @@ void UIComboBoxIDWnd::OnCreate(int width, int height) {
 
 // OFFSET: 0x008D9F20
 // FUNCTION: fn_12139
-bool UIEquipWnd::IsEquipViewHidden() const {
+bool UIEquipWnd::IsOptionOffButtonHidden() const {
   if (g_session.cartType > 0 || HasFalcon(g_session.m_jobFlags) || IsRidingPeco(g_session.m_jobFlags) || IsRidingGreenDragon(g_session.m_jobFlags) ||
     IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) ||
     IsRidingRedDragon(g_session.m_jobFlags) || IsRidingMadogear(g_session.m_jobFlags)) {
@@ -6069,9 +6069,9 @@ bool UIEquipWnd::IsEquipViewHidden() const {
 // OFFSET: 0x008ED080
 // FUNCTION: fn_12213
 void UIChatRoomMakeWnd::Paint() {
-  auto* titleBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_fix.bmp")));
+  auto* titleBar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_fix.bmp")));
   this->DrawBitmap(0, 0, titleBar, false);
-  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\chatwin0_bg.bmp")));
+  auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\chatwin0_bg.bmp")));
   this->DrawBitmap(0, 17, background, false);
   this->DrawTextAt(9, 4, this->m_title.c_str(), 0, 0, 12, 0xFFFFFF, 0, 0);
   this->DrawTextAt(8, 3, this->m_title.c_str(), 0, 0, 12, 0, 0, 0);
@@ -6116,7 +6116,7 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
       button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(positions[index][0], positions[index][1]);
       button->SetId(ids[index]);
       this->AddChild(button);
@@ -6135,7 +6135,7 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
       button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(positions[index][0], positions[index][1]);
       button->SetId(ids[index]);
       this->AddChild(button);
@@ -6143,7 +6143,7 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
   }
 
   this->m_titleEdit = new UIEditCtrl();
-  this->m_titleEdit->SetSize(228, 16);
+  this->m_titleEdit->CreateWithSize(228, 16);
   this->m_titleEdit->Move(45, 24);
   this->m_titleEdit->maximum = 36;
   this->m_titleEdit->Background(242, 242, 242);
@@ -6152,7 +6152,7 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
   g_windowMgr.SetFocus(this->m_titleEdit);
 
   this->m_passwordEdit = new UIEditCtrl();
-  this->m_passwordEdit->SetSize(90, 16);
+  this->m_passwordEdit->CreateWithSize(90, 16);
   this->m_passwordEdit->Move(182, 70);
   this->m_passwordEdit->maximum = 8;
   this->m_passwordEdit->mask = 42;
@@ -6165,7 +6165,7 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
   const int states[2] = {1, 0};
   for (int x = 44, width = 40, index = 0; width < 64; width += 12, x += 52, ++index) {
     this->m_publicButtons[index] = new UIRadioBtn();
-    this->m_publicButtons[index]->SetSize(width, 12);
+    this->m_publicButtons[index]->CreateWithSize(width, 12);
     this->m_publicButtons[index]->Move(x, 70);
     this->m_publicButtons[index]->SetText(labels[index]);
     this->m_publicButtons[index]->SendMsg(this, UM_SETSTATE, states[index], 0, 0, 0);
@@ -6173,7 +6173,7 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
   }
 
   this->m_limitText = new UIStaticText();
-  this->m_limitText->SetSize(68, 14);
+  this->m_limitText->CreateWithSize(68, 14);
   this->m_limitText->Move(48, 49);
   this->m_limitText->SetText(this->m_limitLabels[this->m_limitLabels.size() - 1].c_str(), 0);
   UIStaticText* limitText = this->m_limitText;
@@ -6182,7 +6182,7 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_limitText);
 
   this->m_typeText = new UIStaticText();
-  this->m_typeText->SetSize(68, 14);
+  this->m_typeText->CreateWithSize(68, 14);
   this->m_typeText->Move(187, 49);
   this->m_typeText->SetText(this->m_typeLabels.front().c_str(), 0);
   UIStaticText* typeText = this->m_typeText;
@@ -6212,7 +6212,7 @@ int UIChatRoomMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         g_windowMgr.Confirm(LookupMessage(MSI_BAD_SENTANGE), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
-      if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(this->m_titleEdit->Text())) {
+      if (g_serviceType == ServiceAmerica && !g_session.IsAsciiText(this->m_titleEdit->Text())) {
         g_windowMgr.Confirm(LookupMessage(MSI_ENGLISHONLY), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
@@ -6316,7 +6316,7 @@ int UIChatRoomChangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         g_windowMgr.Confirm(LookupMessage(MSI_BAD_SENTANGE), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
-      if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(this->m_titleEdit->Text())) {
+      if (g_serviceType == ServiceAmerica && !g_session.IsAsciiText(this->m_titleEdit->Text())) {
         g_windowMgr.Confirm(LookupMessage(MSI_ENGLISHONLY), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
@@ -6459,7 +6459,7 @@ int UIToolTipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
   switch (argument1) {
   case ID_OK:
   case ID_CANCEL:
-    g_windowMgr.Schedule(this);
+    g_windowMgr.RetireWindow(this);
     break;
   }
 
@@ -6613,7 +6613,7 @@ void UIItemCollectionWnd::SetHeight(int height) {
 // OFFSET: 0x008ECE20
 // FUNCTION: fn_12210
 void UIAutoMessageWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
   this->DrawTextAt(15, 6, LookupMessage(MSI_ENTER_AUTO_MSG), 0, 0, 12, 0, 0, 0);
 }
 
@@ -6661,23 +6661,23 @@ struct NCashRentalPacket {
 // OFFSET: 0x008EB280
 // FUNCTION: fn_12208
 void UInCashWnd::OnCreate(int width, int height) {
-  g_session.ClearTradeItems();
+  g_session.ClearNpcShopLists();
   this->m_otherItems.erase(this->m_otherItems.begin(), this->m_otherItems.end());
   this->m_pageCount = 1;
   this->m_page = 1;
-  g_session.ClearInventoryCategoryItems(10);
+  g_session.ClearCashShopList(10);
   this->SendMsg(this, UM_REFRESH, 0, 0, 0, 0);
   this->AddCloseButton("Alt+X", 0);
 
   const int titleWidth = this->TextWidth(LookupMessage(MSI_NC_ITEM_SEARCH), 0, 0, 12, 1, 0);
   this->m_title = new UIStaticText();
-  this->m_title->SetSize(titleWidth, 12);
+  this->m_title->CreateWithSize(titleWidth, 12);
   this->m_title->SetText(LookupMessage(MSI_NC_ITEM_SEARCH), 1);
   this->m_title->Move(20, 26);
   this->AddChild(this->m_title);
 
   this->m_searchEdit = new UIEditCtrl2();
-  this->m_searchEdit->SetSize(64, 18);
+  this->m_searchEdit->CreateWithSize(64, 18);
   this->m_searchEdit->invalidatesParent = 1;
   this->m_searchEdit->flat = 0;
   this->m_searchEdit->Move(this->m_title->geometry.x + titleWidth, 22);
@@ -6740,7 +6740,7 @@ void UInCashWnd::OnCreate(int width, int height) {
       this->m_buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       this->m_buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_DISABLED, 0);
     }
-    this->m_buttons[index]->SetSize(this->m_buttons[index]->BitmapWidth(), this->m_buttons[index]->BitmapHeight());
+    this->m_buttons[index]->CreateWithSize(this->m_buttons[index]->BitmapWidth(), this->m_buttons[index]->BitmapHeight());
     this->m_buttons[index]->Move(positions[index][0], positions[index][1]);
     this->m_buttons[index]->SetId(ids[index]);
 
@@ -6796,7 +6796,7 @@ void UInCashWnd::OnCreate(int width, int height) {
   }
 
   this->m_pointEdit = new UIEditCtrl2();
-  this->m_pointEdit->SetSize(64, 14);
+  this->m_pointEdit->CreateWithSize(64, 14);
   this->m_pointEdit->invalidatesParent = 1;
   this->m_pointEdit->flat = 0;
   this->m_pointEdit->Move(358, this->geometry.height - 38);
@@ -6815,7 +6815,7 @@ void UInCashWnd::OnCreate(int width, int height) {
 
 // INLINED
 void UInCashWnd::RefreshPages() {
-  this->m_pageCount = (g_session.GetInventoryCategorySize(this->m_tab) + 7) / 8;
+  this->m_pageCount = (g_session.GetNumCashShopItems(this->m_tab) + 7) / 8;
   if (this->m_pageCount < 1) {
     this->m_pageCount = 1;
   }
@@ -6946,9 +6946,9 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
 
   case UM_REFRESH: {
     this->items.erase(this->items.begin(), this->items.end());
-    const int count = g_session.GetInventoryCategorySize(this->m_tab);
+    const int count = g_session.GetNumCashShopItems(this->m_tab);
     for (int index = 0; index < count; ++index) {
-      ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(this->m_tab, index);
+      ITEM_INFO item = g_session.GetCashShopItemInfoBySequence(this->m_tab, index);
       if (item.itemIndex > 0) {
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
           if (0xFFFF != item.bindOnEquip) {
@@ -7040,18 +7040,18 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
         break;
       }
 
-      g_session.ClearInventoryCategoryItems(10);
+      g_session.ClearCashShopList(10);
       for (int list = 0; list < 9; ++list) {
-        const int count = g_session.GetInventoryCategorySize(list);
+        const int count = g_session.GetNumCashShopItems(list);
         for (int index = 0; index < count; ++index) {
-          ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(list, index);
+          ITEM_INFO item = g_session.GetCashShopItemInfoBySequence(list, index);
           std::string name(item.displayName);
-          if (name.find(query) != std::string::npos && !g_session.HasInventorySearchItem(std::atoi(item.itemId.c_str()))) {
-            g_session.inventoryCategories[10].push_back(item);
+          if (name.find(query) != std::string::npos && !g_session.HasCashShopSearchItem(std::atoi(item.itemId.c_str()))) {
+            g_session.cashShopItems[10].push_back(item);
           }
         }
       }
-      if (g_session.GetInventoryCategorySize(10) == 0) {
+      if (g_session.GetNumCashShopItems(10) == 0) {
         g_windowMgr.Confirm(LookupMessage(MSI_NOTHING_SEARCH_ITEM), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       }
       this->m_searchEdit->SetText("");
@@ -7175,7 +7175,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       ITEM_INFO item;
       item.Assign(drag);
       item.bindOnEquip = static_cast<std::uint16_t>(this->m_dragTab);
-      g_session.MergePurchaseItemByName(item);
+      g_session.MergePurchaseItemByItemId(item);
       this->m_totalPrice += item.realPrice * item.quantity;
       if (g_session.GetNumPurchaseItems() >= 4 && g_session.GetNumPurchaseItems() < 8) {
         if (g_session.GetNumPurchaseItems() == 4) {
@@ -7194,7 +7194,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     case DRAG_ITEM_PURCHASE_CART: {
       ITEM_INFO item;
       item.Assign(drag);
-      g_session.RemovePurchaseItemByName(item);
+      g_session.RemovePurchaseItemByItemId(item);
       this->m_totalPrice -= item.realPrice * item.quantity;
       if (g_session.GetNumPurchaseItems() == 3) {
         this->m_firstOther = 0;
@@ -7271,7 +7271,7 @@ int UIItemCollectionWnd::CardSlotAt(int x, int y, int* slotX, int* slotY) {
 
   int left = 0;
   int slots = this->m_item.SlotCount();
-  if (this->m_item.IsEquipment() && !this->m_item.IsApprenticeItem() && !this->m_item.HasSpecialCard()) {
+  if (this->m_item.IsEquipment() && !this->m_item.IsPetItem() && !this->m_item.HasCreatorName()) {
     slots = 4;
   } else if (slots <= 0) {
     return -1;
@@ -7317,14 +7317,14 @@ ITEM_INFO UIEquipWnd::GetSlotItem(int slot) {
     if (this->m_viewOther == 0) {
       return g_session.GetCostumeItemAt(slot);
     }
-    return g_session.GetAlternateCostumeItemAt(slot);
+    return g_session.GetOtherPlayerCostumeItemAt(slot);
   }
 
   if (this->m_page == EQUIPMENT_PAGE_NORMAL) {
     if (this->m_viewOther == 0) {
       return g_session.GetEquippedItemAt(slot);
     }
-    return g_session.GetAlternateEquippedItemAt(slot);
+    return g_session.GetOtherPlayerEquippedItemAt(slot);
   }
 
   return ITEM_INFO(0);
@@ -7631,7 +7631,7 @@ void UIWhisperWnd::StoreInfo() {
     this->placement->x = this->geometry.x;
     this->placement->y = this->geometry.y;
   }
-  g_windowMgr.UnregisterNamedWindow(this->m_target);
+  g_windowMgr.UnregisterWhisperWindow(this->m_target);
 }
 
 // OFFSET: 0x008D88F0
@@ -7647,7 +7647,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     for (int row = 0; row < 4; ++row) {
       if (y >= this->m_listTop + row * this->m_rowHeight && y <= this->m_listTop + (row + 1) * this->m_rowHeight) {
         index = row + (this->m_page - 1) * 8;
-        int count = g_session.GetInventoryCategorySize(this->m_tab);
+        int count = g_session.GetNumCashShopItems(this->m_tab);
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
           count = static_cast<int>(this->items.size());
         }
@@ -7669,7 +7669,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
       for (int row = 0; row < 4; ++row) {
         if (y >= this->m_listTop + row * this->m_rowHeight && y <= this->m_listTop + (row + 1) * this->m_rowHeight) {
           index = this->m_page * 8 - 4 + row;
-          int count = g_session.GetInventoryCategorySize(this->m_tab);
+          int count = g_session.GetNumCashShopItems(this->m_tab);
           if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
             count = static_cast<int>(this->items.size());
           }
@@ -8149,7 +8149,7 @@ void UIPartySettingWnd::OnCreate(int width, int height) {
     const char* texts[2] = {LookupMessage(MSI_EXPDIV1), LookupMessage(MSI_EXPDIV2)};
     for (int i = 0, y = 42; y < 82; ++i, y += 20) {
       this->m_expShareButtons[i] = new UIRadioBtn();
-      this->m_expShareButtons[i]->SetSize(160, g_serviceType == ServiceBrazil ? 17 : 12);
+      this->m_expShareButtons[i]->CreateWithSize(160, g_serviceType == ServiceBrazil ? 17 : 12);
       this->m_expShareButtons[i]->Move(20, y);
       this->m_expShareButtons[i]->SetText(texts[i]);
       this->m_expShareButtons[i]->SendMsg(this, UM_SETSTATE, this->m_expShare == i, 0, 0, 0);
@@ -8160,7 +8160,7 @@ void UIPartySettingWnd::OnCreate(int width, int height) {
     }
   } else if (this->m_mode == PARTY_SETTING_LAYOUT_CREATE) {
     this->m_nameEdit = new UIEditCtrl();
-    this->m_nameEdit->SetSize(100, 20);
+    this->m_nameEdit->CreateWithSize(100, 20);
     this->m_nameEdit->Move(20, 38);
     this->m_nameEdit->maximum = 23;
     this->m_nameEdit->Background(230, 230, 230);
@@ -8171,7 +8171,7 @@ void UIPartySettingWnd::OnCreate(int width, int height) {
     const char* texts[2] = {LookupMessage(MSI_ITEMCOLLECT1), LookupMessage(MSI_ITEMCOLLECT2)};
     for (int i = 0, offset = 0; offset < 40; ++i, offset += 20) {
       this->m_itemShareButtons[i] = new UIRadioBtn();
-      this->m_itemShareButtons[i]->SetSize(160, g_serviceType == ServiceBrazil ? 17 : 12);
+      this->m_itemShareButtons[i]->CreateWithSize(160, g_serviceType == ServiceBrazil ? 17 : 12);
       this->m_itemShareButtons[i]->SetText(texts[i]);
       this->m_itemShareButtons[i]->Move(20, this->m_mode + offset + 37);
       this->m_itemShareButtons[i]->SendMsg(this, UM_SETSTATE, this->m_itemShare == i, 0, 0, 0);
@@ -8184,7 +8184,7 @@ void UIPartySettingWnd::OnCreate(int width, int height) {
   }
 
   this->m_itemDistributeButton = new UIRadioBtn();
-  this->m_itemDistributeButton->SetSize(160, g_serviceType == ServiceBrazil ? 17 : 12);
+  this->m_itemDistributeButton->CreateWithSize(160, g_serviceType == ServiceBrazil ? 17 : 12);
   this->m_itemDistributeButton->Move(20, this->m_mode + 102);
   this->m_itemDistributeButton->SetText(LookupMessage(MSI_ITEMDIV1));
   this->m_itemDistributeButton->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
@@ -8213,7 +8213,7 @@ void UIPartySettingWnd::OnCreate(int width, int height) {
       button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(positions[i][0], positions[i][1]);
       button->SetId(ids[i]);
       this->AddChild(button);
@@ -8423,7 +8423,7 @@ void UINoticeConfirmWnd::OnCreate(int width, int height) {
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
     this->AddChild(button);
@@ -8454,7 +8454,7 @@ void UINotifyLevelUpWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + names[i] + "_off.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i] + "_off.bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[i] + "_on.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(0, positions[i]);
     button->SetId(ids[i]);
     this->AddChild(button);
@@ -8474,7 +8474,7 @@ void UINotifyQuestWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + names[i] + "_off.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i] + "_off.bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[i] + "_on.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(0, positions[i]);
     button->SetId(ids[i]);
     this->AddChild(button);
@@ -8485,7 +8485,7 @@ void UINotifyQuestWnd::OnCreate(int, int) {
 // FUNCTION: fn_12188
 void UINpcEditDialogWnd::OnCreate(int, int) {
   this->edit = new UIEditCtrl();
-  this->edit->SetSize(this->geometry.width - 77, 16);
+  this->edit->CreateWithSize(this->geometry.width - 77, 16);
   this->edit->Move(15, 22);
   this->edit->maximum = 12;
   this->edit->Background(232, 232, 232);
@@ -8502,7 +8502,7 @@ void UINpcEditDialogWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, y);
     button->SetId(ID_OK);
     this->AddChild(button);
@@ -8515,7 +8515,7 @@ void UINpcEditDialogWnd::OnCreate(int, int) {
 // FUNCTION: fn_12189
 void UINpcTextEditDialogWnd::OnCreate(int, int) {
   this->edit = new UIEditCtrl();
-  this->edit->SetSize(this->geometry.width - 77, 16);
+  this->edit->CreateWithSize(this->geometry.width - 77, 16);
   this->edit->Move(15, 22);
   this->edit->maximum = 70;
   this->edit->Background(232, 232, 232);
@@ -8533,7 +8533,7 @@ void UINpcTextEditDialogWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, y);
     button->SetId(ID_OK);
     this->AddChild(button);
@@ -8555,7 +8555,7 @@ void UIQuitWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
     this->AddChild(button);
@@ -8583,7 +8583,7 @@ void UIRestartWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
     this->AddChild(button);
@@ -8599,7 +8599,7 @@ void UIWaitWnd::OnCreate(int width, int height) {
   this->m_button->SetBitmap("유저인터페이스\\btn_cancel.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_button->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_button->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
+  this->m_button->CreateWithSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
   this->m_button->Move((width - this->m_button->BitmapWidth()) / 2, 50);
   this->m_button->SetId(ID_CANCEL);
   this->m_button->SetTooltip("");
@@ -8629,7 +8629,7 @@ namespace {
 // FUNCTION: fn_12190
 void UIPartyInvitationToWnd::OnCreate(int, int) {
   this->m_edit = new UIEditCtrl();
-  this->m_edit->SetSize(120, 20);
+  this->m_edit->CreateWithSize(120, 20);
   this->m_edit->Move(20, 42);
   this->m_edit->maximum = 23;
   this->m_edit->Background(230, 230, 230);
@@ -8647,7 +8647,7 @@ void UIPartyInvitationToWnd::OnCreate(int, int) {
       button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(positions[i][0], positions[i][1]);
       button->SetId(ids[i]);
       this->AddChild(button);
@@ -8826,7 +8826,7 @@ int UIMixAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       g_windowMgr.CloseWindow(WID_ITEMSELLWND2);
       mode->SendMsg(MM_ITEMLISTWIN_RES, 0, 0, 0, 0);
       g_windowMgr.CloseWindow(WID_MIXACCEPTWND);
-      g_session.ClearTradeItems();
+      g_session.ClearNpcShopLists();
       break;
     }
     case ID_CANCEL:
@@ -8957,8 +8957,8 @@ int UISkillDescribeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
     if (g_session.m_hotkeyScript->Call("GetSkillDescript", "ddd>s", g_session.m_job, static_cast<int>(a), b == 0 && c == 0 && d == 1, &description)) {
       const std::string text = description;
       if (!text.empty()) {
-        if (g_session.FindShopId("") != -1) {
-          const int delay = g_session.GetShopEntry(1, this->m_skillId).first;
+        if (g_session.FindModifiedItemSkillListId("") != -1) {
+          const int delay = g_session.GetModifiedItemSkillEntry(1, this->m_skillId).first;
           if (delay != 0) {
             const int seconds = static_cast<int>(delay * 0.1);
             const std::string line = FormatOwnedString(LookupMessage(MSI_NEWSEIGEMODE_SKILL), seconds, delay % 10);
@@ -8969,7 +8969,7 @@ int UISkillDescribeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
         std::vector<char> buffer;
         for (std::size_t index = 0; index < lines.size(); ++index) {
           buffer.resize(lines[index].size() + 4);
-          StringFormat(buffer.data(), buffer.size(), static_cast<std::size_t>(-1), "%s%s", g_serverLanguage->Prefix(true), lines[index].c_str());
+          StringFormat(buffer.data(), buffer.size(), static_cast<std::size_t>(-1), "%s%s", g_serverLanguage->CharsetPrefix(true), lines[index].c_str());
           if (static_cast<int>(this->m_text->lines.size()) < 2) {
             this->m_text->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(buffer.data()), 0, 1, 1);
           } else {
@@ -9133,7 +9133,7 @@ int UIYourItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 // FUNCTION: fn_12192
 void UIPasswordWnd::OnCreate(int, int) {
   this->m_edit = new UIEditCtrl();
-  this->m_edit->SetSize(90, 16);
+  this->m_edit->CreateWithSize(90, 16);
   this->m_edit->Move(15, 22);
   this->m_edit->maximum = 8;
   this->m_edit->Background(232, 232, 232);
@@ -9143,7 +9143,7 @@ void UIPasswordWnd::OnCreate(int, int) {
   g_windowMgr.SetFocus(this->m_edit);
 
   this->itemTitle = new UIStaticText();
-  this->itemTitle->SetSize(this->geometry.width - 30, 15);
+  this->itemTitle->CreateWithSize(this->geometry.width - 30, 15);
   this->itemTitle->Move(15, 6);
   this->itemTitle->SetText(LookupMessage(MSI_ENTER_PASSWORD), 0);
   this->AddChild(this->itemTitle);
@@ -9156,7 +9156,7 @@ void UIPasswordWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, y);
     button->SetId(ID_OK);
     this->AddChild(button);
@@ -9751,7 +9751,7 @@ void UIBookWnd::Paint() {
 void UICardItemIllustWnd::Paint() {
   this->DrawTitleBar(false, "", 0);
   if (this->m_bitmapPath.size() != 0) {
-    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_bitmapPath.c_str())));
+    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapPath.c_str())));
     this->DrawBitmap(0, 17, bitmap, false);
   }
 
@@ -9948,7 +9948,7 @@ std::vector<unsigned char> UIItemIdentifyWnd::GetReplayData() {
       *index++ = static_cast<std::int16_t>(item->itemIndex);
     }
   }
-  AppendReplayRecord(records, MakeFramedMessage(REPLAY_CHUNK_ITEM_IDENTIFY_BEGIN + 3, packet));
+  AppendReplayRecord(records, BuildReplayChunk(REPLAY_CHUNK_ITEM_IDENTIFY_BEGIN + 3, packet));
 
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEM_IDENTIFY_BEGIN + 1, nullptr, 0));
   return records;
@@ -9971,7 +9971,7 @@ std::vector<unsigned char> UIItemCompositionWnd::GetReplayData() {
       *index++ = static_cast<std::int16_t>(item->itemIndex);
     }
   }
-  AppendReplayRecord(records, MakeFramedMessage(REPLAY_CHUNK_ITEM_COMPOSITION_BEGIN + 3, packet));
+  AppendReplayRecord(records, BuildReplayChunk(REPLAY_CHUNK_ITEM_COMPOSITION_BEGIN + 3, packet));
 
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEM_COMPOSITION_BEGIN + 1, nullptr, 0));
   return records;
@@ -10017,7 +10017,7 @@ int UINotifyItemObtainWnd::DrawObtainedItemName(int x, int y, int width, ITEM_IN
 // OFFSET: 0x008EF5D0
 // FUNCTION: fn_12234
 void UINotifyItemObtainWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
   if (this->m_itemId.size() != 0) {
     this->DrawItemIconFromId(13, 5, this->m_itemId.c_str(), this->m_identified);
   }
@@ -10032,7 +10032,7 @@ void UIWhisperWnd::OnCreate(int, int) {
   this->m_message0 = ID_OK;
 
   this->m_resizer = new UIResizer();
-  this->m_resizer->SetSize(16, 16);
+  this->m_resizer->CreateWithSize(16, 16);
   this->m_resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->m_resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -10040,7 +10040,7 @@ void UIWhisperWnd::OnCreate(int, int) {
   this->AddChild(this->m_resizer);
 
   this->m_edit = new UIChatEditCtrl();
-  this->m_edit->SetSize(this->geometry.width - 30, 16);
+  this->m_edit->CreateWithSize(this->geometry.width - 30, 16);
   this->m_edit->Move(3, this->geometry.height - 18);
   this->m_edit->maximum = 70;
   this->m_edit->Background(255, 0, 255);
@@ -10083,7 +10083,7 @@ int UIAutoMessageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
   if (a == ID_OK) {
     g_session.autoReplyText = this->m_edit->Text();
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_AUTO_MSG_ON)), 0x64FFFF, 0, 0, 0);
-    g_windowMgr.RestoreInput();
+    g_windowMgr.FocusFirstEdit();
     g_windowMgr.CloseWindow(WID_AUTOMESSAGEWND);
   }
   return 0;
@@ -10183,7 +10183,7 @@ void UISecondPasswordInputWnd::Paint() {
 // FUNCTION: fn_12260
 void UInCashWnd::Paint() {
   if (auto* background =
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\NC_BackGround3.bmp")))) {
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\NC_BackGround3.bmp")))) {
     this->DrawBitmap(0, 0, background, false);
   }
 
@@ -10227,7 +10227,7 @@ void UIExchangeWnd::OnProcess() {
 
   char text[24];
   std::sprintf(text, "%s ", this->zenyEdit->Text());
-  if (!g_session.IsNumberWithCommas(text)) {
+  if (!g_session.RemoveNumberCommas(text)) {
     g_windowMgr.Confirm(LookupMessage(MSI_CAN_INPUT_NUMBER_ONLY), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     this->zenyEdit->SetText(this->m_moneyText.c_str());
     g_windowMgr.SetFocus(this->zenyEdit);
@@ -10259,7 +10259,7 @@ void UIExchangeWnd::OnProcess() {
 
 // OFFSET: 0x008D2CA0
 // FUNCTION: fn_45663
-void UIItemCollectionWnd::DrawComparisonBox(int x, int y, int width, int height) {
+void UIItemCollectionWnd::DrawWindowSkinBox(int x, int y, int width, int height) {
   const char* prefix = this->m_kind != WID_ITEMCOLLECTION_COMPARISONWND ? "유저인터페이스\\sysbox_" : "유저인터페이스\\basic_interface\\sysbox_comparison_";
   this->DrawSkinBox(prefix, x, y, width, height, true);
 }
@@ -10292,24 +10292,24 @@ void UIItemCollectionWnd::Paint() {
 
   if (this->m_kind == WID_ITEMCOLLECTION_COMPARISONWND || this->m_kind == WID_COMBINEDCARDITEMCOLLECTION_COMPARISONWND) {
     this->DrawSkinBox("유저인터페이스\\basic_interface\\sysbox_comparison_", 0, 0, this->geometry.width, bottom, true);
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\collection_Comparison_bg.bmp"))), true);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\collection_Comparison_bg.bmp"))), true);
   } else if (0 < this->m_item.grade) {
     const int width = this->geometry.width;
     this->DrawSkinBox(FormatOwnedString("유저인터페이스\\sysbox_g%d_", this->m_item.grade).c_str(), 0, 0, width, bottom, false);
     this->DrawBitmap(
       0, 0,
       static_cast<CBitmapRes*>(
-        ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\basic_interface\\collection_bg_g%d.bmp", this->m_item.grade).c_str()))
+        ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\basic_interface\\collection_bg_g%d.bmp", this->m_item.grade).c_str()))
       ),
       true
     );
   } else {
     this->DrawSkinBox("유저인터페이스\\sysbox_", 0, 0, this->geometry.width, bottom, true);
-    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\collection_bg.bmp"))), true);
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\collection_bg.bmp"))), true);
   }
 
   if (this->m_bitmapName.size() > 0) {
-    this->DrawBitmap(10, 11, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_bitmapName.c_str()))), true);
+    this->DrawBitmap(10, 11, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_bitmapName.c_str()))), true);
   }
   this->DrawFittedItemName(90, 10, &this->m_item, this->m_item.identified ? 0 : 0x808080, 0, 12, 0);
 
@@ -10340,9 +10340,9 @@ void UIItemCollectionWnd::Paint() {
       }
     }
 
-    if (!this->m_item.HasSpecialCard()) {
+    if (!this->m_item.HasCreatorName()) {
       const int top = bottom + offset;
-      this->DrawComparisonBox(0, top, this->geometry.width, 29);
+      this->DrawWindowSkinBox(0, top, this->geometry.width, 29);
       const int y = top + 2;
       int slot = 0;
       for (int x = 4; x < 104; x += 25, ++slot) {
@@ -10350,13 +10350,13 @@ void UIItemCollectionWnd::Paint() {
         if (card > 0) {
           this->DrawItemIconFromId(x, y, FormatOwnedString("%d", card).c_str(), 0);
         } else {
-          CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\empty_card_slot.bmp")));
+          CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\empty_card_slot.bmp")));
           if (this->m_kind == WID_ITEMCOLLECTION_COMPARISONWND) {
             const char* name = slot >= this->m_item.SlotCount() ? "유저인터페이스\\basic_interface\\comparison_disable_card_slot.bmp"
                                                                 : "유저인터페이스\\basic_interface\\comparison_empty_card_slot.bmp";
-            bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+            bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
           } else if (slot >= this->m_item.SlotCount()) {
-            bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\disable_card_slot.bmp")));
+            bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\disable_card_slot.bmp")));
           }
           this->DrawBitmap(x, y, bitmap, true);
         }
@@ -10375,7 +10375,7 @@ void UIItemCollectionWnd::Paint() {
 // FUNCTION: fn_12158
 void UIAutoMessageWnd::OnCreate(int, int) {
   this->m_edit = new UIEditCtrl();
-  this->m_edit->SetSize(this->geometry.width - 77, 16);
+  this->m_edit->CreateWithSize(this->geometry.width - 77, 16);
   this->m_edit->Move(15, 22);
   this->m_edit->maximum = 100;
   this->m_edit->Background(232, 232, 232);
@@ -10391,7 +10391,7 @@ void UIAutoMessageWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, y);
     button->SetId(ID_OK);
     this->AddChild(button);
@@ -10411,7 +10411,7 @@ void UInCash_CallWnd::OnCreate(int, int) {
     button->SetBitmap((prefix + names[index] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[index] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[index] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(0, positions[index]);
     button->SetId(ids[index]);
     this->AddChild(button);
@@ -10589,7 +10589,7 @@ void UILoadingWnd::OnCreate(int, int) {
   static int s_loadingScreenIndex;
 
   this->m_progressBar = new UIBarGraph2();
-  this->m_progressBar->SetSize(240, 15);
+  this->m_progressBar->CreateWithSize(240, 15);
   this->m_progressBar->Move(0, 0);
   this->m_progressBar->SetValue(0.0f);
   unsigned red, green, blue;
@@ -10616,8 +10616,8 @@ void UILoadingWnd::OnCreate(int, int) {
     std::strcpy(name, "유저인터페이스\\loading00.jpg");
   }
 
-  ResourceMgr::Instance().Load(Resolve(name));
-  g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name))));
+  ResourceMgr::Instance().Load(ResolveUiFileName(name));
+  g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name))));
 }
 // OFFSET: 0x008C8A50
 // FUNCTION: fn_11966
@@ -10633,7 +10633,7 @@ UIPetEggListWnd::~UIPetEggListWnd() = default;
 // FUNCTION: fn_12096
 void UIEquipWnd::DrawEquipSlots() {
   if (this->m_page == EQUIPMENT_PAGE_COSTUME) {
-    auto* frame = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\equipwin_special.bmp")));
+    auto* frame = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\equipwin_special.bmp")));
     if (frame) {
       this->DrawBitmap(0, this->m_contentTop + 14, frame, false);
     }
@@ -10642,8 +10642,8 @@ void UIEquipWnd::DrawEquipSlots() {
   int iconX[2] = {6, 251};
   int nameX[2] = {28, 167};
   const int rowOffsets[4] = {0, 26, 52, 78};
-  int shopId = g_session.FindShopId("");
-  if (g_session.GetShopType(shopId)) {
+  int shopId = g_session.FindModifiedItemSkillListId("");
+  if (g_session.GetModifiedItemSkillListFlag(shopId)) {
     shopId = -1;
   }
 
@@ -10653,12 +10653,12 @@ void UIEquipWnd::DrawEquipSlots() {
       if (this->m_viewOther == 0) {
         item = g_session.GetCostumeItemAt(slot);
       } else {
-        item = g_session.GetAlternateCostumeItemAt(slot);
+        item = g_session.GetOtherPlayerCostumeItemAt(slot);
       }
     } else if (this->m_viewOther == 0) {
       item = g_session.GetEquippedItemAt(slot);
     } else {
-      item = g_session.GetAlternateEquippedItemAt(slot);
+      item = g_session.GetOtherPlayerEquippedItemAt(slot);
     }
 
     if (item.itemIndex > 0) {
@@ -10677,22 +10677,22 @@ void UIEquipWnd::DrawEquipSlots() {
         if (slot < 8) {
           this->DrawBitmap(
             iconX[slot / 4], this->m_contentTop + 56 + (slot % 4) * 26,
-            static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))),
+            static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))),
             true
           );
         } else {
           this->DrawBitmap(
             iconX[slot % 4], this->m_contentTop + 30,
-            static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))),
+            static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))),
             true
           );
         }
       }
 
-      if (shopId != -1 && g_session.GetShopEntry(0, std::atoi(item.itemId.c_str())).first == 0) {
+      if (shopId != -1 && g_session.GetModifiedItemSkillEntry(0, std::atoi(item.itemId.c_str())).first == 0) {
         const int row = slot % 4;
         const int column = slot < 8 ? slot / 4 : row;
-        auto* banned = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\ban.bmp")));
+        auto* banned = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\ban.bmp")));
         int y = (row + 1) * 26 + this->m_contentTop;
         const int top = this->m_contentTop;
         y = slot >= 8 ? top : y;
@@ -10709,7 +10709,7 @@ void UIEquipWnd::RefreshTitleList() {
   this->m_titleList->Clear();
   this->m_titleList->AddLine(LookupMessage(MSI_TAKEOFF_TITLE), 0);
   for (std::vector<int>::iterator it = g_session.jobTitles.begin(); it != g_session.jobTitles.end(); ++it) {
-    const std::string title = g_session.GetJobTitleString(*it);
+    const std::string title = g_session.GetTitleString(*it);
     this->m_titleList->AddLine(title.c_str(), *it);
   }
 }
@@ -10793,17 +10793,17 @@ void UIEquipWnd::OnLBtnDown(int x, int y) {
   }
 
   if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
-    if (g_windowMgr.GetHoverWindow() && item.identified != 0) {
-      if (g_windowMgr.GetHoverWindow()->geometry.id == ID_NPC_TEXT_EDIT) {
+    if (g_windowMgr.GetFocusWindow() && item.identified != 0) {
+      if (g_windowMgr.GetFocusWindow()->geometry.id == ID_NPC_TEXT_EDIT) {
         g_windowMgr.npcTextEditDialogWnd->InsertItemTag(item);
-      } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_WHISPER_EDIT) {
-        static_cast<UIChatEditCtrl*>(g_windowMgr.GetHoverWindow())->InsertItemLink(item);
-      } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_CHAT_EDIT) {
+      } else if (g_windowMgr.GetFocusWindow()->geometry.id == ID_WHISPER_EDIT) {
+        static_cast<UIChatEditCtrl*>(g_windowMgr.GetFocusWindow())->InsertItemLink(item);
+      } else if (g_windowMgr.GetFocusWindow()->geometry.id == ID_CHAT_EDIT) {
         ChatWindow()->m_chatEdit->InsertItemLink(item);
-      } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_RODEX_COMPOSE_EDIT) {
+      } else if (g_windowMgr.GetFocusWindow()->geometry.id == ID_RODEX_COMPOSE_EDIT) {
         g_windowMgr.rodexComposeWnd->InsertItemTag(item);
-      } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_CHATROOM_EDIT) {
-        static_cast<UIChatEditCtrl*>(g_windowMgr.GetHoverWindow())->InsertItemLink(item);
+      } else if (g_windowMgr.GetFocusWindow()->geometry.id == ID_CHATROOM_EDIT) {
+        static_cast<UIChatEditCtrl*>(g_windowMgr.GetFocusWindow())->InsertItemLink(item);
       }
     }
   }
@@ -10841,7 +10841,7 @@ void UInCashWnd::OnLBtnDblClk(int x, int y) {
 
   g_modeMgr.GetGameMode();
   this->m_selected = ~this->m_selected;
-  g_session.RemovePurchaseItemByName(item);
+  g_session.RemovePurchaseItemByItemId(item);
   this->m_totalPrice -= item.realPrice * item.quantity;
   this->m_otherItems.erase(this->m_otherItems.begin(), this->m_otherItems.end());
 
@@ -11025,7 +11025,7 @@ void UITipboxWnd::OnProcess() {
     }
     this->Invalidate();
   }
-  if (g_itemTagOwner->HasImages() == true) {
+  if (g_itemTagOwner->HasAnimations() == true) {
     this->Invalidate();
   }
   this->ProcessAnimations();
@@ -11119,19 +11119,19 @@ void UITipboxWnd::Paint() {
   this->ClearSurface(0xFFFF00FF);
   this->DrawTitleBar(true, LookupMessage(MSI_TIPBOX), 0);
 
-  this->DrawBitmap(0, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\tipbox\\TipboxBG.bmp"))), false);
+  this->DrawBitmap(0, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\tipbox\\TipboxBG.bmp"))), false);
 
   if (this->IsSearchResultsVisible()) {
     const char* path = g_itemTagOwner->HasSearchResults() == true ? "유저인터페이스\\tipbox\\img_loading.bmp"
                                                                : "유저인터페이스\\tipbox\\img_NoSearchResults.bmp";
-    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
     this->DrawBitmap(1, 17, bitmap, false);
   } else {
     CTipBoxMgr* manager = g_itemTagOwner;
     switch (manager->m_image.kind) {
     case TIP_BOX_IMAGE_BITMAP:
       if (manager->m_currentEntry.imageCell == 5 && manager->m_currentEntry.imageScalePercent == 100) {
-        this->DrawBitmap(1, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((manager->m_currentEntry.bitmapName + ".bmp").c_str()))), false);
+        this->DrawBitmap(1, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((manager->m_currentEntry.bitmapName + ".bmp").c_str()))), false);
       } else {
         CTexture* texture = g_texMgr.Load(manager->m_image.path.c_str(), 0, false, true, false);
         this->geometry.surface->DrawScaledSurface(
@@ -11160,14 +11160,14 @@ void UITipboxWnd::Paint() {
       break;
     }
     case TIP_BOX_IMAGE_NONE:
-      this->DrawBitmap(1, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\tipbox\\img_noImage.bmp"))), false);
+      this->DrawBitmap(1, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\tipbox\\img_noImage.bmp"))), false);
       break;
     }
   }
 
   this->PaintAnimations();
-  this->DrawBitmap(241, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\tipbox\\bg_tipbox.bmp"))), false);
-  this->DrawBitmap(0, 337, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\tipbox\\btnbar_bottom.bmp"))), false);
+  this->DrawBitmap(241, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\tipbox\\bg_tipbox.bmp"))), false);
+  this->DrawBitmap(0, 337, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\tipbox\\btnbar_bottom.bmp"))), false);
 }
 
 // OFFSET: 0x008E9370
@@ -11185,7 +11185,7 @@ void UITipOfTheDayWnd::OnCreate(int width, int height) {
     button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], positions[index][1]);
     button->SetId(ids[index]);
     button->SetTooltip(tooltips[index]);
@@ -11204,7 +11204,7 @@ void UITipOfTheDayWnd::OnCreate(int width, int height) {
 
   this->m_showTipsAtStartup = g_window315Enabled;
   UICheckBox* checkBox = new UICheckBox();
-  checkBox->SetSize(this->TextWidth(LookupMessage(MSI_SHOWTIPSATSTARTUP), 0, 0, 12, 0, 0) + 12, 12);
+  checkBox->CreateWithSize(this->TextWidth(LookupMessage(MSI_SHOWTIPSATSTARTUP), 0, 0, 12, 0, 0) + 12, 12);
   checkBox->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_SHOWTIPSATSTARTUP));
   checkBox->Move(10, height - 20);
   checkBox->SetChecked(this->m_showTipsAtStartup);
@@ -11232,7 +11232,7 @@ void UITipboxWnd::OnCreate(int width, int) {
   g_skinInfo.PaletteChannels(2, 2, red, green, blue);
 
   this->tipViewer = new UITagTextViewer();
-  this->tipViewer->SetSize(226, 245);
+  this->tipViewer->CreateWithSize(226, 245);
   {
     UITagTextViewer* viewer = this->tipViewer;
     const COLORREF rgb = RGB(red, green, blue);
@@ -11247,7 +11247,7 @@ void UITipboxWnd::OnCreate(int width, int) {
   int y = 50;
   for (UIStaticText** titles = this->m_titleTexts; y < 90; ++titles) {
     *titles = new UIStaticText();
-    (*titles)->SetSize(220, 18);
+    (*titles)->CreateWithSize(220, 18);
     (*titles)->SetText("", 0);
     (*titles)->SetFont(0, 13, 1, 0);
     (*titles)->SetColor(44, 77, 160);
@@ -11259,7 +11259,7 @@ void UITipboxWnd::OnCreate(int width, int) {
   TipBoxEntry& entry = g_itemTagOwner->SelectRandomTip();
 
   this->m_pageText = new UIStaticText();
-  this->m_pageText->SetSize(150, 20);
+  this->m_pageText->CreateWithSize(150, 20);
   this->m_pageText->SetText("1", 0);
   this->m_pageText->SetFont(0, 12, 1, 0);
   this->m_pageText->SetColor(44, 77, 160);
@@ -11267,7 +11267,7 @@ void UITipboxWnd::OnCreate(int width, int) {
 
   const std::string separator = "/";
   this->m_pageTotalText = new UIStaticText();
-  this->m_pageTotalText->SetSize(90, 15);
+  this->m_pageTotalText->CreateWithSize(90, 15);
   this->m_pageTotalText->SetText((separator + IntToString(static_cast<int>(entry.paragraphs.size()), 0)).c_str(), 0);
   this->m_pageTotalText->SetFont(0, 12, 0, 0);
   this->m_pageTotalText->SetColor(44, 77, 160);
@@ -11277,13 +11277,13 @@ void UITipboxWnd::OnCreate(int width, int) {
   searchButton->SetBitmap("유저인터페이스\\tipbox\\btn_searchbar_normal.bmp", BUTTON_STATE_NORMAL, 0);
   searchButton->SetBitmap("유저인터페이스\\tipbox\\btn_searchbar_over.bmp", BUTTON_STATE_HOVER, 0);
   searchButton->SetBitmap("유저인터페이스\\tipbox\\btn_searchbar_press.bmp", BUTTON_STATE_PRESSED, 0);
-  searchButton->SetSize(searchButton->BitmapWidth(), searchButton->BitmapHeight());
+  searchButton->CreateWithSize(searchButton->BitmapWidth(), searchButton->BitmapHeight());
   searchButton->Move(448, 21);
   searchButton->SetId(ID_FIND);
   this->AddChild(searchButton);
 
   UICheckBox* checkBox = new UICheckBox();
-  checkBox->SetSize(this->TextWidth(LookupMessage(MSI_TIPBOX_START_OPEN), 0, 0, 12, 0, 0) + 12, 14);
+  checkBox->CreateWithSize(this->TextWidth(LookupMessage(MSI_TIPBOX_START_OPEN), 0, 0, 12, 0, 0) + 12, 14);
   checkBox->SetImages("유저인터페이스\\tipbox\\checkBox_check.bmp", "유저인터페이스\\tipbox\\checkBox.bmp", LookupMessage(MSI_TIPBOX_START_OPEN));
   checkBox->Move(9, 347);
   checkBox->SetChecked(this->showAtStartup);
@@ -11294,14 +11294,14 @@ void UITipboxWnd::OnCreate(int width, int) {
   closeButton->SetBitmap("유저인터페이스\\tipbox\\btn_close_normal.bmp", BUTTON_STATE_NORMAL, 0);
   closeButton->SetBitmap("유저인터페이스\\tipbox\\btn_close_over.bmp", BUTTON_STATE_HOVER, 0);
   closeButton->SetBitmap("유저인터페이스\\tipbox\\btn_close_press.bmp", BUTTON_STATE_PRESSED, 0);
-  closeButton->SetSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
+  closeButton->CreateWithSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
   closeButton->SetText(LookupMessage(MSI_BOOK_CLOSE));
   closeButton->Move(415, 341);
   closeButton->SetId(ID_CLOSE);
   this->AddChild(closeButton);
 
   this->searchEdit = new UIEditCtrl4();
-  this->searchEdit->SetSize(193, 15);
+  this->searchEdit->CreateWithSize(193, 15);
   this->searchEdit->maximum = 150;
   this->searchEdit->TextColor(0, 0, 0, 0xFFFFFFFF);
   static_cast<UIEditCtrl4*>(this->searchEdit)->SetPlaceholderEnabled(true);
@@ -11316,7 +11316,7 @@ void UITipboxWnd::OnCreate(int width, int) {
   this->previousButton->SetBitmap("유저인터페이스\\tipbox\\bt_arrowL_on.bmp", BUTTON_STATE_HOVER, 0);
   this->previousButton->SetBitmap("유저인터페이스\\tipbox\\bt_arrowL_on.bmp", BUTTON_STATE_PRESSED, 0);
   this->previousButton->SetBitmap("유저인터페이스\\tipbox\\bt_arrowL_off.bmp", BUTTON_STATE_DISABLED, 0);
-  this->previousButton->SetSize(this->previousButton->BitmapWidth(), this->previousButton->BitmapHeight());
+  this->previousButton->CreateWithSize(this->previousButton->BitmapWidth(), this->previousButton->BitmapHeight());
   this->previousButton->Move(415, 319);
   this->previousButton->SetId(ID_PREV);
   this->AddChild(this->previousButton);
@@ -11326,7 +11326,7 @@ void UITipboxWnd::OnCreate(int width, int) {
   this->nextButton->SetBitmap("유저인터페이스\\tipbox\\bt_arrowR_on.bmp", BUTTON_STATE_HOVER, 0);
   this->nextButton->SetBitmap("유저인터페이스\\tipbox\\bt_arrowR_on.bmp", BUTTON_STATE_PRESSED, 0);
   this->nextButton->SetBitmap("유저인터페이스\\tipbox\\bt_arrowR_off.bmp", BUTTON_STATE_DISABLED, 0);
-  this->nextButton->SetSize(this->nextButton->BitmapWidth(), this->nextButton->BitmapHeight());
+  this->nextButton->CreateWithSize(this->nextButton->BitmapWidth(), this->nextButton->BitmapHeight());
   this->nextButton->Move(462, 319);
   this->nextButton->SetId(ID_NEXT);
   this->AddChild(this->nextButton);
@@ -11345,7 +11345,7 @@ void UITipboxWnd::OnCreate(int width, int) {
   this->tagButton->SetBitmap("유저인터페이스\\tipbox\\bt_tagcatch_mouseon.bmp", BUTTON_STATE_HOVER, 0);
   this->tagButton->SetBitmap("유저인터페이스\\tipbox\\bt_tagcatch_pressed.bmp", BUTTON_STATE_PRESSED, 0);
   this->tagButton->SetBitmap("유저인터페이스\\tipbox\\bt_tagcatch_disabled.bmp", BUTTON_STATE_DISABLED, 0);
-  this->tagButton->SetSize(this->tagButton->BitmapWidth(), this->tagButton->BitmapHeight());
+  this->tagButton->CreateWithSize(this->tagButton->BitmapWidth(), this->tagButton->BitmapHeight());
   this->tagButton->Move(450, 47);
   this->tagButton->SetId(ID_CATCH_TIP_TAG);
   this->AddChild(this->tagButton);
@@ -11390,7 +11390,7 @@ void UIStorePasswordInputWnd::Paint() {
       button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(positions[i][0], positions[i][1]);
       button->SetId(ids[i]);
       this->AddChild(button);
@@ -11422,7 +11422,7 @@ void UIStorePasswordInputWnd::Paint() {
       button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       if (i == digitCount) {
         button->Move(positions[digitCount][0], positions[digitCount][1]);
       } else {
@@ -11540,7 +11540,7 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
     case ID_CANCEL:
       if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
-        g_windowMgr.Schedule(this);
+        g_windowMgr.RetireWindow(this);
       }
       break;
 
@@ -11891,7 +11891,7 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     case ID_CANCEL:
       if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
-        g_windowMgr.Schedule(this);
+        g_windowMgr.RetireWindow(this);
       }
       break;
 
@@ -12255,14 +12255,14 @@ void UIEquipWnd::RefreshLook()
 char* UIBookWnd::StripColorCodes(const char* text) {
   const unsigned length = static_cast<unsigned>(std::strlen(text));
   const char* const end = text + length;
-  const char* const marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  const char* const marker = text + TextContext::FindCharsetMarker(text, static_cast<unsigned>(end - text));
   std::uint32_t color = 0;
   char* segmentBuffer = new char[length + 1];
   char* result = new char[length + 1];
   *result = '\0';
   while (text < end) {
     const char* const start = ParseColorCode(text, color);
-    text = SegmentEnd(start, end);
+    text = FindNextColorCode(start, end);
     std::string segment(start, text);
     if (marker != nullptr && *marker != '\0') {
       segment.insert(segment.begin(), marker, marker + 3);
@@ -12296,8 +12296,8 @@ void UIBookWnd::OnProcess() {
     if (balloon == nullptr) {
       balloon = new UITransBalloonText();
       this->m_balloon = balloon;
-      balloon->SetSize(8, 8);
-      g_windowMgr.AddRenderedFront(this->m_balloon);
+      balloon->CreateWithSize(8, 8);
+      g_windowMgr.AddRenderedAtBack(this->m_balloon);
       balloon = this->m_balloon;
     }
     const char* stripped = this->StripColorCodes(this->m_lines[this->m_autoLine].c_str());
@@ -12311,7 +12311,7 @@ void UIBookWnd::OnProcess() {
   } else {
     this->m_autoTick = 0;
     if (this->m_balloon != nullptr) {
-      g_windowMgr.Schedule(this->m_balloon);
+      g_windowMgr.RetireWindow(this->m_balloon);
       this->m_balloon = nullptr;
     }
     g_windowMgr.CloseWindow(WID_BOOKWND);
@@ -12325,7 +12325,7 @@ void UITipboxWnd::PaintAnimations() {
   for (unsigned int i = 0; i < this->m_animations.size(); ++i) {
     path = "유저인터페이스\\tipbox\\ico_effect" + IntToString(this->m_animations[i].kind, 0) + ".bmp";
     if (this->m_animations[i].visible == true) {
-      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path.c_str())));
       this->DrawBitmap(
         static_cast<int>(this->m_animations[i].x), static_cast<int>(this->m_animations[i].y), bitmap, true
       );
@@ -12334,7 +12334,7 @@ void UITipboxWnd::PaintAnimations() {
 
   for (unsigned int i = 0; i < this->m_dots.size(); ++i) {
     if (this->m_dots[i].visible == true) {
-      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\tipbox\\ico_effect6.bmp")));
+      auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\tipbox\\ico_effect6.bmp")));
       this->DrawBitmap(static_cast<int>(this->m_dots[i].x), static_cast<int>(this->m_dots[i].y), bitmap, true);
     }
   }
@@ -12354,14 +12354,14 @@ int UIFrameWnd::BuildItemName(
 
   if (item->identified) {
     const int* cards = item->cards;
-    if (item->itemType == TYPE_ARMOR && item->IsApprenticeItem() == true && cards[3] == 1) {
-      *cursor += item->Apprentice(*cursor, capacity, 1);
+    if (item->itemType == TYPE_ARMOR && item->IsPetItem() == true && cards[3] == 1) {
+      *cursor += item->NamedPet(*cursor, capacity, 1);
       breaks->push_back(*cursor);
     }
 
     if (cards[0] == 254 && cards[1] == 0) {
       if (item->refiningLevel > 0) {
-        *cursor += item->Refine(*cursor, capacity, 1);
+        *cursor += item->RefiningLevel(*cursor, capacity, 1);
         breaks->push_back(*cursor);
       }
       if (0 < item->grade) {
@@ -12376,7 +12376,7 @@ int UIFrameWnd::BuildItemName(
           *cursor += bytes;
           *creatorColor = 0xE04040;
         } else {
-          g_windowMgr.RegisterWindow(this);
+          g_windowMgr.RegisterForRedraw(this);
           const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
           if (error == 0 || error == STRUNCATE) {
             const std::size_t bytes = strnlen_s(*cursor, *remaining);
@@ -12401,7 +12401,7 @@ int UIFrameWnd::BuildItemName(
           *cursor += bytes;
           *creatorColor = 0xE04040;
         } else {
-          g_windowMgr.RegisterWindow(this);
+          g_windowMgr.RegisterForRedraw(this);
           const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
           if (error == 0 || error == STRUNCATE) {
             const std::size_t bytes = strnlen_s(*cursor, *remaining);
@@ -12414,7 +12414,7 @@ int UIFrameWnd::BuildItemName(
       }
     } else if (item->IsEquipment()) {
       if (item->refiningLevel > 0) {
-        *cursor += item->Refine(*cursor, capacity, 1);
+        *cursor += item->RefiningLevel(*cursor, capacity, 1);
         breaks->push_back(*cursor);
       }
       if (0 < item->grade) {
@@ -12433,7 +12433,7 @@ int UIFrameWnd::BuildItemName(
           *cursor += item->Slots(*cursor, capacity, 1);
           breaks->push_back(*cursor);
         }
-      } else if (item->HasSpecialCard()) {
+      } else if (item->HasCreatorName()) {
         if (g_serviceType == ServiceBrazil) {
           *cursor += item->GetIdDisplayName(*cursor, capacity, 1);
           breaks->push_back(*cursor);
@@ -12448,7 +12448,7 @@ int UIFrameWnd::BuildItemName(
             *cursor += bytes;
             *creatorColor = 0xE04040;
           } else {
-            g_windowMgr.RegisterWindow(this);
+            g_windowMgr.RegisterForRedraw(this);
             const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
             if (error == 0 || error == STRUNCATE) {
               const std::size_t bytes = strnlen_s(*cursor, *remaining);
@@ -12475,7 +12475,7 @@ int UIFrameWnd::BuildItemName(
             *cursor += bytes;
             *creatorColor = 0xE04040;
           } else {
-            g_windowMgr.RegisterWindow(this);
+            g_windowMgr.RegisterForRedraw(this);
             const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
             if (error == 0 || error == STRUNCATE) {
               const std::size_t bytes = strnlen_s(*cursor, *remaining);
@@ -12498,7 +12498,7 @@ int UIFrameWnd::BuildItemName(
             *cursor += bytes;
             *creatorColor = 0xE04040;
           } else {
-            g_windowMgr.RegisterWindow(this);
+            g_windowMgr.RegisterForRedraw(this);
             const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
             if (error == 0 || error == STRUNCATE) {
               const std::size_t bytes = strnlen_s(*cursor, *remaining);
@@ -12854,7 +12854,7 @@ int UITipboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
   case ID_NEXT: {
     const int page = g_itemTagOwner->paragraphIndex < 0 ? 0 : g_itemTagOwner->paragraphIndex;
     g_itemTagOwner->paragraphIndex = page + 1;
-    if (g_itemTagOwner->IsLastTip() == true) {
+    if (g_itemTagOwner->IsLastPage() == true) {
       this->SetPageButtonEnabled(PageButton::Next, 0);
     }
     this->SetPageButtonEnabled(PageButton::Previous, 1);
@@ -12866,7 +12866,7 @@ int UITipboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
     this->nextButton->Enable(1);
     CTipBoxMgr* tips = g_itemTagOwner;
     tips->SelectTip(this->searchResults->lines.try_emplace(this->searchResults->selected).first->second.id);
-    if (g_itemTagOwner->IsLastTip() == true) {
+    if (g_itemTagOwner->IsLastPage() == true) {
       this->SetPageButtonEnabled(PageButton::Next, 0);
     } else {
       this->SetPageButtonEnabled(PageButton::Next, 1);
@@ -12890,21 +12890,21 @@ int UITipboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
     break;
   }
   case ID_CATCH_TIP_TAG:
-    if (!g_windowMgr.GetHoverWindow()) {
+    if (!g_windowMgr.GetFocusWindow()) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_TIPTAG_FOCUS_WARNING)), 0xFF, 0, 0, 0);
     } else {
       const int id = g_itemTagOwner->currentTipId;
-      switch (g_windowMgr.GetHoverWindow()->geometry.id) {
+      switch (g_windowMgr.GetFocusWindow()->geometry.id) {
       case ID_NPC_TEXT_EDIT:
-        g_windowMgr.npcTextEditDialogWnd->InsertSkillTag(id);
+        g_windowMgr.npcTextEditDialogWnd->InsertTipTag(id);
         break;
       case ID_RODEX_COMPOSE_EDIT:
-        g_windowMgr.rodexComposeWnd->InsertSkillTag(id);
+        g_windowMgr.rodexComposeWnd->InsertTipTag(id);
         break;
       case ID_WHISPER_EDIT:
       case ID_CHAT_EDIT:
       case ID_CHATROOM_EDIT:
-        static_cast<UIChatEditCtrl*>(g_windowMgr.GetHoverWindow())->InsertItemTag(id);
+        static_cast<UIChatEditCtrl*>(g_windowMgr.GetFocusWindow())->InsertTipTag(id);
         break;
       }
     }
@@ -12932,7 +12932,7 @@ int UITipboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
     break;
   }
   case ID_REFRESH_TIP:
-    if (g_itemTagOwner->IsLastTip() == true) {
+    if (g_itemTagOwner->IsLastPage() == true) {
       this->SetPageButtonEnabled(PageButton::Next, 0);
     } else {
       this->SetPageButtonEnabled(PageButton::Next, 1);
@@ -13069,11 +13069,11 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     CGameMode* mode = g_modeMgr.GetGameMode();
     switch (a) {
     case PROHIBIT_ACTION_DECREASE_MANNER: {
-      if (!IsMonsterJob(g_session.m_aid)) {
+      if (!IsYellowNameAccount(g_session.m_aid)) {
         return 0;
       }
       UICntWnd* counter = new UICntWnd();
-      counter->SetSize(182, 46);
+      counter->CreateWithSize(182, 46);
       counter->Move(UIWindowMgr::CenterOnViewportX(200), ScaleByScreenHeight(200));
       g_windowMgr.AddRendered(counter);
       counter->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_MINUS, 0, 0, 0);
@@ -13091,7 +13091,7 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         return 0;
       }
       UICntWnd* counter = new UICntWnd();
-      counter->SetSize(182, 46);
+      counter->CreateWithSize(182, 46);
       counter->Move(UIWindowMgr::CenterOnViewportX(200), ScaleByScreenHeight(200));
       g_windowMgr.AddRendered(counter);
       counter->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_PLUS, 0, 0, 0);
@@ -13109,9 +13109,9 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 // OFFSET: 0x008ED760
 // FUNCTION: fn_12222
 void UIExchangeWnd::Paint() {
-  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\titlebar_fix2.bmp")));
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\titlebar_fix2.bmp")));
   this->DrawBitmap(0, 0, bitmap, false);
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\exchange_bg2.bmp")));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\exchange_bg2.bmp")));
   this->DrawBitmap(0, 17, bitmap, false);
   this->DrawOutlinedText(123, this->geometry.height - 20, LookupMessage(MSI_SCREENSHOT_FOR_EXCHANGE), 0, 0xFF, 0xFFFFFF, 0, 12, 1, 0);
 
@@ -13124,7 +13124,7 @@ void UIExchangeWnd::Paint() {
     if (g_serviceType == ServiceIndonesia) {
       std::sprintf(partner, "%s  Lv%d", this->partnerName.c_str(), this->partnerLevel);
     } else {
-      const std::string identifier = g_session.ShortcutFilename(this->partnerId);
+      const std::string identifier = g_session.GetCharacterCode(this->partnerId);
       std::sprintf(partner, "%s  Lv%d (%s)", this->partnerName.c_str(), this->partnerLevel, identifier.c_str());
     }
   } else {
@@ -13137,7 +13137,7 @@ void UIExchangeWnd::Paint() {
   const std::string prefix = "유저인터페이스\\btn_";
   const int buttonX[3] = {3, 260};
   for (int index = 0; index < 2; ++index) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + buttons[index] + "_dis.bmp").c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName((prefix + buttons[index] + "_dis.bmp").c_str())));
     this->DrawBitmap(buttonX[index], this->geometry.height - 23, bitmap, false);
   }
   for (int row = 0; row < 10; ++row) {
@@ -13174,7 +13174,7 @@ void UIExchangeWnd::Paint() {
       this->DrawBitmap(
         16, y + 33,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
         ),
         true
       );
@@ -13200,7 +13200,7 @@ void UIExchangeWnd::Paint() {
       this->DrawBitmap(
         295, y + 33,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
         ),
         true
       );
@@ -13318,7 +13318,7 @@ int UIItemCollectionWnd::SendMsg(
     this->m_petLevel = -1;
     g_session.IsPetEgg(std::atoi(item->itemId.c_str()));
     this->m_item = *item;
-    this->m_helpButton->Enable(NEO_PACKAGEITEM::CPaidPackageItemMgr::GetInstance()->IsPaidItem(std::atoi(this->m_item.itemId.c_str())));
+    this->m_helpButton->Enable(NEO_PACKAGEITEM::CPaidPackageItemMgr::GetInstance()->IsPaidPackage(std::atoi(this->m_item.itemId.c_str())));
     CUIProbabilityTable* table = static_cast<CUIProbabilityTable*>(g_windowMgr.LookupWindow(WID_PROBABILITYTABLE));
     if (table && table->m_itemId != this->m_item.GetItemId()) {
       g_windowMgr.CloseWindow(WID_PROBABILITYTABLE);
@@ -13352,7 +13352,7 @@ int UIItemCollectionWnd::SendMsg(
       }
     }
     this->m_item.expireTime = item->expireTime;
-    if (this->m_item.identified == 1 && !this->m_item.IsApprenticeItem() && this->m_item.IsEquipment() == true) {
+    if (this->m_item.identified == 1 && !this->m_item.IsPetItem() && this->m_item.IsEquipment() == true) {
       this->m_compare = true;
     } else {
       this->m_compare = false;
@@ -13367,7 +13367,7 @@ int UIItemCollectionWnd::SendMsg(
       this->SetHeight(this->m_extraHeight + 120);
       this->RefreshSnap();
     }
-    this->m_bitmapName = "유저인터페이스\\collection\\" + std::string(this->m_item.ResourcePath()) + ".bmp";
+    this->m_bitmapName = "유저인터페이스\\collection\\" + std::string(this->m_item.ResourceName()) + ".bmp";
     const std::vector<const char*>& descriptions = this->m_item.Description();
     int viewY = IsItemCard(std::atoi(this->m_item.itemId.c_str())) * 100 - 94;
     if (argument2 != 0) {
@@ -13398,7 +13398,7 @@ int UIItemCollectionWnd::SendMsg(
       int color = 32;
       std::memset(text, 0, sizeof(text));
       if (g_inlineCharset) {
-        StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), "%s%s", g_serverLanguage->Prefix(true), date);
+        StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), "%s%s", g_serverLanguage->CharsetPrefix(true), date);
         StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), LookupMessage(MSI_NOTICE_TO_DELETE_TIME), text);
       } else {
         std::sprintf(text, LookupMessage(MSI_NOTICE_TO_DELETE_TIME), date);
@@ -13415,7 +13415,7 @@ int UIItemCollectionWnd::SendMsg(
     }
     for (unsigned index = 0; index < descriptions.size(); ++index) {
       if (g_inlineCharset) {
-        std::sprintf(text, "%s%s", g_serverLanguage->Prefix(true), *(descriptions.begin() + index));
+        std::sprintf(text, "%s%s", g_serverLanguage->CharsetPrefix(true), *(descriptions.begin() + index));
         this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text), 26, 0, 0);
       } else {
         if (g_serviceType == ServiceIndonesia) {
@@ -13450,7 +13450,7 @@ int UIItemCollectionWnd::SendMsg(
       }
       if (g_inlineCharset == 1) {
         std::memset(text, 0, sizeof(text));
-        std::sprintf(text, "%s%s", g_serverLanguage->Prefix(true), state.c_str());
+        std::sprintf(text, "%s%s", g_serverLanguage->CharsetPrefix(true), state.c_str());
         this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text), 26, 0, 0);
       } else {
         if (g_serviceType == ServiceIndonesia) {

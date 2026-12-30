@@ -9,7 +9,7 @@ public:
   ~UITextureButton() override;
   void Paint() override;
   void OnLBtnUp(int x, int y) override;
-  void VisitChildren() override;
+  void DrawOnTop() override;
   bool SetTexture(const char* name, int state);
   void EnableToggle(bool enabled);
 

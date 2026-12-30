@@ -8,7 +8,7 @@
 
 // OFFSET: 0x00566D60
 // FUNCTION: fn_02227
-void CRendererDX9::DrawBaseQueue() {
+void CRendererDX9::DrawGroundBaseQueue() {
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
   std::sort(this->preOpaqueQueue.begin(), this->preOpaqueQueue.end(), [](const RenderCommand* left, const RenderCommand* right) {
     return left->texture < right->texture;
@@ -89,11 +89,11 @@ void CRendererDX9::DrawGroundQueues() {
     if (g_multitexture == 1) {
       this->DrawLightmappedQueue();
     } else {
-      this->DrawBaseQueue();
+      this->DrawGroundBaseQueue();
       this->DrawLightmapOverlayQueue();
     }
   } else {
-    this->DrawBaseQueue();
+    this->DrawGroundBaseQueue();
   }
 
   this->device->SetRenderState(D3DRS_AMBIENT, 0);

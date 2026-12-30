@@ -33,7 +33,7 @@ struct MovementRouteInterpolation {
 
   bool Point(int index, std::int32_t* x, std::int32_t* y) const;
   std::uint32_t* EndTick(std::uint32_t* tick) const;
-  int EndMetadata() const;
+  int EndDirection() const;
   int NextPoint(std::uint32_t tick, std::uint32_t* nextTick, float* x, float* y) const;
   int Sample(std::uint32_t tick, float* x, float* y, int* metadata);
   std::uint32_t Segment() const;

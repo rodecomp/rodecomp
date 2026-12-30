@@ -66,7 +66,7 @@ public:
   void SaveChatLogs();
   void RefreshTabs(bool arrange);
   UIChatHisBox* TabWithOption(int option);
-  std::string ConvertChat(const std::string& text);
+  std::string ResolveTextLinks(const std::string& text);
   bool SuggestionsVisible() const;
   void ShowSuggestions(std::uint8_t visible);
   void ApplyInputLayout();

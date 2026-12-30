@@ -56,7 +56,7 @@ private:
   struct Hash {
     std::size_t operator()(const Key& key) const;
   };
-  SpriteAtlasPage* Allocate(unsigned category, unsigned width, unsigned height);
+  SpriteAtlasPage* AddPage(unsigned category, unsigned width, unsigned height);
   CTexture* AcquireTexture(unsigned width, unsigned height);
   void ReleaseTexture(CTexture* texture);
   void ClearSpare();

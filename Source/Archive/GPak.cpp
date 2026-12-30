@@ -145,13 +145,13 @@ inline void CGPak::Clear() {
 
 // OFFSET: 0x00AEBD20
 // FUNCTION: fn_51914
-void CGPak::ModifyString(char* dest, const char* src) {
-  this->ModifyString(dest, src, static_cast<std::int32_t>(std::strlen(src) + 1));
+void CGPak::DecodeFileName(char* dest, const char* src) {
+  this->DecodeFileName(dest, src, static_cast<std::int32_t>(std::strlen(src) + 1));
 }
 
 // OFFSET: 0x00AEBD70
 // FUNCTION: fn_51919
-void CGPak::ModifyString(char* dest, const char* src, std::int32_t size) {
+void CGPak::DecodeFileName(char* dest, const char* src, std::int32_t size) {
   for (std::int32_t i = 0; i < size; ++i) {
     dest[i] = this->SwapNibbles(src[i]);
   }
@@ -209,7 +209,7 @@ char g_specialPakExtensions[4][5] = {".gnd", ".gat", ".act", ".str"};
 
 // OFFSET: 0x00AEBC40
 // FUNCTION: fn_49237
-bool CGPak::IsNeverEncrypt(const char* fileName) {
+bool CGPak::IsHeaderOnlyEncrypted(const char* fileName) {
   fileName = std::strrchr(fileName, '.');
   if (fileName) {
     for (const char* extension : g_specialPakExtensions) {
@@ -235,7 +235,7 @@ bool CGPak::ReadTableV1() {
     cursor += sizeof(std::uint32_t);
     char name[256];
     if (this->m_version < 0x101) {
-      this->ModifyString(name, reinterpret_cast<const char*>(cursor));
+      this->DecodeFileName(name, reinterpret_cast<const char*>(cursor));
     } else if (this->m_version <= 0x103) {
       std::int32_t number;
       int decodedLength;
@@ -243,7 +243,7 @@ bool CGPak::ReadTableV1() {
       std::uint8_t key[8];
       char digits[20];
       cursor += 2;
-      this->ModifyString(name, reinterpret_cast<const char*>(cursor), length - 6);
+      this->DecodeFileName(name, reinterpret_cast<const char*>(cursor), length - 6);
       if (this->m_version == 0x101) {
         number = 95000 - i * 2 + 1;
       } else {
@@ -279,7 +279,7 @@ bool CGPak::ReadTableV1() {
     entry.flags = fileEntry->flags;
     entry.dataOffset = fileEntry->dataOffset;
     entry.name.Assign(name);
-    if (this->IsNeverEncrypt(name)) {
+    if (this->IsHeaderOnlyEncrypted(name)) {
       entry.flags |= 4;
     } else {
       entry.flags |= 2;
@@ -386,7 +386,7 @@ bool CGPak::Find(const myGPack::PakName& name, myGPack::PakEntry* entry) const {
 
 // OFFSET: 0x00AEBAE0
 // FUNCTION: fn_18129
-void CGPak::ReadAuxiliary(std::vector<std::uint8_t>& output, std::int64_t* identifier) {
+void CGPak::ReadArchiveKeyBlock(std::vector<std::uint8_t>& output, std::int64_t* identifier) {
   if (identifier) {
     *identifier = -1;
   }
@@ -421,7 +421,7 @@ void CGPak::ReadAuxiliary(std::vector<std::uint8_t>& output, std::int64_t* ident
   output.resize(size);
   std::memcpy(output.data(), data, size);
   if (identifier) {
-    *identifier = ReadAuxiliaryIdentifier(output);
+    *identifier = ReadArchiveKeyBlockIdentifier(output);
   }
 }
 
@@ -1510,7 +1510,7 @@ struct PakHeaderDecryptor {
 
 // OFFSET: 0x00655BA0
 // FUNCTION: fn_46751
-static std::shared_ptr<AES> __stdcall CreateHeaderCipher(const PakObfuscated<PakKeyMaterial>& key, std::shared_ptr<AES> cipher) {
+static std::shared_ptr<AES> __stdcall CreateAesCbcCipher(const PakObfuscated<PakKeyMaterial>& key, std::shared_ptr<AES> cipher) {
   PakKeyMaterial material = key.Unmask();
   cipher->Initialize(material.key, AES::CBC);
   SecureZeroMemory(&material, sizeof(material));
@@ -1601,8 +1601,8 @@ void PakAuxiliary::Initialize() {
   this->m_archiveKeyBlockKey = material;
   this->m_streamKey = material;
 
-  this->m_headerCipher = CreateHeaderCipher(this->m_headerKey, std::make_shared<AES>());
-  this->m_archiveKeyCipher = CreateHeaderCipher(this->m_archiveKeyBlockKey, std::make_shared<AES>());
+  this->m_headerCipher = CreateAesCbcCipher(this->m_headerKey, std::make_shared<AES>());
+  this->m_archiveKeyCipher = CreateAesCbcCipher(this->m_archiveKeyBlockKey, std::make_shared<AES>());
   this->m_ideaDecryption = CreateCipher<PakIdeaDecryption>(this->m_headerKey, 16);
   this->m_gostDecryption = CreateCipher<PakGostDecryption>(this->m_headerKey, 32);
   this->m_gostStreamDecryption = CreateCipher<PakGostEncryption>(this->m_streamKey, 32);
@@ -1807,10 +1807,10 @@ __declspec(noinline) bool PakAuxiliary::Apply(std::span<const std::uint8_t> data
 
 // OFFSET: 0x00AEC820
 // FUNCTION: fn_18136
-bool CGPak::ApplyAuxiliary(std::span<const std::uint8_t> data) {
+bool CGPak::ApplyArchiveKeyBlock(std::span<const std::uint8_t> data) {
   std::vector<std::uint8_t> auxiliary;
   std::int64_t identifier;
-  this->ReadAuxiliary(auxiliary, &identifier);
+  this->ReadArchiveKeyBlock(auxiliary, &identifier);
   if (auxiliary.empty() || identifier <= 0) {
     return false;
   }
@@ -1820,7 +1820,7 @@ bool CGPak::ApplyAuxiliary(std::span<const std::uint8_t> data) {
 
 // OFFSET: 0x00AEC9F0
 // FUNCTION: fn_18137
-void CGPak::ApplyAuxiliary(std::span<const std::uint8_t> data, std::span<const std::uint8_t> auxiliary) {
+void CGPak::ApplyArchiveKeyBlock(std::span<const std::uint8_t> data, std::span<const std::uint8_t> auxiliary) {
   this->m_auxiliary.Apply(data, auxiliary);
 }
 

@@ -12,7 +12,7 @@ void CMode::ShowTooltip(const char* value, int x, int y, std::uint32_t color, un
 
   char text[1024];
   if (convert != 0) {
-    g_session.ConvertTooltipText(value, text);
+    g_session.UnderscoreToSpace(value, text);
   } else {
     strncpy_s(text, sizeof(text), value, _TRUNCATE);
   }
@@ -29,7 +29,7 @@ void CMode::ShowTooltip(const char* value, int x, int y, std::uint32_t color, un
     if (!this->tooltip) {
       return;
     }
-    this->tooltip->SetSize(8, 8);
+    this->tooltip->CreateWithSize(8, 8);
     g_windowMgr.AddRendered(this->tooltip);
   } else {
     g_windowMgr.Promote(this->tooltip);
@@ -59,7 +59,7 @@ void CMode::ExpireTooltip() {
     return;
   }
 
-  g_windowMgr.Schedule(this->tooltip);
+  g_windowMgr.RetireWindow(this->tooltip);
   this->tooltip = nullptr;
 }
 
@@ -75,7 +75,7 @@ void CMode::ClearTooltip() {
     return;
   }
 
-  g_windowMgr.Schedule(this->tooltip);
+  g_windowMgr.RetireWindow(this->tooltip);
   this->tooltip = nullptr;
   this->tooltipTick = timeGetTime();
 }

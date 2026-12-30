@@ -175,7 +175,7 @@ CUIOptionItem::~CUIOptionItem() = default;
 // FUNCTION: fn_15400
 void CUIGroupSkin::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(75, 13);
+  this->m_title->CreateWithSize(75, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_SOURCE_TEXT("스킨", 0x79E915E9AF6F55DDULL));
   this->m_title->SetFitText(0);
@@ -297,7 +297,7 @@ int CUIComboBox<CUIComboItem, RenderSystemInfo>::AddItem(const RenderSystemInfo&
 template <class T, class D> void SetListSize(CUIListBoxEx<T, D>* list, int width, int height, int itemWidth, int rowHeight) {
   list->itemWidth = itemWidth;
   list->rowHeight = rowHeight;
-  list->SetSize(width, height);
+  list->CreateWithSize(width, height);
 }
 
 // INLINED
@@ -371,15 +371,15 @@ template <class T, class D> void CUIComboBox<T, D>::Create(int width, int itemHe
   this->width = width;
   this->itemHeight = itemHeight;
   this->visibleItems = visibleItems;
-  this->SetSize(width + 2, itemHeight + 2);
+  this->CreateWithSize(width + 2, itemHeight + 2);
 
   this->display = new T();
-  this->display->SetSize(this->width, this->itemHeight);
+  this->display->CreateWithSize(this->width, this->itemHeight);
   this->display->Move(1, 1);
   this->AddChild(this->display);
 
   this->button = new CUIButton();
-  this->button->SetSize(this->display->geometry.width, this->display->geometry.height);
+  this->button->CreateWithSize(this->display->geometry.width, this->display->geometry.height);
   this->button->Move(this->display->geometry.x, this->display->geometry.y);
   this->button->SetOnClick([this]() {
     this->ToggleDropDown();
@@ -393,7 +393,7 @@ template <class T, class D> void CUIComboBox<T, D>::Create(int width, int itemHe
     this->OnListSelect(item, value);
   });
 
-  this->listBox->scrollBar->SetSize(13, this->itemHeight);
+  this->listBox->scrollBar->CreateWithSize(13, this->itemHeight);
   this->listBox->scrollBar->Move(this->width, 0);
   SetScrollStep(this->listBox, this->itemHeight);
 
@@ -439,7 +439,7 @@ void CUIComboBox<T, D>::SetButton(int width, int height, const std::string& norm
   if (this->dropDownButton == nullptr) {
     this->Resize(this->geometry.width + width, this->geometry.height);
     this->dropDownButton = new CUIImageButton();
-    this->dropDownButton->SetSize(width, height);
+    this->dropDownButton->CreateWithSize(width, height);
     this->dropDownButton->Move(this->geometry.width - width, 0);
     this->dropDownButton->SetImages(normal, hover, pressed, disabled);
     this->dropDownButton->SetOnClick([this]() {
@@ -545,12 +545,12 @@ void CUIListBoxEx<CUIOptionItem, TALKTYPE>::OnCreate(int width, int height) {
 namespace GameSettingsUI {
 // OFFSET: 0x00A40420
 // FUNCTION: fn_15970
-void CUIGroup::Apply() {
+void CUIGroup::ResetToDefault() {
 }
 
 // OFFSET: 0x00A40430
 // FUNCTION: fn_15971
-void CUIGroupEmblem::Apply() {
+void CUIGroupEmblem::ResetToDefault() {
   g_serviceOptions.Set(TT_EMBLEM_FRAME_ON_OFF, 0);
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_EMBLEM_FRAME_DRAW_OFF)), 0x64FFFF, 0, 0, 0);
@@ -558,7 +558,7 @@ void CUIGroupEmblem::Apply() {
 
 // OFFSET: 0x00A40480
 // FUNCTION: fn_15972
-void CUIGroupLogInOut::Apply() {
+void CUIGroupLogInOut::ResetToDefault() {
   g_serviceOptions.Set(TT_LOGINOUT_ON_OFF, 1);
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_LOGINOUT_ON)), 0x64FFFF, 0, 0, 0);
@@ -566,21 +566,21 @@ void CUIGroupLogInOut::Apply() {
 
 // OFFSET: 0x00A404F0
 // FUNCTION: fn_15974
-void CUIGroupRodexSpam::Apply() {
+void CUIGroupRodexSpam::ResetToDefault() {
   this->SetSpamAllowed(false);
 }
 
 // OFFSET: 0x00A40550
 // FUNCTION: fn_15975
-void CUIGroupSkin::Apply() {
+void CUIGroupSkin::ResetToDefault() {
   g_skinInfo.Select(-1);
 }
 
 // OFFSET: 0x00A408D0
 // FUNCTION: fn_15977
-void CUIPage::Apply() {
+void CUIPage::ResetToDefault() {
   for (UIWindow* child : this->m_children) {
-    static_cast<CUIGroup*>(child)->Apply();
+    static_cast<CUIGroup*>(child)->ResetToDefault();
   }
 }
 
@@ -875,7 +875,7 @@ inline bool CUIGroupTrilinear::IsModified() {
 // OFFSET: 0x00A40080
 // FUNCTION: fn_46605
 inline bool CUIGraphicsPage::HasPendingChanges() {
-  return this->IsModified() || this->m_spriteDetailLevel->IsModified() ||
+  return this->NeedsRestart() || this->m_spriteDetailLevel->IsModified() ||
          this->m_textureDetailLevel->IsModified() || this->m_trilinear->IsModified();
 }
 
@@ -990,7 +990,7 @@ void CUIGroupSound::Refresh() {
   this->m_bgmSlider->SetThumbTooltip(std::to_string(g_soundMgr->Volume()));
   const bool bgmOn = g_serviceOptions.Get(TT_MUSIC_ON_OFF);
   const bool bgmMuted = !bgmOn;
-  this->m_bgmSlider->SetTransparent(!bgmOn);
+  this->m_bgmSlider->SetGrayscale(!bgmOn);
   CUIVScrollBar* const bgmSlider = this->m_bgmSlider;
   bgmSlider->dragging = bgmMuted;
   bgmSlider->Invalidate();
@@ -1002,7 +1002,7 @@ void CUIGroupSound::Refresh() {
   this->m_effectSlider->SetThumbTooltip(std::to_string(g_soundMgr->sampleVolume));
   const bool effectOn = g_serviceOptions.Get(TT_EFFECT_SOUND_ON_OFF);
   const bool effectMuted = !effectOn;
-  this->m_effectSlider->SetTransparent(!effectOn);
+  this->m_effectSlider->SetGrayscale(!effectOn);
   CUIVScrollBar* const effectSlider = this->m_effectSlider;
   effectSlider->dragging = effectMuted;
   effectSlider->Invalidate();
@@ -1072,7 +1072,7 @@ void CUIGameSettingsUI::OnTitleIconClick() {
 // OFFSET: 0x00A3F100
 // FUNCTION: fn_45480
 void CUIGameSettingsUI::OnApply() {
-  if (this->m_graphicsPage->IsModified()) {
+  if (this->m_graphicsPage->NeedsRestart()) {
     if (g_windowMgr.Confirm(LookupMessage(MSI_GRAPHIC_SETTING_WARNING_RESTART), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_NO) {
       return;
     }
@@ -1132,7 +1132,7 @@ void CUIGroupGraphicsAPI::ApplyBackend() {
 
 // OFFSET: 0x00A404D0
 // FUNCTION: fn_15973
-void CUIGroupProcessPriority::Apply() {
+void CUIGroupProcessPriority::ResetToDefault() {
   g_session.m_priorityClass = NORMAL_PRIORITY_CLASS;
   HANDLE process = GetCurrentProcess();
   SetPriorityClass(process, NORMAL_PRIORITY_CLASS);
@@ -1232,19 +1232,19 @@ void CUIGroupTextureDetailLevel::OnInit() {
 
 // OFFSET: 0x00AA2760
 // FUNCTION: fn_17216
-void UIWindowMgr::ToggleGameSettingsTab4() {
+void UIWindowMgr::ToggleGameSettingsEtcTab() {
   UIWindow* window = g_windowMgr.LookupWindow(WID_GAMESETTINGSUI);
   if (!window) {
     window = g_windowMgr.EnsureWindow(WID_GAMESETTINGSUI);
   }
 
   CUIGameSettingsUI* settings = static_cast<CUIGameSettingsUI*>(window);
-  if (settings->IsTab4Selected()) {
+  if (settings->IsEtcTabSelected()) {
     g_windowMgr.CloseWindow(WID_GAMESETTINGSUI);
     return;
   }
 
-  settings->SelectTab4();
+  settings->SelectEtcTab();
 }
 
 // OFFSET: 0x00A1BF50
@@ -1266,7 +1266,7 @@ static UIRegistration s_registration(10014, CreateGameSettingsUI);
 
 // OFFSET: 0x00A43B00
 // FUNCTION: fn_16044
-bool GameSettingsUI::CUIListPage::SetOptionChecked(int id) {
+bool GameSettingsUI::CUIListPage::RefreshOption(int id) {
   auto& items = this->m_optionList->items;
   auto found = std::find_if(items.begin(), items.end(), [id](CUIOptionItem* item) { return id == item->m_optionId; });
   if (found == items.end()) {
@@ -1274,7 +1274,7 @@ bool GameSettingsUI::CUIListPage::SetOptionChecked(int id) {
   }
 
   CUICheckBox* check = (*found)->m_check;
-  check->checked = IsServiceOption(id) ^ g_serviceOptions.Get(id);
+  check->checked = IsInvertedServiceOption(id) ^ g_serviceOptions.Get(id);
   check->Invalidate();
   return true;
 }
@@ -1283,7 +1283,7 @@ bool GameSettingsUI::CUIListPage::SetOptionChecked(int id) {
 // FUNCTION: fn_16031
 void CUIGameSettingsUI::RefreshOption(int id) {
   for (GameSettingsUI::CUIListPage* page : this->m_pages) {
-    if (page->SetOptionChecked(id)) {
+    if (page->RefreshOption(id)) {
       return;
     }
   }
@@ -1554,7 +1554,7 @@ void CUIGroupLogInOut::OnInit() {
 // FUNCTION: fn_15390
 void CUIComboItem::OnCreate(int width, int height) {
   this->m_text = new CUIStaticText();
-  this->m_text->SetSize(155, 16);
+  this->m_text->CreateWithSize(155, 16);
   this->m_text->Move(3, 0);
   this->m_text->SetText("");
   this->m_text->SetFitText(1);
@@ -1596,13 +1596,13 @@ void CUIGroupSkin::OnInit() {
 
 // OFFSET: 0x00A40560
 // FUNCTION: fn_15976
-void CUIGroupSound::Apply() {
+void CUIGroupSound::ResetToDefault() {
   this->SetBgmVolume(g_session.GetDefaultOptionValue(OBFUSCATE_KEY("Bgm_Volume", 0x75ADC57D87EFBD8FULL).Text(), 100));
   this->SetBgmEnabled(g_session.GetDefaultOptionValue(OBFUSCATE_KEY("/bgm", 0xC517FB932D95BB6DULL).Text(), 1) != 0);
   this->SetEffectVolume(g_session.GetDefaultOptionValue(OBFUSCATE_KEY("Effect_Volume", 0x23BBD58F8B5FF5C9ULL).Text(), 100));
   const int effect = g_session.GetDefaultOptionValue(OBFUSCATE_KEY("/sound", 0x0B7109397F6B1387ULL).Text(), 1);
   const bool enabled = effect != 0;
-  this->m_effectSlider->SetTransparent(!enabled);
+  this->m_effectSlider->SetGrayscale(!enabled);
   CUIVScrollBar* const slider = this->m_effectSlider;
   slider->dragging = !enabled;
   slider->Invalidate();
@@ -1627,27 +1627,27 @@ void CUIGroupSound::Apply() {
 // FUNCTION: fn_15389
 void CUIBasicPage::OnCreate(int width, int height) {
   this->m_skin = new CUIGroupSkin();
-  this->m_skin->SetSize(400, 36);
+  this->m_skin->CreateWithSize(400, 36);
   this->m_skin->Move(0, 0);
   this->AddChild(this->m_skin);
   this->m_sound = new CUIGroupSound();
-  this->m_sound->SetSize(400, 60);
+  this->m_sound->CreateWithSize(400, 60);
   this->m_sound->Move(0, 36);
   this->AddChild(this->m_sound);
   this->m_emblem = new CUIGroupEmblem();
-  this->m_emblem->SetSize(400, 36);
+  this->m_emblem->CreateWithSize(400, 36);
   this->m_emblem->Move(0, 96);
   this->AddChild(this->m_emblem);
   this->m_rodexSpam = new CUIGroupRodexSpam();
-  this->m_rodexSpam->SetSize(400, 60);
+  this->m_rodexSpam->CreateWithSize(400, 60);
   this->m_rodexSpam->Move(0, 132);
   this->AddChild(this->m_rodexSpam);
   this->m_processPriority = new CUIGroupProcessPriority();
-  this->m_processPriority->SetSize(400, 36);
+  this->m_processPriority->CreateWithSize(400, 36);
   this->m_processPriority->Move(0, 192);
   this->AddChild(this->m_processPriority);
   this->m_logInOut = new CUIGroupLogInOut();
-  this->m_logInOut->SetSize(400, 36);
+  this->m_logInOut->CreateWithSize(400, 36);
   this->m_logInOut->Move(0, 228);
   this->AddChild(this->m_logInOut);
 }
@@ -1666,7 +1666,7 @@ void GameSettingsUI::CUIListPage::OnCreate(int width, int height) {
   this->m_optionList = optionList;
   optionList->itemWidth = 387;
   optionList->rowHeight = 26;
-  optionList->SetSize(400, 286);
+  optionList->CreateWithSize(400, 286);
   this->m_optionList->Move(0, 1);
   this->m_optionList->SetOnSelect([this](CUIOptionItem* item, const TALKTYPE& type) { this->CUIListPage::OnSelectOption(item, type); });
   this->m_optionList->SetBinder([this](CUIOptionItem* item, const TALKTYPE& type) { this->BindOption(item, type); });
@@ -1677,7 +1677,7 @@ void GameSettingsUI::CUIListPage::OnCreate(int width, int height) {
     list->itemY = 0;
   }
 
-  this->m_optionList->scrollBar->SetSize(13, 286);
+  this->m_optionList->scrollBar->CreateWithSize(13, 286);
   this->m_optionList->scrollBar->Move(387, 0);
   this->m_optionList->scrollBar->step = 26;
   this->m_optionList->SetScrollBarButtonImages(
@@ -1703,32 +1703,32 @@ namespace GameSettingsUI {
 // FUNCTION: fn_15392
 void CUIGraphicsPage::OnCreate(int width, int height) {
   this->m_graphicsApi = new CUIGroupGraphicsAPI();
-  this->m_graphicsApi->SetSize(400, 32);
+  this->m_graphicsApi->CreateWithSize(400, 32);
   this->m_graphicsApi->Move(0, 0);
   this->AddChild(this->m_graphicsApi);
 
   this->m_graphics = new CUIGroupGraphics();
-  this->m_graphics->SetSize(400, 64);
+  this->m_graphics->CreateWithSize(400, 64);
   this->m_graphics->Move(0, 32);
   this->AddChild(this->m_graphics);
 
   this->m_spriteDetailLevel = new CUIGroupSpriteDetailLevel();
-  this->m_spriteDetailLevel->SetSize(400, 32);
+  this->m_spriteDetailLevel->CreateWithSize(400, 32);
   this->m_spriteDetailLevel->Move(0, 96);
   this->AddChild(this->m_spriteDetailLevel);
 
   this->m_textureDetailLevel = new CUIGroupTextureDetailLevel();
-  this->m_textureDetailLevel->SetSize(400, 32);
+  this->m_textureDetailLevel->CreateWithSize(400, 32);
   this->m_textureDetailLevel->Move(0, 128);
   this->AddChild(this->m_textureDetailLevel);
 
   this->m_fullscreen = new CUIGroupFullscreen();
-  this->m_fullscreen->SetSize(400, 32);
+  this->m_fullscreen->CreateWithSize(400, 32);
   this->m_fullscreen->Move(0, 160);
   this->AddChild(this->m_fullscreen);
 
   this->m_trilinear = new CUIGroupTrilinear();
-  this->m_trilinear->SetSize(400, 32);
+  this->m_trilinear->CreateWithSize(400, 32);
   this->m_trilinear->Move(0, 192);
   this->AddChild(this->m_trilinear);
 }
@@ -1737,7 +1737,7 @@ void CUIGraphicsPage::OnCreate(int width, int height) {
 // FUNCTION: fn_15393
 void CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(85, 13);
+  this->m_title->CreateWithSize(85, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("엠블렘 테두리", 0x4331A17F33095FEBULL).Text());
   this->m_title->SetFitText(0);
@@ -1750,7 +1750,7 @@ void CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_title->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_title);
   this->m_onButton = new CUIRadioButton();
-  this->m_onButton->SetSize(12, 12);
+  this->m_onButton->CreateWithSize(12, 12);
   this->m_onButton->Move(110, 12);
   this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_onButton, 0);
@@ -1763,7 +1763,7 @@ void CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_onButton->SetChecked(false);
   this->AddChild(this->m_onButton);
   this->m_onText = new CUIStaticText();
-  this->m_onText->SetSize(50, 13);
+  this->m_onText->CreateWithSize(50, 13);
   this->m_onText->Move(127, 12);
   this->m_onText->SetText(OBFUSCATE_KEY("보이기", 0x0B7109397F6B1387ULL).Text());
   this->m_onText->SetFitText(0);
@@ -1776,7 +1776,7 @@ void CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_onText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_onText);
   this->m_offButton = new CUIRadioButton();
-  this->m_offButton->SetSize(12, 12);
+  this->m_offButton->CreateWithSize(12, 12);
   this->m_offButton->Move(205, 12);
   this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_offButton, 0);
@@ -1789,7 +1789,7 @@ void CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_offButton->SetChecked(false);
   this->AddChild(this->m_offButton);
   this->m_offText = new CUIStaticText();
-  this->m_offText->SetSize(100, 13);
+  this->m_offText->CreateWithSize(100, 13);
   this->m_offText->Move(222, 12);
   this->m_offText->SetText(OBFUSCATE_KEY("숨기기", 0xD1413DBB01CD8B51ULL).Text());
   this->m_offText->SetFitText(0);
@@ -1807,7 +1807,7 @@ void CUIGroupEmblem::OnCreate(int width, int height) {
 // FUNCTION: fn_15394
 void CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(130, 13);
+  this->m_title->CreateWithSize(130, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("화면 모드", 0xC399B7091589B50BULL).Text());
   this->m_title->SetFitText(0);
@@ -1820,7 +1820,7 @@ void CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_title->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_title);
   this->m_onButton = new CUIRadioButton();
-  this->m_onButton->SetSize(12, 12);
+  this->m_onButton->CreateWithSize(12, 12);
   this->m_onButton->Move(150, 12);
   this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_onButton, 0);
@@ -1833,7 +1833,7 @@ void CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_onButton->SetChecked(false);
   this->AddChild(this->m_onButton);
   this->m_onText = new CUIStaticText();
-  this->m_onText->SetSize(150, 13);
+  this->m_onText->CreateWithSize(150, 13);
   this->m_onText->Move(167, 12);
   this->m_onText->SetText(OBFUSCATE_KEY("전체화면 모드", 0x2FF3C5036D070127ULL).Text());
   this->m_onText->SetFitText(0);
@@ -1846,7 +1846,7 @@ void CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_onText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_onText);
   this->m_offButton = new CUIRadioButton();
-  this->m_offButton->SetSize(12, 12);
+  this->m_offButton->CreateWithSize(12, 12);
   this->m_offButton->Move(270, 12);
   this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_offButton, 0);
@@ -1859,7 +1859,7 @@ void CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_offButton->SetChecked(false);
   this->AddChild(this->m_offButton);
   this->m_offText = new CUIStaticText();
-  this->m_offText->SetSize(100, 13);
+  this->m_offText->CreateWithSize(100, 13);
   this->m_offText->Move(287, 12);
   this->m_offText->SetText(OBFUSCATE_KEY("창화면 모드", 0xD3755DD95F47A909ULL).Text());
   this->m_offText->SetFitText(0);
@@ -1878,7 +1878,7 @@ void CUIGroupFullscreen::OnCreate(int width, int height) {
 void CUIGroupGraphics::OnCreate(int width, int height) {
   auto& title = this->m_title;
   title = new CUIStaticText();
-  title->SetSize(130, 13);
+  title->CreateWithSize(130, 13);
   title->Move(19, 12);
   title->SetText(OBFUSCATE_TEXT("그래픽 장치 설정", 0xCB3FBD4183DB8323ULL));
   title->SetFitText(0);
@@ -1908,7 +1908,7 @@ void CUIGroupGraphics::OnCreate(int width, int height) {
 
   auto& modeText = this->m_modeText;
   modeText = new CUIStaticText();
-  modeText->SetSize(130, 13);
+  modeText->CreateWithSize(130, 13);
   modeText->Move(19, 44);
   modeText->SetText(OBFUSCATE_TEXT("그래픽 해상도 설정", 0x5B8F49AF09390D1BULL));
   modeText->SetFitText(0);
@@ -1941,7 +1941,7 @@ void CUIGroupGraphics::OnCreate(int width, int height) {
 // FUNCTION: fn_15396
 void CUIGroupGraphicsAPI::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(130, 13);
+  this->m_title->CreateWithSize(130, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_SOURCE_TEXT("그래픽 API", 0xCFF3899D95AF355FULL));
   this->m_title->SetFitText(0);
@@ -1975,7 +1975,7 @@ void CUIGroupGraphicsAPI::OnCreate(int width, int height) {
 // FUNCTION: fn_15397
 void CUIGroupLogInOut::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(100, 12);
+  this->m_title->CreateWithSize(100, 12);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_TEXT("로그인 알림", 0x0F15B16B5BAFD57FULL));
   this->m_title->SetFitText(0);
@@ -1989,7 +1989,7 @@ void CUIGroupLogInOut::OnCreate(int width, int height) {
   this->AddChild(this->m_title);
   auto& onButton = this->m_onButton;
   onButton = new CUIRadioButton();
-  onButton->SetSize(12, 12);
+  onButton->CreateWithSize(12, 12);
   onButton->Move(110, 12);
   onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   {
@@ -2010,7 +2010,7 @@ void CUIGroupLogInOut::OnCreate(int width, int height) {
   }
   this->AddChild(onButton);
   this->m_onText = new CUIStaticText();
-  this->m_onText->SetSize(100, 12);
+  this->m_onText->CreateWithSize(100, 12);
   this->m_onText->Move(127, 12);
   this->m_onText->SetText(OBFUSCATE_TEXT("켜기", 0x6BA1C1132F033B75ULL));
   this->m_onText->SetFitText(0);
@@ -2024,7 +2024,7 @@ void CUIGroupLogInOut::OnCreate(int width, int height) {
   this->AddChild(this->m_onText);
   auto& offButton = this->m_offButton;
   offButton = new CUIRadioButton();
-  offButton->SetSize(12, 12);
+  offButton->CreateWithSize(12, 12);
   offButton->Move(205, 12);
   offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   {
@@ -2045,7 +2045,7 @@ void CUIGroupLogInOut::OnCreate(int width, int height) {
   }
   this->AddChild(offButton);
   this->m_offText = new CUIStaticText();
-  this->m_offText->SetSize(100, 12);
+  this->m_offText->CreateWithSize(100, 12);
   this->m_offText->Move(222, 12);
   this->m_offText->SetText(OBFUSCATE_TEXT("끄기", 0x4F99DF03C3EF31B7ULL));
   this->m_offText->SetFitText(0);
@@ -2063,7 +2063,7 @@ void CUIGroupLogInOut::OnCreate(int width, int height) {
 // FUNCTION: fn_15398
 void CUIGroupProcessPriority::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(100, 13);
+  this->m_title->CreateWithSize(100, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_ARRAY_TEXT("기본 우선순위", 0xED796785D1DF137FULL, char));
   this->m_title->SetFitText(0);
@@ -2076,7 +2076,7 @@ void CUIGroupProcessPriority::OnCreate(int width, int height) {
   this->m_title->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_title);
   this->m_highButton = new CUIRadioButton();
-  this->m_highButton->SetSize(12, 12);
+  this->m_highButton->CreateWithSize(12, 12);
   this->m_highButton->Move(110, 12);
   this->m_highButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   {
@@ -2097,7 +2097,7 @@ void CUIGroupProcessPriority::OnCreate(int width, int height) {
   }
   this->AddChild(this->m_highButton);
   this->m_highText = new CUIStaticText();
-  this->m_highText->SetSize(100, 13);
+  this->m_highText->CreateWithSize(100, 13);
   this->m_highText->Move(127, 12);
   this->m_highText->SetText(OBFUSCATE_SOURCE_TEXT("높음", 0xBF2B4B31397FF5A7ULL));
   this->m_highText->SetFitText(0);
@@ -2110,7 +2110,7 @@ void CUIGroupProcessPriority::OnCreate(int width, int height) {
   this->m_highText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_highText);
   this->m_normalButton = new CUIRadioButton();
-  this->m_normalButton->SetSize(12, 12);
+  this->m_normalButton->CreateWithSize(12, 12);
   this->m_normalButton->Move(205, 12);
   this->m_normalButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   {
@@ -2131,7 +2131,7 @@ void CUIGroupProcessPriority::OnCreate(int width, int height) {
   }
   this->AddChild(this->m_normalButton);
   this->m_normalText = new CUIStaticText();
-  this->m_normalText->SetSize(100, 13);
+  this->m_normalText->CreateWithSize(100, 13);
   this->m_normalText->Move(222, 12);
   this->m_normalText->SetText(OBFUSCATE_SOURCE_TEXT("보통", 0x176F138D5DD7F365ULL));
   this->m_normalText->SetFitText(0);
@@ -2144,7 +2144,7 @@ void CUIGroupProcessPriority::OnCreate(int width, int height) {
   this->m_normalText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_normalText);
   this->m_idleButton = new CUIRadioButton();
-  this->m_idleButton->SetSize(12, 12);
+  this->m_idleButton->CreateWithSize(12, 12);
   this->m_idleButton->Move(300, 12);
   this->m_idleButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   {
@@ -2165,7 +2165,7 @@ void CUIGroupProcessPriority::OnCreate(int width, int height) {
   }
   this->AddChild(this->m_idleButton);
   this->m_idleText = new CUIStaticText();
-  this->m_idleText->SetSize(100, 13);
+  this->m_idleText->CreateWithSize(100, 13);
   this->m_idleText->Move(317, 12);
   this->m_idleText->SetText(OBFUSCATE_SOURCE_TEXT("낮음", 0xE55723712993051DULL));
   this->m_idleText->SetFitText(0);
@@ -2183,7 +2183,7 @@ void CUIGroupProcessPriority::OnCreate(int width, int height) {
 // FUNCTION: fn_15399
 void CUIGroupRodexSpam::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(70, 13);
+  this->m_title->CreateWithSize(70, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_SOURCE_TEXT("우편", 0x891B232D09451965ULL));
   this->m_title->SetFitText(0);
@@ -2196,7 +2196,7 @@ void CUIGroupRodexSpam::OnCreate(int width, int height) {
   this->m_title->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_title);
   this->m_onButton = new CUIRadioButton();
-  this->m_onButton->SetSize(12, 12);
+  this->m_onButton->CreateWithSize(12, 12);
   this->m_onButton->Move(110, 12);
   this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   {
@@ -2217,7 +2217,7 @@ void CUIGroupRodexSpam::OnCreate(int width, int height) {
   }
   this->AddChild(this->m_onButton);
   this->m_onText = new CUIStaticText();
-  this->m_onText->SetSize(100, 13);
+  this->m_onText->CreateWithSize(100, 13);
   this->m_onText->Move(127, 12);
   this->m_onText->SetText(OBFUSCATE_TEXT("모든 유저 수신", 0x39FF7FB50DEB998FULL));
   this->m_onText->SetFitText(0);
@@ -2230,7 +2230,7 @@ void CUIGroupRodexSpam::OnCreate(int width, int height) {
   this->m_onText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_onText);
   this->m_offButton = new CUIRadioButton();
-  this->m_offButton->SetSize(12, 12);
+  this->m_offButton->CreateWithSize(12, 12);
   this->m_offButton->Move(110, 36);
   this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   {
@@ -2251,7 +2251,7 @@ void CUIGroupRodexSpam::OnCreate(int width, int height) {
   }
   this->AddChild(this->m_offButton);
   this->m_offText = new CUIStaticText();
-  this->m_offText->SetSize(130, 13);
+  this->m_offText->CreateWithSize(130, 13);
   this->m_offText->Move(127, 36);
   this->m_offText->SetText(OBFUSCATE_SOURCE_TEXT("임의 유저 수신 거부", 0xE7978FB5A94DD7FDULL));
   this->m_offText->SetFitText(0);
@@ -2269,7 +2269,7 @@ void CUIGroupRodexSpam::OnCreate(int width, int height) {
 // FUNCTION: fn_15401
 void CUIGroupSound::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(75, 13);
+  this->m_title->CreateWithSize(75, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_SOURCE_TEXT("사운드 설정", 0x6BDF334F2BFDAD51ULL));
   this->m_title->SetFitText(0);
@@ -2282,7 +2282,7 @@ void CUIGroupSound::OnCreate(int width, int height) {
   this->m_title->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_title);
   this->m_bgmText = new CUIStaticText();
-  this->m_bgmText->SetSize(50, 13);
+  this->m_bgmText->CreateWithSize(50, 13);
   this->m_bgmText->Move(110, 12);
   this->m_bgmText->SetText(OBFUSCATE_SOURCE_TEXT("배경음", 0xC9712D676B5B3943ULL));
   this->m_bgmText->SetFitText(0);
@@ -2295,7 +2295,7 @@ void CUIGroupSound::OnCreate(int width, int height) {
   this->m_bgmText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_bgmText);
   this->m_bgmSlider = new CUIHScrollBar();
-  this->m_bgmSlider->SetSize(174, 13);
+  this->m_bgmSlider->CreateWithSize(174, 13);
   this->m_bgmSlider->Move(152, 11);
   this->m_bgmSlider->SetOnChange([this](int position) { this->OnBgmScroll(position); });
   this->m_bgmSlider->SetTotal(128);
@@ -2311,7 +2311,7 @@ void CUIGroupSound::OnCreate(int width, int height) {
       OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1bar_right.bmp", 0x9B0F234DEFDF7593ULL, char));
   this->AddChild(this->m_bgmSlider);
   this->m_bgmMute = new CUICheckBox(CUICheckBox::NoInlineInit);
-  this->m_bgmMute->SetSize(10, 10);
+  this->m_bgmMute->CreateWithSize(10, 10);
   this->m_bgmMute->Move(334, 13);
   this->m_bgmMute->SetOnCheck([this](bool checked) { this->OnBgmMute(checked); });
   {
@@ -2327,7 +2327,7 @@ void CUIGroupSound::OnCreate(int width, int height) {
   this->m_bgmMute->SetChecked(false);
   this->AddChild(this->m_bgmMute);
   this->m_bgmMuteText = new CUIStaticText();
-  this->m_bgmMuteText->SetSize(50, 13);
+  this->m_bgmMuteText->CreateWithSize(50, 13);
   this->m_bgmMuteText->Move(348, 12);
   this->m_bgmMuteText->SetText(OBFUSCATE_SOURCE_TEXT("끄기", 0xF715514F5961B75BULL));
   this->m_bgmMuteText->SetFitText(0);
@@ -2340,7 +2340,7 @@ void CUIGroupSound::OnCreate(int width, int height) {
   this->m_bgmMuteText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_bgmMuteText);
   this->m_effectText = new CUIStaticText();
-  this->m_effectText->SetSize(50, 13);
+  this->m_effectText->CreateWithSize(50, 13);
   this->m_effectText->Move(110, 36);
   this->m_effectText->SetText(OBFUSCATE_SOURCE_TEXT("효과음", 0xB19D1FA9116F39D3ULL));
   this->m_effectText->SetFitText(0);
@@ -2353,7 +2353,7 @@ void CUIGroupSound::OnCreate(int width, int height) {
   this->m_effectText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_effectText);
   this->m_effectSlider = new CUIHScrollBar();
-  this->m_effectSlider->SetSize(174, 13);
+  this->m_effectSlider->CreateWithSize(174, 13);
   this->m_effectSlider->Move(152, 35);
   this->m_effectSlider->SetOnChange([this](int position) { this->OnEffectScroll(position); });
   this->m_effectSlider->SetTotal(128);
@@ -2369,7 +2369,7 @@ void CUIGroupSound::OnCreate(int width, int height) {
       OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1bar_right.bmp", 0xAD6153019F93A527ULL, char));
   this->AddChild(this->m_effectSlider);
   this->m_effectMute = new CUICheckBox();
-  this->m_effectMute->SetSize(10, 10);
+  this->m_effectMute->CreateWithSize(10, 10);
   this->m_effectMute->Move(334, 37);
   this->m_effectMute->SetOnCheck([this](bool checked) { this->OnEffectMute(checked); });
   {
@@ -2385,7 +2385,7 @@ void CUIGroupSound::OnCreate(int width, int height) {
   this->m_effectMute->SetChecked(false);
   this->AddChild(this->m_effectMute);
   this->m_effectMuteText = new CUIStaticText();
-  this->m_effectMuteText->SetSize(50, 13);
+  this->m_effectMuteText->CreateWithSize(50, 13);
   this->m_effectMuteText->Move(348, 36);
   this->m_effectMuteText->SetText(OBFUSCATE_SOURCE_TEXT("끄기", 0x81F58DED5D470D01ULL));
   this->m_effectMuteText->SetFitText(0);
@@ -2403,7 +2403,7 @@ void CUIGroupSound::OnCreate(int width, int height) {
 // FUNCTION: fn_15402
 void CUIGroupSpriteDetailLevel::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(130, 13);
+  this->m_title->CreateWithSize(130, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("스프라이트 해상도", 0x4F1791FB1503C713ULL).Text());
   this->m_title->SetFitText(0);
@@ -2416,7 +2416,7 @@ void CUIGroupSpriteDetailLevel::OnCreate(int width, int height) {
   this->m_title->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_title);
   this->m_slider = new CUIHScrollBar();
-  this->m_slider->SetSize(175, 13);
+  this->m_slider->CreateWithSize(175, 13);
   this->m_slider->Move(153, 11);
   this->m_slider->SetOnChange([this](int position) { this->OnScroll(position); });
   this->m_slider->SetTotal(128);
@@ -2439,7 +2439,7 @@ void CUIGroupSpriteDetailLevel::OnCreate(int width, int height) {
 // FUNCTION: fn_15403
 void CUIGroupTextureDetailLevel::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(130, 13);
+  this->m_title->CreateWithSize(130, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("텍스쳐 해상도", 0x7D750DADBDE9C3F1ULL).Text());
   this->m_title->SetFitText(0);
@@ -2452,7 +2452,7 @@ void CUIGroupTextureDetailLevel::OnCreate(int width, int height) {
   this->m_title->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_title);
   this->m_slider = new CUIHScrollBar();
-  this->m_slider->SetSize(175, 13);
+  this->m_slider->CreateWithSize(175, 13);
   this->m_slider->Move(153, 11);
   this->m_slider->SetOnChange([this](int position) { this->OnScroll(position); });
   this->m_slider->SetTotal(128);
@@ -2475,7 +2475,7 @@ void CUIGroupTextureDetailLevel::OnCreate(int width, int height) {
 // FUNCTION: fn_15404
 void CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
-  this->m_title->SetSize(130, 13);
+  this->m_title->CreateWithSize(130, 13);
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("트라이니어 필터링", 0xD98F03A52D35636DULL).Text());
   this->m_title->SetFitText(0);
@@ -2488,7 +2488,7 @@ void CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_title->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_title);
   this->m_onButton = new CUIRadioButton();
-  this->m_onButton->SetSize(12, 12);
+  this->m_onButton->CreateWithSize(12, 12);
   this->m_onButton->Move(150, 12);
   this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_onButton, 0);
@@ -2501,7 +2501,7 @@ void CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_onButton->SetChecked(false);
   this->AddChild(this->m_onButton);
   this->m_onText = new CUIStaticText();
-  this->m_onText->SetSize(150, 13);
+  this->m_onText->CreateWithSize(150, 13);
   this->m_onText->Move(167, 12);
   this->m_onText->SetText(OBFUSCATE_KEY("켜기", 0x2D394DBD0F332733ULL).Text());
   this->m_onText->SetFitText(0);
@@ -2514,7 +2514,7 @@ void CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_onText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_onText);
   this->m_offButton = new CUIRadioButton();
-  this->m_offButton->SetSize(12, 12);
+  this->m_offButton->CreateWithSize(12, 12);
   this->m_offButton->Move(270, 12);
   this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_offButton, 0);
@@ -2527,7 +2527,7 @@ void CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_offButton->SetChecked(false);
   this->AddChild(this->m_offButton);
   this->m_offText = new CUIStaticText();
-  this->m_offText->SetSize(100, 13);
+  this->m_offText->CreateWithSize(100, 13);
   this->m_offText->Move(287, 12);
   this->m_offText->SetText(OBFUSCATE_KEY("끄기", 0xC7912587FFF31B71ULL).Text());
   this->m_offText->SetFitText(0);
@@ -2565,7 +2565,7 @@ void CUIOptionItem::RunFunction() {
 // FUNCTION: fn_15950
 void CUIOptionItem::OnCheck(bool checked) {
   CGameSettingsMgr* const settings = CGameSettingsMgr::GetInstance();
-  settings->SetOption(this->m_optionId, IsServiceOption(this->m_optionId) ^ checked, false);
+  settings->SetOption(this->m_optionId, IsInvertedServiceOption(this->m_optionId) ^ checked, false);
 }
 
 // OFFSET: 0x00A40280
@@ -2580,7 +2580,7 @@ void CUIListPage::BindOption(CUIOptionItem* item, const TALKTYPE& id) {
   item->m_check->Show((*found)->type == 0);
   CUICheckBox* check = item->m_check;
   if (check->geometry.visible) {
-    check->checked = IsServiceOption(item->m_optionId) ^ g_serviceOptions.Get(item->m_optionId);
+    check->checked = IsInvertedServiceOption(item->m_optionId) ^ g_serviceOptions.Get(item->m_optionId);
     check->Invalidate();
   }
   item->m_runButton->Show((*found)->type == 1);
@@ -2623,7 +2623,7 @@ void CUIGameSettingsUI::RefreshOptions() {
 
 // OFFSET: 0x00A43C70
 // FUNCTION: fn_16048
-void CUIGameSettingsUI::RefreshHotkeyLabels() {
+void CUIGameSettingsUI::RefreshHotkeyTooltips() {
   for (GameSettingsUI::CUIListPage* page : this->m_pages) {
     for (CUIOptionItem* item : page->m_optionList->items) {
       if (!item->geometry.visible) {
@@ -2656,7 +2656,7 @@ void CUIGameSettingsUI::ResetToDefaults() {
   }
 
   for (UIWindow* child : this->m_currentPage->m_children) {
-    static_cast<GameSettingsUI::CUIGroup*>(child)->Apply();
+    static_cast<GameSettingsUI::CUIGroup*>(child)->ResetToDefault();
   }
   CGameSettingsMgr::GetInstance()->ResetToDefaults();
   this->RefreshOptions();
@@ -2689,7 +2689,7 @@ void CUIGroupGraphics::ApplyMode() {
 // OFFSET: 0x00A40900
 // FUNCTION: fn_15978
 void CUIGraphicsPage::ApplySettings() {
-  if (this->IsModified()) {
+  if (this->NeedsRestart()) {
     CUIGroupGraphicsAPI* graphicsApi = this->m_graphicsApi;
     graphicsApi->m_backend = graphicsApi->m_pendingBackend;
     g_configuredRenderBackend = graphicsApi->m_pendingBackend;
@@ -2742,7 +2742,7 @@ void CUIGraphicsPage::ApplySettings() {
   CUIRadioButton* trilinearButton = this->m_trilinear->m_onButton;
   if (trilinearButton->checked != static_cast<bool>(g_textureFiltering)) {
     g_textureFiltering = trilinearButton->checked;
-    GetRenderSystemHolder()->UpdateOption();
+    GetRenderSystemHolder()->UpdateMipmapFiltering();
     g_texMgr.Reload();
   } else if (reloadTextures) {
     g_texMgr.Reload();
@@ -2754,7 +2754,7 @@ void CUIGraphicsPage::ApplySettings() {
 // FUNCTION: fn_48885
 GameSettingsUI::CUIListPage* CUIGameSettingsUI::AddListPage() {
   GameSettingsUI::CUIListPage* page = new GameSettingsUI::CUIListPage();
-  page->SetSize(400, 288);
+  page->CreateWithSize(400, 288);
   this->AddChild(page);
   this->m_pages.push_back(page);
   return page;
@@ -2764,7 +2764,7 @@ GameSettingsUI::CUIListPage* CUIGameSettingsUI::AddListPage() {
 // FUNCTION: fn_15391
 void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->m_titleBar = new CUITitleBar();
-  this->m_titleBar->SetSize(400, 17);
+  this->m_titleBar->CreateWithSize(400, 17);
   this->m_titleBar->Move(0, 0);
   this->m_titleBar->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x078333BB9725B7C9ULL).Text(),
@@ -2774,7 +2774,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->AddChild(this->m_titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(100, 17);
+  title->CreateWithSize(100, 17);
   title->Move(18, 0);
   title->SetText(OBFUSCATE_KEY("게임 설정", 0x0BEB63A5C905B3A7ULL).Text());
   title->SetFitText(0);
@@ -2790,7 +2790,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   titleBar->AddChild(title);
 
   CUIImageButton* baseButton = new CUIImageButton();
-  baseButton->SetSize(11, 11);
+  baseButton->CreateWithSize(11, 11);
   baseButton->Move(3, 3);
   baseButton->SetOnClick([this]() { this->OnTitleIconClick(); });
   SetButtonDisabled(baseButton, 0);
@@ -2803,7 +2803,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->m_titleBar->AddChild(baseButton);
 
   CUIImageButton* closeButton = new CUIImageButton();
-  closeButton->SetSize(11, 11);
+  closeButton->CreateWithSize(11, 11);
   closeButton->Move(386, 3);
   closeButton->SetOnClick([this]() { this->OnTitleClose(); });
   SetButtonDisabled(closeButton, 0);
@@ -2813,15 +2813,15 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x732B390D63FD47D7ULL).Text(),
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x71A509DB43792991ULL).Text()
   );
-  this->m_titleBar->SetSecondButton(closeButton);
+  this->m_titleBar->SetCloseButton(closeButton);
 
   this->m_currentPage = new GameSettingsUI::CUIBasicPage();
-  this->m_currentPage->SetSize(400, 288);
+  this->m_currentPage->CreateWithSize(400, 288);
   this->m_currentPage->Move(0, 34);
   this->AddChild(this->m_currentPage);
 
   this->m_graphicsPage = new GameSettingsUI::CUIGraphicsPage();
-  this->m_graphicsPage->SetSize(400, 288);
+  this->m_graphicsPage->CreateWithSize(400, 288);
   this->m_graphicsPage->Move(0, 34);
   this->AddChild(this->m_graphicsPage);
 
@@ -2833,13 +2833,13 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   static_cast<UIWindow*>(this->m_pages[2])->Move(0, 34);
 
   this->m_tab = new CUITab();
-  this->m_tab->SetSize(400, 18);
+  this->m_tab->CreateWithSize(400, 18);
   this->m_tab->Move(0, 17);
   this->m_tab->SetOnChange([this](CUITabButton* button) { this->OnTabChanged(button); });
   this->AddChild(this->m_tab);
 
   CUITabButton* basicButton = new CUITabButton();
-  basicButton->SetSize(72, 18);
+  basicButton->CreateWithSize(72, 18);
   basicButton->Move(0, 0);
   basicButton->SetOnClick([this]() { this->OnBasicTabClick(); });
   SetButtonDisabled(basicButton, 0);
@@ -2857,7 +2857,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->m_tab->AddChild(basicButton);
 
   CUITabButton* effectButton = new CUITabButton();
-  effectButton->SetSize(72, 18);
+  effectButton->CreateWithSize(72, 18);
   effectButton->Move(71, 0);
   effectButton->SetOnClick([this]() { this->OnEffectTabClick(); });
   SetButtonDisabled(effectButton, 0);
@@ -2875,7 +2875,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->m_tab->AddChild(effectButton);
 
   CUITabButton* controlButton = new CUITabButton();
-  controlButton->SetSize(72, 18);
+  controlButton->CreateWithSize(72, 18);
   controlButton->Move(142, 0);
   controlButton->SetOnClick([this]() { this->OnControlTabClick(); });
   SetButtonDisabled(controlButton, 0);
@@ -2893,7 +2893,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->m_tab->AddChild(controlButton);
 
   CUITabButton* graphicsButton = new CUITabButton();
-  graphicsButton->SetSize(72, 18);
+  graphicsButton->CreateWithSize(72, 18);
   graphicsButton->Move(213, 0);
   graphicsButton->SetOnClick([this]() { this->OnGraphicsTabClick(); });
   SetButtonDisabled(graphicsButton, 0);
@@ -2911,7 +2911,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->m_tab->AddChild(graphicsButton);
 
   CUITabButton* etcButton = new CUITabButton();
-  etcButton->SetSize(72, 18);
+  etcButton->CreateWithSize(72, 18);
   etcButton->Move(284, 0);
   etcButton->SetOnClick([this]() { this->OnEtcTabClick(); });
   SetButtonDisabled(etcButton, 0);
@@ -2929,7 +2929,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->m_tab->AddChild(etcButton);
 
   this->m_resetButton = new CUIImageButton();
-  this->m_resetButton->SetSize(42, 20);
+  this->m_resetButton->CreateWithSize(42, 20);
   this->m_resetButton->Move(5, 326);
   this->m_resetButton->SetOnClick([this]() { this->ResetToDefaults(); });
   SetButtonDisabled(this->m_resetButton, 0);
@@ -2942,7 +2942,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->AddChild(this->m_resetButton);
 
   this->m_applyButton = new CUIImageButton();
-  this->m_applyButton->SetSize(42, 20);
+  this->m_applyButton->CreateWithSize(42, 20);
   this->m_applyButton->Move(301, 326);
   this->m_applyButton->SetOnClick([this]() { this->OnApply(); });
   SetButtonDisabled(this->m_applyButton, 0);
@@ -2955,7 +2955,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->AddChild(this->m_applyButton);
 
   this->m_closeButton = new CUIImageButton();
-  this->m_closeButton->SetSize(42, 20);
+  this->m_closeButton->CreateWithSize(42, 20);
   this->m_closeButton->Move(348, 326);
   this->m_closeButton->SetOnClick([this]() { this->OnCloseButton(); });
   SetButtonDisabled(this->m_closeButton, 0);
@@ -3002,7 +3002,7 @@ namespace GameSettingsUI {
 // FUNCTION: fn_15406
 void CUIOptionItem::OnCreate(int width, int height) {
   this->m_check = new CUICheckBox(CUICheckBox::NoInlineInit);
-  this->m_check->SetSize(34, 15);
+  this->m_check->CreateWithSize(34, 15);
   this->m_check->Move(8, 5);
   this->m_check->SetOnCheck([this](bool checked) { this->OnCheck(checked); });
   {
@@ -3024,7 +3024,7 @@ void CUIOptionItem::OnCreate(int width, int height) {
   this->AddChild(this->m_check);
 
   this->m_runButton = new CUIImageButton();
-  this->m_runButton->SetSize(34, 15);
+  this->m_runButton->CreateWithSize(34, 15);
   this->m_runButton->Move(7, 5);
   this->m_runButton->SetOnClick([this]() { this->RunFunction(); });
   {
@@ -3041,7 +3041,7 @@ void CUIOptionItem::OnCreate(int width, int height) {
   this->AddChild(this->m_runButton);
 
   this->m_label = new CUITextButton();
-  this->m_label->SetSize(85, 13);
+  this->m_label->CreateWithSize(85, 13);
   this->m_label->Move(47, 6);
   this->m_label->SetOnClick([this]() {
     if (this->m_label->geometry.id > 0) {
@@ -3067,7 +3067,7 @@ void CUIOptionItem::OnCreate(int width, int height) {
   this->AddChild(this->m_label);
 
   this->m_description = new CUIStaticText();
-  this->m_description->SetSize(252, 13);
+  this->m_description->CreateWithSize(252, 13);
   this->m_description->Move(138, 6);
   this->m_description->SetText("");
   this->m_description->SetFitText(1);
@@ -3100,7 +3100,7 @@ namespace GameSettingsUI {
 // OFFSET: 0x00A3F480
 // FUNCTION: fn_50933
 void CUIGroupSound::SetEffectEnabled(bool enabled) {
-  this->m_effectSlider->SetTransparent(!enabled);
+  this->m_effectSlider->SetGrayscale(!enabled);
   CUIVScrollBar* const slider = this->m_effectSlider;
   slider->dragging = !enabled;
   slider->Invalidate();
@@ -3109,13 +3109,13 @@ void CUIGroupSound::SetEffectEnabled(bool enabled) {
 
 // OFFSET: 0x00A401C0
 // FUNCTION: fn_15966
-bool CUIGraphicsPage::IsModified() {
+bool CUIGraphicsPage::NeedsRestart() {
   return this->m_graphicsApi->IsModified() || this->m_graphics->IsModified() || this->m_fullscreen->IsModified();
 }
 
 // OFFSET: 0x00A43410
 // FUNCTION: fn_16030
-void CUIListPage::RefreshHotkeyLabels() {
+void CUIListPage::RefreshHotkeyTooltips() {
   for (CUIOptionItem* item : this->m_optionList->items) {
     if (!item->geometry.visible) {
       continue;

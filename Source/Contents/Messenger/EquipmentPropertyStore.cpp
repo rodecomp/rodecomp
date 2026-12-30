@@ -355,7 +355,7 @@ std::string EquipmentProperties::CEquipmentProperties2Dim::Describe(bool detaile
     case HASH_GET_ADD_DAMAGE_SKILL_NAME: {
       CEquipmentPropertiesMgr* manager = CEquipmentPropertiesMgr::GetInstance();
       const unsigned int key = entry->first;
-      const int skillId = manager->GetConstantValue(key);
+      const int skillId = manager->GetAddDamageSkillId(key);
       if (skillId == 0) {
         continue;
       }
@@ -450,7 +450,7 @@ std::string EquipmentProperties::CEquipmentProperties::Describe(bool detailed, b
 
 // OFFSET: 0x0069A4F0
 // FUNCTION: fn_05783
-void EquipmentPropertyStore::RemoveDuplicateNames() {
+void EquipmentPropertyStore::RemoveUniqueGroupDuplicates() {
   std::set<std::string> names;
   for (auto& group : this->properties) {
     for (auto it = group.second.begin(); it != group.second.end();) {

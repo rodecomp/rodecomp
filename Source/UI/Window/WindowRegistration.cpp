@@ -9,7 +9,7 @@
 
 // OFFSET: 0x00A8B060
 // FUNCTION: fn_17120
-void UIWindowMgr::RegisterWindow(UIWindow* window) {
+void UIWindowMgr::RegisterForRedraw(UIWindow* window) {
   for (UIWindow* existing : this->registeredWindows) {
     if (existing == window) {
       return;
@@ -21,7 +21,7 @@ void UIWindowMgr::RegisterWindow(UIWindow* window) {
 
 // OFFSET: 0x00AA7200
 // FUNCTION: fn_17236
-void UIWindowMgr::UnregisterWindow(UIWindow* window) {
+void UIWindowMgr::UnregisterFromRedraw(UIWindow* window) {
   for (auto entry = this->registeredWindows.begin(); entry != this->registeredWindows.end(); ++entry) {
     if (*entry == window) {
       this->registeredWindows.erase(entry);
@@ -42,7 +42,7 @@ void UIWindowMgr::InvalidateRegisteredWindows() {
 
 // OFFSET: 0x00A91450
 // FUNCTION: fn_17160
-UIWindow* UIWindowMgr::Top() const {
+UIWindow* UIWindowMgr::TopModalWindow() const {
   return this->modalWindows.empty() ? nullptr : this->modalWindows.back();
 }
 
@@ -68,7 +68,7 @@ UIWindow* UIWindowMgr::HitTestWindows(int x, int y) {
     }
   }
 
-  for (auto entry = this->overlays.rbegin(); entry != this->overlays.rend(); ++entry) {
+  for (auto entry = this->bottomWindows.rbegin(); entry != this->bottomWindows.rend(); ++entry) {
     UIWindow* hit = entry->second->HitTest(x, y);
     if (hit && hit->geometry.visible != 0) {
       return hit;
@@ -94,7 +94,7 @@ void UIWindowMgr::AddRendered(UIWindow* window) {
 
 // OFFSET: 0x00AA2C90
 // FUNCTION: fn_17219
-void UIWindowMgr::Schedule(UIWindow* window) {
+void UIWindowMgr::RetireWindow(UIWindow* window) {
   if (window == this->newSelectCharWnd) {
     this->newSelectCharWnd = nullptr;
   }
@@ -120,7 +120,7 @@ void UIWindowMgr::Schedule(UIWindow* window) {
 
 // OFFSET: 0x00A8C150
 // FUNCTION: fn_17129
-void UIWindowMgr::ShowWindows189(unsigned char show) {
+void UIWindowMgr::ShowMerchantShopTitles(unsigned char show) {
   for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
     if ((*it)->geometry.id != WID_MERCHANTSHOPTITLE) {
       continue;

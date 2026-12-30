@@ -81,13 +81,13 @@ void UIStylingshopTabParentWnd::OnCreate(int, int) {
 void UI2ndCostumeWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
   for (int y = 230; y < 280; y += 25) {
-    CBitmapRes* checkbox = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\checkbox.bmp")));
+    CBitmapRes* checkbox = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\checkbox.bmp")));
     if (checkbox) {
       this->DrawBitmap(13, y, checkbox, false);
     }
   }
 
-  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
+  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
   if (line) {
     this->DrawBitmap(249, 0, line, false);
   }
@@ -97,7 +97,7 @@ void UI2ndCostumeWnd::Paint() {
 // FUNCTION: fn_10343
 void UIAccessoryCusWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
-  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
+  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
   if (line) {
     this->DrawBitmap(249, 5, line, false);
   }
@@ -113,12 +113,12 @@ void UIAccessoryShowCase::Paint() {
 // FUNCTION: fn_10345
 void UIBasicStylingWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
-  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
+  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
   if (line) {
     this->DrawBitmap(249, 5, line, false);
   }
 
-  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\bg_styling_color.bmp")));
+  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\bg_styling_color.bmp")));
   if (background) {
     this->DrawBitmap(71, 233, background, false);
   }
@@ -128,7 +128,7 @@ void UIBasicStylingWnd::Paint() {
 // FUNCTION: fn_10346
 void UICostumeChangeWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
-  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
+  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
   if (line) {
     this->DrawBitmap(249, 0, line, false);
   }
@@ -165,7 +165,7 @@ void UIShowInfoWnd::ResetCheckBoxes() {
 // FUNCTION: fn_10348
 void UIMyStyleWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
-  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
+  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
   if (line) {
     this->DrawBitmap(-line->image.width - static_cast<int>(static_cast<float>(this->geometry.width) * -0.5f), 0, line, false);
   }
@@ -214,7 +214,7 @@ void UIStylingShopButton::OnLBtnUp(int, int) {
 
   this->geometry.state = BUTTON_STATE_PRESSED;
   if (this->parent) {
-    if (g_windowMgr.WindowPolicy(3, this->parent->geometry.id) != 0) {
+    if (g_windowMgr.GetReplayPolicy(3, this->parent->geometry.id) != 0) {
       int id = this->geometry.id;
       if (id == ID_OK || id == ID_SEARCH) {
         this->parent->RecordEditTexts();
@@ -385,10 +385,10 @@ int UICostumeChangeWnd::SendMsg(
 
   switch (argument1) {
   case STYLINGSHOP_BUTTON_JOB_PREV:
-    this->m_display->SelectPreviousJob();
+    this->m_display->SelectPreviousCostume();
     break;
   case STYLINGSHOP_BUTTON_JOB_NEXT:
-    this->m_display->SelectNextJob();
+    this->m_display->SelectNextCostume();
     break;
   }
 
@@ -688,7 +688,7 @@ bool UIMyStyleWnd::AddStyle(UIDisplayCharacter* display) {
   }
 
   UISlotOfMyStyleWnd* slot = new UISlotOfMyStyleWnd();
-  slot->SetSize(static_cast<int>(this->geometry.width * 0.5 - 3.0), this->geometry.height + 25);
+  slot->CreateWithSize(static_cast<int>(this->geometry.width * 0.5 - 3.0), this->geometry.height + 25);
   slot->Move(static_cast<int>(this->geometry.width * 0.5 * index), 0);
   display->slotNumber = index;
   slot->m_display->CopyStyle(display);
@@ -795,7 +795,7 @@ void UIStylingShopWnd::Paint() {
   this->RefreshFavoriteButton();
   this->ClearSurface(0xFFFFFFFF);
   this->DrawTitleBar(true, LookupMessage(MSI_STYLING_SHOP), 0);
-  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\bg_styling.bmp")));
+  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\bg_styling.bmp")));
   if (background) {
     this->DrawBitmap(0, 0, background, false);
   }
@@ -803,7 +803,7 @@ void UIStylingShopWnd::Paint() {
 
 // OFFSET: 0x00825910
 // FUNCTION: fn_10320
-void UIShowInfoWnd::CheckColoringGoods(bool* coloring) {
+void UIShowInfoWnd::ClearOutdatedChanges(bool* coloring) {
   if (g_session.IsDoramJob(g_session.GetDisplayJob()) == true) {
     g_session.m_hotkeyScript->Call("StylingShop_GetIsColoring_by_goods", "d>b", this->m_display->head, coloring);
   }
@@ -1149,7 +1149,7 @@ void UIShowInfoWnd::GetPayment(const int& type, int* zeny, int* itemId, int* cos
 // FUNCTION: fn_10365
 void UIShowInfoWnd::UpdateChangedStyles() {
   bool coloring = true;
-  this->CheckColoringGoods(&coloring);
+  this->ClearOutdatedChanges(&coloring);
   if (!this->m_changed[0] && this->m_display->headPalette != g_session.m_headPalette && coloring == true) {
     this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(1);
@@ -1410,7 +1410,7 @@ void UIShowInfoWnd::DrawPaymentItem(const int& type, const int& zeny, const int&
       strcpy_s(path, sizeof(path), "유저인터페이스\\styleshop\\icon_zeny.bmp");
     }
 
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
   } else if (id != 0) {
     if (type == STYLE_TABLE_TOP_ACCESSORY) {
       id = this->m_display->topAccessoryItemId;
@@ -1425,11 +1425,11 @@ void UIShowInfoWnd::DrawPaymentItem(const int& type, const int& zeny, const int&
     char number[32] = {};
     std::sprintf(number, "%d", id);
     g_session.IconPath(number, path, 1);
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
   }
 
   if (!enabled) {
-    this->DrawAuxiliary(1, this->m_paymentLayout.iconX, this->geometry.height / 8 * row + this->m_paymentLayout.iconYOffset, bitmap, true, false);
+    this->DrawTintedBitmap(1, this->m_paymentLayout.iconX, this->geometry.height / 8 * row + this->m_paymentLayout.iconYOffset, bitmap, true, false);
     return;
   }
 
@@ -1454,7 +1454,7 @@ UIMyStyleWnd::UIMyStyleWnd() : UIStylingshopTabParentWnd(), m_selectedSlot(0), m
 
 // OFFSET: 0x00825720
 // FUNCTION: fn_45610
-void UIMyStyleWnd::RemoveSelectedStyle() {
+void UIMyStyleWnd::BuySelectedStyle() {
   bool sent = false;
   UISlotOfMyStyleWnd* slot = this->m_slots[this->m_selectedSlot];
   if (slot) {
@@ -1577,7 +1577,7 @@ int UIStylingShopWnd::SendMsg(
   case STYLINGSHOP_LAYOUT_2ND_COSTUME:
   case STYLINGSHOP_TAB_COSTUME_CHANGE:
     if (
-      g_session.IsTreeGroupThree(g_session.GetDisplayJob()) || g_session.IsTreeGroupTwo(g_session.GetDisplayJob()) ||
+      g_session.IsFourthJob(g_session.GetDisplayJob()) || g_session.IsThirdJob(g_session.GetDisplayJob()) ||
       argument1 != STYLINGSHOP_TAB_COSTUME_CHANGE
     ) {
       std::map<UIWindow*, UIStylingshopTabParentWnd*>::iterator it;
@@ -1623,7 +1623,7 @@ int UIStylingShopWnd::SendMsg(
         }
         if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
           UIMyStyleWnd* myStyle = static_cast<UIMyStyleWnd*>(tab);
-          myStyle->RemoveSelectedStyle();
+          myStyle->BuySelectedStyle();
         } else if (tab->m_showInfo) {
           tab->m_showInfo->SendStyleChange();
         }
@@ -1678,14 +1678,14 @@ void UIStylingShopWnd::AddTab(const char* normal, const char* hover, const char*
   button->SetBitmap(normal, BUTTON_STATE_NORMAL, 0);
   button->SetBitmap(hover, BUTTON_STATE_HOVER, 0);
   button->SetBitmap(pressed, BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+  button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(3, static_cast<int>(this->m_tabs.size()) * button->BitmapHeight() + 21);
   button->SetId(id);
   button->SetTooltip(tooltip);
   this->AddChild(button);
 
   int right = button->geometry.x + button->BitmapWidth();
-  tab->SetSize(this->geometry.width - right, this->geometry.height - 47);
+  tab->CreateWithSize(this->geometry.width - right, this->geometry.height - 47);
   tab->Move(static_cast<int>(this->geometry.width * 0.1), 17);
   tab->Show(WINDOW_HIDDEN);
   this->AddChild(tab);
@@ -1697,14 +1697,14 @@ void UIStylingShopWnd::AddTab(const char* normal, const char* hover, const char*
 void UISlotOfMyStyleWnd::OnCreate(int, int) {
   this->m_display = new (std::nothrow) UIDisplayCharacter(true);
 
-  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
-  this->m_display->SetSize(this->geometry.width - line->image.width, static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.73f)));
+  CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\line_dotted_2px.bmp")));
+  this->m_display->CreateWithSize(this->geometry.width - line->image.width, static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.73f)));
   this->m_display->Move(0, 0);
   this->m_display->LoadCostumes();
   this->AddChild(this->m_display);
 
   this->m_showInfo = new (std::nothrow) UIShowInfoWnd();
-  this->m_showInfo->SetSize(this->geometry.width, static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.36f)));
+  this->m_showInfo->CreateWithSize(this->geometry.width, static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.36f)));
   const int layout = STYLINGSHOP_TAB_FAVORITE;
   this->m_showInfo->ArrangeCheckBoxes(layout);
   this->m_showInfo->Move(0, static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.8f)) - 10);
@@ -1727,7 +1727,7 @@ void UIStylingShopWnd::OnCreate(int, int) {
   this->AddTab("유저인터페이스\\styleshop\\tab_accessories_off.bmp", "유저인터페이스\\styleshop\\tab_accessories_off_over.bmp",
                "유저인터페이스\\styleshop\\tab_accessories_on.bmp", STYLINGSHOP_TAB_ACCESSORY, accessory, LookupMessage(MSI_STYLING_SHOP_ACCESSORYWND));
 
-  if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true || g_session.IsTreeGroupTwo(g_session.GetDisplayJob()) == 1) {
+  if (g_session.IsFourthJob(g_session.GetDisplayJob()) == true || g_session.IsThirdJob(g_session.GetDisplayJob()) == 1) {
     UICostumeChangeWnd* costume = new UICostumeChangeWnd();
     this->AddTab(
       "유저인터페이스\\styleshop\\tab_2ndcostume_off.bmp", "유저인터페이스\\styleshop\\tab_2ndcostume_on_over.bmp",
@@ -1748,7 +1748,7 @@ void UIStylingShopWnd::OnCreate(int, int) {
   );
 
   this->m_preview = new UIDisplayCharacter();
-  this->m_preview->SetSize(120, 120);
+  this->m_preview->CreateWithSize(120, 120);
   this->m_preview->Show(WINDOW_HIDDEN);
   this->AddChild(this->m_preview);
 
@@ -1756,7 +1756,7 @@ void UIStylingShopWnd::OnCreate(int, int) {
   this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_out.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_down.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_buyButton->SetSize(this->m_buyButton->BitmapWidth(), this->m_buyButton->BitmapHeight());
+  this->m_buyButton->CreateWithSize(this->m_buyButton->BitmapWidth(), this->m_buyButton->BitmapHeight());
   this->m_buyButton->Move(396, 306);
   this->m_buyButton->SetId(ID_BUY);
   this->AddChild(this->m_buyButton);
@@ -1768,7 +1768,7 @@ void UIStylingShopWnd::OnCreate(int, int) {
   text += "\tz";
 
   UIStaticText* label = new (std::nothrow) UIStaticText();
-  label->SetSize(200, 12);
+  label->CreateWithSize(200, 12);
   label->Move(9, 310);
   label->SetFont(0, 11, 0, 0);
   label->SetColor(132, 90, 90);
@@ -1784,7 +1784,7 @@ void UIDisplayCharacter::DrawCharacter() {
     return;
   }
 
-  const int previewBodyStyle = g_session.GetBodyStyle(player->GetEffectiveJob(-1), this->bodyStyle, this->job);
+  const int previewBodyStyle = g_session.GetBodyPalette(player->GetEffectiveJob(-1), this->bodyStyle, this->job);
   FuncDrawWNDChar(
     this, this->geometry.width / 2, this->geometry.height - 33, static_cast<unsigned char>(player->sex), static_cast<short>(player->GetEffectiveJob(-1)),
     player->appearanceJob, static_cast<short>(this->job), static_cast<short>(this->head), static_cast<short>(this->bottomAccessory),
@@ -1797,7 +1797,7 @@ void UIDisplayCharacter::DrawCharacter() {
 // FUNCTION: fn_10347
 void UIDisplayCharacter::Paint() {
   this->ClearSurface(0xFFFFFFFF);
-  CBitmapRes* shadow = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->shadowBitmapName)));
+  CBitmapRes* shadow = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->shadowBitmapName)));
   if (shadow) {
     this->DrawBitmap(this->shadow.x, this->shadow.y, shadow, false);
   }
@@ -1853,7 +1853,7 @@ void UIShowInfoWnd::DrawPayments() {
   for (std::list<int>::iterator it = this->m_list.begin(); it != this->m_list.end(); ++it, ++row) {
     const int x = positions[row][0];
     const int y = positions[row][1];
-    CBitmapRes* off = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_offBitmap)));
+    CBitmapRes* off = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_offBitmap)));
     if (off) {
       this->DrawBitmap(this->m_checks[row]->geometry.x, this->m_checks[row]->geometry.y, off, false);
     }
@@ -1912,10 +1912,10 @@ void UIShowInfoWnd::DrawPayments() {
       CBitmapRes* icon = nullptr;
       std::memset(text, 0, sizeof(text));
       if (*it == 1) {
-        icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\icon_color_off.bmp")));
+        icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\icon_color_off.bmp")));
         StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), LookupMessage(MSI_STYLINGSHOP_COLOR_RESET));
       } else if (*it == 7) {
-        icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\icon_zeny.bmp")));
+        icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\icon_zeny.bmp")));
         StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), "%d\tZeny", zeny);
       }
 
@@ -1971,7 +1971,7 @@ void UIShowInfoWnd::Paint() {
 
   if (this->showDottedLines == 1) {
     for (int i = 0; i < 8; ++i) {
-      CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\styleshop\\line_dotted_1px_light.bmp")));
+      CBitmapRes* line = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\styleshop\\line_dotted_1px_light.bmp")));
       if (line) {
         UICheckBox* check = this->m_checks[i];
         this->DrawBitmap(check->geometry.x, check->geometry.y + check->geometry.width, line, false);
@@ -2133,13 +2133,13 @@ void UIAccessoryShowCase::AddAccessories(int& loaded, int& skipped, const char* 
 
     UIStaticBitmap* frame = new UIStaticBitmap();
     frame->SetBitmap("유저인터페이스\\styleshop\\shadow_item_off.bmp");
-    frame->SetSize(frame->geometry.width, frame->geometry.height);
+    frame->CreateWithSize(frame->geometry.width, frame->geometry.height);
     frame->Move(static_cast<int>((button->BitmapWidth() + 7) * ((index - skipped - 1) % columns) + this->geometry.width * 0.03),
                 static_cast<int>((button->BitmapHeight() + 7) * ((index - skipped - 1) / columns) + this->geometry.height * 0.03 + 10.0));
     this->AddScrollChild(frame);
     this->m_itemFrames.push_back(frame);
 
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(static_cast<int>((button->BitmapWidth() + 7) * ((index - skipped - 1) % columns) + this->geometry.width * 0.03 + 2.5),
                  static_cast<int>((button->BitmapHeight() + 7) * ((index - skipped - 1) / columns) + this->geometry.height * 0.03));
     button->SetId(ID_BUTTON1);
@@ -2227,7 +2227,7 @@ void UIMyStyleWnd::LoadLikeList() {
 
         UISlotOfMyStyleWnd* slot = new UISlotOfMyStyleWnd();
         int width = static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.5f));
-        slot->SetSize(width, this->geometry.height + 25);
+        slot->CreateWithSize(width, this->geometry.height + 25);
         slot->Move(width * style.slotNum, 0);
         slot->m_display->CopyStyle(display);
         this->AddChild(slot);
@@ -2286,7 +2286,7 @@ void UIMyStyleWnd::OnCreate(int, int) {
   this->LoadLikeList();
 
   UISlotForSelectWnd* select = new UISlotForSelectWnd();
-  select->SetSize(this->geometry.width, this->geometry.height);
+  select->CreateWithSize(this->geometry.width, this->geometry.height);
   select->Move(0, 0);
   select->SetId(ID_SLOT);
   this->AddChild(select);
@@ -2296,7 +2296,7 @@ void UIMyStyleWnd::OnCreate(int, int) {
     this->deleteStyleButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_delete_out.bmp", BUTTON_STATE_NORMAL, 0);
     this->deleteStyleButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_delete_over.bmp", BUTTON_STATE_HOVER, 0);
     this->deleteStyleButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_delete_press.bmp", BUTTON_STATE_PRESSED, 0);
-    this->deleteStyleButtons[i]->SetSize(this->deleteStyleButtons[i]->BitmapWidth(), this->deleteStyleButtons[i]->BitmapHeight());
+    this->deleteStyleButtons[i]->CreateWithSize(this->deleteStyleButtons[i]->BitmapWidth(), this->deleteStyleButtons[i]->BitmapHeight());
     this->deleteStyleButtons[i]->Move(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.5f)) * i + 7, 4);
     this->deleteStyleButtons[i]->SetId(ID_CLOSE);
     if (this->m_slots[i] == nullptr) {
@@ -2310,7 +2310,7 @@ void UIMyStyleWnd::OnCreate(int, int) {
     this->rotateLeftButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_out.bmp", BUTTON_STATE_NORMAL, 0);
     this->rotateLeftButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_over.bmp", BUTTON_STATE_HOVER, 0);
     this->rotateLeftButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_press.bmp", BUTTON_STATE_PRESSED, 0);
-    this->rotateLeftButtons[i]->SetSize(this->rotateLeftButtons[i]->BitmapWidth(), this->rotateLeftButtons[i]->BitmapHeight());
+    this->rotateLeftButtons[i]->CreateWithSize(this->rotateLeftButtons[i]->BitmapWidth(), this->rotateLeftButtons[i]->BitmapHeight());
     this->rotateLeftButtons[i]->Move(
       static_cast<int>(std::round(static_cast<float>(this->geometry.width) * (static_cast<float>(i) * 0.5f + 0.25f))) -
         this->rotateLeftButtons[i]->BitmapWidth(),
@@ -2326,7 +2326,7 @@ void UIMyStyleWnd::OnCreate(int, int) {
     this->rotateRightButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_out.bmp", BUTTON_STATE_NORMAL, 0);
     this->rotateRightButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_over.bmp", BUTTON_STATE_HOVER, 0);
     this->rotateRightButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_press.bmp", BUTTON_STATE_PRESSED, 0);
-    this->rotateRightButtons[i]->SetSize(this->rotateRightButtons[i]->BitmapWidth(), this->rotateRightButtons[i]->BitmapHeight());
+    this->rotateRightButtons[i]->CreateWithSize(this->rotateRightButtons[i]->BitmapWidth(), this->rotateRightButtons[i]->BitmapHeight());
     this->rotateRightButtons[i]->Move(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * (static_cast<float>(i) * 0.5f + 0.25f))), 213);
     this->rotateRightButtons[i]->SetId(ID_RIGHT);
     if (this->m_slots[i] == nullptr) {
@@ -2339,14 +2339,14 @@ void UIMyStyleWnd::OnCreate(int, int) {
 // FUNCTION: fn_10333
 void UIAccessoryCusWnd::OnCreate(int, int) {
   this->m_display = new (std::nothrow) UIDisplayCharacter();
-  this->m_display->SetSize(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.552f)),
+  this->m_display->CreateWithSize(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.552f)),
                            static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.8f)));
   this->m_display->LoadCostumes();
   this->m_display->Move(0, 0);
   this->AddChild(this->m_display);
 
   this->m_showInfo = new (std::nothrow) UIShowInfoWnd();
-  this->m_showInfo->SetSize(this->m_display->geometry.width, static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.4f)));
+  this->m_showInfo->CreateWithSize(this->m_display->geometry.width, static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.4f)));
   const int layout = STYLINGSHOP_TAB_ACCESSORY;
   this->m_showInfo->ArrangeCheckBoxes(layout);
   this->m_showInfo->Move(0, this->m_display->geometry.height);
@@ -2366,7 +2366,7 @@ void UIDisplayCharacter::CreateButtons() {
   upperLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
   upperLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_HOVER, 0);
   upperLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
-  upperLeft->SetSize(upperLeft->BitmapWidth(), upperLeft->BitmapHeight());
+  upperLeft->CreateWithSize(upperLeft->BitmapWidth(), upperLeft->BitmapHeight());
   upperLeft->Move(11, 90);
   upperLeft->SetId(STYLINGSHOP_BUTTON_HEAD_PREV);
   this->AddChild(upperLeft);
@@ -2375,7 +2375,7 @@ void UIDisplayCharacter::CreateButtons() {
   upperRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
   upperRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_HOVER, 0);
   upperRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
-  upperRight->SetSize(upperRight->BitmapWidth(), upperRight->BitmapHeight());
+  upperRight->CreateWithSize(upperRight->BitmapWidth(), upperRight->BitmapHeight());
   upperRight->Move(231, 90);
   upperRight->SetId(STYLINGSHOP_BUTTON_HEAD_NEXT);
   this->AddChild(upperRight);
@@ -2384,7 +2384,7 @@ void UIDisplayCharacter::CreateButtons() {
   lowerLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
   lowerLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_HOVER, 0);
   lowerLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
-  lowerLeft->SetSize(lowerLeft->BitmapWidth(), lowerLeft->BitmapHeight());
+  lowerLeft->CreateWithSize(lowerLeft->BitmapWidth(), lowerLeft->BitmapHeight());
   lowerLeft->Move(11, 117);
   lowerLeft->SetId(ID_PREVIEW);
   this->AddChild(lowerLeft);
@@ -2393,7 +2393,7 @@ void UIDisplayCharacter::CreateButtons() {
   lowerRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
   lowerRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_HOVER, 0);
   lowerRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
-  lowerRight->SetSize(lowerRight->BitmapWidth(), lowerRight->BitmapHeight());
+  lowerRight->CreateWithSize(lowerRight->BitmapWidth(), lowerRight->BitmapHeight());
   lowerRight->Move(231, 117);
   lowerRight->SetId(ID_NEXTVIEW);
   this->AddChild(lowerRight);
@@ -2402,7 +2402,7 @@ void UIDisplayCharacter::CreateButtons() {
   this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_favoriteButton->SetSize(this->m_favoriteButton->BitmapWidth(), this->m_favoriteButton->BitmapHeight());
+  this->m_favoriteButton->CreateWithSize(this->m_favoriteButton->BitmapWidth(), this->m_favoriteButton->BitmapHeight());
   this->m_favoriteButton->Move(7, 174);
   this->m_favoriteButton->SetId(ID_BOOKMARK);
   this->AddChild(this->m_favoriteButton);
@@ -2411,7 +2411,7 @@ void UIDisplayCharacter::CreateButtons() {
   refresh->SetBitmap("유저인터페이스\\styleshop\\btn_refresh_out.bmp", BUTTON_STATE_NORMAL, 0);
   refresh->SetBitmap("유저인터페이스\\styleshop\\btn_refresh_over.bmp", BUTTON_STATE_HOVER, 0);
   refresh->SetBitmap("유저인터페이스\\styleshop\\btn_refresh_press.bmp", BUTTON_STATE_PRESSED, 0);
-  refresh->SetSize(refresh->BitmapWidth(), refresh->BitmapHeight());
+  refresh->CreateWithSize(refresh->BitmapWidth(), refresh->BitmapHeight());
   refresh->Move(7, 193);
   refresh->SetId(ID_CANCEL);
   this->AddChild(refresh);
@@ -2420,7 +2420,7 @@ void UIDisplayCharacter::CreateButtons() {
   rotateLeft->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_out.bmp", BUTTON_STATE_NORMAL, 0);
   rotateLeft->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_over.bmp", BUTTON_STATE_HOVER, 0);
   rotateLeft->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_press.bmp", BUTTON_STATE_PRESSED, 0);
-  rotateLeft->SetSize(rotateLeft->BitmapWidth(), rotateLeft->BitmapHeight());
+  rotateLeft->CreateWithSize(rotateLeft->BitmapWidth(), rotateLeft->BitmapHeight());
   rotateLeft->Move(-rotateLeft->BitmapWidth() - static_cast<int>(this->geometry.width * -0.5), 212);
   rotateLeft->SetId(ID_LEFT);
   this->AddChild(rotateLeft);
@@ -2429,7 +2429,7 @@ void UIDisplayCharacter::CreateButtons() {
   rotateRight->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_out.bmp", BUTTON_STATE_NORMAL, 0);
   rotateRight->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_over.bmp", BUTTON_STATE_HOVER, 0);
   rotateRight->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_press.bmp", BUTTON_STATE_PRESSED, 0);
-  rotateRight->SetSize(rotateRight->BitmapWidth(), rotateRight->BitmapHeight());
+  rotateRight->CreateWithSize(rotateRight->BitmapWidth(), rotateRight->BitmapHeight());
   rotateRight->Move(static_cast<int>(this->geometry.width * 0.5), 212);
   rotateRight->SetId(ID_RIGHT);
   this->AddChild(rotateRight);
@@ -2454,7 +2454,7 @@ void UIDisplayCharacter::OnCreate(int width, int height) {
 void UIShowInfoWnd::OnCreate(int, int) {
   for (int i = 0; i < 8; ++i) {
     this->m_checks[i] = new (std::nothrow) UICheckBox();
-    this->m_checks[i]->SetSize(17, 13);
+    this->m_checks[i]->CreateWithSize(17, 13);
     this->m_checks[i]->SetBitmaps("유저인터페이스\\styleshop\\check_able.bmp", "유저인터페이스\\styleshop\\Notcheck.bmp");
     this->m_checks[i]->SetChecked(CHECKBOX_UNCHECKED);
     this->m_checks[i]->Move(static_cast<int>(this->geometry.width * 0.1), this->geometry.height / 8 * i + this->m_checkTop);
@@ -2476,41 +2476,41 @@ void UI2ndCostumeWnd::UpdateCheckBoxes() {
 // FUNCTION: fn_10332
 void UI2ndCostumeWnd::OnCreate(int, int) {
   this->m_display = new (std::nothrow) UIDisplayCharacter();
-  this->m_display->SetSize(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.552f)),
+  this->m_display->CreateWithSize(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.552f)),
                            static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.8f)));
   this->m_display->Move(0, 0);
   this->AddChild(this->m_display);
 
   this->m_hideCheckBox = new (std::nothrow) UI2ndCostumeCheckBox();
-  this->m_hideCheckBox->SetSize(17, 13);
+  this->m_hideCheckBox->CreateWithSize(17, 13);
   this->m_hideCheckBox->SetBitmaps("유저인터페이스\\styleshop\\check_able.bmp", "유저인터페이스\\styleshop\\Notcheck.bmp");
   this->m_hideCheckBox->SetChecked(CHECKBOX_UNCHECKED);
   this->m_hideCheckBox->Move(13, 230);
   this->AddChild(this->m_hideCheckBox);
 
   UIStaticText* hideText = new (std::nothrow) UIStaticText();
-  hideText->SetSize(100, 12);
+  hideText->CreateWithSize(100, 12);
   hideText->Move(this->m_hideCheckBox->geometry.x + this->m_hideCheckBox->geometry.width + 5, 235);
   hideText->SetText(LookupMessage(MSI_STYLING_SHOP_BASICSTYLE), 0);
   hideText->SetFont(0, 11, 0, 0);
   this->AddChild(hideText);
 
   this->m_showCheckBox = new (std::nothrow) UI2ndCostumeCheckBox();
-  this->m_showCheckBox->SetSize(17, 13);
+  this->m_showCheckBox->CreateWithSize(17, 13);
   this->m_showCheckBox->SetBitmaps("유저인터페이스\\styleshop\\check_able.bmp", "유저인터페이스\\styleshop\\Notcheck.bmp");
   this->m_showCheckBox->SetChecked(CHECKBOX_UNCHECKED);
   this->m_showCheckBox->Move(13, 255);
   this->AddChild(this->m_showCheckBox);
 
   UIStaticText* showText = new (std::nothrow) UIStaticText();
-  showText->SetSize(100, 12);
+  showText->CreateWithSize(100, 12);
   showText->Move(this->m_showCheckBox->geometry.x + this->m_showCheckBox->geometry.width + 5, 260);
   showText->SetText(LookupMessage(MSI_STYLING_SHOP_2NDCOSTUMEWND), 0);
   showText->SetFont(0, 11, 0, 0);
   this->AddChild(showText);
 
   this->m_showInfo = new (std::nothrow) UIShowInfoWnd();
-  this->m_showInfo->SetSize(this->geometry.width - this->m_display->geometry.width, this->geometry.height);
+  this->m_showInfo->CreateWithSize(this->geometry.width - this->m_display->geometry.width, this->geometry.height);
   const int layout = STYLINGSHOP_LAYOUT_2ND_COSTUME;
   this->m_showInfo->ArrangeCheckBoxes(layout);
   this->m_showInfo->Move(this->m_display->geometry.width, 13);
@@ -2524,7 +2524,7 @@ void UI2ndCostumeWnd::OnCreate(int, int) {
 // FUNCTION: fn_10334
 void UIBasicStylingWnd::OnCreate(int, int) {
   this->m_display = new (std::nothrow) UIDisplayCharacter();
-  this->m_display->SetSize(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.552f)),
+  this->m_display->CreateWithSize(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.552f)),
                            static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.8f)));
   this->m_display->LoadCostumes();
   this->m_display->Move(0, 0);
@@ -2549,7 +2549,7 @@ void UIBasicStylingWnd::OnCreate(int, int) {
     button->SetBitmap(normal, BUTTON_STATE_NORMAL, 0);
     button->SetBitmap(hover, BUTTON_STATE_HOVER, 0);
     button->SetBitmap(pressed, BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move((button->BitmapWidth() + 4) * (i % 4) + 108, (button->BitmapHeight() + 4) * (i / 4) + 237);
     button->SetId(STYLINGSHOP_BUTTON_PALETTE);
     this->AddChild(button);
@@ -2559,7 +2559,7 @@ void UIBasicStylingWnd::OnCreate(int, int) {
   UIStylingShopButton* defaultButton = new (std::nothrow) UIStylingShopButton();
   defaultButton->SetBitmap("유저인터페이스\\styleshop\\color00_off.bmp", BUTTON_STATE_NORMAL, 0);
   defaultButton->SetBitmap("유저인터페이스\\styleshop\\color00_on.bmp", BUTTON_STATE_PRESSED, 0);
-  defaultButton->SetSize(defaultButton->BitmapWidth(), defaultButton->BitmapHeight());
+  defaultButton->CreateWithSize(defaultButton->BitmapWidth(), defaultButton->BitmapHeight());
   defaultButton->Move(77, 256);
   defaultButton->SetId(STYLINGSHOP_BUTTON_PALETTE);
   this->AddChild(defaultButton);
@@ -2567,7 +2567,7 @@ void UIBasicStylingWnd::OnCreate(int, int) {
   g_windowMgr.LookupWindow(WID_STYLINGSHOPWND);
 
   this->m_showInfo = new (std::nothrow) UIShowInfoWnd();
-  this->m_showInfo->SetSize(this->geometry.width - this->m_display->geometry.width, this->geometry.height);
+  this->m_showInfo->CreateWithSize(this->geometry.width - this->m_display->geometry.width, this->geometry.height);
   const int layout = ID_BASE;
   this->m_showInfo->ArrangeCheckBoxes(layout);
   this->m_showInfo->Move(this->m_display->geometry.width, 13);
@@ -2579,14 +2579,14 @@ void UIBasicStylingWnd::OnCreate(int, int) {
 // FUNCTION: fn_10335
 void UICostumeChangeWnd::OnCreate(int, int) {
   this->m_display = new UIDisplayCharacter();
-  this->m_display->SetSize(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.552f)),
+  this->m_display->CreateWithSize(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.552f)),
                            static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.8f)));
   this->m_display->LoadCostumes();
   this->m_display->Move(0, 0);
   this->AddChild(this->m_display);
 
   this->m_showInfo = new UIShowInfoWnd();
-  this->m_showInfo->SetSize(this->geometry.width - this->m_display->geometry.width, this->geometry.height);
+  this->m_showInfo->CreateWithSize(this->geometry.width - this->m_display->geometry.width, this->geometry.height);
   const int layout = STYLINGSHOP_TAB_COSTUME_CHANGE;
   this->m_showInfo->ArrangeCheckBoxes(layout);
   this->m_showInfo->Move(this->m_display->geometry.width, 13);
@@ -2597,7 +2597,7 @@ void UICostumeChangeWnd::OnCreate(int, int) {
   previous->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
   previous->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_HOVER, 0);
   previous->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
-  previous->SetSize(previous->BitmapWidth(), previous->BitmapHeight());
+  previous->CreateWithSize(previous->BitmapWidth(), previous->BitmapHeight());
   previous->Move(19, 248);
   previous->SetId(STYLINGSHOP_BUTTON_JOB_PREV);
   previous->Enable(1);
@@ -2607,7 +2607,7 @@ void UICostumeChangeWnd::OnCreate(int, int) {
   next->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
   next->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_HOVER, 0);
   next->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
-  next->SetSize(next->BitmapWidth(), next->BitmapHeight());
+  next->CreateWithSize(next->BitmapWidth(), next->BitmapHeight());
   next->Move(220, 248);
   next->SetId(STYLINGSHOP_BUTTON_JOB_NEXT);
   next->Enable(1);
@@ -2737,7 +2737,7 @@ void UIDisplayCharacter::SetStyle(int head, int job, int bodyStyle, int headPale
 
 // OFFSET: 0x0082E790
 // FUNCTION: fn_51593
-void UIDisplayCharacter::SelectNextJob() {
+void UIDisplayCharacter::SelectNextCostume() {
   if (this->m_jobs.size() < 2) {
     return;
   }
@@ -2754,7 +2754,7 @@ void UIDisplayCharacter::SelectNextJob() {
 
 // OFFSET: 0x0082ECF0
 // FUNCTION: fn_51594
-void UIDisplayCharacter::SelectPreviousJob() {
+void UIDisplayCharacter::SelectPreviousCostume() {
   if (this->m_jobs.size() < 2) {
     return;
   }
@@ -2893,14 +2893,14 @@ void UIGuildTipWnd::Paint() {
 // OFFSET: 0x0095E310
 // FUNCTION: fn_13073
 void UIGuildLeaveReasonDescWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
+  this->DrawBox(0, 0, 0, 0);
 }
 
 // OFFSET: 0x00958070
 // FUNCTION: fn_13055
 void UICreateGuildWnd::OnCreate(int, int) {
   this->m_nameEdit = new UIEditCtrl();
-  this->m_nameEdit->SetSize(124, 20);
+  this->m_nameEdit->CreateWithSize(124, 20);
   this->m_nameEdit->Move(13, 42);
   this->m_nameEdit->maximum = 23;
   this->m_nameEdit->Background(230, 230, 230);
@@ -2916,7 +2916,7 @@ void UICreateGuildWnd::OnCreate(int, int) {
       button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(positions[i][0], positions[i][1]);
       button->SetId(ids[i]);
       this->AddChild(button);
@@ -2941,7 +2941,7 @@ void UIGuildHelperWnd::OnCreate(int width, int height) {
     this->m_button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
+    this->m_button->CreateWithSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
     if (static_cast<int>(i) < 2) {
       this->m_button->Move(i * 62 + 8, height - 24);
     } else {
@@ -2956,7 +2956,7 @@ void UIGuildHelperWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_13060
 void UIGuildLeaveReasonDescWnd::OnCreate(int, int) {
   this->m_reasonEdit = new UIEditCtrl();
-  this->m_reasonEdit->SetSize(this->geometry.width - 32, 16);
+  this->m_reasonEdit->CreateWithSize(this->geometry.width - 32, 16);
   this->m_reasonEdit->Move(15, 22);
   this->m_reasonEdit->maximum = 39;
   this->m_reasonEdit->Background(232, 232, 232);
@@ -2966,7 +2966,7 @@ void UIGuildLeaveReasonDescWnd::OnCreate(int, int) {
   g_windowMgr.SetFocus(this->m_reasonEdit);
 
   this->m_reasonText = new UIStaticText();
-  this->m_reasonText->SetSize(this->geometry.width - 30, 15);
+  this->m_reasonText->CreateWithSize(this->geometry.width - 30, 15);
   this->m_reasonText->Move(15, 6);
   this->m_reasonText->SetText(LookupMessage(MSI_PLEASE_INPUT_WHY_LEAVING), 0);
   this->AddChild(this->m_reasonText);
@@ -2982,7 +2982,7 @@ void UIGuildLeaveReasonDescWnd::OnCreate(int, int) {
       button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+      button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(positions[i][0], positions[i][1]);
       button->SetId(ids[i]);
       this->AddChild(button);
@@ -3027,7 +3027,7 @@ void UIGuildTipWnd::OnCreate(int width, int height) {
   this->m_closeButton->SetBitmap((prefix + "btn_close" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   this->m_closeButton->SetBitmap((prefix + "btn_close_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   this->m_closeButton->SetBitmap((prefix + "btn_close_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  this->m_closeButton->SetSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
+  this->m_closeButton->CreateWithSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
   this->m_closeButton->Move(width - 50, height - 24);
   this->m_closeButton->SetId(ID_CLOSE);
   this->AddChild(this->m_closeButton);

@@ -78,17 +78,17 @@ public:
   virtual void Initialize();
 
   void Cancel();
-  void Conclude();
-  void SubmitZeny();
+  void ExecuteExchange();
+  void OnLockButton();
   void FreezeItems(bool mine);
-  void SetZeny(int amount);
+  void SetZenyColor(int amount);
   void UpdateZeny(bool mine);
   void BindItem(ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data);
 
   void OnCheckChanged(bool checked);
   void OnEditSubmit();
-  void OnSelectFirstListItem(ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data);
-  void OnSelectSecondListItem(ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data);
+  void OnSelectOwnItem(ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data);
+  void OnSelectPartnerItem(ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

@@ -66,7 +66,7 @@ CTexture* CRenderSystemDX7::CreateTexture(std::uint32_t width, std::uint32_t hei
 
 // OFFSET: 0x0056B710
 // FUNCTION: fn_02320
-CSurface* CRenderSystemDX7::CreateSurfaceOrTexture(std::uint32_t width, std::uint32_t height) {
+CSurface* CRenderSystemDX7::CreateWallpaperSurface(std::uint32_t width, std::uint32_t height) {
   if (this->m_device->SupportsTextureDimensions(width, height)) {
     return new CTextureDX7(*this->m_device, static_cast<int>(width), static_cast<int>(height), TextureFormat::A1R5G5B5);
   }
@@ -91,14 +91,14 @@ void CRenderSystemDX7::DestroyRenderer(CRenderer* renderer) {
 
 // OFFSET: 0x0056B880
 // FUNCTION: fn_02323
-void CRenderSystemDX7::UpdateOption() {
+void CRenderSystemDX7::UpdateMipmapFiltering() {
   this->m_device->UpdateMipmapFiltering();
 }
 
 // OFFSET: 0x0056B890
 // FUNCTION: fn_02324
-void CRenderSystemDX7::RestoreDisplayMode() {
-  this->m_device->RestoreDisplayMode();
+void CRenderSystemDX7::EvictManagedTextures() {
+  this->m_device->EvictManagedTextures();
 }
 
 // OFFSET: 0x0056B8B0
@@ -115,7 +115,7 @@ IDirect3D7* DeviceOwnerDX7::Direct3D() {
 
 // OFFSET: 0x0056BBA0
 // FUNCTION: fn_02328
-CTexture* CRenderSystemDX7::BackBufferTexture() {
+CTexture* CRenderSystemDX7::DefaultTexture() {
   if (!this->m_defaultTexture) {
     const auto create = [this]() { return std::unique_ptr<CTextureDX7>(new CTextureDX7(*this->m_device)); };
     this->m_defaultTexture = create();
@@ -191,13 +191,13 @@ HRESULT CRenderSystemDX7::Initialize(HWND window) {
 
 // OFFSET: 0x0056C4A0
 // FUNCTION: fn_02335
-bool CRenderSystemDX7::IsWindowed() {
+bool CRenderSystemDX7::IsFullscreen() {
   return this->m_device->fullscreen != 0;
 }
 
 // OFFSET: 0x0056C4B0
 // FUNCTION: fn_02336
-HRESULT CRenderSystemDX7::TestDevice() {
+HRESULT CRenderSystemDX7::RestoreAfterActivation() {
   return this->m_device->RestoreAllSurfaces();
 }
 

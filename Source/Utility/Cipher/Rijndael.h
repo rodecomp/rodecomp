@@ -16,10 +16,10 @@ public:
 
   void MakeKey(const char* key, const char* chain, int keyLength = DEFAULT_BLOCK_SIZE, int blockSize = DEFAULT_BLOCK_SIZE);
 
-  void EncryptBlock(const char* in, char* result);
-  void DecryptBlock(const char* in, char* result);
-  void DefEncryptBlock(const char* in, char* result);
-  void DefDecryptBlock(const char* in, char* result);
+  void DecryptBlockPending(const char* in, char* result);
+  void EncryptBlockPending(const char* in, char* result);
+  void DefDecryptBlockPending(const char* in, char* result);
+  void DefEncryptBlockPending(const char* in, char* result);
   void Xor(unsigned char* destination, const unsigned char* source);
   void Encrypt(const char* in, char* result, std::size_t n, int iMode = ECB);
   void Decrypt(const char* in, char* result, std::size_t n, int iMode = ECB);
@@ -83,10 +83,10 @@ private:
   /* 0454 */ int t[MAX_BC];
 };
 
-void DecryptRijndael192(const char* input, char* output);
-void DecryptRijndael256(const char* input, char* output);
-void EncryptRijndael192(const char* input, char* output);
-void EncryptRijndael256(const char* input, char* output);
+void EncryptRijndael192Pending(const char* input, char* output);
+void EncryptRijndael256Pending(const char* input, char* output);
+void DecryptRijndael192Pending(const char* input, char* output);
+void DecryptRijndael256Pending(const char* input, char* output);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CRijndael) == 0x474);

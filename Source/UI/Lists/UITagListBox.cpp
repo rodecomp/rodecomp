@@ -74,7 +74,7 @@ void UITagListBox::Paint() {
     const char* endText = text + this->lines[index].size();
 
     while (text < endText) {
-      text = ParseColorCode(SegmentEnd(text, endText), color);
+      text = ParseColorCode(FindNextColorCode(text, endText), color);
     }
   }
 
@@ -190,7 +190,7 @@ void UITagListBox::DecodeItemFields(const std::string& text, std::vector<int>& f
           fields[index] = this->DecodeNumber(value);
         }
         int end = static_cast<int>(text.size());
-        this->DecodeValues(options, buffer, position, end, delimiters[ITEM_LINK_DELIMITER_OPTION_PARAMETER], delimiters[ITEM_LINK_DELIMITER_OPTION_VALUE]);
+        this->DecodeOptions(options, buffer, position, end, delimiters[ITEM_LINK_DELIMITER_OPTION_PARAMETER], delimiters[ITEM_LINK_DELIMITER_OPTION_VALUE]);
         break;
       }
       default:
@@ -268,7 +268,7 @@ bool UITagListBox::ItemFromFields(const std::vector<int>& fields, ITEM_INFO& ite
 
 // OFFSET: 0x009BACD0
 // FUNCTION: fn_13885
-void UITagListBox::DecodeValues(std::vector<int>& values, const char* text, int& position, const int& end, const char& separator, const char& alternate) {
+void UITagListBox::DecodeOptions(std::vector<int>& values, const char* text, int& position, const int& end, const char& separator, const char& alternate) {
   std::string value = "";
 
   for (;;) {
@@ -659,7 +659,7 @@ inline int UITagListBox::WrappedLineLength(const char* text, int length, int wid
 
 // OFFSET: 0x009B9C60
 // FUNCTION: fn_52083
-int UITagListBox::LineEnd(int end, const std::vector<STagInfoV2>& tags) const {
+int UITagListBox::SnapToTagStart(int end, const std::vector<STagInfoV2>& tags) const {
   for (std::size_t index = 0; index < tags.size(); ++index) {
     if (end > tags[index].startOffset && end < tags[index].endOffset) {
       return tags[index].startOffset;
@@ -695,7 +695,7 @@ void UITagListBox::AppendTaggedLines(std::string text, std::vector<STagInfoV2>& 
   std::size_t position = 0;
   while (text.size() > position) {
     const char* start = buffer + position;
-    position = this->LineEnd(this->WrappedLineLength(start, static_cast<int>(text.size() - position), width) + static_cast<int>(position), tags);
+    position = this->SnapToTagStart(this->WrappedLineLength(start, static_cast<int>(text.size() - position), width) + static_cast<int>(position), tags);
 
     std::string line(start, buffer + position);
     this->AddLine(line.c_str());

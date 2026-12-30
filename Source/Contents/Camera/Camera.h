@@ -33,12 +33,12 @@ public:
   virtual void Render();
   virtual void Update();
 
-  matrix AlternateView(float yaw) const;
+  matrix ViewMatrixForYaw(float yaw) const;
   void Forward(float* output) const;
-  void Refresh();
+  void UpdateViewMatrix();
 
-  void Apply();
-  void Start(int enabled, unsigned duration, float horizontal, float distance, float pitch);
+  void ApplyShake();
+  void StartShake(int enabled, unsigned duration, float horizontal, float distance, float pitch);
   void SetAmplitudes(float horizontal, float distance, float pitch);
   void AddDistance(float delta);
   void AddPitch(float delta);

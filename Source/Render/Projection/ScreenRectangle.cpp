@@ -144,7 +144,7 @@ void DrawAtlasRectangle(int x, int y, int width, int height, std::uint32_t color
 
 // OFFSET: 0x0054EFD0
 // FUNCTION: fn_01955
-void DrawTextureRegion(float x, float y, float width, float height, std::uint32_t color, CTexture* texture) {
+void DrawWholeTexture(float x, float y, float width, float height, std::uint32_t color, CTexture* texture) {
   if ((color & kRectangleAlphaMask) == 0) {
     return;
   }

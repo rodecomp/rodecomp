@@ -270,8 +270,8 @@ void UIGuild_Storage_Log::Paint() {
   this->DrawTitleBar(true, LookupMessage(MSI_GUILD_STORAGE_LOG_WND_NAME), 0);
   this->DrawPanelBackground(17, 0, "");
   this->DrawButtonBar(2, 0, 1);
-  CBitmapRes* out = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\out.bmp")));
-  CBitmapRes* in = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\in.bmp")));
+  CBitmapRes* out = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\out.bmp")));
+  CBitmapRes* in = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\in.bmp")));
 
   for (int tab = 0; tab < static_cast<int>(this->m_tabs->labels.size()); ++tab) {
     UITabControl* tabs = this->m_tabs;

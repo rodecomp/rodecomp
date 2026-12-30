@@ -65,7 +65,7 @@ public:
   UIRefining_BtnReturn();
   ~UIRefining_BtnReturn() override;
   void Paint() override;
-  void SetHighlighted(unsigned char value);
+  void SetSuccess(unsigned char value);
   void UpdateBitmaps();
 
   /* 0120 */ unsigned char highlighted;
@@ -113,7 +113,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   int SlotAt(int x, int y);
   void Reset();
-  int SelectedMaterialValue();
+  int SelectedMaterialCost();
   int SelectedMaterialSuccessRate();
   void ApplyResult();
   void SetState(int state, int result);

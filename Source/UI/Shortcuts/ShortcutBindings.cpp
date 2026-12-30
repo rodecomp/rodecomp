@@ -26,7 +26,7 @@ void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, i
   const int rowStart = this->RotateShortcut(9 * this->m_hotkeyPage, bank);
   const int destination = this->RotateShortcut(slot, bank);
   CGameMode* modeEvents = g_modeMgr.GetGameMode();
-  std::list<ShortcutCooldownRecord>& cooldowns = g_session.m_requestTimers;
+  std::list<ShortcutCooldownRecord>& cooldowns = g_session.m_skillCooldowns;
   if (id == 0) {
     if (type != 0) {
       for (ShortcutCooldownRecord& record : cooldowns) {

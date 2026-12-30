@@ -51,7 +51,7 @@ void CSession::SaveEmotionHotkeys() const {
   }
 
   CFile file;
-  if (file.Open(std::format("{}\\{}.lua", directory, this->ShortcutFilename(this->m_aid)).c_str(), 0x1001, false, true)) {
+  if (file.Open(std::format("{}\\{}.lua", directory, this->GetCharacterCode(this->m_aid)).c_str(), 0x1001, false, true)) {
     file.Write(output.data(), static_cast<std::uint32_t>(output.size()));
     file.Close();
   }
@@ -59,7 +59,7 @@ void CSession::SaveEmotionHotkeys() const {
 
 // OFFSET: 0x00E3D4D0
 // FUNCTION: fn_24191
-bool CSession::LoadEmotionHotkeyDefaults() {
+bool CSession::LoadEmotionHotkeys() {
   this->m_emotionHotkeys.clear();
   this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_SURPRISE));
   this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_QUESTION));
@@ -73,7 +73,7 @@ bool CSession::LoadEmotionHotkeyDefaults() {
   this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_THINK));
 
   CLuaInstance script;
-  if (!script.LoadFile(std::format("savedata\\shortcutlist\\{}.lua", this->ShortcutFilename(this->m_aid)), false)) {
+  if (!script.LoadFile(std::format("savedata\\shortcutlist\\{}.lua", this->GetCharacterCode(this->m_aid)), false)) {
     return false;
   }
   return script.ReadStrings(this->m_emotionHotkeys, "tbl") == 0 && this->m_emotionHotkeys.size() == 10;

@@ -28,7 +28,7 @@ public:
   ~CShowRankingScheduler() override;
   void Process(const std::uint64_t& now) override;
 
-  void AddListedId(unsigned long id);
+  void AddNamelessId(unsigned long id);
   void SetData(const void* data);
   void Show();
 

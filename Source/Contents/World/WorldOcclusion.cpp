@@ -32,7 +32,7 @@ __declspec(safebuffers) void CGameMode::MarkWorldOcclusion() {
   for (auto it = query.nodes.begin(); it != query.nodes.end(); ++it) {
     WorldSpatialTree* node = *it;
     for (auto model = node->objects.begin(); model != node->objects.end(); ++model) {
-      (*model)->MarkOccluded(actorRay);
+      (*model)->MarkIfOccluding(actorRay);
     }
   }
 
@@ -46,7 +46,7 @@ __declspec(safebuffers) void CGameMode::MarkWorldOcclusion() {
         int column = node->groundCells[0];
 
         while (column <= node->groundCells[2]) {
-          ground->MarkRay(ray, column, row, actorRay[6]);
+          ground->MarkOccludingSurfaces(ray, column, row, actorRay[6]);
           ++column;
         }
 

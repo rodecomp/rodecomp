@@ -122,7 +122,7 @@ void CMultiTexParticle::Render(int column, int row) {
     SetLightCoord(this->command.vertices, i, lightU, lightV);
   }
 
-  g_renderer->SubmitAuxiliaryPrimitive(&this->command);
+  g_renderer->SubmitMultiTexturePrimitive(&this->command);
 }
 
 // OFFSET: 0x00708260

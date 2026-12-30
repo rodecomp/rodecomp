@@ -230,8 +230,8 @@ bool CSession::AddInventoryItem(const ITEM_INFO& item, unsigned char refresh) {
 
 // OFFSET: 0x00DD7210
 // FUNCTION: fn_23284
-bool CSession::AddMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char alternate, unsigned char refresh) {
-  for (ITEM_INFO& value : this->m_merchantPurchaseSavedItems) {
+bool CSession::AddShopMakeItem(const ITEM_INFO& item, unsigned char alternate, unsigned char refresh) {
+  for (ITEM_INFO& value : this->m_shopMakeItems) {
     if (value.itemIndex == item.itemIndex) {
       if (!alternate) {
         value.quantity += item.quantity;
@@ -245,7 +245,7 @@ bool CSession::AddMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char
     }
   }
 
-  this->m_merchantPurchaseSavedItems.push_back(item);
+  this->m_shopMakeItems.push_back(item);
   if (refresh == 1) {
     UIWindow* window = alternate ? g_windowMgr.buyingShopMakeWnd : g_windowMgr.merchantShopMakeWnd;
     if (window) {
@@ -257,8 +257,8 @@ bool CSession::AddMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char
 
 // OFFSET: 0x00DD72C0
 // FUNCTION: fn_23285
-bool CSession::AddMerchantShopItem(const ITEM_INFO& item) {
-  for (ITEM_INFO& value : this->m_merchantShopItems) {
+bool CSession::AddCartItem(const ITEM_INFO& item) {
+  for (ITEM_INFO& value : this->m_cartItems) {
     if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       if (UIWindow* window = g_windowMgr.merchantItemWnd) {
@@ -268,7 +268,7 @@ bool CSession::AddMerchantShopItem(const ITEM_INFO& item) {
     }
   }
 
-  this->m_merchantShopItems.push_back(item);
+  this->m_cartItems.push_back(item);
   if (UIWindow* window = g_windowMgr.merchantItemWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
@@ -277,8 +277,8 @@ bool CSession::AddMerchantShopItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DD7350
 // FUNCTION: fn_23286
-bool CSession::AddMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned char refresh) {
-  for (ITEM_INFO& value : this->m_merchantMyShopItems) {
+bool CSession::AddMerchantMirrorItem(const ITEM_INFO& item, int type, unsigned char refresh) {
+  for (ITEM_INFO& value : this->m_merchantMirrorItems) {
     if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       if (refresh == 1) {
@@ -296,7 +296,7 @@ bool CSession::AddMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned c
     }
   }
 
-  this->m_merchantMyShopItems.push_back(item);
+  this->m_merchantMirrorItems.push_back(item);
   if (refresh == 1) {
     UIWindow* window;
     if (type == MERCHANT_MIRROR_BUYING) {
@@ -313,57 +313,57 @@ bool CSession::AddMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned c
 
 // OFFSET: 0x00DD7420
 // FUNCTION: fn_23287
-void CSession::AddMerchantPurchaseItem(const ITEM_INFO& item) {
-  for (ITEM_INFO& value : this->m_merchantPurchaseItems) {
+void CSession::AddMyShopItem(const ITEM_INFO& item) {
+  for (ITEM_INFO& value : this->m_myShopItems) {
     if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       return;
     }
   }
 
-  this->m_merchantPurchaseItems.push_back(item);
+  this->m_myShopItems.push_back(item);
 }
 
 // OFFSET: 0x00DD7470
 // FUNCTION: fn_23288
-void CSession::AddMerchantHopeToSellItem(const ITEM_INFO& item) {
-  for (ITEM_INFO& value : this->m_merchantHopeToSellItems) {
+void CSession::AddShopPurchaseItem(const ITEM_INFO& item) {
+  for (ITEM_INFO& value : this->m_shopPurchaseItems) {
     if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       return;
     }
   }
 
-  this->m_merchantHopeToSellItems.push_back(item);
+  this->m_shopPurchaseItems.push_back(item);
 }
 
 // OFFSET: 0x00DD74C0
 // FUNCTION: fn_23289
-void CSession::AddMerchantMirrorItem(const ITEM_INFO& item) {
-  for (ITEM_INFO& value : this->m_merchantMirrorItems) {
+void CSession::AddOtherShopItem(const ITEM_INFO& item) {
+  for (ITEM_INFO& value : this->m_otherShopItems) {
     if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       return;
     }
   }
 
-  this->m_merchantMirrorItems.push_back(item);
+  this->m_otherShopItems.push_back(item);
 }
 
 // OFFSET: 0x00DD7510
 // FUNCTION: fn_23290
-bool CSession::Equip(const ITEM_INFO& item) {
+bool CSession::EquipOtherPlayerItem(const ITEM_INFO& item) {
   const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
   const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
 
   for (int index = 0; index < 3; ++index) {
     const int slot = order[index];
     if (slot != -1) {
-      this->alternateEquippedItems[slot] = item;
-      this->alternateEquippedItems[slot].quantity = 1;
-      this->alternateEquippedItems[slot].expireTime = item.expireTime;
-      this->alternateEquippedItems[slot].bindOnEquip = item.bindOnEquip;
-      this->alternateEquippedItems[slot].sprite = item.sprite;
+      this->otherPlayerEquippedItems[slot] = item;
+      this->otherPlayerEquippedItems[slot].quantity = 1;
+      this->otherPlayerEquippedItems[slot].expireTime = item.expireTime;
+      this->otherPlayerEquippedItems[slot].bindOnEquip = item.bindOnEquip;
+      this->otherPlayerEquippedItems[slot].sprite = item.sprite;
     }
   }
 
@@ -391,10 +391,10 @@ void CSession::AppendShopItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DD7890
 // FUNCTION: fn_23296
-void CSession::AddStorageItem(const ITEM_INFO& item) {
+void CSession::AddItemToSell(const ITEM_INFO& item) {
   const ITEM_INFO owned = this->LookupClientItemByIdentity(item.itemIndex);
   if (owned.itemIndex > 0) {
-    for (ITEM_INFO& value : this->m_storageItems) {
+    for (ITEM_INFO& value : this->m_itemsToSell) {
       if (value.itemIndex == item.itemIndex) {
         if (owned.quantity >= value.quantity + item.quantity) {
           value.quantity += item.quantity;
@@ -404,7 +404,7 @@ void CSession::AddStorageItem(const ITEM_INFO& item) {
     }
 
     if (owned.quantity >= item.quantity) {
-      this->m_storageItems.push_back(item);
+      this->m_itemsToSell.push_back(item);
     }
   }
 }
@@ -449,12 +449,12 @@ void CSession::MergeShopItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DD7B80
 // FUNCTION: fn_23299
-bool CSession::AddCartItem(const ITEM_INFO& item, unsigned char refresh) {
+bool CSession::AddStorageItem(const ITEM_INFO& item, unsigned char refresh) {
   if (g_replayAnimationScaling && !Replay::Instance().header.options.Get(ReplayRecordOption::Item)) {
     return true;
   }
 
-  for (ITEM_INFO& value : this->m_cartItems) {
+  for (ITEM_INFO& value : this->m_storageItems) {
     if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       if (refresh && g_windowMgr.itemStoreWnd) {
@@ -464,7 +464,7 @@ bool CSession::AddCartItem(const ITEM_INFO& item, unsigned char refresh) {
     }
   }
 
-  this->m_cartItems.push_back(item);
+  this->m_storageItems.push_back(item);
   if (refresh && g_windowMgr.itemStoreWnd) {
     g_windowMgr.itemStoreWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
@@ -485,9 +485,9 @@ bool CSession::EquipInventoryItem(const ITEM_INFO& item, const char* name) {
     }
   }
 
-  this->RequestBasicInfoRefresh();
+  this->RefreshTakeOffAllButton();
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->EquipWearable(&item, *name == '\0');
-  g_windowMgr.InvalidateFrames();
+  g_windowMgr.InvalidateStatusWindows();
   return true;
 }
 
@@ -518,9 +518,9 @@ bool CSession::OnItemEquipped(ITEM_INFO& item) {
       }
     }
 
-    this->RequestBasicInfoRefresh();
+    this->RefreshTakeOffAllButton();
     EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->EquipWearable(&item, true);
-    g_windowMgr.InvalidateFrames();
+    g_windowMgr.InvalidateStatusWindows();
   }
 
   if (item.wearLocation != EQP_AMMO) {
@@ -546,7 +546,7 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
       );
     }
     this->equippedArrowIndex = 0;
-    g_windowMgr.InvalidateFrames();
+    g_windowMgr.InvalidateStatusWindows();
 
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode != nullptr) {
@@ -600,11 +600,11 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
         items[std::get<2>(slots)].Reset();
       }
     }
-    this->RequestBasicInfoRefresh();
+    this->RefreshTakeOffAllButton();
   }
 
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->UnequipWearable(location);
-  g_windowMgr.InvalidateFrames();
+  g_windowMgr.InvalidateStatusWindows();
   if (UIWindow* window = g_windowMgr.itemParamChangeDisplayWnd) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
@@ -678,45 +678,45 @@ void CSession::ClearInventory() {
 
 // OFFSET: 0x00DD88C0
 // FUNCTION: fn_23314
-void CSession::ClearItems1760And1748() {
-  this->ClearMerchantHopeToSellItems();
-  this->ClearMerchantMirrorItems();
+void CSession::ClearOtherShopLists() {
+  this->ClearShopPurchaseItems();
+  this->ClearOtherShopItems();
 }
 
 // OFFSET: 0x00DD8900
 // FUNCTION: fn_23315
-void CSession::ClearMerchantPurchaseSavedItems() {
-  this->m_merchantPurchaseSavedItems.erase(this->m_merchantPurchaseSavedItems.begin(), this->m_merchantPurchaseSavedItems.end());
+void CSession::ClearShopMakeItems() {
+  this->m_shopMakeItems.erase(this->m_shopMakeItems.begin(), this->m_shopMakeItems.end());
 }
 
 // OFFSET: 0x00DD8920
 // FUNCTION: fn_23316
 void CSession::ClearMerchantShopItems() {
-  this->m_merchantShopItems.erase(this->m_merchantShopItems.begin(), this->m_merchantShopItems.end());
+  this->m_cartItems.erase(this->m_cartItems.begin(), this->m_cartItems.end());
 }
 
 // OFFSET: 0x00DD8940
 // FUNCTION: fn_23317
 void CSession::ClearMerchantMyShopItems() {
-  this->m_merchantMyShopItems.erase(this->m_merchantMyShopItems.begin(), this->m_merchantMyShopItems.end());
+  this->m_merchantMirrorItems.erase(this->m_merchantMirrorItems.begin(), this->m_merchantMirrorItems.end());
 }
 
 // OFFSET: 0x00DD8960
 // FUNCTION: fn_23318
-void CSession::ClearMerchantPurchaseItems() {
-  this->m_merchantPurchaseItems.erase(this->m_merchantPurchaseItems.begin(), this->m_merchantPurchaseItems.end());
+void CSession::ClearMyShopItems() {
+  this->m_myShopItems.erase(this->m_myShopItems.begin(), this->m_myShopItems.end());
 }
 
 // OFFSET: 0x00DD8980
 // FUNCTION: fn_23319
-void CSession::ClearMerchantHopeToSellItems() {
-  this->m_merchantHopeToSellItems.erase(this->m_merchantHopeToSellItems.begin(), this->m_merchantHopeToSellItems.end());
+void CSession::ClearShopPurchaseItems() {
+  this->m_shopPurchaseItems.erase(this->m_shopPurchaseItems.begin(), this->m_shopPurchaseItems.end());
 }
 
 // OFFSET: 0x00DD89A0
 // FUNCTION: fn_23320
-void CSession::ClearMerchantMirrorItems() {
-  this->m_merchantMirrorItems.erase(this->m_merchantMirrorItems.begin(), this->m_merchantMirrorItems.end());
+void CSession::ClearOtherShopItems() {
+  this->m_otherShopItems.erase(this->m_otherShopItems.begin(), this->m_otherShopItems.end());
 }
 
 // OFFSET: 0x00DD89C0
@@ -727,27 +727,27 @@ void CSession::ClearMiniPartyRecords() {
 
 // OFFSET: 0x00DD8A20
 // FUNCTION: fn_23322
-void CSession::ClearInventoryCategoryItems(int index) {
+void CSession::ClearCashShopList(int index) {
   if (index >= 0 && static_cast<unsigned>(index) < 11) {
-    this->inventoryCategories[index].erase(this->inventoryCategories[index].begin(), this->inventoryCategories[index].end());
+    this->cashShopItems[index].erase(this->cashShopItems[index].begin(), this->cashShopItems[index].end());
   }
 }
 
 // OFFSET: 0x00DD8A50
 // FUNCTION: fn_23323
-void CSession::ClearItemSlotQuantities() {
+void CSession::ClearOtherExchangeItems() {
   this->otherExchangeMoney = 0;
 
   for (int index = 0; index < 10; ++index) {
-    this->m_itemSlots[index].quantity = 0;
+    this->m_otherExchangeItems[index].quantity = 0;
   }
 }
 
 // OFFSET: 0x00DD8AC0
 // FUNCTION: fn_23324
-void CSession::ResetEquipped() {
+void CSession::ResetOtherPlayerEquippedItems() {
   for (int index = 0; index < 10; ++index) {
-    this->alternateEquippedItems[index].Reset();
+    this->otherPlayerEquippedItems[index].Reset();
   }
 }
 
@@ -759,7 +759,7 @@ void CSession::ClearPartyMembers() {
   if (mode) {
     for (auto member = this->m_partyMembers.begin(); member != this->m_partyMembers.end(); ++member) {
       CRenderObject* actor = mode->scene->GetGameActorByAidIncludeMe(member->accountId);
-      if (actor && static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_PARTY) == true) {
+      if (actor && static_cast<CAbleToMakeEffect*>(actor)->HasEffect(EF_PARTY) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_PARTY, 0, 0, 0, 0, 0);
       }
     }
@@ -789,8 +789,8 @@ void CSession::ClearPurchaseItems() {
 
 // OFFSET: 0x00DD8C30
 // FUNCTION: fn_48661
-void CSession::ClearStorageItems() {
-  this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
+void CSession::ClearItemsToSell() {
+  this->m_itemsToSell.erase(this->m_itemsToSell.begin(), this->m_itemsToSell.end());
 }
 
 // OFFSET: 0x00DD8C50
@@ -809,33 +809,33 @@ void CSession::ResetHotkeyDescriptions() {
 
 // OFFSET: 0x00DD8CA0
 // FUNCTION: fn_23329
-void CSession::ClearCartItems() {
-  this->m_cartItems.erase(this->m_cartItems.begin(), this->m_cartItems.end());
+void CSession::ClearStorageItemsPending() {
+  this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
 }
 
 // OFFSET: 0x00DD8CC0
 // FUNCTION: fn_23330
-void CSession::CopyItems1740To1750() {
-  this->m_merchantMyShopItems.erase(this->m_merchantMyShopItems.begin(), this->m_merchantMyShopItems.end());
+void CSession::CopyCartToMerchantMirrorItems() {
+  this->m_merchantMirrorItems.erase(this->m_merchantMirrorItems.begin(), this->m_merchantMirrorItems.end());
 
-  for (auto item = this->m_merchantShopItems.begin(); item != this->m_merchantShopItems.end(); ++item) {
-    this->m_merchantMyShopItems.push_back(*item);
+  for (auto item = this->m_cartItems.begin(); item != this->m_cartItems.end(); ++item) {
+    this->m_merchantMirrorItems.push_back(*item);
   }
 }
 
 // OFFSET: 0x00DD8DB0
 // FUNCTION: fn_23331
-void CSession::CopyItems1760To1770() {
-  this->m_filteredInventoryItems.erase(this->m_filteredInventoryItems.begin(), this->m_filteredInventoryItems.end());
+void CSession::SaveLastShopPurchaseItems() {
+  this->m_lastShopPurchaseItems.erase(this->m_lastShopPurchaseItems.begin(), this->m_lastShopPurchaseItems.end());
 
-  for (auto item = this->m_merchantHopeToSellItems.begin(); item != this->m_merchantHopeToSellItems.end(); ++item) {
-    this->m_filteredInventoryItems.push_back(*item);
+  for (auto item = this->m_shopPurchaseItems.begin(); item != this->m_shopPurchaseItems.end(); ++item) {
+    this->m_lastShopPurchaseItems.push_back(*item);
   }
 }
 
 // OFFSET: 0x00DD91C0
 // FUNCTION: fn_23333
-int CSession::IsDifferentName(const char* name, const char* other) {
+int CSession::IsClearlyDifferentName(const char* name, const char* other) {
   if (std::strlen(other) == 0) {
     return 1;
   }
@@ -948,14 +948,14 @@ int CSession::IsDifferentName(const char* name, const char* other) {
 
 // OFFSET: 0x00DDA470
 // FUNCTION: fn_23338
-void CSession::RemoveMerchantPurchaseItemByItemId(ITEM_INFO& item) {
-  for (auto it = this->m_merchantPurchaseItems.begin(); it != this->m_merchantPurchaseItems.end(); ++it) {
+void CSession::RemoveMyShopItemByItemId(ITEM_INFO& item) {
+  for (auto it = this->m_myShopItems.begin(); it != this->m_myShopItems.end(); ++it) {
     const int itemId = std::atoi(it->itemId.c_str());
     if (itemId == std::atoi(item.itemId.c_str())) {
       item.itemId = it->itemId;
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
-        this->m_merchantPurchaseItems.erase(it);
+        this->m_myShopItems.erase(it);
       }
       return;
     }
@@ -994,18 +994,18 @@ void CSession::RefreshMerchantShopMakeWindow(unsigned char alternate, int argume
 
 // OFFSET: 0x00DDA5A0
 // FUNCTION: fn_23340
-bool CSession::RemoveMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char alternate) {
+bool CSession::RemoveShopMakeItem(const ITEM_INFO& item, unsigned char alternate) {
   int index = 0;
-  for (auto it = this->m_merchantPurchaseSavedItems.begin(); it != this->m_merchantPurchaseSavedItems.end(); ++it, ++index) {
+  for (auto it = this->m_shopMakeItems.begin(); it != this->m_shopMakeItems.end(); ++it, ++index) {
     if (it->itemIndex == item.itemIndex) {
       if (alternate) {
-        this->m_merchantPurchaseSavedItems.erase(it);
+        this->m_shopMakeItems.erase(it);
         this->RefreshMerchantShopMakeWindow(1, 0);
         return true;
       }
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
-        this->m_merchantPurchaseSavedItems.erase(it);
+        this->m_shopMakeItems.erase(it);
         this->RefreshMerchantShopMakeWindow(0, index + 1);
         return true;
       }
@@ -1024,14 +1024,14 @@ bool CSession::RemoveMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned c
 // OFFSET: 0x00DDA690
 // FUNCTION: fn_23341
 bool CSession::RemoveMerchantShopItem(const ITEM_INFO& item) {
-  for (auto it = this->m_merchantShopItems.begin(); it != this->m_merchantShopItems.end(); ++it) {
+  for (auto it = this->m_cartItems.begin(); it != this->m_cartItems.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
-        this->m_merchantShopItems.erase(it);
+        this->m_cartItems.erase(it);
       }
       const std::uint32_t index = item.itemIndex;
-      for (auto it2 = this->m_merchantShopItems.begin(); it2 != this->m_merchantShopItems.end(); ++it2) {
+      for (auto it2 = this->m_cartItems.begin(); it2 != this->m_cartItems.end(); ++it2) {
         if (it2->itemIndex == index) {
           it2->flagged = 0;
           break;
@@ -1051,13 +1051,13 @@ bool CSession::RemoveMerchantShopItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DDA8B0
 // FUNCTION: fn_23343
-void CSession::RemoveMerchantPurchaseItem(ITEM_INFO& item) {
-  for (auto it = this->m_merchantPurchaseItems.begin(); it != this->m_merchantPurchaseItems.end(); ++it) {
+void CSession::RemoveMyShopItem(ITEM_INFO& item) {
+  for (auto it = this->m_myShopItems.begin(); it != this->m_myShopItems.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
       item.itemId = it->itemId;
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
-        this->m_merchantPurchaseItems.erase(it);
+        this->m_myShopItems.erase(it);
       }
       return;
     }
@@ -1066,12 +1066,12 @@ void CSession::RemoveMerchantPurchaseItem(ITEM_INFO& item) {
 
 // OFFSET: 0x00DDA920
 // FUNCTION: fn_23344
-void CSession::RemoveMerchantHopeToSellItem(const ITEM_INFO& item) {
-  for (auto it = this->m_merchantHopeToSellItems.begin(); it != this->m_merchantHopeToSellItems.end(); ++it) {
+void CSession::RemoveShopPurchaseItem(const ITEM_INFO& item) {
+  for (auto it = this->m_shopPurchaseItems.begin(); it != this->m_shopPurchaseItems.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
-        this->m_merchantHopeToSellItems.erase(it);
+        this->m_shopPurchaseItems.erase(it);
       }
       return;
     }
@@ -1080,12 +1080,12 @@ void CSession::RemoveMerchantHopeToSellItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DDA970
 // FUNCTION: fn_52056
-void CSession::RemoveMerchantMirrorItem(const ITEM_INFO& item) {
-  for (auto it = this->m_merchantMirrorItems.begin(); it != this->m_merchantMirrorItems.end(); ++it) {
+void CSession::RemoveOtherShopItem(const ITEM_INFO& item) {
+  for (auto it = this->m_otherShopItems.begin(); it != this->m_otherShopItems.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
-        this->m_merchantMirrorItems.erase(it);
+        this->m_otherShopItems.erase(it);
       }
       return;
     }
@@ -1127,7 +1127,7 @@ void CSession::RemoveShopItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DDAAB0
 // FUNCTION: fn_23347
-void CSession::RemovePurchaseItemByName(const ITEM_INFO& item) {
+void CSession::RemovePurchaseItemByItemId(const ITEM_INFO& item) {
   for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
     if (it->itemId == item.itemId) {
       it->quantity -= item.quantity;
@@ -1141,12 +1141,12 @@ void CSession::RemovePurchaseItemByName(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DDAC40
 // FUNCTION: fn_23349
-void CSession::RemoveStorageItem(const ITEM_INFO& item) {
-  for (auto it = this->m_storageItems.begin(); it != this->m_storageItems.end(); ++it) {
+void CSession::RemoveItemToSell(const ITEM_INFO& item) {
+  for (auto it = this->m_itemsToSell.begin(); it != this->m_itemsToSell.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
-        this->m_storageItems.erase(it);
+        this->m_itemsToSell.erase(it);
       }
       return;
     }
@@ -1169,15 +1169,15 @@ void CSession::ReduceShopItemQuantity(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DDACE0
 // FUNCTION: fn_23351
-bool CSession::RemoveCartItem(const ITEM_INFO& item) {
-  for (auto it = this->m_cartItems.begin(); it != this->m_cartItems.end(); ++it) {
+bool CSession::RemoveStorageItem(const ITEM_INFO& item) {
+  for (auto it = this->m_storageItems.begin(); it != this->m_storageItems.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
-        this->m_cartItems.erase(it);
+        this->m_storageItems.erase(it);
       }
       const std::uint32_t index = item.itemIndex;
-      for (auto it2 = this->m_cartItems.begin(); it2 != this->m_cartItems.end(); ++it2) {
+      for (auto it2 = this->m_storageItems.begin(); it2 != this->m_storageItems.end(); ++it2) {
         if (it2->itemIndex == index) {
           it2->flagged = 0;
           break;
@@ -1204,16 +1204,16 @@ bool CSession::EquipSwapEquipmentItem(const ITEM_INFO& item) {
   for (int index = 0; index < 3; ++index) {
     const int slot = order[index];
     if (slot != -1) {
-      this->swapEquippedItems[slot] = item;
-      this->swapEquippedItems[slot].quantity = 1;
-      this->swapEquippedItems[slot].expireTime = item.expireTime;
-      this->swapEquippedItems[slot].bindOnEquip = item.bindOnEquip;
-      this->swapEquippedItems[slot].sprite = item.sprite;
+      this->swapCostumeItems[slot] = item;
+      this->swapCostumeItems[slot].quantity = 1;
+      this->swapCostumeItems[slot].expireTime = item.expireTime;
+      this->swapCostumeItems[slot].bindOnEquip = item.bindOnEquip;
+      this->swapCostumeItems[slot].sprite = item.sprite;
     }
   }
 
   if (g_windowMgr.equipWnd) {
-    g_windowMgr.equipWnd->NotifyEquipmentChanged();
+    g_windowMgr.equipWnd->RefreshSwapWindow();
   }
   g_windowMgr.RefreshItemWindows();
   return true;
@@ -1257,11 +1257,11 @@ ITEM_INFO CSession::FindItemByIdentity(std::uint32_t identity, int location) {
 
 // OFFSET: 0x00DF9560
 // FUNCTION: fn_23520
-int CSession::IsGuildMemberNameDifferent(const char* name) {
+int CSession::HasSimilarGuildMemberName(const char* name) {
   std::list<GuildInfo::Member> members;
   members = g_guildInfo.m_members;
   for (auto it = members.begin(); it != members.end(); ++it) {
-    if (this->IsDifferentName(name, it->name.c_str()) == 0) {
+    if (this->IsClearlyDifferentName(name, it->name.c_str()) == 0) {
       return 1;
     }
   }
@@ -1271,9 +1271,9 @@ int CSession::IsGuildMemberNameDifferent(const char* name) {
 
 // OFFSET: 0x00DF9690
 // FUNCTION: fn_23521
-int CSession::IsFriendNameDifferent(const char* name) {
+int CSession::HasSimilarFriendName(const char* name) {
   for (auto it = this->m_friends.begin(); it != this->m_friends.end(); ++it) {
-    if (this->IsDifferentName(name, it->name.c_str()) == 0) {
+    if (this->IsClearlyDifferentName(name, it->name.c_str()) == 0) {
       return 1;
     }
   }
@@ -1309,11 +1309,11 @@ void CSession::PutExchangeItem(ITEM_INFO item) {
 
 // OFFSET: 0x00DD7D20
 // FUNCTION: fn_52053
-void CSession::PutItemSlot(ITEM_INFO item) {
+void CSession::PutOtherExchangeItem(ITEM_INFO item) {
   bool merged = false;
   for (int index = 0; index < 10; ++index) {
-    if (this->m_itemSlots[index].quantity != 0 && this->m_itemSlots[index].itemIndex == item.itemIndex) {
-      this->m_itemSlots[index].quantity += item.quantity;
+    if (this->m_otherExchangeItems[index].quantity != 0 && this->m_otherExchangeItems[index].itemIndex == item.itemIndex) {
+      this->m_otherExchangeItems[index].quantity += item.quantity;
       merged = true;
       break;
     }
@@ -1321,8 +1321,8 @@ void CSession::PutItemSlot(ITEM_INFO item) {
 
   if (!merged) {
     for (int i = 0; i < 10; ++i) {
-      if (this->m_itemSlots[i].quantity == 0) {
-        this->m_itemSlots[i] = item;
+      if (this->m_otherExchangeItems[i].quantity == 0) {
+        this->m_otherExchangeItems[i] = item;
         break;
       }
     }
@@ -1355,7 +1355,7 @@ __declspec(safebuffers) bool CSession::AddExchangeItem(ITEM_INFO item) {
 
 // OFFSET: 0x00D1F550
 // FUNCTION: fn_21639
-void CGameMode::ReceiveShowRankingSchedule(const unsigned char* packet) {
+void CGameMode::ReceiveRankingList2(const unsigned char* packet) {
   if (packet) {
     g_session.SetShowRankingSchedule(true, packet);
   }
@@ -1363,9 +1363,9 @@ void CGameMode::ReceiveShowRankingSchedule(const unsigned char* packet) {
 
 // OFFSET: 0x00DFB9D0
 // FUNCTION: fn_23584
-int CSession::HasRequiredItems() const {
-  auto it = this->m_storageItems.begin();
-  while (it != this->m_storageItems.end()) {
+int CSession::HasAllItemsToSell() const {
+  auto it = this->m_itemsToSell.begin();
+  while (it != this->m_itemsToSell.end()) {
     const ITEM_INFO& required = *it;
     const ITEM_INFO owned = this->LookupClientItemByIdentity(required.itemIndex);
     if (owned.itemIndex <= 0 || owned.quantity < required.quantity) {
@@ -1379,7 +1379,7 @@ int CSession::HasRequiredItems() const {
 
 // OFFSET: 0x00DFBD90
 // FUNCTION: fn_23588
-bool CSession::IsSlotItemIdentity(std::uint32_t id) const {
+bool CSession::IsEquippedItemIndex(std::uint32_t id) const {
   if (id != 0 && id == this->equippedArrowIndex) {
     return true;
   }
@@ -1407,7 +1407,7 @@ bool CSession::HasInventoryItem(std::uint32_t id) const {
 
 // OFFSET: 0x00DFBE40
 // FUNCTION: fn_23591
-bool CSession::HasItemId(int itemId) const {
+bool CSession::IsWearingItem(int itemId) const {
   const ITEM_INFO owned = this->LookupClientItemByIdentity(this->equippedArrowIndex);
   if (owned.itemIndex > 0 && std::atoi(owned.itemId.c_str()) == itemId) {
     return true;
@@ -1426,7 +1426,7 @@ bool CSession::HasItemId(int itemId) const {
 
 // OFFSET: 0x00DFBF70
 // FUNCTION: fn_23592
-bool CSession::HasItemCount(int itemId, int count) const {
+bool CSession::IsWearingRefinedItem(int itemId, int count) const {
   const ITEM_INFO owned = this->LookupClientItemByIdentity(this->equippedArrowIndex);
   if (owned.itemIndex > 0 && std::atoi(owned.itemId.c_str()) == itemId) {
     return true;

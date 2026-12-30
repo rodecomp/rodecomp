@@ -17,7 +17,7 @@ struct LexiconBoundary {
   bool HasFlag(unsigned char character, std::uint32_t mask) const;
   bool InitializeLexicon();
   unsigned int SegmentText(const unsigned char* text, int length, unsigned char* lengths, unsigned int capacity, unsigned int options);
-  bool Matches(unsigned char previous, unsigned char current, unsigned char options) const;
+  bool IsBreakForbidden(unsigned char previous, unsigned char current, unsigned char options) const;
   int MatchLexicon(const unsigned char* data, const unsigned char* begin, const unsigned char* text, const unsigned char* end, int options);
 };
 

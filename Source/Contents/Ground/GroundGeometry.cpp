@@ -667,5 +667,5 @@ void C3dGround::ImportWater(const CGndRes&) {
 
 // OFFSET: 0x00AC38A0
 // FUNCTION: fn_17605
-void C3dGround::DrawTerrainOverlay(const float*, int, int, std::uint32_t, CTexture*) const {
+void C3dGround::DrawLargeCellDecal(const float*, int, int, std::uint32_t, CTexture*) const {
 }

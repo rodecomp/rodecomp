@@ -200,12 +200,12 @@ void UICashShopWnd::OnCreate(int, int) {
   this->AddCloseButton("", 0);
 
   this->m_banner = new UICashShopWnd_Banner();
-  this->m_banner->SetSize(531, 51);
+  this->m_banner->CreateWithSize(531, 51);
   this->m_banner->Move(3, 18);
   this->AddChild(this->m_banner);
   if (g_session.m_launchPassCommandLine) {
     this->m_secondBanner = new UICashShopWnd_Banner();
-    this->m_secondBanner->SetSize(176, 56);
+    this->m_secondBanner->CreateWithSize(176, 56);
     this->m_secondBanner->Move(538, 425);
     this->AddChild(this->m_secondBanner);
   }
@@ -237,7 +237,7 @@ void UICashShopWnd::OnCreate(int, int) {
   previous->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL_off.bmp", BUTTON_STATE_NORMAL, 0);
   previous->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL_off.bmp", BUTTON_STATE_HOVER, 0);
   previous->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL_on.bmp", BUTTON_STATE_PRESSED, 0);
-  previous->SetSize(previous->BitmapWidth(), previous->BitmapHeight());
+  previous->CreateWithSize(previous->BitmapWidth(), previous->BitmapHeight());
   previous->Move(236, 493);
   previous->SetId(ID_PREV_PAGE);
   this->AddChild(previous);
@@ -246,7 +246,7 @@ void UICashShopWnd::OnCreate(int, int) {
   next->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR_off.bmp", BUTTON_STATE_NORMAL, 0);
   next->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR_off.bmp", BUTTON_STATE_HOVER, 0);
   next->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR_on.bmp", BUTTON_STATE_PRESSED, 0);
-  next->SetSize(next->BitmapWidth(), next->BitmapHeight());
+  next->CreateWithSize(next->BitmapWidth(), next->BitmapHeight());
   next->Move(290, 493);
   next->SetId(ID_NEXT_PAGE);
   this->AddChild(next);
@@ -255,7 +255,7 @@ void UICashShopWnd::OnCreate(int, int) {
   first->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL2_off.bmp", BUTTON_STATE_NORMAL, 0);
   first->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL2_off.bmp", BUTTON_STATE_HOVER, 0);
   first->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL2_on.bmp", BUTTON_STATE_PRESSED, 0);
-  first->SetSize(first->BitmapWidth(), first->BitmapHeight());
+  first->CreateWithSize(first->BitmapWidth(), first->BitmapHeight());
   first->Move(217, 493);
   first->SetId(ID_FIRST_PAGE);
   this->AddChild(first);
@@ -264,7 +264,7 @@ void UICashShopWnd::OnCreate(int, int) {
   last->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR2_off.bmp", BUTTON_STATE_NORMAL, 0);
   last->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR2_off.bmp", BUTTON_STATE_HOVER, 0);
   last->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR2_on.bmp", BUTTON_STATE_PRESSED, 0);
-  last->SetSize(last->BitmapWidth(), last->BitmapHeight());
+  last->CreateWithSize(last->BitmapWidth(), last->BitmapHeight());
   last->Move(304, 493);
   last->SetId(ID_LAST_PAGE);
   this->AddChild(last);
@@ -273,7 +273,7 @@ void UICashShopWnd::OnCreate(int, int) {
   charge->SetBitmap("유저인터페이스\\cashshop\\btn_charge_normal.bmp", BUTTON_STATE_NORMAL, 0);
   charge->SetBitmap("유저인터페이스\\cashshop\\btn_charge_press.bmp", BUTTON_STATE_HOVER, 0);
   charge->SetBitmap("유저인터페이스\\cashshop\\btn_charge_press.bmp", BUTTON_STATE_PRESSED, 0);
-  charge->SetSize(charge->BitmapWidth(), charge->BitmapHeight());
+  charge->CreateWithSize(charge->BitmapWidth(), charge->BitmapHeight());
   charge->SetText(LookupMessage(MSI_CASHSHOP_CASH_CHARGE));
   charge->Move(654, 46);
   charge->SetId(ID_CHARGE);
@@ -283,14 +283,14 @@ void UICashShopWnd::OnCreate(int, int) {
   this->m_refreshButton->SetBitmap("유저인터페이스\\cashshop\\btn_refresh_normal.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_refreshButton->SetBitmap("유저인터페이스\\cashshop\\btn_refresh_press.bmp", BUTTON_STATE_HOVER, 0);
   this->m_refreshButton->SetBitmap("유저인터페이스\\cashshop\\btn_refresh_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_refreshButton->SetSize(this->m_refreshButton->BitmapWidth(), this->m_refreshButton->BitmapHeight());
+  this->m_refreshButton->CreateWithSize(this->m_refreshButton->BitmapWidth(), this->m_refreshButton->BitmapHeight());
   this->m_refreshButton->SetText(LookupMessage(MSI_CASHSHOP_REFRESH));
   this->m_refreshButton->Move(452, 516);
   this->m_refreshButton->SetId(ID_REFRESH);
   this->AddChild(this->m_refreshButton);
 
   this->m_searchEdit = new UIEditCtrl();
-  this->m_searchEdit->SetSize(291, 14);
+  this->m_searchEdit->CreateWithSize(291, 14);
   this->m_searchEdit->Move(94, 518);
   this->m_searchEdit->preserveInput = 1;
   this->m_searchEdit->SetText(LookupMessage(MSI_ITEM_SEARCH));
@@ -301,7 +301,7 @@ void UICashShopWnd::OnCreate(int, int) {
   search->SetBitmap("유저인터페이스\\cashshop\\btn_searchbar_normal.bmp", BUTTON_STATE_NORMAL, 0);
   search->SetBitmap("유저인터페이스\\cashshop\\btn_searchbar_over.bmp", BUTTON_STATE_HOVER, 0);
   search->SetBitmap("유저인터페이스\\cashshop\\btn_searchbar_press.bmp", BUTTON_STATE_PRESSED, 0);
-  search->SetSize(search->BitmapWidth(), search->BitmapHeight());
+  search->CreateWithSize(search->BitmapWidth(), search->BitmapHeight());
   search->Move(392, 516);
   search->SetId(ID_SEARCH);
   this->AddChild(search);
@@ -310,14 +310,14 @@ void UICashShopWnd::OnCreate(int, int) {
   buy->SetBitmap("유저인터페이스\\cashshop\\btn_buy_normal.bmp", BUTTON_STATE_NORMAL, 0);
   buy->SetBitmap("유저인터페이스\\cashshop\\btn_buy_press.bmp", BUTTON_STATE_HOVER, 0);
   buy->SetBitmap("유저인터페이스\\cashshop\\btn_buy_press.bmp", BUTTON_STATE_PRESSED, 0);
-  buy->SetSize(buy->BitmapWidth(), buy->BitmapHeight());
+  buy->CreateWithSize(buy->BitmapWidth(), buy->BitmapHeight());
   buy->SetText(LookupMessage(MSI_CASHSHOP_ITEM_BUY));
   buy->Move(552, 508);
   buy->SetId(ID_BUY);
   this->AddChild(buy);
 
   this->m_pointsEdit = new UIEditCtrl_Custom();
-  this->m_pointsEdit->SetSize(62, 14);
+  this->m_pointsEdit->CreateWithSize(62, 14);
   this->m_pointsEdit->Move(636, 448);
   this->m_pointsEdit->labelAlignment = 1;
   this->m_pointsEdit->Background(0xCE, 0xD6, 0xEB);
@@ -327,7 +327,7 @@ void UICashShopWnd::OnCreate(int, int) {
 
   for (int index = 0; index < this->m_itemsPerPage; ++index) {
     UICashShopWnd_Item* item = new UICashShopWnd_Item();
-    item->SetSize(172, 126);
+    item->CreateWithSize(172, 126);
     item->Move(index % this->m_columns * 175 + 8, index / this->m_columns * 127 + 107);
     item->Show(WINDOW_HIDDEN);
     this->AddChild(item);
@@ -335,7 +335,7 @@ void UICashShopWnd::OnCreate(int, int) {
   }
 
   this->m_cart = new UICashShopWnd_Cart();
-  this->m_cart->SetSize(185, 350);
+  this->m_cart->CreateWithSize(185, 350);
   this->m_cart->Move(537, 72);
   this->AddChild(this->m_cart);
 
@@ -361,7 +361,7 @@ void UICashShopWnd_Cart::OnCreate(int, int) {
 
   for (int index = 0; index < this->m_visibleCount; ++index) {
     UICashShopWnd_CartItem* item = new UICashShopWnd_CartItem();
-    item->SetSize(172, 54);
+    item->CreateWithSize(172, 54);
     item->Move(3, index * 57 + 5);
     item->Show(WINDOW_HIDDEN);
     this->AddChild(item);
@@ -376,7 +376,7 @@ void UICashShopWnd_CartItem::OnCreate(int, int) {
   close->SetBitmap("유저인터페이스\\cashshop\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
   close->SetBitmap("유저인터페이스\\cashshop\\btn_close.bmp", BUTTON_STATE_HOVER, 0);
   close->SetBitmap("유저인터페이스\\cashshop\\btn_close.bmp", BUTTON_STATE_PRESSED, 0);
-  close->SetSize(close->BitmapWidth(), close->BitmapHeight());
+  close->CreateWithSize(close->BitmapWidth(), close->BitmapHeight());
   close->Move(161, 2);
   close->SetId(ID_DELETE);
   this->AddChild(close);
@@ -385,7 +385,7 @@ void UICashShopWnd_CartItem::OnCreate(int, int) {
   plus->SetBitmap("유저인터페이스\\cashshop\\btn_plus_normal.bmp", BUTTON_STATE_NORMAL, 0);
   plus->SetBitmap("유저인터페이스\\cashshop\\btn_plus_over.bmp", BUTTON_STATE_HOVER, 0);
   plus->SetBitmap("유저인터페이스\\cashshop\\btn_plus_press.bmp", BUTTON_STATE_PRESSED, 0);
-  plus->SetSize(plus->BitmapWidth(), plus->BitmapHeight());
+  plus->CreateWithSize(plus->BitmapWidth(), plus->BitmapHeight());
   plus->Move(82, 29);
   plus->SetId(ID_UP);
   this->AddChild(plus);
@@ -394,7 +394,7 @@ void UICashShopWnd_CartItem::OnCreate(int, int) {
   minus->SetBitmap("유저인터페이스\\cashshop\\btn_minus_normal.bmp", BUTTON_STATE_NORMAL, 0);
   minus->SetBitmap("유저인터페이스\\cashshop\\btn_minus_over.bmp", BUTTON_STATE_HOVER, 0);
   minus->SetBitmap("유저인터페이스\\cashshop\\btn_minus_press.bmp", BUTTON_STATE_PRESSED, 0);
-  minus->SetSize(minus->BitmapWidth(), minus->BitmapHeight());
+  minus->CreateWithSize(minus->BitmapWidth(), minus->BitmapHeight());
   minus->Move(82, 38);
   minus->SetId(ID_DOWN);
   this->AddChild(minus);
@@ -408,7 +408,7 @@ void UICashShopWnd_Item::OnCreate(int, int) {
   this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_press.bmp", BUTTON_STATE_HOVER, 0);
   this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_disable.bmp", BUTTON_STATE_DISABLED, 0);
-  this->m_addButton->SetSize(this->m_addButton->BitmapWidth(), this->m_addButton->BitmapHeight());
+  this->m_addButton->CreateWithSize(this->m_addButton->BitmapWidth(), this->m_addButton->BitmapHeight());
   this->m_addButton->SetText(LookupMessage(MSI_BUY));
   this->m_addButton->Move(83, 85);
   this->m_addButton->SetId(ID_BUY);
@@ -416,7 +416,7 @@ void UICashShopWnd_Item::OnCreate(int, int) {
 
   this->m_soldOut = new UIStaticBitmap();
   this->m_soldOut->SetBitmap("유저인터페이스\\cashshop\\img_shop_soldout.bmp");
-  this->m_soldOut->SetSize(this->m_soldOut->geometry.width, this->m_soldOut->geometry.height);
+  this->m_soldOut->CreateWithSize(this->m_soldOut->geometry.width, this->m_soldOut->geometry.height);
   this->m_soldOut->Move(9, 9);
   this->m_soldOut->Show(WINDOW_HIDDEN);
   this->AddChild(this->m_soldOut);
@@ -426,11 +426,11 @@ void UICashShopWnd_Item::OnCreate(int, int) {
 // FUNCTION: fn_09539
 void UICashShopWnd::Paint() {
   const char* background = this->m_selectedTab == CASHSHOP_TAB_ACCOUNT_LIMITED ? "유저인터페이스\\cashshop\\img_shop_bg2.bmp" : "유저인터페이스\\cashshop\\img_shop_bg.bmp";
-  CBitmapRes* backgroundBitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(background)));
+  CBitmapRes* backgroundBitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(background)));
   this->DrawBitmap(0, 0, backgroundBitmap, false);
   if (g_session.m_launchPassCommandLine) {
     this->DrawBitmap(
-      536, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashshop\\img_shop_bg3_cover.bmp"))), false
+      536, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashshop\\img_shop_bg3_cover.bmp"))), false
     );
   }
 
@@ -475,7 +475,7 @@ void UICashShopWnd_Banner::Paint() {
   }
 
   this->DrawBitmap(
-    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\cashshop\\" + this->m_entries[this->m_index].first).c_str()))),
+    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\cashshop\\" + this->m_entries[this->m_index].first).c_str()))),
     false
   );
 }
@@ -483,7 +483,7 @@ void UICashShopWnd_Banner::Paint() {
 // OFFSET: 0x007D05F0
 // FUNCTION: fn_09541
 void UICashShopWnd_Cart::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashshop\\img_shop_cart_bg.bmp"))), false);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashshop\\img_shop_cart_bg.bmp"))), false);
 
   unsigned int index = this->m_scrollIndex;
   for (int slot = 0; slot < this->m_visibleCount; ++slot, ++index) {
@@ -499,14 +499,14 @@ void UICashShopWnd_Cart::Paint() {
 // FUNCTION: fn_09542
 void UICashShopWnd_CartItem::Paint() {
   this->DrawBitmap(
-    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashshop\\img_shop_itemBg2.bmp"))), false
+    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashshop\\img_shop_itemBg2.bmp"))), false
   );
 
   std::string name = this->FitDisplayText(112, this->m_item.displayName.c_str(), 0, 11, 0);
   this->DrawTextAt(48, 12, name.c_str(), 0, 0, 11, 0x902418, 0, 0);
 
   CBitmapRes* icon = static_cast<CBitmapRes*>(
-    ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\collection\\%s.bmp", this->m_item.ResourcePath()).c_str()))
+    ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\collection\\%s.bmp", this->m_item.ResourceName()).c_str()))
   );
   if (icon != nullptr) {
     this->DrawBitmapScaled(4, 0, static_cast<int>(icon->image.width * 0.5), static_cast<int>(icon->image.height * 0.5), icon, 1);
@@ -521,7 +521,7 @@ void UICashShopWnd_CartItem::Paint() {
 void UICashShopWnd_Item::Paint() {
   if (this->m_largeLayout == true) {
     this->DrawBitmap(
-      0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashshop\\img_shop_item_bg2.bmp"))), false
+      0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashshop\\img_shop_item_bg2.bmp"))), false
     );
 
     {
@@ -540,7 +540,7 @@ void UICashShopWnd_Item::Paint() {
       this->DrawBitmap(
         5, 52,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\collection\\%s.bmp", this->m_item.ResourcePath()).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\collection\\%s.bmp", this->m_item.ResourceName()).c_str()))
         ),
         true
       );
@@ -579,7 +579,7 @@ void UICashShopWnd_Item::Paint() {
     this->DrawTextAt(158 - this->TextWidth(endText.c_str(), 0, 0, 12, 0, 0), 173, endText.c_str(), 0, 0, 11, 0, 0, 0);
   } else {
     this->DrawBitmap(
-      0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashshop\\img_shop_itemBg.bmp"))), false
+      0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\cashshop\\img_shop_itemBg.bmp"))), false
     );
     if (this->m_item.itemIndex > 0) {
       std::string name = this->FitDisplayText(168, this->m_item.displayName.c_str(), 0, 12, 1);
@@ -587,7 +587,7 @@ void UICashShopWnd_Item::Paint() {
       this->DrawBitmap(
         5, 23,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\collection\\%s.bmp", this->m_item.ResourcePath()).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\collection\\%s.bmp", this->m_item.ResourceName()).c_str()))
         ),
         true
       );
@@ -827,8 +827,8 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
   case UM_REFRESHITEM:
     this->m_items.clear();
-    for (int index = 0; index < g_session.GetInventoryCategorySize(this->m_selectedTab); ++index) {
-      ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(this->m_selectedTab, index);
+    for (int index = 0; index < g_session.GetNumCashShopItems(this->m_selectedTab); ++index) {
+      ITEM_INFO item = g_session.GetCashShopItemInfoBySequence(this->m_selectedTab, index);
       if (item.itemIndex > 0) {
         this->m_items.push_back(item);
       }
@@ -970,25 +970,25 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
     case ID_SEARCH: {
       std::string query(this->m_searchEdit->Text());
       if (query.size() != 0 && query.compare(LookupMessage(MSI_ITEM_SEARCH)) != 0) {
-        g_session.ClearInventoryCategoryItems(10);
+        g_session.ClearCashShopList(10);
         for (int list = 0; list < 11; ++list) {
           if (list == 10 || list == 8 || list == 9) {
             continue;
           }
 
-          for (int index = 0; index < g_session.GetInventoryCategorySize(list); ++index) {
-            ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(list, index);
+          for (int index = 0; index < g_session.GetNumCashShopItems(list); ++index) {
+            ITEM_INFO item = g_session.GetCashShopItemInfoBySequence(list, index);
             std::string name(item.displayName);
-            if (name.find(query) != std::string::npos && !g_session.HasInventorySearchItem(atoi(item.itemId.c_str()))) {
-              g_session.inventoryCategories[10].push_back(item);
+            if (name.find(query) != std::string::npos && !g_session.HasCashShopSearchItem(atoi(item.itemId.c_str()))) {
+              g_session.cashShopItems[10].push_back(item);
             }
           }
         }
 
-        if (g_session.GetInventoryCategorySize(CASHSHOP_TAB_SEARCH) > 0) {
+        if (g_session.GetNumCashShopItems(CASHSHOP_TAB_SEARCH) > 0) {
           this->m_items.clear();
-          for (int index = 0; index < g_session.GetInventoryCategorySize(CASHSHOP_TAB_SEARCH); ++index) {
-            this->m_items.push_back(g_session.GetInventoryCategoryItemInfoBySequence(CASHSHOP_TAB_SEARCH, index));
+          for (int index = 0; index < g_session.GetNumCashShopItems(CASHSHOP_TAB_SEARCH); ++index) {
+            this->m_items.push_back(g_session.GetCashShopItemInfoBySequence(CASHSHOP_TAB_SEARCH, index));
           }
 
           this->m_selectedTab = CASHSHOP_TAB_SEARCH;

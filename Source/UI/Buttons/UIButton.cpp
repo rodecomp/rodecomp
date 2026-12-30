@@ -65,13 +65,13 @@ void UIButton::Paint() {
 
   switch (this->geometry.state) {
   case BUTTON_STATE_NORMAL:
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sml_button_up.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sml_button_up.bmp")));
     break;
   case BUTTON_STATE_HOVER:
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sml_button_act.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sml_button_act.bmp")));
     break;
   case BUTTON_STATE_PRESSED:
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sml_button_down.bmp")));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\sml_button_down.bmp")));
     break;
   }
 
@@ -226,7 +226,7 @@ void UIButton::OnLBtnUp(int x, int y) {
   } else {
     this->geometry.state = BUTTON_STATE_HOVER;
     if (this->parent) {
-      if (g_windowMgr.WindowPolicy(3, this->parent->geometry.id) != 0) {
+      if (g_windowMgr.GetReplayPolicy(3, this->parent->geometry.id) != 0) {
         int id = this->geometry.id;
         if (id == ID_OK || id == ID_SEARCH) {
           this->parent->RecordEditTexts();

@@ -115,7 +115,7 @@ void UIMacroReporterWnd::AddActorRow(int aid, std::string name) {
   btn1->SetBitmap("유저인터페이스\\basic_interface\\que_close_on.bmp", BUTTON_STATE_NORMAL, 0);
   btn1->SetBitmap("유저인터페이스\\basic_interface\\que_close_off.bmp", BUTTON_STATE_HOVER, 0);
   btn1->SetBitmap("유저인터페이스\\basic_interface\\que_close_off.bmp", BUTTON_STATE_PRESSED, 0);
-  btn1->SetSize(btn1->BitmapWidth(), btn1->BitmapHeight());
+  btn1->CreateWithSize(btn1->BitmapWidth(), btn1->BitmapHeight());
   btn1->SetId(ID_DELETE);
   btn1->m_argument = aid;
   btn1->Enable(0);
@@ -254,7 +254,7 @@ void UIMacroReporterWnd::OnLBtnDown(int x, int y) {
   }
 
   if (this->geometry.id != g_windowMgr.lastWindowId) {
-    g_windowMgr.BringToFront(this->geometry.id);
+    g_windowMgr.AddToWindowHistory(this->geometry.id);
     g_windowMgr.lastWindowId = this->geometry.id;
   }
 
@@ -379,7 +379,7 @@ bool UIMacroReporterWnd::ValidateNames(unsigned char notify) {
 
 // OFFSET: 0x007F01A0
 // FUNCTION: fn_09844
-bool UIMacroReporterWnd::ValidateTarget(unsigned char notify) {
+bool UIMacroReporterWnd::ValidateQuizNumber(unsigned char notify) {
   std::string text = this->m_target;
   if (text.empty() || text.size() - 4 > 4) {
     if (notify == 1) {
@@ -465,7 +465,7 @@ void UIMacroReporterWnd::StoreInfo() {
 
 // OFFSET: 0x007F13C0
 // FUNCTION: fn_09855
-void UIMacroReporterWnd::SendMacroUserInfoPacket(std::uint16_t x, std::uint16_t y, std::uint8_t radius) {
+void UIMacroReporterWnd::RequestPlayersInRange(std::uint16_t x, std::uint16_t y, std::uint8_t radius) {
   struct Packet {
     std::int16_t id;
     std::uint16_t x;
@@ -489,7 +489,7 @@ void UIMacroReporterWnd::OnCreate(int, int) {
   this->AddChild(this->m_scrollBar);
 
   this->activeCheckBox = new UICheckBox();
-  this->activeCheckBox->SetSize(42, 20);
+  this->activeCheckBox->CreateWithSize(42, 20);
   this->activeCheckBox->SetBitmaps("유저인터페이스\\btn_q_active_a.bmp", "유저인터페이스\\btn_q_active.bmp");
   this->activeCheckBox->Move(202, 27);
   this->activeCheckBox->SetChecked(CHECKBOX_UNCHECKED);
@@ -500,7 +500,7 @@ void UIMacroReporterWnd::OnCreate(int, int) {
   this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok_c.bmp", BUTTON_STATE_DISABLED, 0);
-  this->m_reportButton->SetSize(this->m_reportButton->BitmapWidth(), this->m_reportButton->BitmapHeight());
+  this->m_reportButton->CreateWithSize(this->m_reportButton->BitmapWidth(), this->m_reportButton->BitmapHeight());
   this->m_reportButton->Move(202, 285);
   this->m_reportButton->SetId(ID_SEND);
   this->AddChild(this->m_reportButton);
@@ -517,7 +517,7 @@ void UIMacroReporterWnd::OnCreate(int, int) {
   int index = 0;
   for (; index < 2; ++index) {
     this->m_tabs[index] = new UIRadioBtn();
-    this->m_tabs[index]->SetSize(50, 12);
+    this->m_tabs[index]->CreateWithSize(50, 12);
     this->m_tabs[index]->Move(14 + index * 55, 31);
     this->m_tabs[index]->SetText(labels[index].c_str());
     this->m_tabs[index]->SetId(ID_RADIOBTN);
@@ -528,7 +528,7 @@ void UIMacroReporterWnd::OnCreate(int, int) {
   }
   for (; index < 4; ++index) {
     this->m_tabs[index] = new UIRadioBtn();
-    this->m_tabs[index]->SetSize(50, 12);
+    this->m_tabs[index]->CreateWithSize(50, 12);
     this->m_tabs[index]->Move(70 + index * 30, 31);
     this->m_tabs[index]->SetText(labels[index].c_str());
     this->m_tabs[index]->SetId(ID_RADIOBTN);
@@ -540,7 +540,7 @@ void UIMacroReporterWnd::OnCreate(int, int) {
 
   for (int row = 0; row < this->m_visibleRows; ++row) {
     this->m_fields[row] = new UIEditCtrl();
-    this->m_fields[row]->SetSize(214, 18);
+    this->m_fields[row]->CreateWithSize(214, 18);
     this->m_fields[row]->Move(14, row * 22 + 56);
     this->m_fields[row]->flat = 0;
     this->m_fields[row]->Border(125, 125, 125);
@@ -556,7 +556,7 @@ void UIMacroReporterWnd::OnCreate(int, int) {
   this->m_target = "";
 
   this->m_edit = new UIEditCtrl();
-  this->m_edit->SetSize(15, 14);
+  this->m_edit->CreateWithSize(15, 14);
   this->m_edit->Move(this->TextWidth(labels[1].c_str(), 0, 0, 12, 0, 0) + 83, 30);
   this->m_edit->flat = 0;
   this->m_edit->Border(125, 125, 125);
@@ -673,7 +673,7 @@ int UIMacroReporterWnd::SendMsg(
       this->activeOnly = argument2 != 0;
       if (this->m_mode == MACRO_REPORT_MODE_MAP || this->m_mode == MACRO_REPORT_MODE_QUIZ) {
         this->m_namesValid = this->ValidateNames(1);
-        this->m_targetValid = this->ValidateTarget(1);
+        this->m_targetValid = this->ValidateQuizNumber(1);
       } else if (this->m_mode == MACRO_REPORT_MODE_CHARACTER || this->m_mode == MACRO_REPORT_MODE_CELL) {
         if (argument2) {
           this->geometry.targetAlpha = 128;
@@ -688,7 +688,7 @@ int UIMacroReporterWnd::SendMsg(
     case ID_SEND:
       if (this->m_mode == MACRO_REPORT_MODE_MAP || this->m_mode == MACRO_REPORT_MODE_QUIZ) {
         this->m_namesValid = this->ValidateNames(1);
-        this->m_targetValid = this->ValidateTarget(1);
+        this->m_targetValid = this->ValidateQuizNumber(1);
         if (this->m_namesValid == true && this->m_targetValid == true) {
           report.header.packetType = ID_CZ_MACRO_REPORT_USER;
           strncpy_s(report.header.target, sizeof(report.header.target), this->m_target.c_str(), _TRUNCATE);
@@ -759,7 +759,7 @@ int UIMacroReporterWnd::SendMsg(
       if (this->m_mode == MACRO_REPORT_MODE_MAP) {
         this->ValidateNames(0);
       } else if (this->m_mode == MACRO_REPORT_MODE_QUIZ) {
-        this->ValidateTarget(0);
+        this->ValidateQuizNumber(0);
       }
 
       this->m_mode = argument2;

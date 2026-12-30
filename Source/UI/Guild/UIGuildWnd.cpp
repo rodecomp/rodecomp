@@ -667,7 +667,7 @@ void UIGuildWnd::CreateTabs() {
 
   for (int index = 0; index < 6; ++index) {
     this->m_tabs[index] = new UIStaticText();
-    this->m_tabs[index]->SetSize(62, 15);
+    this->m_tabs[index]->CreateWithSize(62, 15);
     this->m_tabs[index]->SetTextFitted(names[index]);
     this->m_tabs[index]->Move(index * 66 + 3, 22);
     this->AddChild(this->m_tabs[index]);
@@ -990,7 +990,7 @@ void UIGuildTotalInfoWnd::OnCreate(int, int) {
 
   for (int index = 0; index < 12; ++index) {
     this->m_rows[index] = new UIStaticText();
-    this->m_rows[index]->SetSize(g_guildBanishedColumnWidths[0] - 4, 15);
+    this->m_rows[index]->CreateWithSize(g_guildBanishedColumnWidths[0] - 4, 15);
     this->m_rows[index]->SetTextFitted("");
     this->m_rows[index]->Move(8, index * g_guildTotalInfoRowHeight + 63);
     this->AddChild(this->m_rows[index]);
@@ -1020,13 +1020,13 @@ void UIGuildBanishedMemberWnd::OnCreate(int, int) {
 
   for (int index = 0; index < 11; ++index) {
     this->m_names[index] = new UIStaticText();
-    this->m_names[index]->SetSize(g_guildBanishedColumnWidths[0] - 4, 15);
+    this->m_names[index]->CreateWithSize(g_guildBanishedColumnWidths[0] - 4, 15);
     this->m_names[index]->SetTextFitted("");
     this->m_names[index]->Move(8, index * g_guildBanishedRowHeight + 63);
     this->AddChild(this->m_names[index]);
 
     this->m_reasons[index] = new UIStaticText();
-    this->m_reasons[index]->SetSize(g_guildBanishedColumnWidths[1] - 4, 15);
+    this->m_reasons[index]->CreateWithSize(g_guildBanishedColumnWidths[1] - 4, 15);
     this->m_reasons[index]->SetTextFitted("");
     this->m_reasons[index]->Move(g_guildMemberColumnWidths[0] + 58, index * g_guildBanishedRowHeight + 63);
     this->AddChild(this->m_reasons[index]);
@@ -1068,7 +1068,7 @@ void UIGuildInfoManageWnd::OnCreate(int, int) {
     this->m_editButton->SetBitmap((prefix + "btn_edit" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_editButton->SetBitmap((prefix + "btn_edit_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_editButton->SetBitmap((prefix + "btn_edit_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_editButton->SetSize(this->m_editButton->BitmapWidth(), this->m_editButton->BitmapHeight());
+    this->m_editButton->CreateWithSize(this->m_editButton->BitmapWidth(), this->m_editButton->BitmapHeight());
     if (g_guildInfo.isMaster) {
       this->m_editButton->Move(RightAligned(this, this->m_editButton, 8), 69);
     } else {
@@ -1081,7 +1081,7 @@ void UIGuildInfoManageWnd::OnCreate(int, int) {
     this->m_disbandButton->SetBitmap("유저인터페이스\\btn_disBand.bmp", BUTTON_STATE_NORMAL, 0);
     this->m_disbandButton->SetBitmap("유저인터페이스\\btn_disBand_a.bmp", BUTTON_STATE_HOVER, 0);
     this->m_disbandButton->SetBitmap("유저인터페이스\\btn_disBand_b.bmp", BUTTON_STATE_PRESSED, 0);
-    this->m_disbandButton->SetSize(this->m_disbandButton->BitmapWidth(), this->m_disbandButton->BitmapHeight());
+    this->m_disbandButton->CreateWithSize(this->m_disbandButton->BitmapWidth(), this->m_disbandButton->BitmapHeight());
     if (g_guildInfo.isMaster) {
       this->m_disbandButton->Move(RightAligned(this, this->m_disbandButton, 15), BottomAligned(this, this->m_disbandButton, 5));
     } else {
@@ -1092,14 +1092,14 @@ void UIGuildInfoManageWnd::OnCreate(int, int) {
   }
 
   this->m_agitList = new UIListBoxAgit;
-  this->m_agitList->SetSize(95, 158);
+  this->m_agitList->CreateWithSize(95, 158);
   this->m_agitList->Move(this->TextWidth(LookupMessage(MSI_GUILD_MANAGE_LAND), 0, 0, 12, 0, 0) + 19, 129);
   this->m_agitList->lineHeight = 13;
   this->m_agitList->SetId(ID_AGIT_LIST);
   this->AddChild(this->m_agitList);
 
   this->m_agitMenu = new UIListBoxAgitMenu();
-  this->m_agitMenu->SetSize(120, 35);
+  this->m_agitMenu->CreateWithSize(120, 35);
   this->m_agitMenu->SetId(ID_AGIT_MENU);
   this->m_agitMenu->Show(WINDOW_HIDDEN);
   this->m_agitMenu->AddLine(LookupMessage(MSI_GUILD_AGIT_MOVE_AGIT));
@@ -1470,7 +1470,7 @@ void UIGuildSkillWnd::Paint() {
 
       char text[80];
       g_session.ItemBitmapPath(skill->name, text);
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
       this->DrawBitmap(x + 44, y + 45, bitmap, true);
       unsigned gray;
       if (skill->level != 0) {
@@ -1601,7 +1601,7 @@ void UIGuildPositionManageWnd::Paint() {
     } else {
       std::sprintf(path, "유저인터페이스\\checkbox_%d.bmp", canInvite != 0);
       this->DrawBitmap(
-        g_guildPositionColumnWidths[1] + g_guildPositionColumnWidths[0] + 10, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path))),
+        g_guildPositionColumnWidths[1] + g_guildPositionColumnWidths[0] + 10, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path))),
         false
       );
     }
@@ -1616,7 +1616,7 @@ void UIGuildPositionManageWnd::Paint() {
       std::sprintf(path, "유저인터페이스\\checkbox_%d.bmp", canExpel != 0);
       this->DrawBitmap(
         g_guildPositionColumnWidths[0] + 11 + g_guildPositionColumnWidths[1] + g_guildPositionColumnWidths[2], y,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path))), false
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path))), false
       );
     }
 
@@ -1632,7 +1632,7 @@ void UIGuildPositionManageWnd::Paint() {
       std::sprintf(path, "유저인터페이스\\checkbox_%d.bmp", canStorage != 0);
       this->DrawBitmap(
         g_guildPositionColumnWidths[0] + 12 + g_guildPositionColumnWidths[2] + g_guildPositionColumnWidths[3] + g_guildPositionColumnWidths[1], y,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path))), false
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path))), false
       );
     }
 
@@ -1708,7 +1708,7 @@ void UIGuildInfoManageWnd::Paint() {
 
   const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   std::sprintf(text, "%s", "유저인터페이스\\basic_interface\\grp_online.bmp");
-  CBitmapRes* online = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+  CBitmapRes* online = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(text)));
   int x;
   if (g_serviceType == ServiceKorea) {
     this->DrawBitmap(128, 95, online, true);
@@ -1890,25 +1890,25 @@ void UIGuildMemberManageWnd::OnCreate(int, int) {
 
   for (int row = 0; row < 6; ++row) {
     this->m_rowTexts[1][row] = new UIStaticText();
-    this->m_rowTexts[1][row]->SetSize(g_guildMemberColumnWidths[0] / 2 + 2, 15);
+    this->m_rowTexts[1][row]->CreateWithSize(g_guildMemberColumnWidths[0] / 2 + 2, 15);
     this->m_rowTexts[1][row]->SetTextFitted("");
     this->m_rowTexts[1][row]->Move(8, (this->m_rowSpacing + 36) * row + 63);
     this->AddChild(this->m_rowTexts[1][row]);
 
     this->m_rowTexts[2][row] = new UIStaticText();
-    this->m_rowTexts[2][row]->SetSize(g_guildMemberColumnWidths[1] - 16, 15);
+    this->m_rowTexts[2][row]->CreateWithSize(g_guildMemberColumnWidths[1] - 16, 15);
     this->m_rowTexts[2][row]->SetTextFitted("");
     this->m_rowTexts[2][row]->Move(g_guildMemberColumnWidths[0] + 8, (this->m_rowSpacing + 36) * row + 63);
     this->AddChild(this->m_rowTexts[2][row]);
 
     this->m_rowTexts[3][row] = new UIStaticText();
-    this->m_rowTexts[3][row]->SetSize(39, 15);
+    this->m_rowTexts[3][row]->CreateWithSize(39, 15);
     this->m_rowTexts[3][row]->SetTextFitted("");
     this->m_rowTexts[3][row]->Move(g_guildMemberColumnWidths[0] + 58, (this->m_rowSpacing + 36) * row + 63);
     this->AddChild(this->m_rowTexts[3][row]);
 
     this->m_rowTexts[0][row] = new UIStaticText();
-    this->m_rowTexts[0][row]->SetSize(39, 15);
+    this->m_rowTexts[0][row]->CreateWithSize(39, 15);
     this->m_rowTexts[0][row]->SetTextFitted("");
     this->m_rowTexts[0][row]->Move(g_guildMemberColumnWidths[0] + 101, (this->m_rowSpacing + 36) * row + 63);
     this->AddChild(this->m_rowTexts[0][row]);
@@ -1922,7 +1922,7 @@ void UIGuildMemberManageWnd::OnCreate(int, int) {
       (*button)->SetBitmap((prefix + "txtbox_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       (*button)->SetBitmap((prefix + "txtbox_btn_b" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       (*button)->SetBitmap((prefix + "txtbox_btn_c" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      (*button)->SetSize((*button)->BitmapWidth(), (*button)->BitmapHeight());
+      (*button)->CreateWithSize((*button)->BitmapWidth(), (*button)->BitmapHeight());
       (*button)->Move(142, index * 36 + 82);
       (*button)->SetId(ID_OPEN_MEMBER_POS_COMBO);
       this->AddChild(*button);
@@ -1942,7 +1942,7 @@ void UIGuildMemberManageWnd::OnCreate(int, int) {
     this->m_button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_button->SetBitmap((prefix + "btn_ok_dis" + ".bmp").c_str(), BUTTON_STATE_DISABLED, 0);
-    this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
+    this->m_button->CreateWithSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
     if (g_guildInfo.isMaster && !this->membersByCharacterId.empty()) {
       this->m_button->Move(x, y);
     } else {
@@ -1954,7 +1954,7 @@ void UIGuildMemberManageWnd::OnCreate(int, int) {
   }
 
   this->m_onlineCheck = new UICheckBox();
-  this->m_onlineCheck->SetSize(240, 12);
+  this->m_onlineCheck->CreateWithSize(240, 12);
   this->m_onlineCheck->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_GUILD_MEMBERLIST_SORT));
   this->m_onlineCheck->FitToText();
   this->m_onlineCheck->Move(12, this->geometry.height - 18);
@@ -1966,7 +1966,7 @@ void UIGuildMemberManageWnd::OnCreate(int, int) {
 // OFFSET: 0x00956130
 // FUNCTION: fn_13036
 void UIAgitMessageBox::InitializeMessageBox(const char* text, int width, int height) {
-  this->SetSize(width, height);
+  this->CreateWithSize(width, height);
   this->OnCreate(width, height);
   this->OnSize(width, height);
 
@@ -1991,7 +1991,7 @@ void UIAgitMessageBox::InitializeMessageBox(const char* text, int width, int hei
     button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->CreateWithSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(this->geometry.width - (button->BitmapWidth() + 5) * (2 - index), height - 24);
     button->SetId(ids[index]);
     this->AddChild(button);
@@ -2181,7 +2181,7 @@ void UIGuildNoticeWnd::OnCreate(int, int) {
   }
 
   this->m_titleEdit = new UIEditCtrlVarId();
-  this->m_titleEdit->SetSize(this->geometry.width - 60, 16);
+  this->m_titleEdit->CreateWithSize(this->geometry.width - 60, 16);
   this->m_titleEdit->Move(50, 66);
   this->m_titleEdit->maximum = 60;
   this->m_titleEdit->Background(242, 242, 242);
@@ -2191,7 +2191,7 @@ void UIGuildNoticeWnd::OnCreate(int, int) {
   this->m_titleEdit->SetText(g_guildInfo.subject.c_str());
 
   this->m_bodyEdit = new UIEditCtrl3();
-  this->m_bodyEdit->SetSize(this->geometry.width - 10, 156);
+  this->m_bodyEdit->CreateWithSize(this->geometry.width - 10, 156);
   this->m_bodyEdit->invalidatesParent = 1;
   this->m_bodyEdit->Move(5, 104);
   this->m_bodyEdit->maximum = 119;
@@ -2204,7 +2204,7 @@ void UIGuildNoticeWnd::OnCreate(int, int) {
   this->m_sendButton->SetBitmap((prefix + "btn_send" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
   this->m_sendButton->SetBitmap((prefix + "btn_send_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
   this->m_sendButton->SetBitmap((prefix + "btn_send_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  this->m_sendButton->SetSize(this->m_sendButton->BitmapWidth(), this->m_sendButton->BitmapHeight());
+  this->m_sendButton->CreateWithSize(this->m_sendButton->BitmapWidth(), this->m_sendButton->BitmapHeight());
 
   if (g_guildInfo.isMaster != 0) {
     this->m_sendButton->Move(this->geometry.width - 46, this->geometry.height - 24);
@@ -2301,7 +2301,7 @@ int UIGuildSkillWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a1, st
         if (level > skill.level) {
           level = skill.level;
         }
-        g_session.m_skillBundle.SetSkillValue(skillId, level);
+        g_session.m_skillBundle.SetUseLevel(skillId, level);
         this->Invalidate();
       }
       break;
@@ -2323,7 +2323,7 @@ int UIGuildSkillWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a1, st
         if (level > skill.level) {
           level = skill.level;
         }
-        g_session.m_skillBundle.SetSkillValue(skillId, level);
+        g_session.m_skillBundle.SetUseLevel(skillId, level);
         this->Invalidate();
       }
       break;
@@ -2354,9 +2354,9 @@ int UIGuildSkillWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a1, st
 
   case UM_REFRESHITEM: {
     this->m_skills.erase(this->m_skills.begin(), this->m_skills.end());
-    const int count = static_cast<int>(g_session.m_additionalSkills.size());
+    const int count = static_cast<int>(g_session.m_guildSkills.size());
     for (int index = 0; index < count; ++index) {
-      CSkillInfo skill = g_session.AdditionalSkillAt(index);
+      CSkillInfo skill = g_session.GuildSkillAt(index);
       if (skill.available != 0 && (skill.upgradable != 0 || skill.level != 0)) {
         this->m_skills.push_back(skill);
       }
@@ -2493,7 +2493,7 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
       this->m_levelUpButtons[index]->SetBitmap(normal.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_levelUpButtons[index]->SetBitmap(hover.c_str(), BUTTON_STATE_HOVER, 0);
       this->m_levelUpButtons[index]->SetBitmap(pressed.c_str(), BUTTON_STATE_PRESSED, 0);
-      this->m_levelUpButtons[index]->SetSize(this->m_levelUpButtons[index]->BitmapWidth(), this->m_levelUpButtons[index]->BitmapHeight());
+      this->m_levelUpButtons[index]->CreateWithSize(this->m_levelUpButtons[index]->BitmapWidth(), this->m_levelUpButtons[index]->BitmapHeight());
       this->m_levelUpButtons[index]->Move(78, index * 34 + 45);
       this->m_levelUpButtons[index]->SetId(ids[index]);
       this->AddChild(this->m_levelUpButtons[index]);
@@ -2508,7 +2508,7 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
       this->m_previousButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_previousButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_HOVER, 0);
       this->m_previousButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_PRESSED, 0);
-      this->m_previousButtons[index]->SetSize(this->m_previousButtons[index]->BitmapWidth(), this->m_previousButtons[index]->BitmapHeight());
+      this->m_previousButtons[index]->CreateWithSize(this->m_previousButtons[index]->BitmapWidth(), this->m_previousButtons[index]->BitmapHeight());
       this->m_previousButtons[index]->Move(112, index * 34 + 58);
       this->m_previousButtons[index]->SetId(ids[index]);
       this->AddChild(this->m_previousButtons[index]);
@@ -2523,7 +2523,7 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
       this->m_nextButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_nextButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_HOVER, 0);
       this->m_nextButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_PRESSED, 0);
-      this->m_nextButtons[index]->SetSize(this->m_nextButtons[index]->BitmapWidth(), this->m_nextButtons[index]->BitmapHeight());
+      this->m_nextButtons[index]->CreateWithSize(this->m_nextButtons[index]->BitmapWidth(), this->m_nextButtons[index]->BitmapHeight());
       this->m_nextButtons[index]->Move(192, index * 34 + 58);
       this->m_nextButtons[index]->SetId(ids[index]);
       this->AddChild(this->m_nextButtons[index]);
@@ -2547,7 +2547,7 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
       (*button)->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       (*button)->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       (*button)->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      (*button)->SetSize((*button)->BitmapWidth(), (*button)->BitmapHeight());
+      (*button)->CreateWithSize((*button)->BitmapWidth(), (*button)->BitmapHeight());
       (*button)->Move(positions[index][0], positions[index][1]);
       (*button)->SetId(ids[index]);
       this->AddChild(*button);
@@ -2786,9 +2786,9 @@ void UIGuildMemberManageWnd::Paint() {
     if (column == this->m_sortColumn) {
       const int arrowX = this->TextWidth(header, 0, 0, 12, 0, 0) + textX;
       if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
-        this->DrawBitmap(arrowX, 53, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\guild\\guild_arrow_up.bmp"))), 1);
+        this->DrawBitmap(arrowX, 53, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\guild\\guild_arrow_up.bmp"))), 1);
       } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
-        this->DrawBitmap(arrowX, 53, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\guild\\guild_arrow_down.bmp"))), 1);
+        this->DrawBitmap(arrowX, 53, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\guild\\guild_arrow_down.bmp"))), 1);
       }
     }
     textX += g_guildMemberColumnWidths[column] + 1;
@@ -2806,7 +2806,7 @@ void UIGuildMemberManageWnd::Paint() {
 
 // OFFSET: 0x009654B0
 // FUNCTION: fn_49014
-void UIGuildMemberManageWnd::ReverseSortOrder() {
+void UIGuildMemberManageWnd::ResortMembersByPosition() {
   if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
     this->m_sortOrders[this->m_sortColumn] = GuildSortOrder::Descending;
   } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
@@ -3039,7 +3039,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
           relation = "GuildMember";
         }
         g_windowMgr.SendNotice(UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(target.name.c_str()), reinterpret_cast<std::intptr_t>(relation),
-                               reinterpret_cast<std::intptr_t>(g_session.ShortcutFilename(target.characterId).c_str()), 0, 0);
+                               reinterpret_cast<std::intptr_t>(g_session.GetCharacterCode(target.characterId).c_str()), 0, 0);
       }
       break;
     }
@@ -3095,7 +3095,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
         this->m_rowButtons[index]->SetBitmap((prefix + "txtbox_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
         this->m_rowButtons[index]->SetBitmap((prefix + "txtbox_btn_b" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
         this->m_rowButtons[index]->SetBitmap((prefix + "txtbox_btn_c" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-        this->m_rowButtons[index]->SetSize(this->m_rowButtons[index]->BitmapWidth(), this->m_rowButtons[index]->BitmapHeight());
+        this->m_rowButtons[index]->CreateWithSize(this->m_rowButtons[index]->BitmapWidth(), this->m_rowButtons[index]->BitmapHeight());
         this->m_rowButtons[index]->Move(142, (this->m_rowSpacing + 36) * index + this->m_rowSpacing + 82);
         this->m_rowButtons[index]->SetId(ID_OPEN_MEMBER_POS_COMBO);
         this->AddChild(this->m_rowButtons[index]);
@@ -3150,7 +3150,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
   if (g_guildInfo.isMaster) {
     for (int row = 0; row < 11; ++row) {
       this->inviteChecks[row] = new UICheckBox();
-      this->inviteChecks[row]->SetSize(12, 12);
+      this->inviteChecks[row]->CreateWithSize(12, 12);
       this->inviteChecks[row]->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", "");
       this->inviteChecks[row]->Move(this->geometry.width - 148, row * g_guildPositionRowHeight + 66);
       ClearCheck(this->inviteChecks[row]);
@@ -3159,7 +3159,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
 
     for (int row = 0; row < 11; ++row) {
       this->expelChecks[row] = new UICheckBox();
-      this->expelChecks[row]->SetSize(12, 12);
+      this->expelChecks[row]->CreateWithSize(12, 12);
       this->expelChecks[row]->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", "");
       this->expelChecks[row]->Move(this->geometry.width - 48, row * g_guildPositionRowHeight + 66);
       ClearCheck(this->expelChecks[row]);
@@ -3168,7 +3168,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
 
     for (int row = 0; row < 11; ++row) {
       this->storageChecks[row] = new UICheckBox();
-      this->storageChecks[row]->SetSize(12, 12);
+      this->storageChecks[row]->CreateWithSize(12, 12);
       this->storageChecks[row]->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", "");
       this->storageChecks[row]->Move(this->geometry.width - 124, row * g_guildPositionRowHeight + 66);
       ClearCheck(this->storageChecks[row]);
@@ -3179,7 +3179,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
   if (g_guildInfo.isMaster) {
     for (int row = 0; row < 11; ++row) {
       this->positionNameEdits[row] = new UIEditCtrlVarId();
-      this->positionNameEdits[row]->SetSize(g_guildPositionColumnWidths[1] - 4, 16);
+      this->positionNameEdits[row]->CreateWithSize(g_guildPositionColumnWidths[1] - 4, 16);
       this->positionNameEdits[row]->Move(g_guildPositionColumnWidths[0] + 9, row * g_guildPositionRowHeight + 66);
       this->positionNameEdits[row]->maximum = 30;
       this->positionNameEdits[row]->Background(242, 242, 242);
@@ -3189,7 +3189,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
 
     for (int row = 0; row < 11; ++row) {
       this->taxEdits[row] = new UIEditCtrlVarId();
-      this->taxEdits[row]->SetSize(g_guildPositionColumnWidths[4] / 2 - 4, 16);
+      this->taxEdits[row]->CreateWithSize(g_guildPositionColumnWidths[4] / 2 - 4, 16);
       this->taxEdits[row]->Move(
         g_guildPositionColumnWidths[1] + 12 + g_guildPositionColumnWidths[0] + g_guildPositionColumnWidths[2] + g_guildPositionColumnWidths[3],
         row * g_guildPositionRowHeight + 66
@@ -3202,7 +3202,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
   } else {
     for (int row = 0; row < 11; ++row) {
       this->positionNameLabels[row] = new UIStaticText();
-      this->positionNameLabels[row]->SetSize(g_guildPositionColumnWidths[1] - 4, 15);
+      this->positionNameLabels[row]->CreateWithSize(g_guildPositionColumnWidths[1] - 4, 15);
       this->positionNameLabels[row]->SetTextFitted("");
       this->positionNameLabels[row]->Move(g_guildPositionColumnWidths[0] + 9, row * g_guildPositionRowHeight + 66);
       this->AddChild(this->positionNameLabels[row]);
@@ -3210,7 +3210,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
 
     for (int row = 0; row < 11; ++row) {
       this->taxLabels[row] = new UIStaticText();
-      this->taxLabels[row]->SetSize(g_guildPositionColumnWidths[4] / 2 - 4, 15);
+      this->taxLabels[row]->CreateWithSize(g_guildPositionColumnWidths[4] / 2 - 4, 15);
       this->taxLabels[row]->SetTextFitted("");
       this->taxLabels[row]->Move(
         g_guildPositionColumnWidths[1] + 12 + g_guildPositionColumnWidths[0] + g_guildPositionColumnWidths[2] + g_guildPositionColumnWidths[3],
@@ -3229,7 +3229,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
     this->m_button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_button->SetBitmap((prefix + "btn_ok_dis" + ".bmp").c_str(), BUTTON_STATE_DISABLED, 0);
-    this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
+    this->m_button->CreateWithSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
     if (g_guildInfo.isMaster && !this->m_positionMap.empty()) {
       this->m_button->Move(x, y);
     } else {
@@ -3414,7 +3414,7 @@ int UIGuildInfoManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
     if (name.size() != 0) {
       std::string path = FormatOwnedString("..\\..\\emblem\\%s", name.c_str());
-      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path.c_str())));
       if (!bitmap) {
         g_windowMgr.Confirm(LookupMessage(MSI_EMBLEM_REGIST_FAILED_INCORRECT_SIZE), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;

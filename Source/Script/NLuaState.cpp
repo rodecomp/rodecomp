@@ -14,7 +14,7 @@ unsigned char g_useBinaryTables = 1;
 
 // OFFSET: 0x00CA4B60
 // FUNCTION: fn_20940
-void* GetEntryQueueMgr() {
+void* GetTableMng() {
   return g_tableMng;
 }
 

@@ -1849,7 +1849,7 @@ void MistyClearKey(unsigned int* ek) {
 
 // OFFSET: 0x00B11650
 // FUNCTION: fn_18410
-int ShaTransform(const unsigned char* state, int i, unsigned int* digest) {
+int SealTableHash(const unsigned char* state, int i, unsigned int* digest) {
   unsigned int h0, h1, h2, h3, h4, a, b, c, d, e, newA;
   const unsigned char* kp;
   unsigned int w[80];
@@ -1929,7 +1929,7 @@ unsigned int SealGamma(const unsigned char* key, int index) {
   int block = index / 5;
   int word = index % 5;
 
-  ShaTransform(key, block, digest);
+  SealTableHash(key, block, digest);
   return digest[word];
 }
 
@@ -2013,7 +2013,7 @@ unsigned char HareNextByte(HareContext* context) {
 
 // OFFSET: 0x00B120B0
 // FUNCTION: fn_18412
-void SboxEncryptBlock(unsigned char* block, const unsigned short* key) {
+void MacGuffinEncryptBlock(unsigned char* block, const unsigned short* key) {
   unsigned short x0 = static_cast<unsigned short>((block[1] << 8) | block[0]);
   unsigned short x1 = static_cast<unsigned short>((block[3] << 8) | block[2]);
   unsigned short x2 = static_cast<unsigned short>((block[5] << 8) | block[4]);
@@ -2062,7 +2062,7 @@ void SboxEncryptBlock(unsigned char* block, const unsigned short* key) {
 
 // OFFSET: 0x00B11C70
 // FUNCTION: fn_51814
-void SboxDecryptBlock(unsigned char* block, const unsigned short* key) {
+void MacGuffinDecryptBlock(unsigned char* block, const unsigned short* key) {
   unsigned short x0 = static_cast<unsigned short>((block[1] << 8) | block[0]);
   unsigned short x1 = static_cast<unsigned short>((block[3] << 8) | block[2]);
   unsigned short x2 = static_cast<unsigned short>((block[5] << 8) | block[4]);
@@ -2111,7 +2111,7 @@ void SboxDecryptBlock(unsigned char* block, const unsigned short* key) {
 
 // OFFSET: 0x00B124F0
 // FUNCTION: fn_18413
-void BuildSboxLookup() {
+void BuildMacGuffinLookup() {
   unsigned int i, j;
   for (i = 0; i < 0x10000; i++) {
     g_sboxLookup[i] = 0;
@@ -2125,12 +2125,12 @@ void BuildSboxLookup() {
 
 // OFFSET: 0x00B12870
 // FUNCTION: fn_51816
-void SboxSetKey(const unsigned char* key, unsigned short* expandedKey) {
+void MacGuffinSetKey(const unsigned char* key, unsigned short* expandedKey) {
   int i;
   int j;
   unsigned char halves[2][8];
 
-  BuildSboxLookup();
+  BuildMacGuffinLookup();
 
   std::strncpy(reinterpret_cast<char*>(halves[0]), reinterpret_cast<const char*>(key), 8);
   std::strncpy(reinterpret_cast<char*>(halves[1]), reinterpret_cast<const char*>(key + 8), 8);
@@ -2141,7 +2141,7 @@ void SboxSetKey(const unsigned char* key, unsigned short* expandedKey) {
 
   for (i = 0; i < 2; i++) {
     for (j = 0; j < 32; j++) {
-      SboxEncryptBlock(halves[i], expandedKey);
+      MacGuffinEncryptBlock(halves[i], expandedKey);
       expandedKey[j * 3] ^= halves[i][0] | (halves[i][1] << 8);
       expandedKey[j * 3 + 1] ^= halves[i][2] | (halves[i][3] << 8);
       expandedKey[j * 3 + 2] ^= halves[i][4] | (halves[i][5] << 8);
@@ -2151,7 +2151,7 @@ void SboxSetKey(const unsigned char* key, unsigned short* expandedKey) {
 
 // OFFSET: 0x00B12FC0
 // FUNCTION: fn_18414
-int KeyedBoxFeistel(const unsigned char* input, unsigned char* output, int length, const KeyedBoxContext* context) {
+int TurtleFeistel(const unsigned char* input, unsigned char* output, int length, const KeyedBoxContext* context) {
   if (length == 2) {
     output[1] = context->boxes[g_keyedBoxRound++][input[0]] ^ input[1];
     output[0] = context->boxes[g_keyedBoxRound++][output[1]] ^ input[0];
@@ -2164,22 +2164,22 @@ int KeyedBoxFeistel(const unsigned char* input, unsigned char* output, int lengt
   unsigned char buffer[8];
   int i;
 
-  KeyedBoxFeistel(input, buffer, half, context);
+  TurtleFeistel(input, buffer, half, context);
   for (i = 0; i < half; ++i) {
     output[half + i] = input[half + i] ^ buffer[i];
   }
 
-  KeyedBoxFeistel(output + half, buffer, half, context);
+  TurtleFeistel(output + half, buffer, half, context);
   for (i = 0; i < half; ++i) {
     output[i] = input[i] ^ buffer[i];
   }
 
-  KeyedBoxFeistel(output, buffer, half, context);
+  TurtleFeistel(output, buffer, half, context);
   for (i = 0; i < half; ++i) {
     output[half + i] ^= buffer[i];
   }
 
-  KeyedBoxFeistel(output + half, buffer, half, context);
+  TurtleFeistel(output + half, buffer, half, context);
   for (i = 0; i < half; ++i) {
     output[i] ^= buffer[i];
   }
@@ -2683,33 +2683,33 @@ int SealInit(SealContext* context, const unsigned char* key) {
   unsigned int digest[5];
 
   for (i = 0; i < 510; i += 5) {
-    ShaTransform(key, i / 5, &context->t[i]);
+    SealTableHash(key, i / 5, &context->t[i]);
   }
-  ShaTransform(key, 510 / 5, digest);
+  SealTableHash(key, 510 / 5, digest);
   for (i = 510; i < 512; i++) {
     context->t[i] = digest[i - 510];
   }
 
-  ShaTransform(key, (-1 + 0x1000) / 5, digest);
+  SealTableHash(key, (-1 + 0x1000) / 5, digest);
   for (i = 0; i < 4; i++) {
     context->s[i] = digest[i + 1];
   }
   for (i = 4; i < 254; i += 5) {
-    ShaTransform(key, (i + 0x1000) / 5, &context->s[i]);
+    SealTableHash(key, (i + 0x1000) / 5, &context->s[i]);
   }
-  ShaTransform(key, (254 + 0x1000) / 5, digest);
+  SealTableHash(key, (254 + 0x1000) / 5, digest);
   for (i = 254; i < 256; i++) {
     context->s[i] = digest[i - 254];
   }
 
-  ShaTransform(key, (-2 + 0x2000) / 5, digest);
+  SealTableHash(key, (-2 + 0x2000) / 5, digest);
   for (i = 0; i < 3; i++) {
     context->r[i] = digest[i + 2];
   }
   for (i = 3; i < 13; i += 5) {
-    ShaTransform(key, (i + 0x2000) / 5, &context->r[i]);
+    SealTableHash(key, (i + 0x2000) / 5, &context->r[i]);
   }
-  ShaTransform(key, (13 + 0x2000) / 5, digest);
+  SealTableHash(key, (13 + 0x2000) / 5, digest);
   for (i = 13; i < 16; i++) {
     context->r[i] = digest[i - 13];
   }
@@ -2746,22 +2746,22 @@ int TurtleEncryptBlock(unsigned char* block, const KeyedBoxContext* context) {
   half = context->blockSize / 2;
 
   g_keyedBoxRound = 0;
-  KeyedBoxFeistel(block, buffer, half, context);
+  TurtleFeistel(block, buffer, half, context);
   for (i = 0; i < half; i++) {
     block[half + i] ^= buffer[i];
   }
 
-  KeyedBoxFeistel(block + half, buffer, half, context);
+  TurtleFeistel(block + half, buffer, half, context);
   for (i = 0; i < half; i++) {
     block[i] ^= buffer[i];
   }
 
-  KeyedBoxFeistel(block, buffer, half, context);
+  TurtleFeistel(block, buffer, half, context);
   for (i = 0; i < half; i++) {
     block[half + i] ^= buffer[i];
   }
 
-  KeyedBoxFeistel(block + half, buffer, half, context);
+  TurtleFeistel(block + half, buffer, half, context);
   for (i = 0; i < half; i++) {
     block[i] ^= buffer[i];
   }
@@ -2783,25 +2783,25 @@ int TurtleDecryptBlock(unsigned char* block, const KeyedBoxContext* context) {
   half = context->blockSize / 2;
 
   g_keyedBoxRound = context->startRounds[3];
-  KeyedBoxFeistel(block + half, buffer, half, context);
+  TurtleFeistel(block + half, buffer, half, context);
   for (i = 0; i < half; i++) {
     block[i] ^= buffer[i];
   }
 
   g_keyedBoxRound = context->startRounds[2];
-  KeyedBoxFeistel(block, buffer, half, context);
+  TurtleFeistel(block, buffer, half, context);
   for (i = 0; i < half; i++) {
     block[half + i] ^= buffer[i];
   }
 
   g_keyedBoxRound = context->startRounds[1];
-  KeyedBoxFeistel(block + half, buffer, half, context);
+  TurtleFeistel(block + half, buffer, half, context);
   for (i = 0; i < half; i++) {
     block[i] ^= buffer[i];
   }
 
   g_keyedBoxRound = 0;
-  KeyedBoxFeistel(block, buffer, half, context);
+  TurtleFeistel(block, buffer, half, context);
   for (i = 0; i < half; i++) {
     block[half + i] ^= buffer[i];
   }

@@ -97,13 +97,13 @@ bool PakRegistry::ExistsLoose(const char* filename) const {
 
 // OFFSET: 0x00AEA1F0
 // FUNCTION: fn_18116
-void PakRegistry::ApplyAuxiliary(std::span<const std::uint8_t> data) {
+void PakRegistry::ApplyNewestArchiveKeyBlock(std::span<const std::uint8_t> data) {
   std::vector<std::uint8_t> best;
   std::int64_t bestIdentifier = 0;
   for (const auto& archive : this->m_archives) {
     std::vector<std::uint8_t> auxiliary;
     std::int64_t identifier = 0;
-    archive.second->ReadAuxiliary(auxiliary, &identifier);
+    archive.second->ReadArchiveKeyBlock(auxiliary, &identifier);
     if (bestIdentifier < identifier) {
       best = auxiliary;
       bestIdentifier = identifier;
@@ -112,7 +112,7 @@ void PakRegistry::ApplyAuxiliary(std::span<const std::uint8_t> data) {
 
   if (!best.empty() && bestIdentifier > 0) {
     for (const auto& archive : this->m_archives) {
-      archive.second->ApplyAuxiliary(data, best);
+      archive.second->ApplyArchiveKeyBlock(data, best);
     }
   }
 }

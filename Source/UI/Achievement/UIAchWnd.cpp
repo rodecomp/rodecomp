@@ -36,7 +36,7 @@ namespace {
 
   // INLINED
   CBitmapRes* AchievementBitmap(const char* name) {
-    return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+    return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   }
 }
 
@@ -100,7 +100,7 @@ void UIAchListWnd::Create(int width, int height, int rows) {
   this->buttons = new UIButton*[this->rowCount];
   for (int index = 0; index < this->rowCount; ++index) {
     this->buttons[index] = new UIButton();
-    this->buttons[index]->SetSize(30, 30);
+    this->buttons[index]->CreateWithSize(30, 30);
     this->buttons[index]->Move(5, this->rowHeight * index + 5);
     this->buttons[index]->SetId(index);
     this->buttons[index]->m_drawLabel = 0;
@@ -217,7 +217,7 @@ void UIToolTipBitmapWnd::DrawItem(int itemId, int x, int y) {
   char path[260];
   std::memset(path, 0, sizeof(path));
   g_session.IconPath(info.itemId.c_str(), path, 1);
-  CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+  CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
   if (icon) {
     this->DrawBitmap(x, y, icon, true);
   }
@@ -298,7 +298,7 @@ void UIAchUpperWnd::OnCreate(int, int) {
   UIWindow** slot = this->buttons;
   for (int y = 10; y < 40; y += 15) {
     *slot = new UIRadioBtn();
-    (*slot)->SetSize(12, 12);
+    (*slot)->CreateWithSize(12, 12);
     (*slot)->Move(150, y);
     (*slot)->SendMsg(this, UM_SETSTATE, index == this->selected, 0, 0, 0);
     this->AddChild(*slot);
@@ -316,7 +316,7 @@ void UIAchViewWnd::OnCreate(int, int) {
   this->receiveButton->SetBitmap((name + "_over.bmp").c_str(), BUTTON_STATE_HOVER, 0);
   this->receiveButton->SetBitmap((name + "_press.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->receiveButton->SetBitmap((name + "_disable.bmp").c_str(), BUTTON_STATE_DISABLED, 0);
-  this->receiveButton->SetSize(this->receiveButton->BitmapWidth(), this->receiveButton->BitmapHeight());
+  this->receiveButton->CreateWithSize(this->receiveButton->BitmapWidth(), this->receiveButton->BitmapHeight());
   this->receiveButton->Move(90, 372);
   this->receiveButton->SetId(ID_RECEIVE_ACHIEVEMENT_REWARD);
   this->receiveButton->Enable(0);
@@ -388,7 +388,7 @@ void UIAchListWnd::Paint() {
       }
     }
 
-    CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(("유저인터페이스\\achievement_re\\icon_" + info.iconName + ".bmp").c_str())));
+    CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(("유저인터페이스\\achievement_re\\icon_" + info.iconName + ".bmp").c_str())));
     if (icon) {
       this->DrawBitmap(8, this->rowHeight * row + 3, icon, true);
     }
@@ -428,7 +428,7 @@ void UIAchievementWnd::OnCreate(int, int) {
   this->AddCloseButton("", 0);
 
   this->upper = new (std::nothrow) UIAchUpperWnd();
-  this->upper->SetSize(this->geometry.width, 46);
+  this->upper->CreateWithSize(this->geometry.width, 46);
   this->upper->Move(0, 17);
   this->AddChild(this->upper);
 
@@ -440,12 +440,12 @@ void UIAchievementWnd::OnCreate(int, int) {
   this->AddChild(this->list);
 
   this->view = new UIAchViewWnd();
-  this->view->SetSize(328, 405);
+  this->view->CreateWithSize(328, 405);
   this->view->Move(422, 63);
   this->AddChild(this->view);
 
   this->summary = new UIAchSummaryWnd();
-  this->summary->SetSize(648, 404);
+  this->summary->CreateWithSize(648, 404);
   this->summary->Move(102, 63);
   this->AddChild(this->summary);
 
@@ -541,7 +541,7 @@ void UIAchSummaryWnd::Paint() {
   int offset = 0;
   for (auto it = this->recent.rbegin(); it != this->recent.rend(); ++it) {
     std::string icon = "유저인터페이스\\achievement_re\\icon_" + g_achievementMgr->GetIconName(it->first) + ".bmp";
-    this->DrawBitmap(offset + 18, 314, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(icon.c_str()))), true);
+    this->DrawBitmap(offset + 18, 314, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(icon.c_str()))), true);
     this->DrawBitmap(offset + 260, 316, AchievementBitmap("유저인터페이스\\achievement_re\\badge_complete.bmp"), true);
     this->DrawTextAt(offset + 283, 325, FormatOwnedString("%d", g_achievementMgr->GetPoints(it->first)).c_str(), 0, 0, 12, 0xA55239, 1, 0);
     this->DrawTextAt(offset + 19, 365, g_achievementMgr->GetSummaryText(it->first).c_str(), 0, 0, 12, 0xC9977D, 0, 0);
@@ -675,7 +675,7 @@ void UICustomGageBar::Paint() {
 // OFFSET: 0x007B7760
 // FUNCTION: fn_09226
 void UIToolTipBitmapWnd::Paint() {
-  this->bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->bitmapName.c_str())));
+  this->bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->bitmapName.c_str())));
   if (this->bitmap) {
     this->DrawBitmap(0, 0, this->bitmap, false);
   }
@@ -989,7 +989,7 @@ void UIToolTipBitmapWnd::Set(const char* name, const char* text, int item) {
   }
 
   this->bitmapName = name;
-  this->bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  this->bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   if (this->bitmap) {
     this->Resize(this->bitmap->image.width, this->bitmap->image.height);
   }
@@ -1413,7 +1413,7 @@ static void AssignReward(UIToolTipBitmapWnd* reward, const char* name, const cha
   }
 
   reward->bitmapName = name;
-  reward->bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  reward->bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   if (reward->bitmap) {
     reward->Resize(reward->bitmap->image.width, reward->bitmap->image.height);
   }
@@ -1504,7 +1504,7 @@ void UIAchViewWnd::UpdateInfo() {
     if (HasReward(this->info->reward)) {
       if (this->info->reward.titleId > 0) {
         const std::string bitmap = "유저인터페이스\\achievement_re\\reward_title.bmp";
-        const std::string title = g_session.GetJobTitleString(this->info->reward.titleId);
+        const std::string title = g_session.GetTitleString(this->info->reward.titleId);
         AssignReward(this->rewards[0], bitmap.c_str(), title.c_str(), 0);
         this->rewards[0]->Show(WINDOW_VISIBLE);
       }

@@ -13,7 +13,7 @@ public:
   void Paint() override;
   virtual void SetIcon(const char* name, unsigned char framed);
   virtual void SetName(const CActorNameCard& card, bool stripHash, unsigned char monsterType);
-  virtual void AddNameLine(const char* text);
+  virtual void SetNameLine(const char* text);
 
   /* 00A0 */ std::string iconName;
   /* 00B8 */ int nameWidth;
@@ -27,7 +27,7 @@ public:
   using UINameBalloonText::SetIcon;
   void SetIcon(const char* name);
   void Paint() override;
-  void AddNameLine(const char* text) override;
+  void SetNameLine(const char* text) override;
   void SetNameLines(const CActorNameCard& info, bool stripHash);
 
   /* 00C0 */ int textHeight;

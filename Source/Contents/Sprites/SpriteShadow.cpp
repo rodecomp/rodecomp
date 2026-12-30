@@ -9,7 +9,7 @@
 
 // OFFSET: 0x00811C10
 // FUNCTION: fn_10109
-RenderPrimitive* CCharacterRender::DrawShadow(const float* matrix, float scale) const {
+RenderPrimitive* CCharacterRender::BuildShadowPrimitive(const float* matrix, float scale) const {
   if (0.0f == scale || !g_modeMgr.GetGameMode() || !g_modeMgr.GetGameMode()->scene) {
     return nullptr;
   }
@@ -32,7 +32,7 @@ RenderPrimitive* CCharacterRender::DrawShadow(const float* matrix, float scale) 
       static_cast<float>(this->viewportHeight) + this->viewportOffsetY
     );
   }
-  const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
+  const float distanceScale = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
 
   CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load("shadow.spr"));
   CActRes* action = static_cast<CActRes*>(ResourceMgr::Instance().Load("shadow.act"));
@@ -41,7 +41,7 @@ RenderPrimitive* CCharacterRender::DrawShadow(const float* matrix, float scale) 
     return nullptr;
   } else {
     const SpriteRleImage* image = sprite->images[cell.imageType][0];
-    const float size = g_session.GetNpcLocationRadius(this->job, this->riding) * scale;
+    const float size = g_session.GetShadowFactor(this->job, this->riding) * scale;
     const double factor = distanceScale;
 
     const float top = static_cast<float>(cell.y * factor * cell.scaleY * size + screenY);

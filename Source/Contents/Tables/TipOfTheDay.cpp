@@ -26,7 +26,7 @@ int CTipOfTheDay::Load() {
   } else if (g_serviceType == ServiceUae) {
     fName = g_windowMgr.tipOfTheDayEnglish ? "tipoftheday.txt" : "tipOfTheday_Eng.txt";
   } else {
-    fName = g_serverLanguage->ServiceName("tipofday.txt");
+    fName = g_serverLanguage->LocalizedFileName("tipofday.txt");
 
     if (!ResourceExists(fName, 0)) {
       goto fail;

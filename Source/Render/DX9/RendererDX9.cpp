@@ -39,7 +39,7 @@ void CRendererDX9::RestoreBackBuffer() {
 
 // OFFSET: 0x00565860
 // FUNCTION: fn_02220
-void CRendererDX9::DrawAuxiliaryPrimitive(LightmappedCommand* primitive) {
+void CRendererDX9::DrawMultiTexturePrimitive(LightmappedCommand* primitive) {
   if (primitive->vertexCount <= 0) {
     return;
   }
@@ -67,7 +67,7 @@ bool CRendererDX9::SaveBitmapResource(const char* filename, int format, CBitmapR
 
   if (bitmap) {
     const auto& image = bitmap->image;
-    overlay = g_texMgr.Upload(image.width, image.height, image.pixels, image.alpha != 0, 0, false, false, false);
+    overlay = g_texMgr.CreateFromPixels(image.width, image.height, image.pixels, image.alpha != 0, 0, false, false, false);
   }
 
   const bool saved = this->SaveScreenshot(filename, format, overlay, nullptr);
@@ -89,13 +89,13 @@ int CRendererDX9::SaveJpeg(const char* filename, CBitmapRes* overlay) {
 
 // OFFSET: 0x00568EC0
 // FUNCTION: fn_02242
-void CRendererDX9::CleanupTextures() {
+void CRendererDX9::DrawFPS() {
 }
 
 // OFFSET: 0x005682D0
 // FUNCTION: fn_02237
-bool CRendererDX9::SaveLogo(std::string filename) {
-  CTexture* overlay = g_texMgr.Load(Resolve("scr_logo.bmp"), 0, false, true, false);
+bool CRendererDX9::SaveScreenshotWithLogo(std::string filename) {
+  CTexture* overlay = g_texMgr.Load(ResolveUiFileName("scr_logo.bmp"), 0, false, true, false);
   return this->SaveScreenshot(filename.c_str(), 1, overlay, nullptr);
 }
 
@@ -103,7 +103,7 @@ bool CRendererDX9::SaveLogo(std::string filename) {
 // FUNCTION: fn_02071
 void CRendererDX9::Submit(LightmappedPrimitive* command, int queue) {
   if (this->fog.supported) {
-    command->ApplyDepthAlpha();
+    command->ApplyFogFactor();
   }
 
   switch (queue) {

@@ -316,7 +316,7 @@ __forceinline bool Replay::ReadHeader() {
 
 // OFFSET: 0x00B84340
 // FUNCTION: fn_19314
-std::uint32_t Replay::Duration() const {
+std::uint32_t Replay::PackedDuration() const {
   const unsigned seconds = static_cast<int>(this->header.duration) / 1000;
   const unsigned minutes = seconds / 60;
   const unsigned hours = minutes / 60;
@@ -583,7 +583,7 @@ bool Replay::ReadRecord(unsigned char* buffer, std::uint16_t& id, bool force) {
 
 // OFFSET: 0x00B854C0
 // FUNCTION: fn_19324
-bool Replay::AllowsEvent(int event) const {
+bool Replay::BlocksMenuCommand(int event) const {
   if (!g_replayAnimationScaling || event == 271 || event == 510 || event == 201 || event == 286 || event == 580) {
     return false;
   }
@@ -695,7 +695,7 @@ const char* ReplayFileList::FileName(int index) const {
 
 // OFFSET: 0x00B86AF0
 // FUNCTION: fn_19336
-char* ReplayFileList::SetPath(const char* value) {
+char* ReplayFileList::SetRecordName(const char* value) {
   if (!value || !this->pathEnabled) {
     return nullptr;
   }
@@ -1181,7 +1181,7 @@ void Replay::UpdateDuration() {
 
 // OFFSET: 0x00B86A80
 // FUNCTION: fn_19333
-bool Replay::WriteFinalSection() {
+bool Replay::BeginRecordSection() {
   if (this->records == 0) {
     this->sections[1].id = 1;
     this->sections[1].bytes = 0;
@@ -1209,7 +1209,7 @@ void Replay::RecordCachedPackets() {
   Replay::Instance().RecordPacket(g_session.BuildSkillListReplayPacket(ID_ZC_HOSKILLINFO_LIST), REPLAY_PACKET_TIME_ZERO, 0);
   Replay::Instance().RecordPacket(g_session.BuildSkillListReplayPacket(ID_ZC_MER_SKILLINFO_LIST), REPLAY_PACKET_TIME_ZERO, 0);
   if (g_session.cartType != 0) {
-    Replay::Instance().RecordPacket(g_session.BuildStatusReplayPacket(), REPLAY_PACKET_TIME_ZERO, 0);
+    Replay::Instance().RecordPacket(g_session.BuildCartReplayPacket(), REPLAY_PACKET_TIME_ZERO, 0);
   }
 }
 
@@ -1227,7 +1227,7 @@ template void std::vector<char>::assign<const unsigned char*, 0>(const unsigned 
 
 // OFFSET: 0x0090C8C0
 // FUNCTION: fn_12450
-std::vector<unsigned char> MakeFramedMessage(std::uint16_t type, const std::vector<unsigned char>& body) {
+std::vector<unsigned char> BuildReplayChunk(std::uint16_t type, const std::vector<unsigned char>& body) {
   std::vector<unsigned char> message(body.size() + sizeof(ReplayTaggedRecordHeader), 0);
   ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(message.data());
   header->id = type;

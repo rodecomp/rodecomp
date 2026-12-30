@@ -54,7 +54,7 @@ void UIWindowMgr::Destroy(UIWindow* window) {
     return;
   }
 
-  for (auto entry = this->overlays.begin(); entry != this->overlays.end(); ++entry) {
+  for (auto entry = this->bottomWindows.begin(); entry != this->bottomWindows.end(); ++entry) {
     if (entry->second != window) {
       continue;
     }
@@ -62,7 +62,7 @@ void UIWindowMgr::Destroy(UIWindow* window) {
     entry->second->StoreInfo();
     delete entry->second;
 
-    this->overlays.erase(entry);
+    this->bottomWindows.erase(entry);
     return;
   }
 }

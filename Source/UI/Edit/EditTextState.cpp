@@ -27,7 +27,7 @@ void UIEditCtrl::Trim() {
 // OFFSET: 0x0085A590
 // FUNCTION: fn_10778
 void UIEditCtrl::SelectAll() {
-  if (g_windowMgr.GetHoverWindow() == this) {
+  if (g_windowMgr.GetFocusWindow() == this) {
     g_serverLanguage->Select(0, static_cast<int>(g_serverLanguage->text.size()));
   } else {
     this->anchor = 0;

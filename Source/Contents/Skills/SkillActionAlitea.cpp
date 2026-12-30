@@ -58,7 +58,7 @@ public:
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-  void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
+  void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_AT_QUILL_SPEAR : public CSkillAction_DamageWereRaptorForm {
@@ -106,7 +106,7 @@ public:
 class CSkillAction_AT_GLACIER_MONOLITH : public CSkillAction_Icing {
 public:
   int GetSkillAttackMotion() override;
-  int GetSkillScopeType() override;
+  int GetSkillScopeSize() override;
 };
 
 class CSkillObjectAction_AT_GLACIER_MONOLITH : public CSkillObjectAction {
@@ -265,14 +265,14 @@ class CEfstAction_ZEPHYR_LINK : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_INSANE : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_INSANE2 : public CEfstAction_INSANE {
@@ -554,13 +554,13 @@ void CEfstAction_BasicAction::OnEfstEnd(int efstId, int argument2, int argument3
 
 // OFFSET: 0x005A64C0
 // FUNCTION: fn_03183
-void CEfstAction_AnimalForm::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_AnimalForm::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 
 // OFFSET: 0x005A64E0
 // FUNCTION: fn_03184
-void CEfstAction_BasicAction::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_BasicAction::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     this->OnEfstBegin(efstId, value, argument3, argument4, actor, false);
   }
@@ -749,7 +749,7 @@ void CSkillAction_AT_PINION_SHOT::OnSkillEffect(int level, CGameActor* source, C
 
 // OFFSET: 0x005A7180
 // FUNCTION: fn_03201
-void CSkillAction_AT_PINION_SHOT::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction_AT_PINION_SHOT::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   this->SpawnAttack01Effect(source, target);
 }
 
@@ -927,7 +927,7 @@ void CSkillAction_AT_CHILLING_BLAST::OnSkillEffect(int level, CGameActor* source
 
 // OFFSET: 0x005A8230
 // FUNCTION: fn_03220
-int CSkillAction_AT_GLACIER_MONOLITH::GetSkillScopeType() {
+int CSkillAction_AT_GLACIER_MONOLITH::GetSkillScopeSize() {
   return 9;
 }
 
@@ -1521,7 +1521,7 @@ void CEfstAction_ZEPHYR_LINK::OnEfstEnd(int efstId, int argument2, int argument3
 
 // OFFSET: 0x005AE460
 // FUNCTION: fn_03276
-void CEfstAction_ZEPHYR_LINK::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_ZEPHYR_LINK::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     this->OnEfstBegin(efstId, value, 0, 0, actor, false);
   }
@@ -1556,7 +1556,7 @@ void CEfstAction_INSANE::OnEfstEnd(int efstId, int argument2, int argument3, int
 
 // OFFSET: 0x005AE860
 // FUNCTION: fn_03279
-void CEfstAction_INSANE::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_INSANE::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     this->OnEfstBegin(efstId, value, 0, 0, actor, false);
   }
@@ -1662,7 +1662,7 @@ int CSkillAction::GetSkillAttackMotion() {
 
 // OFFSET: 0x005AF040
 // FUNCTION: fn_03286
-bool CSkillAction::IsSkillWithoutMotion() {
+bool CSkillAction::PlaysMotionOnSplashHit() {
   return false;
 }
 
@@ -1717,13 +1717,13 @@ bool CSkillAction::UseGroundSkillLastFrame() {
 
 // OFFSET: 0x005AF0E0
 // FUNCTION: fn_03296
-int CSkillAction::GetSkillScopeType() {
+int CSkillAction::GetSkillScopeSize() {
   return 0;
 }
 
 // OFFSET: 0x005AF0F0
 // FUNCTION: fn_03297
-void CSkillAction::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction::OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
 }
 
 // OFFSET: 0x005AF100
@@ -1743,7 +1743,7 @@ void CEfstAction::OnEfstEnd(int efstId, int argument2, int argument3, int argume
 
 // OFFSET: 0x005AF130
 // FUNCTION: fn_03301
-void CEfstAction::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
 }
 
 // OFFSET: 0x005AF140

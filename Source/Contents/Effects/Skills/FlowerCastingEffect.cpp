@@ -21,7 +21,7 @@ CFlowerCastingEffect::~CFlowerCastingEffect() {
 
 // OFFSET: 0x00B66870
 // FUNCTION: fn_19059
-void CFlowerCastingEffect::AddRing(int kind) {
+void CFlowerCastingEffect::AddFlower(int kind) {
   for (int ring = 0; ring < 4; ++ring) {
     for (int segment = 0; segment < 21; ++segment) {
       CParticle* particle = CreateParticle(&this->positionVector, 5);
@@ -227,8 +227,8 @@ void CFlowerCastingEffect::Open() {
   const vector3d& player = world->player->placement.position;
   g_soundMgr->PlayWave("effect\\T_안락한마법.wav", this->positionVector.x - player.x, 0.0f, this->positionVector.z - player.z, 250, 40, 1.0f, 0);
 
-  this->AddRing(0);
-  this->AddRing(1);
+  this->AddFlower(0);
+  this->AddFlower(1);
 }
 
 // OFFSET: 0x00B66D20

@@ -4,7 +4,7 @@
 
 // OFFSET: 0x00ACE360
 // FUNCTION: fn_17781
-const char* CLanguage::Prefix(bool alternate) const {
+const char* CLanguage::CharsetPrefix(bool alternate) const {
   // STATIC: 0x016D3964
   // GLOBAL: gl_24373
   static char prefix[8];
@@ -25,7 +25,7 @@ unsigned CLanguage::CodePage(unsigned fallback) const {
 
 // OFFSET: 0x00D9CE80
 // FUNCTION: fn_22314
-void CLanguage::SetServicePrefix(std::string prefix) {
+void CLanguage::SetLanguageFolder(std::string prefix) {
   this->servicePrefix = prefix;
 }
 

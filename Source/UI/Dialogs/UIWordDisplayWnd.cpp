@@ -22,7 +22,7 @@ void UIWordDisplayWnd::OnCreate(int, int) {
 // OFFSET: 0x0085E370
 // FUNCTION: fn_10825
 void UIWordDisplayWnd::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\전장적표시.bmp"))), true);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\전장적표시.bmp"))), true);
 }
 
 // OFFSET: 0x0085FD30
@@ -67,5 +67,5 @@ int UIWordDisplayWnd::SendMsg(
 // FUNCTION: fn_10682
 UIWordDisplayWnd::UIWordDisplayWnd() : UIFrameWnd(0), aid(0) {
   this->text.clear();
-  this->SetSize(24, 24);
+  this->CreateWithSize(24, 24);
 }

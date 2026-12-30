@@ -39,7 +39,7 @@ void CUIRecommendedQuestInfo::Initialize() {
 // FUNCTION: fn_16323
 void CUIRecommendedQuestInfo::OnCreate(int width, int height) {
   this->titleBar = new CUITitleBar();
-  this->titleBar->SetSize(342, 17);
+  this->titleBar->CreateWithSize(342, 17);
   this->titleBar->Move(0, 0);
   this->titleBar->SetImages(
     std::string("유저인터페이스\\basic_interface\\titlebar_left.bmp"), std::string("유저인터페이스\\basic_interface\\titlebar_mid.bmp"),
@@ -48,7 +48,7 @@ void CUIRecommendedQuestInfo::OnCreate(int width, int height) {
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(100, 17);
+  title->CreateWithSize(100, 17);
   title->Move(18, 0);
   title->SetText("QUEST");
   title->SetFitText(0);
@@ -64,9 +64,9 @@ void CUIRecommendedQuestInfo::OnCreate(int width, int height) {
   titleBar->AddChild(title);
 
   CUIImageButton* firstButton = new CUIImageButton();
-  firstButton->SetSize(11, 11);
+  firstButton->CreateWithSize(11, 11);
   firstButton->Move(3, 3);
-  firstButton->SetOnClick([this]() { this->OnFirstAction(); });
+  firstButton->SetOnClick([this]() { this->OnTitleIconClick(); });
   firstButton->disabled = 0;
   firstButton->Invalidate();
   firstButton->SetImages(
@@ -76,13 +76,13 @@ void CUIRecommendedQuestInfo::OnCreate(int width, int height) {
   this->titleBar->AddChild(firstButton);
 
   this->background = new CUIStaticImage();
-  this->background->SetSize(342, 395);
+  this->background->CreateWithSize(342, 395);
   this->background->Move(0, 17);
   this->background->SetImage(std::string("유저인터페이스\\Renew_QuestUI\\bg_detail_recommended.bmp"));
   this->AddChild(this->background);
 
   this->titleText = new CUIStaticText();
-  this->titleText->SetSize(342, 12);
+  this->titleText->CreateWithSize(342, 12);
   this->titleText->Move(0, 39);
   this->titleText->SetText("");
   this->titleText->SetFitText(0);
@@ -96,12 +96,12 @@ void CUIRecommendedQuestInfo::OnCreate(int width, int height) {
   this->AddChild(this->titleText);
 
   this->scrollWindow = new RecommendedQuestInfo::CUIScrollWindow();
-  this->scrollWindow->SetSize(342, 322);
+  this->scrollWindow->CreateWithSize(342, 322);
   this->scrollWindow->Move(0, 62);
   this->AddChild(this->scrollWindow);
 
   this->closeButton = new CUIImageButton();
-  this->closeButton->SetSize(42, 20);
+  this->closeButton->CreateWithSize(42, 20);
   this->closeButton->Move(288, 388);
   this->closeButton->SetOnClick([this]() { this->OnClose(); });
   CUIImageButton* closeButton = this->closeButton;
@@ -116,7 +116,7 @@ void CUIRecommendedQuestInfo::OnCreate(int width, int height) {
 
 // OFFSET: 0x00A58BA0
 // FUNCTION: fn_16346
-void CUIRecommendedQuestInfo::OnFirstAction() {
+void CUIRecommendedQuestInfo::OnTitleIconClick() {
 }
 
 // OFFSET: 0x00A58BB0
@@ -154,9 +154,9 @@ void CUIQuestInfo::OnInit() {
 // FUNCTION: fn_16322
 void CUIQuestInfo::OnCreate(int width, int height) {
   this->textViewer = new CUITextViewer();
-  this->textViewer->SetSize(300, 150);
+  this->textViewer->CreateWithSize(300, 150);
   this->textViewer->Move(0, 0);
-  this->textViewer->SetTextOffset(0, 0);
+  this->textViewer->SetAlign(0, 0);
   this->textViewer->SetFont("Gulim");
   this->textViewer->SetFontHeight(12);
   this->textViewer->SetBold(0);
@@ -182,7 +182,7 @@ void CUIQuestInfo::OnCreate(int width, int height) {
 // FUNCTION: fn_46598
 inline CUIQuestInfo* CUIScrollWindow::CreateQuestInfo() {
   CUIQuestInfo* info = new CUIQuestInfo();
-  info->SetSize(300, 150);
+  info->CreateWithSize(300, 150);
   this->AddChild(info);
   this->questInfos.push_back(info);
   return info;
@@ -192,19 +192,19 @@ inline CUIQuestInfo* CUIScrollWindow::CreateQuestInfo() {
 // FUNCTION: fn_16324
 void CUIScrollWindow::OnCreate(int width, int height) {
   this->background = new CUIStaticImage();
-  this->background->SetSize(336, 318);
+  this->background->CreateWithSize(336, 318);
   this->background->Move(3, 2);
   this->background->SetImage("");
   this->AddChild(this->background);
 
   this->topImage = new CUIStaticImage();
-  this->topImage->SetSize(324, 138);
+  this->topImage->CreateWithSize(324, 138);
   this->topImage->Move(9, 8);
   this->topImage->SetImage("유저인터페이스\\Renew_QuestUI\\bg_quest01.png");
   this->AddChild(this->topImage);
 
   this->bottomImage = new CUIStaticImage();
-  this->bottomImage->SetSize(208, 92);
+  this->bottomImage->CreateWithSize(208, 92);
   this->bottomImage->Move(9, 221);
   this->bottomImage->SetImage("유저인터페이스\\Renew_QuestUI\\bg_quest02.png");
   this->AddChild(this->bottomImage);
@@ -221,7 +221,7 @@ void CUIScrollWindow::OnCreate(int width, int height) {
   this->questInfos[1]->Resize(213, 60);
   this->questInfos[1]->Move(16, 153);
   this->questInfos[1]->textViewer->Resize(213, 60);
-  this->questInfos[1]->textViewer->SetTextOffset(0, 6);
+  this->questInfos[1]->textViewer->SetAlign(0, 6);
   this->questInfos[1]->textViewer->SetBold(true);
   this->questInfos[1]->textViewer->SetTextColor(0x2A2A2A);
   this->questInfos[1]->textViewer->SetOutline(true, 0xFFFFFF);
@@ -237,7 +237,7 @@ void CUIScrollWindow::OnCreate(int width, int height) {
 // FUNCTION: fn_16350
 void CUIScrollWindow::OnInit() {
   this->npcSprite = new UINpcSprWnd();
-  this->npcSprite->SetSize(75, 145);
+  this->npcSprite->CreateWithSize(75, 145);
   this->npcSprite->Show(WINDOW_HIDDEN);
   this->AddChild(this->npcSprite);
 }

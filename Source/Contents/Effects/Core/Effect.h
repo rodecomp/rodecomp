@@ -38,7 +38,7 @@ public:
   virtual void SetDestinationBlend(int blend);
   virtual void SetParticleTexture(std::string name);
   virtual void InitEvents();
-  virtual void AdvanceFrame(float speed);
+  virtual void AdvanceByFraction(float speed);
   virtual void SetLifeTime(int lifeTime);
   virtual void SetRepeat(int repeat);
   virtual void SetDelay(int) {}
@@ -56,7 +56,7 @@ public:
   virtual int GetFrame();
   virtual void SetId(int id);
   virtual ~CEffect();
-  virtual void EnableTimeLimit();
+  virtual void FadeOut();
   virtual void EnableGroundRender();
   virtual bool IsVisible();
   void AddEvent(int kind, const char* text, int frame, float argument);
@@ -67,7 +67,7 @@ public:
   bool RetireIfInactive();
   bool ActorExists() const;
   bool IsFinished() const;
-  void UpdateVisibility();
+  void RenderIfVisible();
   void Update(std::uint32_t aid);
   void ProcessEvents();
   bool InRange();

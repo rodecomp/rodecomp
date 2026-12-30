@@ -128,7 +128,7 @@ void CRoulletteMgr::SetAdditionItem(int itemId) {
 // OFFSET: 0x0080B270
 // FUNCTION: fn_10079
 void CRoulletteMgr::StartSpin(int x, int y, int originX, int originY) {
-  this->SetQuad(x, y, originX, originY);
+  this->PlaceHighlight(x, y, originX, originY);
   for (int i = 0; i < 6; ++i) {
     this->m_startQuad.vertices[i] = this->m_currentQuad.vertices[i];
   }
@@ -153,7 +153,7 @@ void CRoulletteMgr::StartSpin(int x, int y, int originX, int originY) {
 
 // OFFSET: 0x0080B490
 // FUNCTION: fn_10080
-void CRoulletteMgr::SetQuad(int x, int y, int originX, int originY) {
+void CRoulletteMgr::PlaceHighlight(int x, int y, int originX, int originY) {
   if (g_renderer->viewport.width == 800 && g_renderer->viewport.height == 600) {
     y += 3;
     originY += 3;
@@ -202,7 +202,7 @@ void CRoulletteMgr::UpdateFinalCycle() {
     this->m_resultShown = 1;
     const int originY = static_cast<int>(g_renderer->viewport.height * 0.5 - 240.0);
     const int originX = static_cast<int>(g_renderer->viewport.width * 0.5 - 320.0);
-    this->SetQuad((this->m_stage + this->m_index) * 36 + 173, 341 - this->m_stage * 40, originX, originY);
+    this->PlaceHighlight((this->m_stage + this->m_index) * 36 + 173, 341 - this->m_stage * 40, originX, originY);
     g_windowMgr.roulletteWnd->m_enabled = 1;
     g_windowMgr.roulletteWnd->Invalidate();
     this->m_spinning = 0;

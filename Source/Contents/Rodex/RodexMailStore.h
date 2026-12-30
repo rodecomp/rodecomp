@@ -78,7 +78,7 @@ public:
   static void Destroy();
 
   void Clear();
-  void PurgeFlagged();
+  void RemoveDeletedMails();
 
   /* 0000 */ bool m_isValid;
   /* 0004 */ int padding_0004;

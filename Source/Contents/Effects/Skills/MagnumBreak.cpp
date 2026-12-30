@@ -17,7 +17,7 @@ CMagnumBreak::~CMagnumBreak() {
 
 // OFFSET: 0x00B49AD0
 // FUNCTION: fn_18938
-void CMagnumBreak::AddRings() {
+void CMagnumBreak::AddRing() {
   const float growth = -(1.75f / static_cast<float>(this->effectLifetime)) * 0.5f;
 
   for (int index = 0; index < 10; ++index) {
@@ -39,7 +39,7 @@ void CMagnumBreak::AddRings() {
 
 // OFFSET: 0x00B49BD0
 // FUNCTION: fn_45969
-void CMagnumBreak::AddWaves() {
+void CMagnumBreak::AddFireball() {
   const float growth = -(1.15f / static_cast<float>(this->effectLifetime)) * 0.5f;
 
   for (int tilt = -90; tilt <= 54; tilt += 36) {
@@ -55,7 +55,7 @@ void CMagnumBreak::AddWaves() {
       wave->animationParameters[0] = 3.0f;
       wave->animationParameters[1] = 0.0f;
       wave->SetTexture("effect\\대폭발.tga");
-      this->waves.push_back(wave);
+      this->fireballPieces.push_back(wave);
     }
   }
 }
@@ -68,18 +68,18 @@ void CMagnumBreak::Close() {
   }
   this->rings.clear();
 
-  for (auto it = this->waves.begin(); it != this->waves.end(); ++it) {
+  for (auto it = this->fireballPieces.begin(); it != this->fireballPieces.end(); ++it) {
     FreeParticle(*it);
   }
-  this->waves.clear();
+  this->fireballPieces.clear();
 }
 
 // OFFSET: 0x00B49D40
 // FUNCTION: fn_18940
 void CMagnumBreak::Open() {
-  this->AddRings();
-  this->AddRings();
-  this->AddWaves();
+  this->AddRing();
+  this->AddRing();
+  this->AddFireball();
 }
 
 // OFFSET: 0x00B49E50
@@ -107,7 +107,7 @@ void CMagnumBreak::AdvanceRing(CParticle* ring) {
 
 // OFFSET: 0x00B4A100
 // FUNCTION: fn_45971
-void CMagnumBreak::AdvanceWave(CParticle* wave) {
+void CMagnumBreak::AdvanceFireball(CParticle* wave) {
   const float speed = wave->animationParameter + wave->speedParameter;
   wave->speedParameter = speed;
   wave->scale = speed + wave->scale;
@@ -166,9 +166,9 @@ void CMagnumBreak::OnProcess() {
     ++ring->elapsedFrames;
   }
 
-  for (std::vector<CParticle*>::iterator it = this->waves.begin(); it != this->waves.end(); ++it) {
+  for (std::vector<CParticle*>::iterator it = this->fireballPieces.begin(); it != this->fireballPieces.end(); ++it) {
     CParticle* wave = *it;
-    this->AdvanceWave(wave);
+    this->AdvanceFireball(wave);
     ++wave->elapsedFrames;
   }
 
@@ -186,8 +186,8 @@ void CMagnumBreak::OnProcess() {
 
 // OFFSET: 0x00B4A4D0
 // FUNCTION: fn_45973
-void CMagnumBreak::RenderWave(CParticle* wave) {
-  CMagnumBreak::UpdateWave(wave);
+void CMagnumBreak::RenderFireball(CParticle* wave) {
+  CMagnumBreak::UpdateFireballVertices(wave);
   const float column = static_cast<float>(wave->columnIndex / 36);
   const float row = static_cast<float>(static_cast<int>((wave->rowIndex + 90.0f) / 36.0f));
   ParticleQuad quad;
@@ -209,9 +209,9 @@ void CMagnumBreak::Render() {
     this->RenderRing(ring);
   }
 
-  for (std::vector<CParticle*>::iterator it = this->waves.begin(); it != this->waves.end(); ++it) {
+  for (std::vector<CParticle*>::iterator it = this->fireballPieces.begin(); it != this->fireballPieces.end(); ++it) {
     CParticle* wave = *it;
-    this->RenderWave(wave);
+    this->RenderFireball(wave);
   }
 }
 
@@ -224,7 +224,7 @@ static void MatrixMult(vector3d& result, vector3d v, const matrix& m) {
 
 // OFFSET: 0x00B4A590
 // FUNCTION: fn_18944
-void CMagnumBreak::UpdateWave(CParticle* particle) {
+void CMagnumBreak::UpdateFireballVertices(CParticle* particle) {
   const int yaw = particle->columnIndex;
   const int pitch = particle->rowIndex;
   const int spin = static_cast<int>(particle->animationParameters[1]);

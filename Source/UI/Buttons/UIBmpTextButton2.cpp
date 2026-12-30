@@ -25,19 +25,19 @@ void UIBmpTextButton2::Paint() {
   } else {
     switch (this->geometry.state) {
     case BUTTON_STATE_NORMAL:
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_normalName.c_str())));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_normalName.c_str())));
       break;
     case BUTTON_STATE_HOVER:
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_hoverName.c_str())));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_hoverName.c_str())));
       break;
     case BUTTON_STATE_PRESSED:
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_pressedName.c_str())));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_pressedName.c_str())));
       break;
     }
   }
 
   if (this->m_disabled != 0 && this->m_disabledName.size() > 0) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_disabledName.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_disabledName.c_str())));
   }
 
   this->DrawBitmap(0, 0, bitmap, false);

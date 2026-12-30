@@ -39,7 +39,7 @@ public:
   }
 
   bool SetBitmap(const char* name, int state);
-  void AddText(int id, int height, std::uint32_t color, bool bold, bool drawShadow, int x, int y);
+  void AddTextStyle(int id, int height, std::uint32_t color, bool bold, bool drawShadow, int x, int y);
   // INLINED
   void SetLabel(std::string label) {
     this->m_label = label;

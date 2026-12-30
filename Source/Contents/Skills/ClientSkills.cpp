@@ -145,12 +145,12 @@ CSkillInfo CSession::LookupMercSkill(std::uint32_t id) const {
 
 // OFFSET: 0x00E095B0
 // FUNCTION: fn_23780
-CSkillInfo CSession::LookupAdditionalSkill(std::uint32_t id) const {
-  if (this->m_additionalSkills.size() == 0) {
+CSkillInfo CSession::LookupGuildSkill(std::uint32_t id) const {
+  if (this->m_guildSkills.size() == 0) {
     return CSkillInfo(-1);
   }
 
-  for (auto it = this->m_additionalSkills.begin(); it != this->m_additionalSkills.end(); ++it) {
+  for (auto it = this->m_guildSkills.begin(); it != this->m_guildSkills.end(); ++it) {
     if (it->id == id) {
       return *it;
     }
@@ -183,7 +183,7 @@ int CSession::IsHomunculusSkill(unsigned id) const {
 
 // OFFSET: 0x00E1DD20
 // FUNCTION: fn_23878
-int CSession::IsMercenarySkill(unsigned id) const {
+int CSession::IsMercenaryOrElementalSkill(unsigned id) const {
   if (id >= MERCENARY_BEGIN && id < MERCENARY_LAST) {
     return 1;
   }
@@ -199,10 +199,10 @@ CSkillInfo CSession::LookupSkill(std::uint32_t id) {
   CSkillInfo skill(0);
   if (g_session.IsHomunculusSkill(id)) {
     skill = g_session.LookupHomunSkill(id);
-  } else if (g_session.IsMercenarySkill(id)) {
+  } else if (g_session.IsMercenaryOrElementalSkill(id)) {
     skill = g_session.LookupMercSkill(id);
   } else if (id >= GD_APPROVAL && id < GD_LAST) {
-    skill = g_session.LookupAdditionalSkill(id);
+    skill = g_session.LookupGuildSkill(id);
   } else {
     skill = g_session.m_skillBundle.Lookup(id);
   }
@@ -229,7 +229,7 @@ void CSession::NotifySkillWindows() {
 // OFFSET: 0x00E08530
 // FUNCTION: fn_23762
 void CSession::RemoveSkill(std::uint32_t id) {
-  if (CSkillInfo* skill = this->m_skillBundle.FindGrouped(id)) {
+  if (CSkillInfo* skill = this->m_skillBundle.FindTreeSkill(id)) {
     const std::pair<bool, int> previous = this->m_skillBundle.PreviousLevel(static_cast<int>(id));
     if (previous.first == true) {
       skill->level = previous.second;
@@ -267,15 +267,15 @@ void CSession::UpdateExtraSkill(CSkillInfo& value, unsigned char notify) {
   if (CSkillInfo::UsesLevel(value.id) && value.level != 0) {
     const int saved = this->UseLevel(value.id);
     if (saved <= 0 || saved > value.level) {
-      this->m_skillBundle.SetSkillValue(value.id, value.level);
+      this->m_skillBundle.SetUseLevel(value.id, value.level);
     }
   }
 }
 
 // OFFSET: 0x00E07700
 // FUNCTION: fn_51070
-void CSession::UpdateGroupedSkill(CSkillInfo value, unsigned char notify) {
-  if (CSkillInfo* grouped = this->m_skillBundle.FindGrouped(value.id)) {
+void CSession::UpdateTreeSkill(CSkillInfo value, unsigned char notify) {
+  if (CSkillInfo* grouped = this->m_skillBundle.FindTreeSkill(value.id)) {
     grouped->level = value.level;
     grouped->spCost = value.spCost;
     grouped->range = value.range;
@@ -286,7 +286,7 @@ void CSession::UpdateGroupedSkill(CSkillInfo value, unsigned char notify) {
     if (CSkillInfo::UsesLevel(value.id) && value.level != 0) {
       const int saved = this->UseLevel(value.id);
       if (saved <= 0 || saved > value.level) {
-        this->m_skillBundle.SetSkillValue(value.id, value.level);
+        this->m_skillBundle.SetUseLevel(value.id, value.level);
       }
     }
     if (notify) {
@@ -342,8 +342,8 @@ bool CSession::UpdateSkill(const CSkillInfo& value, unsigned char notify) {
 
 // OFFSET: 0x00E07290
 // FUNCTION: fn_23740
-bool CSession::UpdateAdditionalSkill(const CSkillInfo& value, int) {
-  for (CSkillInfo& skill : this->m_additionalSkills) {
+bool CSession::UpdateGuildSkill(const CSkillInfo& value, int) {
+  for (CSkillInfo& skill : this->m_guildSkills) {
     if (value.id == skill.id) {
       skill.level = value.level;
       skill.spCost = value.spCost;
@@ -355,7 +355,7 @@ bool CSession::UpdateAdditionalSkill(const CSkillInfo& value, int) {
     }
   }
 
-  this->m_additionalSkills.push_back(value);
+  this->m_guildSkills.push_back(value);
   return true;
 }
 
@@ -415,26 +415,26 @@ bool CSession::UpdateMercSkill(const CSkillInfo& value, unsigned char notify) {
 
 // OFFSET: 0x00E07410
 // FUNCTION: fn_23743
-void CSession::AddAchievementId(int id) {
-  if (std::find(this->achievementIds.begin(), this->achievementIds.end(), id) == this->achievementIds.end()) {
-    this->achievementIds.push_back(id);
+void CSession::MarkNewTitle(int id) {
+  if (std::find(this->newTitleIds.begin(), this->newTitleIds.end(), id) == this->newTitleIds.end()) {
+    this->newTitleIds.push_back(id);
   }
 }
 
 // OFFSET: 0x00E07470
 // FUNCTION: fn_23744
-bool CSession::EquipAlternateCostumeItem(const ITEM_INFO& item) {
+bool CSession::EquipOtherPlayerCostumeItem(const ITEM_INFO& item) {
   const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
   const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
 
   for (int index = 0; index < 3; ++index) {
     const int slot = order[index];
     if (slot != -1) {
-      this->alternateCostumeItems[slot] = item;
-      this->alternateCostumeItems[slot].quantity = 1;
-      this->alternateCostumeItems[slot].expireTime = item.expireTime;
-      this->alternateCostumeItems[slot].bindOnEquip = item.bindOnEquip;
-      this->alternateCostumeItems[slot].sprite = item.sprite;
+      this->otherPlayerCostumeItems[slot] = item;
+      this->otherPlayerCostumeItems[slot].quantity = 1;
+      this->otherPlayerCostumeItems[slot].expireTime = item.expireTime;
+      this->otherPlayerCostumeItems[slot].bindOnEquip = item.bindOnEquip;
+      this->otherPlayerCostumeItems[slot].sprite = item.sprite;
     }
   }
 
@@ -443,11 +443,11 @@ bool CSession::EquipAlternateCostumeItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00E07930
 // FUNCTION: fn_23747
-void CSession::AddStackedItem(ITEM_INFO item) {
+void CSession::AddMailAttachment(ITEM_INFO item) {
   bool stacked = false;
   for (int index = 0; index < 5; ++index) {
-    if (this->selectionItems[index].quantity != 0 && this->selectionItems[index].itemIndex == item.itemIndex) {
-      this->selectionItems[index].quantity += item.quantity;
+    if (this->mailAttachments[index].quantity != 0 && this->mailAttachments[index].itemIndex == item.itemIndex) {
+      this->mailAttachments[index].quantity += item.quantity;
       stacked = true;
       break;
     }
@@ -455,8 +455,8 @@ void CSession::AddStackedItem(ITEM_INFO item) {
 
   if (!stacked) {
     for (int index = 0; index < 5; ++index) {
-      if (this->selectionItems[index].quantity == 0) {
-        this->selectionItems[index] = item;
+      if (this->mailAttachments[index].quantity == 0) {
+        this->mailAttachments[index] = item;
         break;
       }
     }
@@ -469,10 +469,10 @@ void CSession::AddStackedItem(ITEM_INFO item) {
 
 // OFFSET: 0x00E07A10
 // FUNCTION: fn_23748
-void CSession::AddItemToFreeSlot(ITEM_INFO item) {
+void CSession::AddReceivedMailItem(ITEM_INFO item) {
   for (int index = 0; index < 5; ++index) {
-    if (this->selectionItems[index].quantity == 0) {
-      this->selectionItems[index] = item;
+    if (this->mailAttachments[index].quantity == 0) {
+      this->mailAttachments[index] = item;
       break;
     }
   }
@@ -480,7 +480,7 @@ void CSession::AddItemToFreeSlot(ITEM_INFO item) {
 
 // OFFSET: 0x00E081E0
 // FUNCTION: fn_23752
-bool CSession::IsListedId(int job, int sex) const {
+bool CSession::IsJobOfOtherSex(int job, int sex) const {
   if (sex == SEX_FEMALE) {
     if (job == JT_BARD || job == JT_BARD_H || job == JT_BARD_B || job == JT_MINSTREL || job == JT_MINSTREL_H || job == JT_MINSTREL_B || job == JT_TROUBADOUR) {
       return true;
@@ -496,9 +496,9 @@ bool CSession::IsListedId(int job, int sex) const {
 
 // OFFSET: 0x00E08290
 // FUNCTION: fn_23754
-void CSession::ClearItemQuantities() {
+void CSession::ClearMailAttachments() {
   for (int index = 0; index < 5; ++index) {
-    this->selectionItems[index].quantity = 0;
+    this->mailAttachments[index].quantity = 0;
   }
 
   this->rodexAttachedWeight = 0;
@@ -506,9 +506,9 @@ void CSession::ClearItemQuantities() {
 
 // OFFSET: 0x00E082D0
 // FUNCTION: fn_23755
-void CSession::ResetAlternateCostumeItems() {
+void CSession::ResetOtherPlayerCostumeItems() {
   for (int index = 0; index < 10; ++index) {
-    this->alternateCostumeItems[index].Reset();
+    this->otherPlayerCostumeItems[index].Reset();
   }
 }
 
@@ -682,10 +682,10 @@ ITEM_INFO CSession::GetCostumeItemAt(int index) const {
 
 // OFFSET: 0x00E08F70
 // FUNCTION: fn_23774
-int CSession::CountSelectionItems() const {
+int CSession::CountMailAttachments() const {
   int count = 0;
   for (int index = 0; index < 5; ++index) {
-    if (this->selectionItems[index].quantity != 0) {
+    if (this->mailAttachments[index].quantity != 0) {
       ++count;
     }
   }
@@ -719,8 +719,8 @@ int CSession::LevelTier(int level) const {
 
 // OFFSET: 0x00E094B0
 // FUNCTION: fn_23777
-int CSession::FindActorSkillAnimationValue(int key) const {
-  for (const std::pair<int, int>& entry : this->keyValues) {
+int CSession::GetComboDelay(int key) const {
+  for (const std::pair<int, int>& entry : this->comboDelays) {
     if (key == entry.first) {
       return entry.second;
     }
@@ -731,13 +731,13 @@ int CSession::FindActorSkillAnimationValue(int key) const {
 
 // OFFSET: 0x00E09510
 // FUNCTION: fn_23779
-CSkillInfo CSession::AdditionalSkillAt(int index) const {
-  if (this->m_additionalSkills.size() == 0) {
+CSkillInfo CSession::GuildSkillAt(int index) const {
+  if (this->m_guildSkills.size() == 0) {
     return CSkillInfo(-1);
   }
 
   int position = 0;
-  for (auto it = this->m_additionalSkills.begin(); it != this->m_additionalSkills.end(); ++it) {
+  for (auto it = this->m_guildSkills.begin(); it != this->m_guildSkills.end(); ++it) {
     if (position == index) {
       return *it;
     }
@@ -774,12 +774,12 @@ CSkillInfo* CSession::FindOwnedSkill(std::uint32_t id) {
     return g_session.FindHomunSkill(id);
   }
 
-  if (g_session.IsMercenarySkill(id)) {
+  if (g_session.IsMercenaryOrElementalSkill(id)) {
     return g_session.FindMercSkill(id);
   }
 
   if (id >= GD_APPROVAL && id < GD_LAST) {
-    return g_session.FindAdditionalSkill(id);
+    return g_session.FindGuildSkill(id);
   }
 
   return g_session.m_skillBundle.FindInSkills(id);
@@ -794,7 +794,7 @@ void CSession::ResetCostumeItems() {
     this->costumeItems[index].Reset();
   }
 
-  this->RequestBasicInfoRefresh();
+  this->RefreshTakeOffAllButton();
 }
 
 // OFFSET: 0x00E08480
@@ -808,7 +808,7 @@ void CSession::DeleteSkill(std::uint32_t id) {
 
 // OFFSET: 0x00E084B0
 // FUNCTION: fn_23761
-void CSession::ClearAdditionalShortcutSkills() {
+void CSession::ClearGuildShortcutSkills() {
   for (int slot = 0; slot < 36; ++slot) {
     const NormalItemSlot& value = this->m_shortcutSlots[slot];
     if (value.itemId != ITEMID_NONE && value.enabled != 0 && value.itemId >= GD_APPROVAL && value.itemId < GD_LAST) {
@@ -831,7 +831,7 @@ int CSession::SkillLevel(int id) const {
     return g_session.HomunSkillLevel(id);
   }
 
-  if (g_session.IsMercenarySkill(id)) {
+  if (g_session.IsMercenaryOrElementalSkill(id)) {
     return g_session.MercSkillLevel(id);
   }
 
@@ -937,12 +937,12 @@ int CSession::ProcessEmotionShortcut(const char* text) {
 
 // OFFSET: 0x00E08190
 // FUNCTION: fn_23751
-void CSession::RestoreSelectionItems() {
+void CSession::RestoreMailAttachments() {
   bool restored = false;
   for (int index = 0; index < 5; ++index) {
-    if (this->selectionItems[index].quantity != 0) {
+    if (this->mailAttachments[index].quantity != 0) {
       restored = true;
-      g_session.AddInventoryItem(this->selectionItems[index], 0);
+      g_session.AddInventoryItem(this->mailAttachments[index], 0);
     }
   }
 
@@ -953,13 +953,13 @@ void CSession::RestoreSelectionItems() {
 
 // OFFSET: 0x00E252B0
 // FUNCTION: fn_23905
-void CSession::ReturnStackedItem(int index, int count) {
+void CSession::ReturnMailAttachment(int index, int count) {
   for (int slot = 0; slot < 5; ++slot) {
-    const int quantity = this->selectionItems[slot].quantity;
-    if (quantity != 0 && this->selectionItems[slot].itemIndex == index) {
-      this->selectionItems[slot].quantity = count;
-      g_session.AddInventoryItem(this->selectionItems[slot], 0);
-      this->selectionItems[slot].quantity = quantity - count;
+    const int quantity = this->mailAttachments[slot].quantity;
+    if (quantity != 0 && this->mailAttachments[slot].itemIndex == index) {
+      this->mailAttachments[slot].quantity = count;
+      g_session.AddInventoryItem(this->mailAttachments[slot], 0);
+      this->mailAttachments[slot].quantity = quantity - count;
       g_windowMgr.RefreshItemWindows();
       break;
     }
@@ -987,7 +987,7 @@ bool CSession::EquipCostumeItem(const ITEM_INFO& item, const char* name) {
     }
   }
 
-  this->RequestBasicInfoRefresh();
+  this->RefreshTakeOffAllButton();
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->EquipWearable(&item, *name == '\0');
   this->InvalidateWindowFrames();
   return true;
@@ -995,14 +995,14 @@ bool CSession::EquipCostumeItem(const ITEM_INFO& item, const char* name) {
 
 // OFFSET: 0x00E098F0
 // FUNCTION: fn_23784
-int CSession::GetBodyStyleJob(int job) {
+int CSession::GetBodyPaletteJob(int job) {
   return job;
 }
 
 // OFFSET: 0x00E09900
 // FUNCTION: fn_23785
-ITEM_INFO CSession::GetSelectionItemAt(int index) const {
-  return this->selectionItems[index];
+ITEM_INFO CSession::GetMailAttachmentAt(int index) const {
+  return this->mailAttachments[index];
 }
 
 // OFFSET: 0x00E09970
@@ -1026,13 +1026,13 @@ CSkillInfo CSession::MercSkillAt(int index) const {
 
 // OFFSET: 0x00E0AAD0
 // FUNCTION: fn_23802
-ITEM_INFO CSession::GetAlternateCostumeItemAt(int index) const {
+ITEM_INFO CSession::GetOtherPlayerCostumeItemAt(int index) const {
   if (index == 15) {
     return ITEM_INFO(0);
   }
 
   if (index >= 0 && index < 10) {
-    return this->alternateCostumeItems[index];
+    return this->otherPlayerCostumeItems[index];
   }
 
   return ITEM_INFO(0);
@@ -1040,20 +1040,20 @@ ITEM_INFO CSession::GetAlternateCostumeItemAt(int index) const {
 
 // OFFSET: 0x00E12B50
 // FUNCTION: fn_52015
-CSkillInfo* CSession::AdditionalSkillPtrAt(int index) {
-  if (this->m_additionalSkills.size() <= index) {
+CSkillInfo* CSession::GuildSkillPtrAt(int index) {
+  if (this->m_guildSkills.size() <= index) {
     return nullptr;
   }
 
-  auto it = this->m_additionalSkills.begin();
+  auto it = this->m_guildSkills.begin();
   std::advance(it, index);
   return &*it;
 }
 
 // OFFSET: 0x00E12B90
 // FUNCTION: fn_52017
-CSkillInfo* CSession::FindAdditionalSkill(std::uint32_t id) {
-  return this->FindSkillInList(this->m_additionalSkills, id);
+CSkillInfo* CSession::FindGuildSkill(std::uint32_t id) {
+  return this->FindSkillInList(this->m_guildSkills, id);
 }
 
 // OFFSET: 0x00E12BD0
@@ -1259,7 +1259,7 @@ void CSession::LoadProhibitionLog() {
 
 // OFFSET: 0x00E19B50
 // FUNCTION: fn_23845
-void CSession::ClearPairValues(unsigned char clearThird, unsigned char clearSecond, unsigned char clearFirst) {
+void CSession::ClearTransformJobs(unsigned char clearThird, unsigned char clearSecond, unsigned char clearFirst) {
   if (clearFirst == 1) {
     this->m_pairValues[0] = -1;
   }

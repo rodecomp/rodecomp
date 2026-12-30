@@ -23,7 +23,7 @@ public:
   void ReleaseDC(HDC dc) override;
   void Upload(int x, int y, int width, int height, const std::uint32_t* pixels, int option, int sourceWidth) override;
   void Fill(const RECT* rectangle, std::uint32_t color) override;
-  void Update(const RECT* rectangle) override;
+  void UpdateMipmaps(const RECT* rectangle) override;
   void UploadSprite(int x, int y, int width, int height, const SpriteRleImage* image, const std::uint32_t* palette) override;
   bool CopyTexture(CTexture* source, int sourceX, int sourceY, int sourceWidth, int sourceHeight, int x, int y, int width, int height) override;
   bool Create(int width, int height, int format) override;
@@ -43,7 +43,7 @@ protected:
   /* 0134 */ D3DSURFACE_DESC m_description;
 
 private:
-  void Filter();
+  void GenerateMipmaps();
   void ClearTextureLevels();
   void ClearSurface(IDirect3DSurface9* surface, std::uint32_t color);
   bool UploadSurface(IDirect3DSurface9* surface, int x, int y, int width, int height, const std::uint32_t* pixels, int option, int sourceWidth);

@@ -45,14 +45,14 @@ void UIReputeWnd::OnCreate(int width, int height) {
 
   this->m_groupCombo = new UIComboBoxDefWnd();
   this->m_groupCombo->dropdownHeight = 160;
-  this->m_groupCombo->SetSize(122, 18);
+  this->m_groupCombo->CreateWithSize(122, 18);
   this->m_groupCombo->Move(8, 25);
   this->m_groupCombo->SetColor(239, 239, 239);
   this->m_groupCombo->SetBorderColor(99, 99, 99);
   this->AddChild(this->m_groupCombo);
 
   this->m_searchEdit = new UIEditCtrl();
-  this->m_searchEdit->SetSize(200, 18);
+  this->m_searchEdit->CreateWithSize(200, 18);
   this->m_searchEdit->Move(136, 25);
   this->m_searchEdit->maximum = 20;
   this->m_searchEdit->preserveInput = 1;
@@ -65,7 +65,7 @@ void UIReputeWnd::OnCreate(int width, int height) {
   search->SetBitmap("유저인터페이스\\Reputation\\btn_search.bmp", BUTTON_STATE_NORMAL, 0);
   search->SetBitmap("유저인터페이스\\Reputation\\btn_search_over.bmp", BUTTON_STATE_HOVER, 0);
   search->SetBitmap("유저인터페이스\\Reputation\\btn_search_press.bmp", BUTTON_STATE_PRESSED, 0);
-  search->SetSize(search->BitmapWidth(), search->BitmapHeight());
+  search->CreateWithSize(search->BitmapWidth(), search->BitmapHeight());
   search->SetLabel(LookupMessage(MSI_SEARCH));
   search->Move(336, 25);
   search->SetId(ID_SEARCH);
@@ -76,7 +76,7 @@ void UIReputeWnd::OnCreate(int width, int height) {
   this->m_prevButton->SetBitmap("유저인터페이스\\Reputation\\arrow_prev.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_prevButton->SetBitmap("유저인터페이스\\Reputation\\arrow_prev.bmp", BUTTON_STATE_HOVER, 0);
   this->m_prevButton->SetBitmap("유저인터페이스\\Reputation\\arrow_prev.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_prevButton->SetSize(this->m_prevButton->BitmapWidth(), this->m_prevButton->BitmapHeight());
+  this->m_prevButton->CreateWithSize(this->m_prevButton->BitmapWidth(), this->m_prevButton->BitmapHeight());
   this->m_prevButton->Move(567, 402);
   this->m_prevButton->Enable(0);
   this->m_prevButton->SetTooltip(LookupMessage(MSI_PREV_PAGE));
@@ -87,7 +87,7 @@ void UIReputeWnd::OnCreate(int width, int height) {
   this->m_nextButton->SetBitmap("유저인터페이스\\Reputation\\arrow_next.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_nextButton->SetBitmap("유저인터페이스\\Reputation\\arrow_next.bmp", BUTTON_STATE_HOVER, 0);
   this->m_nextButton->SetBitmap("유저인터페이스\\Reputation\\arrow_next.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_nextButton->SetSize(this->m_nextButton->BitmapWidth(), this->m_nextButton->BitmapHeight());
+  this->m_nextButton->CreateWithSize(this->m_nextButton->BitmapWidth(), this->m_nextButton->BitmapHeight());
   this->m_nextButton->Move(623, 402);
   this->m_nextButton->Enable(0);
   this->m_nextButton->SetTooltip(LookupMessage(MSI_NEXT_PAGE));
@@ -124,7 +124,7 @@ void UIReputeWnd::Paint() {
     this->DrawRoundedOutline(225, 155, 190, 140, 0xCE9484);
     this->DrawFilledRoundedOutline(226, 156, 188, 138, 0xFFE7DE);
     this->DrawFilledRoundedOutline(231, 161, 178, 128, 0xFFFFFF);
-    this->DrawBitmap(288, 182, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\notice_poring.bmp"))), true);
+    this->DrawBitmap(288, 182, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\notice_poring.bmp"))), true);
     this->DrawCenteredText(225, 260, LookupMessage(MSI_REPUTE_NOW_LOADING), 190, 0, 15, 0xC89482, 1);
     return;
   }
@@ -143,9 +143,9 @@ void UIReputeWnd::Paint() {
     const int left = (i & 1) * 316;
     const int top = (i >> 1) * 86;
     if (info->updated == true) {
-      this->DrawBitmap(left + 7, top + 50, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\bg_highlight.bmp"))), false);
+      this->DrawBitmap(left + 7, top + 50, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Reputation\\bg_highlight.bmp"))), false);
     } else {
-      this->DrawBitmap(left + 7, top + 50, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\bg_info.bmp"))), false);
+      this->DrawBitmap(left + 7, top + 50, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Reputation\\bg_info.bmp"))), false);
     }
     this->DrawTextAt(left + 12, top + 56, info->name.c_str(), 0, 0, 12, 0, 1, 0);
 
@@ -155,14 +155,14 @@ void UIReputeWnd::Paint() {
       for (std::uint64_t k = 0; k < info->maxPointNegative / 1000; ++k) {
         this->DrawBitmap(
           left + 12 + static_cast<int>(k) * 14, top + 72,
-          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_empty.bmp"))), true
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Reputation\\light_empty.bmp"))), true
         );
       }
 
       for (std::uint64_t k = 0; k < value / 1000; ++k) {
         this->DrawBitmap(
           left + 12 + static_cast<int>(k) * 14, top + 72,
-          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_red.bmp"))), true
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Reputation\\light_red.bmp"))), true
         );
       }
 
@@ -173,14 +173,14 @@ void UIReputeWnd::Paint() {
       for (std::uint64_t k = 0; k < info->maxPointPositive / 1000; ++k) {
         this->DrawBitmap(
           left + 12 + static_cast<int>(k) * 14, top + 72,
-          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_empty.bmp"))), true
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Reputation\\light_empty.bmp"))), true
         );
       }
 
       for (std::uint64_t k = 0; k < info->point / 1000; ++k) {
         this->DrawBitmap(
           left + 12 + static_cast<int>(k) * 14, top + 72,
-          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_blue.bmp"))), true
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Reputation\\light_blue.bmp"))), true
         );
       }
 
@@ -197,11 +197,11 @@ void UIReputeWnd::Paint() {
     this->DrawRightAlignedText(627, 29, FormatOwnedString("%I64d P", this->m_totalPoints).c_str(), 0, 0, 12, 0, 1);
 
     if (0 == this->m_totalPoints) {
-      this->DrawBitmap(439, 28, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_empty.bmp"))), true);
+      this->DrawBitmap(439, 28, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Reputation\\light_empty.bmp"))), true);
     } else if (this->m_totalPoints > 0) {
-      this->DrawBitmap(439, 28, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_blue.bmp"))), true);
+      this->DrawBitmap(439, 28, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Reputation\\light_blue.bmp"))), true);
     } else {
-      this->DrawBitmap(439, 28, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_red.bmp"))), true);
+      this->DrawBitmap(439, 28, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\Reputation\\light_red.bmp"))), true);
     }
   }
 

@@ -39,7 +39,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   bool IsNumericText(const char* value);
   void InsertItemTag(const ITEM_INFO& item);
-  void InsertSkillTag(int tagId);
+  void InsertTipTag(int tagId);
   ITEM_INFO GetItemAtPoint(int x, int y);
   int MeasureText(const std::string& text, const unsigned& bytes);
   void SetRecipientName(const char* name);

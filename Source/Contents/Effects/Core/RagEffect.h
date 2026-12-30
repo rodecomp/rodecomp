@@ -6,91 +6,91 @@
 
 #include <list>
 
-enum TexturedClassChangeKind : char {
-  TCC_HAMICASTLE = 0,
-  TCC_HAMIBLOOD = 1,
-  TCC_ITEM_THUNDER = 2,
-  TCC_ITEM_CLOUD = 3,
-  TCC_ITEM_CURSE = 4,
-  TCC_ITEM_ZZZ = 5,
-  TCC_ITEM_RAIN = 6,
-  TCC_M01 = 7,
-  TCC_M02 = 8,
-  TCC_M03 = 9,
-  TCC_M04 = 10,
-  TCC_M05 = 11,
-  TCC_M06 = 12,
-  TCC_M07 = 13,
-  TCC_HAPGYEOK = 14,
-  TCC_KIRIKAGE = 15,
-  TCC_TATAMI = 16,
-  TCC_KASUMIKIRI = 17,
-  TCC_ISSEN = 18,
-  TCC_KAEN = 19,
-  TCC_DESPERADO = 20,
-  TCC_LIGHTNING_S = 21,
-  TCC_BLIND_S = 22,
-  TCC_POISON_S = 23,
-  TCC_FREEZING_S = 24,
-  TCC_FLARE_S = 25,
-  TCC_RAPIDSHOWER = 26,
-  TCC_MAGICALBULLET = 27,
-  TCC_SPREADATTACK = 28,
-  TCC_TRACKING = 29,
-  TCC_TRIPLEACTION = 30,
-  TCC_NPC_EARTHQUAKE = 31,
-  TCC_POK_LOVE = 32,
-  TCC_POK_WHITE = 33,
-  TCC_POK_VALEN = 34,
-  TCC_POK_BIRTH = 35,
-  TCC_POK_CHRISTMAS = 36,
-  TCC_ITEM318 = 37,
-  TCC_SPR_MASH = 38,
-  TCC_SPR_SOULE = 39,
-  TCC_NORMAL_TRAP = 50,
-  TCC_MAIZE_TRAP = 51,
-  TCC_COBALT_TRAP = 52,
-  TCC_MAGENTA_TRAP = 53,
-  TCC_VERDURE_TRAP = 54,
-  TCC_STONERING = 60,
-  TCC_WALLOFTHORN = 61,
-  TCC_IFRIT = 62,
-  TCC_MAVKA_BULLET = 63,
-  TCC_VACUUM_ACTION0 = 64,
-  TCC_VACUUM_ACTION4 = 65,
-  TCC_EL_GUST = 70,
-  TCC_EL_BLAST = 71,
-  TCC_EL_AQUAPLAY = 72,
-  TCC_EL_UPHEAVAL = 73,
-  TCC_EL_WILD_STORM = 74,
-  TCC_EL_CHILLY_AIR = 75,
-  TCC_EL_CURSED_SOIL = 76,
-  TCC_EL_COOLER = 77,
-  TCC_EL_TROPIC = 78,
-  TCC_EL_PYROTECHNIC = 79,
-  TCC_EL_PETROLOGY = 80,
-  TCC_EL_HEATER = 81,
-  TCC_SILENT_BREEZE = 82,
-  TCC_MAGMA_FLOW = 83,
-  TCC_ICEMINE = 84,
-  TCC_ICEMINE_1 = 85,
-  TCC_RK_DRAGONBREATH_WATER = 86,
-  TCC_NPC_WIDEWEB = 87,
-  TCC_NPC_BURNT = 88,
-  TCC_SU_LUNATIC_CARROT_BEAT = 90,
-  TCC_POK_THUNDER = 91,
-  TCC_BLACK_THUNDER = 94,
-  TCC_BLACK_THUNDER_DARK = 95,
-  TCC_ANGEL_MAGIC_CIRCLE = 96,
-  TCC_ANIMAL_MAGIC_CIRCLE = 97,
-  TCC_DEVIL_MAGIC_CIRCLE = 98,
-  TCC_DRAGON_MAGIC_CIRCLE = 99,
-  TCC_FISH_MAGIC_CIRCLE = 100,
-  TCC_HUMAN_MAGIC_CIRCLE = 101,
-  TCC_INSECT_MAGIC_CIRCLE = 102,
-  TCC_NOTHING_MAGIC_CIRCLE = 103,
-  TCC_PLANT_MAGIC_CIRCLE = 104,
-  TCC_UNDEAD_MAGIC_CIRCLE = 105,
+enum PlaySpriteKind : char {
+  PSK_HAMICASTLE = 0,
+  PSK_HAMIBLOOD = 1,
+  PSK_ITEM_THUNDER = 2,
+  PSK_ITEM_CLOUD = 3,
+  PSK_ITEM_CURSE = 4,
+  PSK_ITEM_ZZZ = 5,
+  PSK_ITEM_RAIN = 6,
+  PSK_M01 = 7,
+  PSK_M02 = 8,
+  PSK_M03 = 9,
+  PSK_M04 = 10,
+  PSK_M05 = 11,
+  PSK_M06 = 12,
+  PSK_M07 = 13,
+  PSK_HAPGYEOK = 14,
+  PSK_KIRIKAGE = 15,
+  PSK_TATAMI = 16,
+  PSK_KASUMIKIRI = 17,
+  PSK_ISSEN = 18,
+  PSK_KAEN = 19,
+  PSK_DESPERADO = 20,
+  PSK_LIGHTNING_S = 21,
+  PSK_BLIND_S = 22,
+  PSK_POISON_S = 23,
+  PSK_FREEZING_S = 24,
+  PSK_FLARE_S = 25,
+  PSK_RAPIDSHOWER = 26,
+  PSK_MAGICALBULLET = 27,
+  PSK_SPREADATTACK = 28,
+  PSK_TRACKING = 29,
+  PSK_TRIPLEACTION = 30,
+  PSK_NPC_EARTHQUAKE = 31,
+  PSK_POK_LOVE = 32,
+  PSK_POK_WHITE = 33,
+  PSK_POK_VALEN = 34,
+  PSK_POK_BIRTH = 35,
+  PSK_POK_CHRISTMAS = 36,
+  PSK_ITEM318 = 37,
+  PSK_SPR_MASH = 38,
+  PSK_SPR_SOULE = 39,
+  PSK_NORMAL_TRAP = 50,
+  PSK_MAIZE_TRAP = 51,
+  PSK_COBALT_TRAP = 52,
+  PSK_MAGENTA_TRAP = 53,
+  PSK_VERDURE_TRAP = 54,
+  PSK_STONERING = 60,
+  PSK_WALLOFTHORN = 61,
+  PSK_IFRIT = 62,
+  PSK_MAVKA_BULLET = 63,
+  PSK_VACUUM_ACTION0 = 64,
+  PSK_VACUUM_ACTION4 = 65,
+  PSK_EL_GUST = 70,
+  PSK_EL_BLAST = 71,
+  PSK_EL_AQUAPLAY = 72,
+  PSK_EL_UPHEAVAL = 73,
+  PSK_EL_WILD_STORM = 74,
+  PSK_EL_CHILLY_AIR = 75,
+  PSK_EL_CURSED_SOIL = 76,
+  PSK_EL_COOLER = 77,
+  PSK_EL_TROPIC = 78,
+  PSK_EL_PYROTECHNIC = 79,
+  PSK_EL_PETROLOGY = 80,
+  PSK_EL_HEATER = 81,
+  PSK_SILENT_BREEZE = 82,
+  PSK_MAGMA_FLOW = 83,
+  PSK_ICEMINE = 84,
+  PSK_ICEMINE_1 = 85,
+  PSK_RK_DRAGONBREATH_WATER = 86,
+  PSK_NPC_WIDEWEB = 87,
+  PSK_NPC_BURNT = 88,
+  PSK_SU_LUNATIC_CARROT_BEAT = 90,
+  PSK_POK_THUNDER = 91,
+  PSK_BLACK_THUNDER = 94,
+  PSK_BLACK_THUNDER_DARK = 95,
+  PSK_ANGEL_MAGIC_CIRCLE = 96,
+  PSK_ANIMAL_MAGIC_CIRCLE = 97,
+  PSK_DEVIL_MAGIC_CIRCLE = 98,
+  PSK_DRAGON_MAGIC_CIRCLE = 99,
+  PSK_FISH_MAGIC_CIRCLE = 100,
+  PSK_HUMAN_MAGIC_CIRCLE = 101,
+  PSK_INSECT_MAGIC_CIRCLE = 102,
+  PSK_NOTHING_MAGIC_CIRCLE = 103,
+  PSK_PLANT_MAGIC_CIRCLE = 104,
+  PSK_UNDEAD_MAGIC_CIRCLE = 105,
 };
 
 class CAbleToMakeEffect;
@@ -150,15 +150,15 @@ struct CRagEffect : CRenderObject {
   bool SpringTrap();
   bool FlashCombo();
   bool Thunderstorm();
-  void Fireworks();
+  void FireworksSound();
   bool EZ2STROnlyEffect();
-  bool ProcessEZ2STRC153A0();
-  bool ProcessEZ2STRC3CC40();
-  bool ProcessEZ2STRC3FE00();
+  bool FireWall();
+  bool StoneCurse();
+  bool ProcessEZ2STRAtFeet();
   bool ProcessEZ2STRC65300();
-  bool ProcessEZ2STRC15990();
-  bool ProcessEZ2STRC159D0();
-  bool ShieldCharge();
+  bool Freeze();
+  bool Freezed();
+  bool FireWall2();
   void GrimToothAtk();
   void PoisonDrip();
   void Snow();
@@ -177,12 +177,12 @@ struct CRagEffect : CRenderObject {
   bool Aspersio();
   void Blessing();
   void Bottom();
-  void BloodDrain();
+  void EnergyDrain();
   void FireBall();
-  void FireSparks();
+  void FireFly();
   void BeginAsura(char kind);
   void SkyCloud(char kind);
-  void TexturedClassChange(char kind);
+  void PlaySprite(char kind);
   void FrostDiver(char type);
   void GrimTooth();
   void Hit4();
@@ -196,90 +196,90 @@ struct CRagEffect : CRenderObject {
   void Yufitel(char F1);
   void AirTexture(const char* name);
   void EnergyDrain2();
-  void TexturedOrbitDust(const char* name, char rise, char kind);
-  void WeddingBurst(const char* name, char silent);
-  void ThunderFreeze(int unused);
-  bool PartyEffectVisible();
+  void Map_Particle(const char* name, char rise, char kind);
+  void ColorPaper(const char* name, char silent);
+  void ChookGi_N(int unused);
+  bool IsEffectVisible();
   void RenderAniClip(EZeffectClip* clip, const EZeffectTransform* transform, int count, const matrix& view);
   void LineStreakTextured(std::int16_t kind, const char* name);
-  void TexturedTumble(const char* name, char unused);
+  void CartTermination(const char* name, char unused);
   void PokBurst();
-  void TexturedComet(const char* name, char kind);
-  void WhiteSpray(char kind);
-  void BlueRingStack();
-  void ElectricArc(char kind, std::int16_t);
-  void TexturedCrossStaged(const char* name, char level);
+  void SMA3(const char* name, char kind);
+  void Intimidate(char kind);
+  void SMA_Black2();
+  void Electric2(char kind, std::int16_t);
+  void MapPillar(const char* name, char level);
   void TexturedShieldThrow(const char* name);
-  void LineStreakKind(std::int16_t kind);
+  void Chemical3S(std::int16_t kind);
   void LineStreak(std::int16_t kind);
-  void TexturedScatterArc(const char* name, std::int16_t angle, char phase);
+  void Peong(const char* name, std::int16_t angle, char phase);
   void TexturedLateDrop(const char* name);
-  void TexturedGlow(const char* name, char size);
-  void TexturedCrossKind(const char* name, char level);
-  void ThunderSparks();
-  void SonicWave(char sonic);
-  void TexturedSlashLevel(const char* name, char kind);
-  void TexturedRain(const char* name, char kind);
-  void TexturedCrossFade(const char* name);
-  void TexturedCrossLevel(const char* name, char level);
-  void TexturedCross(const char* name, char kind);
-  void TexturedOrbit(const char* name);
-  void TexturedSlashCross(const char* name);
-  void TexturedHalo(const char* name, char kind);
-  void TexturedFlare(const char* name, char size, float, float);
+  void BottomLightShaft(const char* name, char size);
+  void LightFunnel(const char* name, char level);
+  void SprinkleSand();
+  void SoulBreaker(char sonic);
+  void Stin2(const char* name, char kind);
+  void FallingObject(const char* name, char kind);
+  void GI_Explosion(const char* name);
+  void GumGang2(const char* name, char level);
+  void Providence(const char* name, char kind);
+  void SoulLink(const char* name);
+  void Stin5(const char* name);
+  void GroundPicture(const char* name, char kind);
+  void BottomElementalField(const char* name, char size, float, float);
   void TexturedSwirl(unsigned char clockwise, const char* name);
-  void TexturedBeams(const char* name, char flag);
-  void TexturedSlashWave(const char* name, char kind);
+  void CircleLight(const char* name, char flag);
+  void Stin4(const char* name, char kind);
   void HealRingSparkle(const char* name, char type);
-  void TexturedSprayKind(const char* name, float spin, char kind);
-  void TexturedSparkle(const char* name);
-  void TexturedColumn(const char* name, char kind);
+  void RG_Coin2(const char* name, float spin, char kind);
+  void LightSphere(const char* name);
+  void EpiclesisTree(const char* name, char kind);
   void KyrieGuard(const char* name, char kind);
-  void TexturedSlam(const char* name, std::int16_t kind, char unused);
-  void BubbleSpiral(std::int16_t angle, const char* unused, char flag);
-  void BubbleSpiralKind(std::int16_t angle, const char* unused, char kind);
-  void FeatherRing(const char* name, std::int16_t angle, char large);
-  void FeatherBurst(const char* name, std::int16_t angle, char unused);
-  void SlashFan(std::int16_t reverse);
-  void TexturedLevelRing(const char* name, int process, char level);
-  void TexturedSpray(const char* name);
-  void TexturedMark(const char* name, char kind);
-  void TexturedSlashFan(const char* name);
-  void TrackCloud(char kind);
-  void TrackTargetWide();
-  void TrackTarget();
-  void TexturedQuadSpin(const char* name, char phase, char kind);
-  void TexturedFourRing(const char* name, char kind);
+  void HaloPicture(const char* name, std::int16_t kind, char unused);
+  void BeginSpell_150(std::int16_t angle, const char* unused, char flag);
+  void BeginSpell_N1(std::int16_t angle, const char* unused, char kind);
+  void SphereWind(const char* name, std::int16_t angle, char large);
+  void Baby(const char* name, std::int16_t angle, char unused);
+  void Chemical2(std::int16_t reverse);
+  void GroundShockWave(const char* name, int process, char level);
+  void RG_Coin(const char* name);
+  void Whirlwind(const char* name, char kind);
+  void Stin(const char* name);
+  void LineLink(char kind);
+  void LineLink3();
+  void LineLink2();
+  void Bash3D(const char* name, char phase, char kind);
+  void SquareLightWalls(const char* name, char kind);
   void TexturedSkillIcon(const char* name, std::int16_t level, std::int16_t mode);
-  void TexturedDoubleRing(const char* name, char level);
+  void Level99GroundGlow(const char* name, char level);
   void WaterBall();
-  void BlackMaximize(const char* name);
+  void Guard2(const char* name);
   void TexturedPair(const char* name);
-  void PurpleSlash(int angle);
-  void TexturedDrop(const char* name, char flag);
-  void TexturedDualSpin(const char* first, const char* second, int unused);
-  void TexturedScatterLow(const char* name, char flag);
-  void TexturedScatter(const char* name, char flag);
-  void TexturedSpiralFade(const char* name, int unused1, int unused2);
-  void TexturedSpiralTall(const char* name, int unused1, int unused2);
-  void TexturedSpiralSmall(const char* name, int unused1, int unused2);
-  void TexturedBeam(char flag, const char* name);
+  void SoulBreaker2(int angle);
+  void BottomReverb(const char* name, char flag);
+  void WaterFade(const char* first, const char* second, int unused);
+  void TEIHIT3(const char* name, char flag);
+  void TEIHIT1(const char* name, char flag);
+  void DQ9_Charge4(const char* name, int unused1, int unused2);
+  void DQ9_Charge3(const char* name, int unused1, int unused2);
+  void DQ9_Charge2(const char* name, int unused1, int unused2);
+  void Chemical_V(char flag, const char* name);
   void ColoredFlash(unsigned char flag, unsigned char red, unsigned char green, unsigned char blue);
-  void TexturedSpin(const char* name);
-  void TexturedSpiral(const char* name, int unused1, int unused2);
-  void TexturedRise(const char* name, char large);
-  void TexturedBurst(const char* name);
-  void RingStack(char white);
-  void TexturedPulse(const char* name);
-  void ShockwaveRing(std::int16_t angle);
+  void Bottom_Hermode(const char* name);
+  void DQ9_Charge(const char* name, int unused1, int unused2);
+  void Foot(const char* name, char large);
+  void AttackEnergy(const char* name);
+  void FirePillarOn(char white);
+  void HalfSphere(const char* name);
+  void ChemicalProtection(std::int16_t angle);
   void GROUNDSAMPLE();
   void CALLZONE(const char* name);
-  bool JobLvUp50_2(short angle);
+  bool Kaizel(short angle);
   bool RunStop(short angle);
   void SMA(char flag);
   bool JobLvUp50(int angle);
   void Map_Pika(const char* name);
-  void SaintWing(const char* name);
+  void FrostMysty(const char* name);
   void FirstAid();
   void GRANDCROSS2(char flag);
   void Magnum2(const char* name);
@@ -293,83 +293,83 @@ struct CRagEffect : CRenderObject {
   void POISON(char flag);
   void Rainbow(const char* name, int unused);
   void BLIND(char flag);
-  void TexturedTwinSpin(const char* name, char kind);
-  void TexturedScatterSphere(const char* name, char flag, int unused);
+  void BeginSpell_N2(const char* name, char kind);
+  void PrimeCharge(const char* name, char flag, int unused);
   void DigitalSpace(int effectId);
-  void TexturedFloatingDust(const char* name, int unused);
+  void RainParticle(const char* name, int unused);
   void Mavka(char flag);
-  void TexturedFanSweep(const char* name, char wide);
+  void NewSonicWave(const char* name, char wide);
   void RisingSparkles(char colorMode);
-  void TexturedSpreadFlat(const char* name, char kind);
-  void WhiteRingRippleSized(char size);
-  void VioletRingCloud(char type);
-  void WhiteRingRipple(char size);
-  void TexturedSpread(const char* name, char kind);
-  void TexturedTumbleOrb(const char* name, char flag);
-  void ElectricFan(const char* name, std::int16_t fade);
-  void SnowFall(const char* name, char kind);
-  void TexturedDoubleSpiral(const char* name, int unused1, int unused2);
+  void LightBeams(const char* name, char kind);
+  void GroundRipplesTinted(char size);
+  void Portal2(char type);
+  void GroundRipples(char size);
+  void TetraVortexBeams(const char* name, char kind);
+  void LinkParticle(const char* name, char flag);
+  void InfraredScan(const char* name, std::int16_t fade);
+  void FrostMistySnow(const char* name, char kind);
+  void SelfScroll(const char* name, int unused1, int unused2);
   void BubbleFanSweep(const char* name, char rising);
-  void TexturedTripleOrbit(const char* name);
+  void GradiusLaser(const char* name);
   void TexturedRisingOrbs(const char* name, char kind);
-  void TexturedForkBolt(const char* name, char flag);
+  void FlyingNotes(const char* name, char flag);
   void MonsterSpriteBurst(char kind);
-  void TexturedDescendingRings(const char* name, char flag);
-  void TexturedQuadSpiral(const char* name);
-  void TexturedRisingPillar(const char* name, char unused);
-  void CloudBurst();
-  bool AgilityChange(char increase, const std::string& textureName);
-  void CloudSpread();
-  void FrostSplash(int, int);
-  void WaterBubble(int);
-  void AssassinCloakingClear();
-  void TintedRisingSparkles(char);
-  void SpriteRing(char kind);
+  void Stretch(const char* name, char flag);
+  void TheOneFighterRises(const char* name);
+  void GThunder(const char* name, char unused);
+  void TripleAttack4();
+  bool StatusChange(char increase, const std::string& textureName);
+  void DarkPiercing();
+  void WaterSmoke(int, int);
+  void WaterfallAni(int);
+  void ShadowForm();
+  void Enervation(char);
+  void SprLightPrint(char kind);
   void RocketPunch();
   void GreenRocketPunch();
-  void TexturedQuadRing(std::int16_t baseAlpha, const char* name, char kind);
-  void TexturedTwinkleRing(const char* name, char level);
+  void CastingWall(std::int16_t baseAlpha, const char* name, char kind);
+  void CirclePower2(const char* name, char level);
   void TetraVortexPillar(char kind);
-  void BlueFireballVolley();
-  void PaleFireballVolley();
-  void TeleportRings(const char* name, std::int16_t level);
-  void AlphaCenterStream();
-  void CloudDrift();
-  void NotifyGameMode(char value);
-  void ScatterItemIcons(char kind);
+  void FireBall4();
+  void FireBall5();
+  void Teleportation2(const char* name, std::int16_t level);
+  void TripleAttack3();
+  void TripleAttack();
+  void SayRandomLine(char value);
+  void Twilight(char kind);
   void Vallentine(char kind);
-  void TexturedSpinShards(const char* name, char kind);
-  void HealCloudRings();
-  void WhiteLightSparkle(char kind);
-  void FrostScatter(char swapAxes, char narrow);
-  void AlphaDownRipples(const char* name, char kind);
+  void WanderingNotes(const char* name, char kind);
+  void Wind();
+  void YellowFly(char kind);
+  void WaterfallSpray(char swapAxes, char narrow);
+  void WarpZone2(const char* name, char kind);
   bool Concentration();
-  bool FirePillarBomb();
-  bool ProcessEZ2STRAtTarget();
+  bool CrashEarth();
+  bool Suicide();
   bool TwoHandQuicken();
   void SageMagicRod();
-  void SakuraFireArrow();
-  void TorchDustRing(const char* name, char kind, std::int16_t angle);
+  void Kouenka();
+  void Bottom_Ani(const char* name, char kind, std::int16_t angle);
   void BeginSpellSwirl(int, const char*, char alpha);
   void SevereRainstormCylinder(int, const char*, char alpha, float distance);
   void AssassinCloaking();
-  bool ProcessEZ2STRRaised();
+  bool LightBolt();
   void LockOnMarker();
   void MagnumBreak();
-  void NapalmFragments();
-  void StoneCurseRing();
-  void SnowDrift(char flag);
-  void ElectricRingEarly(char kind, std::int16_t angle);
-  void ElectricRing(char kind, std::int16_t angle);
-  void ElectricRingLate(char kind, std::int16_t angle);
-  void WhiteSparks(char kind);
-  void AlphaCenterTrail();
+  void NapalmBeat();
+  void OverThrust();
+  void ColdThrow(char flag);
+  void Electric3(char kind, std::int16_t angle);
+  void Electric4(char kind, std::int16_t angle);
+  void Electric(char kind, std::int16_t angle);
+  void HitLine(char kind);
+  void TripleAttack2();
   void Waterfall(const char* name, char flag, char tall, char variant);
   void YufitelHit(char kind);
   void TexturedPulseKind(const char* name, char kind);
   void EarthSpike(char type);
   void Sightrasher();
-  void RingBurstSparks();
+  void Pierce();
   void FireArrow();
   void BlitzBeat();
   bool GlassWall();
@@ -377,7 +377,7 @@ struct CRagEffect : CRenderObject {
   void TANJI2();
   void TEIHIT2();
   void ShieldBoomerang3(const char* name);
-  void ParticleTime(const char* name, char kind);
+  void ParticleUp(const char* name, char kind);
   void ThrowItem(const char* name, char kind);
   void Bottom_Music(const char* name, char kind);
   void IceArrow();
@@ -386,22 +386,22 @@ struct CRagEffect : CRenderObject {
   void WarpZone();
   void Enhance();
   void HealSP();
-  void Cloud11Burst(char kind);
-  void White02Burst(char kind);
+  void TurningClouds(char kind);
+  void HitLine4(char kind);
   void GrandCrossRings(short angle, char kind);
   void WaterfallSheets(char first, char second, char third);
-  void EmpShockBurst(const char* name, char flag);
-  void TexturedMagicRing(const char* name, char kind);
-  void TexturedBlueRing(const char* name);
-  void SonicSlashFan(char kind);
-  void IncAgilityCenter(char kind);
-  void RingRedPulse(const char* name, float x, float z);
-  void LineStreakLayered(short kind);
-  void SuperSlashFan(char count, char value);
-  void SuperSlashSpread(char count, char value);
-  void TexturedStorm2(const char* name, char kind);
-  void TorchRedRing(char kind);
-  void TexturedSlashAir(const char* name, char size, char phase);
+  void CirclePower(const char* name, char flag);
+  void SongAreaSheets(const char* name, char kind);
+  void SMA2(const char* name);
+  void EnergyDrain3(char kind);
+  void AgiUp(char kind);
+  void HeartCastingPillar(const char* name, float x, float z);
+  void Chemical3(short kind);
+  void GumGang(char count, char value);
+  void DoubleGumGang(char count, char value);
+  void SoulLight(const char* name, char kind);
+  void FireThrow(char kind);
+  void FlowerCast(const char* name, char size, char phase);
   void Aqua();
   void Banjjakii();
   void Barrier();
@@ -412,8 +412,8 @@ struct CRagEffect : CRenderObject {
   void BeginSpell6();
   void BeginSpell7();
   void BeginSpell();
-  void BeginSpell8();
-  void BeginSpell9();
+  void BeginSpellEarthGrave();
+  void BeginSpellRingYellow();
   void BeginSpellEarthDrive();
   void DragonSmoke();
   void Thunderstorm2();
@@ -469,56 +469,56 @@ struct CRagEffect : CRenderObject {
   void TurnUndead();
   void WaterBallBurst();
 
-  void RedParticleSpray(int count);
+  void BloodDrain(int count);
   void Hit5();
   void Hit6();
   void StoneWall();
-  void ShadedFireballVolley();
-  void BlueRingWave();
+  void FireBall2();
+  void ReadyPortal2();
   bool GlassWallRising(const char* name);
-  void QuadRingStack(const char* name);
+  void GuardWall(const char* name);
   void QuadRingStackSized(const char* name, char kind);
-  void TripleRingStack(const char* name, char large);
-  void WideTripleRingStack(const char* name);
-  void BeginAsura2(int);
-  void WhiteSparkStreak(char kind);
-  void WhiteSparkRing(char kind);
-  void WhiteLightTrail(const char* name, char kind);
-  void ElementalOrbit(char kind);
-  void WhiteRingWave();
+  void Level99(const char* name, char large);
+  void Map_MagicZoneRings(const char* name);
+  void SoulLinkWords(int);
+  void HitLine3(char kind);
+  void HitLine5(char kind);
+  void PeongUp(const char* name, char kind);
+  void ChookGi(char kind);
+  void GlassWallRipples();
   void Detoxication();
   void PoisonAttack(char flag);
-  void StoneSpike();
+  void HeavensDrive();
   void Maple();
   void Sakura();
   void CHIMTO(char flag);
   void TANJI();
   void Gravitation();
   void ForestLight(const char* name, char flag);
-  void SandScatter();
+  void SandWind();
   void Sight();
-  void AlphaCenterRise();
-  bool Potion_Awakening();
+  void SummonSlave();
+  bool Potion_Berserk2();
   void StatusIconColumn();
   bool StormGust();
   void TexturedSkillAura(char type);
-  void TexturedMagicRing(char type);
-  void TexturedRisingRing(const char* name);
-  bool TexturedRisingRingStages(const char* name, char level);
-  void TexturedGroundRing(const char* name, char flag, float unused1, float unused2);
+  void BigPortal(char type);
+  void BlackDevil(const char* name);
+  bool GlassWall3(const char* name, char level);
+  void WaterBarrier(const char* name, char flag, float unused1, float unused2);
   void TexturedQuadRingSized(std::int16_t baseAlpha, const char* name, char kind);
-  void WhiteYellowRings();
+  void AuraBlade();
   void BlueSpellRings();
-  void WhiteSpellRings();
-  void TexturedSpellRings(const char* name);
+  void GreenSpellRings();
+  void PinkSpellRings(const char* name);
   void BlackSpellRings(char silent);
-  void TexturedFireWall(const char* name, int unused);
-  void TeleportSpiral(const char* name);
-  void TexturedAura(const char* name, char kind);
-  void PortalRings();
+  void AcidDemon(const char* name, int unused);
+  void Exit2(const char* name);
+  void FacingTexture(const char* name, char kind);
+  void Entry2();
   void HealBurst(const char* name, char flag);
   void RisingPokOrbs(const char* name, char kind);
-  void FreezingCircle(char kind);
+  void FloatingMotes(char kind);
   void TorchDust(char kind);
 
   void Render(int argument) override;
@@ -527,7 +527,7 @@ struct CRagEffect : CRenderObject {
   virtual bool OnProcess3();
   virtual void SendMsg(CGameObject* sender, std::int64_t message, std::int64_t first, std::int64_t second, std::int64_t third);
   virtual void Init(CAbleToMakeEffect* parent, int id, vector3d deltaPos);
-  void LoadScene(const char* name);
+  void LoadStrFile(const char* name);
   virtual int GetDuration();
   void Sight2();
   bool KingsGrace();

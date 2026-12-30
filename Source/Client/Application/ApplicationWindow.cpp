@@ -66,14 +66,14 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
       g_windowMgr.CloseWindow(WID_CANDIDATEWND);
     }
 
-    if (g_serverLanguage->DisplayLength()) {
+    if (g_serverLanguage->KeyStrokeLength()) {
       g_windowMgr.EnsureWindow(WID_KEYSTROKEWND)->Invalidate();
     } else {
       g_windowMgr.CloseWindow(WID_KEYSTROKEWND);
     }
 
     if (message == WM_IME_COMPOSITION) {
-      if (CUIEditCtrlEx* edit = dynamic_cast<CUIEditCtrlEx*>(g_windowMgr.GetHoverWindow())) {
+      if (CUIEditCtrlEx* edit = dynamic_cast<CUIEditCtrlEx*>(g_windowMgr.GetFocusWindow())) {
         edit->SendMsg(nullptr, WM_IME_COMPOSITION, wParam, lParam, 0, 0);
       }
     }
@@ -84,7 +84,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
   case WM_CREATE:
     return 0;
   case WM_MOVE:
-    if (g_isAppActive != 1 && !GetRenderSystemHolder()->IsWindowed()) {
+    if (g_isAppActive != 1 && !GetRenderSystemHolder()->IsFullscreen()) {
       GetRenderSystemHolder()->Present(true);
     }
     return 0;
@@ -106,7 +106,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
       g_mouse.active = 1;
     }
 
-    if (GetRenderSystemHolder()->IsWindowed()) {
+    if (GetRenderSystemHolder()->IsFullscreen()) {
       if (g_isAppActive == 1) {
         g_restoreSurfaces = 1;
         ShowWindow(window, SW_MAXIMIZE);
@@ -147,7 +147,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     }
     return 0;
   case WM_SETCURSOR:
-    if (!GetRenderSystemHolder()->IsWindowed()) {
+    if (!GetRenderSystemHolder()->IsFullscreen()) {
       if (!g_serviceOptions.Get(ServiceOption::ConfineCursor) && HTCLIENT != LOWORD(lParam)) {
         SetCursor(LoadCursorA(nullptr, IDC_ARROW));
         g_mouse.SetX(-100);
@@ -176,17 +176,17 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
       return 0;
     }
     if (!g_windowMgr.imeInputActive) {
-      g_windowMgr.ResetHoveredChatEdit();
+      g_windowMgr.ResetFocusedChatEdit();
       return 0;
     }
-    if (g_windowMgr.IsHoverOnChatEdit() && g_serviceType != ServiceVietnam && g_windowMgr.ProcessDialogKey(wParam, lParam)) {
+    if (g_windowMgr.IsFocusOnChatEdit() && g_serviceType != ServiceVietnam && g_windowMgr.UseShortcutByScanCode(wParam, lParam)) {
       return 0;
     }
-    if (!g_windowMgr.GetHoverWindow() || g_windowMgr.GetHoverWindow()->SendMsg(nullptr, WM_KEYDOWN, wParam, lParam, 0, 0) != 3) {
+    if (!g_windowMgr.GetFocusWindow() || g_windowMgr.GetFocusWindow()->SendMsg(nullptr, WM_KEYDOWN, wParam, lParam, 0, 0) != 3) {
       g_serverLanguage->KeyDown(wParam, lParam);
     }
     if (g_session.quitBlocked && !g_session.quitAllowed) {
-      g_windowMgr.ResetHoveredChatEdit();
+      g_windowMgr.ResetFocusedChatEdit();
     }
     return 0;
   case WM_SYSKEYDOWN:
@@ -197,7 +197,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
   case WM_SYSCOMMAND:
     switch (wParam & 0xFFF0) {
     case SC_MOVE:
-      if (!GetRenderSystemHolder()->IsWindowed()) {
+      if (!GetRenderSystemHolder()->IsFullscreen()) {
         GetCursorPos(&g_windowDragStart);
         GetWindowRect(window, &g_windowDragRect);
         g_windowDragging = true;
@@ -210,7 +210,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     case SC_MOUSEMENU:
     case SC_RESTORE:
     case SC_MONITORPOWER:
-      if (GetRenderSystemHolder()->IsWindowed()) {
+      if (GetRenderSystemHolder()->IsFullscreen()) {
         return 0;
       }
       break;
@@ -227,7 +227,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     break;
   case WM_CHAR:
     if (!g_windowMgr.LookupWindow(WID_VIDEOWND) && g_windowMgr.imeInputActive) {
-      if (g_windowMgr.GetHoverWindow() && g_windowMgr.GetHoverWindow()->SendMsg(nullptr, WM_CHAR, wParam, lParam, 0, 0) == 3) {
+      if (g_windowMgr.GetFocusWindow() && g_windowMgr.GetFocusWindow()->SendMsg(nullptr, WM_CHAR, wParam, lParam, 0, 0) == 3) {
         return 0;
       }
       g_serverLanguage->Character(wParam, lParam);

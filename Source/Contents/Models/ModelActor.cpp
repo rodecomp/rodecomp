@@ -130,28 +130,28 @@ void C3dActor::UpdateBounds() {
 
 // OFFSET: 0x00ABBA50
 // FUNCTION: fn_17518
-void C3dActor::Prepare(const float*, const float*, const float*) {
+void C3dActor::UpdateFaceColors(const float*, const float*, const float*) {
 }
 
 // OFFSET: 0x00ABBA60
 // FUNCTION: fn_17519
-void C3dActorV1::Prepare(const float* direction, const float* diffuse, const float* ambient) {
+void C3dActorV1::UpdateFaceColors(const float* direction, const float* diffuse, const float* ambient) {
   if (this->dirty == 1) {
     this->UpdateMatrix();
   }
 
-  this->root->Prepare(this->transform.values, direction, diffuse, ambient, this->shade);
+  this->root->UpdateFaceColors(this->transform.values, direction, diffuse, ambient, this->shade);
 }
 
 // OFFSET: 0x00ABBAA0
 // FUNCTION: fn_17520
-void C3dActorV2::Prepare(const float* direction, const float* diffuse, const float* ambient) {
+void C3dActorV2::UpdateFaceColors(const float* direction, const float* diffuse, const float* ambient) {
   if (this->dirty == 1) {
     this->UpdateMatrix();
   }
 
   for (auto it = this->roots.begin(); it != this->roots.end(); ++it) {
-    (*it)->Prepare(this->transform.values, direction, diffuse, ambient, this->shade);
+    (*it)->UpdateFaceColors(this->transform.values, direction, diffuse, ambient, this->shade);
   }
 }
 

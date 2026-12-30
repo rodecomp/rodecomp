@@ -150,7 +150,7 @@ void UIRefiningWnd::OnCreate(int width, int height) {
   this->AddChild(this->againButton);
 
   this->notice = new UIRefining_Notice();
-  this->notice->SetSize(194, 22);
+  this->notice->CreateWithSize(194, 22);
   this->notice->Move(6, 322);
   this->AddChild(this->notice);
 
@@ -159,7 +159,7 @@ void UIRefiningWnd::OnCreate(int width, int height) {
   help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_over.bmp", BUTTON_STATE_HOVER, 0);
   help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_pressed.bmp", BUTTON_STATE_PRESSED, 0);
   help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_disabled.bmp", BUTTON_STATE_DISABLED, 0);
-  help->SetSize(help->BitmapWidth(), help->BitmapHeight());
+  help->CreateWithSize(help->BitmapWidth(), help->BitmapHeight());
   help->Move(230, 20);
   help->SetTooltip(LookupMessage(MSI_CHECK_PROBABILITY));
   help->SetId(REFINING_BUTTON_PROBABILITY);
@@ -222,7 +222,7 @@ void UIRefiningWnd::Reset() {
 
 // OFFSET: 0x007F54B0
 // FUNCTION: fn_09904
-int UIRefiningWnd::SelectedMaterialValue() {
+int UIRefiningWnd::SelectedMaterialCost() {
   if (this->item.itemIndex > 0 && this->materials.size() > 0 && this->selectedMaterial >= 0 &&
       this->materials.size() > static_cast<unsigned>(this->selectedMaterial)) {
     return this->materials[this->selectedMaterial].cost;
@@ -268,7 +268,7 @@ inline void UIRefining_BtnAgain::SetSuccess(unsigned char value) {
 
 // OFFSET: 0x007F8E80
 // FUNCTION: fn_46575
-inline void UIRefining_BtnReturn::SetHighlighted(unsigned char value) {
+inline void UIRefining_BtnReturn::SetSuccess(unsigned char value) {
   this->highlighted = value;
   this->UpdateBitmaps();
 }
@@ -284,11 +284,11 @@ void UIRefiningWnd::ApplyResult() {
 
   switch (this->result) {
   case REFINING_STATE_SUCCESS:
-    this->returnButton->SetHighlighted(1);
+    this->returnButton->SetSuccess(1);
     this->againButton->SetSuccess(1);
     break;
   case REFINING_STATE_FAIL:
-    this->returnButton->SetHighlighted(0);
+    this->returnButton->SetSuccess(0);
     this->againButton->SetSuccess(0);
     {
       UIRefining_BtnAgain* button = this->againButton;
@@ -298,7 +298,7 @@ void UIRefiningWnd::ApplyResult() {
     break;
   case REFINING_STATE_DOWNGRADE:
   case REFINING_STATE_FAIL2:
-    this->returnButton->SetHighlighted(0);
+    this->returnButton->SetSuccess(0);
     this->againButton->SetSuccess(0);
     break;
   }
@@ -311,14 +311,14 @@ void UIRefiningWnd::ApplyResult() {
     ++nextIndex;
   }
 
-  if (g_session.m_zeny < this->SelectedMaterialValue()) {
+  if (g_session.m_zeny < this->SelectedMaterialCost()) {
     this->notice->SetNoticeInline(LookupMessage(MSI_REFINING_AGAIN_FAILED_LACK_OF_MONEY), 5000, 1);
     UIRefining_BtnAgain* button = this->againButton;
     button->SetDisabled(1);
     button->Invalidate();
   } else {
     UIRefining_BtnAgain* button = this->againButton;
-    button->cost = this->SelectedMaterialValue();
+    button->cost = this->SelectedMaterialCost();
     button->Invalidate();
   }
 
@@ -481,7 +481,7 @@ void UIRefining_BtnReturn::Paint() {
 void UIRefining_Notice::Paint() {
   this->ClearSurface(0xFFFF00FF);
   if (this->text.size() > 0) {
-    this->DrawBitmap(0, 3, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\refining_renewal\\ico_notice.bmp"))), false);
+    this->DrawBitmap(0, 3, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\refining_renewal\\ico_notice.bmp"))), false);
 
     std::uint32_t color = this->highlight != 1 ? 0xC4281C : 0x2E15CA;
     std::list<std::string> lines;
@@ -542,7 +542,7 @@ void UIRefiningWnd::OnLBtnUp(int x, int y) {
 
     auto* const button = this->refiningButton;
     this->selectedMaterial = slot;
-    button->cost = this->SelectedMaterialValue();
+    button->cost = this->SelectedMaterialCost();
     button->Invalidate();
 
     auto it = this->materials.begin() + slot;
@@ -691,7 +691,7 @@ void UIRefiningWnd::OnProcess() {
     }
     {
       auto* refiningButton = this->refiningButton;
-      refiningButton->cost = this->SelectedMaterialValue();
+      refiningButton->cost = this->SelectedMaterialCost();
       refiningButton->Invalidate();
     }
     this->Invalidate();
@@ -890,7 +890,7 @@ int UIRefiningWnd::SendMsg(
       if (this->requestPending != 1) {
         const std::uint32_t index = this->item.itemIndex;
         if (index != 0) {
-          if (g_session.m_zeny < this->SelectedMaterialValue()) {
+          if (g_session.m_zeny < this->SelectedMaterialCost()) {
             this->notice->SetNotice(LookupMessage(MSI_NOTENOUGH_ZENY), 3000, 1);
           } else {
             this->requestPending = 1;
@@ -1164,21 +1164,21 @@ void UIRefiningWnd::Paint() {
     break;
   }
 
-  this->DrawBitmap(1, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(background.c_str()))), false);
+  this->DrawBitmap(1, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(background.c_str()))), false);
 
   if (this->state == REFINING_STATE_READY) {
     if (this->selectedMaterial >= 0) {
       this->DrawBitmap(
         this->selectedMaterial * 49 + 11, 55,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\refining_renewal\\slot_select_blue%d.bmp", this->selectedMaterial).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\refining_renewal\\slot_select_blue%d.bmp", this->selectedMaterial).c_str()))
         ),
         false
       );
     }
 
     if (this->catalystEnabled == 1) {
-      this->DrawBitmap(207, 55, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\refining_renewal\\slot_select_red.bmp"))), false);
+      this->DrawBitmap(207, 55, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\refining_renewal\\slot_select_red.bmp"))), false);
     }
 
     int index = 0;
@@ -1214,7 +1214,7 @@ void UIRefiningWnd::Paint() {
       this->DrawBitmap(
         120, 224,
         static_cast<CBitmapRes*>(
-          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", this->item.grade).c_str()))
+          ResourceMgr::Instance().Load(ResolveUiFileName(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", this->item.grade).c_str()))
         ),
         true
       );

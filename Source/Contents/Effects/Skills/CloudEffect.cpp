@@ -98,7 +98,7 @@ void CCloud::ResetParticles() {
   int index = Random(4);
   ++index;
   cloud->SetTexture(FormatOwnedString("effect\\cloud%d.tga", index).c_str());
-  this->particle->SetRenderFlag(this->renderFlag);
+  this->particle->SetDepthTest(this->renderFlag);
 }
 
 // OFFSET: 0x006FBEC0

@@ -18,10 +18,10 @@ void BindQueueTexture(CRendererDX9& renderer, UINT stage, CTexture* texture) {
 
 // OFFSET: 0x00567180
 // FUNCTION: fn_02228
-void CRendererDX9::DrawAuxiliaryQueue() {
+void CRendererDX9::DrawMultiTextureQueue() {
   constexpr UINT baseTextureStage = 0;
   constexpr UINT lightmapStage = 1;
-  auto& queue = this->auxiliaryQueue;
+  auto& queue = this->multiTextureQueue;
 
   if (queue.empty()) {
     return;
@@ -49,7 +49,7 @@ void CRendererDX9::DrawAuxiliaryQueue() {
     if (command->vertexCount > 0) {
       BindQueueTexture(*this, baseTextureStage, command->texture);
       BindQueueTexture(*this, lightmapStage, command->lightmap);
-      this->DrawAuxiliaryPrimitive(command);
+      this->DrawMultiTexturePrimitive(command);
     }
   }
 }
@@ -116,10 +116,10 @@ inline void CRendererDX9::DrawNoDepthAdditiveQueue() {
 
 // OFFSET: 0x005673F0
 // FUNCTION: fn_46696
-inline void CRendererDX9::DrawTopmostAlphaQueue() {
+inline void CRendererDX9::DrawFloorAlphaQueue() {
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
   this->device->SetRenderState(D3DRS_ZENABLE, D3DZB_FALSE);
-  this->DrawDepthQueue(true, this->topmostAlphaQueue);
+  this->DrawDepthQueue(true, this->floorAlphaQueue);
 }
 
 // OFFSET: 0x00566C00
@@ -166,11 +166,11 @@ inline void CRendererDX9::DrawCustomBlendQueue() {
 
 // OFFSET: 0x005674C0
 // FUNCTION: fn_48900
-inline void CRendererDX9::DrawTopmostCustomBlendQueue() {
+inline void CRendererDX9::DrawFloorCustomBlendQueue() {
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
   this->device->SetRenderState(D3DRS_FOGENABLE, 0);
   this->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);
-  for (RenderCommand*& command : this->topmostCustomBlendQueue) {
+  for (RenderCommand*& command : this->floorCustomBlendQueue) {
     if (command) {
       this->DrawBlendCommand(command);
     }
@@ -190,9 +190,9 @@ void CRendererDX9::DrawQueues() {
   this->DrawGroundQueues();
   this->device->SetRenderState(D3DRS_ALPHAREF, 1);
   this->device->SetRenderState(D3DRS_ALPHABLENDENABLE, 1);
-  this->DrawAuxiliaryQueue();
-  this->DrawTopmostCustomBlendQueue();
-  this->DrawTopmostAlphaQueue();
+  this->DrawMultiTextureQueue();
+  this->DrawFloorCustomBlendQueue();
+  this->DrawFloorAlphaQueue();
   this->DrawDepthSortedAlphaQueue();
   this->DrawDepthSortedAdditiveQueue();
   this->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);

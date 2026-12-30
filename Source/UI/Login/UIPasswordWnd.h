@@ -40,7 +40,7 @@ public:
   void Show(int visible) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
-  void sub_90C9B0(int);
+  void IgnoreValue(int);
   void OnCreate(int width, int height) override;
 };
 
@@ -81,7 +81,7 @@ public:
   void DisableButtons();
   void SetInputMode(int value);
   void CreateKeypad(unsigned int seed);
-  void EnableKeypad();
+  void EnableButtons();
 
   /* 010C */ int passwordLength;
   /* 0110 */ unsigned char m_digits[10];

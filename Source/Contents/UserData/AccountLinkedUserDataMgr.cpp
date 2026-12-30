@@ -161,7 +161,7 @@ void CAccountLinkedUserDataMgr::CompleteLoad(
 // OFFSET: 0x005BCB10
 // FUNCTION: fn_03467
 void CAccountLinkedUserDataMgr::RefreshUrls() {
-  const std::string base = g_session.ResolveAccountServiceBase();
+  const std::string base = g_session.GetWebServiceUrl();
   if (!base.empty()) {
     this->m_saveUrl = base + OBFUSCATE_TEXT("/userconfig/save", 0x59278F63D79F3DA1ULL);
     this->m_loadUrl = base + OBFUSCATE_TEXT("/userconfig/load", 0x812BE72BCD5707B7ULL);
@@ -284,7 +284,7 @@ void CAccountLinkedUserDataMgr::Save() {
 // OFFSET: 0x005BCD80
 // FUNCTION: fn_03468
 void CAccountLinkedUserDataMgr::Load(std::uint32_t accountId, std::string worldName) {
-  g_session.LoadEmotionHotkeyDefaults();
+  g_session.LoadEmotionHotkeys();
 
   if (this->m_accountId == accountId && this->m_worldName == worldName) {
     return;

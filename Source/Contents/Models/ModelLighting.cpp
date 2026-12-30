@@ -89,11 +89,11 @@ C3dNode* C3dNode::Find(const char* selected) {
 
 // OFFSET: 0x00AB94A0
 // FUNCTION: fn_17509
-void C3dNode::OverrideColors() {
+void C3dNode::SetHalfTransparent() {
   this->overrideColors = 1;
 
   for (std::list<C3dNode*>::iterator it = this->children.begin(); it != this->children.end(); ++it) {
-    (*it)->OverrideColors();
+    (*it)->SetHalfTransparent();
   }
 }
 
@@ -133,7 +133,7 @@ void C3dNode::SampleGroundColors(const CRenderer*, const float* matrix, const C3
 
 // OFFSET: 0x00ABBB00
 // FUNCTION: fn_17521
-void C3dNode::Prepare(const float* matrix, const float* direction, const float* diffuse, const float* ambient, int shade) {
+void C3dNode::UpdateFaceColors(const float* matrix, const float* direction, const float* diffuse, const float* ambient, int shade) {
   struct matrix combined;
   combined.Compose(this->transform, *reinterpret_cast<const struct matrix*>(matrix));
   const struct matrix rotation = combined;
@@ -233,7 +233,7 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
   this->SampleGroundColors(g_renderer, combined.values, *g_modeMgr.GetGameMode()->scene->ground);
 
   for (std::list<C3dNode*>::iterator it = this->children.begin(); it != this->children.end(); ++it) {
-    (*it)->Prepare(combined.values, direction, diffuse, ambient, shade);
+    (*it)->UpdateFaceColors(combined.values, direction, diffuse, ambient, shade);
   }
 }
 

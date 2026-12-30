@@ -119,12 +119,12 @@ namespace EquipmentProperties {
     virtual ~CEquipment();
     virtual void Load(bool force) = 0;
     virtual void Clear();
-    virtual int GetType() = 0;
+    virtual int GetWearLocation() = 0;
     virtual int GetValue(const int& key);
 
     int& GetId();
     EquipmentPropertyStore& GetProperties();
-    bool IsPretend();
+    bool ReloadIfPretend();
     void AddPretend(bool pretend);
     void SetInfo(CEquipmentInfo* info);
     void CallOnStartEquip(lua_State* state);
@@ -147,7 +147,7 @@ namespace EquipmentProperties {
     ~CEquipmentAttachable() override;
 
     void Load(bool force) override;
-    int GetType() override;
+    int GetWearLocation() override;
 
     CEquipment* GetOwner();
   };
@@ -171,7 +171,7 @@ namespace EquipmentProperties {
     }
     void Load(bool force) override;
     void Clear() override;
-    int GetType() override;
+    int GetWearLocation() override;
 
     std::vector<CEquipmentAttachable>& GetAttachables();
     bool IsActive();
@@ -187,9 +187,9 @@ namespace EquipmentProperties {
     ~CEquipmentExpansion() override;
     void Load(bool force) override;
     void Clear() override;
-    int GetType() override;
+    int GetWearLocation() override;
 
-    std::string_view GetSuffix();
+    std::string_view GetPrefix();
   };
 
   class CEquipmentCombiitem : public CEquipment {
@@ -198,7 +198,7 @@ namespace EquipmentProperties {
     ~CEquipmentCombiitem() override;
     void Load(bool force) override;
     void Clear() override;
-    int GetType() override;
+    int GetWearLocation() override;
   };
 }
 

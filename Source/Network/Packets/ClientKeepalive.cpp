@@ -42,7 +42,7 @@ void CSession::ClearAchievements() {
   this->achievementTotal = 0;
   this->jobTitles.clear();
   this->achievementScore = 0;
-  this->achievementIds.clear();
+  this->newTitleIds.clear();
   this->jobTitle = 0;
   this->trackedAchievements.clear();
 }

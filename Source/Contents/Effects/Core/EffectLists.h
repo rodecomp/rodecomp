@@ -27,7 +27,7 @@ public:
   virtual ~CEffectMgr();
 
   bool CanSpawn(int actor, int id);
-  bool IsSpecialEffect(int id);
+  bool IsExemptFromIdLimit(int id);
   CEffect* Spawn(int actor, int id, vector3d position, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance);
   // INLINED
   CEffect* Spawn(int actor, int id, float x, float y, float z, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance) {
@@ -54,7 +54,7 @@ public:
   void Clear();
   void ClearRetired();
   void Release();
-  void SpawnLevel99(CGameActor* actor, unsigned char flag, int extra);
+  void SetEquippedFloorAura(CGameActor* actor, unsigned char flag, int extra);
   bool Init();
   bool RegisterAllocators();
   bool RegisterAllocator(int id, CAllocator* allocator);
@@ -75,7 +75,7 @@ void DestroyEffectMgr();
 float DirectionAngle(float x, float z);
 double ScreenAngle(vector3d from, vector3d to);
 std::string CurrentMapScriptName();
-std::string EffectFunctionName(std::string name);
+std::string EffectInfoKey(std::string name);
 bool HasEffectScript(std::string path, std::string name);
 void ReadEffectScriptV1(std::string name);
 void ReadEffectScriptV2(std::string name);

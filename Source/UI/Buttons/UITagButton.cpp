@@ -26,8 +26,8 @@ void UITagButton::OnLBtnUp(int x, int y) {
   }
 
   if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
-    if (g_windowMgr.GetHoverWindow() && this->item.identified) {
-      g_windowMgr.GetHoverWindow()->SendMsg(nullptr, UM_INSERT_ITEM_TAG, reinterpret_cast<std::intptr_t>(&this->item), 0, 0, 0);
+    if (g_windowMgr.GetFocusWindow() && this->item.identified) {
+      g_windowMgr.GetFocusWindow()->SendMsg(nullptr, UM_INSERT_ITEM_TAG, reinterpret_cast<std::intptr_t>(&this->item), 0, 0, 0);
     }
 
     return;

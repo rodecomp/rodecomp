@@ -69,18 +69,18 @@ void UIPartyInfoWnd::Paint() {
 
   switch (this->geometry.state) {
   case BUTTON_STATE_NORMAL:
-    background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_normalName.c_str())));
+    background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_normalName.c_str())));
     break;
   case BUTTON_STATE_HOVER:
-    background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_hoverName.c_str())));
+    background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_hoverName.c_str())));
     break;
   case BUTTON_STATE_PRESSED:
-    background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_pressedName.c_str())));
+    background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_pressedName.c_str())));
     break;
   }
 
   if (this->m_disabled != 0 && this->m_disabledName.size() > 0) {
-    background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_disabledName.c_str())));
+    background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_disabledName.c_str())));
   }
 
   if (background) {
@@ -91,13 +91,13 @@ void UIPartyInfoWnd::Paint() {
   this->DrawTextAt(64, 5, TypeName(this->type), 0, 0, 12, 0, 0, 0);
 
   this->DrawBitmap(109, 3, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(
-      Resolve(this->info.tanker != true ? "유저인터페이스\\UIadventurerAgency\\btn_job_def_off.bmp" : "유저인터페이스\\UIadventurerAgency\\btn_job_def_on.bmp"))), false);
+      ResolveUiFileName(this->info.tanker != true ? "유저인터페이스\\UIadventurerAgency\\btn_job_def_off.bmp" : "유저인터페이스\\UIadventurerAgency\\btn_job_def_on.bmp"))), false);
   this->DrawBitmap(127, 3, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(
-      Resolve(this->info.healer != true ? "유저인터페이스\\UIadventurerAgency\\btn_job_heal_off.bmp" : "유저인터페이스\\UIadventurerAgency\\btn_job_heal_on.bmp"))), false);
+      ResolveUiFileName(this->info.healer != true ? "유저인터페이스\\UIadventurerAgency\\btn_job_heal_off.bmp" : "유저인터페이스\\UIadventurerAgency\\btn_job_heal_on.bmp"))), false);
   this->DrawBitmap(145, 3, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(
-      Resolve(this->info.dealer != true ? "유저인터페이스\\UIadventurerAgency\\btn_job_atk_off.bmp" : "유저인터페이스\\UIadventurerAgency\\btn_job_atk_on.bmp"))), false);
+      ResolveUiFileName(this->info.dealer != true ? "유저인터페이스\\UIadventurerAgency\\btn_job_atk_off.bmp" : "유저인터페이스\\UIadventurerAgency\\btn_job_atk_on.bmp"))), false);
   this->DrawBitmap(163, 3, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(
-      Resolve(this->info.assist != true ? "유저인터페이스\\UIadventurerAgency\\btn_job_buf_off.bmp" : "유저인터페이스\\UIadventurerAgency\\btn_job_buf_on.bmp"))), false);
+      ResolveUiFileName(this->info.assist != true ? "유저인터페이스\\UIadventurerAgency\\btn_job_buf_off.bmp" : "유저인터페이스\\UIadventurerAgency\\btn_job_buf_on.bmp"))), false);
 
   const std::string fitted = this->FitTextToWidth(this->name, 119);
   this->DrawTextAt(192, 5, fitted.c_str(), static_cast<int>(fitted.size()), 0, 12, 0, 0, 0);
@@ -134,7 +134,7 @@ void UIPartyInfoWnd::OnRBtnUp(int, int) {
   }
 
   std::string code("");
-  code = g_session.ShortcutFilename(this->info.characterId);
+  code = g_session.GetCharacterCode(this->info.characterId);
   g_windowMgr.SendNotice(
     UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(name.c_str()), reinterpret_cast<std::intptr_t>(relationship),
     reinterpret_cast<std::intptr_t>(code.c_str()), 0, 0

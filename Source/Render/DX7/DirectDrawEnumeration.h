@@ -34,8 +34,8 @@ public:
 
 private:
   static BOOL WINAPI Adapter(GUID* guid, char* description, char* name, void* context, HMONITOR monitor);
-  static HRESULT CALLBACK Mode(DDSURFACEDESC2* mode, void* context);
-  static HRESULT CALLBACK Device(char* description, char* name, D3DDEVICEDESC7* device, void* context);
+  static HRESULT CALLBACK AddMode(DDSURFACEDESC2* mode, void* context);
+  static HRESULT CALLBACK AddDevice(char* description, char* name, D3DDEVICEDESC7* device, void* context);
   static int __cdecl CompareModes(const void* left, const void* right);
 };
 

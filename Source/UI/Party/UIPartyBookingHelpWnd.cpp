@@ -25,7 +25,7 @@ void UIPartyBookingHelpWnd::OnCreate(int width, int height) {
     help = result;
     if (help.size()) {
       char* text = new char[help.size() + 4];
-      sprintf(text, "%s%s", g_serverLanguage->Prefix(true), help.c_str());
+      sprintf(text, "%s%s", g_serverLanguage->CharsetPrefix(true), help.c_str());
       this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text), 0, 1, 1);
     }
   }

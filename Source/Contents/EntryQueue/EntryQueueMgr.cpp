@@ -46,7 +46,7 @@ CEntryQueueMgr::~CEntryQueueMgr() {
 
 // OFFSET: 0x00BA1F80
 // FUNCTION: fn_19660
-void CEntryQueueMgr::SendAdmissionReply(int result) {
+void CEntryQueueMgr::SendLobbyAdmissionReply(int result) {
   if (!this->current) {
     if (result == ENTRYQUEUE_LOBBY_REPLY_DECLINE) {
       this->ready = 0;
@@ -252,7 +252,7 @@ void CEntryQueueMgr::IgnorePacket(const unsigned char* packet) {
 
 // OFFSET: 0x00BA28D0
 // FUNCTION: fn_19671
-void CEntryQueueMgr::OnStatus(const EntryQueueStatus* packet) {
+void CEntryQueueMgr::OnQueueRanking(const EntryQueueStatus* packet) {
   this->ready = 1;
   UIWindow* window = g_windowMgr.LookupWindow(WID_ENTRYQUEUESTANDBYWND);
   if (!window && !g_windowMgr.CloseWindow(WID_ENTRYQUEUESTANDBYWND)) {
@@ -300,7 +300,7 @@ void CEntryQueueMgr::OnReady(const EntryQueueReady* packet) {
 
 // OFFSET: 0x00BA2E50
 // FUNCTION: fn_19673
-void CEntryQueueMgr::OnResultNotice(const EntryQueueNotice* notice) {
+void CEntryQueueMgr::OnAdmissionReplyResult(const EntryQueueNotice* notice) {
   switch (notice->result) {
   case ENTRYQUEUE_NOTICE_WRONG_NAME:
     g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WRONG_NAME), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
@@ -312,7 +312,7 @@ void CEntryQueueMgr::OnResultNotice(const EntryQueueNotice* notice) {
 
 // OFFSET: 0x00BA2EB0
 // FUNCTION: fn_19674
-void CEntryQueueMgr::OnNotify(const EntryQueueNotice* notice) {
+void CEntryQueueMgr::OnLobbyAdmissionReplyResult(const EntryQueueNotice* notice) {
   switch (notice->result) {
   case ENTRYQUEUE_LOBBY_ADMISSION_ACCEPTED:
     g_soundMgr->PlayWave("se_btg_forward.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);

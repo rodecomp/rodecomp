@@ -215,7 +215,7 @@ void CUIExchangeUI::Cancel() {
 
 // OFFSET: 0x00A17320
 // FUNCTION: fn_15287
-void CUIExchangeUI::Conclude() {
+void CUIExchangeUI::ExecuteExchange() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (!mode) {
     return;
@@ -234,7 +234,7 @@ void CUIExchangeUI::Conclude() {
 
 // OFFSET: 0x00A17420
 // FUNCTION: fn_15288
-void CUIExchangeUI::SubmitZeny() {
+void CUIExchangeUI::OnLockButton() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (!mode) {
     return;
@@ -242,7 +242,7 @@ void CUIExchangeUI::SubmitZeny() {
 
   char text[24];
   _snprintf_s(text, sizeof(text), "%s", this->zenyEdit->edit->Text());
-  if (g_session.IsNumberWithCommas(text)) {
+  if (g_session.RemoveNumberCommas(text)) {
     int amount = g_session.m_zeny;
     const int value = std::atoi(text);
     if (amount >= value) {
@@ -308,12 +308,12 @@ void CUIExchangeUI::OnEditSubmit() {
 
 // OFFSET: 0x00A17680
 // FUNCTION: fn_15293
-void CUIExchangeUI::OnSelectFirstListItem(ExchangeUI::CUIItem*, const ExchangeUI::CItemData&) {
+void CUIExchangeUI::OnSelectOwnItem(ExchangeUI::CUIItem*, const ExchangeUI::CItemData&) {
 }
 
 // OFFSET: 0x00A176A0
 // FUNCTION: fn_15295
-void CUIExchangeUI::OnSelectSecondListItem(ExchangeUI::CUIItem*, const ExchangeUI::CItemData&) {
+void CUIExchangeUI::OnSelectPartnerItem(ExchangeUI::CUIItem*, const ExchangeUI::CItemData&) {
 }
 
 // OFFSET: 0x00A176C0
@@ -345,7 +345,7 @@ void CUIExchangeUI::OnInit() {
   this->firstList->UpdateScrollBar();
 
   this->zenyEdit->SetText(std::to_string(0));
-  this->SetZeny(0);
+  this->SetZenyColor(0);
 
   for (int count = 10; count != 0; --count) {
     this->secondList->AddData(ExchangeUI::CItemData(ITEM_INFO(), 0), false);
@@ -374,13 +374,13 @@ void ExchangeUI::CUIItem::OnMouseHover(int x, int y) {
 // OFFSET: 0x00A17C20
 // FUNCTION: fn_15301
 void CUIExchangeUI::OnProcess() {
-  if (this->zenyEdit->GetEditWindow() != g_windowMgr.GetHoverWindow()) {
+  if (this->zenyEdit->GetEditWindow() != g_windowMgr.GetFocusWindow()) {
     return;
   }
 
   char text[24];
   _snprintf_s(text, sizeof(text), "%s", this->zenyEdit->edit->Text());
-  if (g_session.IsNumberWithCommas(text)) {
+  if (g_session.RemoveNumberCommas(text)) {
     int amount = std::atoi(text);
     amount = amount < 0 ? 0 : amount;
 
@@ -388,11 +388,11 @@ void CUIExchangeUI::OnProcess() {
       g_windowMgr.Confirm(LookupMessage(MSI_OVERPRICE_MAX), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0);
       FormatGroupedInteger(1000000000, text, sizeof(text));
       this->zenyEdit->SetText(text);
-      this->SetZeny(1000000000);
+      this->SetZenyColor(1000000000);
     } else {
       FormatGroupedInteger(amount, text, sizeof(text));
       this->zenyEdit->SetText(text);
-      this->SetZeny(amount);
+      this->SetZenyColor(amount);
       this->zenyText = text;
     }
 
@@ -434,7 +434,7 @@ int CUIExchangeUI::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         this->partnerText->SetText(std::format("{} Lv{}", this->partnerName, argument3));
       } else {
         const int jobId = argument2;
-        std::string job = g_session.ShortcutFilename(jobId);
+        std::string job = g_session.GetCharacterCode(jobId);
         this->partnerText->SetText(std::format("{} Lv{} ({})", this->partnerName, argument3, job));
       }
     } else {
@@ -484,7 +484,7 @@ int CUIExchangeUI::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
     this->secondList->ClearData();
     for (int index = 0; index < 10; ++index) {
-      ITEM_INFO item = g_session.GetItemSlot(index);
+      ITEM_INFO item = g_session.GetOtherExchangeItem(index);
       ExchangeUI::CItemListBox* list = this->secondList;
       const int quantity = item.quantity;
       if (quantity <= 0) {
@@ -530,11 +530,11 @@ void CUIExchangeUI::BindItem(ExchangeUI::CUIItem* item, const ExchangeUI::CItemD
 
 // OFFSET: 0x00A18940
 // FUNCTION: fn_15306
-void CUIExchangeUI::SetZeny(int amount) {
+void CUIExchangeUI::SetZenyColor(int amount) {
   const PriceColors colors = PriceColor(amount);
   this->zenyEdit->SetTextColor(colors.primary);
   if (colors.secondary == static_cast<std::uint32_t>(-1)) {
-    this->zenyEdit->ResetSelection();
+    this->zenyEdit->ClearHighlight();
   } else {
     this->zenyEdit->SetHighlight(colors.secondary);
   }
@@ -616,7 +616,7 @@ void CUIExchangeUI::FreezeItems(bool mine) {
 // FUNCTION: fn_15192
 void ExchangeUI::CUIItem::OnCreate(int width, int height) {
   this->slotBackground = new CUIStaticImage();
-  this->slotBackground->SetSize(32, 32);
+  this->slotBackground->CreateWithSize(32, 32);
   this->slotBackground->Move(9, 0);
   this->slotBackground->SetImage(std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\itemwin_mid.bmp", 0x75ADC57D87EFBD8FULL)));
   this->AddChild(this->slotBackground);
@@ -630,7 +630,7 @@ void ExchangeUI::CUIItem::OnCreate(int width, int height) {
   this->AddChild(this->itemIcon);
 
   this->quantityText = new CUIStaticText();
-  this->quantityText->SetSize(100, 13);
+  this->quantityText->CreateWithSize(100, 13);
   this->quantityText->Move(25, 15);
   this->quantityText->SetText("");
   this->quantityText->SetFitText(0);
@@ -644,7 +644,7 @@ void ExchangeUI::CUIItem::OnCreate(int width, int height) {
   this->AddChild(this->quantityText);
 
   this->itemNameText = new CUIStaticText();
-  this->itemNameText->SetSize(215, 30);
+  this->itemNameText->CreateWithSize(215, 30);
   this->itemNameText->Move(45, 0);
   this->itemNameText->SetText("");
   this->itemNameText->SetFitText(1);
@@ -662,7 +662,7 @@ void ExchangeUI::CUIItem::OnCreate(int width, int height) {
 // FUNCTION: fn_15191
 void CUIExchangeUI::OnCreate(int width, int height) {
   this->titleBar = new CUITitleBar();
-  this->titleBar->SetSize(560, 17);
+  this->titleBar->CreateWithSize(560, 17);
   this->titleBar->Move(0, 0);
   {
     CUITitleBar* titleBar = this->titleBar;
@@ -677,7 +677,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
-  title->SetSize(100, 17);
+  title->CreateWithSize(100, 17);
   title->Move(12, 0);
   title->SetText("");
   title->SetFitText(0);
@@ -699,7 +699,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
 
   this->partnerText = new CUIStaticText();
   auto& partnerTextRef = this->partnerText;
-  partnerTextRef->SetSize(495, 17);
+  partnerTextRef->CreateWithSize(495, 17);
   partnerTextRef->Move(62, 0);
   partnerTextRef->SetText("");
   partnerTextRef->SetFitText(1);
@@ -718,7 +718,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
 
   this->backgroundImage = new CUIStaticImage();
   auto& backgroundImage = this->backgroundImage;
-  backgroundImage->SetSize(560, 360);
+  backgroundImage->CreateWithSize(560, 360);
   backgroundImage->Move(0, 17);
   {
     CUIStaticImage* background = this->backgroundImage;
@@ -731,9 +731,9 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->firstList = firstList;
   firstList->itemWidth = 272;
   firstList->rowHeight = 30;
-  firstList->SetSize(272, 300);
+  firstList->CreateWithSize(272, 300);
   this->firstList->Move(4, 21);
-  this->firstList->SetOnSelect([this](ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data) { this->OnSelectFirstListItem(item, data); });
+  this->firstList->SetOnSelect([this](ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data) { this->OnSelectOwnItem(item, data); });
   this->firstList->SetBinder([this](ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data) { this->BindItem(item, data); });
   this->firstList->SetImages("", "", "", "");
   {
@@ -741,7 +741,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
     list->itemX = 0;
     list->itemY = 0;
   }
-  this->firstList->scrollBar->SetSize(13, 300);
+  this->firstList->scrollBar->CreateWithSize(13, 300);
   this->firstList->scrollBar->Move(259, 0);
   this->firstList->scrollBar->step = 30;
   {
@@ -772,7 +772,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->firstList);
 
   this->ownZenyHighlight = new CUIStaticText();
-  this->ownZenyHighlight->SetSize(150, 18);
+  this->ownZenyHighlight->CreateWithSize(150, 18);
   this->ownZenyHighlight->Move(69, 330);
   {
     // GLOBAL: gl_25406
@@ -795,7 +795,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
 
   this->ownZenyText = new CUIStaticText();
   auto& ownZenyTextRef = this->ownZenyText;
-  ownZenyTextRef->SetSize(150, 18);
+  ownZenyTextRef->CreateWithSize(150, 18);
   ownZenyTextRef->Move(70, 330);
   {
     // GLOBAL: gl_25408
@@ -817,7 +817,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->ownZenyText);
 
   this->ownZenyShadow = new CUIStaticText();
-  this->ownZenyShadow->SetSize(150, 18);
+  this->ownZenyShadow->CreateWithSize(150, 18);
   this->ownZenyShadow->Move(70, 331);
   {
     // GLOBAL: gl_25410
@@ -858,9 +858,9 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->secondList = secondList;
   secondList->itemWidth = 272;
   secondList->rowHeight = 30;
-  secondList->SetSize(272, 300);
+  secondList->CreateWithSize(272, 300);
   this->secondList->Move(283, 21);
-  this->secondList->SetOnSelect([this](ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data) { this->OnSelectSecondListItem(item, data); });
+  this->secondList->SetOnSelect([this](ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data) { this->OnSelectPartnerItem(item, data); });
   this->secondList->SetBinder([this](ExchangeUI::CUIItem* item, const ExchangeUI::CItemData& data) { this->BindItem(item, data); });
   this->secondList->SetImages("", "", "", "");
   {
@@ -868,7 +868,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
     list->itemX = 0;
     list->itemY = 0;
   }
-  this->secondList->scrollBar->SetSize(13, 300);
+  this->secondList->scrollBar->CreateWithSize(13, 300);
   this->secondList->scrollBar->Move(259, 0);
   this->secondList->scrollBar->step = 30;
   {
@@ -899,7 +899,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->secondList);
 
   this->partnerZenyHighlight = new CUIStaticText();
-  this->partnerZenyHighlight->SetSize(150, 18);
+  this->partnerZenyHighlight->CreateWithSize(150, 18);
   this->partnerZenyHighlight->Move(349, 330);
   {
     // GLOBAL: gl_25418
@@ -922,7 +922,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
 
   this->partnerZenyText = new CUIStaticText();
   auto& partnerZenyTextRef = this->partnerZenyText;
-  partnerZenyTextRef->SetSize(150, 18);
+  partnerZenyTextRef->CreateWithSize(150, 18);
   partnerZenyTextRef->Move(350, 330);
   {
     // GLOBAL: gl_25420
@@ -944,7 +944,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->partnerZenyText);
 
   this->partnerZenyShadow = new CUIStaticText();
-  this->partnerZenyShadow->SetSize(150, 18);
+  this->partnerZenyShadow->CreateWithSize(150, 18);
   this->partnerZenyShadow->Move(350, 331);
   {
     // GLOBAL: gl_25422
@@ -968,7 +968,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   {
     CUICheckBox* const button = new CUICheckBox(CUICheckBox::NoInlineInit);
     this->logCheckBox = button;
-    button->SetSize(10, 10);
+    button->CreateWithSize(10, 10);
   }
   this->logCheckBox->Move(105, 359);
   this->logCheckBox->SetOnCheck([this](bool checked) { this->OnCheckChanged(checked); });
@@ -997,7 +997,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->logCheckBox);
 
   this->screenshotLabel = new CUIStaticText();
-  this->screenshotLabel->SetSize(135, 14);
+  this->screenshotLabel->CreateWithSize(135, 14);
   this->screenshotLabel->Move(123, 356);
   this->screenshotLabel->SetText("");
   this->screenshotLabel->SetFitText(0);
@@ -1015,9 +1015,9 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->screenshotLabel);
 
   this->lockButton = new CUIImageButton();
-  this->lockButton->SetSize(42, 20);
+  this->lockButton->CreateWithSize(42, 20);
   this->lockButton->Move(3, 354);
-  this->lockButton->SetOnClick([this]() { this->SubmitZeny(); });
+  this->lockButton->SetOnClick([this]() { this->OnLockButton(); });
   {
     CUIImageButton* button = this->lockButton;
     button->disabled = 0;
@@ -1038,9 +1038,9 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->lockButton);
 
   this->tradeButton = new CUIImageButton();
-  this->tradeButton->SetSize(42, 20);
+  this->tradeButton->CreateWithSize(42, 20);
   this->tradeButton->Move(260, 354);
-  this->tradeButton->SetOnClick([this]() { this->Conclude(); });
+  this->tradeButton->SetOnClick([this]() { this->ExecuteExchange(); });
   {
     CUIImageButton* button = this->tradeButton;
     button->disabled = 0;
@@ -1061,7 +1061,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->tradeButton);
 
   this->cancelButton = new CUIImageButton();
-  this->cancelButton->SetSize(42, 20);
+  this->cancelButton->CreateWithSize(42, 20);
   this->cancelButton->Move(510, 354);
   this->cancelButton->SetOnClick([this]() { this->Cancel(); });
   {
@@ -1112,7 +1112,7 @@ static UIRegistration s_exchangeUIRegistered(10011, CreateExchangeUI);
 template <>
 ExchangeUI::CUIItem* CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::AddNewItem() {
   ExchangeUI::CUIItem* item = new ExchangeUI::CUIItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
+  item->CreateWithSize(this->itemWidth, this->rowHeight);
   item->Show(WINDOW_HIDDEN);
   item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
   item->SetOnHover([this](CUIListItem* listItem) {

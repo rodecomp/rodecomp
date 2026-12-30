@@ -33,26 +33,26 @@ static_assert(sizeof(BarterMarketItem) == 0x48);
 class CBarterMarketItemMgr {
 public:
   CBarterMarketItemMgr();
-  void RefreshTotals();
+  void RefreshRequiredItems();
   void Clear();
   static bool CreateInstance();
-  void AddItem(const BarterMarketItem& item);
+  void AddPurchaseItem(const BarterMarketItem& item);
 
   void PushItem(const BarterMarketItem& item);
 
-  void RemoveItem(const BarterMarketItem& item);
-  bool HasItemByName(std::string name);
+  void RemovePurchaseItem(const BarterMarketItem& item);
+  bool HasPurchaseItemByName(std::string name);
   std::pair<bool, BarterMarketItem> FindItem(int id);
-  std::pair<bool, BarterMarketItem> FindAllItem(int id);
-  int GetAllItemValueByName(std::string name);
-  int GetValueById(int id);
+  std::pair<bool, BarterMarketItem> FindPurchaseItem(int id);
+  int GetPurchaseQuantityByName(std::string name);
+  int GetStockQuantity(int id);
   int GetWeightById(int id);
-  int GetAllItemValueById(int id);
+  int GetPurchaseQuantity(int id);
   float GetTotalWeight();
   std::list<BarterMarketItem>* GetItems();
-  std::list<BarterMarketItem>* GetAllItems();
-  int GetAllItemCount();
-  std::map<int, int>* GetTotals();
+  std::list<BarterMarketItem>* GetPurchaseItems();
+  int GetPurchaseItemCount();
+  std::map<int, int>* GetRequiredItems();
   static void DestroyInstance();
 
   virtual ~CBarterMarketItemMgr();
@@ -115,20 +115,20 @@ class CExpandedBarterMarketItemMgr {
 public:
   CExpandedBarterMarketItemMgr();
   static bool CreateInstance();
-  void RemoveEntry(const BarterMarketEntry& entry);
-  void AddEntry(const BarterMarketEntry& entry);
-  bool HasEntryByName(std::string name);
+  void RemovePurchaseItem(const BarterMarketEntry& entry);
+  void AddPurchaseItem(const BarterMarketEntry& entry);
+  bool HasPurchaseItemByName(std::string name);
   std::pair<bool, BarterMarketEntry> FindItem(int id);
-  std::pair<bool, BarterMarketEntry> FindEntry(int id);
+  std::pair<bool, BarterMarketEntry> FindPurchaseItem(int id);
   void AddItem(const BarterMarketEntry& source);
   void Clear();
   std::vector<BarterMarketEntry>* GetItems();
-  int GetItemValueById(int id);
+  int GetStockQuantity(int id);
   float GetItemWeightById(int id);
-  std::vector<BarterMarketEntry>* GetEntries();
-  int GetEntryCount();
-  int GetValueById(int id);
-  std::vector<BarterChunk16>* GetChunks();
+  std::vector<BarterMarketEntry>* GetPurchaseItems();
+  int GetPurchaseItemCount();
+  int GetPurchaseQuantity(int id);
+  std::vector<BarterChunk16>* GetRequiredItems();
   float GetTotalWeight();
   void LoadInventoryItems();
   bool HasRequiredItems();
@@ -145,12 +145,12 @@ public:
   /* 0038 */ __int64 total;
 
 private:
-  void RemoveEntryQuantity(const BarterMarketEntry& entry);
-  void AddEntryQuantity(const BarterMarketEntry& entry);
+  void RemovePurchaseQuantity(const BarterMarketEntry& entry);
+  void AddPurchaseQuantity(const BarterMarketEntry& entry);
   void RestoreItemQuantity(const BarterMarketEntry& entry);
   void TakeItemQuantity(const BarterMarketEntry& entry);
-  void RemoveChunkQuantity(BarterChunk16 chunk, int count);
-  void AddChunkQuantity(BarterChunk16 chunk, int count);
+  void RemoveRequiredItem(BarterChunk16 chunk, int count);
+  void AddRequiredItem(BarterChunk16 chunk, int count);
   void RecalculateTotal();
 };
 

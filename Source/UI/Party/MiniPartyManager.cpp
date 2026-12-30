@@ -36,6 +36,6 @@ void UIWindowMgr::RearrangeMiniPartyWindows() {
     window->m_cell = *cell;
 
     const int index = *cell;
-    g_session.SetRecord0734Value(static_cast<UIMiniPartyWnd*>(*entry)->GetMember().accountId, index);
+    g_session.SetMiniPartyCell(static_cast<UIMiniPartyWnd*>(*entry)->GetMember().accountId, index);
   }
 }

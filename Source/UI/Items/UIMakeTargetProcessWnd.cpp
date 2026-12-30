@@ -141,7 +141,7 @@ void UIMakeTargetProcessWnd::Paint() {
   default: {
     const ITEM_INFO* material = this->materials;
     for (int x = 8; x < 104; ++material, x += 32) {
-      auto* bar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\btnbar_right2.bmp")));
+      auto* bar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\btnbar_right2.bmp")));
       this->DrawItemSlotFrame(x - 4, this->geometry.height - bar->image.height - 32);
       if (material->itemIndex > 0) {
         this->DrawItemIcon(x, this->geometry.height - bar->image.height - 28, *material, 0);

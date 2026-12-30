@@ -102,7 +102,7 @@ public:
   virtual void OnMouseLeave();
   virtual RenderPrimitive* DrawPrimitive();
   virtual UIWindow* HitTest(int x, int y);
-  virtual void VisitChildren();
+  virtual void DrawOnTop();
   virtual void ApplySkin(bool argument);
 
   void AddChild(UIWindow* child);
@@ -115,7 +115,7 @@ public:
   void InvalidateChildren();
   int Contains(const UIWindow* window) const;
   bool IsDescendantOf(const UIWindow* ancestor) const;
-  void BroadcastMsg4();
+  void BroadcastPageDown();
   bool HasTextLinks(const std::string& text);
   std::string ExpandTextEscapes(const std::string& text);
   void ExtractTextLinks(const std::string& source, const std::string& begin, const std::string& end, std::vector<TextLink>& links);
@@ -124,14 +124,14 @@ public:
   void ExtractUrlTextLinks(const std::string& text, std::vector<TextLink>& links);
   std::string RemoveTextColors(const char* text);
   const std::string RemoveTextLinkInfo(const std::string& source);
-  const std::string DisplayTextTag(const std::string& source, const std::string& begin, const std::string& end);
-  const std::string DisplayItemTextTag(const std::string& text);
-  const std::string DisplayNavigationTextTag(const std::string& text);
-  const std::string DisplayQuestTextTag(const std::string& text);
-  const std::string DisplayTipBoxTextTag(const std::string& text);
-  const std::string DisplayUrlTextTag(const std::string& text);
+  const std::string StripTextTag(const std::string& source, const std::string& begin, const std::string& end);
+  const std::string StripItemTextTag(const std::string& text);
+  const std::string StripNavigationTextTag(const std::string& text);
+  const std::string StripQuestTextTag(const std::string& text);
+  const std::string StripTipBoxTextTag(const std::string& text);
+  const std::string StripUrlTextTag(const std::string& text);
   std::string StripColorCodes(const char* text, unsigned bytes);
-  void BroadcastMsg3();
+  void BroadcastPageUp();
   void PropagateMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4);
   void ToScreen(int& x, int& y) const;
   tagPOINT ScreenToParent(int x, int y) const;
@@ -153,7 +153,7 @@ public:
   UIWindow* PreviousFocusable(UIWindow* child);
   void ResetStates();
   void ClearSurface(std::uint32_t color);
-  void SetSize(int width, int height);
+  void CreateWithSize(int width, int height);
   void DrawBitmap(int x, int y, const BitmapImage* image, bool transparent);
   void DrawBitmap(int x, int y, CBitmapRes* bitmap, int transparent);
   void DrawAlignedText(
@@ -170,7 +170,7 @@ public:
   int TextWidth(const char* text, unsigned bytes, int family, int height, unsigned char bold, unsigned char italic);
   void WrapPixelText(const char* text, std::vector<std::string>& lines, int width);
   int ColoredTextWidth(const char* text, unsigned bytes, int family, int height, unsigned char bold);
-  const char* SegmentEnd(const char* text, const char* end);
+  const char* FindNextColorCode(const char* text, const char* end);
   const char* ParseColorCode(const char* text, std::uint32_t& color);
   void DrawTextAt(int x, int y, const char* text, int bytes, int family, int height, std::uint32_t color, unsigned char bold,
     unsigned char italic
@@ -221,13 +221,13 @@ public:
   );
   void DrawBitmapScaled(int x, int y, int width, int height, const CBitmapRes* bitmap, int option);
   void DrawBitmapRegion(int x, int y, CBitmapRes* bitmap, bool transparent, bool whole, int left, int top, int right, int bottom);
-  void DrawAuxiliaryScaled(int mode, int x, int y, int width, int height, CBitmapRes* bitmap, int option, bool rebuild);
-  void DrawAuxiliary(int mode, int x, int y, CBitmapRes* bitmap, int transparent, bool rebuild);
+  void DrawTintedBitmapScaled(int mode, int x, int y, int width, int height, CBitmapRes* bitmap, int option, bool rebuild);
+  void DrawTintedBitmap(int mode, int x, int y, CBitmapRes* bitmap, int transparent, bool rebuild);
   void DrawItemIcon(int x, int y, const ITEM_INFO& item, unsigned char identified);
   void DrawItemIconFromId(int x, int y, const char* id, unsigned char identified);
   void DrawItemSlotFrame(int x, int y);
   void DrawItemAndQuantity(int x, int y, const ITEM_INFO& item, unsigned char identified, unsigned char plain);
-  void DrawItemAndQuantityAuxiliary(int mode, int x, int y, const ITEM_INFO& item, unsigned char identified, unsigned char plain);
+  void DrawTintedItemAndQuantity(int mode, int x, int y, const ITEM_INFO& item, unsigned char identified, unsigned char plain);
   void DrawAmount(int amount, std::string text, int x, int y);
   int TextHeight(const char* text, unsigned bytes, int family, int height, unsigned char bold, unsigned char italic);
   int VerticalTextHeight(const char* text, unsigned bytes, int family, int height, unsigned char bold);
@@ -238,7 +238,7 @@ public:
   std::string FitDisplayText(int width, const char* text, int family, int height, unsigned char bold);
   std::string FitVerticalDisplayText(int height, const char* text, int family, int fontHeight, unsigned char bold);
   std::list<int> WrapFormattedText(std::string text, std::list<std::string>* lines, int maxWidth, int family, int height, unsigned char bold);
-  UIItemTagButton* CreateItemTagButton(const std::string& title, const std::string& label, int tagId, UIWindow* parent, std::uint32_t color);
+  UIItemTagButton* CreateTipTagButton(const std::string& title, const std::string& label, int tagId, UIWindow* parent, std::uint32_t color);
   std::list<int> WrapText(std::string text, std::list<std::string>* lines, int maxWidth, int family, int height, unsigned char bold);
   const char* TruncateText(const char* text, int maxBytes);
   const char* ClipTextToWidth(const char* text, int maxWidth, int family, int height, unsigned char bold);
@@ -247,9 +247,9 @@ public:
   void RecordDrop(int x, int y, const ModeDragState& drag, int target);
   int RecordData(std::uint16_t type, std::vector<char> data);
   void RecordValues(int value, int argument1, int argument2, int argument3, int argument4);
-  void RecordWindowFlag(bool value);
-  void RecordMessageText(int message, int argument, const char* text);
-  void RecordText(int event, const char* text);
+  void OnQuestDisplayToggled(bool value);
+  void RecordNavigationMessage(int message, int argument, const char* text);
+  void RecordStoreTitle(int event, const char* text);
   int RestoreEditTexts(const unsigned char* data);
   void DrawActionSprite(
     const CSprRes* sprite, const CActRes* action, int x, int y, int width, int height, int interval, bool scaled, const CBitmapRes* background

@@ -9,7 +9,7 @@ void CSession::GetMonsterTalkText(int job, int event, int skill, char* text, std
 
   char name[256];
   std::strcpy(name, "enemy_monster_talk_table");
-  XmlNode* node = this->m_monsterTalkTable.FindChild(DecodeMessageRot(name));
+  XmlNode* node = this->m_monsterTalkTable.FindChild(DecodeMirroredText(name));
   if (node == nullptr) {
     return;
   }
@@ -17,18 +17,18 @@ void CSession::GetMonsterTalkText(int job, int event, int skill, char* text, std
   char monster[256];
   std::strcpy(monster, g_session.m_jobNameTable[job]);
   _strlwr(monster);
-  node = node->FindChild(DecodeMessageRot(monster));
+  node = node->FindChild(DecodeMirroredText(monster));
   if (node == nullptr) {
     return;
   }
 
-  const char* eventName = g_session.GetStateName(event);
+  const char* eventName = g_session.GetMonsterTalkEventName(event);
   if (eventName == nullptr) {
     return;
   }
 
   strcpy_s(name, sizeof(name), eventName);
-  XmlNode* entry = node->FindChild(DecodeMessageRot(name));
+  XmlNode* entry = node->FindChild(DecodeMirroredText(name));
   if (entry == nullptr) {
     return;
   }
@@ -45,16 +45,16 @@ void CSession::GetMonsterTalkText(int job, int event, int skill, char* text, std
   if (bySkill) {
     char skillName[16];
     _itoa(skill, skillName, 10);
-    entry = entry->FindChild(DecodeMessageRot(skillName));
+    entry = entry->FindChild(DecodeMirroredText(skillName));
     while (entry != nullptr) {
-      talks.push_back(DecodeMessageRot(const_cast<char*>(entry->Text().c_str())));
-      entry = entry->FindSibling(DecodeMessageRot(skillName));
+      talks.push_back(DecodeMirroredText(const_cast<char*>(entry->Text().c_str())));
+      entry = entry->FindSibling(DecodeMirroredText(skillName));
     }
   } else {
     do {
-      talks.push_back(DecodeMessageRot(const_cast<char*>(entry->Text().c_str())));
+      talks.push_back(DecodeMirroredText(const_cast<char*>(entry->Text().c_str())));
       strcpy_s(name, sizeof(name), eventName);
-      entry = entry->FindSibling(DecodeMessageRot(name));
+      entry = entry->FindSibling(DecodeMirroredText(name));
     } while (entry != nullptr);
   }
 

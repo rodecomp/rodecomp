@@ -70,7 +70,7 @@ void UIRechargeGage::SetValues(int current, int maximum) {
 
 // OFFSET: 0x0089B590
 // FUNCTION: fn_11569
-void UIPlayerGage::SetFourthValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum) {
+void UIPlayerGage::SetApValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum) {
   this->m_fourthCurrent = current;
   this->m_fourthMaximum = maximum;
 }
@@ -85,14 +85,14 @@ void UIPcGage::SetValues(int current, int maximum) {
 
 // OFFSET: 0x0089BCF0
 // FUNCTION: fn_11578
-void UIPlayerGage::SetFirstValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum) {
+void UIPlayerGage::SetHpValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum) {
   this->m_firstCurrent = current;
   this->m_firstMaximum = maximum;
 }
 
 // OFFSET: 0x0089BDA0
 // FUNCTION: fn_11579
-void UIPlayerGage::SetThirdValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum) {
+void UIPlayerGage::SetHungerValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum) {
   this->m_thirdCurrent = current;
   this->m_thirdMaximum = maximum;
 }
@@ -105,13 +105,13 @@ void UIPlayerGage::SetWarningColor(std::uint32_t color) {
 
 // OFFSET: 0x0089C070
 // FUNCTION: fn_11580
-void UIMonsterGage::SetMode(int mode) {
+void UIMonsterGage::SetDisplayEnabled(int mode) {
   this->displayMode = mode;
 }
 
 // OFFSET: 0x0089C390
 // FUNCTION: fn_11587
-void UIPlayerGage::SetSecondValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum) {
+void UIPlayerGage::SetSpValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum) {
   this->m_secondCurrent = current;
   this->m_secondMaximum = maximum;
 }
@@ -231,6 +231,6 @@ void UIPlayerGage::Paint() {
 
 // OFFSET: 0x0089CFD0
 // FUNCTION: fn_11596
-void UIGage::SetColor(std::uint32_t color) {
+void UIGage::SetEmptyColor(std::uint32_t color) {
   this->colors[1] = color;
 }

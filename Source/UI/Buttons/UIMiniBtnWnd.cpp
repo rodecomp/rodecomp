@@ -16,9 +16,9 @@ void UIMiniBtnWnd::Paint() {
   UIWindow* window = g_windowMgr.LookupWindow(static_cast<WindowId>(this->m_windowId));
   CBitmapRes* bitmap;
   if (window && window->geometry.visible != 0) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_activeImage.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_activeImage.c_str())));
   } else {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_inactiveImage.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_inactiveImage.c_str())));
   }
   this->DrawBitmap(0, 0, bitmap, false);
 }
@@ -32,8 +32,8 @@ void UIMiniBtnWnd::OnLBtnDown(int, int) {
 // OFFSET: 0x0093CAD0
 // FUNCTION: fn_45680
 void UIMiniBtnWnd::SetImages(const char* activeImage, const char* inactiveImage) {
-  const auto* activeBitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(activeImage)));
-  const auto* inactiveBitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(inactiveImage)));
+  const auto* activeBitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(activeImage)));
+  const auto* inactiveBitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(inactiveImage)));
   if (activeBitmap && inactiveBitmap) {
     this->m_activeImage = activeImage;
     this->m_inactiveImage = inactiveImage;

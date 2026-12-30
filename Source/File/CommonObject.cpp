@@ -46,7 +46,7 @@ bool CCommonObject::LoadTokens(std::vector<char*>& tokens, const char* name, int
   CFile file;
 
   if (g_serverLanguage) {
-    name = g_serverLanguage->ServiceName(name);
+    name = g_serverLanguage->LocalizedFileName(name);
   }
 
   if (!file.Open(name, 0, true, false)) {

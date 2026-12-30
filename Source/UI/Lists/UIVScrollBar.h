@@ -20,12 +20,12 @@ public:
   void SetTotal(int value);
   void SetVisible(int value);
   void SetPosition(int value);
-  void PageUp();
-  void PageDown();
+  void StepUp();
+  void StepDown();
   int PositionFromOffset(int offset);
   void SetHidden(int unused);
   void SetButtonImages(const std::string& up, const std::string& down);
-  void SetTransparent(bool transparent);
+  void SetGrayscale(bool transparent);
   void SetThumbImages(const std::string& top, const std::string& middle, const std::string& bottom);
   void SetThumbImage(const std::string& name);
   void SetThumbTooltip(const std::string& text);

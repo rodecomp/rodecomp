@@ -116,7 +116,7 @@ void CMode::TakeScreenshot() {
       path = base + static_cast<const std::string&>(FormatOwnedString("%03d", g_screenshotIndex++)) + extension;
     }
 
-    g_renderer->SaveLogo(path);
+    g_renderer->SaveScreenshotWithLogo(path);
     path += " is Saved.";
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(path.c_str()), 0xFF00, 0, 0, 0);
     this->screenshotName = "";

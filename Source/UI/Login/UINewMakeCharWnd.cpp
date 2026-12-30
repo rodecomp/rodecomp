@@ -199,7 +199,7 @@ void UIHairBitmap::OnLBtnUp(int x, int y) {
 // OFFSET: 0x007DB030
 // FUNCTION: fn_09615
 void UINewMakeCharWnd::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\make_character_ver2\\bg_makeBg.bmp"))), false);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\make_character_ver2\\bg_makeBg.bmp"))), false);
   this->DrawTextAt(44, 17, LookupMessage(MSI_MAKECHARWND_TITLE), 0, 0, 12, 0x5F5F5F, 1, 0);
 
   for (int i = 0; i < 2; ++i) {
@@ -207,7 +207,7 @@ void UINewMakeCharWnd::Paint() {
     CActRes* action = static_cast<CActRes*>(ResourceMgr::Instance().Load(this->m_view.actionNames[i].c_str()));
     CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(this->m_view.spriteNames[i].c_str()));
     const ActionFrame& frame = action->Frame(this->m_view.action, this->m_view.frame);
-    POINT offset = offsets->GetLongPoint(i, this->m_view.action, this->m_view.frame);
+    POINT offset = offsets->LayerOffset(i, this->m_view.action, this->m_view.frame);
 
     if (i == SPRITE_LAYER_HEAD) {
       CActRes* first = static_cast<CActRes*>(ResourceMgr::Instance().Load(this->m_view.actionNames[SPRITE_LAYER_BODY].c_str()));
@@ -337,7 +337,7 @@ int UIHairStyleButton::SendMsg(
 // FUNCTION: fn_09613
 void UIHairStyleButton::OnCreate(int width, int height) {
   this->m_preview = new (std::nothrow) UIHairBitmap();
-  this->m_preview->SetSize(36, 37);
+  this->m_preview->CreateWithSize(36, 37);
   this->AddChild(this->m_preview);
   this->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
 }
@@ -377,7 +377,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_normal.bmp", BUTTON_STATE_NORMAL, 0);
   closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_over.bmp", BUTTON_STATE_HOVER, 0);
   closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_press.bmp", BUTTON_STATE_PRESSED, 0);
-  closeButton->SetSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
+  closeButton->CreateWithSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
   closeButton->Move(768, 9);
   closeButton->SetId(ID_CANCEL);
   this->AddChild(closeButton);
@@ -386,7 +386,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_normal.bmp", BUTTON_STATE_NORMAL, 0);
   makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_over.bmp", BUTTON_STATE_HOVER, 0);
   makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_press.bmp", BUTTON_STATE_PRESSED, 0);
-  makeButton->SetSize(makeButton->BitmapWidth(), makeButton->BitmapHeight());
+  makeButton->CreateWithSize(makeButton->BitmapWidth(), makeButton->BitmapHeight());
   makeButton->Move(616, 379);
   makeButton->SetText(LookupMessage(MSI_MAKECHARWND_CREATE));
   makeButton->AddTextStyle(BUTTON_STATE_NORMAL, 14, 0x313131, 1, 1, -1000, -1000);
@@ -399,7 +399,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_normal.bmp", BUTTON_STATE_NORMAL, 0);
   cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_over.bmp", BUTTON_STATE_HOVER, 0);
   cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_press.bmp", BUTTON_STATE_PRESSED, 0);
-  cancelButton->SetSize(cancelButton->BitmapWidth(), cancelButton->BitmapHeight());
+  cancelButton->CreateWithSize(cancelButton->BitmapWidth(), cancelButton->BitmapHeight());
   cancelButton->Move(25, 379);
   cancelButton->SetText(LookupMessage(MSI_MAKECHARWND_CLOSE));
   cancelButton->AddTextStyle(BUTTON_STATE_NORMAL, 14, 0x313131, 1, 1, -1000, -1000);
@@ -409,7 +409,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->AddChild(cancelButton);
 
   this->m_nameEdit = new UIEditCtrl2();
-  this->m_nameEdit->SetSize(130, 20);
+  this->m_nameEdit->CreateWithSize(130, 20);
   this->m_nameEdit->Move(435, 268);
   this->m_nameEdit->maximum = 23;
   this->AddChild(this->m_nameEdit);
@@ -418,7 +418,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_off.bmp", BUTTON_STATE_NORMAL, 0);
   human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_on.bmp", BUTTON_STATE_HOVER, 0);
   human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_on.bmp", BUTTON_STATE_PRESSED, 0);
-  human->SetSize(human->BitmapWidth(), human->BitmapHeight());
+  human->CreateWithSize(human->BitmapWidth(), human->BitmapHeight());
   human->Move(21, 36);
   this->m_raceViews[CREATION_RACE_HUMAN] = human;
   this->AddChild(human);
@@ -436,7 +436,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   doram->SetBitmap(doramNormal, BUTTON_STATE_NORMAL, 0);
   doram->SetBitmap(doramActive, BUTTON_STATE_HOVER, 0);
   doram->SetBitmap(doramActive, BUTTON_STATE_PRESSED, 0);
-  doram->SetSize(doram->BitmapWidth(), doram->BitmapHeight());
+  doram->CreateWithSize(doram->BitmapWidth(), doram->BitmapHeight());
   doram->Move(21, 202);
   this->m_raceViews[CREATION_RACE_DORAM] = doram;
   this->AddChild(doram);
@@ -445,7 +445,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_off.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_genderButtons[1]->SetSize(this->m_genderButtons[1]->BitmapWidth(), this->m_genderButtons[1]->BitmapHeight());
+  this->m_genderButtons[1]->CreateWithSize(this->m_genderButtons[1]->BitmapWidth(), this->m_genderButtons[1]->BitmapHeight());
   this->m_genderButtons[1]->Move(437, 59);
   this->m_genderButtons[1]->SetId(MAKECHAR_BUTTON_GENDER);
   this->AddChild(this->m_genderButtons[1]);
@@ -454,7 +454,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_off.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_over.bmp", BUTTON_STATE_HOVER, 0);
   this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_genderButtons[0]->SetSize(this->m_genderButtons[0]->BitmapWidth(), this->m_genderButtons[0]->BitmapHeight());
+  this->m_genderButtons[0]->CreateWithSize(this->m_genderButtons[0]->BitmapWidth(), this->m_genderButtons[0]->BitmapHeight());
   this->m_genderButtons[0]->Move(500, 59);
   this->m_genderButtons[0]->SetId(MAKECHAR_BUTTON_GENDER);
   this->AddChild(this->m_genderButtons[0]);
@@ -469,7 +469,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_normal.bmp", BUTTON_STATE_NORMAL, 0);
   leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_over.bmp", BUTTON_STATE_HOVER, 0);
   leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_press.bmp", BUTTON_STATE_PRESSED, 0);
-  leftTurn->SetSize(leftTurn->BitmapWidth(), leftTurn->BitmapHeight());
+  leftTurn->CreateWithSize(leftTurn->BitmapWidth(), leftTurn->BitmapHeight());
   leftTurn->Move(426, 179);
   leftTurn->SetId(ID_LEFT);
   leftTurn->m_argument = 0;
@@ -480,7 +480,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_normal.bmp", BUTTON_STATE_NORMAL, 0);
   rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_over.bmp", BUTTON_STATE_HOVER, 0);
   rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_press.bmp", BUTTON_STATE_PRESSED, 0);
-  rightTurn->SetSize(rightTurn->BitmapWidth(), rightTurn->BitmapHeight());
+  rightTurn->CreateWithSize(rightTurn->BitmapWidth(), rightTurn->BitmapHeight());
   rightTurn->Move(551, 179);
   rightTurn->SetId(ID_RIGHT);
   rightTurn->m_argument = 0;
@@ -488,7 +488,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->AddChild(rightTurn);
 
   UIStaticText* hairStyleTitle = new UIStaticText();
-  hairStyleTitle->SetSize(100, 15);
+  hairStyleTitle->CreateWithSize(100, 15);
   hairStyleTitle->SetText(LookupMessage(MSI_MAKECHARWND_HAIR_STYLE), 0);
   hairStyleTitle->SetColor(0x40, 0x40, 0x40);
   hairStyleTitle->SetFont(0, 11, 1, 0);
@@ -500,7 +500,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
     this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_normal.bmp", BUTTON_STATE_NORMAL, 0);
     this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_over.bmp", BUTTON_STATE_HOVER, 0);
     this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", BUTTON_STATE_PRESSED, 0);
-    this->m_hairStyleButtons[index]->SetSize(36, 37);
+    this->m_hairStyleButtons[index]->CreateWithSize(36, 37);
     this->m_hairStyleButtons[index]->SetId(MAKECHAR_BUTTON_HAIR_STYLE);
     this->m_hairStyleButtons[index]->Move((index % 4) * 38 + 606, (index / 4) * 37 + 59);
     this->AddChild(this->m_hairStyleButtons[index]);
@@ -510,7 +510,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   }
 
   UIStaticText* hairColorTitle = new UIStaticText();
-  hairColorTitle->SetSize(100, 15);
+  hairColorTitle->CreateWithSize(100, 15);
   hairColorTitle->SetText(LookupMessage(MSI_MAKECHARWND_HAIR_COLOR), 0);
   hairColorTitle->SetColor(0x40, 0x40, 0x40);
   hairColorTitle->SetFont(0, 11, 1, 0);
@@ -569,7 +569,7 @@ int UINewMakeCharWnd::SendMsg(
         g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       } else {
         int valid = TRUE;
-        if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(this->m_nameEdit->Text())) {
+        if (g_serviceType == ServiceAmerica && !g_session.IsAsciiText(this->m_nameEdit->Text())) {
           valid = FALSE;
         }
         int allowed = g_forbiddenWords.Allows(this->m_nameEdit->Text());
@@ -577,7 +577,7 @@ int UINewMakeCharWnd::SendMsg(
         if (g_session.HasControlCharacter(this->m_nameEdit->Text())) {
           hasControlCharacter = true;
         }
-        int blank = g_session.IsBlankString(this->m_nameEdit->Text());
+        int blank = g_session.IsEmptyOrHasEdgeSpace(this->m_nameEdit->Text());
 
         if (!hasControlCharacter && allowed == TRUE && valid == TRUE && blank == FALSE) {
           if (this->m_nameEdit->Length() >= 24) {
@@ -603,7 +603,7 @@ int UINewMakeCharWnd::SendMsg(
           }
 
           g_modeMgr.currentMode->SendMsg(LMM_SENDCHARINFO, 0, 0, 0, 0);
-          g_windowMgr.Schedule(this);
+          g_windowMgr.RetireWindow(this);
         } else {
           if (hasControlCharacter || !allowed) {
             g_windowMgr.Confirm(LookupMessage(MSI_BAD_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
@@ -632,7 +632,7 @@ int UINewMakeCharWnd::SendMsg(
     }
 
     case ID_CANCEL:
-      g_windowMgr.Schedule(this);
+      g_windowMgr.RetireWindow(this);
       g_modeMgr.currentMode->SendMsg(MM_COMMAND, LMM_SELECTCHARACTER, 0, 0, 0);
       return 0;
 

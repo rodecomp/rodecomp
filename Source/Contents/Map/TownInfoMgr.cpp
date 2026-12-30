@@ -439,14 +439,14 @@ bool ITEM_INFO::operator<(const ITEM_INFO& other) const {
 
 // OFFSET: 0x00DE3B10
 // FUNCTION: fn_23485
-int CSession::FindShopId(std::string name) {
+int CSession::FindModifiedItemSkillListId(std::string name) {
   std::string mapName = name;
   if (mapName.empty()) {
     mapName = this->m_navigationPlayerMap;
   }
 
-  const auto found = this->m_nameToId.find(mapName);
-  if (found == this->m_nameToId.end()) {
+  const auto found = this->m_modifiedItemSkillListIds.find(mapName);
+  if (found == this->m_modifiedItemSkillListIds.end()) {
     return -1;
   }
   return found->second;
@@ -454,12 +454,12 @@ int CSession::FindShopId(std::string name) {
 
 // OFFSET: 0x00E006E0
 // FUNCTION: fn_23643
-bool CSession::AddShopName(std::string name, int shopId) {
-  if (this->FindShopId(name) != -1) {
+bool CSession::AddModifiedItemSkillListMap(std::string name, int shopId) {
+  if (this->FindModifiedItemSkillListId(name) != -1) {
     return true;
   }
 
-  this->m_nameToId[name] = shopId;
+  this->m_modifiedItemSkillListIds[name] = shopId;
   return false;
 }
 #include "Client/Mode/ModeMessage.h"
@@ -569,7 +569,7 @@ bool UIRoMapWnd::PopulateFieldNames(int x, int y) {
   this->fieldNames.clear();
 
   unsigned int mapIndex = 0;
-  if (CWorldViewMap* map = g_worldViewMgr.CurrentWorld()->MapAt(mapIndex, x, y)) {
+  if (CWorldViewMap* map = g_worldViewMgr.CurrentWorld()->DungeonMapAt(mapIndex, x, y)) {
     this->selectedMapIndex = mapIndex;
     const auto end = map->fields.end();
     for (auto field = map->fields.begin(); field != end; ++field) {
@@ -649,7 +649,7 @@ void UIRoMapWnd::DrawHoverTooltip() {
 
 // OFFSET: 0x00919E00
 // FUNCTION: fn_12599
-void UIRoMapWnd::DrawMapNames() {
+void UIRoMapWnd::DrawDungeonNames() {
   const int fontHeight = g_worldViewMgr.dungeonFontSize[g_worldViewMgr.screenScale];
   const std::uint32_t color = g_worldViewMgr.dungeonFontColor;
   const std::uint32_t outline = g_worldViewMgr.dungeonFontOutline;
@@ -757,7 +757,7 @@ void UIRoMapWnd::DrawFieldLabels() {
 
 // OFFSET: 0x0091A7D0
 // FUNCTION: fn_12601
-void UIRoMapWnd::DrawRecordBorders() {
+void UIRoMapWnd::DrawPartyMapBorders() {
   const std::string mapName = reinterpret_cast<const char*>(g_modeMgr.GetGameMode()->SendMsg(MM_QUERYRSWNAME, 0, 0, 0, 0));
   for (std::list<WorldViewRecord>::const_iterator it = this->m_records.begin(); it != this->m_records.end(); ++it) {
     if (g_worldViewMgr.currentWorld != it->worldIndex) {
@@ -856,7 +856,7 @@ void UIRoMapWnd::DrawDungeonLinks() {
 
 // OFFSET: 0x0091AC50
 // FUNCTION: fn_12603
-void UIRoMapWnd::DrawMarks() {
+void UIRoMapWnd::DrawRouteMarks() {
   const int count = g_worldViewMgr.MarkCount();
   if (count <= 0) {
     return;
@@ -915,7 +915,7 @@ void UIRoMapWnd::DrawMarks() {
 
 // OFFSET: 0x0091B170
 // FUNCTION: fn_12604
-void UIRoMapWnd::DrawRecordFaces(int) {
+void UIRoMapWnd::DrawPartyFaces(int) {
   const std::string mapName = reinterpret_cast<const char*>(g_modeMgr.GetGameMode()->SendMsg(MM_QUERYRSWNAME, 0, 0, 0, 0));
   const int faceSize = g_worldViewMgr.screenScale * 2 + 8;
   const int diameter = faceSize * 2;
@@ -1024,7 +1024,7 @@ void UIRoMapWnd::DrawMapPositions() {
 
 // OFFSET: 0x00940D00
 // FUNCTION: fn_51863
-void UIRoMapWnd::HoverRecordAt(int x, int y) {
+void UIRoMapWnd::HoverPartyMapAt(int x, int y) {
   const int currentWorld = g_worldViewMgr.currentWorld;
   this->hoveredRecord = nullptr;
   for (auto it = this->m_records.begin(); it != this->m_records.end(); ++it) {
@@ -1051,7 +1051,7 @@ void CFlyingShipRouteInfo::Reset() {
 
 // OFFSET: 0x0091E670
 // FUNCTION: fn_45669
-bool UIRoMapWnd::AddRelatedName(std::string map, std::string name) {
+bool UIRoMapWnd::AddPartyMemberName(std::string map, std::string name) {
   for (auto it = this->m_records.begin(); it != this->m_records.end(); ++it) {
     if (it->name == map) {
       it->relatedNames.push_back(name);
@@ -1069,7 +1069,7 @@ void UIRoMapWnd::RefreshPartyRecords() {
   if (count > 0) {
     for (int index = 0; index < count; ++index) {
       MessengerMember member = g_session.PartyAt(index);
-      if (member.valid != 0 && member.offline == 0 && !this->AddRelatedName(member.map, member.name)) {
+      if (member.valid != 0 && member.offline == 0 && !this->AddPartyMemberName(member.map, member.name)) {
         WorldViewRecord record;
         record.name = member.map;
         record.relatedNames.push_back(member.name);
@@ -1106,7 +1106,7 @@ bool UIRoMapWnd::LocateRecord(WorldViewRecord& record) {
 
 // OFFSET: 0x00940B80
 // FUNCTION: fn_51380
-void UIRoMapWnd::SelectRecordAt(int x, int y) {
+void UIRoMapWnd::SelectMapAt(int x, int y) {
   if (this->selectedRecord) {
     delete this->selectedRecord;
     this->selectedRecord = nullptr;
@@ -1158,7 +1158,7 @@ void UIRoMapWnd::OnMouseMove(int x, int y) {
 
   this->Invalidate();
 
-  this->SelectRecordAt(x, y);
+  this->SelectMapAt(x, y);
 }
 
 // OFFSET: 0x0091DBB0
@@ -1420,7 +1420,7 @@ int UIRoMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       if (this->m_searchEdit->Length()) {
         std::string name(this->m_searchEdit->Text());
         if (g_navigationManager.SearchNavigation(name, NAVIGATION_SEARCH_ALL, true) == true) {
-          this->RefreshWorldMapLevels();
+          this->RefreshWorldMapSearchResults();
         }
         return 0;
       }
@@ -1443,7 +1443,7 @@ int UIRoMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       g_navigationManager.expandedMap = false;
       g_navigationManager.SearchNavigation(name, NAVIGATION_SEARCH_ALL, false);
       if (g_windowMgr.LookupWindow(WID_NAVIGATIONV4WND)) {
-        g_windowMgr.navigationWnd->SelectRoute(0);
+        g_windowMgr.navigationWnd->SelectResultGroup(0);
         g_windowMgr.navigationWnd->SelectRouteNode(0);
       }
       this->UpdateNavigationButtons();
@@ -1620,14 +1620,14 @@ void UIRoMapWnd::UpdateFlyingShipRoute(CFlyingShipRouteInfo* route, float elapse
 
 // OFFSET: 0x0091B0A0
 // FUNCTION: fn_45666
-void UIRoMapWnd::DrawLevelAreas() {
-  const int count = g_worldViewMgr.LevelCount();
+void UIRoMapWnd::DrawSearchResults() {
+  const int count = g_worldViewMgr.SearchResultCount();
   if (count <= 0) {
     return;
   }
   for (int index = 0; index < count; ++index) {
     int kind = 0;
-    const int* area = g_worldViewMgr.LevelAreaAt(kind, index, true);
+    const int* area = g_worldViewMgr.SearchResultAreaAt(kind, index, true);
     if (area == nullptr) {
       continue;
     }
@@ -1683,7 +1683,7 @@ void UIRoMapWnd::DrawPreviewOverlay() {
 
 // OFFSET: 0x009192A0
 // FUNCTION: fn_48427
-void UIRoMapWnd::DrawRecordLabels() {
+void UIRoMapWnd::DrawPartyMapNames() {
   const int currentWorld = g_worldViewMgr.currentWorld;
   for (std::list<WorldViewRecord>::const_iterator it = this->m_records.begin(); it != this->m_records.end(); ++it) {
     if (currentWorld != it->worldIndex) {
@@ -1723,10 +1723,10 @@ void UIRoMapWnd::DrawRecordLabels() {
 // FUNCTION: fn_12597
 void UIRoMapWnd::DrawWorld() {
   g_worldViewMgr.Draw(this->m_showLabels, 0, 17, this->geometry.width, this->geometry.height - 17);
-  this->DrawLevelAreas();
-  this->DrawMarks();
+  this->DrawSearchResults();
+  this->DrawRouteMarks();
   this->DrawWorldSelection();
-  this->DrawRecordFaces(1);
+  this->DrawPartyFaces(1);
   this->DrawDungeonLinks();
   this->DrawPreviewOverlay();
 
@@ -1809,7 +1809,7 @@ static void DisableEdit(UIEditCtrl* edit) {
 void UIRoMapWnd::OnCreate(int, int) {
   this->m_worldCombo = new UIComboBoxDefWnd();
   this->m_worldCombo->dropdownHeight = 67;
-  this->m_worldCombo->SetSize(110, this->m_comboHeight);
+  this->m_worldCombo->CreateWithSize(110, this->m_comboHeight);
   this->m_worldCombo->Move(17, 0);
   this->m_worldCombo->SetBorderColor(100, 100, 100);
   this->m_worldCombo->SetColor(232, 232, 232);
@@ -1823,7 +1823,7 @@ void UIRoMapWnd::OnCreate(int, int) {
   g_worldViewMgr.LoadTextures();
   this->Invalidate();
   {
-    std::string name = g_navigationManager.GetCurrentTargetName();
+    std::string name = g_navigationManager.GetCurrentTargetMapName();
     if (!name.empty()) {
       name.append(".rsw", 4);
       g_worldViewMgr.SelectField(name.c_str());
@@ -1832,14 +1832,14 @@ void UIRoMapWnd::OnCreate(int, int) {
     }
   }
 
-  this->RefreshWorldMapLevels();
+  this->RefreshWorldMapSearchResults();
   this->RefreshWorldMapMarks();
   int x = this->geometry.width - 18;
   UIBitmapButton* closeButton = new UIBitmapButton();
   closeButton->SetBitmap("유저인터페이스\\basic_interface\\world_close_off.bmp", BUTTON_STATE_NORMAL, 0);
   closeButton->SetBitmap("유저인터페이스\\basic_interface\\world_close_on.bmp", BUTTON_STATE_HOVER, 0);
   closeButton->SetBitmap("유저인터페이스\\basic_interface\\world_close_on.bmp", BUTTON_STATE_PRESSED, 0);
-  closeButton->SetSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
+  closeButton->CreateWithSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
   closeButton->Move(x, 0);
   closeButton->SetId(ID_CLOSE);
   closeButton->SetTooltip("ctrl+`");
@@ -1849,7 +1849,7 @@ void UIRoMapWnd::OnCreate(int, int) {
     std::string checked = "유저인터페이스\\checkbox_1.bmp";
     std::string unchecked = "유저인터페이스\\checkbox_0.bmp";
     this->m_labelCheck = new (std::nothrow) UICheckBox();
-    this->m_labelCheck->SetSize(80, 12);
+    this->m_labelCheck->CreateWithSize(80, 12);
     this->m_labelCheck->SetImages(checked.c_str(), unchecked.c_str(), LookupMessage(MSI_WORLDMAP_MSG1));
     this->m_labelCheck->SetId(ID_STATUS);
     x -= 82;
@@ -1862,7 +1862,7 @@ void UIRoMapWnd::OnCreate(int, int) {
     this->m_searchButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviSearch_A.bmp", BUTTON_STATE_NORMAL, 0);
     this->m_searchButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviSearch_B.bmp", BUTTON_STATE_HOVER, 0);
     this->m_searchButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviSearch_C.bmp", BUTTON_STATE_PRESSED, 0);
-    this->m_searchButton->SetSize(this->m_searchButton->BitmapWidth(), this->m_searchButton->BitmapHeight());
+    this->m_searchButton->CreateWithSize(this->m_searchButton->BitmapWidth(), this->m_searchButton->BitmapHeight());
     this->m_searchButton->Move(-100, -100);
     this->m_searchButton->SetId(ID_SEARCH);
     this->m_searchButton->SetTooltip(LookupMessage(MSI_NAVIGATION_SEARCH));
@@ -1872,14 +1872,14 @@ void UIRoMapWnd::OnCreate(int, int) {
     this->m_searchListButton->SetBitmap("유저인터페이스\\scroll0down.bmp", BUTTON_STATE_NORMAL, 0);
     this->m_searchListButton->SetBitmap("유저인터페이스\\scroll0down.bmp", BUTTON_STATE_HOVER, 0);
     this->m_searchListButton->SetBitmap("유저인터페이스\\scroll0down.bmp", BUTTON_STATE_PRESSED, 0);
-    this->m_searchListButton->SetSize(this->m_searchListButton->BitmapWidth(), this->m_searchListButton->BitmapHeight());
+    this->m_searchListButton->CreateWithSize(this->m_searchListButton->BitmapWidth(), this->m_searchListButton->BitmapHeight());
     this->m_searchListButton->Move(-100, -100);
     this->m_searchListButton->SetId(ID_BASE);
     this->m_searchListButton->SetTooltip(LookupMessage(MSI_WORLDMAP_NAVIGATION_SET));
     this->AddChild(this->m_searchListButton);
 
     this->m_searchEdit = new UIEditCtrl();
-    this->m_searchEdit->SetSize(200, 18);
+    this->m_searchEdit->CreateWithSize(200, 18);
     this->m_searchEdit->Move(-100, -100);
     this->m_searchEdit->maximum = 60;
     this->m_searchEdit->Background(232, 232, 232);

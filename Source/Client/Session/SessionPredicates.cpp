@@ -39,7 +39,7 @@ bool CSession::HasTrackedAchievement(int id) const {
 
 // OFFSET: 0x00E1D850
 // FUNCTION: fn_23852
-int CSession::IsType0Or4(int type) const {
+int CSession::IsNormalOrEndureDamage(int type) const {
   if (type == DMG_NORMAL || type == DMG_ENDURE) {
     return 1;
   }
@@ -66,7 +66,7 @@ int CSession::IsMonsterActor(CGameActor* actor) const {
 
 // OFFSET: 0x00E1DDB0
 // FUNCTION: fn_23880
-int CSession::IsLocalPlayerAid(std::uint32_t aid) const {
+int CSession::IsMyGuildId(std::uint32_t aid) const {
   if (aid == 0) {
     return 0;
   }
@@ -113,7 +113,7 @@ int CSession::HasSwapEquipmentItem(std::uint32_t id) const {
   }
 
   for (int i = 0; i < 10; ++i) {
-    if (id == this->swapCostumeItems[i].itemIndex || id == this->swapEquippedItems[i].itemIndex) {
+    if (id == this->swapEquippedItems[i].itemIndex || id == this->swapCostumeItems[i].itemIndex) {
       return 1;
     }
   }
@@ -123,7 +123,7 @@ int CSession::HasSwapEquipmentItem(std::uint32_t id) const {
 
 // OFFSET: 0x00DFBC00
 // FUNCTION: fn_23585
-int CSession::IsTreeGroupTwo(int job) const {
+int CSession::IsThirdJob(int job) const {
   if (job >= JT_RUNE_KNIGHT && job <= JT_MADOGEAR_B) {
     return true;
   }
@@ -163,7 +163,7 @@ int CSession::IsTreeGroupTwo(int job) const {
 
 // OFFSET: 0x00DFBCA0
 // FUNCTION: fn_23586
-bool CSession::IsTreeGroupThree(int job) const {
+bool CSession::IsFourthJob(int job) const {
   if (job >= JT_DRAGON_KNIGHT && job <= JT_FOURTH_JOB_END) {
     return true;
   }

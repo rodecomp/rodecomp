@@ -6,7 +6,7 @@
 
 // OFFSET: 0x00CD4E40
 // FUNCTION: fn_21276
-const char* ScriptMapName(std::string name) {
+const char* BaseMapName(std::string name) {
   // STATIC: 0x017203E0
   // GLOBAL: gl_24517
   static std::map<std::intptr_t, std::array<char, 16>> buffers;

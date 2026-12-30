@@ -30,7 +30,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   const int skillId = skill[0];
   int effectId;
   int motion;
-  g_session.GetSkillActionInfo2(skillId, effectId, motion);
+  g_session.GetSkillUseInfo(skillId, effectId, motion);
   float x;
   float z;
   mode->CellCenter(skill[2], skill[3], x, z);
@@ -253,7 +253,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   case NPC_LOCKON_LASER_ATK: {
     CEffect* effect = g_effectMgr->Spawn(0, EF_HAMMER_OF_GOD, x, height, z, 0, -1, 0, 0);
     if (effect != nullptr) {
-      effect->AdvanceFrame(0.4f);
+      effect->AdvanceByFraction(0.4f);
     }
     return;
   }
@@ -574,7 +574,7 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
 
 // OFFSET: 0x00CCC890
 // FUNCTION: fn_21197
-bool CGameActor::IsSkillWithoutAction(int skillId) {
+bool CGameActor::PlaysMotionOnSplashHit(int skillId) {
   switch (skillId) {
   case MG_NAPALMBEAT:
   case AC_SHOWER:
@@ -609,7 +609,7 @@ bool CGameActor::IsSkillWithoutAction(int skillId) {
     return true;
   }
 
-  return CSkillActionMgr::GetInstance()->IsSkillWithoutMotion(skillId);
+  return CSkillActionMgr::GetInstance()->PlaysMotionOnSplashHit(skillId);
 }
 
 // OFFSET: 0x00CCCA90
@@ -734,7 +734,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   vector3d targetPos;
   if (target != nullptr) {
     if (known) {
-      this->SendValueMessage(reinterpret_cast<int>(&target->placement.position), this->GetEffectCounter(skillId));
+      this->SendAttackRequest(reinterpret_cast<int>(&target->placement.position), this->GetSkillAnimal(skillId));
     }
 
     targetPos = target->placement.position;
@@ -797,7 +797,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
 
   int castEffect;
   int motion;
-  g_session.GetSkillActionInfo2(skillId, castEffect, motion);
+  g_session.GetSkillUseInfo(skillId, castEffect, motion);
   if (!this->KeepsSkillAttackSpeed(skillId)) {
     this->SetModifyFactorOfmotionSpeed(attackSpeed);
   }
@@ -1054,13 +1054,13 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     switch (skillId) {
     case MO_TRIPLEATTACK:
       this->SetSequenceInterval(4);
-      this->SetFrameSequence(0x58, 0, 7, 0x58, 7, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+      this->SetFrameSequence(0x58, 0, 7, 0x58, 7, 1, g_session.GetComboDelay(this->render.accountId), 0);
       break;
     case MO_CHAINCOMBO:
       if (this->sex == 0) {
-        this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+        this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.GetComboDelay(this->render.accountId), 0);
       } else {
-        this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+        this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.GetComboDelay(this->render.accountId), 0);
       }
       static_cast<CAbleToMakeEffect*>(target)->LaunchEffect(EF_TEIHIT1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       this->LaunchEffect(EF_GUMGANG3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -1068,7 +1068,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       break;
     case MO_COMBOFINISH:
       this->SetSequenceInterval(6);
-      this->SetFrameSequence(0x60, 1, 2, 0x60, 2, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+      this->SetFrameSequence(0x60, 1, 2, 0x60, 2, 1, g_session.GetComboDelay(this->render.accountId), 0);
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
       g_soundMgr->PlayWave("effect\\mon_맹룡과강.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       this->LaunchEffect(EF_GUMGANG3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -1082,7 +1082,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       break;
     case CH_TIGERFIST:
       this->SetSequenceInterval(6);
-      this->SetFrameSequence(0x60, 4, 4, 0x60, 4, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+      this->SetFrameSequence(0x60, 4, 4, 0x60, 4, 1, g_session.GetComboDelay(this->render.accountId), 0);
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
       this->LaunchEffect(EF_BASH3D2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       this->LaunchEffect(EF_GUMGANG3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -1105,11 +1105,11 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       break;
     case SR_DRAGONCOMBO:
       this->SetSequenceInterval(6);
-      this->SetFrameSequence(0x60, 4, 4, 0x60, 4, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+      this->SetFrameSequence(0x60, 4, 4, 0x60, 4, 1, g_session.GetComboDelay(this->render.accountId), 0);
       break;
     case SR_FALLENEMPIRE:
       this->SetSequenceInterval(6);
-      this->SetFrameSequence(0x60, 3, 3, 0x60, 3, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+      this->SetFrameSequence(0x60, 3, 3, 0x60, 3, 1, g_session.GetComboDelay(this->render.accountId), 0);
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
       g_soundMgr->PlayWave("effect\\SR_FALLENEMPIRE.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       g_effectMgr->Spawn(target->render.accountId, EF_NEW_FALLENEMPIRE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1117,8 +1117,8 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       break;
     case SR_EARTHSHAKER:
       this->SetSequenceInterval(6);
-      this->SetFrameSequence(0x60, 1, 2, 0x60, 2, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
-      if (!this->HasId(EF_ELECTRIC4)) {
+      this->SetFrameSequence(0x60, 1, 2, 0x60, 2, 1, g_session.GetComboDelay(this->render.accountId), 0);
+      if (!this->HasEffect(EF_ELECTRIC4)) {
         g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
         g_soundMgr->PlayWave("effect\\SR_EARTHSHAKER.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
         this->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -1139,7 +1139,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     case SR_SKYNETBLOW:
     case SR_TIGERCANNON:
       this->SetSequenceInterval(6);
-      this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+      this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.GetComboDelay(this->render.accountId), 0);
       break;
     case MO_INVESTIGATE:
     case MO_FINGEROFFENSIVE:
@@ -1296,7 +1296,7 @@ void CGameActor::RemoveTotalDamageNumbers() {
 // FUNCTION: fn_48690
 bool CGameActor::SendSplashSkillDamage(CGameActor* target, int skillId, int motionSpeed, int damage, int cellX, int cellY, int level) {
   if (target != nullptr) {
-    if (!this->IsSkillWithoutAction(skillId)) {
+    if (!this->PlaysMotionOnSplashHit(skillId)) {
       const float speed = static_cast<float>(motionSpeed) / 288.0f;
       unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
       int effect = -1;
@@ -1358,7 +1358,7 @@ bool CGameActor::SendSplashSkillDamage(CGameActor* target, int skillId, int moti
 // FUNCTION: fn_48691
 bool CGameActor::SendSplashEndureSkillDamage(CGameActor* target, int skillId, int motionSpeed, int damage, int cellX, int cellY, int level) {
   if (target != nullptr) {
-    if (!this->IsSkillWithoutAction(skillId)) {
+    if (!this->PlaysMotionOnSplashHit(skillId)) {
       unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
       ActorDamageMessage message(
         std::integral_constant<int, 2>(), 0x61, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, -1, -1, level, static_cast<float>(motionSpeed) / 288.0f,
@@ -1407,7 +1407,7 @@ bool CGameActor::KeepsSkillMotion(int skillId, int type) {
 
 // OFFSET: 0x00CABE60
 // FUNCTION: fn_21039
-int CGameActor::ActionBase(int state) {
+int CGameActor::MonsterActionBase(int state) {
   int base = MONSTER_SPRITE_ACTION_ATTACK;
   switch (state) {
   case ST_STAND:

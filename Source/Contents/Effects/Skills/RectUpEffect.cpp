@@ -239,7 +239,7 @@ void CRectUpEffect::UpdateParticle(CParticle* particle) {
 
 // OFFSET: 0x0070A0D0
 // FUNCTION: fn_46183
-void CRectUpEffect::UpdateParticlePositions(float x, float y, float z) {
+void CRectUpEffect::AddPillar(float x, float y, float z) {
   int index = 0;
   for (int angle = 45; angle <= 405; angle += 90, ++index) {
     CParticle* particle = CreateParticle(&this->positionVector, 5);

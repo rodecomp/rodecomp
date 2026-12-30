@@ -43,13 +43,13 @@ void UICheckBox::Paint() {
 
   switch (this->geometry.state) {
   case CHECKBOX_UNCHECKED: {
-    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_unchecked.c_str())));
+    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_unchecked.c_str())));
     this->DrawBitmap(0, (this->geometry.height - bitmap->image.height) / 2, bitmap, false);
     width = bitmap->image.width;
     break;
   }
   case CHECKBOX_CHECKED: {
-    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_checked.c_str())));
+    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_checked.c_str())));
     this->DrawBitmap(0, (this->geometry.height - bitmap->image.height) / 2, bitmap, false);
     width = bitmap->image.width;
     break;
@@ -157,11 +157,11 @@ void UICheckBox::SetImagesFitted(const char* checked, const char* unchecked, con
 
   int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   int bitmapWidth = 0;
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(checked)));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(checked)));
   if (bitmap) {
     bitmapWidth = std::max(bitmapWidth, bitmap->image.width);
   }
-  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(unchecked)));
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(unchecked)));
   if (bitmap) {
     bitmapWidth = std::max(bitmapWidth, bitmap->image.width);
   }
@@ -187,7 +187,7 @@ void UICheckBox::SetImagesFitted(const char* checked, const char* unchecked, con
 void UICheckBox::SetImages(const char* checked, const char* unchecked, const char* text) {
   this->m_checked = checked;
   this->m_unchecked = unchecked;
-  ResourceMgr::Instance().Load(Resolve(this->m_unchecked.c_str()));
+  ResourceMgr::Instance().Load(ResolveUiFileName(this->m_unchecked.c_str()));
   this->m_text = text ? text : "";
 
   if (!this->m_text.empty()) {
@@ -195,10 +195,10 @@ void UICheckBox::SetImages(const char* checked, const char* unchecked, const cha
     CBitmapRes* bitmap = nullptr;
     switch (this->geometry.state) {
     case CHECKBOX_UNCHECKED:
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_unchecked.c_str())));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_unchecked.c_str())));
       break;
     case CHECKBOX_CHECKED:
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_checked.c_str())));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_checked.c_str())));
       break;
     }
 
@@ -215,10 +215,10 @@ void UICheckBox::SetBitmaps(const char* checked, const char* unchecked) {
   this->m_checked = checked;
   this->m_unchecked = unchecked;
 
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_checked.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_checked.c_str())));
   this->geometry.width = bitmap->image.width;
   this->geometry.height = bitmap->image.height;
-  ResourceMgr::Instance().Load(Resolve(this->m_unchecked.c_str()));
+  ResourceMgr::Instance().Load(ResolveUiFileName(this->m_unchecked.c_str()));
 }
 
 // OFFSET: 0x00869760
@@ -246,10 +246,10 @@ void UICheckBox::FitToText() {
   CBitmapRes* bitmap = nullptr;
   switch (this->geometry.state) {
   case CHECKBOX_UNCHECKED:
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_unchecked.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_unchecked.c_str())));
     break;
   case CHECKBOX_CHECKED:
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_checked.c_str())));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->m_checked.c_str())));
     break;
   }
 

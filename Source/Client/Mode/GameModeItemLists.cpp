@@ -161,7 +161,7 @@ void CGameMode::ReceiveStorageItemAdd2(const unsigned char* data) {
       item.options[index] = options.values[index];
     }
     item.grade = grade;
-    g_session.AddCartItem(item, 1);
+    g_session.AddStorageItem(item, 1);
   };
   const auto* packet = reinterpret_cast<const ItemAddPacket*>(data);
   ItemRandomOptions options = {0};
@@ -219,12 +219,12 @@ static __forceinline void AddExchangePacketItem(int itemId, unsigned char type, 
   for (int index = 0; index < item.optionCount; ++index) {
     item.options[index] = options.values[index];
   }
-  g_session.AddItemSlot(item);
+  g_session.AddOtherExchangeItem(item);
 }
 
 // OFFSET: 0x00D1F770
 // FUNCTION: fn_21641
-void CGameMode::ReceiveItemSlot(const unsigned char* data) {
+void CGameMode::ReceiveExchangeItemAdd2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ItemAddSlotPacket*>(data);
   ItemRandomOptions options = {0};
   AddExchangePacketItem(packet->itemId, packet->type, packet->amount, packet->identified, packet->damaged,
@@ -234,7 +234,7 @@ void CGameMode::ReceiveItemSlot(const unsigned char* data) {
 
 // OFFSET: 0x00D1F970
 // FUNCTION: fn_21642
-void CGameMode::ReceiveItemSlotOptions(const unsigned char* data) {
+void CGameMode::ReceiveExchangeItemAdd3(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ItemAddSlotOptionsPacket*>(data);
   const ItemAddSlotPacket& item = packet->item;
   AddExchangePacketItem(item.itemId, item.type, item.amount, item.identified, item.damaged,
@@ -264,7 +264,7 @@ void CGameMode::ReceiveCartItemAdd2(const unsigned char* data) {
       item.options[index] = options.values[index];
     }
     item.grade = grade;
-    g_session.AddMerchantShopItem(item);
+    g_session.AddCartItem(item);
   };
   const auto* packet = reinterpret_cast<const ItemAddPacket*>(data);
   ItemRandomOptions options = {0};
@@ -295,7 +295,7 @@ void CGameMode::ReceiveCartItemAdd3(const unsigned char* data) {
       item.options[index] = options.values[index];
     }
     item.grade = grade;
-    g_session.AddMerchantShopItem(item);
+    g_session.AddCartItem(item);
   };
   const auto* packet = reinterpret_cast<const ItemAddOptionsPacket*>(data);
   AddMerchantShopPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified,
@@ -325,7 +325,7 @@ void CGameMode::ReceiveCartItemAdd4(const unsigned char* data) {
       item.options[index] = options.values[index];
     }
     item.grade = grade;
-    g_session.AddMerchantShopItem(item);
+    g_session.AddCartItem(item);
   };
   const auto* packet = reinterpret_cast<const ItemAddGradePacket*>(data);
   AddMerchantShopPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified,
@@ -355,7 +355,7 @@ void CGameMode::ReceiveStorageItemAdd3(const unsigned char* data) {
       item.options[index] = options.values[index];
     }
     item.grade = grade;
-    g_session.AddCartItem(item, 1);
+    g_session.AddStorageItem(item, 1);
   };
   const auto* packet = reinterpret_cast<const ItemAddOptionsPacket*>(data);
   AddCartPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified, packet->damaged,
@@ -385,7 +385,7 @@ void CGameMode::ReceiveStorageItemAdd4(const unsigned char* data) {
       item.options[index] = options.values[index];
     }
     item.grade = grade;
-    g_session.AddCartItem(item, 1);
+    g_session.AddStorageItem(item, 1);
   };
   const auto* packet = reinterpret_cast<const ItemAddGradePacket*>(data);
   AddCartPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified, packet->damaged,
@@ -459,7 +459,7 @@ namespace {
     for (int index = 0; index < item.optionCount; ++index) {
       item.options[index] = options.values[index];
     }
-    g_session.AddCartItem(item, 0);
+    g_session.AddStorageItem(item, 0);
   }
 
   // INLINED
@@ -512,7 +512,7 @@ namespace {
 
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
       const int petEgg = std::atoi(g_session.LookupClientItemByIdentity(g_session.petEggIndex).itemId.c_str());
-      if (!g_petEvolutionMgr->IsAutoFeeding(petEgg) && g_session.m_petAutoFeed == true) {
+      if (!g_petEvolutionMgr->CanAutoFeed(petEgg) && g_session.m_petAutoFeed == true) {
         g_session.SendPetAutoFeedOption(0);
       }
 
@@ -581,7 +581,7 @@ void CGameMode::ReceiveEquipListPart(unsigned char listType, int count, const un
     for (int index = 0; index < item.optionCount; ++index) {
       item.options[index] = options.values[index];
     }
-    g_session.AddMerchantShopItem(item);
+    g_session.AddCartItem(item);
 }(
         record.type, record.location, record.index, record.wearState, record.cards[0], record.cards[1], record.cards[2], record.cards[3], record.itemId,
         record.identified, record.damaged, record.refine, record.expireTime, record.bindOnEquip, record.sprite, record.etcTab, record.options, 0
@@ -649,7 +649,7 @@ void CGameMode::ReceiveEquipItemList(const unsigned char* packet) {
     for (int index = 0; index < item.optionCount; ++index) {
       item.options[index] = options.values[index];
     }
-    g_session.AddMerchantShopItem(item);
+    g_session.AddCartItem(item);
 }(
         record.type, record.location, record.index, record.wearState, record.cards[0], record.cards[1], record.cards[2], record.cards[3], record.itemId,
         record.identified, record.damaged, record.refine, record.expireTime, record.bindOnEquip, record.sprite, record.placeEtcTab, record.options, record.grade
@@ -680,13 +680,13 @@ void CGameMode::ReceiveItemListPart(unsigned char listType, int count, const uns
     switch (listType) {
     case INVTYPE_STORAGE:
     case INVTYPE_GUILD_STORAGE:
-      g_session.AddCartItem(item, 0);
+      g_session.AddStorageItem(item, 0);
       break;
     case INVTYPE_INVENTORY:
       g_session.UpdateInventoryItem(item, 0);
       break;
     case INVTYPE_CART:
-      g_session.AddMerchantShopItem(item);
+      g_session.AddCartItem(item);
       break;
     }
   }
@@ -711,7 +711,7 @@ void CGameMode::RefreshItemListWindow(unsigned char listType, bool partial) {
     g_windowMgr.RefreshItemWindows();
     break;
   case INVTYPE_CART:
-    g_session.RefreshMerchantItemWindow();
+    g_session.RefreshCartWindow();
     break;
   }
 }

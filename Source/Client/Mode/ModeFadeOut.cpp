@@ -19,7 +19,7 @@ std::uint32_t CMode::FadeOutMode(int showLogo) {
   while (elapsed < 255) {
     DrawAlphaRectangle(0, 0, g_renderer->viewport.width, g_renderer->viewport.height, elapsed << 24);
     if (showLogo != 0) {
-      CBitmapRes* logo = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("rag_logo.bmp")));
+      CBitmapRes* logo = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("rag_logo.bmp")));
       g_windowMgr.DrawBitmapResource(g_renderer->viewport.width - 192, g_renderer->viewport.height - 122, logo);
     }
     if (g_renderer->Draw()) {

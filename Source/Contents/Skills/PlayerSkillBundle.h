@@ -30,22 +30,22 @@ public:
   CSkillInfo GetAt(int position);
   std::uint32_t IndexKey(std::uint32_t id);
   std::optional<CSkillInfo*> FindIndexed(int id);
-  bool UpdatePending(const CSkillInfo& value);
-  CSkillInfo Pending(std::uint32_t id);
+  bool UpdateAutorunSkill(const CSkillInfo& value);
+  CSkillInfo AutorunSkill(std::uint32_t id);
   CSkillInfo* FindExtra(std::uint32_t id);
   bool HasExtra(std::uint32_t id);
   void ClearExtra();
   bool RemoveExtra(std::uint32_t id);
   void AddExtra(const CSkillInfo& value);
   void NumberExtra();
-  void AddGrouped(int group, const CSkillInfo& value);
-  void ClearGroups();
-  CSkillInfo* FindGrouped(std::uint32_t id);
-  int FindGroup(std::uint32_t id) const;
-  std::list<CSkillInfo>& Group(int group);
-  void ForEachGrouped(std::function<bool(const CSkillInfo&)> callback);
-  int GroupSize(int group) const;
-  int GroupedLevel(std::uint32_t id);
+  void AddTreeSkill(int group, const CSkillInfo& value);
+  void ClearTree();
+  CSkillInfo* FindTreeSkill(std::uint32_t id);
+  int FindTreePage(std::uint32_t id) const;
+  std::list<CSkillInfo>& TreePage(int group);
+  void ForEachTreeSkill(std::function<bool(const CSkillInfo&)> callback);
+  int TreePageSize(int group) const;
+  int TreeSkillLevel(std::uint32_t id);
   bool HasHigherLevel(std::uint32_t id);
   void RecordLevelChange(const CSkillInfo& value);
   std::pair<bool, int> PreviousLevel(int id) const;
@@ -58,18 +58,18 @@ public:
   void EraseChanged(int id);
   void MarkLevelChanges();
   void ResetFirstLevelChange();
-  void SetSkillValue(int id, int value);
+  void SetUseLevel(int id, int value);
 
   /* 0004 */ std::list<CSkillInfo> skills;
   /* 000C */ std::unordered_map<int, CSkillInfo*, SkillIdHash> index;
-  /* 002C */ std::map<int, std::list<CSkillInfo>> groups;
+  /* 002C */ std::map<int, std::list<CSkillInfo>> treePages;
   /* 0034 */ std::list<CSkillInfo> extra;
   /* 003C */ std::vector<int> extraIds;
   /* 0048 */ std::map<int, lcEXCInfo> levelChanges;
   /* 0050 */ std::map<int, bool> changed;
   /* 0058 */ std::vector<int> removals;
-  /* 0064 */ std::vector<int> skillValues;
-  /* 0070 */ std::list<CSkillInfo> pending;
+  /* 0064 */ std::vector<int> useLevels;
+  /* 0070 */ std::list<CSkillInfo> autorunSkills;
 
 private:
   CPlayerSkillBundle(const CPlayerSkillBundle&) = delete;

@@ -4,7 +4,7 @@
 
 // OFFSET: 0x00DAAB00
 // FUNCTION: fn_22575
-int GetSpriteLayerOrder(CImfRes* imfRes, int layer, int baseAction, int action, int motion) {
+int GetSpriteLayerByOrder(CImfRes* imfRes, int layer, int baseAction, int action, int motion) {
   constexpr int lastDrawOrderIndex = 8;
   const int order = lastDrawOrderIndex - layer;
   switch (action - baseAction) {

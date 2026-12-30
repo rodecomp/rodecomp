@@ -21,7 +21,7 @@ public:
   friend void OpenTextButtonLink(UITextButton* button);
   friend void ShowTextButtonTip(UITextButton* button);
   friend void ShowTextButtonItem(UITextButton* button);
-  friend void RequestTextButtonService(UITextButton* button);
+  friend void ShowTextButtonQuest(UITextButton* button);
   friend void OpenTextButtonNavigation(UITextButton* button);
 
   UITextButton();
@@ -37,8 +37,8 @@ public:
   void ResizeToText();
   void ResizeToTextClipped(int width, int height);
   void CenterIn(int width, int height);
-  const std::string& GetLine(std::size_t index) const;
-  int GetLinesCount() const;
+  const std::string& GetLinkArgument(std::size_t index) const;
+  int GetLinkArgumentCount() const;
 
   // INLINED
   void AddLine(std::string line) {

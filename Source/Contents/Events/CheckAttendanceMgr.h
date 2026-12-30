@@ -38,7 +38,7 @@ public:
   bool InsertReward(int day, int item, int count);
   bool Init();
   bool Load();
-  bool LoadLocal(std::string suffix);
+  bool LoadForServer(std::string suffix);
 
   /* 0004 */ bool m_isValid;
   /* 0008 */ int m_startDate;

@@ -98,7 +98,7 @@ void CWeatherEffect::AddMapWeather(std::string mapName, std::string weather) {
 
 // OFFSET: 0x00C7B6F0
 // FUNCTION: fn_20366
-vector3d CWeatherEffect::GetWindDirection() const {
+vector3d CWeatherEffect::GetSunDirection() const {
   vector3d direction = {0.0f, 0.0f, 0.0f};
   const float sine = ClientSine((this->counter >> 3) + 90);
   const float cosine = ClientCosine((this->counter >> 3) + 90);
@@ -275,7 +275,7 @@ void CWeatherEffect::StopSakura() {
 
 // OFFSET: 0x00C7C070
 // FUNCTION: fn_20377
-void CWeatherEffect::ExtendEffect() {
+void CWeatherEffect::StopSnow() {
   if (this->effect) {
     this->effect->SetStateDuration(this->effect->stateCnt + 300);
   }
@@ -415,7 +415,7 @@ void CMapSkyMgr::CreateClouds(const std::string& mapName) {
 // OFFSET: 0x005B95F0
 // FUNCTION: fn_03437
 void CMapSkyMgr::Apply(const std::string& mapName) {
-  std::string sky = ScriptMapName(mapName.c_str());
+  std::string sky = BaseMapName(mapName.c_str());
   unsigned char exists = 0;
   this->m_script->Call("IsExistMapSkyData", "s>b", sky.c_str(), &exists);
   if (exists == 0) {
@@ -461,7 +461,7 @@ CMapSkyMgr* Singleton<CMapSkyMgr>::s_instance = nullptr;
 
 // OFFSET: 0x00E5D100
 // FUNCTION: fn_24378
-void IgnoreNull() {
+void OnUnhandledException() {
 }
 
 // OFFSET: 0x00E5D110
@@ -552,7 +552,7 @@ MapNameDisplay::MapNameDisplay(std::string name, std::string subName, std::strin
       static_cast<int>(std::strlen(subName.c_str()))
     );
 
-    this->m_dc->SetAlpha(static_cast<unsigned char>(0xFF));
+    this->m_dc->SetAlphaFromLuminance(static_cast<unsigned char>(0xFF));
     this->m_startTime = timeGetTime();
   }
 }
@@ -669,7 +669,7 @@ MapInfo* CMapInfoMgr::FindMapInfo(std::string map) {
 
 // OFFSET: 0x006CEF60
 // FUNCTION: fn_06491
-const char* CMapInfoMgr::GetSignSubName(std::string map) {
+const char* CMapInfoMgr::GetSignMainTitle(std::string map) {
   const MapInfo* info = this->FindMapInfo(map);
   if (info != nullptr) {
     return info->m_sign.second.c_str();

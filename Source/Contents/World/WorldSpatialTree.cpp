@@ -55,7 +55,7 @@ WorldSpatialTree::~WorldSpatialTree() {
 
 // OFFSET: 0x00AC80C0
 // FUNCTION: fn_17664
-void CWorld::ClearChildren() {
+void CWorld::ClearSpatialChildren() {
   for (int index = 0; index < 4; ++index) {
     if (this->spatial.children[index]) {
       delete this->spatial.children[index];
@@ -66,7 +66,7 @@ void CWorld::ClearChildren() {
 
 // OFFSET: 0x00AC7460
 // FUNCTION: fn_52048
-void CWorld::MoveToCellEdge(vector3d& position) {
+void CWorld::MoveIntoAdjacentCell(vector3d& position) {
   const float size = static_cast<float>(this->terrain->cellSize);
   float offsetX = std::fmod(position.x + 10000.0f, size);
   float offsetZ = std::fmod(position.z + 10000.0f, size);

@@ -118,7 +118,7 @@ void CThrowItemEffect::InitCoinParticle(CParticle* particle) {
 
 // OFFSET: 0x00B7CD00
 // FUNCTION: fn_46333
-short CThrowItemEffect::CalculateTrajectoryOffset(CParticle* particle) {
+short CThrowItemEffect::GetSpreadAngle(CParticle* particle) {
   short offset = 0;
 
   if (this->id == EF_THROW_HAPPOKUNAI) {
@@ -201,7 +201,7 @@ void CThrowItemEffect::Open() {
       case EF_THROWITEM4:
         this->launchDelay = 5;
         particle->SetTexture("유저인터페이스\\item\\화염병.bmp");
-        this->InitFlameParticle(particle);
+        this->InitAcidDemonstrationParticle(particle);
         break;
       case EF_THROWITEM5:
         particle->SetTexture("유저인터페이스\\item\\버서크포션.bmp");
@@ -234,7 +234,7 @@ void CThrowItemEffect::Open() {
       case EF_THROWITEM4_1:
         this->launchDelay = 10;
         particle->SetTexture("유저인터페이스\\item\\염산병.bmp");
-        this->InitFlameParticle(particle);
+        this->InitAcidDemonstrationParticle(particle);
         break;
       case EF_THROW_BAKURETSU:
         particle->SetTexture("유저인터페이스\\item\\쿠나이_화.bmp");
@@ -340,7 +340,7 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
   case EF_THROWITEM4:
     this->launchDelay = 5;
     particle->SetTexture("유저인터페이스\\item\\화염병.bmp");
-    this->InitFlameParticle(particle);
+    this->InitAcidDemonstrationParticle(particle);
     break;
   case EF_THROWITEM5:
     particle->SetTexture("유저인터페이스\\item\\버서크포션.bmp");
@@ -373,7 +373,7 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
   case EF_THROWITEM4_1:
     this->launchDelay = 10;
     particle->SetTexture("유저인터페이스\\item\\염산병.bmp");
-    this->InitFlameParticle(particle);
+    this->InitAcidDemonstrationParticle(particle);
     break;
   case EF_THROW_BAKURETSU:
     particle->SetTexture("유저인터페이스\\item\\쿠나이_화.bmp");
@@ -413,7 +413,7 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
 
 // OFFSET: 0x00B7D3B0
 // FUNCTION: fn_19231
-void CThrowItemEffect::InitFlameParticle(CParticle* particle) {
+void CThrowItemEffect::InitAcidDemonstrationParticle(CParticle* particle) {
   this->effectLifetime = 300;
   this->arcHeight = 1.0f;
   this->InitTrajectory(particle);

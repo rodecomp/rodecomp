@@ -61,7 +61,7 @@ void CRendererDX7::SetLighting(const float* direction, const float* diffuse, con
 
 // OFFSET: 0x0055A210
 // FUNCTION: fn_02077
-void CRendererDX7::ClearDepth(int clearColor) {
+void CRendererDX7::Clear(int clearColor) {
   if (clearColor) {
     if (g_deviceOwnerDX7) {
       constexpr DWORD opaqueBlack = 0xFF000000u;
@@ -123,7 +123,7 @@ void CRendererDX7::DrawLightmappedPrimitive(LightmappedPrimitive* primitive) {
 
 // OFFSET: 0x0055AD50
 // FUNCTION: fn_02084
-void CRendererDX7::DrawAuxiliaryPrimitive(LightmappedCommand* primitive) {
+void CRendererDX7::DrawMultiTexturePrimitive(LightmappedCommand* primitive) {
   if (primitive->vertexCount <= 0) {
     return;
   }
@@ -190,9 +190,9 @@ void CRendererDX7::DrawNoDepthCustomBlendQueue() {
 
 // OFFSET: 0x0055C110
 // FUNCTION: fn_45496
-void CRendererDX7::DrawTopmostQueue() {
-  std::sort(this->topmostAlphaQueue.begin(), this->topmostAlphaQueue.end());
-  for (auto it = this->topmostAlphaQueue.begin(); it != this->topmostAlphaQueue.end(); ++it) {
+void CRendererDX7::DrawFloorAlphaQueue() {
+  std::sort(this->floorAlphaQueue.begin(), this->floorAlphaQueue.end());
+  for (auto it = this->floorAlphaQueue.begin(); it != this->floorAlphaQueue.end(); ++it) {
     RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
@@ -201,8 +201,8 @@ void CRendererDX7::DrawTopmostQueue() {
 
 // OFFSET: 0x0055C1B0
 // FUNCTION: fn_45497
-void CRendererDX7::DrawTopmostCustomBlendQueue() {
-  auto& queue = this->topmostCustomBlendQueue;
+void CRendererDX7::DrawFloorCustomBlendQueue() {
+  auto& queue = this->floorCustomBlendQueue;
   for (auto it = queue.begin(); it != queue.end(); ++it) {
     if (RenderCommand* command = *it) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
@@ -273,7 +273,7 @@ void CRendererDX7::DrawNoDepthAdditiveQueue() {
 
 // OFFSET: 0x0055BCD0
 // FUNCTION: fn_51052
-void CRendererDX7::DrawPostOpaqueQueue() {
+void CRendererDX7::DrawLightmapOverlayQueue() {
   std::sort(this->postOpaqueQueue.begin(), this->postOpaqueQueue.end(), RenderCommandTextureLess());
   for (auto it = this->postOpaqueQueue.begin(); it != this->postOpaqueQueue.end(); ++it) {
     RenderCommand* command = *it;
@@ -336,7 +336,7 @@ void CRendererDX7::FlushRenderList() {
       this->device->SetRenderState(D3DRENDERSTATE_ALPHAREF, 1);
       this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_ONE);
       this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_SRCALPHA);
-      this->DrawPostOpaqueQueue();
+      this->DrawLightmapOverlayQueue();
 
       this->device->SetRenderState(D3DRENDERSTATE_COLORKEYENABLE, TRUE);
       this->device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
@@ -353,7 +353,7 @@ void CRendererDX7::FlushRenderList() {
   this->device->SetRenderState(D3DRENDERSTATE_CULLMODE, D3DCULL_NONE);
   this->device->SetRenderState(D3DRENDERSTATE_ALPHAREF, 1);
   this->device->SetRenderState(D3DRENDERSTATE_ALPHABLENDENABLE, TRUE);
-  this->DrawAuxiliaryQueue();
+  this->DrawMultiTextureQueue();
   DWORD fogEnable = 0;
   DWORD zWrite = 0;
   this->device->GetRenderState(D3DRENDERSTATE_FOGENABLE, &fogEnable);
@@ -362,13 +362,13 @@ void CRendererDX7::FlushRenderList() {
   this->device->SetRenderState(D3DRENDERSTATE_ZWRITEENABLE, FALSE);
   this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_ONE);
   this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_ONE);
-  this->DrawTopmostCustomBlendQueue();
+  this->DrawFloorCustomBlendQueue();
   this->device->SetRenderState(D3DRENDERSTATE_FOGENABLE, fogEnable);
   this->device->SetRenderState(D3DRENDERSTATE_ZWRITEENABLE, zWrite);
   this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_SRCALPHA);
   this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_INVSRCALPHA);
   this->device->SetRenderState(D3DRENDERSTATE_ZENABLE, D3DZB_FALSE);
-  this->DrawTopmostQueue();
+  this->DrawFloorAlphaQueue();
   this->device->SetRenderState(D3DRENDERSTATE_ZENABLE, D3DZB_TRUE);
   {
     DWORD depthWrite = 0;

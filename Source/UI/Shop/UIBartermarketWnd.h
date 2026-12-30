@@ -22,14 +22,14 @@ public:
   void OnWheel(int delta) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void DrawEntryFrames(const BarterMarketEntry& entry, int row);
-  void DrawHoverRegion(int x, int y);
-  bool Purchase();
+  void DrawSelectedRow(int x, int y);
+  bool ValidatePurchase();
   int GetInventoryItemCount(int itemId);
   int GetInventoryItemCount(int itemId, int refine);
   void UpdateScrollBar();
   void DrawBackground();
   std::pair<bool, BarterMarketEntry> GetEntryAt(int x, int y);
-  std::pair<bool, BarterMarketEntry> GetEntryOrChunkAt(int x, int y);
+  std::pair<bool, BarterMarketEntry> GetEntryOrRequiredItemAt(int x, int y);
   int GetEntryIndexAt(int x, int y);
   bool IsInEntryArea(int x, int y);
   bool ExceedsItemLimit(int count, int added);
@@ -59,10 +59,10 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void DrawBackground();
   void DrawEntryFrames(const BarterMarketEntry& entry, int row);
-  void DrawHoverRegion(int x, int y);
+  void DrawSelectedRow(int x, int y);
   void UpdateScrollBar();
   std::pair<bool, BarterMarketEntry> GetEntryAt(int x, int y);
-  std::pair<bool, BarterMarketEntry> GetEntryOrChunkAt(int x, int y);
+  std::pair<bool, BarterMarketEntry> GetEntryOrRequiredItemAt(int x, int y);
   int GetEntryIndexAt(int x, int y);
   bool IsInEntryArea(int x, int y);
 
@@ -86,7 +86,7 @@ public:
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-  bool Purchase();
+  bool ValidatePurchase();
   bool HasInventoryItems(int itemId, int count);
   bool IsItemArea(int x, int y) const;
   bool IsItemOrPriceArea(int x, int y) const;

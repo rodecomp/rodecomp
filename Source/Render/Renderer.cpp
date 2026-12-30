@@ -28,25 +28,25 @@ int s_hourlyBannerAlpha;
 
 // OFFSET: 0x0055D150
 // FUNCTION: fn_02097
-float CRenderer::ScaleDistance(float distance) const {
+float CRenderer::SpriteScaleFromRhw(float distance) const {
   return (this->viewport.scaleX * distance) / 7.0f;
 }
 
 // OFFSET: 0x0055D170
 // FUNCTION: fn_02098
-float CRenderer::UiScaleX() const {
+float CRenderer::ScreenScaleX() const {
   return this->viewport.uiScaleX;
 }
 
 // OFFSET: 0x0055D180
 // FUNCTION: fn_02099
-float CRenderer::UiScaleY() const {
+float CRenderer::ScreenScaleY() const {
   return this->viewport.uiScaleY;
 }
 
 // OFFSET: 0x0055A920
 // FUNCTION: fn_02081
-void CRenderer::DrawBattleFieldIcon() {
+void CRenderer::DrawBattleFieldScore() {
   if (g_session.m_score1 < 0 || g_session.m_score2 < 0) {
     return;
   }
@@ -118,7 +118,7 @@ void CRenderer::DrawBattleFieldIcon() {
 
 // OFFSET: 0x0055A7E0
 // FUNCTION: fn_46353
-void CRenderer::DrawHourlyBanner() {
+void CRenderer::DrawGameGrade() {
   SYSTEMTIME now;
   GetLocalTime(&now);
   if (now.wMinute == 0 && now.wSecond == 0 && s_hourlyBannerState == HOURLY_BANNER_HIDDEN) {
@@ -157,7 +157,7 @@ void CRenderer::DrawHourlyBanner() {
 // FUNCTION: fn_02112
 void CRenderer::DrawOverlays() {
   if (g_serviceType == ServiceKorea) {
-    this->DrawHourlyBanner();
+    this->DrawGameGrade();
   }
 
   if (g_session.showTimer != 0) {
@@ -169,7 +169,7 @@ void CRenderer::DrawOverlays() {
   }
 
   if (g_session.GetBattleFieldMode() == 1) {
-    this->DrawBattleFieldIcon();
+    this->DrawBattleFieldScore();
   }
 
   if (!g_serviceOptions.Get(TT_EFFECT_ON_OFF) || g_screenShakeDuration <= 0 || g_screenShakeMode == SCREEN_SHAKE_ILLUSION || !this->LockBackBuffer()) {

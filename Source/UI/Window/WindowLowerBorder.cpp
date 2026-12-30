@@ -65,10 +65,10 @@ CBitmapRes* UIWindow::LoadStyledBitmap(int style, const char* format, const char
   if (style > 0) {
     if (format && std::strlen(format) != 0) {
       std::string filename = FormatOwnedString(format, style);
-      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(filename.c_str())));
+      bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(filename.c_str())));
     }
   } else if (name && std::strlen(name) != 0) {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   }
   return bitmap;
 }

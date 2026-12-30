@@ -26,7 +26,7 @@ class CEfstAction_SKY_ENCHANT : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SKE_SKY_SUN : public CSkillAction {
@@ -59,21 +59,21 @@ class CEfstAction_RISING_SUN : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_NOON_SUN : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_SUNSET_SUN : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SKE_NOON_BLAST : public CSkillAction {
@@ -97,21 +97,21 @@ class CEfstAction_RISING_MOON : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_MIDNIGHT_MOON : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_DAWN_MOON : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SKE_MIDNIGHT_KICK : public CSkillAction {
@@ -150,7 +150,7 @@ class CEfstAction_STAR_BURST : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
+  void OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CSkillAction_SKE_STAR_CANNON : public CSkillAction {
@@ -221,7 +221,7 @@ void CEfstAction_SKY_ENCHANT::OnEfstEnd(int efstId, int argument2, int argument3
 
 // OFFSET: 0x00797BB0
 // FUNCTION: fn_08822
-void CEfstAction_SKY_ENCHANT::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_SKY_ENCHANT::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_enchanting_sky_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -373,7 +373,7 @@ void CEfstAction_RISING_SUN::OnEfstEnd(int efstId, int argument2, int argument3,
 
 // OFFSET: 0x007990D0
 // FUNCTION: fn_08835
-void CEfstAction_RISING_SUN::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_RISING_SUN::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -402,7 +402,7 @@ void CEfstAction_NOON_SUN::OnEfstEnd(int efstId, int argument2, int argument3, i
 
 // OFFSET: 0x00799600
 // FUNCTION: fn_08838
-void CEfstAction_NOON_SUN::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_NOON_SUN::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_03"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -431,7 +431,7 @@ void CEfstAction_SUNSET_SUN::OnEfstEnd(int efstId, int argument2, int argument3,
 
 // OFFSET: 0x00799B30
 // FUNCTION: fn_08841
-void CEfstAction_SUNSET_SUN::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_SUNSET_SUN::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_05"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -513,7 +513,7 @@ void CEfstAction_RISING_MOON::OnEfstEnd(int efstId, int argument2, int argument3
 
 // OFFSET: 0x0079A580
 // FUNCTION: fn_08849
-void CEfstAction_RISING_MOON::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_RISING_MOON::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -542,7 +542,7 @@ void CEfstAction_MIDNIGHT_MOON::OnEfstEnd(int efstId, int argument2, int argumen
 
 // OFFSET: 0x0079AAB0
 // FUNCTION: fn_08852
-void CEfstAction_MIDNIGHT_MOON::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_MIDNIGHT_MOON::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_03"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -571,7 +571,7 @@ void CEfstAction_DAWN_MOON::OnEfstEnd(int efstId, int argument2, int argument3, 
 
 // OFFSET: 0x0079AFE0
 // FUNCTION: fn_08855
-void CEfstAction_DAWN_MOON::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_DAWN_MOON::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
     CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_05"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -684,7 +684,7 @@ void CEfstAction_STAR_BURST::OnEfstEnd(int efstId, int argument2, int argument3,
 
 // OFFSET: 0x0079B630
 // FUNCTION: fn_08870
-void CEfstAction_STAR_BURST::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
+void CEfstAction_STAR_BURST::OnEfstReapply(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   this->OnEfstBegin(efstId, value, 0, 0, actor, false);
 }
 

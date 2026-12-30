@@ -56,7 +56,7 @@ public:
   int GetPacketSize(int id);
   bool IsFixedLengthPacket(int id);
   bool ReadPacket(void* output, unsigned short* bytes);
-  bool CheckConnectionRuntime();
+  bool AreSocketFunctionsIntact();
   /* 006C */ unsigned char m_replayMode;
 };
 

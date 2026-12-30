@@ -21,7 +21,7 @@ void CRes::OnProcess() {
 
 // OFFSET: 0x00745280
 // FUNCTION: fn_07758
-bool CRes::IsTransient() {
+bool CRes::IsAnimated() {
   return false;
 }
 

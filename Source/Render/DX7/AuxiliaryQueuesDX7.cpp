@@ -4,15 +4,15 @@
 
 // OFFSET: 0x0055BE40
 // FUNCTION: fn_02093
-void CRendererDX7::DrawAuxiliaryQueue() {
+void CRendererDX7::DrawMultiTextureQueue() {
   constexpr DWORD baseTextureStage = 0;
   constexpr DWORD lightmapStage = 1;
   constexpr DWORD thirdTextureStage = 2;
-  if (this->auxiliaryQueue.empty()) {
+  if (this->multiTextureQueue.empty()) {
     return;
   }
 
-  std::sort(this->auxiliaryQueue.begin(), this->auxiliaryQueue.end(), [](const LightmappedCommand* left, const LightmappedCommand* right) {
+  std::sort(this->multiTextureQueue.begin(), this->multiTextureQueue.end(), [](const LightmappedCommand* left, const LightmappedCommand* right) {
     if (left->texture == right->lightmap) {
       return left->lightmap < right->lightmap;
     }
@@ -34,13 +34,13 @@ void CRendererDX7::DrawAuxiliaryQueue() {
   this->device->SetTextureStageState(baseTextureStage, D3DTSS_ADDRESS, D3DTADDRESS_WRAP);
   this->device->SetTextureStageState(lightmapStage, D3DTSS_ADDRESS, D3DTADDRESS_CLAMP);
 
-  for (auto it = this->auxiliaryQueue.begin(); it != this->auxiliaryQueue.end(); ++it) {
+  for (auto it = this->multiTextureQueue.begin(); it != this->multiTextureQueue.end(); ++it) {
     LightmappedCommand* command = *it;
 
     if (command->vertexCount > 0) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       this->BindLightmap(static_cast<CTextureDX7*>(command->lightmap));
-      command->DrawAuxiliary(this->device);
+      command->DrawMultiTexture(this->device);
     }
   }
 

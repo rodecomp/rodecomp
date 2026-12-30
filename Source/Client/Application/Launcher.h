@@ -20,6 +20,6 @@ extern RECT g_windowDragRect;
 extern POINT g_windowDragStart;
 extern RECT Rect;
 
-HANDLE StartClientProcess(char* program);
+HANDLE StartProgramWithLaunchArguments(char* program);
 
 #endif

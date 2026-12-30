@@ -34,7 +34,7 @@ static float PerpendicularAngle(ScreenPoint direction) {
 
 // OFFSET: 0x00918380
 // FUNCTION: fn_12594
-void UIRoMapWnd::DrawDashedArrow(
+void UIRoMapWnd::DrawFlyingShip(
   ScreenPoint start, ScreenPoint end, int stepWidth, int thickness, CTexture* body, int headSize, CTexture* head, float progress, std::uint32_t color,
   int offset
 ) {
@@ -100,7 +100,7 @@ std::uint32_t g_roMapRecordColors[12] = {
 
 // OFFSET: 0x00918190
 // FUNCTION: fn_12591
-void UIRoMapWnd::DrawRecordAreas() {
+void UIRoMapWnd::DrawPartyAreas() {
   int color = 0;
   for (std::list<WorldViewRecord>::const_iterator it = this->m_records.begin(); it != this->m_records.end(); ++it) {
     if (g_worldViewMgr.currentWorld != it->worldIndex) {

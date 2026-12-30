@@ -6,7 +6,7 @@
 
 // OFFSET: 0x00AB2720
 // FUNCTION: fn_45433
-void CWebBrowser::EnterInput() {
+void CWebBrowser::ReleaseCursorConfinement() {
   if (g_serviceOptions.Get(ServiceOption::ConfineCursor) == 0) {
     return;
   }
@@ -22,7 +22,7 @@ void CWebBrowser::EnterInput() {
 
 // OFFSET: 0x00AB3350
 // FUNCTION: fn_45440
-void CWebBrowser::RestoreInput() {
+void CWebBrowser::RestoreCursorConfinement() {
   if (this->restoreOption == 0) {
     return;
   }

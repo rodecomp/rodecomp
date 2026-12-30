@@ -157,10 +157,10 @@ void CSession::SetExchangeItem(ITEM_INFO item) {
 
 // OFFSET: 0x00E00320
 // FUNCTION: fn_23639
-void CSession::AddItemSlot(ITEM_INFO item) {
+void CSession::AddOtherExchangeItem(ITEM_INFO item) {
   for (int slot = 0; slot < 10; ++slot) {
-    if (this->m_itemSlots[slot].quantity == 0) {
-      this->m_itemSlots[slot] = item;
+    if (this->m_otherExchangeItems[slot].quantity == 0) {
+      this->m_otherExchangeItems[slot] = item;
       break;
     }
   }
@@ -172,28 +172,28 @@ void CSession::AddItemSlot(ITEM_INFO item) {
 
 // OFFSET: 0x00E003D0
 // FUNCTION: fn_23640
-SessionShop* CSession::GetShop(int shopId) {
-  const auto found = this->m_shops.find(shopId);
-  if (found != this->m_shops.end()) {
+SessionShop* CSession::GetModifiedItemSkillList(int shopId) {
+  const auto found = this->m_modifiedItemSkillLists.find(shopId);
+  if (found != this->m_modifiedItemSkillLists.end()) {
     return &found->second;
   }
 
-  this->m_shops[shopId] = SessionShop();
-  return &this->m_shops[shopId];
+  this->m_modifiedItemSkillLists[shopId] = SessionShop();
+  return &this->m_modifiedItemSkillLists[shopId];
 }
 
 // OFFSET: 0x00E004D0
 // FUNCTION: fn_23641
-void CSession::SetShopFlag(int shopId, char flag) {
-  if (SessionShop* shop = this->GetShop(shopId)) {
+void CSession::SetModifiedItemSkillListFlag(int shopId, char flag) {
+  if (SessionShop* shop = this->GetModifiedItemSkillList(shopId)) {
     shop->flag = static_cast<unsigned char>(flag);
   }
 }
 
 // OFFSET: 0x00E004F0
 // FUNCTION: fn_23642
-void CSession::SetShopItem(int shopId, unsigned int index, int itemId, int first, int second) {
-  SessionShop* shop = this->GetShop(shopId);
+void CSession::AddModifiedItemSkillEntry(int shopId, unsigned int index, int itemId, int first, int second) {
+  SessionShop* shop = this->GetModifiedItemSkillList(shopId);
   if (shop == nullptr) {
     return;
   }
@@ -295,7 +295,7 @@ int CSession::GetPlayerSkillMode() const {
 
 // OFFSET: 0x00E01670
 // FUNCTION: fn_23647
-void CSession::UnflagInventoryItem(int id) {
+void CSession::UnlockInventoryItem(int id) {
   for (ITEM_INFO& entry : this->m_inventoryItems) {
     if (entry.itemIndex == static_cast<std::uint32_t>(id)) {
       entry.flagged = 0;
@@ -306,8 +306,8 @@ void CSession::UnflagInventoryItem(int id) {
 
 // OFFSET: 0x00E016A0
 // FUNCTION: fn_23648
-void CSession::UnflagMerchantShopItem(int id) {
-  for (ITEM_INFO& entry : this->m_merchantShopItems) {
+void CSession::UnlockCartItem(int id) {
+  for (ITEM_INFO& entry : this->m_cartItems) {
     if (entry.itemIndex == static_cast<std::uint32_t>(id)) {
       entry.flagged = 0;
       break;
@@ -317,8 +317,8 @@ void CSession::UnflagMerchantShopItem(int id) {
 
 // OFFSET: 0x00E016D0
 // FUNCTION: fn_23649
-void CSession::UnflagCartItem(int id) {
-  for (ITEM_INFO& entry : this->m_cartItems) {
+void CSession::UnlockStorageItem(int id) {
+  for (ITEM_INFO& entry : this->m_storageItems) {
     if (entry.itemIndex == static_cast<std::uint32_t>(id)) {
       entry.flagged = 0;
       break;
@@ -488,17 +488,17 @@ BOOL CSession::LoadMapObjectLightTable() {
 // FUNCTION: fn_23491
 BOOL CSession::LoadExceptionMinimapNameTable() {
   std::vector<char*> tokens;
-  this->m_navigationForbiddenMaps.clear();
-  this->m_navigationForbiddenMaps.reserve(512);
+  this->m_minimapForbiddenMaps.clear();
+  this->m_minimapForbiddenMaps.reserve(512);
 
   CCommonObject& storage = this->m_tableLoader;
   const bool loaded = storage.LoadTokens(tokens, "ExceptionMinimapNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
 
   for (auto token = tokens.begin(); token != tokens.end(); ++token) {
-    this->m_navigationForbiddenMaps.push_back(std::string(*token));
+    this->m_minimapForbiddenMaps.push_back(std::string(*token));
   }
 
-  std::sort(this->m_navigationForbiddenMaps.begin(), this->m_navigationForbiddenMaps.end());
+  std::sort(this->m_minimapForbiddenMaps.begin(), this->m_minimapForbiddenMaps.end());
   return loaded;
 }
 

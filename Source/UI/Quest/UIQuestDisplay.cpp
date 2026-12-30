@@ -18,7 +18,7 @@
 // OFFSET: 0x00948D10
 // FUNCTION: fn_12881
 void UIQuestDisplay::Create(int width, int height) {
-  this->SetSize(width, height);
+  this->CreateWithSize(width, height);
 }
 
 // OFFSET: 0x0094A400
@@ -52,17 +52,17 @@ void UIQuestDisplay::Paint() {
 
     std::string description = info.m_descriptions.empty() ? std::string("") : info.summary;
     description = StripColorCodes(description.c_str(), description.size());
-    description = DisplayUrlTextTag(description);
-    description = DisplayNavigationTextTag(description);
-    description = DisplayTipBoxTextTag(description);
-    description = DisplayItemTextTag(description);
+    description = StripUrlTextTag(description);
+    description = StripNavigationTextTag(description);
+    description = StripTipBoxTextTag(description);
+    description = StripItemTextTag(description);
     description = RemoveTextLinkInfo(description);
     if (g_windowMgr.chatWnd) {
-      description = g_windowMgr.chatWnd->ConvertChat(description);
+      description = g_windowMgr.chatWnd->ResolveTextLinks(description);
     }
     CTagMgr* parser = g_navigationLinkParser;
     description = parser->DisplayNavigationLink(description);
-    description = DisplayQuestTextTag(description);
+    description = StripQuestTextTag(description);
 
     if (std::strlen(description.c_str()) > 30) {
       description = this->TruncateText(description.c_str(), 30);
@@ -97,17 +97,17 @@ void UIQuestDisplay::Paint() {
         }
 
         hunt = StripColorCodes(hunt.c_str(), hunt.size());
-        description = DisplayUrlTextTag(description);
-        description = DisplayNavigationTextTag(description);
-        description = DisplayTipBoxTextTag(description);
-        description = DisplayItemTextTag(description);
+        description = StripUrlTextTag(description);
+        description = StripNavigationTextTag(description);
+        description = StripTipBoxTextTag(description);
+        description = StripItemTextTag(description);
         description = RemoveTextLinkInfo(description);
         if (g_windowMgr.chatWnd) {
-          description = g_windowMgr.chatWnd->ConvertChat(description);
+          description = g_windowMgr.chatWnd->ResolveTextLinks(description);
         }
         CTagMgr* linkParser = g_navigationLinkParser;
         description = linkParser->DisplayNavigationLink(description);
-        description = DisplayQuestTextTag(description);
+        description = StripQuestTextTag(description);
 
         if (info.m_huntMaxCount[index] > 0) {
           if (info.m_huntKillCount[index] != info.m_huntMaxCount[index]) {
@@ -346,7 +346,7 @@ void UIRenewDetailQuestInfoWnd::OnCreate(int, int) {
   this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
   this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_a.bmp", BUTTON_STATE_HOVER, 0);
   this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_closeButton->SetSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
+  this->m_closeButton->CreateWithSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
   this->m_closeButton->Move(288, 388);
   this->m_closeButton->SetId(ID_CLOSE);
   this->AddChild(this->m_closeButton);

@@ -92,7 +92,7 @@ int __cdecl DirectDrawEnumeration::CompareModes(const void* left, const void* ri
 
 // OFFSET: 0x007EA0C0
 // FUNCTION: fn_09783
-HRESULT CALLBACK DirectDrawEnumeration::Mode(DDSURFACEDESC2* mode, void* context) {
+HRESULT CALLBACK DirectDrawEnumeration::AddMode(DDSURFACEDESC2* mode, void* context) {
   auto& record = *static_cast<DirectDrawDeviceRecord*>(context);
   DDSURFACEDESC2* replacement = new DDSURFACEDESC2[record.modeCount + 1];
   std::memcpy(replacement, record.modes, record.modeCount * sizeof(DDSURFACEDESC2));
@@ -106,7 +106,7 @@ HRESULT CALLBACK DirectDrawEnumeration::Mode(DDSURFACEDESC2* mode, void* context
 
 // OFFSET: 0x007E9C40
 // FUNCTION: fn_09778
-HRESULT CALLBACK DirectDrawEnumeration::Device(char*, char* name, D3DDEVICEDESC7* device, void* context) {
+HRESULT CALLBACK DirectDrawEnumeration::AddDevice(char*, char* name, D3DDEVICEDESC7* device, void* context) {
   const auto& source = *static_cast<DirectDrawDeviceRecord*>(context);
   ++g_directDrawModesSeen;
   auto& record = g_directDrawModes[g_directDrawModeCount];
@@ -209,9 +209,9 @@ BOOL WINAPI DirectDrawEnumeration::Adapter(GUID* guid, char* description, char*,
     record.primaryAdapter = 1;
   }
 
-  draw->EnumDisplayModes(0, nullptr, &record, Mode);
+  draw->EnumDisplayModes(0, nullptr, &record, AddMode);
   std::qsort(record.modes, record.modeCount, sizeof(DDSURFACEDESC2), CompareModes);
-  render->EnumDevices(Device, &record);
+  render->EnumDevices(AddDevice, &record);
   if (record.modes) {
     delete record.modes;
     record.modes = nullptr;

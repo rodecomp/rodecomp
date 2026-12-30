@@ -79,7 +79,7 @@ std::uint32_t LexiconBoundary::GetFlags(unsigned char character) const {
 
 // OFFSET: 0x00AC4EA0
 // FUNCTION: fn_17634
-bool LexiconBoundary::Matches(unsigned char previous, unsigned char current, unsigned char options) const {
+bool LexiconBoundary::IsBreakForbidden(unsigned char previous, unsigned char current, unsigned char options) const {
   if (previous == 0xDD) {
     return true;
   }
@@ -409,7 +409,7 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
     }
 
   storeLength:
-    if (start > text && this->Matches(*(start - 1), *start, static_cast<unsigned char>(options))) {
+    if (start > text && this->IsBreakForbidden(*(start - 1), *start, static_cast<unsigned char>(options))) {
       if (output && lengths[output] == 0) {
         lengths[output - 1] += run;
       } else {
@@ -482,7 +482,7 @@ int LexiconSerializer::SiblingCount(const LexiconNode* node) const {
 
 // OFFSET: 0x00AC4B70
 // FUNCTION: fn_51580
-std::uint32_t LexiconSerializer::InsertSubWord(LexiconNode* node, unsigned char length, std::uint32_t start) {
+std::uint32_t LexiconSerializer::SerializeUnbranched(LexiconNode* node, unsigned char length, std::uint32_t start) {
   LexiconNode* walk = node;
   unsigned char index;
   std::uint32_t next = start;
@@ -604,7 +604,7 @@ std::uint32_t LexiconSerializer::Serialize(LexiconNode* node, std::uint32_t offs
     this->buffer[current++] = diff.bytes.b0;
     unsigned char subWordLength = this->UnbranchedLength(walk);
     if (subWordLength > 1) {
-      next = this->InsertSubWord(walk, subWordLength, next);
+      next = this->SerializeUnbranched(walk, subWordLength, next);
     } else {
       this->buffer[next++] = walk->value;
 

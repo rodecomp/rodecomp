@@ -45,7 +45,7 @@ void UIIngredientInfoWnd::Move(int x, int y) {
 // FUNCTION: fn_04158
 void UILapineScrollBar::Paint() {
   const auto load = [](const char* name) {
-    return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+    return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(name)));
   };
   this->ClearSurface(0xFFFF00FF);
   if (this->maximum == 0) {
@@ -174,7 +174,7 @@ void UILapineBoxWnd::OnCreate(int, int) {
   this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_over.bmp", BUTTON_STATE_HOVER, 0);
   this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_dis.bmp", BUTTON_STATE_DISABLED, 0);
-  this->cancelButton->SetSize(this->cancelButton->BitmapWidth(), this->cancelButton->BitmapHeight());
+  this->cancelButton->CreateWithSize(this->cancelButton->BitmapWidth(), this->cancelButton->BitmapHeight());
   this->cancelButton->Move(280, 226);
   this->cancelButton->SetId(ID_CLOSE);
   this->AddChild(this->cancelButton);
@@ -184,7 +184,7 @@ void UILapineBoxWnd::OnCreate(int, int) {
   this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_over.bmp", BUTTON_STATE_HOVER, 0);
   this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_dis.bmp", BUTTON_STATE_DISABLED, 0);
-  this->makeButton->SetSize(this->makeButton->BitmapWidth(), this->makeButton->BitmapHeight());
+  this->makeButton->CreateWithSize(this->makeButton->BitmapWidth(), this->makeButton->BitmapHeight());
   this->makeButton->Move(340, 226);
   this->makeButton->SetId(ID_LAPINE_COMBINE_ITEMS);
   this->AddChild(this->makeButton);
@@ -194,7 +194,7 @@ void UILapineBoxWnd::OnCreate(int, int) {
   this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_over.bmp", BUTTON_STATE_HOVER, 0);
   this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_dis.bmp", BUTTON_STATE_DISABLED, 0);
-  this->moveButton->SetSize(this->moveButton->BitmapWidth(), this->moveButton->BitmapHeight());
+  this->moveButton->CreateWithSize(this->moveButton->BitmapWidth(), this->moveButton->BitmapHeight());
   this->moveButton->Move(213, 110);
   this->moveButton->SetId(ID_LAPINE_ADD_INGREDIENT);
   this->AddChild(this->moveButton);
@@ -221,7 +221,7 @@ void UILapineBox_IngredientListWnd::OnCreate(int width, int height) {
 void UIIngredientInfoWnd::Paint() {
   this->ClearSurface(0xFFF7F7);
   if (this->selected == 1) {
-    this->DrawBitmap(32, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\list_selected_item.bmp"))), false);
+    this->DrawBitmap(32, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\lapine\\list_selected_item.bmp"))), false);
   }
 
   std::string name;
@@ -231,7 +231,7 @@ void UIIngredientInfoWnd::Paint() {
     this->DrawItemAndQuantity(4, 3, this->item, 0, 0);
     this->DrawShadowedText(36, 9, name.c_str(), 0, 0, 0xE0E0E0, 0, 12, 0);
   } else {
-    this->DrawItemAndQuantityAuxiliary(2, 4, 3, this->item, this->item.identified, 0);
+    this->DrawTintedItemAndQuantity(2, 4, 3, this->item, this->item.identified, 0);
     this->DrawShadowedText(36, 9, name.c_str(), 0, 0x969696, 0xE0E0E0, 0, 12, 0);
   }
 }
@@ -239,7 +239,7 @@ void UIIngredientInfoWnd::Paint() {
 // OFFSET: 0x005FFF90
 // FUNCTION: fn_04156
 void UILapineBoxWnd::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\bg_lapine.bmp"))), true);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\lapine\\bg_lapine.bmp"))), true);
 
   if (this->title.size() > 0) {
     this->DrawTitleBar(false, this->title.c_str(), 0);
@@ -259,12 +259,12 @@ void UILapineBoxWnd::Paint() {
       x = position.first;
       y = position.second;
     }
-    this->DrawBitmap(x - 4, y + 11, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\shadow_item_off.bmp"))), true);
+    this->DrawBitmap(x - 4, y + 11, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\lapine\\shadow_item_off.bmp"))), true);
     this->DrawItemAndQuantity(x, y, this->items[index], 0, 0);
   }
 
   if (this->noticeTick + this->noticeDuration > timeGetTime()) {
-    this->DrawBitmap(6, 229, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\icon_notify.bmp"))), true);
+    this->DrawBitmap(6, 229, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\lapine\\icon_notify.bmp"))), true);
     this->DrawTextAt(25, 230, this->notice.c_str(), 0, 0, 12, 0xFF0000, 0, 0);
   }
 }
@@ -339,7 +339,7 @@ unsigned char UILapineBox_IngredientListWnd::AddIngredient(std::uint32_t id) {
   }
 
   UIIngredientInfoWnd* info = new UIIngredientInfoWnd();
-  info->SetSize(136, 30);
+  info->CreateWithSize(136, 30);
   info->SetIngredientItem(id);
   info->quantity = it->quantity;
   this->AddScrollChild(info);

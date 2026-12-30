@@ -124,7 +124,7 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
     this->m_stickButton->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_stickButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_stickButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_stickButton->SetSize(this->m_stickButton->BitmapWidth(), this->m_stickButton->BitmapHeight());
+    this->m_stickButton->CreateWithSize(this->m_stickButton->BitmapWidth(), this->m_stickButton->BitmapHeight());
     this->m_stickButton->Move(this->m_inputWidth + 1, 4);
     this->m_stickButton->SetId(ID_STICK_ON);
     this->AddChild(this->m_stickButton);
@@ -137,7 +137,7 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
     this->m_optionButton->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_optionButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_optionButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_optionButton->SetSize(this->m_optionButton->BitmapWidth(), this->m_optionButton->BitmapHeight());
+    this->m_optionButton->CreateWithSize(this->m_optionButton->BitmapWidth(), this->m_optionButton->BitmapHeight());
     this->m_optionButton->Move(this->m_inputWidth + 15, 5);
     this->m_optionButton->SetId(ID_OPTION);
     this->AddChild(this->m_optionButton);
@@ -149,7 +149,7 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
     this->m_miniButton->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_miniButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
     this->m_miniButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_miniButton->SetSize(this->m_miniButton->BitmapWidth(), this->m_miniButton->BitmapHeight());
+    this->m_miniButton->CreateWithSize(this->m_miniButton->BitmapWidth(), this->m_miniButton->BitmapHeight());
     this->m_miniButton->SetId(ID_MINI);
     this->AddChild(this->m_miniButton);
   }
@@ -160,7 +160,7 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_chatBox);
 
   this->m_resizer = new UIResizer();
-  this->m_resizer->SetSize(14, 14);
+  this->m_resizer->CreateWithSize(14, 14);
   this->m_resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->m_resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -191,7 +191,7 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
   }
 
   this->m_edit = new UIEditCtrl2();
-  this->m_edit->SetSize(100, 19);
+  this->m_edit->CreateWithSize(100, 19);
   this->m_edit->Move(-100, -100);
   this->AddChild(this->m_edit);
 

@@ -85,11 +85,11 @@ void CBmpObjWnd::OnCreate(int width, int height) {
 // OFFSET: 0x00821B50
 // FUNCTION: fn_10264
 void CSignBoardWnd::OnCreate(int width, int height) {
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\signboard\\bg_signboard.bmp")));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\signboard\\bg_signboard.bmp")));
   this->Resize(bitmap->image.width, bitmap->image.height);
   this->text = new (std::nothrow) UIStaticText();
 
-  this->text->SetSize(126, 14);
+  this->text->CreateWithSize(126, 14);
   this->text->Move(30, this->geometry.height / 2 - 7);
   this->text->SetTextFitted("");
   this->text->SetFont(0, 12, 0, 0);
@@ -100,7 +100,7 @@ void CSignBoardWnd::OnCreate(int width, int height) {
 // OFFSET: 0x00821C50
 // FUNCTION: fn_10265
 void CBmpObjWnd::Paint() {
-  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->path.c_str())));
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->path.c_str())));
   this->DrawBitmap(0, 0, bitmap, false);
 }
 
@@ -108,9 +108,9 @@ void CBmpObjWnd::Paint() {
 // FUNCTION: fn_10266
 void CSignBoardWnd::Paint() {
   this->ClearSurface(0xFFFF00FF);
-  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\signboard\\bg_signboard.bmp")));
+  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\signboard\\bg_signboard.bmp")));
   this->DrawBitmap(0, 0, background, false);
-  CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->iconPath.c_str())));
+  CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->iconPath.c_str())));
   this->DrawBitmap(5, 5, icon, true);
 }
 
@@ -120,13 +120,13 @@ void C3DCooRendering::Create() {
   switch (this->type) {
   case SIGNBOARD_BITMAP:
     this->window = new (std::nothrow) CBmpObjWnd();
-    this->window->SetSize(170, 170);
-    g_windowMgr.AddRenderedFront(this->window);
+    this->window->CreateWithSize(170, 170);
+    g_windowMgr.AddRenderedAtBack(this->window);
     break;
   case SIGNBOARD_TEXT:
     this->window = new (std::nothrow) CSignBoardWnd();
-    this->window->SetSize(162, 36);
-    g_windowMgr.AddRenderedFront(this->window);
+    this->window->CreateWithSize(162, 36);
+    g_windowMgr.AddRenderedAtBack(this->window);
     break;
   }
 }
@@ -166,7 +166,7 @@ void C3DCooRendering::Render(int argument) {
   float y;
   float reciprocalDepth;
   g_renderer->ProjectViewport(&this->placement.position.x, reinterpret_cast<const float*>(argument), &x, &y, &reciprocalDepth);
-  const float distance = g_renderer->ScaleDistance(reciprocalDepth);
+  const float distance = g_renderer->SpriteScaleFromRhw(reciprocalDepth);
   this->render.distanceScale = distance / g_heightScale;
   this->SetTlvert(x, y);
 }
@@ -180,7 +180,7 @@ void CIcon::Render(int argument) {
 // OFFSET: 0x00822060
 // FUNCTION: fn_46717
 void CBmpObjWnd::ResizeToBitmap() {
-  const CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->path.c_str())));
+  const CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->path.c_str())));
   this->Resize(bitmap->image.width, bitmap->image.height);
 }
 

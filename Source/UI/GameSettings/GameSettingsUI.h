@@ -86,7 +86,7 @@ public:
   // FUNCTION: fn_49425
   ~CUIGroup() override = default;
 
-  virtual void Apply();
+  virtual void ResetToDefault();
   virtual void Refresh() = 0;
 
   /* 0080 */ CUIStaticText* m_title;
@@ -98,7 +98,7 @@ public:
   CUIGroupEmblem();
   void OnCreate(int width, int height) override;
   void OnInit() override;
-  void Apply() override;
+  void ResetToDefault() override;
   void Refresh() override;
   void SetEnabled(bool enabled);
   void OnSelect(CUIRadioButton* button);
@@ -175,7 +175,7 @@ public:
   CUIGroupLogInOut();
   void OnCreate(int width, int height) override;
   void OnInit() override;
-  void Apply() override;
+  void ResetToDefault() override;
   void Refresh() override;
   void SetEnabled(bool enabled);
   void OnSelect(CUIRadioButton* button);
@@ -192,7 +192,7 @@ public:
   CUIGroupProcessPriority();
   void OnCreate(int width, int height) override;
   void OnInit() override;
-  void Apply() override;
+  void ResetToDefault() override;
   void Refresh() override;
   void OnSelect(CUIRadioButton* button);
   void SetPriority(int priorityClass);
@@ -211,7 +211,7 @@ public:
   CUIGroupRodexSpam();
   void OnCreate(int width, int height) override;
   void OnInit() override;
-  void Apply() override;
+  void ResetToDefault() override;
   void Refresh() override;
   void OnSelect(CUIRadioButton* button);
   void SetSpamAllowed(bool allowed);
@@ -228,7 +228,7 @@ public:
   CUIGroupSkin();
   void OnCreate(int width, int height) override;
   void OnInit() override;
-  void Apply() override;
+  void ResetToDefault() override;
   void Refresh() override;
   void OnSelect(CUIComboItem* item, const std::string& name);
   void BindItem(CUIComboItem* item, const std::string& name);
@@ -242,7 +242,7 @@ public:
   CUIGroupSound();
   void OnCreate(int width, int height) override;
   void OnInit() override;
-  void Apply() override;
+  void ResetToDefault() override;
   void Paint() override;
   void Refresh() override;
   void SetBgmEnabled(bool enabled);
@@ -322,7 +322,7 @@ public:
 
   void OnInit() override;
   void Paint() override;
-  virtual void Apply();
+  virtual void ResetToDefault();
   virtual void Refresh();
 };
 
@@ -346,7 +346,7 @@ public:
   CUIGraphicsPage();
   bool HasPendingChanges();
   void OnCreate(int width, int height) override;
-  bool IsModified();
+  bool NeedsRestart();
   void ApplySettings();
   int GetPendingBackend();
   void LoadAdapters();
@@ -370,8 +370,8 @@ public:
   virtual void BindOption(CUIOptionItem* item, const TALKTYPE& id) final;
   virtual void LoadOptions(int tab) final;
   virtual void RefreshOptions() final;
-  virtual bool SetOptionChecked(int id) final;
-  void RefreshHotkeyLabels();
+  virtual bool RefreshOption(int id) final;
+  void RefreshHotkeyTooltips();
   std::string GetHotkeyText(int tab, int index);
 
   /* 0080 */ CUIListBoxEx<CUIOptionItem, TALKTYPE>* m_optionList;
@@ -426,8 +426,8 @@ public:
   void UpdateApplyButton();
   GameSettingsUI::CUIListPage* AddListPage();
   void OnTabChanged(UIWindow* window);
-  bool IsTab4Selected();
-  void SelectTab4();
+  bool IsEtcTabSelected();
+  void SelectEtcTab();
   void OnBasicTabClick();
   void OnControlTabClick();
   void OnEffectTabClick();
@@ -435,7 +435,7 @@ public:
   void OnGraphicsTabClick();
   void RefreshOption(int id);
   void RefreshOptions();
-  void RefreshHotkeyLabels();
+  void RefreshHotkeyTooltips();
   void ResetToDefaults();
 
   /* 00D8 */ CUITitleBar* m_titleBar;

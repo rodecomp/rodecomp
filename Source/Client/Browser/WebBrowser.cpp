@@ -10,7 +10,7 @@
 // OFFSET: 0x00AB1DE0
 // FUNCTION: fn_17409
 CWebBrowser::CWebBrowser()
-    : browser(nullptr), externalEvents(nullptr), site(nullptr), host(nullptr), browserWindow(nullptr), cursorState(0), auxiliaryVisible(0),
+    : browser(nullptr), externalEvents(nullptr), site(nullptr), host(nullptr), browserWindow(nullptr), cursorState(0), addressBarVisible(0),
       screenWidth(GetSystemMetrics(SM_CXSCREEN)), screenHeight(GetSystemMetrics(SM_CYSCREEN)), cookie(0), rebar(nullptr), combo(nullptr), barHeight(0),
       width(0), height(0), restoreOption(0) {
   OutputDebugStringA("CWebBrowser() \n");
@@ -113,7 +113,7 @@ int CWebBrowser::AddressBarHeight() {
 
 // INLINED
 static int AuxiliaryHeightOf(CWebBrowser* browser) {
-  if (browser->rebar && browser->auxiliaryVisible != 0) {
+  if (browser->rebar && browser->addressBarVisible != 0) {
     RECT rectangle;
     GetClientRect(browser->rebar, &rectangle);
     return rectangle.bottom - rectangle.top + 4;

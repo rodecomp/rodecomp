@@ -23,7 +23,7 @@ public:
   void OnWheel(int value) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
-  void SetTextOffset(int x, int y);
+  void SetAlign(int x, int y);
   void SetBackgroundColor(std::uint32_t value);
   void SetBold(bool value);
   void SetTextColor(std::uint32_t value);

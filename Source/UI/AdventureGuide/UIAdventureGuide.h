@@ -33,7 +33,7 @@ public:
   void OnInit() override;
   virtual void Initialize();
 
-  void OnButtonClick();
+  void OnTitleIconClick();
   void OnClose();
   void OnSelectTab(AdventureGuide::CUITab* tab);
   void MarkQuest(int questId);
@@ -103,7 +103,7 @@ public:
   void BindItem(CUIItemInfo* item, const CItemData& data);
   void OnSelectItem(CUIItemInfo* item, const CItemData& data);
   void RequestNavigation();
-  void SearchNavigation();
+  void RequestPrivateAirplane();
   void ShowButtons(int visible);
 
   /* 0080 */ CUIListBoxEx<CUIItemInfo, CItemData>* itemList;
@@ -147,7 +147,7 @@ public:
   void OnSelectQuest(CUIQuestInfo* item, const CQuestInfo& data);
   void MarkQuest(int questId);
   void RequestNavigation();
-  void SearchNavigation();
+  void RequestPrivateAirplane();
   void ShowButtons(int visible);
 
   /* 0080 */ CUIListBoxEx<CUIQuestInfo, CQuestInfo>* questList;

@@ -30,7 +30,7 @@ struct vector3d {
   vector3d& operator-=(const vector3d& rhs);
   vector3d& operator*=(const float& f);
   vector3d operator*(const float& f);
-  void SetThirdColumn(const matrix& source);
+  void SetViewDirection(const matrix& source);
   void MatrixMult(const vector3d& point, const matrix& transform);
   void CrossProduct(const vector3d& a, const vector3d& b);
   float DotProduct(const vector3d& b) const;

@@ -35,7 +35,7 @@ public:
   int MaximumMotionCount(int layer) const;
   int LayerPriority(int layer, int action, int motion) const;
   int GetLayer(int priority, int action, int motion);
-  POINT GetLongPoint(int layer, int action, int motion);
+  POINT LayerOffset(int layer, int action, int motion);
 
 private:
   /* 0110 */ std::vector<std::vector<ImfData>> m_imfData;

@@ -146,7 +146,7 @@ void C3dGround15::DrawCellDecal(
 
 // OFFSET: 0x00AC1710
 // FUNCTION: fn_17588
-void C3dGround::DrawGrid(const float*, int, int, std::uint32_t) const {
+void C3dGround::DrawGridCell(const float*, int, int, std::uint32_t) const {
 }
 
 // OFFSET: 0x00AC1720
@@ -164,7 +164,7 @@ void C3dGround15::DrawGridDecal(
 
 // OFFSET: 0x00AC16D0
 // FUNCTION: fn_17587
-void C3dGround15::DrawGrid(
+void C3dGround15::DrawGridCell(
   const float* matrix, int column, int row, std::uint32_t color
 ) const {
   this->DrawGridDecal(
@@ -179,7 +179,7 @@ void C3dGround::DrawCellDecal(const float*, int, int, std::uint32_t, CTexture&, 
 
 // OFFSET: 0x00AC3610
 // FUNCTION: fn_17604
-void C3dGround15::DrawTerrainOverlay(
+void C3dGround15::DrawLargeCellDecal(
   const float* matrix, int column, int row, std::uint32_t color, CTexture* texture
 ) const {
   struct Point {

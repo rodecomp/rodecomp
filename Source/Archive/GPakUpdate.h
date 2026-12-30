@@ -50,7 +50,7 @@ namespace myGPack {
     bool RemoveObsoleteEntries();
     void BuildFreeBlocks();
     std::uint64_t Allocate(std::uint32_t size);
-    void CollectAuxiliary(std::vector<std::uint8_t>& output);
+    void SelectKeyBlock(std::vector<std::uint8_t>& output);
     bool CopyEntry(const PakName& name);
     bool StoreEntry(PakEntry& entry, const std::uint8_t* data);
     void AddSource(CGPakRead* source);

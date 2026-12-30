@@ -43,7 +43,7 @@ void CShadowExceed::Close() {
 
   CRenderObject* actor = FindRenderObject(this->actor);
   if (actor) {
-    while (static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_KAGEMUSYA) == true) {
+    while (static_cast<CAbleToMakeEffect*>(actor)->HasEffect(EF_KAGEMUSYA) == true) {
       actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_KAGEMUSYA, 0, 0, 0, 0, 0);
     }
   }
@@ -121,7 +121,7 @@ void CShadowExceed::OnProcess() {
     this->finishSpawned = 1;
     CRenderObject* actor = FindRenderObject(this->actor);
     if (actor) {
-      while (static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_KAGEMUSYA) == true) {
+      while (static_cast<CAbleToMakeEffect*>(actor)->HasEffect(EF_KAGEMUSYA) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_KAGEMUSYA, 0, 0, 0, 0, 0);
       }
       static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(EF_KAGEMUSYA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);

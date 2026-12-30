@@ -32,7 +32,7 @@ public:
   /* 00E4 */ RegisterPartyWndInfo* saved;
 
 private:
-  void NormalizeLevels();
+  void FillInvalidLevels();
   void RequestRegistration();
 };
 

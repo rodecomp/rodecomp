@@ -10,8 +10,8 @@ public:
   void PaintText() override;
   void Synchronize() override;
   void Trim() override;
-  void DrawLabel(int x, int y, const char* text);
-  void DrawOutlinedLabel(
+  void DrawInputText(int x, int y, const char* text);
+  void DrawEmboldenedInputText(
     int x, int y, const char* text, std::uint32_t color, std::uint32_t outline, int length, int family, int height, unsigned char bold
   );
 

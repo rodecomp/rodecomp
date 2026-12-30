@@ -219,7 +219,7 @@ void UIWindow::Destroy() {
 // FUNCTION: fn_16917
 UIWindow::~UIWindow() {
   this->Destroy();
-  g_windowMgr.UnregisterWindow(this);
+  g_windowMgr.UnregisterFromRedraw(this);
   g_windowMgr.ForgetWindowReferences(this);
 }
 
@@ -298,7 +298,7 @@ void UIWindow::RecordDrop(int x, int y, const ModeDragState& drag, int target) {
     return;
   }
 
-  if (g_windowMgr.WindowPolicy(5, this->geometry.id) == 0) {
+  if (g_windowMgr.GetReplayPolicy(5, this->geometry.id) == 0) {
     return;
   }
 
@@ -376,7 +376,7 @@ void UIWindow::RecordValues(int value, int argument1, int argument2, int argumen
 
 // OFFSET: 0x00A83390
 // FUNCTION: fn_45730
-void UIWindow::RecordMessageText(int message, int argument, const char* text) {
+void UIWindow::RecordNavigationMessage(int message, int argument, const char* text) {
   if (Replay::Instance().state != REPLAY_STATE_RECORDING) {
     return;
   }
@@ -394,7 +394,7 @@ void UIWindow::RecordMessageText(int message, int argument, const char* text) {
 
 // OFFSET: 0x00A83440
 // FUNCTION: fn_17003
-void UIWindow::RecordText(int event, const char* text) {
+void UIWindow::RecordStoreTitle(int event, const char* text) {
   if (Replay::Instance().state != REPLAY_STATE_RECORDING) {
     return;
   }
@@ -827,11 +827,11 @@ UIWindow* UIWindow::HitTest(int x, int y) {
 
 // OFFSET: 0x00A7C4B0
 // FUNCTION: fn_16945
-void UIWindow::VisitChildren() {
+void UIWindow::DrawOnTop() {
   for (auto it = this->m_children.begin(); it != this->m_children.end(); ++it) {
     UIWindow* child = *it;
     if (child) {
-      child->VisitChildren();
+      child->DrawOnTop();
     }
   }
 }
@@ -1187,7 +1187,7 @@ void UIWindow::ClearSurface(std::uint32_t color) {
 
 // OFFSET: 0x00A7B470
 // FUNCTION: fn_16929
-void UIWindow::SetSize(int width, int height) {
+void UIWindow::CreateWithSize(int width, int height) {
   delete this->geometry.surface;
   this->geometry.surface = CreateBitmapDC(width, height, true);
   this->geometry.width = width;
@@ -1257,7 +1257,7 @@ int UIWindow::ColoredTextWidth(const char* text, unsigned bytes, int family, int
 
   int width = this->TextWidth(text, bytes, family, height, bold, 0);
   std::uint32_t color = 0;
-  if (ParseColorCode(SegmentEnd(text, text + bytes), color) && color) {
+  if (ParseColorCode(FindNextColorCode(text, text + bytes), color) && color) {
     width += (3 - this->TextWidth("^000000", 7, 0, 12, 0, 0)) * 2;
   }
 
@@ -1289,7 +1289,7 @@ void UIWindow::DrawVerticalText(int x, int y, const char* text, unsigned bytes, 
   const char* const end = text + bytes;
   int widest = 0;
   const char* current = text;
-  const char* const marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  const char* const marker = text + TextContext::FindCharsetMarker(text, static_cast<unsigned>(end - text));
   TextContext context(*this->geometry.surface);
   context.SetFont(family, height, bold, 0);
   context.SetColor(color);
@@ -1578,16 +1578,16 @@ void UIWindow::DrawBitmapRegion(int x, int y, CBitmapRes* bitmap, bool transpare
 
 // OFFSET: 0x00A7BDD0
 // FUNCTION: fn_16939
-void UIWindow::DrawAuxiliaryScaled(int mode, int x, int y, int width, int height, CBitmapRes* bitmap, int option, bool rebuild) {
+void UIWindow::DrawTintedBitmapScaled(int mode, int x, int y, int width, int height, CBitmapRes* bitmap, int option, bool rebuild) {
   if (!this->geometry.surface || !bitmap) {
     return;
   }
 
   if (rebuild) {
-    bitmap->ClearAuxiliary();
+    bitmap->ClearTintedCopy();
   }
 
-  bitmap->CreateAuxiliary(mode);
+  bitmap->CreateTintedCopy(mode);
   if (bitmap->image.auxiliary) {
     this->geometry.surface->ScaleCopy(
       x, y, bitmap->image.width, bitmap->image.height, width, height, bitmap->image.auxiliary, option
@@ -1597,16 +1597,16 @@ void UIWindow::DrawAuxiliaryScaled(int mode, int x, int y, int width, int height
 
 // OFFSET: 0x00A7BE30
 // FUNCTION: fn_16940
-void UIWindow::DrawAuxiliary(int mode, int x, int y, CBitmapRes* bitmap, int transparent, bool rebuild) {
+void UIWindow::DrawTintedBitmap(int mode, int x, int y, CBitmapRes* bitmap, int transparent, bool rebuild) {
   if (!this->geometry.surface || !bitmap) {
     return;
   }
 
   if (rebuild) {
-    bitmap->ClearAuxiliary();
+    bitmap->ClearTintedCopy();
   }
 
-  bitmap->CreateAuxiliary(mode);
+  bitmap->CreateTintedCopy(mode);
   if (bitmap->image.auxiliary) {
     this->geometry.surface->Copy(x, y, bitmap->image.width, bitmap->image.height, bitmap->image.auxiliary, transparent);
   }
@@ -1701,7 +1701,7 @@ int UIWindow::VerticalTextHeight(const char* text, unsigned bytes, int family, i
 
   const char* end = text + bytes;
   int total = 0;
-  const char* marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  const char* marker = text + TextContext::FindCharsetMarker(text, static_cast<unsigned>(end - text));
   TextContext context(*this->geometry.surface);
   context.SetFont(family, height, bold, 0);
   if (marker && *marker) {
@@ -1764,7 +1764,7 @@ SIZE UIWindow::VerticalTextSize(const char* text, unsigned bytes, int family, in
   TextContext context(*this->geometry.surface);
   context.SetFont(family, height, bold, italic);
   const char* end = text + bytes;
-  const char* marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  const char* marker = text + TextContext::FindCharsetMarker(text, static_cast<unsigned>(end - text));
   if (marker && *marker) {
     text = marker + 3;
   }
@@ -1832,25 +1832,25 @@ int UIWindow::FormattedTextWidth(std::string text, int family, int height, unsig
 
 // OFFSET: 0x00A7F510
 // FUNCTION: fn_16963
-const std::string UIWindow::DisplayItemTextTag(const std::string& text) {
-  return DisplayTextTag(text, g_itemTagBegin, g_itemTagEnd);
+const std::string UIWindow::StripItemTextTag(const std::string& text) {
+  return StripTextTag(text, g_itemTagBegin, g_itemTagEnd);
 }
 
 // OFFSET: 0x00A7F580
 // FUNCTION: fn_16964
-const std::string UIWindow::DisplayNavigationTextTag(const std::string& text) {
-  return DisplayTextTag(text, g_naviTagBegin, g_naviTagEnd);
+const std::string UIWindow::StripNavigationTextTag(const std::string& text) {
+  return StripTextTag(text, g_naviTagBegin, g_naviTagEnd);
 }
 
 // OFFSET: 0x00A7F5F0
 // FUNCTION: fn_16965
-const std::string UIWindow::DisplayQuestTextTag(const std::string& text) {
-  return DisplayTextTag(text, g_questTagBegin, g_questTagEnd);
+const std::string UIWindow::StripQuestTextTag(const std::string& text) {
+  return StripTextTag(text, g_questTagBegin, g_questTagEnd);
 }
 
 // OFFSET: 0x00A7F660
 // FUNCTION: fn_16966
-const std::string UIWindow::DisplayTextTag(const std::string& source, const std::string& begin, const std::string& end) {
+const std::string UIWindow::StripTextTag(const std::string& source, const std::string& begin, const std::string& end) {
   std::string text = source;
   int position = static_cast<int>(text.find(begin));
 
@@ -1881,42 +1881,42 @@ const std::string UIWindow::DisplayTextTag(const std::string& source, const std:
 
 // OFFSET: 0x00A7FE50
 // FUNCTION: fn_16967
-const std::string UIWindow::DisplayTipBoxTextTag(const std::string& text) {
-  return DisplayTextTag(text, g_tipBoxTagBegin, g_tipBoxTagEnd);
+const std::string UIWindow::StripTipBoxTextTag(const std::string& text) {
+  return StripTextTag(text, g_tipBoxTagBegin, g_tipBoxTagEnd);
 }
 
 // OFFSET: 0x00A7FEC0
 // FUNCTION: fn_16968
-const std::string UIWindow::DisplayUrlTextTag(const std::string& text) {
-  return DisplayTextTag(text, g_urlTagBegin, g_urlTagEnd);
+const std::string UIWindow::StripUrlTextTag(const std::string& text) {
+  return StripTextTag(text, g_urlTagBegin, g_urlTagEnd);
 }
 
 // OFFSET: 0x00A80880
 // FUNCTION: fn_16977
 std::string UIWindow::FitDisplayText(int width, const char* text, int family, int height, unsigned char bold) {
-  std::string display = DisplayUrlTextTag(text);
+  std::string display = StripUrlTextTag(text);
   {
-    const std::string label = DisplayNavigationTextTag(display);
+    const std::string label = StripNavigationTextTag(display);
     display = label;
   }
   {
-    const std::string label = DisplayTipBoxTextTag(display);
+    const std::string label = StripTipBoxTextTag(display);
     display = label;
   }
   {
-    const std::string label = DisplayItemTextTag(display);
+    const std::string label = StripItemTextTag(display);
     display = label;
   }
   display = RemoveTextLinkInfo(display);
 
   if (g_windowMgr.chatWnd) {
-    display = g_windowMgr.chatWnd->ConvertChat(display);
+    display = g_windowMgr.chatWnd->ResolveTextLinks(display);
   }
 
   CTagMgr* parser = g_navigationLinkParser;
   display = parser->DisplayNavigationLink(display);
   {
-    const std::string label = DisplayQuestTextTag(display);
+    const std::string label = StripQuestTextTag(display);
     display = label;
   }
 
@@ -1954,29 +1954,29 @@ std::string UIWindow::FitDisplayText(int width, const char* text, int family, in
 // OFFSET: 0x00A81400
 // FUNCTION: fn_16978
 std::string UIWindow::FitVerticalDisplayText(int height, const char* text, int family, int fontHeight, unsigned char bold) {
-  std::string display = DisplayUrlTextTag(text);
+  std::string display = StripUrlTextTag(text);
   {
-    const std::string label = DisplayNavigationTextTag(display);
+    const std::string label = StripNavigationTextTag(display);
     display = label;
   }
   {
-    const std::string label = DisplayTipBoxTextTag(display);
+    const std::string label = StripTipBoxTextTag(display);
     display = label;
   }
   {
-    const std::string label = DisplayItemTextTag(display);
+    const std::string label = StripItemTextTag(display);
     display = label;
   }
   display = RemoveTextLinkInfo(display);
 
   if (g_windowMgr.chatWnd) {
-    display = g_windowMgr.chatWnd->ConvertChat(display);
+    display = g_windowMgr.chatWnd->ResolveTextLinks(display);
   }
 
   CTagMgr* parser = g_navigationLinkParser;
   display = parser->DisplayNavigationLink(display);
   {
-    const std::string label = DisplayQuestTextTag(display);
+    const std::string label = StripQuestTextTag(display);
     display = label;
   }
 
@@ -2595,7 +2595,7 @@ static_assert(sizeof(EditTextsRecord) == 0x1000);
 // OFFSET: 0x00A834E0
 // FUNCTION: fn_17004
 int UIWindow::RecordEditTexts() {
-  if (Replay::Instance().state != REPLAY_STATE_RECORDING || !g_windowMgr.WindowPolicy(6, this->geometry.id)) {
+  if (Replay::Instance().state != REPLAY_STATE_RECORDING || !g_windowMgr.GetReplayPolicy(6, this->geometry.id)) {
     return 0;
   }
 
@@ -2815,7 +2815,7 @@ void UIWindow::DrawAlignedText(
 
 // OFFSET: 0x00A7B4D0
 // FUNCTION: fn_16930
-UIItemTagButton* UIWindow::CreateItemTagButton(const std::string& title, const std::string& label, int tagId, UIWindow* parent, std::uint32_t color) {
+UIItemTagButton* UIWindow::CreateTipTagButton(const std::string& title, const std::string& label, int tagId, UIWindow* parent, std::uint32_t color) {
   const std::string text = "<" + label + ">";
   UIItemTagButton* button = new (std::nothrow) UIItemTagButton();
   if (button) {
@@ -2940,7 +2940,7 @@ void UIWindow::PropagateMsg(UIWindow* sender, int message, std::intptr_t argumen
 
 // OFFSET: 0x00A81D70
 // FUNCTION: fn_16989
-void UIWindow::BroadcastMsg4() {
+void UIWindow::BroadcastPageDown() {
   this->SendMsg(nullptr, UM_PAGEDOWNPUSH, 0, 0, 0, 0);
   for (std::list<UIWindow*>::iterator it = this->m_children.begin(); it != this->m_children.end(); ++it) {
     if (*it) {
@@ -2951,7 +2951,7 @@ void UIWindow::BroadcastMsg4() {
 
 // OFFSET: 0x00A81DC0
 // FUNCTION: fn_16990
-void UIWindow::BroadcastMsg3() {
+void UIWindow::BroadcastPageUp() {
   this->SendMsg(nullptr, UM_PAGEUPPUSH, 0, 0, 0, 0);
   for (std::list<UIWindow*>::iterator it = this->m_children.begin(); it != this->m_children.end(); ++it) {
     if (*it) {
@@ -3217,7 +3217,7 @@ void UIWindow::AddRotatedSpriteCellOverlay(
 
 // OFFSET: 0x00A7CA20
 // FUNCTION: fn_16948
-const char* UIWindow::SegmentEnd(const char* text, const char* end) {
+const char* UIWindow::FindNextColorCode(const char* text, const char* end) {
   constexpr int hexColorDigitCount = 6;
   constexpr DWORD reservedFlags = 0;
   if (text == nullptr) {
@@ -3281,7 +3281,7 @@ void UIWindow::DrawColoredText(
 
   const char* current = text;
   const char* end = text + bytes;
-  const char* marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  const char* marker = text + TextContext::FindCharsetMarker(text, static_cast<unsigned>(end - text));
   TextContext context(*this->geometry.surface);
   context.SetFont(family, height, 0, 0);
 
@@ -3293,7 +3293,7 @@ void UIWindow::DrawColoredText(
   while (current < end) {
     current = ParseColorCode(current, color);
 
-    const char* next = SegmentEnd(current, end);
+    const char* next = FindNextColorCode(current, end);
     std::string segment(current, next);
 
     if (marker && *marker != '\0') {
@@ -3437,14 +3437,14 @@ void UIWindow::DrawRightColoredText(
 
   const char* current = text;
   const char* const end = text + bytes;
-  const char* next = this->SegmentEnd(current, end);
+  const char* next = this->FindNextColorCode(current, end);
   std::uint32_t segmentColor = color;
   const ColoredTextSegment first(current, next, segmentColor);
   std::vector<ColoredTextSegment> segments(1, first);
   std::vector<char> prefix;
 
   while (current < end) {
-    next = this->SegmentEnd(current, end);
+    next = this->FindNextColorCode(current, end);
     prefix.insert(prefix.end(), current, next);
     if (next >= end) {
       break;
@@ -3454,7 +3454,7 @@ void UIWindow::DrawRightColoredText(
     const char* segmentStart = this->ParseColorCode(next, segmentColor);
     ColoredTextSegment segment(segmentColor);
     segment.prefix.insert(segment.prefix.end(), prefix.begin(), prefix.end());
-    const char* segmentEnd = this->SegmentEnd(segmentStart, end);
+    const char* segmentEnd = this->FindNextColorCode(segmentStart, end);
     if (segmentEnd < end) {
       segment.text.insert(segment.text.end(), segmentStart, segmentEnd);
       segment.prefix.insert(segment.prefix.end(), segmentStart, segmentEnd);
@@ -3493,7 +3493,7 @@ void UIWindow::DrawStyledColoredText(
 
   const char* current = text;
   const char* end = text + bytes;
-  const char* marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  const char* marker = text + TextContext::FindCharsetMarker(text, static_cast<unsigned>(end - text));
   TextContext context(*this->geometry.surface);
   context.SetFont(family, height, bold, italic);
 
@@ -3505,7 +3505,7 @@ void UIWindow::DrawStyledColoredText(
   while (current < end) {
     current = ParseColorCode(current, color);
 
-    const char* next = SegmentEnd(current, end);
+    const char* next = FindNextColorCode(current, end);
     std::string segment(current, next);
 
     if (marker && *marker != '\0') {
@@ -3576,14 +3576,14 @@ void UIWindow::DrawOutlinedColoredText(
 
   const char* current = text;
   const char* end = text + bytes;
-  const char* marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  const char* marker = text + TextContext::FindCharsetMarker(text, static_cast<unsigned>(end - text));
   TextContext context(*this->geometry.surface);
   context.SetFont(family, height, bold, 0);
 
   while (current < end) {
     current = ParseColorCode(current, color);
 
-    const char* next = SegmentEnd(current, end);
+    const char* next = FindNextColorCode(current, end);
     std::string segment(current, next);
 
     if (marker && *marker != '\0') {
@@ -3612,14 +3612,14 @@ void UIWindow::DrawOutlinedColoredText(
 std::string UIWindow::StripColorCodes(const char* text, unsigned bytes) {
   std::string result;
   const char* const end = text + bytes;
-  const char* const marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  const char* const marker = text + TextContext::FindCharsetMarker(text, static_cast<unsigned>(end - text));
 
   while (text < end) {
     if (text != nullptr && *text == '^') {
       text += 7;
     }
 
-    const char* const next = SegmentEnd(text, end);
+    const char* const next = FindNextColorCode(text, end);
     std::string segment(text, next);
 
     if (marker != nullptr && *marker != '\0') {
@@ -3692,7 +3692,7 @@ std::string UIWindow::RemoveTextColors(const char* text) {
   std::string result;
 
   while (current < end) {
-    const char* next = SegmentEnd(current, end);
+    const char* next = FindNextColorCode(current, end);
     result += std::string(current, next);
 
     if (next >= end) {

@@ -71,7 +71,7 @@ void ParticleUnused421() {
 
 // OFFSET: 0x00B3FC10
 // FUNCTION: fn_18836
-void CParticle::SetQuad(RenderVertex* vertices, float top, float bottom, float left, float right) {
+void CParticle::SetColorAndUv(RenderVertex* vertices, float top, float bottom, float left, float right) {
   const std::uint32_t color = ((this->alpha << 8 | this->red) << 8 | this->green) << 8 | this->blue;
   constexpr int quadVertexCount = sizeof(this->vertices) / sizeof(this->vertices[0]);
   for (int i = 0; i < quadVertexCount; ++i) {
@@ -119,7 +119,7 @@ void CParticle::Render(bool billboard, float top, float bottom, float left, floa
     return;
   }
 
-  this->SetQuad(this->vertices, top, bottom, left, right);
+  this->SetColorAndUv(this->vertices, top, bottom, left, right);
   for (int i = 0; i < 4; ++i) {
     this->primitive.vertices[i] = this->vertices[i];
   }
@@ -203,7 +203,7 @@ void CParticle::SetTexture(std::string name) {
 
 // OFFSET: 0x00B40200
 // FUNCTION: fn_18845
-void CParticle::SetRenderFlag(unsigned char value) {
+void CParticle::SetDepthTest(unsigned char value) {
   this->primitive.depthTest = value;
 }
 

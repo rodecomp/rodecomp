@@ -85,7 +85,7 @@ void UIWindowMgr::RebuildMiniPartyWindows() {
     }
 
     UIMiniPartyWnd* window = new UIMiniPartyWnd();
-    window->SetSize(174, 52);
+    window->CreateWithSize(174, 52);
     window->m_cell = record.cell;
     this->AddMiniPartyWindow(window);
     window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&member), 0, 0, 0);
@@ -105,8 +105,8 @@ void UIWindowMgr::RebuildMiniPartyWindows() {
     }
   }
 
-  if (this->transientWnd != nullptr) {
-    UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->transientWnd);
+  if (this->draggedPartyMemberWnd != nullptr) {
+    UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->draggedPartyMemberWnd);
     if (transient != nullptr && transient->member.valid != 0 && transient->geometry.state == 0) {
       {
         UIWindow* window = transient;
@@ -342,7 +342,7 @@ void UIWindowMgr::SendToBack(UIWindow* window) {
 
 // OFFSET: 0x00A97800
 // FUNCTION: fn_51930
-bool UIWindowMgr::RaiseOverlays() {
+bool UIWindowMgr::RaiseAirplaneAndPayConfirmWindows() {
   bool raised = false;
   auto transientEntry = std::find(this->rendered.begin(), this->rendered.end(), this->privateAirplaneWnd);
   if (this->rendered.end() != transientEntry) {
@@ -368,7 +368,7 @@ bool UIWindowMgr::RaiseOverlays() {
 
 // OFFSET: 0x00AA2D10
 // FUNCTION: fn_51931
-void UIWindowMgr::RaiseCompanion(UIWindow* window) {
+void UIWindowMgr::RaiseComparisonWindow(UIWindow* window) {
   if (!window) {
     return;
   }
@@ -399,7 +399,7 @@ void UIWindowMgr::RaiseCompanion(UIWindow* window) {
 
 // OFFSET: 0x00A969D0
 // FUNCTION: fn_17190
-void UIWindowMgr::InvalidateFrames() {
+void UIWindowMgr::InvalidateStatusWindows() {
   if (this->framesInvalidated != 0) {
     return;
   }
@@ -737,7 +737,7 @@ void CSnapMgr::ConstrainGroup(UIWindow* window, int& dx, int& dy) {
       const int savedY = member->geometry.y;
       member->MoveFromOrigin(dx, dy);
       int x, y;
-      g_windowMgr.ConstrainSnap(member, x, y, 1);
+      g_windowMgr.FindSnapOffset(member, x, y, 1);
 
       member->geometry.x = savedY;
       if (std::abs(resultX) < std::abs(x)) {
@@ -781,7 +781,7 @@ void CSnapMgr::MoveGroup(UIWindow* window, int dx, int dy) {
       UIWindow* member = (*entry)->window;
       if (this->ConnectedToRoot(member)) {
         int x, y;
-        g_windowMgr.ConstrainSnap(member, x, y, 0);
+        g_windowMgr.FindSnapOffset(member, x, y, 0);
         if (x > correction) {
           correction = x;
         }

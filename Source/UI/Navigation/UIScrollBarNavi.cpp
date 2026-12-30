@@ -14,9 +14,9 @@ void UIScrollBar_Navi::Paint() {
 
   switch (this->vertical) {
   case SCROLLBAR_VERTICAL: {
-    CBitmapRes* up = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\Navi_scroll_up.bmp")));
-    CBitmapRes* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\Navi_scroll_mid.bmp")));
-    CBitmapRes* down = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\Navi_scroll_down.bmp")));
+    CBitmapRes* up = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\navigation_interface3\\Navi_scroll_up.bmp")));
+    CBitmapRes* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\navigation_interface3\\Navi_scroll_mid.bmp")));
+    CBitmapRes* down = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\navigation_interface3\\Navi_scroll_down.bmp")));
     const int interior = (this->geometry.height - (2 * this->arrowLength));
     const int quotient = interior / this->arrowLength;
     const int count = interior > quotient * this->arrowLength ? quotient + 1 : quotient;
@@ -27,9 +27,9 @@ void UIScrollBar_Navi::Paint() {
 
     this->DrawBitmap(0, 0, up, false);
     this->DrawBitmap(0, (this->geometry.height - this->arrowLength), down, false);
-    CBitmapRes* thumbUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\Navi_bar_up.bmp")));
-    CBitmapRes* thumbMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\Navi_bar_mid.bmp")));
-    CBitmapRes* thumbDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\Navi_bar_down.bmp")));
+    CBitmapRes* thumbUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\navigation_interface3\\Navi_bar_up.bmp")));
+    CBitmapRes* thumbMiddle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\navigation_interface3\\Navi_bar_mid.bmp")));
+    CBitmapRes* thumbDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\navigation_interface3\\Navi_bar_down.bmp")));
     int length = this->geometry.height;
     switch (this->vertical) {
     case SCROLLBAR_HORIZONTAL:
