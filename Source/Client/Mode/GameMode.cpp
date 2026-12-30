@@ -5994,7 +5994,7 @@ int ConfirmFeedPet() {
 }
 
 #pragma pack(push, 1)
-struct GameModeStoredRecord00DA {
+struct ReplayActorRecord {
   /* 0000 */ std::uint16_t type;
   /* 0002 */ int aid;
   /* 0006 */ int job;
@@ -6014,8 +6014,8 @@ struct GameModeStoredRecord00DA {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(GameModeStoredRecord00DA, text) == 0x25);
-static_assert(offsetof(GameModeStoredRecord00DA, bodyCostume) == 0x3D);
+static_assert(offsetof(ReplayActorRecord, text) == 0x25);
+static_assert(offsetof(ReplayActorRecord, bodyCostume) == 0x3D);
 static_assert(sizeof(GameModeTextRecord) == 0x190);
 static_assert(offsetof(GameModeTextRecord, buffer) == 0x1E);
 // OFFSET: 0x00CFE4D0
@@ -6135,7 +6135,7 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
       case REPLAY_CHUNK_ACTORS_STANDING_PC: {
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        const auto* stored = reinterpret_cast<const GameModeStoredRecord00DA*>(record.data());
+        const auto* stored = reinterpret_cast<const ReplayActorRecord*>(record.data());
         this->SpawnStoreAssistantV2(
           stored->aid, stored->job, stored->cellX, stored->cellY, stored->sex, stored->head, stored->weapon,
           stored->accessory, stored->accessory2, stored->accessory3, stored->headPalette, stored->bodyPalette,
@@ -6819,7 +6819,7 @@ struct ShopEntryPacket {
   /* 0006 */ char name[0x50];
 };
 
-struct GameModeStoredRecord0191 {
+struct ReplayStatusRecord {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint32_t aid;
   /* 0006 */ std::uint16_t statusType;
@@ -6833,8 +6833,8 @@ struct GameModeStoredRecord0191 {
 
 static_assert(sizeof(ChatRoomEntryPacket) == 0x11);
 static_assert(sizeof(ShopEntryPacket) == 0x56);
-static_assert(sizeof(GameModeStoredRecord0191) == 0x1C);
-static_assert(sizeof(GameModeStoredRecord00DA) == 0x3F);
+static_assert(sizeof(ReplayStatusRecord) == 0x1C);
+static_assert(sizeof(ReplayActorRecord) == 0x3F);
 // OFFSET: 0x00CEA510
 // FUNCTION: fn_21350
 std::vector<unsigned char> CGameMode::SaveActorStates() {
@@ -6910,7 +6910,7 @@ std::vector<unsigned char> CGameMode::SaveActorStates() {
 
     const int madogearType = (*it)->GetMadogearType();
     if (madogearType > MADOGEAR_TYPE_NONE) {
-      GameModeStoredRecord0191 record;
+      ReplayStatusRecord record;
       record.packetType = 0;
       record.aid = (*it)->render.accountId;
       record.statusType = EFST_MADOGEAR_TYPE;
@@ -10972,8 +10972,8 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
 std::vector<char> CGameMode::BuildStoredActorRecord(CGameActor* actor, int unused) {
   CPc* pc = static_cast<CPc*>(actor);
   std::vector<char> record;
-  record.resize(sizeof(GameModeStoredRecord00DA), 0);
-  auto* stored = reinterpret_cast<GameModeStoredRecord00DA*>(record.data());
+  record.resize(sizeof(ReplayActorRecord), 0);
+  auto* stored = reinterpret_cast<ReplayActorRecord*>(record.data());
   stored->aid = actor->render.accountId;
   stored->job = actor->GetEffectiveJob(-1);
   stored->sex = static_cast<unsigned char>(actor->sex);

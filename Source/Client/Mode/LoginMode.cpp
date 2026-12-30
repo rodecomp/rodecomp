@@ -3175,11 +3175,11 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     }
     return reinterpret_cast<int>(&this->characters[this->characterCount - 1]);
   case LMM_SEND_LOGIN_AUTH_CODE: {
-    struct PacketAD0 {
+    struct PACKET_CT_MOTP {
       /* 0000 */ std::int16_t id;
       /* 0002 */ char code[9];
     };
-    PacketAD0 packet;
+    PACKET_CT_MOTP packet;
     packet.id = ID_CT_MOTP;
     memcpy_s(packet.code, sizeof(packet.code), this->m_authCode, sizeof(packet.code));
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);

@@ -13,11 +13,11 @@ typedef int(__cdecl* ImeHelperProc)(HWND window, const char* version);
 typedef ImeHelperProc(__stdcall* QueryImeHelperProc)(DWORD command, const char* version);
 
 // GLOBAL: gl_30457
-ImeHelper* ImeHelper::s_instance;
+SecureGamePack* SecureGamePack::s_instance;
 
 // OFFSET: 0x00AFB280
 // FUNCTION: fn_51998
-ImeHelper::ImeHelper() {
+SecureGamePack::SecureGamePack() {
   if (s_instance == nullptr) {
     s_instance = this;
   }
@@ -25,7 +25,7 @@ ImeHelper::ImeHelper() {
 
 // OFFSET: 0x00AFB2A0
 // FUNCTION: fn_18303
-ImeHelper::~ImeHelper() {
+SecureGamePack::~SecureGamePack() {
   this->Stop();
 }
 
@@ -34,7 +34,7 @@ typedef ImeStopProc(__stdcall* QueryImeStopProc)(DWORD command, const char* vers
 
 // OFFSET: 0x00AFB3B0
 // FUNCTION: fn_52000
-void ImeHelper::Stop() {
+void SecureGamePack::Stop() {
   constexpr DWORD SGP_COMMAND_STOP = 0x9000F004;
   HMODULE module = LoadLibraryA("IMESCHLP");
   if (module) {
@@ -53,7 +53,7 @@ void ImeHelper::Stop() {
 
 // OFFSET: 0x00AFB330
 // FUNCTION: fn_51999
-void ImeHelper::DestroyInstance() {
+void SecureGamePack::DestroyInstance() {
   if (s_instance) {
     delete s_instance;
     s_instance = nullptr;
@@ -62,7 +62,7 @@ void ImeHelper::DestroyInstance() {
 
 // OFFSET: 0x00AFB5D0
 // FUNCTION: fn_18304
-void ImeHelper::Notify() {
+void SecureGamePack::Notify() {
   constexpr DWORD SGP_COMMAND_UNKNOWN_0x9000F003 = 0x9000F003;
   QueryImeHelperProc query = reinterpret_cast<QueryImeHelperProc>(GetProcAddress(LoadLibraryA("IMESCHLP"), "QueryIMEHelper"));
   if (query) {
@@ -94,7 +94,7 @@ void HandleSecureGamePackAlert(const int* error) {
     break;
   }
 
-  ImeHelper::s_instance->Notify();
+  SecureGamePack::s_instance->Notify();
   GetRagConnection().Close();
   g_modeMgr.Quit();
 }
@@ -108,7 +108,7 @@ typedef ImeCheckProc(__stdcall* QueryImeCheckProc)(DWORD command, const char* ve
 
 // OFFSET: 0x00AFB410
 // FUNCTION: fn_51502
-bool ImeHelper::Start() {
+bool SecureGamePack::Start() {
   constexpr DWORD SGP_COMMAND_CHECK = 0x9000F001;
   constexpr DWORD SGP_COMMAND_START = 0x9000F002;
   constexpr DWORD SGP_COMMAND_GET_ERROR = 0x9000F005;

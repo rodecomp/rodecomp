@@ -43,12 +43,12 @@ public:
   /* 0018 */ int m_altDown;
 };
 
-class ImeHelper {
+class SecureGamePack {
 public:
-  static ImeHelper* s_instance;
+  static SecureGamePack* s_instance;
 
-  ImeHelper();
-  ~ImeHelper();
+  SecureGamePack();
+  ~SecureGamePack();
 
   static void DestroyInstance();
 
