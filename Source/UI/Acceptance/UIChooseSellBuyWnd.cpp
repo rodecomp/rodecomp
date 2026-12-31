@@ -5721,21 +5721,21 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         this->SendMsg(nullptr, UM_SET_EXCHANGE_CHAR_NAME, reinterpret_cast<std::intptr_t>(name), number, level, 0);
         break;
       }
-      case REPLAY_CHUNK_EXCHANGE_IS_LOCAL_TRADER:
+      case REPLAY_CHUNK_EXCHANGE_LOCAL_CONCLUDED:
         std::memcpy(&this->localConcluded, records + position, header.bytes);
         position += header.bytes;
         if (this->localConcluded != 0) {
           this->SendMsg(nullptr, UM_MYDRAGCLOSED, 0, 0, 0, 0);
         }
         break;
-      case REPLAY_CHUNK_EXCHANGE_LOCAL_CONFIRMED:
+      case REPLAY_CHUNK_EXCHANGE_PARTNER_CONCLUDED:
         std::memcpy(&this->partnerConcluded, records + position, header.bytes);
         position += header.bytes;
         if (this->partnerConcluded != 0) {
           this->SendMsg(nullptr, UM_OTHERDRAGCLOSED, 0, 0, 0, 0);
         }
         break;
-      case REPLAY_CHUNK_EXCHANGE_REMOTE_CONFIRMED:
+      case REPLAY_CHUNK_EXCHANGE_CONCLUDE_REQUESTED:
         std::memcpy(&this->concludeRequested, records + position, header.bytes);
         position += header.bytes;
         if (this->concludeRequested != 0) {
@@ -5749,7 +5749,7 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
           this->SendMsg(nullptr, UM_COMMAND, ID_EXCHANGE, 0, 0, 0);
         }
         break;
-      case REPLAY_CHUNK_EXCHANGE_REMOTE_ACCEPTED:
+      case REPLAY_CHUNK_EXCHANGE_CANCEL_REQUESTED:
         std::memcpy(&this->cancelRequested, records + position, header.bytes);
         position += header.bytes;
         if (this->cancelRequested != 0) {
@@ -10559,11 +10559,11 @@ std::vector<unsigned char> UIExchangeWnd::GetReplayData() {
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_PARTNER_ID, &this->partnerId, sizeof(this->partnerId)));
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_PARTNER_LEVEL, &this->partnerLevel, sizeof(this->partnerLevel)));
   AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_PARTNER_NAME, this->partnerName.c_str(), this->partnerName.size()));
-  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_IS_LOCAL_TRADER, &this->localConcluded, sizeof(this->localConcluded)));
-  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_LOCAL_CONFIRMED, &this->partnerConcluded, sizeof(this->partnerConcluded)));
-  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_REMOTE_CONFIRMED, &this->concludeRequested, sizeof(this->concludeRequested)));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_LOCAL_CONCLUDED, &this->localConcluded, sizeof(this->localConcluded)));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_PARTNER_CONCLUDED, &this->partnerConcluded, sizeof(this->partnerConcluded)));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_CONCLUDE_REQUESTED, &this->concludeRequested, sizeof(this->concludeRequested)));
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_LOCAL_ACCEPTED, &this->localAccepted, sizeof(this->localAccepted)));
-  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_REMOTE_ACCEPTED, &this->cancelRequested, sizeof(this->cancelRequested)));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_CANCEL_REQUESTED, &this->cancelRequested, sizeof(this->cancelRequested)));
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_END, nullptr, 0));
   return records;
 }

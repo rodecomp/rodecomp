@@ -72,25 +72,25 @@ int UIWindowMgr::IsFriend(const char* name) {
 // FUNCTION: fn_17196
 bool UIWindowMgr::IsKeyAllowedWithoutModifier(int key) {
   switch (key) {
-  case WID_TOOLTIPWND:
-  case WID_OPTIONWND:
-  case WID_SAYDIALOGWND:
-  case WID_CHOOSEWND:
-  case WID_MENUWND:
-  case WID_NOTICECONFIRMWND:
-  case WID_MERCHANTITEMMYSHOPWND:
-  case WID_COMMANDLISTWND:
-  case WID_HOMUNINFOWND:
-  case WID_SKILLLISTWND_SKILLTAB_0:
-  case WID_STOREPASSWORDINPUTWND:
-  case WID_AUTOMESSAGEWND:
-  case WID_MAILLISTWND:
-  case WID_MAILVIEWWND:
-  case WID_STARPLACEACCEPTWND:
-  case WID_AUCTIONWND:
-  case WID_AUCTIONMSGWND:
-  case WID_IMGMENUWND:
-  case WID_UNKNOWN_123:
+  case VK_TAB:
+  case VK_RETURN:
+  case VK_SHIFT:
+  case VK_CONTROL:
+  case VK_MENU:
+  case VK_CAPITAL:
+  case VK_INSERT:
+  case VK_F1:
+  case VK_F2:
+  case VK_F3:
+  case VK_F4:
+  case VK_F5:
+  case VK_F6:
+  case VK_F7:
+  case VK_F8:
+  case VK_F9:
+  case VK_F10:
+  case VK_F11:
+  case VK_F12:
     return true;
   default:
     return false;
