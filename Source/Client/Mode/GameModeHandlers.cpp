@@ -75,7 +75,7 @@ struct ClanInfoPacket {
   /* 004A */ char relationNames[1][24];
 };
 
-struct ActorClanNamePacket {
+struct ActorGuildPositionNamePacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::uint16_t length;
   /* 0004 */ std::uint32_t aid;
@@ -1816,7 +1816,7 @@ void CGameMode::ReceiveSummonHpUpdate(const unsigned char* buffer) {
 // FUNCTION: fn_22001
 void CGameMode::ReceiveClanLeave(const unsigned char* packet) {
   g_clanInfo->Clear();
-  this->nameCard.SetClanName(g_session.m_aid, g_clanInfo->m_clanName);
+  this->nameCard.SetPositionName(g_session.m_aid, g_clanInfo->m_clanName);
   if (this->scene->player) {
     this->scene->player->SetClanInfo(0, 0);
   }
@@ -1846,7 +1846,7 @@ void CGameMode::ReceiveClanInfo(const unsigned char* data) {
   char clanName[24] = {};
   strcpy_s(clanName, sizeof(clanName), packet->clanName);
   g_clanInfo->m_clanName = clanName;
-  this->nameCard.SetClanName(g_session.m_aid, g_clanInfo->m_clanName);
+  this->nameCard.SetPositionName(g_session.m_aid, g_clanInfo->m_clanName);
   char masterName[24] = {};
   strcpy_s(masterName, sizeof(masterName), packet->masterName);
   g_clanInfo->m_masterName = masterName;
@@ -1926,11 +1926,11 @@ void CGameMode::ReceiveGameOptions(int count, const GameOptionEntry* entries) {
 // OFFSET: 0x00D66370
 // FUNCTION: fn_22011
 void CGameMode::ReceiveActorGuildPositionName(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const ActorClanNamePacket*>(data);
+  const auto* packet = reinterpret_cast<const ActorGuildPositionNamePacket*>(data);
   const char* name = packet->name;
-  const int length = packet->length - offsetof(ActorClanNamePacket, name);
+  const int length = packet->length - offsetof(ActorGuildPositionNamePacket, name);
   const std::uint32_t aid = packet->aid;
-  this->nameCard.SetClanName(aid, std::string(name, name + length));
+  this->nameCard.SetPositionName(aid, std::string(name, name + length));
 }
 
 // OFFSET: 0x00D66470

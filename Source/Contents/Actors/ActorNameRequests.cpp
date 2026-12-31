@@ -142,7 +142,7 @@ std::size_t CActorNameCardHolder::Load(const std::vector<unsigned char>& input) 
     std::memcpy(&length, input.data() + offset, sizeof(length));
     offset += sizeof(ActorNameStringRecord);
     if (length > 0) {
-      this->cards[id].clanName.assign(reinterpret_cast<const char*>(&input[offset]), length);
+      this->cards[id].positionName.assign(reinterpret_cast<const char*>(&input[offset]), length);
       offset += length;
     }
   }

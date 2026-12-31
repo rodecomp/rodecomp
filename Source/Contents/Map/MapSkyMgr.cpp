@@ -520,7 +520,7 @@ CMapInfoMgr::CMapInfoMgr() : m_display(nullptr) {
 
 // OFFSET: 0x006CDE30
 // FUNCTION: fn_06480
-MapNameDisplay::MapNameDisplay(std::string name, std::string subName, std::string bmp) {
+MapNameDisplay::MapNameDisplay(std::string name, std::string mainTitle, std::string bmp) {
   const std::string path = FormatOwnedString("유저인터페이스\\display_mapname\\%s.png", bmp.c_str());
   this->m_texture = g_texMgr.Load(path.c_str(), 0, false, true, false);
   if (this->m_texture != nullptr) {
@@ -545,11 +545,11 @@ MapNameDisplay::MapNameDisplay(std::string name, std::string subName, std::strin
     );
 
     text.SetFont(family, static_cast<int>(scale * 44.0f), 1, 0);
-    SIZE subNameSize;
-    text.Measure(subName.c_str(), static_cast<int>(std::strlen(subName.c_str())), &subNameSize);
+    SIZE mainTitleSize;
+    text.Measure(mainTitle.c_str(), static_cast<int>(std::strlen(mainTitle.c_str())), &mainTitleSize);
     text.Draw(
-      static_cast<int>(static_cast<float>(this->m_width - subNameSize.cx) * 0.5f), static_cast<int>(scale * 95.0f), subName.c_str(),
-      static_cast<int>(std::strlen(subName.c_str()))
+      static_cast<int>(static_cast<float>(this->m_width - mainTitleSize.cx) * 0.5f), static_cast<int>(scale * 95.0f), mainTitle.c_str(),
+      static_cast<int>(std::strlen(mainTitle.c_str()))
     );
 
     this->m_dc->SetAlphaFromLuminance(static_cast<unsigned char>(0xFF));
@@ -578,8 +578,8 @@ void CMapInfoMgr::AddMapDisplayName(std::string map, std::string name, bool show
 
 // OFFSET: 0x006CE8C0
 // FUNCTION: fn_06485
-void CMapInfoMgr::AddMapSignName(std::string map, std::string name, std::string subName) {
-  this->m_maps[map].m_sign = std::make_pair(name, subName);
+void CMapInfoMgr::AddMapSignName(std::string map, std::string name, std::string mainTitle) {
+  this->m_maps[map].m_sign = std::make_pair(name, mainTitle);
 }
 
 // OFFSET: 0x006CEAA0
@@ -615,9 +615,9 @@ void CMapInfoMgr::ShowMapName(std::string map) {
   }
 
   std::string name = info->m_sign.first;
-  std::string subName = info->m_sign.second;
-  if (name.size() == 0 && subName.size() == 0) {
-    subName = this->m_emptyName;
+  std::string mainTitle = info->m_sign.second;
+  if (name.size() == 0 && mainTitle.size() == 0) {
+    mainTitle = this->m_emptyName;
   }
 
   if (this->m_display != nullptr) {
@@ -625,7 +625,7 @@ void CMapInfoMgr::ShowMapName(std::string map) {
     this->m_display = nullptr;
   }
 
-  this->m_display = new MapNameDisplay(name, subName, bmp);
+  this->m_display = new MapNameDisplay(name, mainTitle, bmp);
 }
 
 // OFFSET: 0x006CED70
@@ -669,7 +669,7 @@ MapInfo* CMapInfoMgr::FindMapInfo(std::string map) {
 
 // OFFSET: 0x006CEF60
 // FUNCTION: fn_06491
-const char* CMapInfoMgr::GetSignSubName(std::string map) {
+const char* CMapInfoMgr::GetSignMainTitle(std::string map) {
   const MapInfo* info = this->FindMapInfo(map);
   if (info != nullptr) {
     return info->m_sign.second.c_str();
@@ -816,11 +816,11 @@ int CMapInfoMgr::L_AddMapSignName(lua_State* state) {
         lua_pushboolean(state, 0);
         lua_pushstring(state, "argument 3st is must string");
       } else {
-        const std::string subName = lua_tostring(state, -1);
+        const std::string mainTitle = lua_tostring(state, -1);
         lua_pushboolean(state, 1);
         lua_pushstring(state, "good");
         CMapInfoMgr* const manager = g_mapInfoMgr;
-        manager->AddMapSignName(map, name, subName);
+        manager->AddMapSignName(map, name, mainTitle);
       }
     }
   }

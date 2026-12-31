@@ -9335,7 +9335,7 @@ void CGameActor::ResetState() {
   this->isClanMember = 0;
   this->clanId = 0;
   this->mountedState = 0;
-  this->storedActorEntry = 0;
+  this->isStoreAssistant = 0;
   this->modelReady = false;
   this->ownerAid = 0;
   this->firstFollowerEffect = nullptr;

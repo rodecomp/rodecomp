@@ -1767,11 +1767,11 @@ ITEM_INFO CSession::GetCashShopItemInfoBySequence(int list, int index) const {
 
 // OFFSET: 0x00DDF660
 // FUNCTION: fn_51077
-const char* CSession::GetPlayerMapSubName() {
+const char* CSession::GetPlayerMapMainTitle() {
   std::string map(this->m_navigationPlayerMap);
   map += ".rsw";
   CMapInfoMgr* manager = g_mapInfoMgr;
-  return manager->GetSignSubName(map.c_str());
+  return manager->GetSignMainTitle(map.c_str());
 }
 
 // OFFSET: 0x00DDF7B0

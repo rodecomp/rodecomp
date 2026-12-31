@@ -5994,7 +5994,7 @@ int ConfirmFeedPet() {
 }
 
 #pragma pack(push, 1)
-struct ReplayActorRecord {
+struct ReplayStoreAssistantRecord {
   /* 0000 */ std::uint16_t type;
   /* 0002 */ int aid;
   /* 0006 */ int job;
@@ -6014,8 +6014,8 @@ struct ReplayActorRecord {
 };
 #pragma pack(pop)
 
-static_assert(offsetof(ReplayActorRecord, text) == 0x25);
-static_assert(offsetof(ReplayActorRecord, bodyCostume) == 0x3D);
+static_assert(offsetof(ReplayStoreAssistantRecord, text) == 0x25);
+static_assert(offsetof(ReplayStoreAssistantRecord, bodyCostume) == 0x3D);
 static_assert(sizeof(GameModeTextRecord) == 0x190);
 static_assert(offsetof(GameModeTextRecord, buffer) == 0x1E);
 // OFFSET: 0x00CFE4D0
@@ -6132,10 +6132,10 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
         offset += header.bytes;
         this->ReceiveActorStandEntryNamedBody(record.data());
         break;
-      case REPLAY_CHUNK_ACTORS_STANDING_PC: {
+      case REPLAY_CHUNK_ACTORS_STORE_ASSISTANT: {
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        const auto* stored = reinterpret_cast<const ReplayActorRecord*>(record.data());
+        const auto* stored = reinterpret_cast<const ReplayStoreAssistantRecord*>(record.data());
         this->SpawnStoreAssistantV2(
           stored->aid, stored->job, stored->cellX, stored->cellY, stored->sex, stored->head, stored->weapon,
           stored->accessory, stored->accessory2, stored->accessory3, stored->headPalette, stored->bodyPalette,
@@ -6834,7 +6834,7 @@ struct ReplayStatusRecord {
 static_assert(sizeof(ChatRoomEntryPacket) == 0x11);
 static_assert(sizeof(ShopEntryPacket) == 0x56);
 static_assert(sizeof(ReplayStatusRecord) == 0x1C);
-static_assert(sizeof(ReplayActorRecord) == 0x3F);
+static_assert(sizeof(ReplayStoreAssistantRecord) == 0x3F);
 // OFFSET: 0x00CEA510
 // FUNCTION: fn_21350
 std::vector<unsigned char> CGameMode::SaveActorStates() {
@@ -6847,7 +6847,7 @@ std::vector<unsigned char> CGameMode::SaveActorStates() {
 
   std::vector<char> scratch;
   for (std::list<CGameActor*>::iterator it = this->scene->actors.begin(); it != this->scene->actors.end(); ++it) {
-    if ((*it)->storedActorEntry == 0) {
+    if ((*it)->isStoreAssistant == 0) {
       if ((*it)->render.state == ST_MOVE) {
         AppendChunk<8>(data, MakeDataChunk<4>(REPLAY_CHUNK_ACTORS_MOVE_ENTRY_BODY, this->BuildActorEntryPacket(*it, ID_ZC_NOTIFY_MOVEENTRY11)));
       } else {
@@ -6872,8 +6872,8 @@ std::vector<unsigned char> CGameMode::SaveActorStates() {
     }
 
     CGameActor* actor = *it;
-    if (actor->storedActorEntry == 1) {
-      AppendChunk<10>(data, MakeDataChunk<7>(REPLAY_CHUNK_ACTORS_STANDING_PC, this->BuildStoredActorRecord(actor, 0)));
+    if (actor->isStoreAssistant == 1) {
+      AppendChunk<10>(data, MakeDataChunk<7>(REPLAY_CHUNK_ACTORS_STORE_ASSISTANT, this->BuildStoreAssistantRecord(actor, 0)));
     }
 
     UIMerchantShopTitle* shop = static_cast<UIMerchantShopTitle*>((*it)->actorWindows[2]);
@@ -10969,11 +10969,11 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
 
 // OFFSET: 0x00CD3E90
 // FUNCTION: fn_51185
-std::vector<char> CGameMode::BuildStoredActorRecord(CGameActor* actor, int unused) {
+std::vector<char> CGameMode::BuildStoreAssistantRecord(CGameActor* actor, int unused) {
   CPc* pc = static_cast<CPc*>(actor);
   std::vector<char> record;
-  record.resize(sizeof(ReplayActorRecord), 0);
-  auto* stored = reinterpret_cast<ReplayActorRecord*>(record.data());
+  record.resize(sizeof(ReplayStoreAssistantRecord), 0);
+  auto* stored = reinterpret_cast<ReplayStoreAssistantRecord*>(record.data());
   stored->aid = actor->render.accountId;
   stored->job = actor->GetEffectiveJob(-1);
   stored->sex = static_cast<unsigned char>(actor->sex);

@@ -31,7 +31,7 @@ struct MapNameDisplay {
   /* 000C */ DWORD m_startTime;
 
   bool Draw();
-  MapNameDisplay(std::string name, std::string subName, std::string bmp);
+  MapNameDisplay(std::string name, std::string mainTitle, std::string bmp);
   // OFFSET: 0x006CE600
   // FUNCTION: fn_48497
   ~MapNameDisplay() {
@@ -60,7 +60,7 @@ public:
   CMapInfoMgr();
 
   void AddMapDisplayName(std::string map, std::string name, bool show);
-  void AddMapSignName(std::string map, std::string name, std::string subName);
+  void AddMapSignName(std::string map, std::string name, std::string mainTitle);
   // OFFSET: 0x006CE790
   // FUNCTION: fn_46452
   void AddMapBackgroundBmp(std::string map, std::string bmp) {
@@ -69,7 +69,7 @@ public:
   void ShowMapName(std::string map);
   MapInfo* FindMapInfo(std::string map);
   const char* GetDisplayName(std::string map);
-  const char* GetSignSubName(std::string map);
+  const char* GetSignMainTitle(std::string map);
   bool LoadScript();
   void DrawMapName();
 };

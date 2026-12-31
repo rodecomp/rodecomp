@@ -1559,7 +1559,7 @@ std::size_t CActorNameCardHolder::Save(std::vector<char>& output) {
 
   for (auto it = this->cards.begin(); it != this->cards.end(); ++it) {
     const CActorNameCard& card = it->second;
-    const std::size_t needed = card.name.size() + card.partyName.size() + card.guildName.size() + card.clanName.size() + 0x14 + offset;
+    const std::size_t needed = card.name.size() + card.partyName.size() + card.guildName.size() + card.positionName.size() + 0x14 + offset;
     if (buffer.size() < needed) {
       const std::size_t size = needed + 1;
       buffer.resize(size, 0);
@@ -1591,11 +1591,11 @@ std::size_t CActorNameCardHolder::Save(std::vector<char>& output) {
       offset += length;
     }
 
-    length = static_cast<int>(card.clanName.size());
+    length = static_cast<int>(card.positionName.size());
     reinterpret_cast<ActorNameStringRecord*>(&buffer[offset])->length = length;
     offset += 4;
     if (length > 0) {
-      std::memcpy(&buffer[offset], card.clanName.c_str(), length);
+      std::memcpy(&buffer[offset], card.positionName.c_str(), length);
       offset += length;
     }
   }

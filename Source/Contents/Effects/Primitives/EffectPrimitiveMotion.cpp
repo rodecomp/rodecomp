@@ -4593,7 +4593,7 @@ bool CEffectPrim::PrimCloud() {
       continue;
     }
 
-    if (this->slots[index].height[7] < static_cast<float>(CLOUD_MAP_CLOUD)) {
+    if (this->slots[index].height[7] < static_cast<float>(CLOUD_ANIMATED_KIND_LIMIT)) {
       ++this->slots[index].process;
       if (this->slots[index].flag1[2] == FIELD_PANEL_ANIMATED_WHITE && this->slots[index].process % 14 == 0) {
         ++this->slots[index].flag1[0];

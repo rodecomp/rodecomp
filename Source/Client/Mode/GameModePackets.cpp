@@ -14234,7 +14234,7 @@ void CGameMode::SpawnStoreAssistant(
     this->scene->actors.push_back(actor);
     actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
   }
-  actor->storedActorEntry = 1;
+  actor->isStoreAssistant = 1;
 }
 
 // OFFSET: 0x00D7B170
@@ -14272,7 +14272,7 @@ void CGameMode::SpawnStoreAssistantV2(
     this->scene->actors.push_back(actor);
     actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
   }
-  actor->storedActorEntry = 1;
+  actor->isStoreAssistant = 1;
 }
 
 // OFFSET: 0x00D60D70

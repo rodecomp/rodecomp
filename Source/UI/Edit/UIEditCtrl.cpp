@@ -2162,12 +2162,12 @@ void UINameBalloonText::SetName(const CActorNameCard& info, bool stripHash, unsi
       this->m_lines.push_back(&*(info.displayName.begin()+0));
     }
 
-    if (*(info.clanName.begin()+0) == '\0') {
+    if (*(info.positionName.begin()+0) == '\0') {
       this->nameWidth = 0;
     } else {
       char position[260];
       std::memset(position, 0, sizeof(position));
-      strncpy_s(position, sizeof(position), &*(info.clanName.begin()+0), info.clanName.size());
+      strncpy_s(position, sizeof(position), &*(info.positionName.begin()+0), info.positionName.size());
       if (g_forbiddenWords.Contains(position) == true) {
         std::string masked = "";
         g_forbiddenWords.Mask(position, &masked);
@@ -2217,7 +2217,7 @@ void UINameBalloonText::SetName(const CActorNameCard& info, bool stripHash, unsi
 
       char position[260];
       std::memset(position, 0, sizeof(position));
-      strncpy_s(position, sizeof(position), info.clanName.c_str(), info.clanName.size());
+      strncpy_s(position, sizeof(position), info.positionName.c_str(), info.positionName.size());
       if (g_forbiddenWords.Contains(position) == true) {
         std::string masked = "";
         g_forbiddenWords.Mask(position, &masked);
@@ -2311,10 +2311,10 @@ void UIVerticalNameBalloonText::SetNameLines(const CActorNameCard& info, bool st
   }
 
   if (g_serviceFlag05) {
-    if (info.clanName[0] == '\0') {
+    if (info.positionName[0] == '\0') {
       this->textHeight = 0;
     } else {
-      this->m_lines.push_back(info.clanName.c_str());
+      this->m_lines.push_back(info.positionName.c_str());
       this->textHeight = std::max(
         this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, 32
       );
@@ -2337,7 +2337,7 @@ void UIVerticalNameBalloonText::SetNameLines(const CActorNameCard& info, bool st
 
     if (info.guildName[0] != '\0') {
       char line[256];
-      std::sprintf(line, "%s [%s]", info.guildName.c_str(), info.clanName.c_str());
+      std::sprintf(line, "%s [%s]", info.guildName.c_str(), info.positionName.c_str());
       this->m_lines.push_back(line);
       this->textHeight = std::max(
         this->VerticalTextHeight(this->m_lines.rbegin()->c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight

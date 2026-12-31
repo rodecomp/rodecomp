@@ -6,7 +6,7 @@ void CActorNameCard::Reset() {
   this->name.clear();
   this->partyName.clear();
   this->guildName.clear();
-  this->clanName.clear();
+  this->positionName.clear();
   this->title.clear();
   this->displayName.clear();
   this->groupIconId = 0;
@@ -37,13 +37,13 @@ void CActorNameCardHolder::Clear() {
 
 // OFFSET: 0x005C03B0
 // FUNCTION: fn_03505
-void CActorNameCardHolder::Set(std::uint32_t id, std::string name, std::string partyName, std::string guildName, std::string clanName, std::string title,
+void CActorNameCardHolder::Set(std::uint32_t id, std::string name, std::string partyName, std::string guildName, std::string positionName, std::string title,
                              std::string displayName, std::uint32_t groupIconId) {
   CActorNameCard& card = this->cards[id];
   card.SetName(name);
   card.SetPartyName(partyName);
   card.SetGuildName(guildName);
-  card.SetClanName(clanName);
+  card.SetPositionName(positionName);
   card.SetTitle(title);
   card.SetDisplayName(displayName, groupIconId);
   card.received = 1;
@@ -57,8 +57,8 @@ void CActorNameCardHolder::SetName(std::uint32_t id, std::string name) {
 
 // OFFSET: 0x005C0F00
 // FUNCTION: fn_03508
-void CActorNameCardHolder::SetClanName(std::uint32_t id, std::string value) {
-  this->cards[id].SetClanName(value);
+void CActorNameCardHolder::SetPositionName(std::uint32_t id, std::string value) {
+  this->cards[id].SetPositionName(value);
 }
 
 // OFFSET: 0x005C0FA0

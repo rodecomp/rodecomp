@@ -1055,7 +1055,7 @@ void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
     return;
   }
 
-  if (target->storedActorEntry == 1) {
+  if (target->isStoreAssistant == 1) {
     if (isAdmin != true) {
       return;
     }

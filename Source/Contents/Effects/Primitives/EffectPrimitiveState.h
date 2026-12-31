@@ -64,7 +64,7 @@ enum PolygonFrameMode : char {
   POLYGON_FRAME_PALE_GREEN = 21,
 };
 
-enum SpiralBladeMode : char {
+enum FireThrowMode : char {
   FIRE_THROW_UNKNOWN_0 = 0,
   FIRE_THROW_UNKNOWN_3 = 3,
   FIRE_THROW_TORCH_RED = 4,
@@ -196,7 +196,7 @@ enum ColorPanelMode : int {
   COLOR_PANEL_FOREGROUND_GRAYSCALE = 8,
 };
 
-enum BladeTrailTint : char {
+enum ColdThrowTint : char {
   COLD_THROW_BLUE = 0,
   COLD_THROW_PALEST_BLUE = 1,
   COLD_THROW_SOFT_BLUE = 2,
@@ -279,7 +279,7 @@ enum SpiralFadeMotion : char {
   SPIRAL_FADE_REVERSED_EARLY_FADE = 1,
 };
 
-enum FieldFireflyMode : int {
+enum CloudKind : int {
   CLOUD_ALTITUDE_GATED_CLOUD = 0,
   CLOUD_GROUND_LEVEL_CLOUD = 2,
   CLOUD_TERRAIN_FOG = 3,
@@ -288,7 +288,7 @@ enum FieldFireflyMode : int {
   CLOUD_BLACK_CLOUD = 12,
   CLOUD_PALE_RED_CLOUD = 13,
   CLOUD_INDIGO_CLOUD = 14,
-  CLOUD_MAP_CLOUD = 99,
+  CLOUD_ANIMATED_KIND_LIMIT = 99,
 };
 
 enum PulsingColumnMode : char {

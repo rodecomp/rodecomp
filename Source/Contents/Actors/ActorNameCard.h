@@ -30,8 +30,8 @@ public:
     this->guildName = value;
   }
   // INLINED
-  void SetClanName(std::string value) {
-    this->clanName = value;
+  void SetPositionName(std::string value) {
+    this->positionName = value;
   }
   // INLINED
   void SetTitle(std::string value) {
@@ -46,7 +46,7 @@ public:
   /* 0004 */ std::string name;
   /* 001C */ std::string partyName;
   /* 0034 */ std::string guildName;
-  /* 004C */ std::string clanName;
+  /* 004C */ std::string positionName;
   /* 0064 */ std::string title;
   /* 007C */ std::string displayName;
   /* 0094 */ std::uint32_t groupIconId;
@@ -59,12 +59,12 @@ public:
   virtual ~CActorNameCardHolder();
   std::string Name(std::uint32_t id);
   void SetName(std::uint32_t id, std::string name);
-  void SetClanName(std::uint32_t id, std::string value);
+  void SetPositionName(std::uint32_t id, std::string value);
   void SetTitle(std::uint32_t id, std::string value);
   const CActorNameCard& Lookup(std::uint32_t id);
   std::size_t Save(std::vector<char>& output);
   std::size_t Load(const std::vector<unsigned char>& input);
-  void Set(std::uint32_t id, std::string name, std::string partyName, std::string guildName, std::string clanName, std::string title, std::string displayName,
+  void Set(std::uint32_t id, std::string name, std::string partyName, std::string guildName, std::string positionName, std::string title, std::string displayName,
            std::uint32_t groupIconId);
   std::uint32_t FindId(std::string name);
   std::size_t Erase(std::uint32_t id);

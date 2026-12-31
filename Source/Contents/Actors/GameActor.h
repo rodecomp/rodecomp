@@ -196,7 +196,7 @@ public:
   /* 03D4 */ CGameObject* firstFollowerEffect;
   /* 03D8 */ CGameObject* secondFollowerEffect;
   /* 03DC */ int mountedState;
-  union { /* 03E0 */ std::uint16_t actorFlags; struct { unsigned char storedActorEntry; /* 03E1 */ bool modelReady; }; };
+  union { /* 03E0 */ std::uint16_t actorFlags; struct { unsigned char isStoreAssistant; /* 03E1 */ bool modelReady; }; };
   /* 03E2 */ unsigned char padding_03E2[0x06];
   /* 03E8 */ std::int64_t maximumValue;
   /* 03F0 */ vector3d positionDelta;

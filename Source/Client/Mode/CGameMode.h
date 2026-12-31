@@ -523,7 +523,7 @@ public:
   void ForwardWindowCommand(WindowCommandPacket* packet);
   void ShowMerchantItemShop(const std::vector<ITEM_INFO>& items, std::uint64_t value, std::uint64_t argument);
   void SetMerchantPurchaseItems(const std::vector<ITEM_INFO>& items, std::uint64_t value);
-  std::vector<char> BuildStoredActorRecord(CGameActor* actor, int unused);
+  std::vector<char> BuildStoreAssistantRecord(CGameActor* actor, int unused);
   int ReadReplaySkillEffects(const std::vector<unsigned char>& data);
   int CanDropItem();
   void QuitOnConnectionLoss(int connected);

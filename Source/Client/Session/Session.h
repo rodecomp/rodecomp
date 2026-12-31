@@ -1128,7 +1128,7 @@ public:
   void LoadProhibitionLog();
   void SaveProhibitionLog();
   void WriteProhibitionNumber(CFile& file, int value);
-  const char* GetPlayerMapSubName();
+  const char* GetPlayerMapMainTitle();
   const char* GetItemIdText(std::uint32_t id);
   void SetPlayerInfo(int job, int flag, const char* playerNameKey, int moveSpeed);
   void ResetPetEggAndJob();
