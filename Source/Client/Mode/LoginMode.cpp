@@ -626,7 +626,7 @@ void CLoginMode::ReceiveAcceptMakeCharacter(const CharacterInfo* info) {
 
 // OFFSET: 0x00D8EDC0
 // FUNCTION: fn_22276
-void CLoginMode::SubD8EDC0(int) {
+void CLoginMode::IgnoreAcceptMakeChar(int) {
 }
 
 // OFFSET: 0x00D8EDD0
@@ -756,7 +756,7 @@ void CLoginMode::ReceiveCharacterPage(const CharacterPagePacket* packet) {
 
 // OFFSET: 0x00D8F560
 // FUNCTION: fn_22279
-void CLoginMode::SubD8F560(int) {
+void CLoginMode::IgnoreCharInfoPerPage(int) {
 }
 
 // OFFSET: 0x00D8F570
@@ -1230,7 +1230,7 @@ void CLoginMode::ReceiveUpdateCharacterInfo(const CharacterInfo* info) {
 
 // OFFSET: 0x00D91780
 // FUNCTION: fn_22288
-void CLoginMode::SubD91780(int) {
+void CLoginMode::IgnoreUpdateCharInfo(int) {
 }
 
 // OFFSET: 0x00D97180
@@ -1664,7 +1664,7 @@ void CLoginMode::ReceiveRefuseLoginEx(const LoginErrorCodePacket* packet) {
 
 // OFFSET: 0x00D93B10
 // FUNCTION: fn_22296
-void __stdcall nullsub_487(int) {
+void __stdcall IgnoreRefuseLoginUsa(int) {
 }
 
 // OFFSET: 0x00D9A230
@@ -1951,7 +1951,7 @@ void CLoginMode::ReceiveTcResult(const LoginErrorPacket* packet) {
 
 // OFFSET: 0x00D9E170
 // FUNCTION: fn_22319
-void CLoginMode::SubD9E170(int) {
+void CLoginMode::IgnoreAccountId(int) {
 }
 
 // GLOBAL: gl_24602

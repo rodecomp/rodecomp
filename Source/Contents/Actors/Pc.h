@@ -169,6 +169,7 @@ class CBlurPC : public CPc {
 public:
   CBlurPC(CPc* source);
   ~CBlurPC() override;
+  void CleanUp();
   void Init();
   bool OnProcess() override;
   void SendMsg(
@@ -186,6 +187,7 @@ class CHalluPC : public CPc {
 public:
   CHalluPC(CPc* source);
   ~CHalluPC() override;
+  void CleanUp();
   void Init();
   bool OnProcess() override;
   void SendMsg(
@@ -205,6 +207,7 @@ class CHalluPC2 : public CPc {
 public:
   CHalluPC2(CPc* source);
   ~CHalluPC2() override;
+  void CleanUp();
   void Init();
   bool OnProcess() override;
   void SendMsg(

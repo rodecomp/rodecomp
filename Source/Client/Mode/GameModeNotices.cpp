@@ -1888,12 +1888,12 @@ void CGameMode::ReceiveMacroBlackListCode(unsigned char state, const char* code)
 
 // OFFSET: 0x00D1BC20
 // FUNCTION: fn_21621
-void __stdcall nullsub_467(int) {
+void __stdcall IgnoreAcceptQuit(int) {
 }
 
 // OFFSET: 0x00D1BE00
 // FUNCTION: fn_21622
-void __stdcall nullsub_468(int) {
+void __stdcall IgnoreAckAccountName(int) {
 }
 
 // OFFSET: 0x00D6AD60

@@ -69,6 +69,7 @@ class CHalluNPC : public CNpc {
 public:
   explicit CHalluNPC(CGameActor* source);
   ~CHalluNPC() override;
+  void CleanUp();
   void Init();
   bool OnProcess() override;
   void SendMsg(
@@ -88,6 +89,7 @@ class CHalluPlant : public CNpc {
 public:
   CHalluPlant();
   ~CHalluPlant() override;
+  void CleanUp();
   void Init();
   bool OnProcess() override;
   void SendMsg(

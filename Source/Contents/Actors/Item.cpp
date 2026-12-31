@@ -75,7 +75,7 @@ CItem::CItem() : name() {
 
 // OFFSET: 0x00D8B5A0
 // FUNCTION: fn_22248
-void CItem::SubD8B5A0() {
+void CItem::Exit() {
 }
 
 // OFFSET: 0x00D8B5B0

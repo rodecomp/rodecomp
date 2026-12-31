@@ -15,7 +15,7 @@ class CItem : public CAbleToMakeEffect {
 public:
   CItem();
   ~CItem() override;
-  void SubD8B5A0();
+  void Exit();
   void InitRenderState();
   bool OnProcess() override;
   int GetGradeDropEffect(int grade) const;

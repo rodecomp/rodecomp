@@ -1803,7 +1803,7 @@ void CRagEffect::Bash() {
 
 // OFFSET: 0x00C0C4A0
 // FUNCTION: fn_20018
-void Nullsub432() {
+void CRagEffect::BlastMine() {
 }
 
 // OFFSET: 0x00C0C550

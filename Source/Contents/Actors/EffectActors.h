@@ -7,6 +7,7 @@ class CBlowEffect : public CRenderObject {
 public:
   CBlowEffect();
   ~CBlowEffect() override;
+  void CleanUp();
   void LoadSpriteAndAction();
   bool OnProcess() override;
   void SendMsg(
@@ -18,6 +19,7 @@ class CCorpse : public CRenderObject {
 public:
   CCorpse();
   ~CCorpse() override;
+  void CleanUp();
   void Init();
   bool OnProcess() override;
   void SendMsg(
@@ -33,6 +35,7 @@ class CMasterChaser : public CRenderObject {
 public:
   CMasterChaser();
   ~CMasterChaser() override;
+  void CleanUp();
 
   void ClearChaseState();
 
@@ -44,6 +47,7 @@ class CNumEffect : public CRenderObject {
 public:
   CNumEffect();
   ~CNumEffect() override;
+  void CleanUp();
   void Init();
   bool OnProcess() override;
   void SendMsg(

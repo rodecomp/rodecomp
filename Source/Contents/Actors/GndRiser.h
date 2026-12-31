@@ -7,6 +7,7 @@ class CGndRiser : public CAbleToMakeEffect {
 public:
   CGndRiser();
   ~CGndRiser() override;
+  void Init();
   void ResetGroundRise();
   bool OnProcess() override;
   void SendMsg(

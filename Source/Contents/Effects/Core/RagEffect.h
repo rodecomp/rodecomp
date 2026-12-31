@@ -114,6 +114,7 @@ struct CRagEffect : CRenderObject {
   void SpawnLightBlur();
   bool ProcessEZ2STR(float x, float y, float z);
   bool Benedictio();
+  void BlastMine();
   bool BlastMineExplosion();
   bool FirePillar();
   bool FirePillarImpact();

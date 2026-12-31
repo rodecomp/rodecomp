@@ -363,9 +363,9 @@ public:
   int GetMaxCharacterSlot();
   void ReceiveCharacterSlots(const CharacterSlotsPacket* packet);
   void ReceiveAcceptEnter(const AcceptEnterPacket* packet);
-  void SubD8EDC0(int);
+  void IgnoreAcceptMakeChar(int);
   void ReceiveCharacterRenameResult(const CharacterResultPacket* packet);
-  void SubD8F560(int);
+  void IgnoreCharInfoPerPage(int);
   void ReceiveCharacterPage(const CharacterPagePacket* packet);
   void ReceiveCharacterList(const CharacterListPacket* packet);
   void ReceiveCharlistNotify(const unsigned char* data);
@@ -373,7 +373,7 @@ public:
   void ReceiveDeleteCancel(const CharacterDeletePacket* packet);
   void ReceiveDeleteReservation(const CharacterDeletePacket* packet);
   void ReceiveMapStates(const MapStatePacket* packet);
-  void SubD91780(int);
+  void IgnoreUpdateCharInfo(int);
   bool AddCharacterSlotMenuItem(int notice, bool append);
   void ReceiveRefuseLogin(const RefuseLoginPacket* packet);
   void SubD97B20(int);
@@ -386,7 +386,7 @@ public:
   void ReceiveBillingInfo(const unsigned char* packet);
   void ReceiveNotifyBan(const unsigned char* packet);
   void ReceiveMobileOtpRequest(const unsigned char* packet);
-  void SubD9E170(int);
+  void IgnoreAccountId(int);
   void PrepareZoneServerConnection(std::uint32_t gid, std::string mapName, std::uint32_t ip, int port, std::string host);
   void ReceiveNotifyZoneServer(const NotifyZoneServerPacket* packet);
   void ReceiveNotifyZoneServer2(const NotifyZoneServer2Packet* packet);

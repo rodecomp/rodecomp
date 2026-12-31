@@ -7,6 +7,7 @@ class CSoundMaker : public CRenderObject {
 public:
   CSoundMaker();
   ~CSoundMaker() override;
+  void CleanUp();
   void Init();
   bool OnProcess() override;
   void SendMsg(

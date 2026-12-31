@@ -434,17 +434,17 @@ bool CNpc::IsSummon() const {
 
 // OFFSET: 0x00DA2BC0
 // FUNCTION: fn_22384
-void Nullsub492() {
+void CBlowEffect::CleanUp() {
 }
 
 // OFFSET: 0x00DA2BD0
 // FUNCTION: fn_22385
-void Nullsub493() {
+void CBlurPC::CleanUp() {
 }
 
 // OFFSET: 0x00DA2BE0
 // FUNCTION: fn_22386
-void Nullsub494() {
+void CCorpse::CleanUp() {
 }
 
 // OFFSET: 0x00DA2BF0
@@ -458,37 +458,37 @@ void CGndRiser::ResetGroundRise() {
 
 // OFFSET: 0x00DA2C30
 // FUNCTION: fn_22387
-void Nullsub495() {
+void CHalluNPC::CleanUp() {
 }
 
 // OFFSET: 0x00DA2C40
 // FUNCTION: fn_22388
-void Nullsub496() {
+void CHalluPC2::CleanUp() {
 }
 
 // OFFSET: 0x00DA2C50
 // FUNCTION: fn_22389
-void Nullsub497() {
+void CHalluPC::CleanUp() {
 }
 
 // OFFSET: 0x00DA2C60
 // FUNCTION: fn_22390
-void Nullsub498() {
+void CHalluPlant::CleanUp() {
 }
 
 // OFFSET: 0x00DA2C70
 // FUNCTION: fn_22391
-void Nullsub499() {
+void CMasterChaser::CleanUp() {
 }
 
 // OFFSET: 0x00DA2CD0
 // FUNCTION: fn_22392
-void Nullsub500() {
+void CNumEffect::CleanUp() {
 }
 
 // OFFSET: 0x00DA2CE0
 // FUNCTION: fn_22393
-void Nullsub501() {
+void CSoundMaker::CleanUp() {
 }
 
 // OFFSET: 0x00DA2D20
@@ -510,7 +510,7 @@ void CCorpse::Init() {
 
 // OFFSET: 0x00DA2D70
 // FUNCTION: fn_22394
-void Nullsub502() {
+void CGndRiser::Init() {
 }
 
 // OFFSET: 0x00DA2D80
