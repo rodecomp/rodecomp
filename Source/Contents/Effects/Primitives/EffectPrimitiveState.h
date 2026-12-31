@@ -174,9 +174,9 @@ enum DriftingOrbStyle : char {
   DRIFTING_ORB_STYLE_TWO_EXTRA_GLOWS = 21,
 };
 
-enum RippleMode : char {
-  RIPPLE_FOLLOW_MASTER = 1,
-  RIPPLE_TIGHT_RAISED_LAYERS = 2,
+enum FrostMystyMode : char {
+  FROST_MYSTY_FOLLOW_MASTER = 1,
+  FROST_MYSTY_TIGHT_RAISED_LAYERS = 2,
 };
 
 enum ColorPlaneTint : int {
@@ -326,7 +326,7 @@ enum AuraGlowMotion : char {
 enum FloatingMoteMode : char {
   FLOATING_MOTE_DOUBLE_WHITE = 0,
   FLOATING_MOTE_DOUBLE_BLUE = 1,
-  FLOATING_MOTE_YELLOW_GHOST = 3,
+  FLOATING_MOTE_YELLOW = 3,
   FLOATING_MOTE_WHITE = 10,
   FLOATING_MOTE_GRAY_WANDERING_GHOST = 11,
   FLOATING_MOTE_FALLING_WHITE = 14,

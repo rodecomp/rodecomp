@@ -65,7 +65,7 @@ protected:
       /* 0110 */ UIWindow* m_folderButton;
     };
   };
-  /* 0114 */ UICheckBox* m_allowGates;
+  /* 0114 */ UICheckBox* m_allowServices;
   /* 0118 */ UICheckBox* m_includeScrolls;
   /* 011C */ UICheckBox* m_allowAirships;
   /* 0120 */ UIBitmapButton* m_helpButton;

@@ -132,7 +132,7 @@ void UIRodexContentsWnd::OnCreate(int, int) {
     const std::int64_t mailId = store->currentMailId;
     RodexMailMap::iterator mail = mails.find(mailId);
     if (mail != mails.end()) {
-      this->SetMailContents(mail->second.sender, mail->second.title, mail->second.body, mail->second.hasItem, mail->second.zeny,
+      this->SetMailContents(mail->second.sender, mail->second.title, mail->second.body, mail->second.itemCount, mail->second.zeny,
                             mail->second.type);
 
       if ((mail->second.type & MAIL_TYPE_NPC) == 0 && mail->second.isKnownSender == 0) {
@@ -146,7 +146,7 @@ void UIRodexContentsWnd::OnCreate(int, int) {
     const std::int64_t mailId = store->currentMailId;
     RodexMailMap::iterator mail = mails.find(mailId);
     if (mail != mails.end()) {
-      this->SetMailContents(mail->second.sender, mail->second.title, mail->second.body, mail->second.hasItem, mail->second.zeny,
+      this->SetMailContents(mail->second.sender, mail->second.title, mail->second.body, mail->second.itemCount, mail->second.zeny,
                             mail->second.type);
     }
     break;
@@ -156,7 +156,7 @@ void UIRodexContentsWnd::OnCreate(int, int) {
     const std::int64_t mailId = store->currentMailId;
     RodexMailMap::iterator mail = mails.find(mailId);
     if (mail != mails.end()) {
-      this->SetMailContents(mail->second.sender, mail->second.title, mail->second.body, mail->second.hasItem, mail->second.zeny,
+      this->SetMailContents(mail->second.sender, mail->second.title, mail->second.body, mail->second.itemCount, mail->second.zeny,
                             mail->second.type);
     }
     break;
@@ -394,7 +394,7 @@ int UIRodexContentsWnd::SendMsg(
 // OFFSET: 0x008030A0
 // FUNCTION: fn_10026
 void UIRodexContentsWnd::SetMailContents(
-  std::string sender, std::string title, std::string body, unsigned char hasItem, std::int64_t zeny, unsigned char flags
+  std::string sender, std::string title, std::string body, unsigned char itemCount, std::int64_t zeny, unsigned char flags
 ) {
   this->m_sender = sender;
   this->m_title = title;
@@ -431,7 +431,7 @@ void UIRodexContentsWnd::SetMailContents(
   this->m_contents->SetTagColor(0xD630A9);
   this->AddChild(this->m_contents);
 
-  if (hasItem > 0) {
+  if (itemCount > 0) {
     this->m_itemButton = new UIBitmapButton();
     this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_out.bmp", BUTTON_STATE_NORMAL, 0);
     this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_over.bmp", BUTTON_STATE_HOVER, 0);

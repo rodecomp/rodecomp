@@ -2428,7 +2428,7 @@ __declspec(safebuffers) void CEffectPrim::RenderFrostMysty(matrix& wtm) {
       const char kind = this->slots[ec].flag1[4];
       angle = 45;
       float rx;
-      if (kind == RIPPLE_TIGHT_RAISED_LAYERS) {
+      if (kind == FROST_MYSTY_TIGHT_RAISED_LAYERS) {
         rx = this->slots[ec].distance + (10 - ring);
       } else {
         rx = this->slots[ec].distance + ((10 - ring) * 3);
@@ -2479,7 +2479,7 @@ __declspec(safebuffers) void CEffectPrim::RenderFrostMysty(matrix& wtm) {
       vec4.x += this->slots[ec].height[0];
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
 
-      if (kind == RIPPLE_TIGHT_RAISED_LAYERS) {
+      if (kind == FROST_MYSTY_TIGHT_RAISED_LAYERS) {
         vec1.y -= 40.0f;
         vec2.y -= 40.0f;
         vec3.y -= 40.0f;
@@ -7901,7 +7901,7 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
       } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_BLUE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 55, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -7960,7 +7960,7 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
       } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_BLUE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 55, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -8017,7 +8017,7 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
       } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_BLUE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 55, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -8075,7 +8075,7 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
       } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_BLUE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 55, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);

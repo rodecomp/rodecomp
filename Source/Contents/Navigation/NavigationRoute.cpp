@@ -172,7 +172,7 @@ int CNavigationManager::SaveCurrentTarget() {
 // FUNCTION: fn_19551
 CNavigationManager::CNavigationManager() {
   this->viewIcon = 1;
-  this->allowGates = false;
+  this->allowServices = false;
   this->includeScrolls = false;
   this->allowAirships = false;
   this->savedCellY = -1;
@@ -2109,7 +2109,7 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
   const auto append = [&output](const std::vector<unsigned char>& record) { output.insert(output.end(), record.begin(), record.end()); };
 
   append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_BEGIN, nullptr, 0));
-  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8002, &this->allowGates, 1));
+  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8002, &this->allowServices, 1));
   append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8003, &this->includeScrolls, 1));
   append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8004, &this->allowAirships, 1));
   append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_ROUTE_SIDE, &this->routeSide, 4));
@@ -2482,7 +2482,7 @@ bool CNavigationManager::ShowMapLocation(std::string mapName, int x, int y) {
 void CNavigationManager::SetRouteOptions(unsigned char mode) {
   this->allowAirships = (mode >> 2) & 1;
   this->includeScrolls = (mode >> 1) & 1;
-  this->allowGates = mode & 1;
+  this->allowServices = mode & 1;
 }
 
 // OFFSET: 0x00B9FAA0
@@ -3143,7 +3143,7 @@ int CNavigationManager::Navigate(std::pair<int, int> targetCell) {
   const int type = this->savedTarget.type;
   this->routeResult =
     this->data.FindRoute(
-      &this->nodes, type != NAVIGATION_TARGET_NPC && type != NAVIGATION_TARGET_CELL, this->allowGates, this->includeScrolls, this->allowAirships, this->routeSide
+      &this->nodes, type != NAVIGATION_TARGET_NPC && type != NAVIGATION_TARGET_CELL, this->allowServices, this->includeScrolls, this->allowAirships, this->routeSide
     );
   if (this->routeResult == 0) {
     return NAVIGATION_RESULT_FAIL_ROUTE;
@@ -3299,7 +3299,7 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_UNKNOWN_8004:
-        std::memcpy(&this->allowGates, data.data() + offset, header.bytes);
+        std::memcpy(&this->allowServices, data.data() + offset, header.bytes);
         offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_ROUTE_SIDE:

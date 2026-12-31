@@ -20,7 +20,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
   void SetContentsText(const char* text);
-  void SetMailContents(std::string sender, std::string title, std::string body, unsigned char hasItem, std::int64_t zeny, unsigned char flags);
+  void SetMailContents(std::string sender, std::string title, std::string body, unsigned char itemCount, std::int64_t zeny, unsigned char flags);
   ITEM_INFO GetItemAtPoint(int x, int y);
   void CreateReturnButton();
   void HideItemButton();

@@ -642,7 +642,7 @@ struct PACKET_CZ_REQ_DELETE_RODEX {
 
 struct PACKET_CZ_REQ_DESTROY_STORE_ASSISTANT {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t storeId;
+  /* 0002 */ std::uint32_t aid;
 };
 
 struct PACKET_CZ_REG_CHANGE_GUILD_POSITIONINFO {
@@ -10100,9 +10100,9 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
     g_windowMgr.RefreshGameSettings();
     break;
   case TT_BATTLE_ON_OFF:
-    g_windowMgr.chatModeChanged = g_windowMgr.chatModeChanged == 0;
+    g_windowMgr.chatModeEnabled = g_windowMgr.chatModeEnabled == 0;
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-    if (g_windowMgr.chatModeChanged) {
+    if (g_windowMgr.chatModeEnabled) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BATTLE_ON)), 0x64FFFF, 0, 0, 0);
     } else {
       if (!g_windowMgr.chatInputOpen) {

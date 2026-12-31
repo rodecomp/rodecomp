@@ -5582,7 +5582,7 @@ mailIt = g_rodexMailStore->m_returnedMails.find(mailId); if (mailIt != g_rodexMa
       }
 
       mailIt->second.body.insert(mailIt->second.body.end(), text, text + textLength);
-      mailIt->second.hasItem = itemCount;
+      mailIt->second.itemCount = itemCount;
       mailIt->second.zeny = zeny;
       mailIt->second.isRead = 1;
     }
@@ -5656,7 +5656,7 @@ mailIt = g_rodexMailStore->m_returnedMails.find(mailId); if (mailIt != g_rodexMa
       }
 
       mailIt->second.body.insert(mailIt->second.body.end(), text, text + textLength);
-      mailIt->second.hasItem = itemCount;
+      mailIt->second.itemCount = itemCount;
       mailIt->second.zeny = zeny;
       mailIt->second.isRead = 1;
     }

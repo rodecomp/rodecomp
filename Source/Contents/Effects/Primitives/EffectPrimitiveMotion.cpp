@@ -4731,7 +4731,7 @@ bool CEffectPrim::PrimCloud() {
 bool CEffectPrim::PrimFrostMysty() {
   FaceCamera<29>(this->slots);
 
-  if (this->slots[0].flag1[4] == RIPPLE_FOLLOW_MASTER) {
+  if (this->slots[0].flag1[4] == FROST_MYSTY_FOLLOW_MASTER) {
     FollowMaster(*this);
   }
 

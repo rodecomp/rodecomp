@@ -254,7 +254,7 @@ public:
   /* 0020 */ int lastWindowId;
   /* 0024 */ unsigned char chatInputOpen;
   /* 0025 */ unsigned char imeInputActive;
-  /* 0026 */ unsigned char chatModeChanged;
+  /* 0026 */ unsigned char chatModeEnabled;
   /* 0028 */ std::map<int, UIWindow*> subChatWindows;
   /* 0030 */ int chatWndX;
   /* 0034 */ int chatWndY;

@@ -394,7 +394,7 @@ void CSession::SaveOptionInfo() {
   this->WriteOptionInteger(output, "Window_YPos", rect.top);
   this->WriteOptionInteger(output, "Simplicity_SkillList", this->m_simplifiedSkillList);
   this->WriteOptionInteger(output, "Show_SkillDescript", this->m_showSkillDescription);
-  this->WriteOptionInteger(output, "ChangeChatMode", g_windowMgr.chatModeChanged);
+  this->WriteOptionInteger(output, "ChangeChatMode", g_windowMgr.chatModeEnabled);
   this->WriteOptionInteger(output, "LockMouse", this->m_lockMouse);
   this->WriteOptionInteger(output, "ShowBattleFieldIcon", g_session.m_showBattleFieldIcon);
   this->WriteOptionInteger(output, "MouseExclusive", g_serviceOptions.Get(ConfineCursor));

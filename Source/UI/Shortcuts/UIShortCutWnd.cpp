@@ -643,7 +643,7 @@ void UINewChatWnd::OnLBtnDown(int x, int y) {
       this->Invalidate();
     }
 
-    if (g_windowMgr.chatModeChanged && y < 14 && x > this->m_chatModeX && x < this->m_chatModeX + 14) {
+    if (g_windowMgr.chatModeEnabled && y < 14 && x > this->m_chatModeX && x < this->m_chatModeX + 14) {
       g_windowMgr.chatInputOpen = g_windowMgr.chatInputOpen == 0;
       if (ChatWindow()) {
         ChatWindow()->ApplyInputLayout();
@@ -677,7 +677,7 @@ void UINewChatWnd::Paint() {
   }
 
   if (this->geometry.state > 0) {
-    if (g_windowMgr.chatModeChanged) {
+    if (g_windowMgr.chatModeEnabled) {
       const char* chatModeName =
         g_windowMgr.chatInputOpen ? "유저인터페이스\\basic_interface\\chatmode_on.bmp" : "유저인터페이스\\basic_interface\\chatmode_off.bmp";
       auto* chatMode = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(chatModeName)));
@@ -1407,7 +1407,7 @@ void UINewChatWnd::OnCreate(int width, int height) {
   this->m_transBox.height = this->geometry.height - this->m_inputOffsetY - this->m_inputAreaHeight;
   g_windowMgr.OnChatWndCreated();
 
-  if (!g_windowMgr.chatModeChanged) {
+  if (!g_windowMgr.chatModeEnabled) {
     g_windowMgr.chatInputOpen = 1;
     this->ApplyInputLayout();
     g_windowMgr.SetFocus(this->m_inputEdit);

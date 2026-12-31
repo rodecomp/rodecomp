@@ -665,7 +665,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       return 0;
     }
     case ID_OK: {
-      if (!g_windowMgr.chatInputOpen && g_windowMgr.chatModeChanged) {
+      if (!g_windowMgr.chatInputOpen && g_windowMgr.chatModeEnabled) {
         break;
       }
 

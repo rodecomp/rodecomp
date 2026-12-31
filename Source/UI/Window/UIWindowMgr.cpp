@@ -879,7 +879,7 @@ UIWindowMgr::UIWindowMgr()
   this->windowHistory.clear();
   this->lastWindowId = -1;
   this->chatInputOpen = 0;
-  this->chatModeChanged = 1;
+  this->chatModeEnabled = 1;
   this->windowVisibilityState = WINDOW_VISIBILITY_UNINITIALIZED;
   this->replayControlWnd = nullptr;
   this->replayRecordControlWnd = nullptr;
@@ -2268,7 +2268,7 @@ bool UIWindowMgr::ProcessEnterKey() {
     if (Replay::Instance().state == REPLAY_STATE_RECORDING && handled) {
       this->focusWindow->Root()->RecordEditTexts();
     }
-    if (g_windowMgr.chatModeChanged == 0) {
+    if (g_windowMgr.chatModeEnabled == 0) {
       handled = true;
     }
     if (handled) {
@@ -2520,7 +2520,7 @@ bool UIWindowMgr::ProcessFixedKey(int key, int pressed) {
       return it != this->windowHistory.end() && *it == 1;
     };
     if ((this->IsFocusOnChatEdit() || hoverHistoryCheck()) && this->chatInputOpen != 0 &&
-        this->chatModeChanged != 0) {
+        this->chatModeEnabled != 0) {
       UINewChatWnd* suggestions = this->chatWnd;
       if (suggestions && suggestions->SuggestionsVisible()) {
         suggestions->ShowSuggestions(0);
@@ -4665,7 +4665,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     g_session.m_showEffects = 1 - g_session.m_showEffects;
     break;
   case HK_CHATMODE_ONOFF + 100:
-    if (this->basicInfoWnd && this->chatModeChanged && this->chatWnd && (this->IsFocusOnChatEdit() || this->focusWindow == nullptr)) {
+    if (this->basicInfoWnd && this->chatModeEnabled && this->chatWnd && (this->IsFocusOnChatEdit() || this->focusWindow == nullptr)) {
       this->chatWnd->ToggleInput();
       if (this->focusWindow) {
         this->focusWindow->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);

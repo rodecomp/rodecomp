@@ -1073,7 +1073,7 @@ void UINavigationV4Wnd::OnCreate(int, int) {
   this->filterCheck->CreateWithSize(110, 12);
   this->filterCheck->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", "service");
   this->filterCheck->SetId(ID_CHECK);
-  this->filterCheck->SetChecked(g_navigationManager.allowGates);
+  this->filterCheck->SetChecked(g_navigationManager.allowServices);
   this->filterCheck->SetTooltip(LookupMessage(MSI_NAVIGATION_SERVICETIP));
   this->AddChild(this->filterCheck);
 
@@ -1595,7 +1595,7 @@ int UINavigationV4Wnd::SendMsg(
     case ID_CHECK:
       g_navigationManager.includeScrolls = false;
       g_navigationManager.allowAirships = argument2 != 0;
-      g_navigationManager.allowGates = g_navigationManager.allowAirships;
+      g_navigationManager.allowServices = g_navigationManager.allowAirships;
       break;
     case ID_MINI:
       g_navigationManager.minimized = true;

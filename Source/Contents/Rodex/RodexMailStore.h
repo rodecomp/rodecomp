@@ -42,7 +42,7 @@ struct RodexMail {
   /* 0020 */ int expiresAt;
   /* 0024 */ std::string title;
   /* 003C */ std::string body;
-  /* 0054 */ unsigned char hasItem;
+  /* 0054 */ unsigned char itemCount;
   /* 0055 */ struct RodexMailAttachments {
     /* 0000 */ RodexMailItem items[5];
   } attachments;

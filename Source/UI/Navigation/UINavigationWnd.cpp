@@ -141,14 +141,14 @@ void UINavigationWnd::OnCreate(int width, int height) {
   this->m_includeScrolls->SetTooltip(LookupMessage(MSI_NAVIGATION_USESCROLL));
   this->AddChild(this->m_includeScrolls);
 
-  this->m_allowGates = new UICheckBox();
-  this->m_allowGates->CreateWithSize(this->TextWidth(LookupMessage(MSI_NAVIGATION_SERVICE), 10, 0, 12, 0, 0), 12);
+  this->m_allowServices = new UICheckBox();
+  this->m_allowServices->CreateWithSize(this->TextWidth(LookupMessage(MSI_NAVIGATION_SERVICE), 10, 0, 12, 0, 0), 12);
   path = base;
-  this->m_allowGates->SetImages((path + "checkbox_1.bmp").c_str(), (path + "checkbox_0.bmp").c_str(), LookupMessage(MSI_NAVIGATION_SERVICE));
-  this->m_allowGates->Move(-1000, -1000);
-  this->m_allowGates->SetChecked(g_navigationManager.allowGates);
-  this->m_allowGates->SetTooltip(LookupMessage(MSI_NAVIGATION_USESERVICE));
-  this->AddChild(this->m_allowGates);
+  this->m_allowServices->SetImages((path + "checkbox_1.bmp").c_str(), (path + "checkbox_0.bmp").c_str(), LookupMessage(MSI_NAVIGATION_SERVICE));
+  this->m_allowServices->Move(-1000, -1000);
+  this->m_allowServices->SetChecked(g_navigationManager.allowServices);
+  this->m_allowServices->SetTooltip(LookupMessage(MSI_NAVIGATION_USESERVICE));
+  this->AddChild(this->m_allowServices);
 
   this->m_allowAirships = new UICheckBox();
   this->m_allowAirships->CreateWithSize(this->TextWidth(LookupMessage(MSI_NAVIGATION_PLANE), 10, 0, 12, 0, 0), 12);
@@ -474,7 +474,7 @@ void UINavigationWnd::ApplyLayout() {
     this->LayoutTabs();
 
     this->m_searchType->Move(-1000, -1000);
-    this->m_allowGates->Move(-1000, -1000);
+    this->m_allowServices->Move(-1000, -1000);
     this->m_includeScrolls->Move(-1000, -1000);
     this->m_allowAirships->Move(-1000, -1000);
     this->m_searchEdit->Move(-1000, -1000);
@@ -526,7 +526,7 @@ void UINavigationWnd::ApplyLayout() {
     this->LayoutTabs();
 
     this->m_searchType->Move(6, 18);
-    this->m_allowGates->Move(this->geometry.width - 136, this->geometry.height - 37);
+    this->m_allowServices->Move(this->geometry.width - 136, this->geometry.height - 37);
     this->m_includeScrolls->Move(this->geometry.width - 186, this->geometry.height - 37);
     this->m_allowAirships->Move(this->geometry.width - 136, this->geometry.height - 21);
     this->m_searchEdit->Move(65, 18);
@@ -823,8 +823,8 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       return 0;
     }
     case ID_CHECK:
-      if (sender == this->m_allowGates) {
-        g_navigationManager.allowGates = argument2 != 0;
+      if (sender == this->m_allowServices) {
+        g_navigationManager.allowServices = argument2 != 0;
         return 0;
       }
       if (sender == this->m_includeScrolls) {

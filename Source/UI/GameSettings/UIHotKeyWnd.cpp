@@ -23,7 +23,7 @@
 // OFFSET: 0x00916170
 // FUNCTION: fn_12582
 void UINewChatWnd::ToggleInput() {
-  if (g_windowMgr.chatInputOpen && g_windowMgr.chatModeChanged) {
+  if (g_windowMgr.chatInputOpen && g_windowMgr.chatModeEnabled) {
     if (strlen(this->m_chatEdit->Text()) == 0) {
       g_windowMgr.chatInputOpen = false;
       this->ApplyInputLayout();
@@ -35,7 +35,7 @@ void UINewChatWnd::ToggleInput() {
     g_windowMgr.SetFocus(this->m_inputEdit);
     this->m_inputEdit->SetText("");
 
-    if (!g_windowMgr.chatModeChanged) {
+    if (!g_windowMgr.chatModeEnabled) {
       this->ResizeRows(this->geometry.state);
     }
 
@@ -105,7 +105,7 @@ void UIHotKeyWnd::OnCreate(int, int) {
   this->m_optionCheckBox->CreateWithSize(150, 12);
   this->m_optionCheckBox->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_CHATMODE_ONOFF));
   this->m_optionCheckBox->Move(80, this->geometry.height - 22);
-  this->m_optionCheckBox->SetChecked(g_windowMgr.chatModeChanged);
+  this->m_optionCheckBox->SetChecked(g_windowMgr.chatModeEnabled);
   this->AddChild(this->m_optionCheckBox);
 
   this->m_prevButton = new UIBitmapButton();
@@ -739,7 +739,7 @@ int UIHotKeyWnd::SendMsg(
       break;
     case ID_CHECK:
       if (sender == this->m_optionCheckBox) {
-        g_windowMgr.chatModeChanged = argument2 != 0;
+        g_windowMgr.chatModeEnabled = argument2 != 0;
         if (ChatWindow()) {
           if (argument2 != 0) {
             ChatWindow()->Invalidate();
