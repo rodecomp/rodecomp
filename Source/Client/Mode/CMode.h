@@ -26,9 +26,9 @@ enum CursorAction : int {
 
 class CMode {
 public:
-  /* 0004 */ int cursorType;
-  /* 0008 */ std::uint32_t cursorFrame;
-  /* 000C */ int pendingCursorType;
+  /* 0004 */ int state;
+  /* 0008 */ std::uint32_t stateFrame;
+  /* 000C */ int pendingState;
   /* 0010 */ int fadeInRequested;
   /* 0014 */ int running;
   /* 0018 */ int connectionReady;
@@ -70,7 +70,7 @@ public:
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(offsetof(CMode, cursorType) == 0x4);
+static_assert(offsetof(CMode, state) == 0x4);
 static_assert(offsetof(CMode, tooltip) == 0x1C);
 static_assert(offsetof(CMode, tooltipTick) == 0x20);
 static_assert(offsetof(CMode, screenshotName) == 0x38);

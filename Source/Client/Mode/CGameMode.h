@@ -54,7 +54,7 @@ struct PartyRosterEntry {
   /* 0004 */ std::uint32_t characterId;
   /* 0008 */ char name[24];
   /* 0020 */ char mapName[16];
-  /* 0030 */ unsigned char leader;
+  /* 0030 */ unsigned char role;
   /* 0031 */ unsigned char offline;
   /* 0032 */ std::int16_t job;
   /* 0034 */ std::int16_t level;
@@ -101,7 +101,7 @@ struct MiniMapTooltip {
   /* 0018 */ int windowId;
 };
 
-struct MiniMapIllustration {
+struct NpcIllustration {
   /* 0000 */ int id;
   /* 0004 */ std::string text;
 };
@@ -206,7 +206,7 @@ public:
   /* 0410 */ int skillAttackRange;
   /* 0414 */ int skillUseLevel;
   /* 0418 */ unsigned char ignoreSkillInterval;
-  /* 041C */ MiniMapIllustration miniMapIllustration;
+  /* 041C */ NpcIllustration npcIllustration;
   /* 0438 */ std::string lastChat;
   /* 0450 */ int sameChatRepeatCount;
   /* 0454 */ int serverTimeSyncCount;
@@ -231,7 +231,7 @@ public:
   /* 05CF */ unsigned char padding_05CF;
   /* 05D0 */ UITransBalloonText* statusIconTooltip;
   /* 05D4 */ std::list<unsigned long> periodicTicks;
-  /* 05DC */ std::map<int, MiniMapTooltip> miniMapTooltipWindows;
+  /* 05DC */ std::map<int, MiniMapTooltip> multiIllustrationWindows;
   /* 05E4 */ std::uint32_t wheelTick;
   /* 05E8 */ std::uint32_t replayPauseTick;
   /* 05EC */ unsigned char isDragAllowed;
@@ -241,7 +241,7 @@ public:
   /* 05F8 */ int mouseRollMax;
   /* 05FC */ UIAchBalloonText* achievementBalloon;
   /* 0600 */ std::uint32_t achievementBalloonTick;
-  /* 0604 */ std::list<UIWindow*> notificationWindows;
+  /* 0604 */ std::list<UIWindow*> guildEmblemWindows;
   /* 060C */ unsigned char sameMapMove;
   /* 060D */ unsigned char padding_060D[0x3];
   /* 0610 */ std::vector<unsigned long> spriteMirrorActorIds;
@@ -427,7 +427,7 @@ public:
   void SpawnSkillWarningPlanes(std::uint32_t aid, std::uint16_t skillId, int level, std::int16_t x, std::int16_t y, int duration);
   void ReceiveRodexReturnResult(int mailId, int result);
   void ReceiveMailAttachResult2(const unsigned char* data);
-  void ApplyMailAttachResult(ITEM_INFO reward, unsigned char result, std::uint16_t weight);
+  void ApplyMailAttachResult(ITEM_INFO item, unsigned char result, std::uint16_t weight);
   void ReceiveMailAttachResult(const unsigned char* data);
   void ReceiveSearchStoreFailure(const unsigned char* packet);
   void ReceiveNamedWhisperFilterResult(const unsigned char* packet);
@@ -522,7 +522,7 @@ public:
   void ReceiveSkillInfoList3(const unsigned char* data);
   void ForwardWindowCommand(WindowCommandPacket* packet);
   void ShowMerchantItemShop(const std::vector<ITEM_INFO>& items, std::uint64_t value, std::uint64_t argument);
-  void SetMerchantPurchaseItems(const std::vector<ITEM_INFO>& items, std::uint64_t value);
+  void SetMyShopItems(const std::vector<ITEM_INFO>& items, std::uint64_t value);
   std::vector<char> BuildStoreAssistantRecord(CGameActor* actor, int unused);
   int ReadReplaySkillEffects(const std::vector<unsigned char>& data);
   int CanDropItem();
@@ -706,7 +706,7 @@ public:
   void NotifyMacroCheckRemovalResult(unsigned char result);
   void ReceiveMillenniumShield(const unsigned char* packet);
   void ResendQuestMarks();
-  void ReceiveTitleChange(unsigned char result, int job);
+  void ReceiveTitleChange(unsigned char result, int titleId);
   void ReceiveQuestStates(int count, const unsigned char* entries);
   void ReceiveStoreAssistantResult(unsigned char kind, unsigned char result);
   void ReceiveMessageBox(const unsigned char* packet);
@@ -772,7 +772,7 @@ public:
   void PlaceWindowAtActor(UIWindow* window, CRenderObject* actor);
   void ReceiveSummonHpInit(const unsigned char* buffer);
   void ReceiveSummonHpUpdate(const unsigned char* buffer);
-  void ReceiveGameOptionResult(int command, int result, int enabled);
+  void ReceiveGameOptionResult(int result, int configType, int enabled);
   void ReceiveSwapEquipItemResult(const unsigned char* packet);
   void SpawnArrowEffect(const vector3d* source, std::uint32_t target, float speed, int job);
   void SpawnArrowEffectToPosition(const vector3d* source, const vector3d* target, float speed);
@@ -839,8 +839,8 @@ public:
   void ReceiveSwapEquipmentList(const unsigned char* packet);
   void ReceiveCoupleStatus(const unsigned char* packet);
   void ReceiveGuildMemberList(const unsigned char* packet);
-  void SetActorNameCard(std::uint32_t id, const char* name, const char* partyName, const char* guildName, const char* positionName, int job);
-  void ReceiveModifiedItemSkillListId(const char* text, int shopId);
+  void SetActorNameCard(std::uint32_t id, const char* name, const char* partyName, const char* guildName, const char* positionName, int titleId);
+  void ReceiveModifiedItemSkillListId(const char* text, int listId);
   void ReceiveFriendList(const unsigned char* packet);
   void ReceiveGuildMemberMemoList(const unsigned char* packet);
   void ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, int options);
@@ -1345,7 +1345,7 @@ static_assert(offsetof(CGameMode, drag) == 0x308);
 static_assert(offsetof(CGameMode, isOnQuest) == 0x24C);
 static_assert(offsetof(CGameMode, lastNaid) == 0x2DC);
 static_assert(offsetof(CGameMode, statusIconTooltip) == 0x5D0);
-static_assert(offsetof(CGameMode, notificationWindows) == 0x604);
+static_assert(offsetof(CGameMode, guildEmblemWindows) == 0x604);
 static_assert(offsetof(CGameMode, petFriendlyNoticeIds) == 0x628);
 static_assert(offsetof(CGameMode, itemPickupCounts) == 0x64C);
 static_assert(offsetof(CGameMode, padding_066C) == 0x66C);
@@ -1358,7 +1358,7 @@ extern char g_pendingWhisperCount;
 extern unsigned char g_gameModePacketBuffer[0x10000];
 extern std::string g_gameModeNamelessTag;
 extern std::uint32_t g_gameTickInterval;
-extern int g_hoverActorGid;
+extern int g_followActorGid;
 int CountItemRandomOptions(const ItemOptionRecord* entries);
 void TraceSelection(int selection);
 void TraceSelectionRange(int first, int last);

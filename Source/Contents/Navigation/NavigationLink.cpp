@@ -94,13 +94,13 @@ CNavi_Link::CNavi_Link(int type, const CNavi_Object* object, CNaviInfo* linkedIn
 
 // OFFSET: 0x00B8C5E0
 // FUNCTION: fn_19424
-CNaviInfo::CNaviInfo(int index, const char* name, const char* title, int cellX, int cellY, int type) {
+CNaviInfo::CNaviInfo(int index, const char* name, const char* title, int width, int height, int type) {
   this->index = index;
   this->type = type;
   this->name = name;
   this->title = title;
-  this->cellX = cellX;
-  this->cellY = cellY;
+  this->width = width;
+  this->height = height;
   this->visited = false;
 }
 
@@ -111,8 +111,8 @@ CNaviInfo::~CNaviInfo() {
   this->type = NAVIGATION_MAP_STANDARD;
   this->name.clear();
   this->title.clear();
-  this->cellX = 0;
-  this->cellY = 0;
+  this->width = 0;
+  this->height = 0;
 
   this->ClearObjects();
 }
@@ -958,7 +958,7 @@ void CNaviInfo::SetVisited(bool visited) {
 // OFFSET: 0x00B8DF20
 // FUNCTION: fn_19462
 int CNaviInfo::GetHeight() const {
-  return this->cellY;
+  return this->height;
 }
 
 // OFFSET: 0x00B8DF30
@@ -1205,7 +1205,7 @@ CNavi_Object* CNaviInfo::FindMobByName(const char* name) {
 // OFFSET: 0x00B8E8E0
 // FUNCTION: fn_19496
 int CNaviInfo::GetWidth() const {
-  return this->cellX;
+  return this->width;
 }
 
 // OFFSET: 0x00B8CD60

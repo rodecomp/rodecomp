@@ -81,7 +81,7 @@ struct RenderCommand {
   union {
     /* 0014 */ std::uint16_t depthFlags;
     struct {
-      /* 0014 */ unsigned char depthTest;
+      /* 0014 */ unsigned char depthWrite;
       /* 0015 */ unsigned char commandMode;
     };
   };

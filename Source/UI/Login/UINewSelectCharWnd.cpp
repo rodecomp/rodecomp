@@ -140,7 +140,7 @@ void UINewSelectCharWnd::DrawCharacter(const CharacterInfo* info, const CharSlot
   const int sex = info->sex == 99 ? g_session.m_sex : info->sex;
   FuncDrawWNDChar(
     this, slotInfo.x, slotInfo.y, sex, info->job, info->job, info->bodyCostume, info->head, info->accessory, info->accessory2, info->accessory3, info->robe,
-    0, 0, info->bodyStyle, info->headPalette, slotInfo.action, slotInfo.frame, this->m_lastTick
+    0, 0, info->bodyPalette, info->headPalette, slotInfo.action, slotInfo.frame, this->m_lastTick
   )
     .Draw(true);
 }
@@ -518,7 +518,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
         this->m_charSlotInfos[slot].spriteNames[4] =
           static_cast<const std::string&>(g_session.GetAccessorySprName(character->job, character->sex, head, character->accessory));
 
-        this->m_charSlotInfos[slot].bodyPalette = g_session.GetBodyPalette(character->job, character->bodyStyle, character->bodyCostume);
+        this->m_charSlotInfos[slot].bodyPalette = g_session.GetBodyPalette(character->job, character->bodyPalette, character->bodyCostume);
         if (this->m_charSlotInfos[slot].bodyPalette != 0) {
           this->m_charSlotInfos[slot].bodyPaletteName = static_cast<const std::string&>(
             g_session.GetBodyPalName(character->job, character->sex, this->m_charSlotInfos[slot].bodyPalette, character->bodyCostume, 0, 0)

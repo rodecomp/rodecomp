@@ -449,16 +449,16 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
     if (this->bodyState != OPT1_STONE && this->bodyState != OPT1_FREEZE) {
       this->render.isMotionFreezed = false;
     }
-    const bool weaponAllowed = g_session.UsesSecondAttackAnimation(
+    const bool usesSecondAttack = g_session.UsesSecondAttackAnimation(
       this->GetEffectiveJob(-1), this->sex,
       this->weaponPair
     );
     int attackState = ST_ATTACK;
-    if (weaponAllowed) {
+    if (usesSecondAttack) {
       attackState = ST_ATTACK2;
     }
     CGameActor::SetState(attackState, resetPosition);
-    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
+    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, usesSecondAttack);
     {
       bool usesArrow = false;
       g_session.m_hotkeyScript->Call("IsItemUsingArrow", "d>b", this->weapon, &usesArrow);
@@ -475,16 +475,16 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
     if (this->bodyState != OPT1_STONE && this->bodyState != OPT1_FREEZE) {
       this->render.isMotionFreezed = false;
     }
-    const bool weaponAllowed = g_session.UsesSecondAttackAnimation(
+    const bool usesSecondAttack = g_session.UsesSecondAttackAnimation(
       this->GetEffectiveJob(-1), this->sex,
       this->weaponPair
     );
     int attackState = ST_ATTACK;
-    if (weaponAllowed) {
+    if (usesSecondAttack) {
       attackState = ST_ATTACK2;
     }
     CGameActor::SetState(attackState, resetPosition);
-    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
+    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, usesSecondAttack);
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
@@ -693,12 +693,12 @@ void CPc::LoadEquipAction(int slot, const char* name) {
     this->equipActions[slot]->Lock();
   }
 
-  this->UpdateBodyExtent();
+  this->UpdateBaseHeadOffset();
 }
 
 // OFFSET: 0x00DA8010
 // FUNCTION: fn_49006
-void CPc::UpdateBodyExtent() {
+void CPc::UpdateBaseHeadOffset() {
   if (this->equipActions.size() <= 1) {
     return;
   }
@@ -732,8 +732,8 @@ void CPc::UpdateBodyExtent() {
   }
 
   if (!actionFrame->anchors.empty() && !baseFrame->anchors.empty()) {
-    this->extentLeft = static_cast<float>(actionFrame->anchors[0].x - baseFrame->anchors[0].x + cell->x);
-    this->extentTop = static_cast<float>(actionFrame->anchors[0].y - baseFrame->anchors[0].y + cell->y);
+    this->baseHeadOffsetX = static_cast<float>(actionFrame->anchors[0].x - baseFrame->anchors[0].x + cell->x);
+    this->baseHeadOffsetY = static_cast<float>(actionFrame->anchors[0].y - baseFrame->anchors[0].y + cell->y);
   }
 }
 
@@ -1081,10 +1081,10 @@ void CPc::Init() {
   this->appearanceFlags = 0;
   this->madogearType = MADOGEAR_TYPE_NONE;
   this->arrowEffectSuppressed = false;
-  this->extentLeft = 0.0f;
-  this->extentTop = 0.0f;
-  this->extentRight = 0.0f;
-  this->extentBottom = 0.0f;
+  this->baseHeadOffsetX = 0.0f;
+  this->baseHeadOffsetY = 0.0f;
+  this->headOffsetX = 0.0f;
+  this->headOffsetY = 0.0f;
   this->weapon = 0;
   this->secondaryWeapon = 0;
 }
@@ -4974,7 +4974,7 @@ void CPlayer::Initialize() {
   this->SetSprAct2(
     g_session.GetDisplayJob(), g_session.GetCurrentSex(), g_session.m_head, g_session.m_weaponLook, g_session.m_accessory,
     g_session.m_accessory2, g_session.m_accessory3,
-    g_session.m_headPalette, g_session.m_bodyStyle, g_session.m_jobFlags
+    g_session.m_headPalette, g_session.m_bodyPalette, g_session.m_jobFlags
   );
   this->SetSprRobe(g_session.m_robe, 0);
   if (g_session.dressUpState != 0) {
@@ -5062,9 +5062,9 @@ void CPc::SetState(int state, bool resetPosition) {
       case JT_STAR_EMPEROR:
       case JT_STAR_EMPEROR_B:
       case JT_SKY_EMPEROR:
-        if (g_modeMgr.GetGameMode()->camera->camera.desiredDistance > g_serviceOptionJitterScale) {
+        if (g_modeMgr.GetGameMode()->camera->camera.desiredDistance > g_outdoorCameraMaxDistance) {
           CGameMode* mode = g_modeMgr.GetGameMode();
-          mode->camera->camera.desiredDistance = g_serviceOptionJitterScale;
+          mode->camera->camera.desiredDistance = g_outdoorCameraMaxDistance;
         }
         break;
       }
@@ -5139,13 +5139,13 @@ void CPc::SetState(int state, bool resetPosition) {
       this->render.isMotionFreezed = false;
     }
 
-    bool weaponAllowed;
+    bool usesSecondAttack;
     if (this->GetShapeShift() == 1) {
-      weaponAllowed = false;
+      usesSecondAttack = false;
     } else if (this->GetShapeShift() == 2) {
-      weaponAllowed = true;
+      usesSecondAttack = true;
     } else {
-      weaponAllowed = g_session.UsesSecondAttackAnimation(this->GetEffectiveJob(-1), this->sex, this->weaponPair);
+      usesSecondAttack = g_session.UsesSecondAttackAnimation(this->GetEffectiveJob(-1), this->sex, this->weaponPair);
     }
 
     int attackState;
@@ -5163,20 +5163,20 @@ void CPc::SetState(int state, bool resetPosition) {
     case JT_SKY_EMPEROR:
     case JT_SKY_EMPEROR2:
       if (std::ranges::max(rand() % 10, 0) < 7) {
-        weaponAllowed = true;
+        usesSecondAttack = true;
         attackState = ST_ATTACK2;
       } else {
-        weaponAllowed = false;
+        usesSecondAttack = false;
         attackState = ST_ATTACK;
       }
       break;
     default:
-      attackState = weaponAllowed ? ST_ATTACK2 : ST_ATTACK;
+      attackState = usesSecondAttack ? ST_ATTACK2 : ST_ATTACK;
       break;
     }
 
     CGameActor::SetState(attackState, resetPosition);
-    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
+    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, usesSecondAttack);
 
     int weaponView = this->weapon;
     if (weaponView > 105) {
@@ -5209,13 +5209,13 @@ void CPc::SetState(int state, bool resetPosition) {
     if (this->bodyState != OPT1_STONE && this->bodyState != OPT1_FREEZE) {
       this->render.isMotionFreezed = false;
     }
-    const bool weaponAllowed = g_session.UsesSecondAttackAnimation(this->GetEffectiveJob(-1), this->sex, this->weaponPair);
+    const bool usesSecondAttack = g_session.UsesSecondAttackAnimation(this->GetEffectiveJob(-1), this->sex, this->weaponPair);
     int attackState = ST_ATTACK;
-    if (weaponAllowed) {
+    if (usesSecondAttack) {
       attackState = ST_ATTACK2;
     }
     CGameActor::SetState(attackState, resetPosition);
-    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
+    this->attackMotion = g_session.GetAttackHitFrame(this->GetEffectiveJob(-1), this->sex, this->weapon, usesSecondAttack);
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);

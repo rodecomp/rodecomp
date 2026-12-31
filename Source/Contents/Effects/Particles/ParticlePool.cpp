@@ -203,8 +203,8 @@ void CParticle::SetTexture(std::string name) {
 
 // OFFSET: 0x00B40200
 // FUNCTION: fn_18845
-void CParticle::SetDepthTest(unsigned char value) {
-  this->primitive.depthTest = value;
+void CParticle::SetDepthWrite(unsigned char value) {
+  this->primitive.depthWrite = value;
 }
 
 // OFFSET: 0x00B40210

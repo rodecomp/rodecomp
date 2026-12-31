@@ -558,10 +558,10 @@ void SpriteLayerRenderer::DrawLayer(
 
     if (layer == SPRITE_LAYER_HEAD) {
       CPc* pc = pcRef;
-      const float right = static_cast<float>(resolved.cell->x + this->swingX);
-      const float bottom = static_cast<float>(resolved.cell->y + this->swingY);
-      pc->extentBottom = bottom;
-      pc->extentRight = right;
+      const float headOffsetX = static_cast<float>(resolved.cell->x + this->swingX);
+      const float headOffsetY = static_cast<float>(resolved.cell->y + this->swingY);
+      pc->headOffsetY = headOffsetY;
+      pc->headOffsetX = headOffsetX;
       if (this->hideHeadLayer == true) {
         continue;
       }
@@ -796,10 +796,10 @@ void SpriteLayerRenderer::IncludeLayerBounds(int layer, const float* box) {
 // FUNCTION: fn_09724
 FuncDrawWNDChar::FuncDrawWNDChar(
   UIWindow* window, int x, int y, unsigned char sex, short job, int headJob, short body, short head, short bottomAccessory, short topAccessory,
-  short midAccessory, int robe, bool isRiding, int madogearType, int bodyStyle, int headPalette, int action, int motion, int time
+  short midAccessory, int robe, bool isRiding, int madogearType, int bodyPalette, int headPalette, int action, int motion, int time
 )
     : m_window(window), m_x(x), m_y(y), m_sex(sex), m_job(job), m_headJob(headJob), m_body(body), m_head(head), m_bottomAccessory(bottomAccessory),
-      m_topAccessory(topAccessory), m_midAccessory(midAccessory), m_robe(robe), m_isRiding(isRiding), m_madogearType(madogearType), m_bodyStyle(bodyStyle),
+      m_topAccessory(topAccessory), m_midAccessory(midAccessory), m_robe(robe), m_isRiding(isRiding), m_madogearType(madogearType), m_bodyPalette(bodyPalette),
       m_headPalette(headPalette), m_action(action), m_motion(motion), m_time(time), m_resources(), bodyPaletteName(),
       headPaletteName(), m_layers(), customRendering(0) {
   this->Initialize();
@@ -1140,7 +1140,7 @@ const std::uint32_t* FuncDrawWNDChar::LayerPalette(int layer, const CSprRes* spr
   const std::uint32_t* palette = sprite->palette;
   switch (layer) {
     case WNDCHAR_LAYER_BODY:
-      if (this->m_bodyStyle > 0) {
+      if (this->m_bodyPalette > 0) {
         palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->bodyPaletteName))->palette;
       }
       break;
@@ -1220,7 +1220,7 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
         sprName = static_cast<const std::string&>(g_session.GetBodySprName(job, this->m_sex, this->m_body, this->m_madogearType));
         actName = static_cast<const std::string&>(g_session.GetBodyActionResourceName(job, this->m_sex, this->m_body, this->m_madogearType));
         this->bodyPaletteName =
-          static_cast<const std::string&>(g_session.GetBodyPalName(job, this->m_sex, this->m_bodyStyle, this->m_body, this->m_madogearType, 0));
+          static_cast<const std::string&>(g_session.GetBodyPalName(job, this->m_sex, this->m_bodyPalette, this->m_body, this->m_madogearType, 0));
         break;
       }
       case WNDCHAR_LAYER_HEAD: {

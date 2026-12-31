@@ -31,7 +31,7 @@ class CSkillAction_KR_CLAW_WAVE : public CSkillAction_DamageWereWolfForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
 };
 
@@ -121,7 +121,7 @@ class CSkillAction_KR_SHARPEN_GUST : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
@@ -130,7 +130,7 @@ class CSkillAction_KR_SHARPEN_HAIL : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
@@ -139,7 +139,7 @@ class CSkillAction_KR_IRON_HOWLING : public CSkillAction_DamageWereWolfForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -153,7 +153,7 @@ class CSkillAction_KR_TYPHOON_WING : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int level, int argument5) override;
 };
 
@@ -161,7 +161,7 @@ class CSkillAction_KR_WIND_VEIL : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
 };
 
 class CEfstAction_WIND_VEIL : public CEfstAction {
@@ -224,9 +224,9 @@ int CSkillAction_KR_CLAW_WAVE::GetSkillAttackMotion() {
 
 // OFFSET: 0x005B0CA0
 // FUNCTION: fn_03346
-void CSkillAction_KR_CLAW_WAVE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_KR_CLAW_WAVE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL2, castDelay / 16);
   }
 }
 
@@ -581,9 +581,9 @@ int CSkillAction_KR_SHARPEN_GUST::GetSkillAttackMotion() {
 
 // OFFSET: 0x005B4280
 // FUNCTION: fn_03373
-void CSkillAction_KR_SHARPEN_GUST::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_KR_SHARPEN_GUST::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 
@@ -608,12 +608,12 @@ int CSkillAction_KR_SHARPEN_HAIL::GetSkillAttackMotion() {
 
 // OFFSET: 0x005B4720
 // FUNCTION: fn_03378
-void CSkillAction_KR_SHARPEN_HAIL::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_KR_SHARPEN_HAIL::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
 
-  source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+  source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
 
   CEffectMgr* effects = g_effectMgr;
   if (
@@ -622,7 +622,7 @@ void CSkillAction_KR_SHARPEN_HAIL::OnSkillCast(int level, CGameActor* source) {
       vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
     )
   ) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
   effects = g_effectMgr;
   if (
@@ -631,7 +631,7 @@ void CSkillAction_KR_SHARPEN_HAIL::OnSkillCast(int level, CGameActor* source) {
       vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
     )
   ) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -710,9 +710,9 @@ int CSkillAction_KR_IRON_HOWLING::GetSkillAttackMotion() {
 
 // OFFSET: 0x005B4FB0
 // FUNCTION: fn_03383
-void CSkillAction_KR_IRON_HOWLING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_KR_IRON_HOWLING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL2, castDelay / 16);
   }
 }
 
@@ -742,9 +742,9 @@ int CSkillAction_KR_TYPHOON_WING::GetSkillAttackMotion() {
 
 // OFFSET: 0x005B5270
 // FUNCTION: fn_03389
-void CSkillAction_KR_TYPHOON_WING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_KR_TYPHOON_WING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 
@@ -778,9 +778,9 @@ int CSkillAction_KR_WIND_VEIL::GetSkillAttackMotion() {
 
 // OFFSET: 0x005B58C0
 // FUNCTION: fn_03393
-void CSkillAction_KR_WIND_VEIL::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_KR_WIND_VEIL::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 

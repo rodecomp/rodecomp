@@ -105,7 +105,7 @@ SIZE CRenderer::MeasureText(const char* text, int length, int family, int height
 
 // OFFSET: 0x005715E0
 // FUNCTION: fn_02449
-CTexture* TextureCache::CreateFromPixels(int width, int height, const std::uint32_t* pixels, int format, int option, bool fullSize, bool dynamic, bool renderTarget) {
+CTexture* TextureCache::CreateFromPixels(int width, int height, const std::uint32_t* pixels, int format, int option, bool fullSize, bool allowMipmaps, bool renderTarget) {
   int outputWidth;
   int outputHeight;
 
@@ -117,7 +117,7 @@ CTexture* TextureCache::CreateFromPixels(int width, int height, const std::uint3
     outputHeight = height / g_textureReduction;
   }
 
-  CTexture* texture = GetRenderSystemHolder()->CreateTexture(outputWidth, outputHeight, format, dynamic, renderTarget);
+  CTexture* texture = GetRenderSystemHolder()->CreateTexture(outputWidth, outputHeight, format, allowMipmaps, renderTarget);
   if (texture) {
     texture->Upload(0, 0, width, height, pixels, option, 0);
     texture->fullSize = fullSize;

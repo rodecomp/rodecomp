@@ -4852,8 +4852,8 @@ void CGameActor::SetClanInfo(unsigned char member, int clan) {
 // OFFSET: 0x00CC1D20
 // FUNCTION: fn_21127
 void CGameActor::RaiseTransformHeight(int value) {
-  if (value <= 0 || this->transformPriority < value) {
-    this->transformPriority = value;
+  if (value <= 0 || this->transformHeight < value) {
+    this->transformHeight = value;
   }
 }
 
@@ -5051,9 +5051,9 @@ void CRenderObject::DrawStatusOverlays(SpriteQuad quad, const std::uint32_t* pal
 // OFFSET: 0x00CAB150
 // FUNCTION: fn_51329
 void CGameActor::CloseWordDisplay() {
-  if (this->actorTitleWindow) {
-    g_windowMgr.RetireWindow(this->actorTitleWindow);
-    this->actorTitleWindow = nullptr;
+  if (this->wordDisplayWindow) {
+    g_windowMgr.RetireWindow(this->wordDisplayWindow);
+    this->wordDisplayWindow = nullptr;
   }
 }
 
@@ -6621,7 +6621,7 @@ int CGameActor::GetShapeShiftJob() const {
 // OFFSET: 0x00CC1D40
 // FUNCTION: fn_21128
 void CGameActor::SetTransformJob(int value, int slot) {
-  this->transformPriority = 0;
+  this->transformHeight = 0;
   if (this->render.accountId == g_session.m_aid) {
     g_session.SetTransformJob(value, slot);
   } else if (slot == 0) {
@@ -6743,7 +6743,7 @@ void CGameActor::UnRegisterPos() {
 // OFFSET: 0x00CC1E30
 // FUNCTION: fn_21129
 void CGameActor::SetMonsterTransformJob(int value) {
-  this->transformPriority = 0;
+  this->transformHeight = 0;
   this->monsterTransformJob = value;
   if (value > 0) {
     this->SetSprJob(value);
@@ -8989,10 +8989,10 @@ bool CGameActor::ProcessState() {
       if (rand() % 100 < 25) {
         const int hungry = g_session.GetPetHungryState(g_session.petHunger);
         const int friendly = g_session.GetPetFriendlyState(g_session.m_petFriendly);
-        const int action = g_session.GetPetEmotionNumber(hungry, friendly, 4);
-        const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 4, hungry);
-        mode->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
-        mode->SendMsg(MM_PET_ACT, action, 0, 0, 0);
+        const int emotionNumber = g_session.GetPetEmotionNumber(hungry, friendly, 4);
+        const int talkNumber = g_session.GetPetTalkNumber(g_session.petJob, 4, hungry);
+        mode->SendMsg(MM_PET_ACT, talkNumber, 0, 0, 0);
+        mode->SendMsg(MM_PET_ACT, emotionNumber, 0, 0, 0);
       }
       this->petEmotionStartTick = 0;
     }
@@ -9309,7 +9309,7 @@ void CGameActor::ResetState() {
   this->freezeEndTick = 0;
   this->actorType = GRANNY_ACTOR_DEFAULT;
   this->sceneNameWindow = nullptr;
-  this->actorTitleWindow = nullptr;
+  this->wordDisplayWindow = nullptr;
   this->isNeverAnimation = 0;
   this->isAsuraAttack = 0;
   this->isBladeStop = 0;
@@ -9321,7 +9321,7 @@ void CGameActor::ResetState() {
     this->transformJobs[index] = -1;
   }
   this->monsterTransformJob = -1;
-  this->transformPriority = 0;
+  this->transformHeight = 0;
   this->charmType = 0;
   this->charmCount = 0;
   for (int index = 0; index < 5; ++index) {
@@ -9341,7 +9341,7 @@ void CGameActor::ResetState() {
   this->firstFollowerEffect = nullptr;
   this->secondFollowerEffect = nullptr;
 
-  this->maximumValue = 0;
+  this->targetSpirits = 0;
 }
 
 // OFFSET: 0x00CAFF00
@@ -9939,7 +9939,7 @@ void CGameActor::ResetTransformJobs() {
     this->transformJobs[i] = -1;
   }
   this->monsterTransformJob = -1;
-  this->transformPriority = 0;
+  this->transformHeight = 0;
 }
 
 // OFFSET: 0x00CADC80
@@ -9964,10 +9964,10 @@ bool CGameActor::IsInDeathState() const {
 // FUNCTION: fn_21067
 bool CGameActor::UpdateTargetSpirits(std::int64_t value) {
   bool result = false;
-  if (this->maximumValue < value) {
+  if (this->targetSpirits < value) {
     result = true;
   }
-  this->maximumValue = value;
+  this->targetSpirits = value;
   return result;
 }
 

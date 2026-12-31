@@ -395,8 +395,8 @@ int AddIsTag(lua_State* state) {
   if (!lua_isnumber(state, -1)) { lua_pushboolean(state, 0); lua_pushstring(state, "1 argment is must number"); return 2; }
 
   const int id = static_cast<int>(lua_tonumber(state, -2));
-  const int searchable = static_cast<int>(lua_tonumber(state, -1));
-  g_itemTagOwner->SetIsTag(id, searchable);
+  const int isTag = static_cast<int>(lua_tonumber(state, -1));
+  g_itemTagOwner->SetIsTag(id, isTag);
   lua_pushboolean(state, 1);
   lua_pushstring(state, "good");
   return 2;

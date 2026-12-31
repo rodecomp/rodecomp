@@ -7,9 +7,9 @@
 enum RodexInboxButtonId : int {
   RODEX_BUTTON_SENDER = 322,
   RODEX_BUTTON_SUBJECT = 323,
-  RODEX_BUTTON_RECEIVE_ALL = 546,
-  RODEX_BUTTON_DELETE_SELECTED = 547,
-  RODEX_BUTTON_DELETE_ALL = 548,
+  RODEX_BUTTON_DELETE_ALL = 546,
+  RODEX_BUTTON_RECEIVE_SELECTED = 547,
+  RODEX_BUTTON_RECEIVE_ALL = 548,
 };
 
 class UIBasicButton;
@@ -56,7 +56,7 @@ public:
 
   void DrawMailIcons(int row, int attachmentType, unsigned char read, unsigned char returned);
   void SetButtonsDisabled(unsigned char disabled);
-  void SetMailRow(int row, std::int64_t mailId, std::string name, std::string subject, unsigned char read, unsigned char returned, int noAttachment);
+  void SetMailRow(int row, std::int64_t mailId, std::string name, std::string subject, unsigned char read, unsigned char deleted, int isKnownSender);
   void DrawExpireTime(int row, __time32_t sendTime, __time32_t expireTime, unsigned char returned);
   void GoToNextPage();
   void RefreshMailLists();
@@ -77,8 +77,8 @@ public:
   /* 0144 */ UITextButton* senderButtons[6];
   /* 015C */ UITextButton* subjectButtons[6];
   /* 0174 */ UICheckBox* checks[6];
-  /* 018C */ UIBasicButton* receiveButton;
-  /* 0190 */ UIBasicButton* deleteButton;
+  /* 018C */ UIBasicButton* deleteButton;
+  /* 0190 */ UIBasicButton* receiveButton;
   /* 0194 */ UIBitmapButton* previousPageButton;
   /* 0198 */ UIBitmapButton* nextPageButton;
   /* 019C */ int page;

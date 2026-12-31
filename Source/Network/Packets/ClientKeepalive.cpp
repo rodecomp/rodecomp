@@ -18,8 +18,8 @@ namespace {
 // OFFSET: 0x00D8D960
 // FUNCTION: fn_22268
 void CLoginMode::SendKeepalive() {
-  if (this->cursorType != LOGIN_STATE_SELECT_CHARACTER && this->cursorType != LOGIN_STATE_CREATE_CHARACTER &&
-      this->cursorType != LOGIN_STATE_REQUEST_DELETE_CHARACTER && this->cursorType != LOGIN_STATE_SELECT_UNION_CHARACTER) {
+  if (this->state != LOGIN_STATE_SELECT_CHARACTER && this->state != LOGIN_STATE_CREATE_CHARACTER &&
+      this->state != LOGIN_STATE_REQUEST_DELETE_CHARACTER && this->state != LOGIN_STATE_SELECT_UNION_CHARACTER) {
     return;
   }
 
@@ -40,10 +40,10 @@ void CSession::ClearAchievements() {
   this->achievementLevel = 0;
   this->achievementCompleted = 0;
   this->achievementTotal = 0;
-  this->jobTitles.clear();
+  this->titleIds.clear();
   this->achievementScore = 0;
   this->newTitleIds.clear();
-  this->jobTitle = 0;
+  this->titleId = 0;
   this->trackedAchievements.clear();
 }
 

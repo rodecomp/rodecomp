@@ -38,7 +38,7 @@ public:
   /* 0090 */ unsigned codePage;
   /* 0094 */ int underlineStart;
   /* 0098 */ int underlineEnd;
-  /* 009C */ std::string servicePrefix;
+  /* 009C */ std::string languageFolder;
   /* 00B4 */ std::uint16_t alternateLanguage;
   /* 00B6 */ unsigned char padding_00B6[2];
 
@@ -89,7 +89,7 @@ public:
 // OFFSET: 0x00ACEEB0
 // FUNCTION: fn_45450
 inline void CLanguage::SuggestChatCommand(const char* text) {
-  if (text && g_windowMgr.inputSuggestionsEnabled && ChatWindow() && ChatWindow()->m_chatEdit && g_windowMgr.GetFocusWindow() == ChatWindow()->m_chatEdit) {
+  if (text && g_windowMgr.chatInputOpen && ChatWindow() && ChatWindow()->m_chatEdit && g_windowMgr.GetFocusWindow() == ChatWindow()->m_chatEdit) {
     g_cashEmotionMgr->UpdateChatSuggestions(text);
   }
 }
@@ -130,7 +130,7 @@ static_assert(offsetof(CLanguage, composition) == 0x0058);
 static_assert(offsetof(CLanguage, candidate) == 0x0070);
 static_assert(offsetof(CLanguage, language) == 0x008E);
 static_assert(offsetof(CLanguage, codePage) == 0x0090);
-static_assert(offsetof(CLanguage, servicePrefix) == 0x009C);
+static_assert(offsetof(CLanguage, languageFolder) == 0x009C);
 static_assert(offsetof(CLanguage, alternateLanguage) == 0x00B4);
 static_assert(sizeof(CLanguage) == 0x00B8);
 static_assert(sizeof(CLanguageARB) == 0x00BC);

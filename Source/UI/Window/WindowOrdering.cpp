@@ -25,8 +25,8 @@ constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<MiniPartyReco
 // OFFSET: 0x00A8C580
 // FUNCTION: fn_49107
 void UIWindowMgr::RetireMiniPartyWindows() {
-  auto entry = this->snapExcluded.begin();
-  while (entry != this->snapExcluded.end()) {
+  auto entry = this->miniPartyWindows.begin();
+  while (entry != this->miniPartyWindows.end()) {
     UIWindow* window = *entry;
     if (window == this->newSelectCharWnd) {
       this->newSelectCharWnd = nullptr;
@@ -49,9 +49,9 @@ void UIWindowMgr::RetireMiniPartyWindows() {
     }
 
     this->retired.push_back(window);
-    entry = this->snapExcluded.erase(entry);
+    entry = this->miniPartyWindows.erase(entry);
   }
-  this->snapExcluded.clear();
+  this->miniPartyWindows.clear();
 }
 
 // OFFSET: 0x00A96090
@@ -267,7 +267,7 @@ void UIWindowMgr::UpdateSnapRectangles() {
 
       UIWindow* window = *windowIt;
 
-      if (std::find(this->snapExcluded.begin(), this->snapExcluded.end(), window) != this->snapExcluded.end()) {
+      if (std::find(this->miniPartyWindows.begin(), this->miniPartyWindows.end(), window) != this->miniPartyWindows.end()) {
         continue;
       }
 

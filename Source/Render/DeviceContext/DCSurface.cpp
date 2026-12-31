@@ -29,8 +29,8 @@ CRenderer* RenderSystemHolder::CreateRenderer() {
 
 // OFFSET: 0x00569F40
 // FUNCTION: fn_02276
-CTexture* RenderSystemHolder::CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool dynamic, bool renderTarget) {
-  return this->system ? this->system->CreateTexture(width, height, format, dynamic, renderTarget) : nullptr;
+CTexture* RenderSystemHolder::CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool allowMipmaps, bool renderTarget) {
+  return this->system ? this->system->CreateTexture(width, height, format, allowMipmaps, renderTarget) : nullptr;
 }
 
 // OFFSET: 0x00569F60

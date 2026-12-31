@@ -39,14 +39,14 @@ public:
   void LayoutMapPage();
   void LayoutSearchPage();
   void RefreshLayout();
-  void SelectRouteNode(int node);
+  void SelectGroupEntry(int entry);
   bool IsMinimizeChecked() const;
   void DrawMapTexture(int x, int y, int size);
   void DrawPreviewTexts(int kind);
   std::string ObjectName(int type, void* object);
   std::string ObjectLabel(int type, void* object);
   std::string MobLabel(CNavi_Object* mob);
-  void SelectResultGroup(int route);
+  void SelectResultGroup(int group);
   void FillResultGroups();
   bool LoadRoute(int index);
   void SetRoadIcon(int slot);
@@ -57,7 +57,7 @@ public:
   int LoopAnimation(unsigned long& startTime, unsigned long now, int frameCount, int argument4);
 
   /* 00B4 */ UIWindow* closeButton;
-  /* 00B8 */ UIBitmapButton* expandedCloseButton;
+  /* 00B8 */ UIBitmapButton* minimizedCloseButton;
   /* 00BC */ UIWindow* minimizeButton;
   /* 00C0 */ UIBitmapButton* helpButton;
   /* 00C4 */ UIBitmapButton* maximizeButton;

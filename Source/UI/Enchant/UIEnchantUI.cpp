@@ -1163,7 +1163,7 @@ namespace EnchantUI {
 // FUNCTION: fn_15007
 void CUIEnchantItem::SetFrozen(bool frozen) {
   auto* const icon = this->itemIcon;
-  icon->transparent = frozen;
+  icon->grayscale = frozen;
   icon->Invalidate();
   this->name->SetColor(frozen ? 0xAAAAAA : 0xC89682);
 }

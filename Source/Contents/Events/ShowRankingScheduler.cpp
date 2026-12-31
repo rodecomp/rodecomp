@@ -21,15 +21,15 @@ std::string g_namelessName = "<NAMELESS>";
 CShowRankingScheduler::CShowRankingScheduler(const std::uint64_t& timestamp, const std::int64_t& interval, int scheduleType)
     : CSchedule(timestamp, interval, scheduleType, ++g_schedulerSerial, 0) {
   std::memset(&this->rankingData, 0, sizeof(this->rankingData));
-  if (this->rankingList.capacity() < 16) {
-    this->rankingList.reserve(16);
+  if (this->namelessIds.capacity() < 16) {
+    this->namelessIds.reserve(16);
   }
 }
 
 // OFFSET: 0x006377E0
 // FUNCTION: fn_52715
 CShowRankingScheduler::~CShowRankingScheduler() {
-  this->rankingList.clear();
+  this->namelessIds.clear();
 }
 
 // OFFSET: 0x00637C60
@@ -52,8 +52,8 @@ void CShowRankingScheduler::Process(const std::uint64_t& now) {
         if (self->rankingData.ids[index] == 0) {
           continue;
         }
-        for (std::size_t listed = 0; listed < this->rankingList.size(); ++listed) {
-          if (self->rankingData.ids[index] == this->rankingList[listed]) {
+        for (std::size_t listed = 0; listed < this->namelessIds.size(); ++listed) {
+          if (self->rankingData.ids[index] == this->namelessIds[listed]) {
             name = g_namelessName;
             break;
           }
@@ -97,7 +97,7 @@ std::map<int, RankingBoardStyle> RankingBoardStyles() {
 // OFFSET: 0x00638060
 // FUNCTION: fn_52032
 void CShowRankingScheduler::AddNamelessId(unsigned long id) {
-  this->rankingList.push_back(id);
+  this->namelessIds.push_back(id);
 }
 
 // OFFSET: 0x006380A0
@@ -131,8 +131,8 @@ void CShowRankingScheduler::Show() {
   for (int index = 0; index < 10; ++index) {
     std::string name = "";
     if (this->rankingData.ids[index] != 0) {
-      for (std::size_t listed = 0; listed < this->rankingList.size(); ++listed) {
-        if (this->rankingData.ids[index] == this->rankingList[listed]) {
+      for (std::size_t listed = 0; listed < this->namelessIds.size(); ++listed) {
+        if (this->rankingData.ids[index] == this->namelessIds[listed]) {
           name = g_namelessName;
           break;
         }

@@ -18,8 +18,8 @@ int SpecialNameColor(int) {
 
 // OFFSET: 0x00AD1C20
 // FUNCTION: fn_17814
-bool IsYellowNameAccount(int job) {
-  return std::find(g_monsterJobs.begin(), g_monsterJobs.end(), job) != g_monsterJobs.end();
+bool IsYellowNameAccount(int aid) {
+  return std::find(g_yellowNameAccountIds.begin(), g_yellowNameAccountIds.end(), aid) != g_yellowNameAccountIds.end();
 }
 
 // OFFSET: 0x00E09B50

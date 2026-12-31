@@ -45,7 +45,7 @@ class FuncDrawWNDChar {
 public:
   FuncDrawWNDChar(
     UIWindow* window, int x, int y, unsigned char sex, short job, int headJob, short body, short head, short bottomAccessory, short topAccessory,
-    short midAccessory, int robe, bool isRiding, int madogearType, int bodyStyle, int headPalette, int action, int motion, int time
+    short midAccessory, int robe, bool isRiding, int madogearType, int bodyPalette, int headPalette, int action, int motion, int time
   );
   virtual ~FuncDrawWNDChar();
   void Draw(bool option);
@@ -78,7 +78,7 @@ public:
   /* 0024 */ int m_robe;
   /* 0028 */ bool m_isRiding;
   /* 002C */ int m_madogearType;
-  /* 0030 */ int m_bodyStyle;
+  /* 0030 */ int m_bodyPalette;
   /* 0034 */ int m_headPalette;
   /* 0038 */ int m_action;
   /* 003C */ int m_motion;

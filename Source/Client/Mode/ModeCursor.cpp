@@ -8,7 +8,7 @@
 // FUNCTION: fn_17820
 CMode::CMode() : screenshotName("") {
   this->running = 1;
-  this->pendingCursorType = -1;
+  this->pendingState = -1;
   this->connectionReady = 1;
   this->tooltip = nullptr;
   this->tooltipTick = timeGetTime();

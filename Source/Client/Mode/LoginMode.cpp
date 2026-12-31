@@ -332,7 +332,7 @@ void CLoginMode::ReceiveAskGameRoom(const unsigned char* packet) {
   } else {
     GetRagConnection().Close();
     g_charServerAccountIdPending = 0;
-    this->pendingCursorType = LOGIN_STATE_LOGIN;
+    this->pendingState = LOGIN_STATE_LOGIN;
   }
 }
 
@@ -349,7 +349,7 @@ void CLoginMode::ReceiveNotifyError(const LoginMessagePacket* packet) {
   message.assign(packet->text, reinterpret_cast<const char*>(packet) + packet->length);
   g_windowMgr.Confirm(message.c_str(), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0);
   g_charServerAccountIdPending = 0;
-  this->pendingCursorType = LOGIN_STATE_LOGIN;
+  this->pendingState = LOGIN_STATE_LOGIN;
 }
 
 // OFFSET: 0x00D8D310
@@ -547,7 +547,7 @@ void CLoginMode::ReceiveAcceptDeleteCharacter() {
   --g_session.characterSlotState;
   memcpy_s(this->characters, sizeof(this->characters), remaining, this->characterCount * sizeof(CharacterInfo));
   delete[] remaining;
-  this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+  this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
 }
 
 // OFFSET: 0x00D8E990
@@ -621,7 +621,7 @@ void CLoginMode::ReceiveAcceptMakeCharacter(const CharacterInfo* info) {
   StringFormat(mapName, sizeof(this->characters[this->characterCount].mapName), static_cast<std::size_t>(-1), "%s", g_session.GatName2RswName(mapName));
   ++this->characterCount;
   ++g_session.characterSlotState;
-  this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+  this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
 }
 
 // OFFSET: 0x00D8EDC0
@@ -736,8 +736,8 @@ void CLoginMode::ReceiveCharacterPage(const CharacterPagePacket* packet) {
       this->characters[this->receivedCharacterCount + i].deleteDate += now;
     }
     CharacterInfo& character = this->characters[this->receivedCharacterCount + i];
-    this->characters[this->receivedCharacterCount + i].bodyStyle =
-      static_cast<std::int16_t>(g_session.GetBodyPalette(character.job, character.bodyStyle, character.bodyCostume));
+    this->characters[this->receivedCharacterCount + i].bodyPalette =
+      static_cast<std::int16_t>(g_session.GetBodyPalette(character.job, character.bodyPalette, character.bodyCostume));
   }
 
   this->receivedCharacterCount += count;
@@ -750,7 +750,7 @@ void CLoginMode::ReceiveCharacterPage(const CharacterPagePacket* packet) {
       char* mapName = this->characters[i].mapName;
       StringFormat(mapName, sizeof(this->characters[i].mapName), static_cast<std::size_t>(-1), "%s", g_session.GatName2RswName(mapName));
     }
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
   }
 }
 
@@ -793,7 +793,7 @@ void CLoginMode::ReceiveAvailableSecondPassword(const SecondPasswordResultPacket
   case SECOND_PASSWORD_TOGGLE_FAILED:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWDRD_AVAILABLE_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   }
 }
@@ -822,7 +822,7 @@ void CLoginMode::ReceiveCharacterNotSelected(const AcceptEnterNeoUnionPacket* pa
     reinterpret_cast<const unsigned char*>(packet->characters) +
       (packet->length - offsetof(AcceptEnterNeoUnionPacket, characters)) % sizeof(CharacterInfo),
     this->characterCount * sizeof(CharacterInfo));
-  this->pendingCursorType = LOGIN_STATE_SELECT_UNION_CHARACTER;
+  this->pendingState = LOGIN_STATE_SELECT_UNION_CHARACTER;
 }
 
 // OFFSET: 0x00D8F8E0
@@ -831,7 +831,7 @@ void CLoginMode::ReceiveCharacterList(const CharacterListPacket* packet) {
   this->characterCount = (packet->length - offsetof(CharacterListPacket, characters)) / sizeof(CharacterInfo);
   g_session.characterSlotState = this->characterCount;
   memcpy_s(this->characters, sizeof(this->characters), packet->characters, this->characterCount * sizeof(CharacterInfo));
-  this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+  this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
 }
 
 // OFFSET: 0x00D8F9B0
@@ -885,7 +885,7 @@ void CLoginMode::ReceiveDeleteCharacter(const CharacterDeletePacket* packet) {
     g_windowMgr.Confirm(message.c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
   }
   if (this->characterDeleted != true) {
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
   }
 }
 
@@ -904,7 +904,7 @@ void CLoginMode::ReceiveDeleteCancel(const CharacterDeletePacket* packet) {
         break;
       }
     }
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case CHARACTER_DELETE_CANCEL_DATABASE_FAILURE:
     message = LookupMessage(MSI_RESULT_FAIL_DATABASE);
@@ -936,7 +936,7 @@ void CLoginMode::ReceiveDeleteReservation(const CharacterDeletePacket* packet) {
         break;
       }
     }
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case CHARACTER_DELETE_RESERVE_PENDING:
     break;
@@ -977,7 +977,7 @@ void CLoginMode::ReceiveDeleteSecondPassword(const SecondPasswordResultPacket* p
   case SECOND_PASSWORD_TOGGLE_FAILED:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDEDITWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_DEL_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   }
 }
@@ -994,17 +994,17 @@ void CLoginMode::ReceiveEditSecondPassword(const SecondPasswordResultPacket* pac
   case SECOND_PASSWORD_EDIT_FAILED:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case SECOND_PASSWORD_EDIT_PERSONAL_NUMBER:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_PERSONALNUM_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case SECOND_PASSWORD_EDIT_RESTRICTED:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_RESTRICT_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   }
 }
@@ -1021,22 +1021,22 @@ void CLoginMode::ReceiveMakeSecondPassword(const SecondPasswordResultPacket* pac
   case SECOND_PASSWORD_MAKE_DUPLICATE:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDEDITWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_MAKE_DUPLICATED_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case SECOND_PASSWORD_MAKE_RESTRICTED:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDEDITWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_RESTRICT_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case SECOND_PASSWORD_MAKE_PERSONAL_NUMBER:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDEDITWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_PERSONALNUM_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case SECOND_PASSWORD_MAKE_FAILED:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDEDITWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_MAKE_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   }
 }
@@ -1055,7 +1055,7 @@ void CLoginMode::ReceiveNotAvailableSecondPassword(const SecondPasswordResultPac
   case SECOND_PASSWORD_TOGGLE_FAILED:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWDRD_NOT_AVAILABLE_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   }
 }
@@ -1069,7 +1069,7 @@ void CLoginMode::ReceiveMapStates(const MapStatePacket* packet) {
     char text[256];
     sprintf(text, OBFUSCATE_DECRYPT(0x792FFD1325418FB5ULL, source), sizeof(MapStateInfo));
     g_windowMgr.Confirm(text, MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     return;
   }
 
@@ -1087,11 +1087,11 @@ void CLoginMode::ReceiveMapStates(const MapStatePacket* packet) {
 
   if (this->mapStates.size() == 0) {
     g_windowMgr.Confirm(LookupMessage(MSI_NOT_EXIST_ENTRYMAP), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     return;
   }
 
-  this->pendingCursorType = LOGIN_STATE_SELECT_MAP;
+  this->pendingState = LOGIN_STATE_SELECT_MAP;
 }
 
 // OFFSET: 0x00D908C0
@@ -1113,7 +1113,7 @@ void CLoginMode::ReceiveRefuseDeleteCharacter(const ResultPacket* packet) {
     break;
   }
   g_windowMgr.Confirm(message, MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-  this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+  this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
 }
 
 // OFFSET: 0x00D90940
@@ -1133,11 +1133,11 @@ void CLoginMode::ReceiveRefuseEnter(const ResultPacket* packet) {
     break;
   case REFUSE_ENTER_RESTRICTED_MAKE_CHAR:
     g_windowMgr.Confirm(LookupMessage(MSI_BAN_THAI_GGT_RESTRICTED_MAKE_CHAR), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
+    this->pendingState = LOGIN_STATE_SELECT_SERVER;
     return;
   case REFUSE_ENTER_LIMIT_USER:
     g_windowMgr.Confirm(LookupMessage(MSI_LIMIT_USER_MSG), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
+    this->pendingState = LOGIN_STATE_SELECT_SERVER;
     return;
   case REFUSE_ENTER_ACCESS_DENIED:
   default:
@@ -1148,7 +1148,7 @@ void CLoginMode::ReceiveRefuseEnter(const ResultPacket* packet) {
   const char* message = LookupMessage(messageId);
   g_windowMgr.Confirm(message, MESSAGE_BOX_OK, true, replace, 0, "메시지", 280, 120, 0);
   g_charServerAccountIdPending = 0;
-  this->pendingCursorType = LOGIN_STATE_LOGIN;
+  this->pendingState = LOGIN_STATE_LOGIN;
 }
 
 // OFFSET: 0x00D90AB0
@@ -1179,7 +1179,7 @@ void CLoginMode::ReceiveRefuseMakeCharacter(const ResultPacket* packet) {
     break;
   }
   g_windowMgr.Confirm(message, MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-  this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+  this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
 }
 
 // OFFSET: 0x00D90B70
@@ -1206,9 +1206,9 @@ void CLoginMode::ReceiveRefuseSelectCharacter(const ResultPacket* packet) {
     break;
   }
   if (GetRagConnection().NativeSocket() != INVALID_SOCKET) {
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
   } else {
-    this->pendingCursorType = LOGIN_STATE_LOGIN;
+    this->pendingState = LOGIN_STATE_LOGIN;
   }
 }
 
@@ -1224,7 +1224,7 @@ void CLoginMode::ReceiveUpdateCharacterInfo(const CharacterInfo* info) {
   if (found && character->gid == g_session.m_renameGid) {
     *character = *info;
     StringFormat(character->mapName, sizeof(character->mapName), static_cast<std::size_t>(-1), "%s", g_session.GatName2RswName(character->mapName));
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
   }
 }
 
@@ -1260,7 +1260,7 @@ void CLoginMode::OnUpdateEx(int value) {
   g_windowMgr.ProcessMouse();
   this->PollInput();
   if (this->running != 0) {
-    this->CheckConnectionTimeout(this->cursorType);
+    this->CheckConnectionTimeout(this->state);
     this->ExpireTooltip();
   }
 
@@ -1284,7 +1284,7 @@ void CLoginMode::OnUpdateEx(int value) {
         g_serviceType == ServiceBrazil || g_serviceType == ServiceThai || g_serviceType == ServicePhilippine || g_serviceType == ServiceRussia ||
         g_serviceType == ServiceEu) {
       g_windowMgr.DrawLoginBackground();
-      if (this->cursorType == LOGIN_STATE_WARNING) {
+      if (this->state == LOGIN_STATE_WARNING) {
         g_windowMgr.DrawCenteredBackground();
       }
     } else {
@@ -1308,11 +1308,11 @@ void CLoginMode::CheckConnectionTimeout(int value) {
 
   switch (value) {
   case LOGIN_STATE_CONNECT_ACCOUNT_SERVER:
-    if (static_cast<int>(timeGetTime()) > this->otpStarted + timeout) {
+    if (static_cast<int>(timeGetTime()) > this->timeoutStart + timeout) {
       this->SendMsg(LMM_DISCONNECT_ACSVR, 0, 0, 0, 0);
     }
     if (g_serviceType == ServiceThai || g_serviceType == ServicePhilippine) {
-      if (static_cast<int>(timeGetTime()) > this->otpStarted + 0x3A98) {
+      if (static_cast<int>(timeGetTime()) > this->timeoutStart + 0x3A98) {
         if (this->waitWnd == nullptr) {
           this->waitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
           if (this->waitWnd == nullptr) {
@@ -1325,33 +1325,33 @@ void CLoginMode::CheckConnectionTimeout(int value) {
     }
     break;
   case LOGIN_STATE_CONNECT_CHARACTER_SERVER:
-    if (static_cast<int>(timeGetTime()) > this->otpStarted + 0x13880) {
+    if (static_cast<int>(timeGetTime()) > this->timeoutStart + 0x13880) {
       GetRagConnection().Close();
       if (
         g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) !=
         ID_CONNECTION_FAILED_UNUSED_269
       ) {
-        this->otpStarted = timeGetTime();
+        this->timeoutStart = timeGetTime();
         g_charServerAccountIdPending = 0;
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
+        this->pendingState = LOGIN_STATE_LOGIN;
       }
     }
     break;
   case LOGIN_STATE_CONNECT_ZONE_SERVER:
-    if (static_cast<int>(timeGetTime()) > this->otpStarted + 0x3A98) {
+    if (static_cast<int>(timeGetTime()) > this->timeoutStart + 0x3A98) {
       GetRagConnection().Close();
       if (
         g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) !=
         ID_CONNECTION_FAILED_UNUSED_269
       ) {
-        this->otpStarted = timeGetTime();
+        this->timeoutStart = timeGetTime();
         g_charServerAccountIdPending = 0;
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
+        this->pendingState = LOGIN_STATE_LOGIN;
       }
     }
     break;
   case LOGIN_STATE_SELECT_SERVER:
-    if (static_cast<int>(timeGetTime()) > this->otpStarted + 0x3A98) {
+    if (static_cast<int>(timeGetTime()) > this->timeoutStart + 0x3A98) {
       GetRagConnection().Close();
       if (
         g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) !=
@@ -1363,7 +1363,7 @@ void CLoginMode::CheckConnectionTimeout(int value) {
     break;
   case LOGIN_STATE_CONNECT_AGENCY:
     if (this->otpPending == true) {
-      if (static_cast<int>(timeGetTime()) >= this->otpStarted + 0xEA60) {
+      if (static_cast<int>(timeGetTime()) >= this->timeoutStart + 0xEA60) {
         GetRagConnection().Close();
         if (this->loginResponseReceived == true && this->otpPending == true) {
           this->otpTimedOut = true;
@@ -1372,20 +1372,20 @@ void CLoginMode::CheckConnectionTimeout(int value) {
               this->otpPending = false;
               this->otpTimedOut = false;
               this->loginResponseReceived = false;
-              this->otpStarted = timeGetTime();
-              this->pendingCursorType = LOGIN_STATE_LOGIN;
+              this->timeoutStart = timeGetTime();
+              this->pendingState = LOGIN_STATE_LOGIN;
             }
           }
         }
       }
     } else {
-      if (static_cast<int>(timeGetTime()) > this->otpStarted + 0x13880) {
+      if (static_cast<int>(timeGetTime()) > this->timeoutStart + 0x13880) {
         GetRagConnection().Close();
         if (this->loginResponseReceived == false) {
           if (g_windowMgr.Confirm(LookupMessage(MSI_REFUSE_RETRY_CONNECT_TC), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) == ID_OK) {
             this->loginResponseReceived = false;
-            this->otpStarted = timeGetTime();
-            this->pendingCursorType = LOGIN_STATE_LOGIN;
+            this->timeoutStart = timeGetTime();
+            this->pendingState = LOGIN_STATE_LOGIN;
           }
         }
       }
@@ -1411,7 +1411,7 @@ void CLoginMode::Update() {
   g_windowMgr.ProcessMouse();
   this->PollInput();
   if (this->running != 0) {
-    this->CheckConnectionTimeout(this->cursorType);
+    this->CheckConnectionTimeout(this->state);
     this->ExpireTooltip();
   }
 
@@ -1442,7 +1442,7 @@ void CLoginMode::Update() {
         g_serviceType == ServiceBrazil || g_serviceType == ServiceThai || g_serviceType == ServicePhilippine || g_serviceType == ServiceRussia ||
         g_serviceType == ServiceEu || g_serviceType == ServiceVietnam) {
       g_windowMgr.DrawLoginBackground();
-      if (this->cursorType == LOGIN_STATE_WARNING) {
+      if (this->state == LOGIN_STATE_WARNING) {
         g_windowMgr.DrawCenteredBackground();
       }
     } else {
@@ -1604,7 +1604,7 @@ void CLoginMode::ReceiveRefuseLogin(const RefuseLoginPacket* packet) {
   constexpr std::array<char, 7> source = OBFUSCATE_SOURCE("%s(%d)", 0x050505679903579BULL);
   g_windowMgr.Confirm(FormatString(OBFUSCATE_DECRYPT(0x050505679903579BULL, source), text, result), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
   g_charServerAccountIdPending = 0;
-  this->pendingCursorType = LOGIN_STATE_LOGIN;
+  this->pendingState = LOGIN_STATE_LOGIN;
 }
 
 // OFFSET: 0x00D93800
@@ -1642,7 +1642,7 @@ void CLoginMode::ReceiveTarenRefuseLogin(const ResultPacket* packet) {
   const char* text = LookupMessage(message);
   g_windowMgr.Confirm(FormatString(OBFUSCATE_KEY("%s(%d)", 0xDD3913D5D7F97BE1ULL).Text(), text, code), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
   g_charServerAccountIdPending = 0;
-  this->pendingCursorType = LOGIN_STATE_LOGIN;
+  this->pendingState = LOGIN_STATE_LOGIN;
 }
 
 // OFFSET: 0x00D939D0
@@ -1823,7 +1823,7 @@ void CLoginMode::ReceiveTcResult2(const LoginErrorDetailPacket* packet) {
     }
     g_windowMgr.EnsureWindow(WID_LOGINOTPWND);
     this->otpPending = true;
-    this->otpStarted = timeGetTime();
+    this->timeoutStart = timeGetTime();
     break;
   case LOGIN_ERROR_OTP_FAILED:
     message = LookupMessage(MSI_OTP_FAILED);
@@ -1857,7 +1857,7 @@ void CLoginMode::ReceiveTcResult2(const LoginErrorDetailPacket* packet) {
     g_windowMgr.Confirm(message.c_str(), MESSAGE_BOX_RESTART_LINK, true, true, 0, "메시지", 280, 120, 0);
     if (this->otpTimedOut != true) {
       if (error == LOGIN_ERROR_OTP_FAILED) {
-        this->otpStarted = timeGetTime();
+        this->timeoutStart = timeGetTime();
         if (g_windowMgr.LookupWindow(WID_LOGINOTPWND)) {
           g_windowMgr.CloseWindow(WID_LOGINOTPWND);
         }
@@ -1869,8 +1869,8 @@ void CLoginMode::ReceiveTcResult2(const LoginErrorDetailPacket* packet) {
         this->loginResponseReceived = false;
         this->otpPending = false;
         GetRagConnection().Close();
-        this->otpStarted = timeGetTime();
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
+        this->timeoutStart = timeGetTime();
+        this->pendingState = LOGIN_STATE_LOGIN;
       }
     }
   }
@@ -1896,7 +1896,7 @@ void CLoginMode::ReceiveTcResult(const LoginErrorPacket* packet) {
     }
     g_windowMgr.EnsureWindow(WID_LOGINOTPWND);
     this->otpPending = true;
-    this->otpStarted = timeGetTime();
+    this->timeoutStart = timeGetTime();
     break;
   case LOGIN_ERROR_OTP_FAILED:
     message = LookupMessage(MSI_OTP_FAILED);
@@ -1930,7 +1930,7 @@ void CLoginMode::ReceiveTcResult(const LoginErrorPacket* packet) {
     g_windowMgr.Confirm(message.c_str(), MESSAGE_BOX_RESTART_LINK, true, true, 0, caption, 280, 120, protect);
     if (this->otpTimedOut != true) {
       if (error == LOGIN_ERROR_OTP_FAILED) {
-        this->otpStarted = timeGetTime();
+        this->timeoutStart = timeGetTime();
         if (g_windowMgr.LookupWindow(WID_LOGINOTPWND)) {
           g_windowMgr.CloseWindow(WID_LOGINOTPWND);
         }
@@ -1942,8 +1942,8 @@ void CLoginMode::ReceiveTcResult(const LoginErrorPacket* packet) {
         this->loginResponseReceived = false;
         this->otpPending = false;
         GetRagConnection().Close();
-        this->otpStarted = timeGetTime();
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
+        this->timeoutStart = timeGetTime();
+        this->pendingState = LOGIN_STATE_LOGIN;
       }
     }
   }
@@ -1977,7 +1977,7 @@ void CLoginMode::ReceiveRefuseZoneEnter(const unsigned char* packet) {
   g_windowMgr.Confirm(LookupMessage(MSI_ACCESS_DENIED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
   GetRagConnection().Close();
   g_charServerAccountIdPending = 0;
-  this->pendingCursorType = LOGIN_STATE_LOGIN;
+  this->pendingState = LOGIN_STATE_LOGIN;
 }
 
 // OFFSET: 0x00D97B30
@@ -1989,11 +1989,11 @@ int CLoginMode::Run() {
     }
 
     if (!g_windowMgr.HasModalWindow()) {
-      if (this->pendingCursorType != -1) {
-        this->cursorType = this->pendingCursorType;
-        this->cursorFrame = 0;
-        this->pendingCursorType = -1;
-        this->OnChangeState(this->cursorType);
+      if (this->pendingState != -1) {
+        this->state = this->pendingState;
+        this->stateFrame = 0;
+        this->pendingState = -1;
+        this->OnChangeState(this->state);
       }
     }
 
@@ -2008,7 +2008,7 @@ int CLoginMode::Run() {
     }
 
     this->Update();
-    ++this->cursorFrame;
+    ++this->stateFrame;
   }
 
   this->FadeOutMode(0);
@@ -2059,7 +2059,7 @@ void CLoginMode::PrepareZoneServerConnection(std::uint32_t gid, std::string mapN
   );
 
   GetRagConnection().Close();
-  this->pendingCursorType = LOGIN_STATE_CONNECT_ZONE_SERVER;
+  this->pendingState = LOGIN_STATE_CONNECT_ZONE_SERVER;
 }
 
 // OFFSET: 0x00D90740
@@ -2097,11 +2097,11 @@ void CLoginMode::ReceiveSecondPasswordLogin2(const PasswordModePacket* packet) {
   case PINCODE_OK:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     g_session.m_passwordWndMode = PASSWORDWND_MODE_OK;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_PASSED:
     g_session.m_passwordWndMode = PASSWORDWND_MODE_PASSED;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_WRONG:
     if (packet->count <= 0) {
@@ -2110,7 +2110,7 @@ void CLoginMode::ReceiveSecondPasswordLogin2(const PasswordModePacket* packet) {
       this->SendMsg(MM_QUIT, 0, 0, 0, 0);
     } else {
       g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
-      this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+      this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
       g_windowMgr.Confirm(
         FormatOwnedString(LookupMessage(MSI_SECOND_PASSWORD_LOGIN_FAILED), packet->count).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0
       );
@@ -2118,34 +2118,34 @@ void CLoginMode::ReceiveSecondPasswordLogin2(const PasswordModePacket* packet) {
     break;
   case PINCODE_ILLEGAL:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_RESTRICT_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case PINCODE_KSSN:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_PERSONALNUM_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case PINCODE_NOTSET:
     g_session.m_passwordWndAccountId = packet->value;
     g_session.m_passwordWndMode = PASSWORDWND_MODE_NOTSET;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_EXPIRED:
     g_session.m_passwordWndAccountId = packet->value;
     g_session.m_passwordWndMode = PASSWORDWND_MODE_EXPIRED;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_NEW:
     g_session.m_passwordWndAccountId = packet->value;
     g_session.m_passwordWndMode = PASSWORDWND_MODE_NEW;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_ASK:
     g_session.m_passwordWndAccountId = packet->value;
     g_session.m_passwordWndMode = PASSWORDWND_MODE_ASK;
     this->passwordRetryCount = 0;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_UNKNOWN_9: {
     const char* text = LookupMessage(MSI_TAREN_LOGINREFUSE_FAIL_SYSTEM);
@@ -2189,7 +2189,7 @@ void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
   case PINCODE_WRONG: {
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     ++this->passwordRetryCount;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     if (3 - this->passwordRetryCount <= 0) {
       g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_INFO_3), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       this->SendMsg(MM_QUIT, 0, 0, 0, 0);
@@ -2203,12 +2203,12 @@ void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
   }
   case PINCODE_ILLEGAL:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_RESTRICT_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     return;
   case PINCODE_KSSN:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+    this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_PERSONALNUM_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     return;
   case PINCODE_NOTSET:
@@ -2255,7 +2255,7 @@ void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
   default:
     return;
   }
-  this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+  this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
 }
 
 // OFFSET: 0x00D97410
@@ -2271,12 +2271,12 @@ void CLoginMode::Initialize(const char* name) {
   this->makingCharNameFirstByte = false;
   this->wallpaperName = g_loginWallpaperName;
   this->running = 1;
-  this->pendingCursorType = -1;
+  this->pendingState = -1;
   std::memset(this->billingInfo, 0, sizeof(this->billingInfo));
-  this->cursorType = g_loginStartMode;
-  this->cursorFrame = 0;
-  this->pendingCursorType = -1;
-  this->OnChangeState(this->cursorType);
+  this->state = g_loginStartMode;
+  this->stateFrame = 0;
+  this->pendingState = -1;
+  this->OnChangeState(this->state);
   g_loginStartMode = LOGIN_STATE_LOGIN;
   g_isStopByLogin = 1;
   g_session.ClearCharacterLists();
@@ -2369,7 +2369,7 @@ void CLoginMode::Zc_Accept_Enter2(const AcceptEnterPositionPacket* packet) {
   }
 
   SecureZeroMemory(this->characters, sizeof(this->characters));
-  g_renewQuestMgr->m_newQuests.clear();
+  g_renewQuestMgr->m_completedQuests.clear();
   g_renewQuestMgr->m_statusRequests.clear();
 }
 
@@ -2678,7 +2678,7 @@ void CLoginMode::ShowLoginError(int code, int argument) {
   }
 
   if (g_session.m_loginModeFlag == true) {
-    this->pendingCursorType = LOGIN_STATE_LOGIN;
+    this->pendingState = LOGIN_STATE_LOGIN;
   } else {
     g_modeMgr.Quit();
   }
@@ -2847,7 +2847,7 @@ void CLoginMode::ReceiveAcceptLogin(const AcceptLoginPacket* packet, int version
   gameGuard->SendUserId(FormatString(OBFUSCATE_DECRYPT(0x637B959D55771F69ULL, source), aid));
   GetRagConnection().Close();
   g_loginFailCount = 0;
-  this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
+  this->pendingState = LOGIN_STATE_SELECT_SERVER;
 }
 
 void IgnoreRemovedPacket(const unsigned char* packet);
@@ -2855,7 +2855,7 @@ void IgnoreRemovedPacket(const unsigned char* packet);
 // FUNCTION: fn_48646
 void CLoginMode::ReceiveMobileOtpRequest(const unsigned char* packet) {
   this->authChallengeId = reinterpret_cast<const IntValuePacket*>(packet)->value;
-  this->pendingCursorType = LOGIN_STATE_MOBILE_OTP;
+  this->pendingState = LOGIN_STATE_MOBILE_OTP;
 }
 
 // OFFSET: 0x00D98470
@@ -3094,12 +3094,12 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       g_windowMgr.Confirm(LookupMessage(MSI_UNABLE_TO_CONNECT_SERVER), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269
     ) {
       g_charServerAccountIdPending = 0;
-      this->pendingCursorType = LOGIN_STATE_LOGIN;
+      this->pendingState = LOGIN_STATE_LOGIN;
     }
     break;
   case LMM_RESET_TO_LOGIN:
     g_charServerAccountIdPending = 0;
-    this->pendingCursorType = LOGIN_STATE_LOGIN;
+    this->pendingState = LOGIN_STATE_LOGIN;
     break;
   case LMM_SEND_CHARACTER_AUTH_CODE: {
     unsigned char* buffer = static_cast<unsigned char*>(_malloca(0x14));
@@ -3126,22 +3126,22 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   case MM_COMMAND:
     switch (argument1) {
     case LMM_SELECTCHARACTER:
-      this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+      this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
       break;
     case LMM_DELETE_CHARACTER:
-      this->pendingCursorType = LOGIN_STATE_REQUEST_DELETE_CHARACTER;
+      this->pendingState = LOGIN_STATE_REQUEST_DELETE_CHARACTER;
       break;
     case LMM_MAKECHARACTER:
-      this->pendingCursorType = LOGIN_STATE_CREATE_CHARACTER;
+      this->pendingState = LOGIN_STATE_CREATE_CHARACTER;
       break;
     case LMM_TRANSFERCHARACTER:
-      this->pendingCursorType = LOGIN_STATE_REQUEST_SELECT_CHARACTER;
+      this->pendingState = LOGIN_STATE_REQUEST_SELECT_CHARACTER;
       break;
     case LMM_CANCEL:
-      if (this->cursorType == LOGIN_STATE_SELECT_CHARACTER) {
+      if (this->state == LOGIN_STATE_SELECT_CHARACTER) {
         g_windowMgr.DestroyAllWindows();
         GetRagConnection().Close();
-        this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
+        this->pendingState = LOGIN_STATE_SELECT_SERVER;
       }
       break;
     default:
@@ -3188,10 +3188,10 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     break;
   }
   case LMM_CONNECT_TO_ACSVR:
-    this->pendingCursorType = LOGIN_STATE_CONNECT_ACCOUNT_SERVER;
+    this->pendingState = LOGIN_STATE_CONNECT_ACCOUNT_SERVER;
     break;
   case LMM_SET_STATE_GET_EMAIL_ADDRESS:
-    this->pendingCursorType = argument1;
+    this->pendingState = argument1;
   case LMM_GET_EMAIL_ADDRESS:
     return reinterpret_cast<int>(this->billingInfo);
   case LMM_SET_EMAIL_ADDRESS:
@@ -3287,7 +3287,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
         g_session.m_weaponLook = 0;
         g_session.m_accessory = this->characters[i].accessory;
         g_session.m_shield = this->characters[i].shield;
-        g_session.UpdateBodyPalette(this->characters[i].job, this->characters[i].bodyStyle, this->characters[i].bodyCostume);
+        g_session.UpdateBodyPalette(this->characters[i].job, this->characters[i].bodyPalette, this->characters[i].bodyCostume);
         g_session.m_headPalette = this->characters[i].headPalette;
         g_session.m_accessory2 = this->characters[i].accessory2;
         g_session.m_accessory3 = this->characters[i].accessory3;
@@ -3306,7 +3306,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
       return 0;
     }
-    this->pendingCursorType = LOGIN_STATE_SELECT_ACCOUNT;
+    this->pendingState = LOGIN_STATE_SELECT_ACCOUNT;
     break;
   case LMM_SELECTACCOUNT:
     this->selectedAccount = argument1;
@@ -3328,18 +3328,18 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       g_session.ReloadLanguageTables();
       g_session.IgnoreText(suffix);
     }
-    this->pendingCursorType = (g_serviceType == ServiceThai || g_serviceType == ServicePhilippine) ? LOGIN_STATE_RESET_LOGIN : LOGIN_STATE_LOGIN;
+    this->pendingState = (g_serviceType == ServiceThai || g_serviceType == ServicePhilippine) ? LOGIN_STATE_RESET_LOGIN : LOGIN_STATE_LOGIN;
     break;
   case LMM_SELECTACCOUNT2:
     this->selectedSecondaryAccount = argument1;
     this->accountInfo.clear();
     TraceSelectionRange(this->selectedAccount, this->selectedSecondaryAccount);
-    this->pendingCursorType = LOGIN_STATE_LOGIN;
+    this->pendingState = LOGIN_STATE_LOGIN;
     break;
   case LMM_GOTO_LOGIN:
     GetRagConnection().Close();
     g_charServerAccountIdPending = 0;
-    this->pendingCursorType = LOGIN_STATE_LOGIN;
+    this->pendingState = LOGIN_STATE_LOGIN;
     break;
   case LMM_SET_LOGIN_EXTRA:
     strcpy(this->loginExtra, reinterpret_cast<const char*>(argument1));
@@ -3349,9 +3349,9 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     if (
       g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269
     ) {
-      this->otpStarted = timeGetTime();
+      this->timeoutStart = timeGetTime();
       g_charServerAccountIdPending = 0;
-      this->pendingCursorType = LOGIN_STATE_LOGIN;
+      this->pendingState = LOGIN_STATE_LOGIN;
     }
     break;
   case LMM_SELECTSVR: {
@@ -3379,24 +3379,24 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       g_session.m_serverName = servers[this->selectedServer].address.name;
       CCheckAttendanceMgr* attendanceMgr = g_checkAttendanceMgr;
       attendanceMgr->LoadForServer(g_session.m_serverName);
-      this->pendingCursorType = LOGIN_STATE_CONNECT_CHARACTER_SERVER;
+      this->pendingState = LOGIN_STATE_CONNECT_CHARACTER_SERVER;
       return 0;
     }
 
     g_windowMgr.Confirm(LookupMessage(MSI_CANT_CONNECT_TO_PAY_SERVER), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
+    this->pendingState = LOGIN_STATE_SELECT_SERVER;
     break;
   }
   case LMM_SENDCHARINFO:
-    this->pendingCursorType = LOGIN_STATE_REQUEST_CREATE_CHARACTER;
+    this->pendingState = LOGIN_STATE_REQUEST_CREATE_CHARACTER;
     break;
   case LMM_CANCEL:
-    if (this->cursorType == LOGIN_STATE_SELECT_SERVER || this->cursorType == LOGIN_STATE_SELECT_REPLAY) {
+    if (this->state == LOGIN_STATE_SELECT_SERVER || this->state == LOGIN_STATE_SELECT_REPLAY) {
       GetRagConnection().Close();
       g_charServerAccountIdPending = 0;
-      this->pendingCursorType = LOGIN_STATE_LOGIN;
-    } else if (this->cursorType == LOGIN_STATE_SELECT_MAP) {
-      this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+      this->pendingState = LOGIN_STATE_LOGIN;
+    } else if (this->state == LOGIN_STATE_SELECT_MAP) {
+      this->pendingState = LOGIN_STATE_SELECT_CHARACTER;
     }
     break;
   case LMM_GET_BILLING_INFO: {
@@ -3444,17 +3444,17 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   }
   case LMM_SELECT_REPLAY_DATA:
     GetRagConnection().m_replayMode = 1;
-    this->pendingCursorType = LOGIN_STATE_SELECT_REPLAY;
+    this->pendingState = LOGIN_STATE_SELECT_REPLAY;
     break;
   case LMM_START_REPLAY:
     g_session.SetSex(Replay::Instance().header.sessionSyncValue);
-    this->pendingCursorType = LOGIN_STATE_PLAY_REPLAY;
+    this->pendingState = LOGIN_STATE_PLAY_REPLAY;
     break;
   case LMM_REPLAY_SELECT_SERVER:
     GetRagConnection().m_replayMode = 0;
     g_session.m_aid = ReplayFileList::Instance().aid;
     g_session.SetSex(ReplayFileList::Instance().sex);
-    this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
+    this->pendingState = LOGIN_STATE_SELECT_SERVER;
     break;
   case LMM_SELECT_MAP:
     if (argument1 != -1) {
@@ -3462,7 +3462,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       entry.index = this->mapStates[argument1].index;
       this->mapStates.clear();
       this->mapStates.push_back(entry);
-      this->pendingCursorType = LOGIN_STATE_REQUEST_SELECT_MAP;
+      this->pendingState = LOGIN_STATE_REQUEST_SELECT_MAP;
     }
     break;
   default:
@@ -3593,7 +3593,7 @@ std::string GenerateRandomKey(unsigned int length, unsigned int seed) {
 // OFFSET: 0x00D93B20
 // FUNCTION: fn_22297
 void CLoginMode::OnChangeState(int value) {
-  this->otpStarted = timeGetTime();
+  this->timeoutStart = timeGetTime();
   g_windowMgr.DestroyAllWindows();
   this->tooltip = nullptr;
   g_session.battleMode = 0;
@@ -3711,13 +3711,13 @@ void CLoginMode::OnChangeState(int value) {
         this->loginExtra
       );
       GetRagConnection().Send(sizeof(packet), &packet);
-      this->otpStarted = timeGetTime();
+      this->timeoutStart = timeGetTime();
       this->waitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
       this->waitWnd->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
     } else {
       GetRagConnection().Close();
       if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 1, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
+        this->pendingState = LOGIN_STATE_LOGIN;
       }
     }
     break;
@@ -3732,7 +3732,7 @@ void CLoginMode::OnChangeState(int value) {
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(this->wallpaperName.c_str()))));
     if (!g_session.m_launchPassCommandLine) {
       if (g_session.m_loginModeFlag == true) {
-        this->otpStarted = timeGetTime();
+        this->timeoutStart = timeGetTime();
         g_charServerAccountIdPending = 0;
         this->loginResponseReceived = false;
         this->otpPending = false;
@@ -3754,7 +3754,7 @@ void CLoginMode::OnChangeState(int value) {
         break;
       }
     }
-    this->pendingCursorType = LOGIN_STATE_CONNECT_ACCOUNT_SERVER;
+    this->pendingState = LOGIN_STATE_CONNECT_ACCOUNT_SERVER;
     break;
   case LOGIN_STATE_SELECT_SERVER: {
     Replay::Instance().SetState(REPLAY_STATE_IDLE);
@@ -3973,7 +3973,7 @@ void CLoginMode::OnChangeState(int value) {
       GetRagConnection().Close();
       if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 1, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
         g_charServerAccountIdPending = 0;
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
+        this->pendingState = LOGIN_STATE_LOGIN;
       }
     }
     break;
@@ -3991,7 +3991,7 @@ void CLoginMode::OnChangeState(int value) {
       GetRagConnection().Close();
       if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 1, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
         g_charServerAccountIdPending = 0;
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
+        this->pendingState = LOGIN_STATE_LOGIN;
       }
       break;
     }
@@ -4116,7 +4116,7 @@ void CLoginMode::OnChangeState(int value) {
       GetRagConnection().Close();
       if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 1, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
         g_charServerAccountIdPending = 0;
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
+        this->pendingState = LOGIN_STATE_LOGIN;
       }
     }
     break;
@@ -4155,10 +4155,10 @@ void CLoginMode::OnChangeState(int value) {
   }
   case LOGIN_STATE_OPEN_REPLAY:
     if (ReplayFileList::Instance().Open(REPLAY_FILE_READ, 0, 0) == 1) {
-      this->pendingCursorType = LOGIN_STATE_PLAY_REPLAY;
+      this->pendingState = LOGIN_STATE_PLAY_REPLAY;
     } else {
       g_windowMgr.Confirm(LookupMessage(MSI_NOT_FOUND_REPLAY_FILE), MESSAGE_BOX_CANCEL, true, true, 0, "메시지", 280, 120, 0);
-      this->pendingCursorType = LOGIN_STATE_REPLAY_SERVER_LIST;
+      this->pendingState = LOGIN_STATE_REPLAY_SERVER_LIST;
     }
     break;
   case LOGIN_STATE_REPLAY_SERVER_LIST:

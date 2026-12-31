@@ -75,9 +75,9 @@ void UIChatHisBox::RebuildLines() {
 
   for (unsigned int index = 0; index < this->historyTexts.size(); ++index) {
     if (this->historyTexts[index].find(g_itemLinkTagBegin) != std::string::npos) {
-      this->AddText(this->historyTexts[index].c_str(), this->historyColors[index], this->historyItemIds[index].c_str());
+      this->AddText(this->historyTexts[index].c_str(), this->historyColors[index], this->historySpeakers[index].c_str());
     } else {
-      this->AddTextWrapped(this->historyTexts[index].c_str(), this->historyColors[index], this->historyItemIds[index].c_str());
+      this->AddTextWrapped(this->historyTexts[index].c_str(), this->historyColors[index], this->historySpeakers[index].c_str());
     }
   }
 
@@ -91,10 +91,10 @@ UIChatHisBox::UIChatHisBox() : UIListBox() {
   this->lineHeight = 14;
   this->lines.reserve(240);
   this->lineColors.reserve(240);
-  this->history.reserve(240);
+  this->lineSpeakers.reserve(240);
   this->historyTexts.reserve(240);
   this->historyColors.reserve(240);
-  this->historyItemIds.reserve(240);
+  this->historySpeakers.reserve(240);
 }
 
 // OFFSET: 0x0087F430

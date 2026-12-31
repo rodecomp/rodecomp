@@ -173,12 +173,12 @@ int CNavigationManager::SaveCurrentTarget() {
 CNavigationManager::CNavigationManager() {
   this->viewIcon = 1;
   this->allowGates = false;
-  this->includeObjects = false;
-  this->allowWarps = false;
+  this->includeScrolls = false;
+  this->allowAirships = false;
   this->savedCellY = -1;
   this->savedCellX = -1;
   this->hideWindow = false;
-  this->expandedMap = false;
+  this->minimized = false;
   this->Reset(true);
   this->pathFinder.useNodePool = true;
   this->playerMapInfo = nullptr;
@@ -186,7 +186,7 @@ CNavigationManager::CNavigationManager() {
   for (int i = 0; i < 8; ++i) {
     char buffer[0x104]{};
     std::sprintf(buffer, "유저인터페이스\\navigation_interface3\\navi_grid%d_%d.tga", this->viewIcon, i);
-    this->labels[i] = buffer;
+    this->gridTexturePaths[i] = buffer;
   }
 
   this->drawDestination = false;
@@ -231,8 +231,8 @@ CNaviInfo* CNavigationManager::GetPlayerMapInfo() {
 void CNavigationManager::Reset(bool clearAll) {
   if (clearAll) {
     this->ClearResultGroups();
-    this->selectedPath = -1;
-    this->selectedPathNode = -1;
+    this->selectedResultGroup = -1;
+    this->selectedGroupEntry = -1;
     this->searchResults.clear();
   }
 
@@ -952,9 +952,9 @@ void CNavigationManager::BuildResultGroups() {
   if (this->searchType == NAVIGATION_SEARCH_ALL || this->searchType == NAVIGATION_SEARCH_MAP) {
     for (int index = 0; index < this->searchResults.size(); ++index) {
       if (this->searchResults[index].type == NAVIGATION_TARGET_MAP) {
-        std::vector<int> path;
-        path.push_back(index);
-        this->resultGroups.push_back(path);
+        std::vector<int> group;
+        group.push_back(index);
+        this->resultGroups.push_back(group);
       }
     }
   }
@@ -967,13 +967,13 @@ void CNavigationManager::BuildResultGroups() {
       continue;
     }
 
-    const int path = this->FindResultGroup(index);
-    if (path == -1) {
+    const int group = this->FindResultGroup(index);
+    if (group == -1) {
       std::vector<int> single;
       single.push_back(index);
       this->resultGroups.push_back(single);
     } else {
-      this->resultGroups[path].push_back(index);
+      this->resultGroups[group].push_back(index);
     }
   }
 }
@@ -984,9 +984,9 @@ void CNavigationManager::BuildSingleResultGroups() {
   this->ClearResultGroups();
 
   for (int index = 0; index < this->searchResults.size(); ++index) {
-    std::vector<int> path;
-    path.push_back(index);
-    this->resultGroups.push_back(path);
+    std::vector<int> group;
+    group.push_back(index);
+    this->resultGroups.push_back(group);
   }
 }
 
@@ -1045,7 +1045,7 @@ void CNavigationManager::BuildGridTexturePaths() {
   for (int index = 0; index < 8; ++index) {
     char path[260]{};
     std::sprintf(path, "유저인터페이스\\navigation_interface3\\navi_grid%d_%d.tga", this->viewIcon, index);
-    this->labels[index] = path;
+    this->gridTexturePaths[index] = path;
   }
 }
 
@@ -1521,7 +1521,7 @@ void CNavigationManager::DrawRoute(const float* matrix) {
     const int y = point.y;
     if (minX < x && maxX > x && minY < y && maxY > y) {
       ++visible;
-      CTexture* texture = g_texMgr.Load(this->labels[this->movementRoute.points[index + 1].metadata].c_str(), 0, false, true, false);
+      CTexture* texture = g_texMgr.Load(this->gridTexturePaths[this->movementRoute.points[index + 1].metadata].c_str(), 0, false, true, false);
       const std::uint32_t color = blink == static_cast<int>(index) % 10 ? 0xEEFFFFFF : 0x99FFFFFF;
       this->ground->DrawCellDecal(matrix, x, y, color, *texture, g_groundGridUV);
     }
@@ -1920,8 +1920,8 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
   this->hideWindow = flag;
   this->SetRouteOptions(mode);
   if (this->UpdateSearchResults()) {
-    this->selectedPath = 0;
-    this->selectedPathNode = 0;
+    this->selectedResultGroup = 0;
+    this->selectedGroupEntry = 0;
   }
 
   {
@@ -2110,8 +2110,8 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
 
   append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_BEGIN, nullptr, 0));
   append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8002, &this->allowGates, 1));
-  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8003, &this->includeObjects, 1));
-  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8004, &this->allowWarps, 1));
+  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8003, &this->includeScrolls, 1));
+  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8004, &this->allowAirships, 1));
   append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_ROUTE_SIDE, &this->routeSide, 4));
 
   for (std::size_t i = 0; i < this->nodes.size(); ++i) {
@@ -2121,7 +2121,7 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
 
   append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_SAVED_CELL_X, &this->savedCellX, 4));
   append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_SAVED_CELL_Y, &this->savedCellY, 4));
-  append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_EXPANDED_MAP, &this->expandedMap, 1));
+  append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_MINIMIZED, &this->minimized, 1));
   append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_DISPLAY_MODE, &this->displayMode, 4));
   append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_SEARCH_TYPE, &this->searchType, 4));
   append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_PREVIEW_TYPE, &this->previewType, 4));
@@ -2369,10 +2369,10 @@ bool CNavigationManager::SetSavedDestination(std::pair<int, int> cell) {
 // OFFSET: 0x00B99830
 // FUNCTION: fn_51517
 int CNavigationManager::GetSelectedGroupResult(int index) const {
-  const int path = this->selectedPath;
-  if (path >= 0 && static_cast<unsigned int>(path) < this->resultGroups.size() && index >= 0 &&
-      static_cast<unsigned int>(index) < this->resultGroups[path].size()) {
-    return this->resultGroups[path][index];
+  const int group = this->selectedResultGroup;
+  if (group >= 0 && static_cast<unsigned int>(group) < this->resultGroups.size() && index >= 0 &&
+      static_cast<unsigned int>(index) < this->resultGroups[group].size()) {
+    return this->resultGroups[group][index];
   }
   return -1;
 }
@@ -2380,7 +2380,7 @@ int CNavigationManager::GetSelectedGroupResult(int index) const {
 // OFFSET: 0x00B9DBD0
 // FUNCTION: fn_19625
 bool CNavigationManager::SelectGroupResult() {
-  const int state = this->GetSelectedGroupResult(this->selectedPathNode);
+  const int state = this->GetSelectedGroupResult(this->selectedGroupEntry);
   if (state != -1) {
     return this->SelectSearchResult(state);
   }
@@ -2453,7 +2453,7 @@ bool CNavigationManager::ShowMapLocation(std::string mapName, int x, int y) {
   this->currentTarget.name = text;
 
   this->displayMode = NAVIGATION_DISPLAY_SEARCH;
-  this->expandedMap = false;
+  this->minimized = false;
   this->hideWindow = false;
   if (this->viewMode != NAVIGATION_VIEW_ROUTE) {
     this->viewMode = NAVIGATION_VIEW_SEARCH;
@@ -2480,8 +2480,8 @@ bool CNavigationManager::ShowMapLocation(std::string mapName, int x, int y) {
 // OFFSET: 0x00B9FA70
 // FUNCTION: fn_48732
 void CNavigationManager::SetRouteOptions(unsigned char mode) {
-  this->allowWarps = (mode >> 2) & 1;
-  this->includeObjects = (mode >> 1) & 1;
+  this->allowAirships = (mode >> 2) & 1;
+  this->includeScrolls = (mode >> 1) & 1;
   this->allowGates = mode & 1;
 }
 
@@ -3143,7 +3143,7 @@ int CNavigationManager::Navigate(std::pair<int, int> targetCell) {
   const int type = this->savedTarget.type;
   this->routeResult =
     this->data.FindRoute(
-      &this->nodes, type != NAVIGATION_TARGET_NPC && type != NAVIGATION_TARGET_CELL, this->allowGates, this->includeObjects, this->allowWarps, this->routeSide
+      &this->nodes, type != NAVIGATION_TARGET_NPC && type != NAVIGATION_TARGET_CELL, this->allowGates, this->includeScrolls, this->allowAirships, this->routeSide
     );
   if (this->routeResult == 0) {
     return NAVIGATION_RESULT_FAIL_ROUTE;
@@ -3212,8 +3212,8 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         std::memcpy(&this->savedCellY, data.data() + offset, header.bytes);
         offset += header.bytes;
         break;
-      case NAVIGATION_REPLAY_EXPANDED_MAP:
-        std::memcpy(&this->expandedMap, data.data() + offset, header.bytes);
+      case NAVIGATION_REPLAY_MINIMIZED:
+        std::memcpy(&this->minimized, data.data() + offset, header.bytes);
         offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_VIEW_MODE:
@@ -3291,11 +3291,11 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_UNKNOWN_8002:
-        std::memcpy(&this->includeObjects, data.data() + offset, header.bytes);
+        std::memcpy(&this->includeScrolls, data.data() + offset, header.bytes);
         offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_UNKNOWN_8003:
-        std::memcpy(&this->allowWarps, data.data() + offset, header.bytes);
+        std::memcpy(&this->allowAirships, data.data() + offset, header.bytes);
         offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_UNKNOWN_8004:

@@ -28,15 +28,15 @@ public:
 
   std::string GetPriceText(int packId);
   void SetSaleBadge(char type);
-  void SetExpiryFormat(const char* title);
+  void SetExpiryFormat(const char* format);
 
 protected:
   /* 007C */ std::vector<UICashEmotionPiece*> m_pieces;
   /* 0088 */ UIStaticText* packTitleText;
-  /* 008C */ UIStaticText* m_titleText;
+  /* 008C */ UIStaticText* m_expiryText;
   /* 0090 */ std::string m_background;
   /* 00A8 */ int packId;
-  /* 00AC */ std::string m_title;
+  /* 00AC */ std::string m_expiryFormat;
   /* 00C4 */ std::string m_saleBadge;
   /* 00DC */ bool m_limited;
 };

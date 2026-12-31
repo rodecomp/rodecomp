@@ -17,7 +17,7 @@ public:
   CRenderer* CreateRenderer() override;
   void DestroyRenderer(CRenderer* renderer) override;
   CSurface* CreateSurface(std::uint32_t width, std::uint32_t height) override;
-  CTexture* CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool dynamic, bool renderTarget) override;
+  CTexture* CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool allowMipmaps, bool renderTarget) override;
   CSurface* CreateWallpaperSurface(std::uint32_t width, std::uint32_t height) override;
   CTexture* DefaultTexture() override;
   std::shared_ptr<CSurface> BackBufferSurface() override;

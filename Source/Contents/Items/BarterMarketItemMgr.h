@@ -59,7 +59,7 @@ public:
 
   /* 0004 */ bool initialized;
   /* 0008 */ std::list<BarterMarketItem> items;
-  /* 0010 */ std::list<BarterMarketItem> allItems;
+  /* 0010 */ std::list<BarterMarketItem> purchaseItems;
   /* 0018 */ std::map<int, int> totals;
 
 private:

@@ -46,13 +46,13 @@ CNaviData::~CNaviData() {
   this->endLinks.clear();
   this->entries.clear();
 
-  for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
+  for (std::vector<CNavi_Link*>::iterator it = this->scrolls.begin(); it != this->scrolls.end(); ++it) {
     if (*it != nullptr) {
       delete *it;
     }
     *it = nullptr;
   }
-  this->objects.clear();
+  this->scrolls.clear();
   auto& destinations = this->maps;
 
   for (std::vector<CNaviInfo*>::iterator it = destinations.begin(); it != destinations.end(); ++it) {
@@ -78,12 +78,12 @@ bool CNaviData::AddMap(CNaviInfo* info) {
 // OFFSET: 0x00B886E0
 // FUNCTION: fn_19373
 bool CNaviData::AddScroll(CNavi_Link* link) {
-  std::vector<CNavi_Link*>& objects = this->objects;
+  std::vector<CNavi_Link*>& scrolls = this->scrolls;
   CNavi_Link* entry = link;
   if (!entry) {
     return false;
   }
-  objects.push_back(entry);
+  scrolls.push_back(entry);
   return true;
 }
 
@@ -133,7 +133,7 @@ static T* FindNaviObjectWithId(std::vector<T*>& objects, unsigned int id) {
 // OFFSET: 0x00B888B0
 // FUNCTION: fn_51433
 CNavi_Link* CNaviData::FindScrollByName(const char* name) {
-  for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
+  for (std::vector<CNavi_Link*>::iterator it = this->scrolls.begin(); it != this->scrolls.end(); ++it) {
     if ((*it)->IsNamed(name)) {
       return *it;
     }
@@ -178,12 +178,12 @@ CNavi_Object* CNaviData::FindObject(int id, unsigned short kinds) {
 // FUNCTION: fn_19377
 CNavi_Link* CNaviData::FindScroll(unsigned int key, bool byId) {
   if (byId) {
-    return FindNaviObjectWithId(this->objects, key);
+    return FindNaviObjectWithId(this->scrolls, key);
   }
-  if (this->objects.empty()) {
+  if (this->scrolls.empty()) {
     return nullptr;
   }
-  return key >= this->objects.size() ? nullptr : this->objects[key];
+  return key >= this->scrolls.size() ? nullptr : this->scrolls[key];
 }
 
 // OFFSET: 0x00B88910
@@ -197,13 +197,13 @@ int NaviCell::GetY() const {
 void CNaviData::ClearAll() {
   this->Clear();
 
-  for (auto it = this->objects.begin(); it != this->objects.end(); ++it) {
+  for (auto it = this->scrolls.begin(); it != this->scrolls.end(); ++it) {
     if (*it != nullptr) {
       delete *it;
     }
     *it = nullptr;
   }
-  this->objects.clear();
+  this->scrolls.clear();
 
   for (auto it = this->maps.begin(); it != this->maps.end(); ++it) {
     if (*it != nullptr) {
@@ -251,7 +251,7 @@ bool CNaviData::CollectLinksTo(CNaviInfo* target, std::vector<CNavi_Link*>* out)
       }
     }
   }
-  for (auto& link : this->objects) {
+  for (auto& link : this->scrolls) {
     if (target == link->GetLinkedInfo()) {
       out->push_back(link);
     }
@@ -268,7 +268,7 @@ int CNaviData::MapCount() const {
 // OFFSET: 0x00B89980
 // FUNCTION: fn_19389
 int CNaviData::ScrollCount() const {
-  return static_cast<int>(this->objects.size());
+  return static_cast<int>(this->scrolls.size());
 }
 
 // OFFSET: 0x00B88A60
@@ -396,12 +396,12 @@ CNavi_Object* CNaviData::FindMobByTitle(std::string title) {
 
 // OFFSET: 0x00B8A790
 // FUNCTION: fn_48807
-bool CNaviData::IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowWarps, int side) {
+bool CNaviData::IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowAirships, int side) {
   const int type = link->GetType();
   if (type == NAVIGATION_OBJECT_SERVICE_WARP && !allowGates) {
     return true;
   }
-  if (type == NAVIGATION_OBJECT_AIRSHIP && !allowWarps) {
+  if (type == NAVIGATION_OBJECT_AIRSHIP && !allowAirships) {
     return true;
   }
   if (type != NAVIGATION_OBJECT_UNKNOWN_202 && type != NAVIGATION_OBJECT_UNKNOWN_203) {
@@ -456,7 +456,7 @@ bool CNaviData::SelectFinalEntry(int index, int* best, bool direct) {
 // OFFSET: 0x00B8A890
 // FUNCTION: fn_50937
 int CNaviData::AddScrollEntries() {
-  for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
+  for (std::vector<CNavi_Link*>::iterator it = this->scrolls.begin(); it != this->scrolls.end(); ++it) {
     (*it)->SetDepth(0);
     NaviDataEntry entry(-1, *it, 1);
     this->entries.push_back(entry);
@@ -466,15 +466,15 @@ int CNaviData::AddScrollEntries() {
 
 // OFFSET: 0x00B89990
 // FUNCTION: fn_19390
-int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side) {
+int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeScrolls, bool allowAirships, int side) {
   this->entries.clear();
 
   for (CNaviInfo* destination : this->maps) {
     destination->SetVisited(false);
   }
 
-  if (includeObjects) {
-    for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
+  if (includeScrolls) {
+    for (std::vector<CNavi_Link*>::iterator it = this->scrolls.begin(); it != this->scrolls.end(); ++it) {
       (*it)->SetDepth(0);
       NaviDataEntry entry(-1, *it, 1);
       this->entries.push_back(entry);
@@ -483,7 +483,7 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
 
   for (std::vector<NaviLink>::iterator it = this->startLinks.begin(); it != this->startLinks.end(); ++it) {
     CNavi_Link* link = it->link;
-    if (IsLinkBlocked(link, allowGates, allowWarps, side)) {
+    if (IsLinkBlocked(link, allowGates, allowAirships, side)) {
       continue;
     }
     it->link->SetDepth(0);
@@ -534,7 +534,7 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
           continue;
         }
 
-        if (IsLinkBlocked(next, allowGates, allowWarps, side)) {
+        if (IsLinkBlocked(next, allowGates, allowAirships, side)) {
           continue;
         }
         next->SetDepth(depth);
@@ -571,7 +571,7 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
 
 // OFFSET: 0x00B8A000
 // FUNCTION: fn_52259
-int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side) {
+int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeScrolls, bool allowAirships, int side) {
   this->entries.clear();
 
   for (std::vector<CNaviInfo*>::iterator destination = this->maps.begin(), last = this->maps.end(); destination != last; ++destination) {
@@ -579,8 +579,8 @@ int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool a
   }
   this->startLinks[0].link->GetInfo()->SetVisited(true);
 
-  if (includeObjects) {
-    for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
+  if (includeScrolls) {
+    for (std::vector<CNavi_Link*>::iterator it = this->scrolls.begin(); it != this->scrolls.end(); ++it) {
       (*it)->SetDepth(1);
       NaviDataEntry entry(-1, *it, 1);
       this->entries.push_back(entry);
@@ -589,7 +589,7 @@ int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool a
 
   for (std::vector<NaviLink>::iterator it = this->startLinks.begin(); it != this->startLinks.end(); ++it) {
     CNavi_Link* link = it->link;
-    if (IsLinkBlocked(link, allowGates, allowWarps, side)) {
+    if (IsLinkBlocked(link, allowGates, allowAirships, side)) {
       continue;
     }
     it->link->GetLinkedInfo()->SetVisited(true);
@@ -617,7 +617,7 @@ int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool a
       const std::vector<NaviLink>::iterator end = current->LinkedEnd();
       for (std::vector<NaviLink>::iterator it = current->LinkedBegin(); it != end; ++it) {
         CNavi_Link* next = it->link;
-        if (next == nullptr || IsLinkBlocked(next, allowGates, allowWarps, side) || next->GetDepth() != 0) {
+        if (next == nullptr || IsLinkBlocked(next, allowGates, allowAirships, side) || next->GetDepth() != 0) {
           continue;
         }
 

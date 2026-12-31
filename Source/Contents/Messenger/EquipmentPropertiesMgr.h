@@ -156,7 +156,7 @@ namespace EquipmentProperties {
     /* 000C */ bool loadValid;
     /* 000D */ bool m_dirty = false;
     /* 0010 */ int unknown_0010;
-    /* 0014 */ int shopId;
+    /* 0014 */ int modifiedItemSkillListId;
     /* 0018 */ EquipmentPropertyStore* store;
     /* 001C */ CEquipment* currentEquipment;
     /* 0020 */ UIWindow* notifyWindow;
@@ -170,10 +170,10 @@ namespace EquipmentProperties {
     /* 00D4 */ std::unordered_map<unsigned int, std::list<unsigned int>> m_itemCombinations;
     /* 00F4 */ std::unordered_map<unsigned int, std::list<unsigned int>> m_combinationItems;
     /* 0114 */ std::unordered_map<unsigned int, std::list<unsigned int>> skillGroups;
-    /* 0134 */ std::unordered_map<unsigned int, unsigned int> constantValues;
+    /* 0134 */ std::unordered_map<unsigned int, unsigned int> addDamageSkillIds;
     /* 0154 */ std::unordered_map<std::uint64_t, EquipmentPropertyDefinition*> m_definitionsByName;
     /* 0174 */ std::unordered_map<int, EquipmentPropertyDefinition*> randomOptionDefinitions;
-    /* 0194 */ std::set<std::uint64_t> functionPairs;
+    /* 0194 */ std::set<std::uint64_t> ignoredPropertyHashes;
     /* 019C */ std::unordered_map<int, EquipmentValueC> displayValues;
     /* 01BC */ std::unordered_map<int, std::unordered_map<unsigned int, std::unordered_map<unsigned int, float>>, CEquipmentValueHash> levelRates;
     /* 01DC */ std::unordered_map<

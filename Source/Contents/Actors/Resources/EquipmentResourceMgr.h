@@ -27,7 +27,7 @@ public:
   void Clear();
   std::string GetBodyRacePrefix(int job);
   std::string GetBodyRaceName(int job);
-  std::string GetShieldName(int robe, int);
+  std::string GetShieldName(int shield, int);
   std::string GetAccessoryName(int id, int);
   std::string GetBodyJobName(int job, int);
   std::string GetSexName(int sex, int);

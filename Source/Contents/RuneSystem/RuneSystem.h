@@ -159,7 +159,7 @@ public:
   /* 0028 */ std::map<int, std::vector<int>> m_gradeTypes;
   /* 0030 */ std::map<int, std::vector<int>> m_gradeFailTypes;
   /* 0038 */ std::map<int, std::vector<std::pair<int, int>>> m_itemLists;
-  /* 0040 */ std::vector<int> m_decomItems;
+  /* 0040 */ std::vector<int> m_decomCounts;
   /* 004C */ std::map<int, std::vector<Decom_ItemInfo>> m_decomTypes;
   /* 0054 */ std::map<int, DecomTypes> m_itemDecoms;
   /* 005C */ std::vector<int> m_ownedDecomItems;
@@ -174,14 +174,14 @@ public:
   void InsertTag(int tagId, std::string name) { this->m_tags.push_back(new CTagData(tagId, name)); }
   // OFFSET: 0x00766690
   // FUNCTION: fn_46510
-  void InsertDecomCount(int itemId) { this->m_decomItems.push_back(itemId); }
+  void InsertDecomCount(int count) { this->m_decomCounts.push_back(count); }
   void InsertItemDecom(int itemId, int firstType, int secondType);
   void InsertDecomType(int type, int itemId, int minCount, int maxCount, int percent);
   void InsertGradeType(int gradeId, int index, int value);
   void InsertGradeFailType(int gradeId, int index, int value);
   void InsertItemList(int listId, int itemId, int count);
   void InsertRuneDescription(int tagId, std::int64_t runeSetId, int index, std::string description);
-  void InsertRuneGradeItemList(int tagId, std::int64_t runeSetId, int grade, int count);
+  void InsertRuneGradeItemList(int tagId, std::int64_t runeSetId, int grade, int itemListId);
   void InsertRuneSlot(int tagId, std::int64_t runeSetId, int runeId);
   void SetRuneName(int tagId, int type, std::int64_t runeId, const std::string& name);
   void SetRuneSetGradeTypes(int tagId, std::int64_t runeSetId, int gradeType, int gradeFailType);

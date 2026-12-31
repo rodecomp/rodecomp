@@ -1395,7 +1395,7 @@ void CMsgEffect::FollowOwner() {
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
         this->placement.position = owner->placement.position;
-        this->placement.position.y = this->placement.position.y - static_cast<float>(this->m_owner->transformPriority) - 10.0f;
+        this->placement.position.y = this->placement.position.y - static_cast<float>(this->m_owner->transformHeight) - 10.0f;
       }
       break;
 

@@ -2196,7 +2196,7 @@ void CRagEffect::BeginSpell_N2(const char* name, char kind) {
     return;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_TWIN_SPIN, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_TWIN_PULSE, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = 0;
   this->lastPrim->renderFlag |= RSF_ALPHA;
   this->lastPrim->renderFlag |= RSF_ALPHA | RSF_CUSTOM_BLEND;

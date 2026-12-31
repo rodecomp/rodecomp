@@ -61,7 +61,7 @@ struct Contents {
 }
 
 struct AdventureGuideIntroPage {
-  /* 0000 */ std::string title;
+  /* 0000 */ std::string imageName;
   /* 0018 */ std::map<int, Guide_Intro::Contents> texts;
 
   AdventureGuideIntroPage() = default;
@@ -171,7 +171,7 @@ public:
   /* 0004 */ CLuaInstance m_lua;
   /* 000C */ std::map<int, AdventureGuideIntro> m_intros;
   /* 0014 */ AdventureGuideIntroPage introPage;
-  /* 0034 */ AdventureGuideEpisodeList m_episodes;
+  /* 0034 */ AdventureGuideEpisodeList m_monsters;
   /* 003C */ std::map<int, AdventureGuideMenu<AdventureGuideContents>> episodeContents;
   /* 0044 */ std::map<int, AdventureGuideMenu<AdventureGuideContents>> questContents;
   /* 004C */ std::map<int, AdventureGuideMenu<AdventureGuideContents>> dungeonContents;
@@ -190,8 +190,8 @@ public:
 
   // OFFSET: 0x006664B0
   // FUNCTION: fn_46609
-  std::pair<bool, std::string> SetIntroImage(std::string_view title) {
-    introPage.title = title;
+  std::pair<bool, std::string> SetIntroImage(std::string_view imageName) {
+    introPage.imageName = imageName;
     return std::make_pair(true, "good");
   }
 
@@ -240,7 +240,7 @@ static_assert(offsetof(AdventureGuideEntry, values) == 0x24);
 static_assert(offsetof(CAdventureGuideMgr, m_lua) == 0x4);
 static_assert(offsetof(CAdventureGuideMgr, m_intros) == 0xC);
 static_assert(offsetof(CAdventureGuideMgr, introPage) == 0x14);
-static_assert(offsetof(CAdventureGuideMgr, m_episodes) == 0x34);
+static_assert(offsetof(CAdventureGuideMgr, m_monsters) == 0x34);
 static_assert(offsetof(CAdventureGuideMgr, episodeContents) == 0x3C);
 static_assert(offsetof(CAdventureGuideMgr, itemEntries) == 0x54);
 static_assert(offsetof(CAdventureGuideMgr, m_initialized) == 0x64);

@@ -322,7 +322,7 @@ bool CEZ2STREffectEx::IsAlive() {
     return false;
   }
 
-  if (this->timed == 1) {
+  if (this->fadingOut == 1) {
     return emitter->m_alpha > 0.0f;
   }
 
@@ -397,7 +397,7 @@ void CEZ2STREffectEx::OnProcess() {
     return;
   }
 
-  if (this->timed == 1) {
+  if (this->fadingOut == 1) {
     this->emitter->m_alpha -= 0.05f;
   }
 

@@ -331,11 +331,11 @@ const char* RuneData::GetName() const {
 // OFFSET: 0x00766CB0
 // FUNCTION: fn_08125
 int CRuneSystemMgr::GetDecomCount(unsigned int index) const {
-  if (this->m_decomItems.size() <= index) {
+  if (this->m_decomCounts.size() <= index) {
     return 0;
   }
 
-  return this->m_decomItems[index];
+  return this->m_decomCounts[index];
 }
 
 // OFFSET: 0x00766CE0
@@ -1029,10 +1029,10 @@ void CRuneSystemMgr::InsertRuneDescription(int tagId, std::int64_t runeSetId, in
 
 // OFFSET: 0x00766410
 // FUNCTION: fn_49256
-void CRuneSystemMgr::InsertRuneGradeItemList(int tagId, std::int64_t runeSetId, int grade, int count) {
+void CRuneSystemMgr::InsertRuneGradeItemList(int tagId, std::int64_t runeSetId, int grade, int itemListId) {
   RuneSetData* runeSet = static_cast<RuneSetData*>(this->FindRune(tagId, 0, runeSetId, nullptr));
   if (runeSet && grade < 15) {
-    runeSet->m_gradeList[grade] = count;
+    runeSet->m_gradeList[grade] = itemListId;
   }
 }
 
@@ -1303,7 +1303,7 @@ int AddRuneGradeList(lua_State* state) {
   const int tagId = static_cast<int>(lua_tonumber(state, -4));
   const int runeSetId = static_cast<int>(lua_tonumber(state, -3));
   const int gradeValue = static_cast<int>(lua_tonumber(state, -2));
-  const int countValue = static_cast<int>(lua_tonumber(state, -1));
+  const int itemListId = static_cast<int>(lua_tonumber(state, -1));
 
   if (!lua_isnumber(state, -4)) {
     lua_pushboolean(state, 0);
@@ -1325,11 +1325,11 @@ int AddRuneGradeList(lua_State* state) {
 
   if (!lua_isnumber(state, -1)) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatOwnedString("GradeList ID:%d itemNum:%d]", runeSetId, countValue).c_str());
+    lua_pushstring(state, FormatOwnedString("GradeList ID:%d itemNum:%d]", runeSetId, itemListId).c_str());
     return 2;
   }
 
-  g_runeSystemMgr->InsertRuneGradeItemList(tagId, runeSetId, gradeValue - 1, countValue);
+  g_runeSystemMgr->InsertRuneGradeItemList(tagId, runeSetId, gradeValue - 1, itemListId);
 
   lua_pushboolean(state, 1);
   lua_pushstring(state, FormatOwnedString("good").c_str());
@@ -1396,15 +1396,15 @@ int AddTag(lua_State* state) {
 // OFFSET: 0x0076A940
 // FUNCTION: fn_08182
 int AddDecomItemNum(lua_State* state) {
-  const int itemId = static_cast<int>(lua_tonumber(state, -1));
+  const int count = static_cast<int>(lua_tonumber(state, -1));
 
   if (!lua_isnumber(state, -1)) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatOwnedString("ItemID:%d persent:%d", itemId).c_str());
+    lua_pushstring(state, FormatOwnedString("ItemID:%d persent:%d", count).c_str());
     return 2;
   }
 
-  g_runeSystemMgr->InsertDecomCount(itemId);
+  g_runeSystemMgr->InsertDecomCount(count);
   lua_pushboolean(state, 1);
   lua_pushstring(state, FormatOwnedString("good").c_str());
   return 2;

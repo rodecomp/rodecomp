@@ -56,7 +56,7 @@ void CSpriteParticle::Reset() {
   this->animation = 0;
   this->frame = 0;
   this->loopMode = MT_LOOP;
-  this->applyActorExtentLift = {false, false};
+  this->applyHeadDisplacementAndLift = {false, false};
   this->screenOffsetX = 0;
   this->screenOffsetY = 0;
   this->actorId = 0;
@@ -255,13 +255,13 @@ void CSpriteParticle::Draw(char mode) {
       float offsetY = this->screenOffsetY;
       CGameActor* actor = static_cast<CGameActor*>(renderObject);
       if (actor->GetMonsterTransformJob() <= 0) {
-        if (this->applyActorExtentLift.first) {
-          float extent[2];
-          float* p = actor->GetHeadDisplacement(extent);
+        if (this->applyHeadDisplacementAndLift.first) {
+          float displacement[2];
+          float* p = actor->GetHeadDisplacement(displacement);
           offsetX += p[0];
           offsetY += p[1];
         }
-        if (this->applyActorExtentLift.second) {
+        if (this->applyHeadDisplacementAndLift.second) {
           offsetY -= static_cast<float>(static_cast<double>(renderObject->hover.offset));
         }
       }

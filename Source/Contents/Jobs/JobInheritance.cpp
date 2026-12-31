@@ -853,7 +853,7 @@ int CSession::GetRealWeaponId(int weapon) const {
 
 // OFFSET: 0x00DFB4B0
 // FUNCTION: fn_23583
-bool CSession::UsesSecondAttackAnimation(int job, int slot, std::int64_t weapon) const {
+bool CSession::UsesSecondAttackAnimation(int job, int sex, std::int64_t weapon) const {
   if (weapon >= 105) {
     if (job == JT_ASSASSIN || job == JT_ASSASSIN_H || job == JT_ASSASSIN_B || job == JT_GUILLOTINE_CROSS || job == JT_GUILLOTINE_CROSS_H ||
       job == JT_GUILLOTINE_CROSS_B || job == JT_SHADOW_CROSS) {
@@ -911,9 +911,9 @@ bool CSession::UsesSecondAttackAnimation(int job, int slot, std::int64_t weapon)
   case JT_SOUL_REAPER_B:
   case JT_ARCH_MAGE:
   case JT_SOUL_ASCETIC:
-    if (view == W_DAGGER && slot == SEX_MALE) {
+    if (view == W_DAGGER && sex == SEX_MALE) {
       result = true;
-    } else if ((view == W_STAFF || view == W_2HSTAFF) && slot == SEX_FEMALE) {
+    } else if ((view == W_STAFF || view == W_2HSTAFF) && sex == SEX_FEMALE) {
       result = true;
     }
     break;
@@ -932,7 +932,7 @@ bool CSession::UsesSecondAttackAnimation(int job, int slot, std::int64_t weapon)
   case JT_SUPERNOVICE2:
   case JT_SUPERNOVICE2_B:
   case JT_HYPER_NOVICE:
-    switch (slot) {
+    switch (sex) {
     case SEX_FEMALE:
       if (view == W_DAGGER) {
         result = true;
@@ -1239,10 +1239,10 @@ bool CSession::IsVisibleJob(int job) const {
 
 // OFFSET: 0x00E19230
 // FUNCTION: fn_23836
-std::string CSession::GetTitleString(int job) {
+std::string CSession::GetTitleString(int titleId) {
   const char* title = nullptr;
 
-  if (g_session.m_hotkeyScript->Call("GetTitleString", "d>s", job, &title)) {
+  if (g_session.m_hotkeyScript->Call("GetTitleString", "d>s", titleId, &title)) {
     return title ? title : "";
   }
 
@@ -1329,8 +1329,8 @@ void CSession::SetComboDelay(int key, int value) {
 int CSession::GetTransformJob() const {
   int value = -1;
   for (int i = 0; i < 3; ++i) {
-    if (this->m_pairValues[i] != -1) {
-      value = this->m_pairValues[i];
+    if (this->m_transformJobs[i] != -1) {
+      value = this->m_transformJobs[i];
     }
   }
   return value;
@@ -1595,17 +1595,17 @@ void CSession::ApplySaveDataOptions() {
 // FUNCTION: fn_23910
 int CSession::SetTransformJob(int value, int slot) {
   if (slot == 0) {
-    this->m_pairValues[0] = value;
+    this->m_transformJobs[0] = value;
     return value;
   }
 
   if (slot == 1) {
-    this->m_pairValues[1] = value;
+    this->m_transformJobs[1] = value;
     return value;
   }
 
   if (slot == 2) {
-    this->m_pairValues[2] = value;
+    this->m_transformJobs[2] = value;
     return value;
   }
 

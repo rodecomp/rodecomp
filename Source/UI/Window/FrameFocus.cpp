@@ -70,8 +70,8 @@ int UIWindowMgr::IsFriend(const char* name) {
 
 // OFFSET: 0x00A96EB0
 // FUNCTION: fn_17196
-bool UIWindowMgr::IsKeyAllowedWithoutModifier(int id) {
-  switch (id) {
+bool UIWindowMgr::IsKeyAllowedWithoutModifier(int key) {
+  switch (key) {
   case WID_TOOLTIPWND:
   case WID_OPTIONWND:
   case WID_SAYDIALOGWND:
@@ -219,7 +219,7 @@ void UIWindowMgr::SendLeftPush() {
 // OFFSET: 0x00A96C60
 // FUNCTION: fn_17193
 bool UIWindowMgr::HasMiniPartyMember(std::uint32_t accountId) {
-  for (auto it = this->snapExcluded.begin(); it != this->snapExcluded.end(); ++it) {
+  for (auto it = this->miniPartyWindows.begin(); it != this->miniPartyWindows.end(); ++it) {
     if (accountId != static_cast<UIMiniPartyWnd*>(*it)->GetMember().accountId) {
       continue;
     }

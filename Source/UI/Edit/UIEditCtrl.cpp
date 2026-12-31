@@ -451,7 +451,7 @@ void UIEditCtrl::TextColor(int red, int green, int blue, std::uint32_t secondary
 // OFFSET: 0x00856EB0
 // FUNCTION: fn_10756
 void UIEditCtrl3::DrawBlinkingCaret(const std::uint32_t& color) {
-  if (1 == timeGetTime() / 500 % 2 || (g_windowMgr.IsFocusOnChatEdit() && !g_windowMgr.inputSuggestionsEnabled)) {
+  if (1 == timeGetTime() / 500 % 2 || (g_windowMgr.IsFocusOnChatEdit() && !g_windowMgr.chatInputOpen)) {
     return;
   }
 
@@ -1232,7 +1232,7 @@ int UIEditCtrl_Currency::SendMsg(UIWindow* sender, int message, std::intptr_t a,
 // OFFSET: 0x00859200
 // FUNCTION: fn_10774
 bool ShouldDrawCaret() {
-  return !(g_windowMgr.IsFocusOnChatEdit() && !g_windowMgr.inputSuggestionsEnabled);
+  return !(g_windowMgr.IsFocusOnChatEdit() && !g_windowMgr.chatInputOpen);
 }
 
 // OFFSET: 0x00860080
@@ -2157,7 +2157,7 @@ void UINameBalloonText::SetName(const CActorNameCard& info, bool stripHash, unsi
     }
   }
 
-  if (g_serviceFlag05) {
+  if (g_nameBalloonHidesPartyAndGuild) {
     if (*(info.displayName.begin()+0) != '\0') {
       this->m_lines.push_back(&*(info.displayName.begin()+0));
     }
@@ -2237,7 +2237,7 @@ void UINameBalloonText::SetName(const CActorNameCard& info, bool stripHash, unsi
   int width = 32;
   for (auto line = this->m_lines.begin(); line != this->m_lines.end(); ++line) {
     const std::string text = *line;
-    const int lineWidth = this->TextWidth(text.c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06, 0) + 8;
+    const int lineWidth = this->TextWidth(text.c_str(), 0, 0, g_nameBalloonFontHeight, g_nameBalloonBold, 0) + 8;
     width = std::max(lineWidth, width);
   }
 
@@ -2276,7 +2276,7 @@ void UINameBalloonText::SetNameLine(const char* text) {
   this->m_lines.clear();
   this->m_lines.push_back(text);
   this->nameWidth = std::max(
-    this->TextWidth(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06, 0) + 8, 32
+    this->TextWidth(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_nameBalloonBold, 0) + 8, 32
   );
   this->Resize(this->nameWidth, g_nameBalloonFontHeight + 8);
   this->Invalidate();
@@ -2291,7 +2291,7 @@ void UIVerticalNameBalloonText::SetNameLine(const char* text) {
 
   this->m_lines.clear();
   this->m_lines.push_back(text);
-  const int textHeight = this->VerticalTextHeight(this->m_lines.back().c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06);
+  const int textHeight = this->VerticalTextHeight(this->m_lines.back().c_str(), 0, 0, g_nameBalloonFontHeight, g_nameBalloonBold);
   this->textHeight = std::max(textHeight + 8, 32);
   this->Resize(g_nameBalloonFontHeight + 8, this->textHeight);
   this->Invalidate();
@@ -2310,18 +2310,18 @@ void UIVerticalNameBalloonText::SetNameLines(const CActorNameCard& info, bool st
     }
   }
 
-  if (g_serviceFlag05) {
+  if (g_nameBalloonHidesPartyAndGuild) {
     if (info.positionName[0] == '\0') {
       this->textHeight = 0;
     } else {
       this->m_lines.push_back(info.positionName.c_str());
       this->textHeight = std::max(
-        this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, 32
+        this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_nameBalloonBold) + 8, 32
       );
     }
     this->m_lines.push_back(name.c_str());
     this->textHeight = std::max(
-      this->VerticalTextHeight(this->m_lines.rbegin()->c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
+      this->VerticalTextHeight(this->m_lines.rbegin()->c_str(), 0, 0, g_nameBalloonFontHeight, g_nameBalloonBold) + 8, this->textHeight
     );
   } else {
     if (info.partyName[0] == '\0') {
@@ -2332,7 +2332,7 @@ void UIVerticalNameBalloonText::SetNameLines(const CActorNameCard& info, bool st
       this->m_lines.push_back(line);
     }
     this->textHeight = std::max(
-      this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, 32
+      this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_nameBalloonBold) + 8, 32
     );
 
     if (info.guildName[0] != '\0') {
@@ -2340,7 +2340,7 @@ void UIVerticalNameBalloonText::SetNameLines(const CActorNameCard& info, bool st
       std::sprintf(line, "%s [%s]", info.guildName.c_str(), info.positionName.c_str());
       this->m_lines.push_back(line);
       this->textHeight = std::max(
-        this->VerticalTextHeight(this->m_lines.rbegin()->c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
+        this->VerticalTextHeight(this->m_lines.rbegin()->c_str(), 0, 0, g_nameBalloonFontHeight, g_nameBalloonBold) + 8, this->textHeight
       );
     }
   }

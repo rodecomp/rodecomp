@@ -356,7 +356,7 @@ void UIMiniPartyInfoWnd::Paint() {
     }
   }
 
-  const int leader = this->m_owner->GetMember().leader;
+  const int role = this->m_owner->GetMember().role;
   if (dead == 0) {
     std::sprintf(path, "%sicon_jobs_%d.bmp", directory.c_str(), job);
   } else {
@@ -364,14 +364,14 @@ void UIMiniPartyInfoWnd::Paint() {
   }
   CRes* icon = ResourceMgr::Instance().Load(ResolveUiFileName(path));
   int offline = this->m_owner->GetMember().offline;
-  const int iconY = leader == 0 ? 8 : 6;
+  const int iconY = role == 0 ? 8 : 6;
   if (offline == 1) {
     this->DrawTintedBitmap(1, 7, iconY, static_cast<CBitmapRes*>(icon), true, false);
   } else {
     this->DrawBitmap(7, iconY, static_cast<CBitmapRes*>(icon), true);
   }
 
-  if (this->m_owner->GetMember().leader == 0) {
+  if (this->m_owner->GetMember().role == 0) {
     std::sprintf(path, "%sico_partyCrown.bmp", directory.c_str());
     CRes* crown = ResourceMgr::Instance().Load(ResolveUiFileName(path));
     offline = this->m_owner->GetMember().offline;

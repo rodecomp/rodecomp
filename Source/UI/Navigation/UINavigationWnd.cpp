@@ -132,14 +132,14 @@ void UINavigationWnd::OnCreate(int width, int height) {
     searchEdit->Invalidate();
   }
 
-  this->m_includeObjects = new UICheckBox();
-  this->m_includeObjects->CreateWithSize(this->TextWidth(LookupMessage(MSI_NAVIGATION_SCROLL), 10, 0, 12, 0, 0), 12);
+  this->m_includeScrolls = new UICheckBox();
+  this->m_includeScrolls->CreateWithSize(this->TextWidth(LookupMessage(MSI_NAVIGATION_SCROLL), 10, 0, 12, 0, 0), 12);
   path = base;
-  this->m_includeObjects->SetImages((path + "checkbox_1.bmp").c_str(), (path + "checkbox_0.bmp").c_str(), LookupMessage(MSI_NAVIGATION_SCROLL));
-  this->m_includeObjects->Move(-1000, -1000);
-  this->m_includeObjects->SetChecked(g_navigationManager.includeObjects);
-  this->m_includeObjects->SetTooltip(LookupMessage(MSI_NAVIGATION_USESCROLL));
-  this->AddChild(this->m_includeObjects);
+  this->m_includeScrolls->SetImages((path + "checkbox_1.bmp").c_str(), (path + "checkbox_0.bmp").c_str(), LookupMessage(MSI_NAVIGATION_SCROLL));
+  this->m_includeScrolls->Move(-1000, -1000);
+  this->m_includeScrolls->SetChecked(g_navigationManager.includeScrolls);
+  this->m_includeScrolls->SetTooltip(LookupMessage(MSI_NAVIGATION_USESCROLL));
+  this->AddChild(this->m_includeScrolls);
 
   this->m_allowGates = new UICheckBox();
   this->m_allowGates->CreateWithSize(this->TextWidth(LookupMessage(MSI_NAVIGATION_SERVICE), 10, 0, 12, 0, 0), 12);
@@ -150,14 +150,14 @@ void UINavigationWnd::OnCreate(int width, int height) {
   this->m_allowGates->SetTooltip(LookupMessage(MSI_NAVIGATION_USESERVICE));
   this->AddChild(this->m_allowGates);
 
-  this->m_allowWarps = new UICheckBox();
-  this->m_allowWarps->CreateWithSize(this->TextWidth(LookupMessage(MSI_NAVIGATION_PLANE), 10, 0, 12, 0, 0), 12);
+  this->m_allowAirships = new UICheckBox();
+  this->m_allowAirships->CreateWithSize(this->TextWidth(LookupMessage(MSI_NAVIGATION_PLANE), 10, 0, 12, 0, 0), 12);
   path = base;
-  this->m_allowWarps->SetImages((path + "checkbox_1.bmp").c_str(), (path + "checkbox_0.bmp").c_str(), LookupMessage(MSI_NAVIGATION_PLANE));
-  this->m_allowWarps->Move(-1000, -1000);
-  this->m_allowWarps->SetChecked(g_navigationManager.allowWarps);
-  this->m_allowWarps->SetTooltip(LookupMessage(MSI_NAVIGATION_USEPLANE));
-  this->AddChild(this->m_allowWarps);
+  this->m_allowAirships->SetImages((path + "checkbox_1.bmp").c_str(), (path + "checkbox_0.bmp").c_str(), LookupMessage(MSI_NAVIGATION_PLANE));
+  this->m_allowAirships->Move(-1000, -1000);
+  this->m_allowAirships->SetChecked(g_navigationManager.allowAirships);
+  this->m_allowAirships->SetTooltip(LookupMessage(MSI_NAVIGATION_USEPLANE));
+  this->AddChild(this->m_allowAirships);
 }
 
 // OFFSET: 0x00931390
@@ -178,7 +178,7 @@ void UINavigationWnd::LayoutTabs() {
   this->m_searchFooter->Move(-1000, -1000);
 
   const int x = this->geometry.width - 222;
-  if (!g_navigationManager.expandedMap) {
+  if (!g_navigationManager.minimized) {
     UIWindow* footer;
     if (g_navigationManager.displayMode == NAVIGATION_DISPLAY_ROUTE) {
       this->m_routePanel->Move(x, 37);
@@ -198,7 +198,7 @@ void UINavigationWnd::LayoutTabs() {
 // OFFSET: 0x0093DB80
 // FUNCTION: fn_12771
 void UINavigationWnd::RefreshHeaderTexts(int mode) {
-  if (g_navigationManager.expandedMap) {
+  if (g_navigationManager.minimized) {
     if (mode == NAVIGATION_VIEW_ROUTE) {
       char text[260];
       char saved[260];
@@ -282,7 +282,7 @@ void UIRoMapWnd::RefreshWorldMapSearchResults() {
 void UINavigationWnd::AnimatePreview() {
   // GLOBAL: gl_30430
   static int s_lastPreviewTime;
-  if (!g_navigationManager.expandedMap && g_navigationManager.previewType == NAVIGATION_PREVIEW_OBJECT) {
+  if (!g_navigationManager.minimized && g_navigationManager.previewType == NAVIGATION_PREVIEW_OBJECT) {
     const int now = timeGetTime() % 1000;
     const int elapsed = now - s_lastPreviewTime;
     if (elapsed > 100) {
@@ -449,7 +449,7 @@ void UINavigationWnd::SetHeight(int height) {
 // OFFSET: 0x0093EB60
 // FUNCTION: fn_12776
 void UINavigationWnd::ApplyLayout() {
-  if (g_navigationManager.expandedMap) {
+  if (g_navigationManager.minimized) {
     this->Resize(134, 61);
     int x = this->geometry.x;
     int y = this->geometry.y;
@@ -475,8 +475,8 @@ void UINavigationWnd::ApplyLayout() {
 
     this->m_searchType->Move(-1000, -1000);
     this->m_allowGates->Move(-1000, -1000);
-    this->m_includeObjects->Move(-1000, -1000);
-    this->m_allowWarps->Move(-1000, -1000);
+    this->m_includeScrolls->Move(-1000, -1000);
+    this->m_allowAirships->Move(-1000, -1000);
     this->m_searchEdit->Move(-1000, -1000);
   } else {
     if (this->m_saved->expanded) {
@@ -527,8 +527,8 @@ void UINavigationWnd::ApplyLayout() {
 
     this->m_searchType->Move(6, 18);
     this->m_allowGates->Move(this->geometry.width - 136, this->geometry.height - 37);
-    this->m_includeObjects->Move(this->geometry.width - 186, this->geometry.height - 37);
-    this->m_allowWarps->Move(this->geometry.width - 136, this->geometry.height - 21);
+    this->m_includeScrolls->Move(this->geometry.width - 186, this->geometry.height - 37);
+    this->m_allowAirships->Move(this->geometry.width - 136, this->geometry.height - 21);
     this->m_searchEdit->Move(65, 18);
   }
 }
@@ -604,7 +604,7 @@ void UINavigationWnd::DrawPreviewTexts(int activeLabel) {
 void UINavigationWnd::Paint() {
   this->DrawTitleBar(true, this->m_title.c_str(), 0);
   this->DrawPanelBackground(17, 0, "");
-  if (g_navigationManager.expandedMap) {
+  if (g_navigationManager.minimized) {
     this->DrawTextAt(6, 20, this->m_subtitle.c_str(), 0, 0, 12, 0, 0, 0);
     return;
   }
@@ -734,7 +734,7 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       }
       break;
     case NAVI_BUTTON_VIEW_CHANGE:
-      if (!g_navigationManager.expandedMap && this->m_saved->expanded) {
+      if (!g_navigationManager.minimized && this->m_saved->expanded) {
         const int targetType = g_navigationManager.GetCurrentTarget().type;
         if (targetType != NAVIGATION_TARGET_MAP && targetType != NAVIGATION_TARGET_ROUTE_NODE && targetType != NAVIGATION_TARGET_CELL) {
           if (g_navigationManager.previewType == NAVIGATION_PREVIEW_MAP) {
@@ -756,10 +756,10 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       this->Invalidate();
       return 0;
     case ID_MINI:
-      g_navigationManager.expandedMap = !g_navigationManager.expandedMap;
+      g_navigationManager.minimized = !g_navigationManager.minimized;
       this->ApplyLayout();
       this->RefreshHeaderTexts(g_navigationManager.viewMode);
-      if (g_navigationManager.expandedMap && g_windowMgr.roMapWnd) {
+      if (g_navigationManager.minimized && g_windowMgr.roMapWnd) {
         g_windowMgr.roMapWnd->UpdateNavigationButtons();
         return 0;
       }
@@ -776,10 +776,10 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       g_worldViewMgr.ClearSearchResults();
       g_worldViewMgr.ResetSelection();
       g_navigationManager.Reset(true);
-      g_navigationManager.expandedMap = false;
+      g_navigationManager.minimized = false;
       g_navigationManager.hideWindow = false;
       if (g_windowMgr.roMapWnd) {
-        g_navigationManager.expandedMap = true;
+        g_navigationManager.minimized = true;
         g_windowMgr.roMapWnd->UpdateNavigationButtons();
         return 0;
       }
@@ -827,12 +827,12 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         g_navigationManager.allowGates = argument2 != 0;
         return 0;
       }
-      if (sender == this->m_includeObjects) {
-        g_navigationManager.includeObjects = argument2 != 0;
+      if (sender == this->m_includeScrolls) {
+        g_navigationManager.includeScrolls = argument2 != 0;
         return 0;
       }
-      if (sender == this->m_allowWarps) {
-        g_navigationManager.allowWarps = argument2 != 0;
+      if (sender == this->m_allowAirships) {
+        g_navigationManager.allowAirships = argument2 != 0;
         return 0;
       }
       break;
@@ -996,7 +996,7 @@ UINavigationWnd::~UINavigationWnd() = default;
 
 // OFFSET: 0x00916070
 // FUNCTION: fn_51529
-void UINavigationWnd::SetRouteLineMark(int line, std::uint32_t color) {
-  this->m_routePanel->SetLineMark(line, color);
+void UINavigationWnd::SetRouteLineMark(int line, std::uint32_t mark) {
+  this->m_routePanel->SetLineMark(line, mark);
   this->m_routePanel->Invalidate();
 }

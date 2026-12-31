@@ -7,8 +7,8 @@
 // OFFSET: 0x00AAB0D0
 // FUNCTION: fn_17280
 void UIWindowMgr::StoreSnapRectangle(UIWindow* window) {
-  const auto entryEnd = this->snapExcluded.end();
-  for (auto entryIt = this->snapExcluded.begin(); entryIt != entryEnd; ++entryIt) {
+  const auto entryEnd = this->miniPartyWindows.end();
+  for (auto entryIt = this->miniPartyWindows.begin(); entryIt != entryEnd; ++entryIt) {
     UIWindow* entry = *entryIt;
     if (entry == window) {
       return;

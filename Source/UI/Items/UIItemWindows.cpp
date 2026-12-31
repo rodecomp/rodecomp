@@ -87,8 +87,8 @@ enum MerchantShopMode : int {
 };
 
 enum ItemShopDropSource : std::intptr_t {
-  ITEM_SHOP_DROP_INVENTORY = 0,
-  ITEM_SHOP_DROP_STORAGE = 1,
+  ITEM_SHOP_DROP_PURCHASE_CART = 0,
+  ITEM_SHOP_DROP_SELL_LIST = 1,
 };
 
 // GLOBAL: gl_24653
@@ -589,7 +589,7 @@ UIMerchantShopMakeWnd::UIMerchantShopMakeWnd(int mode) : UIFrameWnd(0), mode(mod
   this->actionButtons[1] = nullptr;
   this->previousPriceLength = 0;
   this->previousPriceText.clear();
-  this->itemsSet = 0;
+  this->offlineShop = 0;
   this->suspended = 0;
   this->selectedColumn = -1;
   this->selectedRow = -1;
@@ -673,7 +673,7 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     case ID_CLOSE: {
       mode = g_modeMgr.currentMode;
       if (this->buyingShop != 0) {
-        if (this->shopOpen == 1) {
+        if (this->offlineShop == 1) {
           g_windowMgr.CloseWindow(WID_MERCHANTITEMMYSHOPWND_MODE_1);
           mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
         } else {
@@ -687,7 +687,7 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
           }
         }
       } else {
-        if (this->shopOpen == 1) {
+        if (this->offlineShop == 1) {
           g_windowMgr.CloseWindow(WID_MERCHANTITEMMYSHOPWND);
           mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
         } else {
@@ -702,18 +702,18 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
         }
       }
 
-      if (this->shopOpen == 0) {
+      if (this->offlineShop == 0) {
         g_session.m_storeInfoBackup.Save(this->buyingShop);
       }
       g_session.ClearMyShopItems();
       return 0;
     }
     case ID_CHECK:
-      g_session.m_muteSellSound = !g_session.m_muteSellSound;
+      g_session.m_playSellSound = !g_session.m_playSellSound;
       return 0;
     case ID_CLOSE_OFFLINE_STORE:
       if (g_windowMgr.Confirm(LookupMessage(MSI_SHOP_WITHDRAWAL), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
-        mode->SendMsg(MM_CLOSE_OFFLINE_STORE, this->offlineStoreId, 0, 0, 0);
+        mode->SendMsg(MM_CLOSE_OFFLINE_STORE, this->ownerAid, 0, 0, 0);
         mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
         if (this->buyingShop == 1) {
           g_windowMgr.CloseWindow(WID_MERCHANTITEMMYSHOPWND_MODE_1);
@@ -751,7 +751,7 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     return 0;
   }
   case UM_SETNAID:
-    this->offlineStoreId = a;
+    this->ownerAid = a;
     return 0;
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
@@ -1073,15 +1073,15 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
         mode->drag.quantity = quantity;
         window = g_windowMgr.itemShopWnd;
         if (window) {
-          window->SendMsg(nullptr, UM_DROP, ITEM_SHOP_DROP_INVENTORY, 0, 0, 0);
+          window->SendMsg(nullptr, UM_DROP, ITEM_SHOP_DROP_PURCHASE_CART, 0, 0, 0);
         }
       } else {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       }
       break;
     }
-    case ITEM_DROP_COUNT_STORAGE_SHOP:
-    case ITEM_DROP_COUNT_STORAGE_SHOP2: {
+    case ITEM_DROP_COUNT_NPC_SELL_RETURN:
+    case ITEM_DROP_COUNT_NPC_SELL_RETURN2: {
       const int owned = g_session.GetItemToSellNum(mode->drag.id);
       if (owned != 0) {
         if (quantity <= 0) {
@@ -1091,15 +1091,15 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
           quantity = owned;
         }
         mode->drag.quantity = quantity;
-        if (this->geometry.state == ITEM_DROP_COUNT_STORAGE_SHOP) {
+        if (this->geometry.state == ITEM_DROP_COUNT_NPC_SELL_RETURN) {
           window = g_windowMgr.itemShopWnd;
-        } else if (this->geometry.state == ITEM_DROP_COUNT_STORAGE_SHOP2) {
+        } else if (this->geometry.state == ITEM_DROP_COUNT_NPC_SELL_RETURN2) {
           window = g_windowMgr.itemShopWnd2;
         } else {
           break;
         }
         if (window) {
-          window->SendMsg(nullptr, UM_DROP, ITEM_SHOP_DROP_STORAGE, 0, 0, 0);
+          window->SendMsg(nullptr, UM_DROP, ITEM_SHOP_DROP_SELL_LIST, 0, 0, 0);
         }
       } else {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
@@ -2735,7 +2735,7 @@ void UIMerchantShopMakeWnd::SetChoosingPosition(unsigned char suspend) {
 // OFFSET: 0x00994CC0
 // FUNCTION: fn_13440
 void UIMerchantShopMakeWnd::SwitchToOfflineShop(int count, const short* ids) {
-  this->itemsSet = 1;
+  this->offlineShop = 1;
 
   UIWindow* window;
   if (this->mode == MERCHANT_SHOP_BUYING) {
@@ -2753,7 +2753,7 @@ void UIMerchantShopMakeWnd::SwitchToOfflineShop(int count, const short* ids) {
 // OFFSET: 0x00994B90
 // FUNCTION: fn_13439
 void UIMerchantItemMyShopWnd::SwitchToOfflineShop() {
-  this->shopOpen = 1;
+  this->offlineShop = 1;
   if (!this->actionButton) {
     this->actionButton = new UIBasicButton();
     this->actionButton->Configure(42, LookupMessage(MSI_WITHDRAWAL));
@@ -2762,7 +2762,7 @@ void UIMerchantItemMyShopWnd::SwitchToOfflineShop() {
     this->AddChild(this->actionButton);
   }
 
-  g_session.m_muteSellSound = false;
+  g_session.m_playSellSound = false;
   this->saleAlarm->Show(WINDOW_HIDDEN);
 
   const int previousHeight = this->footerHeight;
@@ -2781,7 +2781,7 @@ void UIItemWnd::ClearNewItemMarks(unsigned char keep) {
 
   for (auto it = this->items.begin(); it != this->items.end(); ++it) {
     g_session.ClearNewItemMarks();
-    it->selected = 0;
+    it->isNew = 0;
   }
 
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
@@ -3827,7 +3827,7 @@ void UIItemShopWnd2::DragAndDrop(int x, int y, std::intptr_t value) {
     }
 
     g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
-    g_windowMgr.itemDropCntWnd->SendMsg(nullptr, UM_SETSTATE, ITEM_DROP_COUNT_STORAGE_SHOP2, 0, 0, 0);
+    g_windowMgr.itemDropCntWnd->SendMsg(nullptr, UM_SETSTATE, ITEM_DROP_COUNT_NPC_SELL_RETURN2, 0, 0, 0);
     return;
   default:
     g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
@@ -3869,7 +3869,7 @@ void UIItemShopWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     }
 
     g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
-    g_windowMgr.itemDropCntWnd->SendMsg(nullptr, UM_SETSTATE, ITEM_DROP_COUNT_STORAGE_SHOP, 0, 0, 0);
+    g_windowMgr.itemDropCntWnd->SendMsg(nullptr, UM_SETSTATE, ITEM_DROP_COUNT_NPC_SELL_RETURN, 0, 0, 0);
     return;
   default:
     g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
@@ -4007,7 +4007,7 @@ std::vector<unsigned char> UIItemPurchaseWnd::GetReplayData() {
 std::vector<unsigned char> UIItemSellWnd2::GetReplayData() {
   std::vector<unsigned char> records;
   AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_ITEM_SELL2_BEGIN, nullptr, 0));
-  AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_ITEM_SELL2_SHOP_ID, &this->shopId, 4));
+  AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_ITEM_SELL2_FILTER_TYPE, &this->filterType, 4));
   AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_ITEM_SELL2_END, nullptr, 0));
   return records;
 }
@@ -5192,9 +5192,9 @@ int UIItemSellWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       if (count > 0) {
         const int result = g_windowMgr.Confirm(LookupMessage(MSI_MIX_ACCEPT), 2, true, false, 0, "메시지", 280, 120, 0);
         if (result == ID_YES) {
-          mode->SendMsg(MM_ITEMLISTWIN_RES, this->shopId, 0, 0, 0);
+          mode->SendMsg(MM_ITEMLISTWIN_RES, this->filterType, 0, 0, 0);
         } else {
-          mode->SendMsg(MM_CANCEL_ITEMLISTWIN, this->shopId, 0, 0, 0);
+          mode->SendMsg(MM_CANCEL_ITEMLISTWIN, this->filterType, 0, 0, 0);
         }
         g_windowMgr.CloseWindow(WID_ITEMSHOPWND2);
         g_windowMgr.CloseWindow(WID_ITEMSELLWND2);
@@ -5202,7 +5202,7 @@ int UIItemSellWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
         return 0;
       }
     } else if (a == ID_CANCEL) {
-      mode->SendMsg(MM_CANCEL_ITEMLISTWIN, this->shopId, 0, 0, 0);
+      mode->SendMsg(MM_CANCEL_ITEMLISTWIN, this->filterType, 0, 0, 0);
       g_windowMgr.CloseWindow(WID_ITEMSHOPWND2);
       g_windowMgr.CloseWindow(WID_ITEMSELLWND2);
       g_session.ClearNpcShopLists();
@@ -5247,7 +5247,7 @@ int UIItemSellWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     break;
   case UM_REFRESHITEM: {
     if (a) {
-      this->shopId = a;
+      this->filterType = a;
     }
 
     this->items.erase(this->items.begin(), this->items.end());
@@ -5285,10 +5285,10 @@ int UIItemSellWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       case REPLAY_CHUNK_ITEM_SELL2_END:
         scanning = false;
         break;
-      case REPLAY_CHUNK_ITEM_SELL2_SHOP_ID:
-        std::memcpy(&this->shopId, bytes + offset, header.bytes);
+      case REPLAY_CHUNK_ITEM_SELL2_FILTER_TYPE:
+        std::memcpy(&this->filterType, bytes + offset, header.bytes);
         offset += header.bytes;
-        window->SendMsg(nullptr, UM_REFRESHITEM, this->shopId, 0, 0, 0);
+        window->SendMsg(nullptr, UM_REFRESHITEM, this->filterType, 0, 0, 0);
         break;
       default:
         offset += header.bytes;
@@ -5766,7 +5766,7 @@ void UIMerchantItemMyShopWnd::OnCreate(int width, int height) {
   } else {
     this->saleAlarm->Move(12, this->geometry.height - 18);
   }
-  this->saleAlarm->SetChecked(g_session.m_muteSellSound);
+  this->saleAlarm->SetChecked(g_session.m_playSellSound);
   this->AddChild(this->saleAlarm);
 
   const std::string prefix("유저인터페이스\\");
@@ -6603,7 +6603,7 @@ UIItemSellWnd2::UIItemSellWnd2() : UIItemBaseWnd() {
   this->hovered = -1;
   this->alternateButtonBar = 1;
   this->saved = nullptr;
-  this->shopId = 0;
+  this->filterType = 0;
 }
 
 // OFFSET: 0x0096F810
@@ -6928,8 +6928,8 @@ UIMerchantItemMyShopWnd::UIMerchantItemMyShopWnd(int value) : UIItemBaseWnd() {
   this->footerHeight = 21;
   this->alternateButtonBar = 1;
   this->saved = nullptr;
-  this->shopOpen = 0;
-  this->offlineStoreId = 0;
+  this->offlineShop = 0;
+  this->ownerAid = 0;
 }
 
 // OFFSET: 0x0096FC90
@@ -6946,8 +6946,8 @@ UIMerchantItemPurchaseMSGWnd::UIMerchantItemPurchaseMSGWnd()
   this->secondLine = nullptr;
   this->buyButton = nullptr;
   this->cancelButton = nullptr;
-  this->purchaseIndex = 0;
-  this->purchaseAmount = 0;
+  this->merchantId = 0;
+  this->storeId = 0;
 }
 
 // OFFSET: 0x0096FD10
@@ -7061,7 +7061,7 @@ int UIItemShopWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     break;
   case UM_DROP:
     switch (a) {
-    case ITEM_SHOP_DROP_INVENTORY: {
+    case ITEM_SHOP_DROP_PURCHASE_CART: {
       CGameMode* mode = g_modeMgr.GetGameMode();
       ModeDragState& drag = mode->drag;
       ITEM_INFO item;
@@ -7075,7 +7075,7 @@ int UIItemShopWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       return 0;
     }
-    case ITEM_SHOP_DROP_STORAGE: {
+    case ITEM_SHOP_DROP_SELL_LIST: {
       CGameMode* mode = g_modeMgr.GetGameMode();
       ModeDragState& drag = mode->drag;
       ITEM_INFO item;
@@ -7176,7 +7176,7 @@ int UIItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   }
   case UM_DROP:
     switch (a) {
-    case ITEM_SHOP_DROP_INVENTORY: {
+    case ITEM_SHOP_DROP_PURCHASE_CART: {
       CGameMode* mode = g_modeMgr.GetGameMode();
       ModeDragState& drag = mode->drag;
       ITEM_INFO item;
@@ -7190,7 +7190,7 @@ int UIItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       return 0;
     }
-    case ITEM_SHOP_DROP_STORAGE: {
+    case ITEM_SHOP_DROP_SELL_LIST: {
       CGameMode* mode = g_modeMgr.GetGameMode();
       ModeDragState& drag = mode->drag;
       ITEM_INFO item;
@@ -8544,7 +8544,7 @@ void UIMerchantShopMakeWnd::Paint() {
     this->DrawRightAlignedText(155, this->geometry.height - barHeight * 2 + 5, text, 0, 0, 12, 0, 0);
 
     std::uint32_t color;
-    if (this->itemsSet == 1) {
+    if (this->offlineShop == 1) {
       sprintf(text, "Max Weight : %3d", g_session.m_maxWeight);
       color = 0;
     } else {
@@ -8938,7 +8938,7 @@ int UIMerchantItemPurchaseMSGWnd::SendMsg(UIWindow* sender, int message, std::in
 
   switch (a) {
   case ID_OK:
-    g_modeMgr.currentMode->SendMsg(MM_PC_PURCHASE_ITEMLIST_FROMMC, this->purchaseIndex, this->purchaseAmount, 0, 0);
+    g_modeMgr.currentMode->SendMsg(MM_PC_PURCHASE_ITEMLIST_FROMMC, this->merchantId, this->storeId, 0, 0);
   case ID_CANCEL:
     g_windowMgr.CloseWindow(WID_MERCHANTITEMPURCHASEMSGWND);
     g_session.ClearOtherShopLists();
@@ -9087,9 +9087,9 @@ bool UIItemStoreWnd::UpdateItemNames() {
 
 // OFFSET: 0x00996E30
 // FUNCTION: fn_13477
-void UIMerchantItemPurchaseMSGWnd::SetShop(int value, int amount) {
-  this->purchaseIndex = value;
-  this->purchaseAmount = amount;
+void UIMerchantItemPurchaseMSGWnd::SetShop(int merchantId, int storeId) {
+  this->merchantId = merchantId;
+  this->storeId = storeId;
 
   const int count = g_session.GetNumShopPurchaseItems();
   int total = 0;
@@ -9826,7 +9826,7 @@ void UIItemWnd::Paint() {
 
     const int y = visible / this->columns * 32 + 17;
     const int x = visible % this->columns * 32 + 40;
-    if (it->selected) {
+    if (it->isNew) {
       if (this->categoryFilter == INVENTORY_ITEM_TAB_PRIVATE && g_session.m_blockPrivateTab == 1) {
         this->DrawBitmap(x, y, (static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\inventory\\itemwin_new_lock.bmp")))), false);
       } else {
@@ -10419,7 +10419,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     case ID_CANCEL: {
       CGameMode* mode = g_modeMgr.GetGameMode();
       if (this->mode != MERCHANT_SHOP_VENDING) {
-        if (this->itemsSet == 1) {
+        if (this->offlineShop == 1) {
           if (this->suspended == 1) {
             this->SetChoosingPosition(0);
           } else {
@@ -10429,7 +10429,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           mode->SendMsg(MM_REQ_OPEN_BUYING_STORE, 0, 0, 0, 0);
           g_windowMgr.CloseWindow(WID_MERCHANTSHOPMAKEWND_MODE_1);
         }
-      } else if (this->itemsSet == 1) {
+      } else if (this->offlineShop == 1) {
         if (this->suspended == 1) {
           this->SetChoosingPosition(0);
         } else {
@@ -10463,7 +10463,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       }
       if (g_windowMgr.chatRoomWnd || g_windowMgr.chatRoomMakeWnd) {
         g_windowMgr.Confirm(LookupMessage(MSI_CANT_OPEN_STORE_WHILE_CHAT), 0, true, false, 0, "메시지", 280, 120, 0);
-        if (this->itemsSet == 1) {
+        if (this->offlineShop == 1) {
           if (this->mode == MERCHANT_SHOP_BUYING) {
             g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_BUYING_STORE_MAKE, 0, 0, 0, 0);
           } else {
@@ -10625,7 +10625,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           }
           g_session.SetShopMakeItemQuantity(i, quantity);
         }
-        if (this->itemsSet == 1) {
+        if (this->offlineShop == 1) {
           this->SetChoosingPosition(1);
         } else {
           const std::int64_t budget = _atoi64(this->zenyLimitEdit->Text());
@@ -10643,7 +10643,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           g_windowMgr.Confirm(LookupMessage(MSI_MERCHANTSHOP_TOTA_LOVER_ZENY_ERR), 0, true, false, 0, "메시지", 280, 120, 0);
           return 0;
         }
-        if (this->itemsSet == 1) {
+        if (this->offlineShop == 1) {
           this->SetChoosingPosition(1);
         } else {
           mode->SendMsg(MM_REQ_OPENSTORE, reinterpret_cast<std::intptr_t>(this->titleEdit->Text()), 1, 0, 0);

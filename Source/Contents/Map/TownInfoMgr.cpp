@@ -454,12 +454,12 @@ int CSession::FindModifiedItemSkillListId(std::string name) {
 
 // OFFSET: 0x00E006E0
 // FUNCTION: fn_23643
-bool CSession::AddModifiedItemSkillListMap(std::string name, int shopId) {
+bool CSession::AddModifiedItemSkillListMap(std::string name, int listId) {
   if (this->FindModifiedItemSkillListId(name) != -1) {
     return true;
   }
 
-  this->m_modifiedItemSkillListIds[name] = shopId;
+  this->m_modifiedItemSkillListIds[name] = listId;
   return false;
 }
 #include "Client/Mode/ModeMessage.h"
@@ -539,7 +539,7 @@ void UIRoMapWnd::ResetKafraBounds() {
 // OFFSET: 0x0091EBA0
 // FUNCTION: fn_12634
 void UIRoMapWnd::UpdateNavigationButtons() {
-    if (g_windowMgr.navigationWnd != nullptr && !g_navigationManager.expandedMap) {
+    if (g_windowMgr.navigationWnd != nullptr && !g_navigationManager.minimized) {
     this->m_searchButton->Move(-100, -100);
     this->m_searchListButton->Move(-100, -100);
     this->m_searchEdit->Move(-100, -100);
@@ -1440,11 +1440,11 @@ int UIRoMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       if (name.size() > 4) {
         name.resize(name.size() - 4);
       }
-      g_navigationManager.expandedMap = false;
+      g_navigationManager.minimized = false;
       g_navigationManager.SearchNavigation(name, NAVIGATION_SEARCH_ALL, false);
       if (g_windowMgr.LookupWindow(WID_NAVIGATIONV4WND)) {
         g_windowMgr.navigationWnd->SelectResultGroup(0);
-        g_windowMgr.navigationWnd->SelectRouteNode(0);
+        g_windowMgr.navigationWnd->SelectGroupEntry(0);
       }
       this->UpdateNavigationButtons();
       }

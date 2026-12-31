@@ -25,7 +25,7 @@ public:
   int PositionFromOffset(int offset);
   void SetHidden(int unused);
   void SetButtonImages(const std::string& up, const std::string& down);
-  void SetGrayscale(bool transparent);
+  void SetGrayscale(bool grayscale);
   void SetThumbImages(const std::string& top, const std::string& middle, const std::string& bottom);
   void SetThumbImage(const std::string& name);
   void SetThumbTooltip(const std::string& text);
@@ -44,7 +44,7 @@ public:
   /* 00A4 */ int trackLength;
   /* 00A8 */ unsigned char dragging;
   /* 00A9 */ unsigned char hidden;
-  /* 00AA */ unsigned char transparent;
+  /* 00AA */ unsigned char grayscale;
   /* 00AC */ std::string backgroundName;
   /* 00C4 */ int padding_00C4;
   /* 00C8 */ std::function<void(int)> onChange;
@@ -77,7 +77,7 @@ static_assert(offsetof(CUIVScrollBar, onChange) == 0xC8);
 // FUNCTION: fn_13948
 inline CUIVScrollBar::CUIVScrollBar()
     : CUIControl(), downButton(nullptr), thumb(nullptr), total(1), visible(1), step(1), position(0), maximum(0), trackLength(1), dragging(0),
-      hidden(0), transparent(0), upButton(nullptr) {
+      hidden(0), grayscale(0), upButton(nullptr) {
 }
 
 // OFFSET: 0x009D3120

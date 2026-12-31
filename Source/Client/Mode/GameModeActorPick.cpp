@@ -1109,7 +1109,7 @@ void CGameMode::ProcessHoveredPlayer(int& handled, ActorPickInfo* pick, CGameAct
       return;
     }
     this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
-    g_hoverActorGid = actor->GetGid();
+    g_followActorGid = actor->GetGid();
     this->isAutoMoveClickOn = 0;
   }
 
@@ -1126,5 +1126,5 @@ void CGameMode::ProcessHoveredPlayer(int& handled, ActorPickInfo* pick, CGameAct
 // OFFSET: 0x00CEFB30
 // FUNCTION: fn_21404
 void CGameMode::AddGuildEmblemWindow(UIWindow* window) {
-  this->notificationWindows.push_back(window);
+  this->guildEmblemWindows.push_back(window);
 }

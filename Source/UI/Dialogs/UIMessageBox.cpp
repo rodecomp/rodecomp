@@ -248,7 +248,7 @@ UIMakeCharWnd::UIMakeCharWnd()
   this->m_info.exp = 0;
   this->m_info.slot = g_charInfo.slot;
   this->m_info.headPalette = 0;
-  this->m_info.bodyStyle = 0;
+  this->m_info.bodyPalette = 0;
   this->m_info.shield = 0;
   this->m_info.accessory2 = 0;
   this->m_info.accessory3 = 0;
@@ -269,7 +269,7 @@ UIMakeCharWnd::UIMakeCharWnd()
   this->m_view.actionNames[1] = static_cast<const std::string&>(g_session.GetHeadActName(this->m_info.job, this->m_info.sex, &head));
   this->m_view.spriteNames[1] = static_cast<const std::string&>(g_session.GetHeadSprName(this->m_info.job, this->m_info.sex, &head));
 
-  const int bodyPalette = this->m_info.bodyStyle;
+  const int bodyPalette = this->m_info.bodyPalette;
   this->m_info.head = static_cast<std::int16_t>(head);
   this->m_view.bodyPalette = bodyPalette;
   if (bodyPalette) {
@@ -1651,7 +1651,7 @@ void UISelectReplayDataWnd::Paint() {
 void UISelectServerWnd::Paint() {
   const char* title = LookupMessage(MSI_SERVICESELECT);
 
-  if (g_modeMgr.GetLoginMode()->cursorType == LOGIN_STATE_SELECT_MAP) {
+  if (g_modeMgr.GetLoginMode()->state == LOGIN_STATE_SELECT_MAP) {
     title = LookupMessage(MSI_SHOW_MAPNAMETITLE);
   }
 
@@ -2334,7 +2334,7 @@ void UILoginOTPWnd::OnProcess() {
     return;
   }
 
-  const unsigned remaining = static_cast<unsigned>(60.0 - (timeGetTime() - login->otpStarted) * 0.001);
+  const unsigned remaining = static_cast<unsigned>(60.0 - (timeGetTime() - login->timeoutStart) * 0.001);
   this->timerText->SetText(FormatOwnedString(OBFUSCATE_TEXT_NAMED("%02d : %02d", 0x7941D76335CFA14FULL, format), remaining / 60, remaining % 60).c_str(), 0);
   this->Invalidate();
 }
@@ -4940,7 +4940,7 @@ void UISelectServerWnd::OnCreate(int width, int height) {
   };
   const int ids[4] = {ID_OK, ID_CANCEL, ID_EXIT, ID_SELECT_REPLAY};
   int positions[4][2] = {{189, height - 24}, {234, height - 24}, {-100, -100}, {130, height - 24}};
-  if (g_modeMgr.GetLoginMode()->cursorType == LOGIN_STATE_SELECT_MAP) {
+  if (g_modeMgr.GetLoginMode()->state == LOGIN_STATE_SELECT_MAP) {
     positions[3][0] = positions[3][1] = -100;
   }
 

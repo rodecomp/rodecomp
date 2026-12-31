@@ -44,8 +44,8 @@ public:
   /* 0430 */ UIPcGage* pcGaugeWindow;
   /* 0434 */ CGameObject* attachedEffect;
   union {
-    /* 0438 */ int attachedEffectId;
-    /* 0438 */ std::int16_t minimapMarkerCell[2];
+    /* 0438 */ int packedQuestMarker;
+    /* 0438 */ std::int16_t questMarkerTypeAndIcon[2];
   };
   /* 043C */ int padding_043C;
 };
@@ -107,7 +107,7 @@ static_assert(sizeof(CHalluPlant) == 0x448);
 static_assert(offsetof(CNpc, playerGaugeWindow) == 0x42C);
 static_assert(offsetof(CNpc, effectTick) == 0x424);
 static_assert(offsetof(CNpc, attachedEffect) == 0x434);
-static_assert(offsetof(CNpc, attachedEffectId) == 0x438);
+static_assert(offsetof(CNpc, packedQuestMarker) == 0x438);
 static_assert(offsetof(CCharacterNpc, characterRender) == 0x440);
 static_assert(offsetof(CHalluNPC, fadeStep) == 0x444);
 static_assert(offsetof(CHalluNPC, processCount) == 0x454);

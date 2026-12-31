@@ -504,7 +504,7 @@ void UIDisplayCharacter::LoadSessionStyle() {
   this->head = g_session.m_head;
   this->job = g_session.m_bodyCostume;
   this->headPalette = g_session.m_headPalette;
-  this->bodyStyle = g_session.m_bodyStyle;
+  this->bodyPalette = g_session.m_bodyPalette;
   this->topAccessory = g_session.m_accessory2;
   this->middleAccessory = g_session.m_accessory3;
   this->bottomAccessory = g_session.m_accessory;
@@ -528,7 +528,7 @@ UICostumeChangeWnd::UICostumeChangeWnd() : UIStylingshopTabParentWnd() {
 // OFFSET: 0x00822F20
 // FUNCTION: fn_10289
 UIDisplayCharacter::UIDisplayCharacter()
-    : UIWindow(0), slotNumber(0), direction(0), robe(0), head(0), job(0), headPalette(0), bodyStyle(0), topAccessory(0), middleAccessory(0),
+    : UIWindow(0), slotNumber(0), direction(0), robe(0), head(0), job(0), headPalette(0), bodyPalette(0), topAccessory(0), middleAccessory(0),
       bottomAccessory(0), hideFavoriteButton(false), topAccessoryItemId(0), middleAccessoryItemId(0), bottomAccessoryItemId(0) {
   std::memset(&this->shadow, 0, sizeof(this->shadow));
   this->shadowBitmapName = "유저인터페이스\\styleshop\\shadow_chr_off.bmp";
@@ -537,7 +537,7 @@ UIDisplayCharacter::UIDisplayCharacter()
 // OFFSET: 0x00823050
 // FUNCTION: fn_48558
 UIDisplayCharacter::UIDisplayCharacter(bool hideFavoriteButton)
-    : UIWindow(0), slotNumber(0), direction(0), robe(0), head(0), job(0), headPalette(0), bodyStyle(0), topAccessory(0), middleAccessory(0),
+    : UIWindow(0), slotNumber(0), direction(0), robe(0), head(0), job(0), headPalette(0), bodyPalette(0), topAccessory(0), middleAccessory(0),
       bottomAccessory(0), hideFavoriteButton(hideFavoriteButton), topAccessoryItemId(0), middleAccessoryItemId(0), bottomAccessoryItemId(0) {
   std::memset(&this->shadow, 0, sizeof(this->shadow));
   this->shadowBitmapName = "유저인터페이스\\styleshop\\shadow_chr_off.bmp";
@@ -552,7 +552,7 @@ void UIDisplayCharacter::CopyStyle(const UIDisplayCharacter* other) {
   this->head = other->head;
   this->job = other->job;
   this->headPalette = other->headPalette;
-  this->bodyStyle = other->bodyStyle;
+  this->bodyPalette = other->bodyPalette;
   this->topAccessory = other->topAccessory;
   this->middleAccessory = other->middleAccessory;
   this->bottomAccessory = other->bottomAccessory;
@@ -565,7 +565,7 @@ void UIDisplayCharacter::CopyStyle(const UIDisplayCharacter* other) {
 // OFFSET: 0x00825B80
 // FUNCTION: fn_51526
 bool UISlotOfMyStyleWnd::IsSameStyle(const UIDisplayCharacter* display) const {
-  return this->m_display->head == display->head && this->m_display->headPalette == display->headPalette && this->m_display->bodyStyle == display->bodyStyle &&
+  return this->m_display->head == display->head && this->m_display->headPalette == display->headPalette && this->m_display->bodyPalette == display->bodyPalette &&
          this->m_display->topAccessory == display->topAccessory && this->m_display->middleAccessory == display->middleAccessory &&
          this->m_display->bottomAccessory == display->bottomAccessory && this->m_display->job == display->job;
 }
@@ -812,7 +812,7 @@ void UIShowInfoWnd::ClearChangesIfOutdated(bool* coloring) {
       !((this->m_changed[0] == true && this->m_display->headPalette == g_session.m_headPalette) ||
         (this->m_changed[1] == true && this->m_display->head == g_session.m_head) ||
         (this->costumeChanged == 1 && this->m_display->job == g_session.m_bodyCostume) ||
-        (this->m_changed[2] == true && this->m_display->bodyStyle == g_session.m_bodyStyle) ||
+        (this->m_changed[2] == true && this->m_display->bodyPalette == g_session.m_bodyPalette) ||
         (this->m_changed[3] == true && (this->m_display->topAccessory == g_session.m_accessory2 ||
                                         this->m_display->topAccessory == 0)) ||
         (this->m_changed[4] == true && (this->m_display->middleAccessory == g_session.m_accessory3 ||
@@ -957,7 +957,7 @@ void UIDisplayCharacter::SelectNextStyle(const char* table, int* goods) {
     size = 3;
   }
 
-  if (g_session.GetDisplayJob() > JT_2004_JOB_BEGIN && g_session.GetDisplayJob() <= JT_THIEF_H && *goods == 1 && g_session.m_bodyStyle == 1 &&
+  if (g_session.GetDisplayJob() > JT_2004_JOB_BEGIN && g_session.GetDisplayJob() <= JT_THIEF_H && *goods == 1 && g_session.m_bodyPalette == 1 &&
     std::strcmp(table, "BodyPalette") == 0) {
     *goods = 0;
   }
@@ -970,7 +970,7 @@ void UIDisplayCharacter::SelectNextStyle(const char* table, int* goods) {
   }
   g_session.m_hotkeyScript->Call("StylingShop_GetSeqnumber_by_goods", "sd>d", table, sequence, goods);
 
-  if (g_session.GetDisplayJob() > JT_2004_JOB_BEGIN && g_session.GetDisplayJob() <= JT_THIEF_H && *goods == 0 && g_session.m_bodyStyle == 1) {
+  if (g_session.GetDisplayJob() > JT_2004_JOB_BEGIN && g_session.GetDisplayJob() <= JT_THIEF_H && *goods == 0 && g_session.m_bodyPalette == 1) {
     *goods = 1;
   }
 }
@@ -988,7 +988,7 @@ void UIDisplayCharacter::SelectPreviousStyle(const char* table, int* goods) {
     size = 3;
   }
 
-  if (g_session.GetDisplayJob() > JT_2004_JOB_BEGIN && g_session.GetDisplayJob() <= JT_THIEF_H && *goods == 1 && g_session.m_bodyStyle == 1) {
+  if (g_session.GetDisplayJob() > JT_2004_JOB_BEGIN && g_session.GetDisplayJob() <= JT_THIEF_H && *goods == 1 && g_session.m_bodyPalette == 1) {
     *goods = 0;
   }
 
@@ -1003,7 +1003,7 @@ void UIDisplayCharacter::SelectPreviousStyle(const char* table, int* goods) {
   }
   g_session.m_hotkeyScript->Call("StylingShop_GetGoods", "sd>d", table, sequence, goods);
 
-  if (g_session.GetDisplayJob() > JT_2004_JOB_BEGIN && g_session.GetDisplayJob() <= JT_THIEF_H && *goods == 0 && g_session.m_bodyStyle == 1) {
+  if (g_session.GetDisplayJob() > JT_2004_JOB_BEGIN && g_session.GetDisplayJob() <= JT_THIEF_H && *goods == 0 && g_session.m_bodyPalette == 1) {
     *goods = 1;
   }
 }
@@ -1118,7 +1118,7 @@ void UIShowInfoWnd::GetPayment(const int& type, int* zeny, int* itemId, int* cos
     break;
   case STYLE_TABLE_BODY_PALETTE:
     g_session.m_hotkeyScript->Call(
-      "StylingShop_GetPayment_by_goods", "sd>ddd", this->m_display->GetStyleTable(type).c_str(), this->m_display->bodyStyle, zeny, itemId, costumeItemId
+      "StylingShop_GetPayment_by_goods", "sd>ddd", this->m_display->GetStyleTable(type).c_str(), this->m_display->bodyPalette, zeny, itemId, costumeItemId
     );
     break;
   case STYLE_TABLE_TOP_ACCESSORY:
@@ -1162,7 +1162,7 @@ void UIShowInfoWnd::UpdateChangedStyles() {
     this->m_changed[1] = 1;
   }
 
-  if (!this->m_changed[2] && this->m_display->bodyStyle != g_session.m_bodyStyle) {
+  if (!this->m_changed[2] && this->m_display->bodyPalette != g_session.m_bodyPalette) {
     this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(3);
     this->m_changed[2] = 1;
@@ -1228,13 +1228,13 @@ int UIDisplayCharacter::SendMsg(
     this->SelectNextStyle(this->GetStyleTable(STYLE_TABLE_HEAD_STYLE).c_str(), &this->head);
     break;
   case ID_PREVIEW:
-    this->SelectPreviousStyle(this->GetStyleTable(STYLE_TABLE_BODY_PALETTE).c_str(), &this->bodyStyle);
+    this->SelectPreviousStyle(this->GetStyleTable(STYLE_TABLE_BODY_PALETTE).c_str(), &this->bodyPalette);
     break;
   case ID_CANCEL:
     this->LoadSessionStyle();
     break;
   case ID_NEXTVIEW:
-    this->SelectNextStyle(this->GetStyleTable(STYLE_TABLE_BODY_PALETTE).c_str(), &this->bodyStyle);
+    this->SelectNextStyle(this->GetStyleTable(STYLE_TABLE_BODY_PALETTE).c_str(), &this->bodyPalette);
     break;
   case STYLINGSHOP_BUTTON_PALETTE:
     shop->SendMsg(nullptr, UM_STYLINGSHOP_PALETTE, 0, 0, 0, 0);
@@ -1373,7 +1373,7 @@ void UISlotOfMyStyleWnd::GetStyleText(char* text) {
   sprintf_s(
     formatted,
     "characterName:%s\nslotNum:%d\nheadPaletteNum:%d\nheadStyle:%d\nbodyStyle:%d\nbodyPaletteNum:%d\ntopAccNum:%d\nmidAccNum:%d\nbottomAccNum:%d\nRobe:%d\n*\n",
-    g_session.DecodePlayerName(), display->slotNumber, display->headPalette, display->head, display->job, display->bodyStyle, display->topAccessory,
+    g_session.DecodePlayerName(), display->slotNumber, display->headPalette, display->head, display->job, display->bodyPalette, display->topAccessory,
     display->middleAccessory, display->bottomAccessory, display->robe
   );
   strcpy_s(text, 512, formatted);
@@ -1784,12 +1784,12 @@ void UIDisplayCharacter::DrawCharacter() {
     return;
   }
 
-  const int previewBodyStyle = g_session.GetBodyPalette(player->GetEffectiveJob(-1), this->bodyStyle, this->job);
+  const int previewBodyPalette = g_session.GetBodyPalette(player->GetEffectiveJob(-1), this->bodyPalette, this->job);
   FuncDrawWNDChar(
     this, this->geometry.width / 2, this->geometry.height - 33, static_cast<unsigned char>(player->sex), static_cast<short>(player->GetEffectiveJob(-1)),
     player->appearanceJob, static_cast<short>(this->job), static_cast<short>(this->head), static_cast<short>(this->bottomAccessory),
     static_cast<short>(this->topAccessory), static_cast<short>(this->middleAccessory), this->robe, player->isRiding, player->GetMadogearType(),
-    previewBodyStyle, this->headPalette, this->direction, 0, this->animationStartTick
+    previewBodyPalette, this->headPalette, this->direction, 0, this->animationStartTick
   ).Draw(false);
 }
 
@@ -2024,7 +2024,7 @@ bool UIShowInfoWnd::SendStyleChange() {
         changed = true;
         int seq = 0;
         g_session.m_hotkeyScript->Call(
-          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(STYLE_TABLE_BODY_PALETTE).c_str(), this->m_display->bodyStyle, &seq
+          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(STYLE_TABLE_BODY_PALETTE).c_str(), this->m_display->bodyPalette, &seq
         );
         kind = g_session.IsDoramJob(g_session.GetDisplayJob()) == true ? STYLE_CHANGE_DORAM_BODY_PALETTE : STYLE_CHANGE_BODY_PALETTE;
         value = seq;
@@ -2184,7 +2184,7 @@ void UIMyStyleWnd::LoadLikeList() {
         display->head = style.headStyle;
         display->job = style.bodyStyle;
         display->headPalette = style.headPaletteNum;
-        display->bodyStyle = style.bodyPaletteNum;
+        display->bodyPalette = style.bodyPaletteNum;
         display->topAccessory = style.topAccNum;
         display->middleAccessory = style.midAccNum;
         display->bottomAccessory = style.bottomAccNum;
@@ -2724,12 +2724,12 @@ void UIStylingshopTabParentWnd::SetTabVisible(unsigned int index, bool visible) 
 
 // OFFSET: 0x0082E740
 // FUNCTION: fn_51592
-void UIDisplayCharacter::SetStyle(int head, int job, int bodyStyle, int headPalette, int topAccessory, int middleAccessory, int bottomAccessory, int robe) {
+void UIDisplayCharacter::SetStyle(int head, int job, int bodyPalette, int headPalette, int topAccessory, int middleAccessory, int bottomAccessory, int robe) {
   this->robe = robe;
   this->head = head;
   this->job = job;
   this->headPalette = headPalette;
-  this->bodyStyle = bodyStyle;
+  this->bodyPalette = bodyPalette;
   this->topAccessory = topAccessory;
   this->middleAccessory = middleAccessory;
   this->bottomAccessory = bottomAccessory;

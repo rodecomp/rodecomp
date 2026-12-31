@@ -22,8 +22,8 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void Configure(int x, int y, int width, int height, unsigned char transparent) override;
   void Clear() override;
-  virtual void AddText(const char* text, unsigned long color, const char* style);
-  void AddTextWrapped(const char* text, unsigned long color, const char* style);
+  virtual void AddText(const char* text, unsigned long color, const char* speaker);
+  void AddTextWrapped(const char* text, unsigned long color, const char* speaker);
   void AddItemLinkLine(const char* text, unsigned long& color, int mode);
   void AddNavigationLinkLine(const char* text, unsigned long& color, int mode);
   std::string CreateItemLinkButtons(const char* lineText, std::string& source);
@@ -38,7 +38,7 @@ public:
   void ShiftNaviLinks();
   void ClearItemTags();
   void DropOldestRecords();
-  void AddMessageRecord(const char* name, unsigned long value, const char* detail);
+  void AddMessageRecord(const char* text, unsigned long color, const char* speaker);
   virtual void ResetContents();
   void ShiftItemTags();
   void PlaceItemTags(int line);
@@ -62,10 +62,10 @@ public:
   /* 00DC */ std::list<std::vector<UINaviLinkButton*>> naviLinks;
   /* 00E4 */ std::vector<unsigned long> lineColors;
   /* 00F0 */ int maxLines;
-  /* 00F4 */ std::vector<std::string> history;
+  /* 00F4 */ std::vector<std::string> lineSpeakers;
   /* 0100 */ std::vector<std::string> historyTexts;
   /* 010C */ std::vector<unsigned long> historyColors;
-  /* 0118 */ std::vector<std::string> historyItemIds;
+  /* 0118 */ std::vector<std::string> historySpeakers;
 };
 
 #endif

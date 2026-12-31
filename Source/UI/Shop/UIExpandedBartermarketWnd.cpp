@@ -29,7 +29,7 @@ UIExpandedBarterItemPurchaseWnd::UIExpandedBarterItemPurchaseWnd()
   this->scrollBar = nullptr;
   this->firstRow = 0;
   this->rowCount = 0;
-  this->hoveredRow = 0;
+  this->selectedRow = 0;
   this->scrollEnabled = 0;
 }
 
@@ -41,7 +41,7 @@ UIExpandedBartermarketWnd::UIExpandedBartermarketWnd()
   this->scrollBar = nullptr;
   this->firstRow = 0;
   this->rowCount = 0;
-  this->hoveredRow = 0;
+  this->selectedRow = 0;
   this->scrollEnabled = 0;
 }
 
@@ -689,9 +689,9 @@ void UIExpandedBarterItemPurchaseWnd::OnLBtnDown(int x, int y) {
     UIFrameWnd::OnLBtnDown(x, y);
   }
 
-  const int previous = this->hoveredRow;
-  this->hoveredRow = this->GetEntryIndexAt(x, y);
-  if (previous != this->hoveredRow) {
+  const int previous = this->selectedRow;
+  this->selectedRow = this->GetEntryIndexAt(x, y);
+  if (previous != this->selectedRow) {
     this->Invalidate();
   }
 
@@ -731,9 +731,9 @@ void UIExpandedBartermarketWnd::OnLBtnDown(int x, int y) {
     UIFrameWnd::OnLBtnDown(x, y);
   }
 
-  const int previous = this->hoveredRow;
-  this->hoveredRow = this->GetEntryIndexAt(x, y);
-  if (previous != this->hoveredRow) {
+  const int previous = this->selectedRow;
+  this->selectedRow = this->GetEntryIndexAt(x, y);
+  if (previous != this->selectedRow) {
     this->Invalidate();
   }
 
@@ -1054,7 +1054,7 @@ void UIExpandedBarterItemPurchaseWnd::Paint() {
 
     const int y = visible * 64;
     this->DrawEntryFrames(*it, visible);
-    if (this->hoveredRow == index) {
+    if (this->selectedRow == index) {
       this->DrawSelectedRow(40, y + 17);
     }
 
@@ -1140,7 +1140,7 @@ void UIExpandedBartermarketWnd::Paint() {
 
     const int y = visible * 64;
     this->DrawEntryFrames(*it, visible);
-    if (this->hoveredRow == index) {
+    if (this->selectedRow == index) {
       this->DrawSelectedRow(40, y + 17);
     }
 

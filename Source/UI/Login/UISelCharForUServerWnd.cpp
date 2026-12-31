@@ -108,9 +108,9 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
         static_cast<const std::string&>(g_session.GetAccessorySprName(info->job, g_session.GetCurrentSex(), head, info->accessory));
 
       if (info->bodyCostume <= 0) {
-        this->m_slots[slotIndex].bodyPalette = g_session.GetBodyPalette(info->job, info->bodyStyle, info->bodyCostume);
+        this->m_slots[slotIndex].bodyPalette = g_session.GetBodyPalette(info->job, info->bodyPalette, info->bodyCostume);
       } else {
-        this->m_slots[slotIndex].bodyPalette = info->bodyStyle;
+        this->m_slots[slotIndex].bodyPalette = info->bodyPalette;
       }
       if (this->m_slots[slotIndex].bodyPalette != 0) {
         this->m_slots[slotIndex].bodyPaletteName = static_cast<const std::string&>(

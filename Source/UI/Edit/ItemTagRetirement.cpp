@@ -21,7 +21,7 @@ void UIItemTagCtrl::RemoveTagChild(UIWindow* child) {
 // OFFSET: 0x00896EE0
 // FUNCTION: fn_11520
 void UIItemTagOnChat::RemoveTagChild(UIWindow* child) {
-  if (g_windowMgr.inputSuggestionsEnabled == 1) {
+  if (g_windowMgr.chatInputOpen == 1) {
     UIEditCtrl* chatEdit = ChatWindow()->m_chatEdit;
     if (chatEdit != nullptr && std::find(chatEdit->m_children.begin(), chatEdit->m_children.end(), child) != chatEdit->m_children.end()) {
       chatEdit->RemoveChild(child, 1);
@@ -92,7 +92,7 @@ UIItemTagOnMegaPhone::~UIItemTagOnMegaPhone() {
 // FUNCTION: fn_11218
 bool UIItemTagOnChat::CanInsertTag(const std::string& name, int width) {
   if (g_windowMgr.GetFocusWindow()->geometry.id != ID_WHISPER_EDIT && g_windowMgr.GetFocusWindow()->geometry.id != ID_CHATROOM_EDIT &&
-      !g_windowMgr.inputSuggestionsEnabled) {
+      !g_windowMgr.chatInputOpen) {
     this->ClearTags();
     return false;
   }

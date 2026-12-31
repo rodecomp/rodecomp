@@ -105,7 +105,7 @@ void UISwapEquipmentWnd::DrawCharacter() {
     this->robe,
     0,
     0,
-    g_session.m_bodyStyle,
+    g_session.m_bodyPalette,
     g_session.m_headPalette,
     0,
     0,

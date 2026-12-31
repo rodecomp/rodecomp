@@ -78,7 +78,7 @@ UINewMakeCharWnd::UINewMakeCharWnd()
     this->m_character.exp = 0;
     this->m_character.slot = g_charInfo.slot;
     this->m_character.headPalette = 0;
-    this->m_character.bodyStyle = 0;
+    this->m_character.bodyPalette = 0;
     this->m_character.shield = 0;
     this->m_character.accessory2 = 0;
     this->m_character.accessory3 = 0;
@@ -101,7 +101,7 @@ UINewMakeCharWnd::UINewMakeCharWnd()
     this->m_view.actionNames[1] = static_cast<const std::string&>(g_session.GetHeadActName(this->m_character.job, this->m_character.sex, &head));
     this->m_view.spriteNames[1] = static_cast<const std::string&>(g_session.GetHeadSprName(this->m_character.job, this->m_character.sex, &head));
 
-    const int bodyPalette = this->m_character.bodyStyle;
+    const int bodyPalette = this->m_character.bodyPalette;
     this->m_character.head = static_cast<short>(head);
     this->m_view.bodyPalette = bodyPalette;
     if (bodyPalette > 0) {
@@ -353,7 +353,7 @@ void UINewMakeCharWnd::UpdatePreviewResources() {
   this->m_view.actionNames[1] = static_cast<const std::string&>(g_session.GetHeadActName(this->m_character.job, this->m_character.sex, &head));
   this->m_view.spriteNames[1] = static_cast<const std::string&>(g_session.GetHeadSprName(this->m_character.job, this->m_character.sex, &head));
 
-  const int bodyPalette = this->m_character.bodyStyle;
+  const int bodyPalette = this->m_character.bodyPalette;
   this->m_character.head = static_cast<short>(head);
   this->m_view.bodyPalette = bodyPalette;
   if (bodyPalette > 0) {

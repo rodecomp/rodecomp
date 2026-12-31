@@ -63,7 +63,7 @@ public:
   void SetColor(short redValue, short greenValue, short blueValue);
   void SetTexture(const char* name);
   void SetTexture(std::string name);
-  void SetDepthTest(unsigned char value);
+  void SetDepthWrite(unsigned char value);
 
   /* 0004 */ int effectId;
   /* 0008 */ int groupIndex;

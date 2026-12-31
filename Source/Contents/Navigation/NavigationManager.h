@@ -117,7 +117,7 @@ enum NavigationReplayTag : std::int16_t {
   NAVIGATION_REPLAY_SAVED_TARGET = 8008,
   NAVIGATION_REPLAY_SAVED_CELL_X = 8009,
   NAVIGATION_REPLAY_SAVED_CELL_Y = 8010,
-  NAVIGATION_REPLAY_EXPANDED_MAP = 8011,
+  NAVIGATION_REPLAY_MINIMIZED = 8011,
   NAVIGATION_REPLAY_VIEW_MODE = 8012,
   NAVIGATION_REPLAY_DISPLAY_MODE = 8013,
   NAVIGATION_REPLAY_SEARCH_TYPE = 8014,
@@ -189,12 +189,12 @@ struct NaviDataEntry {
 struct NaviRouteLine {
   // OFFSET: 0x00B92950
   // FUNCTION: fn_19552
-  NaviRouteLine(int kind, std::pair<int, int> position, const char* text, int color, int shadowColor) {
+  NaviRouteLine(int kind, std::pair<int, int> position, const char* text, int shadowColor, int color) {
     this->kind = kind;
     this->position = position;
     this->text = text;
-    this->color = color;
     this->shadowColor = shadowColor;
+    this->color = color;
   }
 
   // OFFSET: 0x00B92F10
@@ -206,8 +206,8 @@ struct NaviRouteLine {
   /* 0000 */ int kind;
   /* 0004 */ std::pair<int, int> position;
   /* 000C */ std::string text;
-  /* 0024 */ int color;
-  /* 0028 */ int shadowColor;
+  /* 0024 */ int shadowColor;
+  /* 0028 */ int color;
 };
 
 struct NaviNpcLook {
@@ -380,7 +380,7 @@ CNavi_Object* FindNaviObjectByName(const char* name, const std::vector<CNavi_Obj
 
 class CNaviInfo {
 public:
-  CNaviInfo(int index, const char* name, const char* title, int cellX, int cellY, int type);
+  CNaviInfo(int index, const char* name, const char* title, int width, int height, int type);
   ~CNaviInfo();
 
   void ClearObjects();
@@ -445,8 +445,8 @@ public:
   /* 0004 */ int type;
   /* 0008 */ std::string name;
   /* 0020 */ std::string title;
-  /* 0038 */ int cellX;
-  /* 003C */ int cellY;
+  /* 0038 */ int width;
+  /* 003C */ int height;
   /* 0040 */ bool visited;
   /* 0044 */ std::vector<CNavi_Object*> npcs;
   /* 0050 */ std::vector<CNavi_Object*> mobs;
@@ -523,10 +523,10 @@ public:
   CNavi_Link* FindScrollByName(const char* name);
   CNavi_Link* FindScroll(unsigned int key, bool byId);
   CNavi_Object* FindObject(int id, unsigned short kinds);
-  int FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side);
-  bool IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowWarps, int side);
+  int FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeScrolls, bool allowAirships, int side);
+  bool IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowAirships, int side);
   bool SelectFinalEntry(int index, int* best, bool direct);
-  int FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side);
+  int FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeScrolls, bool allowAirships, int side);
   void ResetLinkDepths();
   int AddScrollEntries();
   bool CollectLinksTo(CNaviInfo* target, std::vector<CNavi_Link*>* out);
@@ -537,7 +537,7 @@ public:
   int ScrollCount() const;
 
   /* 0000 */ std::vector<CNaviInfo*> maps;
-  /* 000C */ std::vector<CNavi_Link*> objects;
+  /* 000C */ std::vector<CNavi_Link*> scrolls;
   /* 0018 */ CNaviInfo* info;
   /* 001C */ int cellX = 0;
   /* 0020 */ int cellY = 0;
@@ -673,20 +673,20 @@ public:
   /* 1160 */ int selectedNode;
   /* 1164 */ MovementRouteInterpolation movementRoute;
   /* 117C */ bool drawRoute;
-  /* 1180 */ std::string labels[8];
+  /* 1180 */ std::string gridTexturePaths[8];
   /* 1240 */ C3dGround15* ground;
   /* 1244 */ CNaviInfo* playerMapInfo;
   /* 1248 */ bool hideWindow;
   /* 124C */ int savedCellX;
   /* 1250 */ int savedCellY;
-  /* 1254 */ bool expandedMap;
+  /* 1254 */ bool minimized;
   /* 1258 */ int viewMode;
   /* 125C */ int displayMode;
   /* 1260 */ int searchType;
   /* 1264 */ std::string searchText;
   /* 127C */ bool allowGates;
-  /* 127D */ bool includeObjects;
-  /* 127E */ bool allowWarps;
+  /* 127D */ bool includeScrolls;
+  /* 127E */ bool allowAirships;
   /* 1280 */ int routeSide;
   /* 1284 */ int previewType;
   /* 1288 */ CTexture* previewTexture;
@@ -697,8 +697,8 @@ public:
   /* 12A8 */ std::vector<NaviRouteLine> previewLines;
   /* 12B4 */ bool drawDestination;
   /* 12B8 */ std::vector<std::vector<int>> resultGroups;
-  /* 12C4 */ int selectedPath;
-  /* 12C8 */ int selectedPathNode;
+  /* 12C4 */ int selectedResultGroup;
+  /* 12C8 */ int selectedGroupEntry;
   /* 12CC */ std::string destinationTitle;
   /* 12E4 */ std::string destinationText;
   /* 12FC */ std::string routeText;
@@ -733,7 +733,7 @@ static_assert(offsetof(CNavi_Object, links) == 0x4C);
 static_assert(sizeof(CNaviInfo) == 0x68);
 static_assert(offsetof(CNaviInfo, name) == 0x08);
 static_assert(offsetof(CNaviInfo, title) == 0x20);
-static_assert(offsetof(CNaviInfo, cellX) == 0x38);
+static_assert(offsetof(CNaviInfo, width) == 0x38);
 static_assert(offsetof(CNaviInfo, npcs) == 0x44);
 static_assert(offsetof(CNaviInfo, links) == 0x5C);
 static_assert(sizeof(CNaviData) == 0x4C);
@@ -753,7 +753,7 @@ static_assert(offsetof(CNavigationManager, routeFlag) == 0x115C);
 static_assert(offsetof(CNavigationManager, selectedNode) == 0x1160);
 static_assert(offsetof(CNavigationManager, movementRoute) == 0x1164);
 static_assert(offsetof(CNavigationManager, drawRoute) == 0x117C);
-static_assert(offsetof(CNavigationManager, labels) == 0x1180);
+static_assert(offsetof(CNavigationManager, gridTexturePaths) == 0x1180);
 static_assert(offsetof(CNavigationManager, ground) == 0x1240);
 static_assert(offsetof(CNavigationManager, playerMapInfo) == 0x1244);
 static_assert(offsetof(CNavigationManager, hideWindow) == 0x1248);
@@ -768,7 +768,7 @@ static_assert(offsetof(CNavigationManager, previewAction) == 0x12A0);
 static_assert(offsetof(CNavigationManager, previewLines) == 0x12A8);
 static_assert(offsetof(CNavigationManager, drawDestination) == 0x12B4);
 static_assert(offsetof(CNavigationManager, resultGroups) == 0x12B8);
-static_assert(offsetof(CNavigationManager, selectedPath) == 0x12C4);
+static_assert(offsetof(CNavigationManager, selectedResultGroup) == 0x12C4);
 static_assert(offsetof(CNavigationManager, destinationTitle) == 0x12CC);
 static_assert(offsetof(CNavigationManager, destinationText) == 0x12E4);
 static_assert(offsetof(CNavigationManager, routeText) == 0x12FC);

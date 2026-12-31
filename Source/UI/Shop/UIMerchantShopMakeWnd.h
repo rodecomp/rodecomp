@@ -64,7 +64,7 @@ public:
   /* 0168 */ UIBasicButton* actionButton;
   /* 016C */ int previousPriceLength;
   /* 0170 */ std::string previousPriceText;
-  /* 0188 */ unsigned char itemsSet;
+  /* 0188 */ unsigned char offlineShop;
   /* 0189 */ unsigned char suspended;
   /* 018A */ short selectedColumn;
   /* 018C */ short selectedRow;

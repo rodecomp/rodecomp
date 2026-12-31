@@ -128,7 +128,7 @@ namespace EquipmentProperties {
     void AddPretend(bool pretend);
     void SetInfo(CEquipmentInfo* info);
     void CallOnStartEquip(lua_State* state);
-    void NotifyProperties(const COLORREF& color, bool negative, std::string_view suffix);
+    void NotifyProperties(const COLORREF& color, bool negative, std::string_view prefix);
     void AddProperty(const std::string& name, const char* op, const int& index, const int& value, const int& key);
   };
 }
@@ -155,7 +155,7 @@ namespace EquipmentProperties {
   class CEquipmentWearable : public CEquipment {
   public:
     /* 0038 */ bool m_active;
-    /* 003C */ int m_type;
+    /* 003C */ int m_wearLocation;
     /* 0040 */ int inventoryIndex;
     /* 0044 */ std::vector<CEquipmentAttachable> m_attachables;
     /* 0050 */ std::list<CEquipmentProperties*> m_children;

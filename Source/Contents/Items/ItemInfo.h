@@ -131,10 +131,10 @@ struct ITEM_INFO {
   /* 0064 */ std::uint16_t bindOnEquip;
   /* 0066 */ unsigned char durationInHours;
   /* 0068 */ __time32_t expireTime;
-  /* 006C */ std::uint16_t priceFactor;
+  /* 006C */ std::uint16_t weight;
   /* 0070 */ std::int32_t sprite;
   /* 0074 */ unsigned char placeEtcTab;
-  /* 0075 */ unsigned char selected;
+  /* 0075 */ unsigned char isNew;
   /* 0076 */ unsigned char flagged;
   /* 0077 */ unsigned char uniqueItem;
   /* 0078 */ std::uint32_t costume;

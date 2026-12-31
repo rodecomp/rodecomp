@@ -172,38 +172,38 @@ void CSession::AddOtherExchangeItem(ITEM_INFO item) {
 
 // OFFSET: 0x00E003D0
 // FUNCTION: fn_23640
-SessionShop* CSession::GetModifiedItemSkillList(int shopId) {
-  const auto found = this->m_modifiedItemSkillLists.find(shopId);
+SessionShop* CSession::GetModifiedItemSkillList(int listId) {
+  const auto found = this->m_modifiedItemSkillLists.find(listId);
   if (found != this->m_modifiedItemSkillLists.end()) {
     return &found->second;
   }
 
-  this->m_modifiedItemSkillLists[shopId] = SessionShop();
-  return &this->m_modifiedItemSkillLists[shopId];
+  this->m_modifiedItemSkillLists[listId] = SessionShop();
+  return &this->m_modifiedItemSkillLists[listId];
 }
 
 // OFFSET: 0x00E004D0
 // FUNCTION: fn_23641
-void CSession::SetModifiedItemSkillListFlag(int shopId, char flag) {
-  if (SessionShop* shop = this->GetModifiedItemSkillList(shopId)) {
-    shop->flag = static_cast<unsigned char>(flag);
+void CSession::SetModifiedItemSkillListFlag(int listId, char flag) {
+  if (SessionShop* list = this->GetModifiedItemSkillList(listId)) {
+    list->flag = static_cast<unsigned char>(flag);
   }
 }
 
 // OFFSET: 0x00E004F0
 // FUNCTION: fn_23642
-void CSession::AddModifiedItemSkillEntry(int shopId, unsigned int index, int itemId, int first, int second) {
-  SessionShop* shop = this->GetModifiedItemSkillList(shopId);
-  if (shop == nullptr) {
+void CSession::AddModifiedItemSkillEntry(int listId, unsigned int index, int itemId, int first, int second) {
+  SessionShop* list = this->GetModifiedItemSkillList(listId);
+  if (list == nullptr) {
     return;
   }
 
-  if (shop->items.size() <= index) {
-    shop->items.resize(index + 1);
+  if (list->items.size() <= index) {
+    list->items.resize(index + 1);
   }
 
-  if (shop->items[index].find(itemId) == shop->items[index].end()) {
-    shop->items[index][itemId] = index == 0 ? std::make_pair(1, second) : std::make_pair(first, second);
+  if (list->items[index].find(itemId) == list->items[index].end()) {
+    list->items[index][itemId] = index == 0 ? std::make_pair(1, second) : std::make_pair(first, second);
   }
 }
 
@@ -414,7 +414,7 @@ void CSession::SaveOptionInfo() {
   this->WriteOptionInteger(output, "TEXTUREMODE", g_textureDetailLevel);
   this->WriteOptionInteger(output, "bLockItemDropFromItemWnd", this->m_lockItemDrop);
   this->WriteOptionInteger(output, "bWarningPriceCheck", !this->m_skipPriceWarning);
-  this->WriteOptionInteger(output, "bSoundEffectInItemSellWnd", !this->m_muteSellSound);
+  this->WriteOptionInteger(output, "bSoundEffectInItemSellWnd", !this->m_playSellSound);
   this->WriteOptionInteger(output, "bGuildMemberListSort", this->m_guildMemberListSort != 0);
   this->WriteOptionInteger(output, "bBlockPrivateTab", this->m_blockPrivateTab != 0);
   this->WriteOptionInteger(output, "bShowMenuIcon", this->m_showMenuIcon != 0);

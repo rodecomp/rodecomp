@@ -113,8 +113,8 @@ std::uint32_t MessengerMember::Deserialize(const std::vector<unsigned char>& dat
       std::memcpy(&this->characterId, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case MESSENGER_MEMBER_RECORD_LEADER:
-      std::memcpy(&this->leader, data.data() + offset, header.bytes);
+    case MESSENGER_MEMBER_RECORD_ROLE:
+      std::memcpy(&this->role, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case MESSENGER_MEMBER_RECORD_OFFLINE:
@@ -673,7 +673,7 @@ void UIMessengerGroupWnd::Paint() {
       this->jobIcons[index]->SetTooltip(jobName.c_str());
       this->jobIcons[index]->Move(x, this->iconPositions[this->sizeMode].y + top);
 
-      if (it->leader == 0) {
+      if (it->role == 0) {
         sprintf(crownPath, "%sico_partyCrown.bmp", prefix.c_str());
         auto* crown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(crownPath)));
         this->DrawBitmap(x + 2, this->iconPositions[this->sizeMode].y + top - 8, crown, true);
@@ -1802,7 +1802,7 @@ void UIMiniPartyInfoWnd::OnCreate(int width, int) {
 
 // OFFSET: 0x00AA24D0
 // FUNCTION: fn_17213
-void UIWindowMgr::MoveTransient(int x, int y) {
+void UIWindowMgr::MoveDraggedPartyMember(int x, int y) {
   UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->draggedPartyMemberWnd);
   if (transient && transient->member.valid) {
     transient->Move(x - transient->dragStartX, y - transient->dragStartY);

@@ -36,7 +36,7 @@ class CSkillAction_SS_REIKETSUHOU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int level, int argument3) override;
 };
 
@@ -44,7 +44,7 @@ class CSkillAction_SS_RAIDENPOU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -53,7 +53,7 @@ class CSkillAction_SS_KINRYUUHOU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -62,7 +62,7 @@ class CSkillAction_SS_ANTENPOU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -70,7 +70,7 @@ class CSkillAction_SS_KAGEAKUMU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
@@ -78,7 +78,7 @@ class CSkillAction_SS_HITOUAKUMU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -86,7 +86,7 @@ class CSkillAction_SS_ANKOKURYUUAKUMU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
@@ -146,11 +146,11 @@ int CSkillAction_SS_RAIDENPOU::GetSkillAttackMotion() {
 
 // OFFSET: 0x00795470
 // FUNCTION: fn_08788
-void CSkillAction_SS_RAIDENPOU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_RAIDENPOU::OnSkillCast(int castDelay, CGameActor* source) {
   CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_raidenpou_cast"),
                                        vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -188,9 +188,9 @@ int CSkillAction_SS_KINRYUUHOU::GetSkillAttackMotion() {
 
 // OFFSET: 0x00795A00
 // FUNCTION: fn_08793
-void CSkillAction_SS_KINRYUUHOU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_KINRYUUHOU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, castDelay / 16);
   }
 }
 
@@ -229,9 +229,9 @@ int CSkillAction_SS_ANTENPOU::GetSkillAttackMotion() {
 
 // OFFSET: 0x00795D60
 // FUNCTION: fn_08798
-void CSkillAction_SS_ANTENPOU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_ANTENPOU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL7, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL7, castDelay / 16);
   }
 }
 
@@ -258,10 +258,10 @@ int CSkillAction_SS_KAGEAKUMU::GetSkillAttackMotion() {
 
 // OFFSET: 0x00795F00
 // FUNCTION: fn_08802
-void CSkillAction_SS_KAGEAKUMU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_KAGEAKUMU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     source->LaunchEffect(EF_BLACKBODY, vector3d{}, 0.0f);
-    source->LaunchEffect(EF_NEW_EPICLESIS_CAST, level / 16);
+    source->LaunchEffect(EF_NEW_EPICLESIS_CAST, castDelay / 16);
   }
 }
 
@@ -288,10 +288,10 @@ int CSkillAction_SS_HITOUAKUMU::GetSkillAttackMotion() {
 
 // OFFSET: 0x007960E0
 // FUNCTION: fn_08806
-void CSkillAction_SS_HITOUAKUMU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_HITOUAKUMU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     source->LaunchEffect(EF_BLACKBODY, vector3d{}, 0.0f);
-    source->LaunchEffect(EF_NEW_EPICLESIS_CAST, level / 16);
+    source->LaunchEffect(EF_NEW_EPICLESIS_CAST, castDelay / 16);
   }
 }
 
@@ -337,10 +337,10 @@ int CSkillAction_SS_ANKOKURYUUAKUMU::GetSkillAttackMotion() {
 
 // OFFSET: 0x007964B0
 // FUNCTION: fn_08810
-void CSkillAction_SS_ANKOKURYUUAKUMU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_ANKOKURYUUAKUMU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     source->LaunchEffect(EF_BLACKBODY, vector3d{}, 0.0f);
-    source->LaunchEffect(EF_NEW_EPICLESIS_CAST, level / 16);
+    source->LaunchEffect(EF_NEW_EPICLESIS_CAST, castDelay / 16);
   }
 }
 
@@ -447,7 +447,7 @@ class CSkillAction_SS_AKUMUKESU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -455,7 +455,7 @@ class CSkillAction_SS_SHINKIROU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
 };
 
 class CSkillAction_SS_KAGEGARI : public CSkillAction {
@@ -466,21 +466,21 @@ public:
 class CSkillAction_SS_KAGENOMAI : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SS_KAGEGISSEN : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SS_FUUMASHOUAKU : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
 };
 
 class CSkillObjectAction_NPC_FUUMA : public CSkillObjectAction {
@@ -491,7 +491,7 @@ public:
 class CSkillAction_SS_FUUMAKOUCHIKU : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
 };
 
@@ -503,7 +503,7 @@ public:
 class CSkillAction_SS_KUNAIWAIKYOKU : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
 };
 
@@ -516,7 +516,7 @@ public:
 class CSkillAction_SS_KUNAIKUSSETSU : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -524,7 +524,7 @@ class CSkillAction_SS_SEKIENHOU : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -842,10 +842,10 @@ int CSkillAction_SS_AKUMUKESU::GetSkillAttackMotion() {
 
 // OFFSET: 0x007936C0
 // FUNCTION: fn_08751
-void CSkillAction_SS_AKUMUKESU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_AKUMUKESU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     source->LaunchEffect(EF_GUMGANG6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    source->LaunchEffect(EF_BEGINSPELL, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL, castDelay / 16);
   }
 }
 
@@ -872,11 +872,11 @@ int CSkillAction_SS_SHINKIROU::GetSkillAttackMotion() {
 
 // OFFSET: 0x007938A0
 // FUNCTION: fn_08755
-void CSkillAction_SS_SHINKIROU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_SHINKIROU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_VOLCANO_BLACK, level / 16);
+    source->LaunchEffect(EF_VOLCANO_BLACK, castDelay / 16);
     if (CEffect* effect = g_effectMgr->Spawn(source->render.accountId, EF_MYSTERY_ILLUSION_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -893,9 +893,9 @@ void CSkillAction_SS_KAGEGARI::OnGroundSkillEffect(vector3d position, int argume
 
 // OFFSET: 0x00793A50
 // FUNCTION: fn_08758
-void CSkillAction_SS_KAGENOMAI::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_KAGENOMAI::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_DARKCASTING, level / 16);
+    source->LaunchEffect(EF_DARKCASTING, castDelay / 16);
   }
 }
 
@@ -910,9 +910,9 @@ void CSkillAction_SS_KAGENOMAI::OnSkillEffect(int level, CGameActor* source, CGa
 
 // OFFSET: 0x00793BF0
 // FUNCTION: fn_08761
-void CSkillAction_SS_KAGEGISSEN::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_KAGEGISSEN::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_DARKCASTING, level / 16);
+    source->LaunchEffect(EF_DARKCASTING, castDelay / 16);
   }
 }
 
@@ -939,10 +939,10 @@ int CSkillAction_SS_FUUMASHOUAKU::GetSkillAttackMotion() {
 
 // OFFSET: 0x007940D0
 // FUNCTION: fn_08764
-void CSkillAction_SS_FUUMASHOUAKU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_FUUMASHOUAKU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     g_effectMgr->Spawn(source->render.accountId, EF_ROTATE_LINE_GRAY, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_DARKCASTING, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_DARKCASTING, castDelay / 16);
   }
 }
 
@@ -963,10 +963,10 @@ int CSkillAction_SS_FUUMAKOUCHIKU::GetSkillAttackMotion() {
 
 // OFFSET: 0x007941A0
 // FUNCTION: fn_08767
-void CSkillAction_SS_FUUMAKOUCHIKU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_FUUMAKOUCHIKU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     g_effectMgr->Spawn(source->render.accountId, EF_ROTATE_LINE_GRAY, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_DARKCASTING, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_DARKCASTING, castDelay / 16);
   }
 }
 
@@ -997,10 +997,10 @@ int CSkillAction_SS_KUNAIWAIKYOKU::GetSkillAttackMotion() {
 
 // OFFSET: 0x007944D0
 // FUNCTION: fn_08771
-void CSkillAction_SS_KUNAIWAIKYOKU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_KUNAIWAIKYOKU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     g_effectMgr->Spawn(source->render.accountId, EF_ROTATE_LINE_GRAY, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_DARKCASTING, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_DARKCASTING, castDelay / 16);
   }
 }
 
@@ -1049,10 +1049,10 @@ int CSkillAction_SS_KUNAIKUSSETSU::GetSkillAttackMotion() {
 
 // OFFSET: 0x00794980
 // FUNCTION: fn_08776
-void CSkillAction_SS_KUNAIKUSSETSU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_KUNAIKUSSETSU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     g_effectMgr->Spawn(source->render.accountId, EF_ROTATE_LINE_GRAY, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_DARKCASTING, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_DARKCASTING, castDelay / 16);
   }
 }
 
@@ -1087,9 +1087,9 @@ int CSkillAction_SS_SEKIENHOU::GetSkillAttackMotion() {
 
 // OFFSET: 0x00794EA0
 // FUNCTION: fn_08780
-void CSkillAction_SS_SEKIENHOU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_SEKIENHOU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL3, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL3, castDelay / 16);
   }
 }
 
@@ -1120,9 +1120,9 @@ int CSkillAction_SS_REIKETSUHOU::GetSkillAttackMotion() {
 
 // OFFSET: 0x00795090
 // FUNCTION: fn_08784
-void CSkillAction_SS_REIKETSUHOU::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SS_REIKETSUHOU::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL2, castDelay / 16);
   }
 }
 

@@ -44,7 +44,7 @@ struct RodexMailAttachmentRequestPacket {
   /* 000A */ std::uint8_t mailType;
 };
 
-struct RodexMailReportPacket {
+struct RodexMailReturnRequestPacket {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::int32_t mailId;
 };
@@ -60,11 +60,11 @@ void UIRodexContentsWnd::SetContentsText(const char* text) {
 // OFFSET: 0x00801CE0
 // FUNCTION: fn_10015
 UIRodexContentsWnd::UIRodexContentsWnd()
-    : UIFrameWnd(0), m_contents(nullptr), m_zeny(0), m_itemButton(nullptr), m_zenyButton(nullptr), m_confirmButton(nullptr),
+    : UIFrameWnd(0), m_contents(nullptr), m_zeny(0), m_itemButton(nullptr), m_zenyButton(nullptr), m_deleteButton(nullptr),
       m_replyButton(nullptr) {
   this->m_items.clear();
   this->m_itemIndex = 0;
-  this->m_hasLineBreak = false;
+  this->m_hasNoReplyTag = false;
 }
 
 // OFFSET: 0x00801E30
@@ -110,13 +110,13 @@ void UIRodexContentsWnd::HideZenyButton() {
 // OFFSET: 0x008037C0
 // FUNCTION: fn_46600
 void UIRodexContentsWnd::CreateReturnButton() {
-  UIBasicButton* report = new UIBasicButton();
-  report->Configure(70, LookupMessage(MSI_RODEX_TAB_RETURN));
-  report->Move(224, 29);
-  report->SetId(ID_REPORT_RODEX);
-  report->SetDisabled(0);
-  report->Invalidate();
-  this->AddChild(report);
+  UIBasicButton* returnButton = new UIBasicButton();
+  returnButton->Configure(70, LookupMessage(MSI_RODEX_TAB_RETURN));
+  returnButton->Move(224, 29);
+  returnButton->SetId(ID_REPORT_RODEX);
+  returnButton->SetDisabled(0);
+  returnButton->Invalidate();
+  this->AddChild(returnButton);
 }
 
 // OFFSET: 0x008020B0
@@ -163,11 +163,11 @@ void UIRodexContentsWnd::OnCreate(int, int) {
   }
   }
 
-  this->m_confirmButton = new UIBasicButton();
-  this->m_confirmButton->Configure(50, LookupMessage(MSI_RODEX_BUTTON_DELETE));
-  this->m_confirmButton->Move(6, 376);
-  this->m_confirmButton->SetId(ID_DELETE);
-  this->AddChild(this->m_confirmButton);
+  this->m_deleteButton = new UIBasicButton();
+  this->m_deleteButton->Configure(50, LookupMessage(MSI_RODEX_BUTTON_DELETE));
+  this->m_deleteButton->Move(6, 376);
+  this->m_deleteButton->SetId(ID_DELETE);
+  this->AddChild(this->m_deleteButton);
 }
 
 // OFFSET: 0x008023F0
@@ -179,8 +179,8 @@ void UIRodexContentsWnd::Paint() {
     0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_rodex_read.bmp"))), false
   );
   this->DrawTitleBar(true, LookupMessage(MSI_RODEX_WND), 0);
-  this->DrawTextAt(8, 29, this->m_title.c_str(), 0, 0, 12, 0x95330F, 1, 0);
-  this->DrawTextAt(9, 52, this->m_sender.c_str(), 0, 0, 12, 0x313131, 0, 0);
+  this->DrawTextAt(8, 29, this->m_sender.c_str(), 0, 0, 12, 0x95330F, 1, 0);
+  this->DrawTextAt(9, 52, this->m_title.c_str(), 0, 0, 12, 0x313131, 0, 0);
 
   this->DrawBitmap(
     19, 342, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))), true
@@ -354,12 +354,12 @@ int UIRodexContentsWnd::SendMsg(
       break;
     }
     case ID_SEND_MAIL:
-      if (this->m_hasLineBreak != 1) {
-        g_modeMgr.GetGameMode()->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(this->m_title.c_str()), 0, 0, 0);
+      if (this->m_hasNoReplyTag != 1) {
+        g_modeMgr.GetGameMode()->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(this->m_sender.c_str()), 0, 0, 0);
       }
       break;
     case ID_REPORT_RODEX: {
-      RodexMailReportPacket packet;
+      RodexMailReturnRequestPacket packet;
       packet.packetType = ID_CZ_RODEX_RETURN;
       packet.mailId = static_cast<std::int32_t>(g_rodexMailStore->currentMailId);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
@@ -378,7 +378,7 @@ int UIRodexContentsWnd::SendMsg(
     this->Invalidate();
     break;
   case UM_SET_DISABLE:
-    if (this->m_hasLineBreak && this->m_replyButton) {
+    if (this->m_hasNoReplyTag && this->m_replyButton) {
       UIBasicButton* button = this->m_replyButton;
       button->SetDisabled(1);
       button->Invalidate();
@@ -394,18 +394,18 @@ int UIRodexContentsWnd::SendMsg(
 // OFFSET: 0x008030A0
 // FUNCTION: fn_10026
 void UIRodexContentsWnd::SetMailContents(
-  std::string title, std::string sender, std::string body, unsigned char hasItem, std::int64_t zeny, unsigned char flags
+  std::string sender, std::string title, std::string body, unsigned char hasItem, std::int64_t zeny, unsigned char flags
 ) {
-  this->m_title = title;
   this->m_sender = sender;
+  this->m_title = title;
   std::string text = body;
 
-  std::pair<bool, std::string> lineBreak = GetNavigationLinkParser()->RemoveNoReplyTag(this->m_sender);
-  this->m_hasLineBreak = lineBreak.first;
-  this->m_sender = lineBreak.second;
+  std::pair<bool, std::string> stripped = GetNavigationLinkParser()->RemoveNoReplyTag(this->m_title);
+  this->m_hasNoReplyTag = stripped.first;
+  this->m_title = stripped.second;
 
-  this->m_title = GetNavigationLinkParser()->ExpandMessages(this->m_title);
   this->m_sender = GetNavigationLinkParser()->ExpandMessages(this->m_sender);
+  this->m_title = GetNavigationLinkParser()->ExpandMessages(this->m_title);
   text = GetNavigationLinkParser()->ExpandMessages(text);
 
   this->m_contents = new UIRodexEditCtrl3();
@@ -465,7 +465,7 @@ void UIRodexContentsWnd::SetMailContents(
     this->AddChild(this->m_replyButton);
   }
 
-  if (this->m_hasLineBreak == 1) {
+  if (this->m_hasNoReplyTag == 1) {
     this->SendMsg(nullptr, UM_SET_DISABLE, 0, 0, 0, 0);
   }
 }

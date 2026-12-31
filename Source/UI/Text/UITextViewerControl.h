@@ -12,7 +12,7 @@ public:
   // OFFSET: 0x009BE300
   // FUNCTION: fn_13947
   CUITextViewer()
-      : CUIControl(), textX(0), textY(0), font(0), fontHeight(12), bold(false), textColor(0), shadow(false), shadowColor(0xFFFFFF), outline(false),
+      : CUIControl(), horizontalAlign(0), verticalAlign(0), font(0), fontHeight(12), bold(false), textColor(0), shadow(false), shadowColor(0xFFFFFF), outline(false),
         outlineColor(0xFFFFFF), lineSpacing(6), backgroundColor(0xFFFFFF), paddingLeft(3), paddingTop(3), paddingRight(3), paddingBottom(3), scrollBar(nullptr),
         padding(nullptr), lines(), contentHeight(0), childPositions() {
   }
@@ -23,7 +23,7 @@ public:
   void OnWheel(int value) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
-  void SetAlign(int x, int y);
+  void SetAlign(int horizontal, int vertical);
   void SetBackgroundColor(std::uint32_t value);
   void SetBold(bool value);
   void SetTextColor(std::uint32_t value);
@@ -45,8 +45,8 @@ public:
   void Relayout();
   void ScrollTo(int position);
 
-  /* 0080 */ int textX;
-  /* 0084 */ int textY;
+  /* 0080 */ int horizontalAlign;
+  /* 0084 */ int verticalAlign;
   /* 0088 */ int font;
   /* 008C */ int fontHeight;
   /* 0090 */ bool bold;

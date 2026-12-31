@@ -146,7 +146,7 @@ int SetCmdOnOffList(lua_State* state) {
   const int optionId = SetOption(name, enabled);
   if (optionId != TT_UNKNOWN) {
     if (optionId == TT_MIN_EFFECT_ON_OFF) {
-      g_session.m_serviceOption229 = enabled;
+      g_session.m_minEffectOption = enabled;
     }
     g_session.m_commandOptions.emplace_back(name, optionId);
   }

@@ -23,14 +23,14 @@
 // OFFSET: 0x00916170
 // FUNCTION: fn_12582
 void UINewChatWnd::ToggleInput() {
-  if (g_windowMgr.inputSuggestionsEnabled && g_windowMgr.chatModeChanged) {
+  if (g_windowMgr.chatInputOpen && g_windowMgr.chatModeChanged) {
     if (strlen(this->m_chatEdit->Text()) == 0) {
-      g_windowMgr.inputSuggestionsEnabled = false;
+      g_windowMgr.chatInputOpen = false;
       this->ApplyInputLayout();
       g_windowMgr.SetKeyboardCommandRoot(nullptr);
     }
   } else {
-    g_windowMgr.inputSuggestionsEnabled = true;
+    g_windowMgr.chatInputOpen = true;
     this->ApplyInputLayout();
     g_windowMgr.SetFocus(this->m_inputEdit);
     this->m_inputEdit->SetText("");

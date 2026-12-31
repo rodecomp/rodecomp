@@ -28,10 +28,10 @@ public:
 
   unsigned char IsFinished();
   void UpdateParticle(CEZ2STRParticle* particle);
-  void EndLoop(unsigned char fadeOut);
+  void EndLoop(unsigned char hold);
 
   /* 00CC */ CEZ2STRParticle* emitter;
-  /* 00D0 */ unsigned char timed;
+  /* 00D0 */ unsigned char fadingOut;
   /* 00D1 */ unsigned char padding_00D1[3];
   /* 00D4 */ int frameStep;
   /* 00D8 */ unsigned char alternateRender;

@@ -13,7 +13,7 @@ enum MessengerMemberRecordTag : std::int16_t {
   MESSENGER_MEMBER_RECORD_CHARACTER_ID = 255,
   MESSENGER_MEMBER_RECORD_NAME = 256,
   MESSENGER_MEMBER_RECORD_MAP = 257,
-  MESSENGER_MEMBER_RECORD_LEADER = 258,
+  MESSENGER_MEMBER_RECORD_ROLE = 258,
   MESSENGER_MEMBER_RECORD_OFFLINE = 259,
   MESSENGER_MEMBER_RECORD_COLOR = 260,
 };
@@ -54,7 +54,7 @@ struct MessengerMember {
   /* 0008 */ std::uint32_t characterId;
   /* 000C */ std::string name;
   /* 0024 */ std::string map;
-  /* 003C */ std::int32_t leader;
+  /* 003C */ std::int32_t role;
   /* 0040 */ std::int32_t offline;
   /* 0044 */ std::int32_t color;
   /* 0048 */ std::uint16_t job;

@@ -52,7 +52,7 @@ public:
   void DrawCharacter();
   void UpdateFavoriteButton(const bool& favorite);
   void SetHighlighted(bool highlighted);
-  void SetStyle(int head, int job, int bodyStyle, int headPalette, int topAccessory, int middleAccessory, int bottomAccessory, int robe);
+  void SetStyle(int head, int job, int bodyPalette, int headPalette, int topAccessory, int middleAccessory, int bottomAccessory, int robe);
   void SelectNextCostume();
   void SelectPreviousCostume();
   void ToggleTopAccessory(const int& accessory, const int& itemId);
@@ -66,7 +66,7 @@ public:
   /* 008C */ int head;
   /* 0090 */ int job;
   /* 0094 */ int headPalette;
-  /* 0098 */ int bodyStyle;
+  /* 0098 */ int bodyPalette;
   /* 009C */ int topAccessory;
   /* 00A0 */ int middleAccessory;
   /* 00A4 */ int bottomAccessory;

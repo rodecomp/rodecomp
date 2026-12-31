@@ -60,7 +60,7 @@ public:
   /* 01EC */ int visibleLines;
   /* 01F0 */ int scrollStep;
   /* 01F4 */ int scrollPosition;
-  /* 01F8 */ int textAlignment;
+  /* 01F8 */ int inputFilter;
 };
 
 class CUIEditBoxEx : public CUIControl {

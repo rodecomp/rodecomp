@@ -82,19 +82,19 @@ UINavigationHelpWnd::~UINavigationHelpWnd() = default;
 
 // OFFSET: 0x005C9FE0
 // FUNCTION: fn_03637
-void UINavigationV4Wnd::SelectRouteNode(int node) {
-  if (node == -1) {
+void UINavigationV4Wnd::SelectGroupEntry(int entry) {
+  if (entry == -1) {
     return;
   }
 
-  g_navigationManager.selectedPathNode = node;
+  g_navigationManager.selectedGroupEntry = entry;
   if (!g_navigationManager.SelectGroupResult()) {
-    g_navigationManager.selectedPathNode = 0;
+    g_navigationManager.selectedGroupEntry = 0;
     g_navigationManager.SelectGroupResult();
   }
 
   UIListBox_NaviSearch* list = this->searchList;
-  list->selected = g_navigationManager.selectedPathNode;
+  list->selected = g_navigationManager.selectedGroupEntry;
   list->Invalidate();
   if (g_windowMgr.roMapWnd) {
     g_windowMgr.roMapWnd->RefreshWorldMapSelection();

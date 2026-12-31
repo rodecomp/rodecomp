@@ -119,7 +119,7 @@ public:
   /* 0180 */ int isPlayHitWave;
   /* 0184 */ int isAsuraAttack;
   /* 0188 */ UIWindow* sceneNameWindow;
-  /* 018C */ UIWindow* actorTitleWindow;
+  /* 018C */ UIWindow* wordDisplayWindow;
   /* 0190 */ char hitWaveName[0x80];
   /* 0210 */ std::int16_t characterLevel;
   /* 0212 */ unsigned char padding_0212[0x02];
@@ -190,7 +190,7 @@ public:
   /* 03B0 */ std::list<CGameObject*> msgEffectList;
   /* 03B8 */ int transformJobs[3];
   /* 03C4 */ int monsterTransformJob;
-  /* 03C8 */ int transformPriority;
+  /* 03C8 */ int transformHeight;
   /* 03CC */ int charmType;
   /* 03D0 */ int charmCount;
   /* 03D4 */ CGameObject* firstFollowerEffect;
@@ -198,7 +198,7 @@ public:
   /* 03DC */ int mountedState;
   union { /* 03E0 */ std::uint16_t actorFlags; struct { unsigned char isStoreAssistant; /* 03E1 */ bool modelReady; }; };
   /* 03E2 */ unsigned char padding_03E2[0x06];
-  /* 03E8 */ std::int64_t maximumValue;
+  /* 03E8 */ std::int64_t targetSpirits;
   /* 03F0 */ vector3d positionDelta;
   /* 03FC */ std::set<int> exclusiveEffects;
   /* 0404 */ int shapeShift;
@@ -257,7 +257,7 @@ public:
   virtual bool IsArrowEffectSuppressed();
   virtual void SetArrowEffectSuppressed(bool value);
   virtual void RefreshAccessoryMid();
-  virtual float* GetHeadDisplacement(float* extent) const;
+  virtual float* GetHeadDisplacement(float* displacement) const;
   virtual void SetSex(int value);
 
   void SetClanInfo(unsigned char member, int clan);
@@ -374,7 +374,7 @@ static_assert(offsetof(CGameActor, homunResMsg) == 0x330);
 static_assert(offsetof(CGameActor, merMsg) == 0x348);
 static_assert(offsetof(CGameActor, merResMsg) == 0x360);
 static_assert(offsetof(CGameActor, attackMotion) == 0x378);
-static_assert(offsetof(CGameActor, transformPriority) == 0x3C8);
+static_assert(offsetof(CGameActor, transformHeight) == 0x3C8);
 static_assert(offsetof(CGameActor, charmType) == 0x3CC);
 static_assert(offsetof(CGameActor, job) == 0x25C);
 static_assert(offsetof(CGameActor, savedShapeShift) == 0x408);
@@ -401,7 +401,7 @@ static_assert(offsetof(CGameActor, msgEffectList) == 0x3B0);
 static_assert(offsetof(CGameActor, transformJobs) == 0x3B8);
 static_assert(offsetof(CGameActor, charmCount) == 0x3D0);
 static_assert(offsetof(CGameActor, actorFlags) == 0x3E0);
-static_assert(offsetof(CGameActor, maximumValue) == 0x3E8);
+static_assert(offsetof(CGameActor, targetSpirits) == 0x3E8);
 static_assert(offsetof(CGameActor, positionDelta) == 0x3F0);
 static_assert(offsetof(CGameActor, exclusiveEffects) == 0x3FC);
 static_assert(offsetof(CGameActor, shapeShift) == 0x404);

@@ -1771,8 +1771,8 @@ void UIListBoxNavi::Paint() {
   for (int index = first; index < end; ++index) {
     const int row = (index - first);
 
-    if (this->lineColors[index] == 1) {
-      color = this->defaultLineColor;
+    if (this->lineMarks[index] == 1) {
+      color = this->markedLineColor;
     }
 
     if (index == this->selected) {
@@ -1783,7 +1783,7 @@ void UIListBoxNavi::Paint() {
     const int y = (row * this->lineHeight);
     this->DrawColoredText(x, y, this->lines[index].c_str(), this->lines[index].size(), color, TEXT_FONT_FAMILY_DEFAULT, 12, false);
 
-    if (this->lineColors[index] == 1) {
+    if (this->lineMarks[index] == 1) {
       color = 0;
     }
   }
@@ -3734,7 +3734,7 @@ int EquipmentProperties::CEquipmentExpansion::GetWearLocation() {
 // OFFSET: 0x0068C130
 // FUNCTION: fn_05632
 int EquipmentProperties::CEquipmentWearable::GetWearLocation() {
-  return this->m_type;
+  return this->m_wearLocation;
 }
 
 // OFFSET: 0x0068C010
@@ -3781,16 +3781,16 @@ bool EquipmentProperties::CEquipment::ReloadIfPretend() {
 // OFFSET: 0x0068BDB0
 // FUNCTION: fn_05621
 bool EquipmentProperties::CEquipmentWearable::UpdateActive() {
-  SessionShop* shop = g_session.FindModifiedItemSkillList(g_session.FindModifiedItemSkillListId(""));
-  if (shop == nullptr) {
+  SessionShop* list = g_session.FindModifiedItemSkillList(g_session.FindModifiedItemSkillListId(""));
+  if (list == nullptr) {
     return this->SetActive(true);
   }
 
-  if (shop->items.size() < 1) {
+  if (list->items.size() < 1) {
     return this->SetActive(true);
   }
 
-  return this->SetActive(shop->items[0].end() != shop->items[0].find(this->m_id));
+  return this->SetActive(list->items[0].end() != list->items[0].find(this->m_id));
 }
 
 // OFFSET: 0x0068D250
@@ -3939,7 +3939,7 @@ void EquipmentProperties::CEquipmentWearable::Clear() {
 
 // OFFSET: 0x0068CF10
 // FUNCTION: fn_05643
-void EquipmentProperties::CEquipment::NotifyProperties(const COLORREF& color, bool negative, std::string_view suffix) {
+void EquipmentProperties::CEquipment::NotifyProperties(const COLORREF& color, bool negative, std::string_view prefix) {
   for (const auto& group : std::as_const(this->m_properties.GetProperties())) {
     for (const auto& entry : group.second) {
       std::vector<std::string> lines = Split(entry.second->Describe(true, negative), "\n");
@@ -3948,7 +3948,7 @@ void EquipmentProperties::CEquipment::NotifyProperties(const COLORREF& color, bo
         RemoveAll(line, "{~}");
         if (line.size() > 0) {
           g_windowMgr.SendNotice(
-            UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(fmt::format("{0}{1}", suffix, line).c_str()), color,
+            UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(fmt::format("{0}{1}", prefix, line).c_str()), color,
             CHAT_MESSAGE_EQUIPMENT_PROPERTIES, 0, 0
           );
         }
@@ -3973,9 +3973,9 @@ void EquipmentProperties::CEquipment::SetInfo(CEquipmentInfo* info) {
 // FUNCTION: fn_05604
 EquipmentProperties::CEquipmentWearable::CEquipmentWearable(const ITEM_INFO* item) : CEquipment(), m_active(true) {
   this->m_id = std::atoi(item->itemId.c_str());
-  this->m_type = item->wearLocation;
+  this->m_wearLocation = item->wearLocation;
   this->SetInfo(CEquipmentPropertiesMgr::GetInstance()->FindEquipmentInfo(this->m_id));
-  const EquipSlots slots = g_session.GetEquipSlots(this->m_type);
+  const EquipSlots slots = g_session.GetEquipSlots(this->m_wearLocation);
   this->inventoryIndex = std::get<0>(slots);
 
   for (int index = 0; index < 4; ++index) {

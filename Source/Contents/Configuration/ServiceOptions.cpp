@@ -19,7 +19,7 @@ extern "C" {
 ServiceOptions g_serviceOptions{};
 
 // GLOBAL: gl_25022
-float g_serviceOptionJitterScale = 400.0f;
+float g_outdoorCameraMaxDistance = 400.0f;
 
 // GLOBAL: gl_25051
 const char* const g_serviceOptionNames[301] = {

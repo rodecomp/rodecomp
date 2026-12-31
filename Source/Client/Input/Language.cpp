@@ -520,28 +520,28 @@ CLanguage::CLanguage()
     : fakeInput(), candidateList(nullptr), candidateCount(0), pageSize(0), selection(0),
       candidateStorage(), text(), cursor(0), anchor(0), composition(), candidate(),
       language(LOWORD(GetKeyboardLayout(0))), underlineStart(0),
-      underlineEnd(0), servicePrefix("") {
+      underlineEnd(0), languageFolder("") {
   this->codePage = g_inlineCharset ? LanguageCodePage(this->language) : g_textCodePage;
   switch (static_cast<std::uint16_t>(GetUserDefaultLangID() & 0x3FF)) {
   case LANG_ITALIAN:
     this->alternateLanguage = 16;
-    this->servicePrefix = "italian\\";
+    this->languageFolder = "italian\\";
     break;
   case LANG_PORTUGUESE:
     this->alternateLanguage = 22;
-    this->servicePrefix = "portuguese\\";
+    this->languageFolder = "portuguese\\";
     break;
   case LANG_TURKISH:
     this->alternateLanguage = 31;
-    this->servicePrefix = "turkish\\";
+    this->languageFolder = "turkish\\";
     break;
   case LANG_GERMAN:
     this->alternateLanguage = 7;
-    this->servicePrefix = "german\\";
+    this->languageFolder = "german\\";
     break;
   default:
     this->alternateLanguage = 9;
-    this->servicePrefix = "english\\";
+    this->languageFolder = "english\\";
     break;
   }
 

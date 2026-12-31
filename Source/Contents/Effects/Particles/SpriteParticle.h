@@ -17,7 +17,7 @@ public:
   void SetSprite(const char* name);
   void Draw(char mode);
 
-  /* 02BC */ std::pair<bool, bool> applyActorExtentLift;
+  /* 02BC */ std::pair<bool, bool> applyHeadDisplacementAndLift;
   /* 02BE */ unsigned char padding_02BE[2];
   /* 02C0 */ float screenOffsetX;
   /* 02C4 */ float screenOffsetY;

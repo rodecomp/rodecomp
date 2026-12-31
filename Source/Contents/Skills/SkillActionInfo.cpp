@@ -38,12 +38,12 @@ std::string CSession::GetRobeSprName(int job, int unused, int sex, int robe, uns
 
 // OFFSET: 0x00E13B20
 // FUNCTION: fn_23827
-std::string CSession::GetShieldName(unsigned int robe) {
-  if (robe >= this->m_robeNames.size()) {
-    return this->m_robeNames[0];
+std::string CSession::GetShieldName(unsigned int shield) {
+  if (shield >= this->m_shieldNames.size()) {
+    return this->m_shieldNames[0];
   }
 
-  return this->m_robeNames[robe];
+  return this->m_shieldNames[shield];
 }
 
 // OFFSET: 0x00E13BF0

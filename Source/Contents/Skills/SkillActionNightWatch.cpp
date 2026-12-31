@@ -51,7 +51,7 @@ public:
 
 class CSkillAction_NW_THE_VIGILANTE_AT_NIGHT : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
 };
 
 class CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING : public CSkillAction {
@@ -69,7 +69,7 @@ public:
 class CSkillAction_NW_ONLY_ONE_BULLET : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnTargetSkillCast(CGameActor* source, CGameActor* target, int delay) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -77,14 +77,14 @@ public:
 class CSkillAction_NW_SPIRAL_SHOOTING : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_NW_MAGAZINE_FOR_ONE : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -92,14 +92,14 @@ class CSkillAction_NW_WILD_FIRE : public CSkillAction {
 public:
   int GetSkillScopeSize() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
 };
 
 class CSkillAction_NW_BASIC_GRENADE : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
   int GetSkillScopeSize() override;
 };
@@ -109,7 +109,7 @@ public:
   int GetSkillScopeSize() override;
   int GetSkillAttackMotion() override;
   bool KeepSkillAttackMotion(int argument) override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
 };
 
@@ -117,7 +117,7 @@ class CSkillAction_NW_GRENADES_DROPPING : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
   bool KeepSkillAttackMotion(int argument) override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   int GetSkillScopeSize() override;
 };
 
@@ -129,14 +129,14 @@ public:
 class CSkillAction_NW_AUTO_FIRING_LAUNCHER : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_NW_HIDDEN_CARD : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -151,7 +151,7 @@ class CSkillAction_NW_MISSION_BOMBARD : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
   bool KeepSkillAttackMotion(int argument) override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   int GetSkillScopeSize() override;
 };
 
@@ -163,7 +163,7 @@ public:
 class CSkillAction_NW_WILD_SHOT : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -172,7 +172,7 @@ class CSkillAction_NW_MIDNIGHT_FALLEN : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
   bool KeepSkillAttackMotion(int argument) override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
   int GetSkillScopeSize() override;
@@ -278,9 +278,9 @@ void CSkillAction_NW_GRENADE_FRAGMENT::OnSkillEffect(int level, CGameActor* sour
 
 // OFFSET: 0x0078F0D0
 // FUNCTION: fn_08681
-void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, castDelay / 16);
   }
 }
 
@@ -370,9 +370,9 @@ int CSkillAction_NW_ONLY_ONE_BULLET::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078F960
 // FUNCTION: fn_08687
-void CSkillAction_NW_ONLY_ONE_BULLET::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_ONLY_ONE_BULLET::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, castDelay / 16);
   }
 }
 
@@ -409,9 +409,9 @@ int CSkillAction_NW_SPIRAL_SHOOTING::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078FCE0
 // FUNCTION: fn_08691
-void CSkillAction_NW_SPIRAL_SHOOTING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_SPIRAL_SHOOTING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, castDelay / 16);
   }
 }
 
@@ -432,9 +432,9 @@ int CSkillAction_NW_MAGAZINE_FOR_ONE::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078FE90
 // FUNCTION: fn_08694
-void CSkillAction_NW_MAGAZINE_FOR_ONE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_MAGAZINE_FOR_ONE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, castDelay / 16);
   }
 }
 
@@ -455,9 +455,9 @@ int CSkillAction_NW_WILD_FIRE::GetSkillAttackMotion() {
 
 // OFFSET: 0x00790040
 // FUNCTION: fn_08697
-void CSkillAction_NW_WILD_FIRE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_WILD_FIRE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, castDelay / 16);
   }
 }
 
@@ -494,9 +494,9 @@ int CSkillAction_NW_BASIC_GRENADE::GetSkillAttackMotion() {
 
 // OFFSET: 0x007902A0
 // FUNCTION: fn_08701
-void CSkillAction_NW_BASIC_GRENADE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_BASIC_GRENADE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N1, castDelay / 16);
   }
 }
 
@@ -539,9 +539,9 @@ bool CSkillAction_NW_HASTY_FIRE_IN_THE_HOLE::KeepSkillAttackMotion(int argument)
 
 // OFFSET: 0x00790520
 // FUNCTION: fn_08706
-void CSkillAction_NW_HASTY_FIRE_IN_THE_HOLE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_HASTY_FIRE_IN_THE_HOLE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N1, castDelay / 16);
   }
 }
 
@@ -587,9 +587,9 @@ bool CSkillAction_NW_GRENADES_DROPPING::KeepSkillAttackMotion(int argument) {
 
 // OFFSET: 0x007908F0
 // FUNCTION: fn_08711
-void CSkillAction_NW_GRENADES_DROPPING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_GRENADES_DROPPING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N1, castDelay / 16);
   }
 }
 
@@ -615,9 +615,9 @@ int CSkillAction_NW_AUTO_FIRING_LAUNCHER::GetSkillAttackMotion() {
 
 // OFFSET: 0x00790990
 // FUNCTION: fn_08715
-void CSkillAction_NW_AUTO_FIRING_LAUNCHER::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_AUTO_FIRING_LAUNCHER::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N1, castDelay / 16);
   }
 }
 
@@ -640,9 +640,9 @@ int CSkillAction_NW_HIDDEN_CARD::GetSkillAttackMotion() {
 
 // OFFSET: 0x00790C60
 // FUNCTION: fn_08718
-void CSkillAction_NW_HIDDEN_CARD::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_HIDDEN_CARD::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N3, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N3, castDelay / 16);
   }
 }
 
@@ -693,9 +693,9 @@ bool CSkillAction_NW_MISSION_BOMBARD::KeepSkillAttackMotion(int argument) {
 
 // OFFSET: 0x007910E0
 // FUNCTION: fn_08725
-void CSkillAction_NW_MISSION_BOMBARD::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_MISSION_BOMBARD::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N3, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N3, castDelay / 16);
   }
 }
 
@@ -727,7 +727,7 @@ int CSkillAction_NW_WILD_SHOT::GetSkillAttackMotion() {
 
 // OFFSET: 0x007914F0
 // FUNCTION: fn_08729
-void CSkillAction_NW_WILD_SHOT::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_WILD_SHOT::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -736,7 +736,7 @@ void CSkillAction_NW_WILD_SHOT::OnSkillCast(int level, CGameActor* source) {
   CEffect* effect =
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_shot_cast"), vector3d{}, 0, -1, 0, 0);
   if (effect) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -803,7 +803,7 @@ bool CSkillAction_NW_MIDNIGHT_FALLEN::KeepSkillAttackMotion(int argument) {
 
 // OFFSET: 0x00791BC0
 // FUNCTION: fn_08734
-void CSkillAction_NW_MIDNIGHT_FALLEN::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_NW_MIDNIGHT_FALLEN::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -812,7 +812,7 @@ void CSkillAction_NW_MIDNIGHT_FALLEN::OnSkillCast(int level, CGameActor* source)
   CEffect* effect =
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("midnight_fallen_cast_bottom"), vector3d{}, 0, -1, 0, 0);
   if (effect) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 

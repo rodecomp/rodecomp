@@ -41,7 +41,7 @@ RenderCommand::RenderCommand() {
   this->texture = nullptr;
   this->indices = nullptr;
   this->indexCount = 0;
-  this->depthTest = 1;
+  this->depthWrite = 1;
   this->commandMode = 0;
   this->sourceBlend = 0;
   this->destinationBlend = 0;
@@ -57,7 +57,7 @@ RenderCommand::RenderCommand(RenderVertex* vertices, int vertexCount) {
   this->texture = nullptr;
   this->indices = nullptr;
   this->indexCount = 0;
-  this->depthTest = 1;
+  this->depthWrite = 1;
   this->commandMode = 0;
   this->sourceBlend = 0;
   this->destinationBlend = 0;

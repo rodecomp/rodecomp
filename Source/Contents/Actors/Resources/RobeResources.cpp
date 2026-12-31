@@ -15,8 +15,8 @@ static std::string SexNameOf(int sex) {
 }
 
 // INLINED
-static std::string RobeNameOf(unsigned int robe) {
-  return g_session.GetShieldName(robe);
+static std::string ShieldNameOf(unsigned int shield) {
+  return g_session.GetShieldName(shield);
 }
 
 // OFFSET: 0x00BAC050
@@ -85,8 +85,8 @@ std::string CUIResourceMgr::GetRobeSprName(int robe, int) {
 
 // OFFSET: 0x00BAC880
 // FUNCTION: fn_50924
-std::string CUIResourceMgr::GetShieldName(int robe, int) {
-  return g_session.GetShieldName(robe);
+std::string CUIResourceMgr::GetShieldName(int shield, int) {
+  return g_session.GetShieldName(shield);
 }
 
 // OFFSET: 0x00BAC8E0
@@ -116,7 +116,7 @@ std::string CUIResourceMgr::GetShieldResourceName(int type, int job, int sex, in
     }
 
     {
-      const std::string& name = RobeNameOf(shieldView);
+      const std::string& name = ShieldNameOf(shieldView);
       shieldName = name;
     }
     path = static_cast<const std::string&>(

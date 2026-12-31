@@ -528,15 +528,15 @@ int CUIEditCtrlEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     this->selectedAll = 1;
     return 3;
   case WM_CHAR:
-    if (this->textAlignment == 0) {
+    if (this->inputFilter == 0) {
       g_serverLanguage->Character(a, b);
       this->selectedAll = 1;
-    } else if (this->textAlignment == 1) {
+    } else if (this->inputFilter == 1) {
       if ((a >= '0' && a <= '9') || a == VK_BACK) {
         g_serverLanguage->Character(a, b);
         this->selectedAll = 1;
       }
-    } else if (this->textAlignment == 2) {
+    } else if (this->inputFilter == 2) {
       if ((a >= '0' && a <= '9') || a == '.' || a == VK_BACK) {
         g_serverLanguage->Character(a, b);
         this->selectedAll = 1;
@@ -641,7 +641,7 @@ void CUIEditBoxEx::SetBorderWidth(int width) {
 // FUNCTION: fn_52445
 void CUIEditBoxEx::SetInputFilter(int value) {
   if (CUIEditCtrlEx* edit = dynamic_cast<CUIEditCtrlEx*>(this->GetEditWindow())) {
-    edit->textAlignment = value;
+    edit->inputFilter = value;
   }
 }
 
@@ -800,7 +800,7 @@ CUIEditCtrlEx::CUIEditCtrlEx()
       visibleLines(0),
       scrollStep(1),
       scrollPosition(0),
-      textAlignment(0) {
+      inputFilter(0) {
 }
 
 // OFFSET: 0x009E3D80
@@ -810,7 +810,7 @@ CUIEditCtrlEx::CUIEditCtrlEx(const CUIEditCtrlEx& other)
       placeholderColor(0x808080), alignment(0), horizontalPadding(3), verticalPadding(1),
       selectedAll(0), column(0), line(0), previousCursorLine(-1), cursorAdvance(0), wrapPending(0),
       caretStart(std::chrono::system_clock::now()), scrollMaximum(0), visibleLines(0),
-      scrollStep(1), scrollPosition(0), textAlignment(0) {
+      scrollStep(1), scrollPosition(0), inputFilter(0) {
   this->multiline = other.multiline;
   this->normalColor = other.normalColor;
   this->textColor = this->normalColor;

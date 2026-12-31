@@ -235,7 +235,7 @@ struct CharacterInfo {
   /* 0064 */ std::int16_t accessory2;
   /* 0066 */ std::int16_t accessory3;
   /* 0068 */ std::int16_t headPalette;
-  /* 006A */ std::int16_t bodyStyle;
+  /* 006A */ std::int16_t bodyPalette;
   /* 006C */ char name[24];
   /* 0084 */ unsigned char stats[6];
   /* 008A */ unsigned char slot;
@@ -324,7 +324,7 @@ public:
   /* 01DC */ int receivedCharacterPages;
   /* 01E0 */ bool characterDeleted;
   /* 01E1 */ unsigned char padding_01E1[0x3];
-  /* 01E4 */ std::uint32_t otpStarted;
+  /* 01E4 */ std::uint32_t timeoutStart;
   /* 01E8 */ ServerAddress2 serverList[100];
   /* 4068 */ CharacterInfo characters[68];
   /* 6EE4 */ std::string wallpaperName;

@@ -24,7 +24,7 @@ class CSkillAction_AT_PULSE_OF_MADNESS : public CSkillAction_DamageWereWolfForm 
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -56,7 +56,7 @@ class CSkillAction_AT_PINION_SHOT : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
@@ -65,7 +65,7 @@ class CSkillAction_AT_QUILL_SPEAR : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -78,7 +78,7 @@ class CSkillAction_AT_NATURE_HARMONY : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -92,7 +92,7 @@ class CSkillAction_AT_GRAVITY_HOLE : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -123,7 +123,7 @@ public:
 
 class CSkillAction_AT_GLACIER_SHARD : public CSkillAction_Icing {
 public:
-  void OnGroundSkillCast(int level, CGameActor* source, vector3d position) override;
+  void OnGroundSkillCast(int castDelay, CGameActor* source, vector3d position) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -171,7 +171,7 @@ class CSkillAction_AT_ALPHA_PHASE : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -229,7 +229,7 @@ class CSkillAction_AT_TEMPEST_FLAP : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -495,33 +495,33 @@ void CEfstAction_BasicAction::OnEfstBegin(int efstId, int value, int argument3, 
 
 // OFFSET: 0x005A5FB0
 // FUNCTION: fn_03178
-void CSkillAction_Earthing::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_Earthing::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL5, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL5, castDelay / 16);
   }
 }
 
 // OFFSET: 0x005A5FE0
 // FUNCTION: fn_03179
-void CSkillAction_Icing::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_Icing::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (
       CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ice_cast"), vector3d{}, 0, -1, 0, 0)
     ) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect =
             effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ice_cast_bottom"), vector3d{}, 0, -1, 0, 0)) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
 
 // OFFSET: 0x005A6260
 // FUNCTION: fn_03180
-void CSkillAction_Thundering::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_Thundering::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (
@@ -530,7 +530,7 @@ void CSkillAction_Thundering::OnSkillCast(int level, CGameActor* source) {
         vector3d{}, 0, -1, 0, 0
       )
     ) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -635,9 +635,9 @@ int CSkillAction_AT_PULSE_OF_MADNESS::GetSkillAttackMotion() {
 
 // OFFSET: 0x005A69D0
 // FUNCTION: fn_03191
-void CSkillAction_AT_PULSE_OF_MADNESS::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_AT_PULSE_OF_MADNESS::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL2, castDelay / 16);
   }
 }
 
@@ -716,9 +716,9 @@ int CSkillAction_AT_PINION_SHOT::GetSkillAttackMotion() {
 
 // OFFSET: 0x005A6F00
 // FUNCTION: fn_03199
-void CSkillAction_AT_PINION_SHOT::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_AT_PINION_SHOT::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 
@@ -767,9 +767,9 @@ int CSkillAction_AT_QUILL_SPEAR::GetSkillAttackMotion() {
 
 // OFFSET: 0x005A71C0
 // FUNCTION: fn_03204
-void CSkillAction_AT_QUILL_SPEAR::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_AT_QUILL_SPEAR::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 
@@ -825,9 +825,9 @@ int CSkillAction_AT_NATURE_HARMONY::GetSkillAttackMotion() {
 
 // OFFSET: 0x005A7770
 // FUNCTION: fn_03209
-void CSkillAction_AT_NATURE_HARMONY::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_AT_NATURE_HARMONY::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL, castDelay / 16);
   }
 }
 
@@ -869,9 +869,9 @@ int CSkillAction_AT_GRAVITY_HOLE::GetSkillAttackMotion() {
 
 // OFFSET: 0x005A7A30
 // FUNCTION: fn_03215
-void CSkillAction_AT_GRAVITY_HOLE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_AT_GRAVITY_HOLE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL, castDelay / 16);
   }
 }
 
@@ -1018,7 +1018,7 @@ void CSkillAction_AT_GLACIER_NOVA::OnGroundSkillEffect(vector3d position, int ar
 
 // OFFSET: 0x005A91A0
 // FUNCTION: fn_03226
-void CSkillAction_AT_GLACIER_SHARD::OnGroundSkillCast(int level, CGameActor* source, vector3d position) {
+void CSkillAction_AT_GLACIER_SHARD::OnGroundSkillCast(int castDelay, CGameActor* source, vector3d position) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (
@@ -1027,7 +1027,7 @@ void CSkillAction_AT_GLACIER_SHARD::OnGroundSkillCast(int level, CGameActor* sou
         vector3d{}, 0, -1, 0, 0
       )
     ) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -1222,9 +1222,9 @@ int CSkillAction_AT_ALPHA_PHASE::GetSkillAttackMotion() {
 
 // OFFSET: 0x005AB610
 // FUNCTION: fn_03242
-void CSkillAction_AT_ALPHA_PHASE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_AT_ALPHA_PHASE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL2, castDelay / 16);
   }
 }
 
@@ -1628,7 +1628,7 @@ void CSkillAction_AT_SAVAGE_LUNGE::OnSkillEffect(int level, CGameActor* source, 
 
 // OFFSET: 0x005AC990
 // FUNCTION: fn_03264
-void CSkillAction_AT_TEMPEST_FLAP::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_AT_TEMPEST_FLAP::OnSkillCast(int castDelay, CGameActor* source) {
   if (this->CanUse(source)) {
         CEffectMgr* effects = g_effectMgr;
         if (
@@ -1637,7 +1637,7 @@ void CSkillAction_AT_TEMPEST_FLAP::OnSkillCast(int level, CGameActor* source) {
             vector3d{}, 0, -1, 0, 0
           )
         ) {
-          effect->SetLifeTime(level);
+          effect->SetLifeTime(castDelay);
         }
   }
 }
@@ -1686,7 +1686,7 @@ bool CSkillAction::SuppressAttackSkillArrow() {
 
 // OFFSET: 0x005AF080
 // FUNCTION: fn_03290
-void CSkillAction::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction::OnSkillCast(int castDelay, CGameActor* source) {
 }
 
 // OFFSET: 0x005AF090
@@ -1696,7 +1696,7 @@ void CSkillAction::OnTargetSkillCast(CGameActor* source, CGameActor* target, int
 
 // OFFSET: 0x005AF0A0
 // FUNCTION: fn_03292
-void CSkillAction::OnGroundSkillCast(int level, CGameActor* source, vector3d position) {
+void CSkillAction::OnGroundSkillCast(int castDelay, CGameActor* source, vector3d position) {
 }
 
 // OFFSET: 0x005AF0B0

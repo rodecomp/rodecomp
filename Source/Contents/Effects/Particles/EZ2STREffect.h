@@ -41,7 +41,7 @@ public:
 
   /* 00CC */ CEZ2STRParticle* particle;
   /* 00D0 */ std::string name;
-  /* 00E8 */ unsigned char fadePulse;
+  /* 00E8 */ unsigned char adjustPositionWhenShrunk;
   /* 00EC */ std::uint32_t overlayColor;
   /* 00F0 */ unsigned char followCamera;
   /* 00F8 */ double cameraAngle;

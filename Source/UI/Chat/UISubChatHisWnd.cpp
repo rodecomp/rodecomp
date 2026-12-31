@@ -230,7 +230,7 @@ UISubChatHisWnd::~UISubChatHisWnd() = default;
 // OFFSET: 0x00933980
 // FUNCTION: fn_12732
 void UINewChatWnd::ApplyInputLayout() {
-  if (g_windowMgr.inputSuggestionsEnabled) {
+  if (g_windowMgr.chatInputOpen) {
     this->m_whisperEdit->Move(6, this->geometry.height - this->m_inputAreaHeight + 4);
     this->m_chatEdit->Move(110, this->geometry.height - this->m_inputAreaHeight + 4);
     UIWindow* child = this->m_inputResizer;

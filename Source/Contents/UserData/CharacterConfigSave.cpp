@@ -403,7 +403,7 @@ UIWindow* UIWindowMgr::GetPreviousFocus() {
 // OFFSET: 0x00A91730
 // FUNCTION: fn_17164
 UIWindow* UIWindowMgr::FindMiniPartyWindow(int accountId) {
-  for (UIWindow* window : this->snapExcluded) {
+  for (UIWindow* window : this->miniPartyWindows) {
     if (accountId != static_cast<UIMiniPartyWnd*>(window)->GetMember().accountId) {
       continue;
     }
@@ -415,7 +415,7 @@ UIWindow* UIWindowMgr::FindMiniPartyWindow(int accountId) {
 // OFFSET: 0x00A91870
 // FUNCTION: fn_17165
 UIWindow* UIWindowMgr::FindMiniPartyWindowByCell(int cell) {
-  for (UIWindow* window : this->snapExcluded) {
+  for (UIWindow* window : this->miniPartyWindows) {
     if (cell == static_cast<UIMiniPartyWnd*>(window)->m_cell) {
       return window;
     }
@@ -430,7 +430,7 @@ void UIWindowMgr::NotifyMemberWindows(const MessengerMember* target) {
     this->messengerGroupWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
   const unsigned int accountId = target->accountId;
-  for (UIWindow* window : this->snapExcluded) {
+  for (UIWindow* window : this->miniPartyWindows) {
     if (accountId != static_cast<UIMiniPartyWnd*>(window)->GetMember().accountId) {
       continue;
     }
@@ -444,7 +444,7 @@ void UIWindowMgr::NotifyMemberWindows(const MessengerMember* target) {
 // OFFSET: 0x00AAAF10
 // FUNCTION: fn_17276
 void UIWindowMgr::UpdateMiniPartyHp(int accountId, int lower, int upper) {
-  for (std::list<UIWindow*>::iterator it = this->snapExcluded.begin(); it != this->snapExcluded.end(); ++it) {
+  for (std::list<UIWindow*>::iterator it = this->miniPartyWindows.begin(); it != this->miniPartyWindows.end(); ++it) {
     if (static_cast<unsigned int>(accountId) != static_cast<UIMiniPartyWnd*>(*it)->GetMember().accountId) {
       continue;
     }
@@ -1022,7 +1022,7 @@ void UIWindowMgr::SaveVisibleWindowIds() {
 // OFFSET: 0x00AAB8A0
 // FUNCTION: fn_17282
 void UIWindowMgr::MinimizeNavigationWindow() {
-  if (this->navigationWnd && !g_navigationManager.expandedMap && this->navigationWnd->IsMinimizeChecked()) {
+  if (this->navigationWnd && !g_navigationManager.minimized && this->navigationWnd->IsMinimizeChecked()) {
     this->navigationWnd->SendMsg(nullptr, UM_COMMAND, ID_MINI, 0, 0, 0);
   }
 }

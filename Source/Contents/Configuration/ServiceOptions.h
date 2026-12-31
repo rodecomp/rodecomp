@@ -35,7 +35,7 @@ struct ServiceOptions {
 };
 
 extern ServiceOptions g_serviceOptions;
-extern float g_serviceOptionJitterScale;
+extern float g_outdoorCameraMaxDistance;
 extern const GUID g_defaultDrawGuidDX7;
 
 #if defined(_WIN32) && !defined(_WIN64)

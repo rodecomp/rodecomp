@@ -142,33 +142,33 @@ void UITextViewer::AddNaviLinks(std::string text, unsigned addedLines) {
 
 // OFFSET: 0x00876D50
 // FUNCTION: fn_11207
-void UIChatHisBox::AddMessageRecord(const char* name, unsigned long value, const char* detail) {
+void UIChatHisBox::AddMessageRecord(const char* text, unsigned long color, const char* speaker) {
   if (this->historyTexts.size() >= static_cast<unsigned int>(this->maxLines)) {
     this->DropOldestRecords();
   }
 
-  this->historyTexts.push_back(std::string(name));
-  this->historyColors.push_back(value);
-  this->historyItemIds.push_back(std::string(detail));
+  this->historyTexts.push_back(std::string(text));
+  this->historyColors.push_back(color);
+  this->historySpeakers.push_back(std::string(speaker));
 }
 
 // OFFSET: 0x0089BA70
 // FUNCTION: fn_11575
 void UIListBoxNavi::SetMarkedLineColor(std::uint32_t color) {
-  this->defaultLineColor = color;
+  this->markedLineColor = color;
   this->Invalidate();
 }
 
 // OFFSET: 0x00876FD0
 // FUNCTION: fn_11208
-void UIListBoxNavi::SetLineMark(int line, std::uint32_t color) {
+void UIListBoxNavi::SetLineMark(int line, std::uint32_t mark) {
   const int index = this->lineOffset + line;
 
   if (index < 0 || this->lines.size() < static_cast<unsigned>(index)) {
     return;
   }
 
-  this->lineColors[index] = color;
+  this->lineMarks[index] = mark;
   this->Invalidate();
 }
 
@@ -182,7 +182,7 @@ void UIListBoxNavi::Clear() {
   this->verticalOverflow = 0;
   this->bottomMargin = 0;
   this->lines.clear();
-  this->lineColors.clear();
+  this->lineMarks.clear();
   this->UpdateScrollBar();
   this->lineOffset = -1;
 }
@@ -190,8 +190,8 @@ void UIListBoxNavi::Clear() {
 // OFFSET: 0x0087A390
 // FUNCTION: fn_11232
 void UIListBoxNavi::ClearLineMarks() {
-  for (std::vector<int>::iterator color = this->lineColors.begin(); color != this->lineColors.end(); ++color) {
-    *color = 0;
+  for (std::vector<int>::iterator mark = this->lineMarks.begin(); mark != this->lineMarks.end(); ++mark) {
+    *mark = 0;
   }
   this->Invalidate();
 }

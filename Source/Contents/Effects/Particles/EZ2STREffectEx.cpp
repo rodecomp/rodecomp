@@ -10,7 +10,7 @@
 
 // OFFSET: 0x006FF480
 // FUNCTION: fn_06962
-CEZ2STREffectEx::CEZ2STREffectEx() : CEffect(EF_NONE), emitter(nullptr), timed(0), frameStep(0), alternateRender(0) {
+CEZ2STREffectEx::CEZ2STREffectEx() : CEffect(EF_NONE), emitter(nullptr), fadingOut(0), frameStep(0), alternateRender(0) {
 }
 
 // OFFSET: 0x006FF500
@@ -30,7 +30,7 @@ void CEZ2STREffectEx::Close() {
 // OFFSET: 0x006FF770
 // FUNCTION: fn_06965
 void CEZ2STREffectEx::FadeOut() {
-  this->timed = 1;
+  this->fadingOut = 1;
 }
 
 // OFFSET: 0x006FF780
@@ -74,9 +74,9 @@ unsigned char CEZ2STREffectEx::IsFinished() {
 
 // OFFSET: 0x006FFF50
 // FUNCTION: fn_06975
-void CEZ2STREffectEx::EndLoop(unsigned char fadeOut) {
+void CEZ2STREffectEx::EndLoop(unsigned char hold) {
   if (this->emitter) {
     this->emitter->m_loop = 0;
-    this->emitter->m_hold = fadeOut;
+    this->emitter->m_hold = hold;
   }
 }

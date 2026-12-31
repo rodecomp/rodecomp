@@ -34,14 +34,14 @@ public:
 
   /* 0030 */ RankingData rankingData;
   /* 0088 */ std::int64_t delay = 0;
-  /* 0090 */ std::vector<unsigned long> rankingList;
+  /* 0090 */ std::vector<unsigned long> namelessIds;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(RankingBoardStyle) == 12);
 static_assert(sizeof(RankingData) == 88);
 static_assert(offsetof(CShowRankingScheduler, rankingData) == 0x30);
-static_assert(offsetof(CShowRankingScheduler, rankingList) == 0x90);
+static_assert(offsetof(CShowRankingScheduler, namelessIds) == 0x90);
 #endif
 
 #endif

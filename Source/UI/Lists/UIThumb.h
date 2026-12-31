@@ -19,7 +19,7 @@ public:
   /* 0088 */ CResPtr<CBitmapRes> middle;
   /* 008C */ CResPtr<CBitmapRes> bottom;
   /* 0090 */ int dragOrigin;
-  /* 0094 */ unsigned char transparent;
+  /* 0094 */ unsigned char grayscale;
   /* 0098 */ std::string tooltip;
   /* 00B0 */ std::string topName;
   /* 00C8 */ std::string middleName;

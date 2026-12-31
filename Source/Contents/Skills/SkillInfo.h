@@ -36,9 +36,9 @@ public:
   virtual bool KeepSkillAttackSpeed();
   virtual bool SuppressSupportSkillArrow();
   virtual bool SuppressAttackSkillArrow();
-  virtual void OnSkillCast(int level, CGameActor* source);
+  virtual void OnSkillCast(int castDelay, CGameActor* source);
   virtual void OnTargetSkillCast(CGameActor* source, CGameActor* target, int delay);
-  virtual void OnGroundSkillCast(int level, CGameActor* source, vector3d position);
+  virtual void OnGroundSkillCast(int castDelay, CGameActor* source, vector3d position);
   virtual void OnSkillEffect(int level, CGameActor* source, CGameActor* target);
   virtual void OnGroundSkillEffect(vector3d position, int argument2, int argument3);
   virtual bool UseGroundSkillLastFrame();
@@ -752,7 +752,7 @@ public:
   bool KeepSkillAttackSpeed(int skillId);
   bool OnSkillDamage(int skillId, CGameActor* source, CGameActor* target, int hitIndex);
   bool OnEfstBegin(int efstId, int value1, int value2, int value3, CRenderObject* actor, bool flag);
-  bool OnSkillCast(int skillId, int level, CGameActor* source);
+  bool OnSkillCast(int skillId, int castDelay, CGameActor* source);
   bool OnTargetSkillCast(int skillId, CGameActor* source, CGameActor* target, int delay);
   bool OnGroundSkillCast(int skillId, int castDelay, CGameActor* target, short column, short row);
   bool OnEfstEnd(int efstId, int value1, int value2, int value3, CRenderObject* actor);

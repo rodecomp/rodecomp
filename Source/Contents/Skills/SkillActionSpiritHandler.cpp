@@ -20,7 +20,7 @@ public:
 class CSkillAction_SH_HOWLING_OF_CHUL_HO : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -34,19 +34,19 @@ public:
 class CSkillAction_SH_HOGOGONG_STRIKE : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_SH_KI_SUL_WATER_SPRAYING : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SH_MARINE_FESTIVAL_OF_KI_SUL : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -57,7 +57,7 @@ public:
 
 class CSkillAction_SH_SANDY_FESTIVAL_OF_KI_SUL : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -68,26 +68,26 @@ public:
 
 class CSkillAction_SH_KI_SUL_RAMPAGE : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SH_COLORS_OF_HYUN_ROK : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SH_HYUN_ROKS_BREEZE : public CSkillAction {
 public:
   bool KeepSkillAttackMotion(int argument) override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   int GetSkillScopeSize() override;
 };
 
 class CSkillAction_SH_HYUN_ROK_CANNON : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -98,7 +98,7 @@ public:
 
 class CSkillAction_SH_TEMPORARY_COMMUNION : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -112,21 +112,21 @@ public:
 class CSkillAction_SH_BLESSING_OF_MYSTICAL_CREATURES : public CSkillAction {
 public:
   bool IsSupport() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SH_CHUL_HO_BATTERING : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
 class CSkillAction_SH_HYUN_ROK_SPIRIT_POWER : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -296,9 +296,9 @@ int CSkillAction_SH_HOWLING_OF_CHUL_HO::GetSkillAttackMotion() {
 
 // OFFSET: 0x0079EE20
 // FUNCTION: fn_08934
-void CSkillAction_SH_HOWLING_OF_CHUL_HO::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_HOWLING_OF_CHUL_HO::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N3, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N3, castDelay / 16);
   }
 }
 
@@ -343,9 +343,9 @@ int CSkillAction_SH_HOGOGONG_STRIKE::GetSkillAttackMotion() {
 
 // OFFSET: 0x0079F2C0
 // FUNCTION: fn_08940
-void CSkillAction_SH_HOGOGONG_STRIKE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_HOGOGONG_STRIKE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N3, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N3, castDelay / 16);
   }
 }
 
@@ -360,9 +360,9 @@ void CSkillAction_SH_HOGOGONG_STRIKE::OnNotifySkill(CGameActor* source, CGameAct
 
 // OFFSET: 0x0079F460
 // FUNCTION: fn_08942
-void CSkillAction_SH_KI_SUL_WATER_SPRAYING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_KI_SUL_WATER_SPRAYING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, castDelay / 16);
   }
 }
 
@@ -377,9 +377,9 @@ void CSkillAction_SH_KI_SUL_WATER_SPRAYING::OnSkillEffect(int level, CGameActor*
 
 // OFFSET: 0x0079F610
 // FUNCTION: fn_08944
-void CSkillAction_SH_MARINE_FESTIVAL_OF_KI_SUL::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_MARINE_FESTIVAL_OF_KI_SUL::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N8, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N8, castDelay / 16);
   }
 }
 
@@ -405,9 +405,9 @@ void CEfstAction_MARINE_FESTIVAL::OnEfstBegin(int efstId, int value, int argumen
 
 // OFFSET: 0x0079F940
 // FUNCTION: fn_08947
-void CSkillAction_SH_SANDY_FESTIVAL_OF_KI_SUL::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_SANDY_FESTIVAL_OF_KI_SUL::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N5, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N5, castDelay / 16);
   }
 }
 
@@ -433,9 +433,9 @@ void CEfstAction_SANDY_FESTIVAL::OnEfstBegin(int efstId, int value, int argument
 
 // OFFSET: 0x0079FC90
 // FUNCTION: fn_08950
-void CSkillAction_SH_KI_SUL_RAMPAGE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_KI_SUL_RAMPAGE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N2, castDelay / 16);
   }
 }
 
@@ -452,9 +452,9 @@ void CSkillAction_SH_KI_SUL_RAMPAGE::OnSkillEffect(int level, CGameActor* source
 
 // OFFSET: 0x0079FF40
 // FUNCTION: fn_08952
-void CSkillAction_SH_COLORS_OF_HYUN_ROK::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_COLORS_OF_HYUN_ROK::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, castDelay / 16);
   }
 }
 
@@ -506,9 +506,9 @@ bool CSkillAction_SH_HYUN_ROKS_BREEZE::KeepSkillAttackMotion(int argument) {
 
 // OFFSET: 0x007A04B0
 // FUNCTION: fn_08955
-void CSkillAction_SH_HYUN_ROKS_BREEZE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_HYUN_ROKS_BREEZE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N4, castDelay / 16);
   }
 }
 
@@ -531,9 +531,9 @@ void CSkillObjectAction_SH_HYUN_ROKS_BREEZE::OnSkillObjectCreate(int argument, C
 
 // OFFSET: 0x007A0770
 // FUNCTION: fn_08958
-void CSkillAction_SH_HYUN_ROK_CANNON::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_HYUN_ROK_CANNON::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N4, castDelay / 16);
   }
 }
 
@@ -556,9 +556,9 @@ void CSkillAction_SH_HYUN_ROK_CANNON::OnSkillEffect(int level, CGameActor* sourc
 
 // OFFSET: 0x007A0950
 // FUNCTION: fn_08960
-void CSkillAction_SH_TEMPORARY_COMMUNION::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_TEMPORARY_COMMUNION::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, castDelay / 16);
   }
 }
 
@@ -609,9 +609,9 @@ bool CSkillAction_SH_BLESSING_OF_MYSTICAL_CREATURES::IsSupport() {
 
 // OFFSET: 0x007A1000
 // FUNCTION: fn_08966
-void CSkillAction_SH_BLESSING_OF_MYSTICAL_CREATURES::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_BLESSING_OF_MYSTICAL_CREATURES::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, castDelay / 16);
   }
 }
 
@@ -634,13 +634,13 @@ int CSkillAction_SH_CHUL_HO_BATTERING::GetSkillAttackMotion() {
 
 // OFFSET: 0x007A11D0
 // FUNCTION: fn_08969
-void CSkillAction_SH_CHUL_HO_BATTERING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_CHUL_HO_BATTERING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("chul_ho_battering_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -682,19 +682,19 @@ void CSkillAction_SH_CHUL_HO_BATTERING::OnSkillDamage(CGameActor* source, CGameA
 
 // OFFSET: 0x007A17D0
 // FUNCTION: fn_08972
-void CSkillAction_SH_HYUN_ROK_SPIRIT_POWER::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SH_HYUN_ROK_SPIRIT_POWER::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("hyun_rok_spirit_power_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("hyun_rok_spirit_power_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }

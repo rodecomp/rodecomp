@@ -33,7 +33,7 @@ class CSkillAction_DR_ENRAGE_WOLF : public CSkillAction_DamageWereWolfForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -47,7 +47,7 @@ class CSkillAction_DR_BLOOD_HOWLING : public CSkillAction_DamageWereWolfForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -80,7 +80,7 @@ class CSkillAction_DR_ENRAGE_RAPTOR : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -94,7 +94,7 @@ class CSkillAction_DR_PREENING : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -127,7 +127,7 @@ class CSkillAction_DR_NATURE_SHIELD : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -169,7 +169,7 @@ class CSkillAction_DR_TRUTH_OF_EARTH : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -183,7 +183,7 @@ class CSkillAction_DR_TRUTH_OF_ICE : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -197,7 +197,7 @@ class CSkillAction_DR_TRUTH_OF_WIND : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -211,7 +211,7 @@ class CSkillAction_DR_CUTTING_WIND : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -220,7 +220,7 @@ class CSkillAction_DR_WIND_BOMB : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -304,9 +304,9 @@ int CSkillAction_DR_ENRAGE_WOLF::GetSkillAttackMotion() {
 
 // OFFSET: 0x00620240
 // FUNCTION: fn_04465
-void CSkillAction_DR_ENRAGE_WOLF::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_ENRAGE_WOLF::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL2, castDelay / 16);
   }
 }
 
@@ -336,9 +336,9 @@ int CSkillAction_DR_BLOOD_HOWLING::GetSkillAttackMotion() {
 
 // OFFSET: 0x00620500
 // FUNCTION: fn_04471
-void CSkillAction_DR_BLOOD_HOWLING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_BLOOD_HOWLING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL2, castDelay / 16);
   }
 }
 
@@ -414,9 +414,9 @@ int CSkillAction_DR_ENRAGE_RAPTOR::GetSkillAttackMotion() {
 
 // OFFSET: 0x00621080
 // FUNCTION: fn_04484
-void CSkillAction_DR_ENRAGE_RAPTOR::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_ENRAGE_RAPTOR::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 
@@ -446,9 +446,9 @@ int CSkillAction_DR_PREENING::GetSkillAttackMotion() {
 
 // OFFSET: 0x00621340
 // FUNCTION: fn_04490
-void CSkillAction_DR_PREENING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_PREENING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 
@@ -567,9 +567,9 @@ int CSkillAction_DR_NATURE_SHIELD::GetSkillAttackMotion() {
 
 // OFFSET: 0x00622210
 // FUNCTION: fn_04503
-void CSkillAction_DR_NATURE_SHIELD::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_NATURE_SHIELD::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL, castDelay / 16);
   }
 }
 
@@ -709,9 +709,9 @@ int CSkillAction_DR_TRUTH_OF_EARTH::GetSkillAttackMotion() {
 
 // OFFSET: 0x00622FF0
 // FUNCTION: fn_04521
-void CSkillAction_DR_TRUTH_OF_EARTH::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_TRUTH_OF_EARTH::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL5, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL5, castDelay / 16);
   }
 }
 
@@ -761,9 +761,9 @@ int CSkillAction_DR_TRUTH_OF_ICE::GetSkillAttackMotion() {
 
 // OFFSET: 0x00623450
 // FUNCTION: fn_04527
-void CSkillAction_DR_TRUTH_OF_ICE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_TRUTH_OF_ICE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL2, castDelay / 16);
   }
 }
 
@@ -813,9 +813,9 @@ int CSkillAction_DR_TRUTH_OF_WIND::GetSkillAttackMotion() {
 
 // OFFSET: 0x006238A0
 // FUNCTION: fn_04533
-void CSkillAction_DR_TRUTH_OF_WIND::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_TRUTH_OF_WIND::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 
@@ -865,9 +865,9 @@ int CSkillAction_DR_CUTTING_WIND::GetSkillAttackMotion() {
 
 // OFFSET: 0x00623CF0
 // FUNCTION: fn_04539
-void CSkillAction_DR_CUTTING_WIND::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_CUTTING_WIND::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 
@@ -918,9 +918,9 @@ int CSkillAction_DR_WIND_BOMB::GetSkillAttackMotion() {
 
 // OFFSET: 0x00624190
 // FUNCTION: fn_04544
-void CSkillAction_DR_WIND_BOMB::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_DR_WIND_BOMB::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL4, castDelay / 16);
   }
 }
 

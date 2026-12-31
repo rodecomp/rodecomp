@@ -212,7 +212,7 @@ bool CSession::AddInventoryItem(const ITEM_INFO& item, unsigned char refresh) {
   for (ITEM_INFO& value : this->m_inventoryItems) {
     if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
-      value.selected = item.selected;
+      value.isNew = item.isNew;
       value.placeEtcTab = item.placeEtcTab;
       if (refresh) {
         g_windowMgr.RefreshItemWindows();
@@ -372,11 +372,11 @@ bool CSession::EquipOtherPlayerItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DD75C0
 // FUNCTION: fn_23291
-void CSession::AddShopItem(const RawItemBasic& item, int quantity, std::uint16_t priceFactor) {
+void CSession::AddShopItem(const RawItemBasic& item, int quantity, std::uint16_t weight) {
   ITEM_INFO value;
   value.AssignBasic(item);
   value.quantity = quantity;
-  value.priceFactor = priceFactor;
+  value.weight = weight;
   value.refiningLevel = 0;
   value.damaged = 0;
   value.SetItemId(std::atoi(value.itemId.c_str()));
@@ -580,7 +580,7 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
         for (auto it = this->m_inventoryItems.begin(); it != this->m_inventoryItems.end(); ++it) {
           if (it->itemIndex == removed.itemIndex) {
             it->quantity += removed.quantity;
-            it->selected = removed.selected;
+            it->isNew = removed.isNew;
             it->placeEtcTab = removed.placeEtcTab;
             merged = true;
             break;

@@ -13,11 +13,11 @@ float CSession::GetShadowFactor(int job, unsigned char riding) {
   int radius = 0;
   g_session.m_hotkeyScript->Call("GetNpcLocationRadius", "d>d", key, &radius);
   if (radius == 0) {
-    if (this->m_npcLocationRadius.find(key) == this->m_npcLocationRadius.end()) {
+    if (this->m_shadowFactors.find(key) == this->m_shadowFactors.end()) {
       return 1.0f;
     }
 
-    return this->m_npcLocationRadius[key];
+    return this->m_shadowFactors[key];
   }
 
   return static_cast<float>(radius * 2 + 1);
@@ -441,11 +441,11 @@ int CSession::GetRidingJob(int job) {
 // OFFSET: 0x00DF31C0
 // FUNCTION: fn_23504
 void CSession::InitShadowFactors() {
-  this->m_npcLocationRadius.clear();
+  this->m_shadowFactors.clear();
   for (int job = 0; job < 32003; ++job) {
     double factor = 0.0;
     if (this->m_hotkeyScript->Call("ReqshadowFactor", "d>l", job, &factor) && factor >= 0.0) {
-      this->m_npcLocationRadius.insert(std::pair<const int, float>(job, static_cast<float>(factor)));
+      this->m_shadowFactors.insert(std::pair<const int, float>(job, static_cast<float>(factor)));
     }
   }
 }

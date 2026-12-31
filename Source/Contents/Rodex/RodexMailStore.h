@@ -23,7 +23,7 @@ struct RodexMailItem {
   /* 0018 */ std::uint32_t location;
   /* 001C */ unsigned char type;
   /* 001D */ std::uint16_t viewSprite;
-  /* 001F */ std::uint16_t wearState;
+  /* 001F */ std::uint16_t bindOnEquip;
   /* 0021 */ ItemOptionRecord options[5];
   /* 003A */ unsigned char refine;
   /* 003B */ unsigned char grade;
@@ -47,7 +47,7 @@ struct RodexMail {
     /* 0000 */ RodexMailItem items[5];
   } attachments;
   /* 0188 */ std::int64_t zeny;
-  /* 0190 */ std::uint8_t isReturned = 0;
+  /* 0190 */ std::uint8_t isDeleted = 0;
   /* 0194 */ int isKnownSender = -1;
 };
 
@@ -102,7 +102,7 @@ public:
 static_assert(sizeof(RodexMail) == 0x198);
 static_assert(offsetof(RodexMail, title) == 0x24);
 static_assert(offsetof(RodexMail, zeny) == 0x188);
-static_assert(offsetof(RodexMail, isReturned) == 0x190);
+static_assert(offsetof(RodexMail, isDeleted) == 0x190);
 static_assert(offsetof(RodexMail, isKnownSender) == 0x194);
 static_assert(sizeof(CRodexSystemMgr) == 0x38);
 static_assert(offsetof(CRodexSystemMgr, m_normalMails) == 0x20);

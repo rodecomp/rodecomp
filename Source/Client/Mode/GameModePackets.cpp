@@ -544,7 +544,7 @@ namespace {
 
   // INLINED
   template <int Site>
-  void AddCartEquipItem(
+  void AddGuildStorageEquipItem(
     unsigned char type, std::uint32_t location, std::int16_t index, std::uint32_t wearState, std::uint32_t card0, std::uint32_t card1, std::uint32_t card2,
     std::uint32_t card3, int itemId, bool identified, bool damaged, unsigned char refine, std::uint32_t expireTime, std::uint16_t bindOnEquip,
     std::uint16_t sprite, bool placeEtcTab, PickupItemOptions options
@@ -1119,7 +1119,7 @@ void CGameMode::ReceiveGuildStorageEquipList(const unsigned char* data) {
   PickupItemOptions options = {0};
   for (int i = 0; i < count; ++i) {
     const StoreEquipRecord* record = &records[i];
-    AddCartEquipItem<0>(
+    AddGuildStorageEquipItem<0>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->identified, record->damaged, record->refine, record->expireTime, record->bindOnEquip, record->sprite, record->placeEtcTab, options
     );
@@ -1141,7 +1141,7 @@ void CGameMode::ReceiveGuildStorageEquipListOptions(const unsigned char* data) {
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(packet + 1);
   for (int index = 0; index < count; ++index) {
     const StoreEquipOptionRecord* record = &records[index];
-    AddCartEquipItem<1>(
+    AddGuildStorageEquipItem<1>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
       record->options
@@ -2569,7 +2569,7 @@ void CGameMode::ProcessVendingSale(int time, int index, int amount, int totalPri
   } else if (myShopWnd != nullptr) {
     myShopWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
-  if (myShopWnd != nullptr && g_session.m_muteSellSound) {
+  if (myShopWnd != nullptr && g_session.m_playSellSound) {
     g_soundMgr->PlayWave("effect\\ef_steal.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
 }
@@ -2593,7 +2593,7 @@ void CGameMode::ProcessBuyingStorePurchase(int updateTime, int itemId, int amoun
   }
   shopWnd->SendMsg(nullptr, UM_SET_BUYING_SHOP_ZENY, zenyLimit, 0, 0, 0);
   shopWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-  if (g_session.m_muteSellSound) {
+  if (g_session.m_playSellSound) {
     g_soundMgr->PlayWave("effect\\ef_steal.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
   if (g_session.GetNumMyShopItems() == 0) {
@@ -2854,7 +2854,7 @@ __declspec(safebuffers) void CGameMode::ShowMerchantItemShop(const std::vector<I
 
 // OFFSET: 0x00D5AEF0
 // FUNCTION: fn_51337
-__declspec(safebuffers) void CGameMode::SetMerchantPurchaseItems(const std::vector<ITEM_INFO>& items, std::uint64_t value) {
+__declspec(safebuffers) void CGameMode::SetMyShopItems(const std::vector<ITEM_INFO>& items, std::uint64_t value) {
   if (g_replayAnimationScaling != 0) {
     g_modeMgr.GetGameMode()->SendMsg(MM_REQ_OPENSTORE, 0, 0, 0, 0);
   }
@@ -3170,7 +3170,7 @@ namespace {
   struct PACKET_ZC_ADD_MEMBER_TO_GROUP {
     /* 0000 */ std::uint16_t packetType;
     /* 0002 */ int aid;
-    /* 0006 */ int leader;
+    /* 0006 */ int role;
     /* 000A */ std::uint16_t job;
     /* 000C */ std::uint16_t baseLevel;
     /* 000E */ std::uint16_t x;
@@ -3197,7 +3197,7 @@ void CGameMode::ReceivePartyMemberInfoWithoutCharacterId(const unsigned char* pa
     p->playerName,
     p->aid,
     p->mapName,
-    p->leader,
+    p->role,
     p->offline,
     p->job,
     p->baseLevel,
@@ -4727,7 +4727,7 @@ void CGameMode::ReceiveMarketGearItemList(int count, const TradeItemRecord* reco
       item.price = record.price;
       item.realPrice = record.price;
       item.quantity = record.quantity;
-      item.priceFactor = record.weight / 10;
+      item.weight = record.weight / 10;
       item.refiningLevel = record.refine;
       item.cards[0] = record.card0;
       item.cards[1] = record.card1;
@@ -4767,7 +4767,7 @@ void CGameMode::ShowSpecialPopup(int popupId) {
 
   UIWindow window(0);
   std::string text;
-  switch (popup->m_messageId) {
+  switch (popup->m_displayStyle) {
   case SPU_CHAT:
     for (auto description = popup->m_descriptions.begin(); description != popup->m_descriptions.end(); ++description) {
       text = window.RemoveTextColors(description->c_str());
@@ -5084,23 +5084,23 @@ void CGameMode::ReceiveBuyingStoreItemList(const unsigned char* packet) {
 
 // OFFSET: 0x00D5F3E0
 // FUNCTION: fn_21969
-void CGameMode::SetActorNameCard(std::uint32_t id, const char* name, const char* partyName, const char* guildName, const char* positionName, int job) {
+void CGameMode::SetActorNameCard(std::uint32_t id, const char* name, const char* partyName, const char* guildName, const char* positionName, int titleId) {
   if (id == g_session.m_aid) {
-    g_session.jobTitle = job;
+    g_session.titleId = titleId;
   }
 
-  std::string jobTitle = g_session.GetTitleString(job);
-  this->nameCard.Set(id, name, partyName, guildName, positionName, jobTitle, std::string(""), 0);
+  std::string title = g_session.GetTitleString(titleId);
+  this->nameCard.Set(id, name, partyName, guildName, positionName, title, std::string(""), 0);
 }
 
 // OFFSET: 0x00D79BB0
 // FUNCTION: fn_22180
-void CGameMode::ReceiveModifiedItemSkillListId(const char* text, int shopId) {
+void CGameMode::ReceiveModifiedItemSkillListId(const char* text, int listId) {
   std::string name = text;
   name.resize(name.size() - 4);
   ValuePacket packet;
-  if (!g_session.AddModifiedItemSkillListMap(name, shopId)) {
-    packet.value = shopId;
+  if (!g_session.AddModifiedItemSkillListMap(name, listId)) {
+    packet.value = listId;
     packet.id = ID_CZ_RES_LISTOFMODIFIED_ITEMNSKILL;
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
   }
@@ -5616,8 +5616,8 @@ void CGameMode::ReceiveParChange(unsigned char* data) {
         g_session.CheckInterval(5000) == true) {
       const int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
       const int friendlyLevel = g_session.GetPetFriendlyState(g_session.m_petFriendly);
-      const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 2, hungerLevel);
-      this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
+      const int talkNumber = g_session.GetPetTalkNumber(g_session.petJob, 2, hungerLevel);
+      this->SendMsg(MM_PET_ACT, talkNumber, 0, 0, 0);
       this->SendMsg(MM_PET_ACT, g_session.GetPetEmotionNumber(hungerLevel, friendlyLevel, 2), 0, 0, 0);
     }
     if (g_session.hp != packet->value) {
@@ -5699,8 +5699,8 @@ void CGameMode::ReceiveParChange(unsigned char* data) {
     if (this->scene->GetGameActorByAID(g_session.petGid)) {
       const int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
       const int friendlyLevel = g_session.GetPetFriendlyState(g_session.m_petFriendly);
-      const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 6, hungerLevel);
-      this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
+      const int talkNumber = g_session.GetPetTalkNumber(g_session.petJob, 6, hungerLevel);
+      this->SendMsg(MM_PET_ACT, talkNumber, 0, 0, 0);
       this->SendMsg(MM_PET_ACT, g_session.GetPetEmotionNumber(hungerLevel, friendlyLevel, 6), 0, 0, 0);
     }
     if (g_replayAnimationScaling == 0) {
@@ -8077,7 +8077,7 @@ void CGameMode::ReceiveInventoryItemRemoved(const unsigned char* packet) {
 
   if (this->isWaitingCancelExchangeItem) {
     this->isWaitingCancelExchangeItem = 0;
-    g_session.ResetSlots();
+    g_session.ClearExchangeItems();
   }
 
   g_session.RemoveInventoryItem(
@@ -9009,7 +9009,7 @@ namespace {
   struct PartyMemberInfoPacket {
     /* 0000 */ std::uint16_t id;
     /* 0002 */ std::uint32_t accountId;
-    /* 0006 */ std::int32_t leader;
+    /* 0006 */ std::int32_t role;
     /* 000A */ unsigned char position[4];
     /* 000E */ unsigned char offline;
     /* 000F */ char partyName[24];
@@ -9099,11 +9099,11 @@ void CGameMode::ReceivePartyMemberInfo(const unsigned char* data) {
   member.name = name;
   member.accountId = packet->accountId;
   member.map = map;
-  member.leader = packet->leader;
+  member.role = packet->role;
   member.offline = packet->offline;
 
   if (member.accountId == g_session.m_aid) {
-    if (member.leader == 0) {
+    if (member.role == 0) {
       g_session.partyLeader = 1;
     }
   } else if (member.offline == 1) {
@@ -10279,7 +10279,7 @@ void CGameMode::ReceiveItemPickupAck2(const unsigned char* data) {
     window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
     if (this->isWaitingCancelExchangeItem != 0) {
       this->isWaitingCancelExchangeItem = 0;
-      g_session.ResetSlots();
+      g_session.ClearExchangeItems();
     }
     g_session.UpdateInventoryItem(item, 1);
     break;
@@ -10313,7 +10313,7 @@ void CGameMode::ReceiveItemPickupAck3(const unsigned char* data) {
     item.refiningLevel = packet->refine;
     item.expireTime = packet->expireTime;
     item.bindOnEquip = packet->bindOnEquip;
-    item.selected = 1;
+    item.isNew = 1;
     if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
       this->lastPickItemTime = 0;
     }
@@ -10388,7 +10388,7 @@ void CGameMode::ReceiveItemPickupAck3(const unsigned char* data) {
     window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
     if (this->isWaitingCancelExchangeItem != 0) {
       this->isWaitingCancelExchangeItem = 0;
-      g_session.ResetSlots();
+      g_session.ClearExchangeItems();
     }
     g_session.UpdateInventoryItem(item, 1);
     if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
@@ -10497,7 +10497,7 @@ void CGameMode::ReceiveItemPickupAck(const unsigned char* data) {
     window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
     if (this->isWaitingCancelExchangeItem != 0) {
       this->isWaitingCancelExchangeItem = 0;
-      g_session.ResetSlots();
+      g_session.ClearExchangeItems();
     }
     g_session.UpdateInventoryItem(item, 1);
     break;
@@ -10552,7 +10552,7 @@ void CGameMode::ReceiveItemPickupAckV5(
       item.refiningLevel = refineValue;
       item.expireTime = expireTimeValue;
       item.bindOnEquip = bindOnEquipValue;
-      item.selected = 1;
+      item.isNew = 1;
       item.optionCount = CountStoreItemOptions(optionsValue.options);
       for (int option = 0; option < item.optionCount; ++option) {
         item.options[option] = optionsValue.options[option];
@@ -10614,7 +10614,7 @@ void CGameMode::ReceiveItemPickupAckV5(
       item.refiningLevel = refineValue;
       item.expireTime = expireTimeValue;
       item.bindOnEquip = bindOnEquipValue;
-      item.selected = 1;
+      item.isNew = 1;
       item.optionCount = CountStoreItemOptions(optionsValue.options);
       for (int option = 0; option < item.optionCount; ++option) {
         item.options[option] = optionsValue.options[option];
@@ -10654,7 +10654,7 @@ void CGameMode::ReceiveItemPickupAckV5(
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
       if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
         g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
-        g_session.ResetSlots();
+        g_session.ClearExchangeItems();
       }
       g_session.UpdateInventoryItem(item, 1);
       if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
@@ -10706,7 +10706,7 @@ void CGameMode::ReceiveItemPickupAckV6(const unsigned char* data) {
       item.refiningLevel = refine;
       item.expireTime = expireTime;
       item.bindOnEquip = bindOnEquip;
-      item.selected = 1;
+      item.isNew = 1;
       item.optionCount = CountStoreItemOptions(options.options);
       for (int option = 0; option < item.optionCount; ++option) {
         item.options[option] = options.options[option];
@@ -10763,7 +10763,7 @@ void CGameMode::ReceiveItemPickupAckV6(const unsigned char* data) {
       item.refiningLevel = refine;
       item.expireTime = expireTime;
       item.bindOnEquip = bindOnEquip;
-      item.selected = 1;
+      item.isNew = 1;
       item.optionCount = CountStoreItemOptions(options.options);
       for (int option = 0; option < item.optionCount; ++option) {
         item.options[option] = options.options[option];
@@ -10803,7 +10803,7 @@ void CGameMode::ReceiveItemPickupAckV6(const unsigned char* data) {
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
       if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
         g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
-        g_session.ResetSlots();
+        g_session.ClearExchangeItems();
       }
       g_session.UpdateInventoryItem(item, 1);
       if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
@@ -11029,10 +11029,10 @@ void CGameMode::ReceiveFeedResult(const unsigned char* data) {
     if (packet->result != 0) {
       const int friendlyLevel = g_session.GetPetFriendlyState(g_session.m_petFriendly);
       const int hungerLevel = g_session.GetPetHungryState(g_session.petPreviousHunger);
-      const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 0, hungerLevel);
-      const int action = g_session.GetPetEmotionNumber(hungerLevel, friendlyLevel, 0);
-      this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
-      this->SendMsg(MM_PET_ACT, action, 0, 0, 0);
+      const int talkNumber = g_session.GetPetTalkNumber(g_session.petJob, 0, hungerLevel);
+      const int emotionNumber = g_session.GetPetEmotionNumber(hungerLevel, friendlyLevel, 0);
+      this->SendMsg(MM_PET_ACT, talkNumber, 0, 0, 0);
+      this->SendMsg(MM_PET_ACT, emotionNumber, 0, 0, 0);
 
       const int count = g_session.LookupClientItem(packet->itemId, 0).quantity;
       char name[260];
@@ -11895,7 +11895,7 @@ void CGameMode::ReceiveItemPickupAckV7(const unsigned char* data) {
       item.refiningLevel = refine;
       item.expireTime = expireTime;
       item.bindOnEquip = bindOnEquip;
-      item.selected = 1;
+      item.isNew = 1;
       item.optionCount = CountStoreItemOptions(options.options);
       for (int option = 0; option < item.optionCount; ++option) {
         item.options[option] = options.options[option];
@@ -11958,7 +11958,7 @@ void CGameMode::ReceiveItemPickupAckV7(const unsigned char* data) {
       item.refiningLevel = refine;
       item.expireTime = expireTime;
       item.bindOnEquip = bindOnEquip;
-      item.selected = 1;
+      item.isNew = 1;
       item.optionCount = CountStoreItemOptions(options.options);
       for (int option = 0; option < item.optionCount; ++option) {
         item.options[option] = options.options[option];
@@ -12001,7 +12001,7 @@ void CGameMode::ReceiveItemPickupAckV7(const unsigned char* data) {
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
       if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
         g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
-        g_session.ResetSlots();
+        g_session.ClearExchangeItems();
       }
       g_session.UpdateInventoryItem(item, 1);
       if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
@@ -12055,7 +12055,7 @@ void CGameMode::ReceiveItemPickupAckV8(const unsigned char* data) {
       item.refiningLevel = refine;
       item.expireTime = expireTime;
       item.bindOnEquip = bindOnEquip;
-      item.selected = 1;
+      item.isNew = 1;
       item.optionCount = CountStoreItemOptions(options.options);
       for (int option = 0; option < item.optionCount; ++option) {
         item.options[option] = options.options[option];
@@ -12127,7 +12127,7 @@ void CGameMode::ReceiveItemPickupAckV8(const unsigned char* data) {
       item.refiningLevel = refine;
       item.expireTime = expireTime;
       item.bindOnEquip = bindOnEquip;
-      item.selected = 1;
+      item.isNew = 1;
       item.optionCount = CountStoreItemOptions(options.options);
       for (int option = 0; option < item.optionCount; ++option) {
         item.options[option] = options.options[option];
@@ -12170,7 +12170,7 @@ void CGameMode::ReceiveItemPickupAckV8(const unsigned char* data) {
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
       if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
         g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
-        g_session.ResetSlots();
+        g_session.ClearExchangeItems();
       }
       g_session.UpdateInventoryItem(item, 1);
       if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
@@ -12550,11 +12550,11 @@ void CGameMode::ReceiveActorAction(
       if (pet != nullptr) {
         const int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
         const int friendlyState = g_session.GetPetFriendlyState(g_session.m_petFriendly);
-        const int action = g_session.GetPetEmotionNumber(hungerLevel, friendlyState, 1);
+        const int emotionNumber = g_session.GetPetEmotionNumber(hungerLevel, friendlyState, 1);
         if (rand() % 100 < 25 && g_session.CheckInterval(60000) == true) {
-          const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 1, hungerLevel);
-          this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
-          this->SendMsg(MM_PET_ACT, action, 0, 0, 0);
+          const int talkNumber = g_session.GetPetTalkNumber(g_session.petJob, 1, hungerLevel);
+          this->SendMsg(MM_PET_ACT, talkNumber, 0, 0, 0);
+          this->SendMsg(MM_PET_ACT, emotionNumber, 0, 0, 0);
         }
       }
     } else {
@@ -12661,10 +12661,10 @@ void CGameMode::ReceiveActorDisappear(const unsigned char* data) {
     if (this->scene->GetGameActorByAID(g_session.petGid)) {
       const int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
       const int friendly = g_session.GetPetFriendlyState(g_session.m_petFriendly);
-      const int action = g_session.GetPetEmotionNumber(hungerLevel, friendly, 3);
-      const int emotion = g_session.GetPetTalkNumber(g_session.petJob, 3, hungerLevel);
-      this->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
-      this->SendMsg(MM_PET_ACT, action, 0, 0, 0);
+      const int emotionNumber = g_session.GetPetEmotionNumber(hungerLevel, friendly, 3);
+      const int talkNumber = g_session.GetPetTalkNumber(g_session.petJob, 3, hungerLevel);
+      this->SendMsg(MM_PET_ACT, talkNumber, 0, 0, 0);
+      this->SendMsg(MM_PET_ACT, emotionNumber, 0, 0, 0);
     }
     if (g_serviceType != ServiceTaiwan) {
       if (!g_windowMgr.CloseWindow(WID_ESCOPTIONWND)) {
@@ -13750,7 +13750,7 @@ void CGameMode::ReceiveExpOrZenyChange(const unsigned char* packet) {
   case SP_ZENY:
     if (this->isWaitingCancelExchangeItem) {
       this->isWaitingCancelExchangeItem = 0;
-      g_session.ResetSlots();
+      g_session.ClearExchangeItems();
     }
     g_session.m_zeny = p->value;
     g_session.RefreshHpSpWindows();
@@ -14291,7 +14291,7 @@ void CGameMode::SpawnMirrorActor(unsigned long aid, std::uint32_t owner, short x
       entry.head = g_session.m_head;
       entry.bodyCostume = g_session.m_bodyCostume;
       entry.headPalette = g_session.m_headPalette;
-      entry.bodyPalette = g_session.m_bodyStyle;
+      entry.bodyPalette = g_session.m_bodyPalette;
       entry.weaponLook = g_session.m_weaponLook;
       entry.shield = g_session.m_shield;
       entry.accessory = g_session.m_accessory;
@@ -14525,7 +14525,7 @@ void CGameMode::ReceiveOpenedVendingItemList3(const unsigned char* packet) {
     items.push_back(item);
   }
 
-  this->SetMerchantPurchaseItems(items, p->aid);
+  this->SetMyShopItems(items, p->aid);
 }
 
 #pragma pack(push, 1)
@@ -18042,7 +18042,7 @@ struct PartyMemberListEntry {
   /* 0000 */ std::uint32_t accountId;
   /* 0004 */ char name[24];
   /* 001C */ char mapName[16];
-  /* 002C */ unsigned char leader;
+  /* 002C */ unsigned char role;
   /* 002D */ unsigned char offline;
 };
 #pragma pack(pop)
@@ -18082,10 +18082,10 @@ void CGameMode::ReceivePartyMemberList(const unsigned char* data) {
     member.accountId = entry.accountId;
     member.name = name;
     member.map = map;
-    member.leader = entry.leader;
+    member.role = entry.role;
     member.offline = entry.offline;
     g_session.AddPartyMember(member);
-    if (member.accountId == g_session.m_aid && member.leader == 0) {
+    if (member.accountId == g_session.m_aid && member.role == 0) {
       g_session.partyLeader = 1;
     }
   }
@@ -18095,7 +18095,7 @@ void CGameMode::ReceivePartyMemberList(const unsigned char* data) {
 // OFFSET: 0x00D5EEF0
 // FUNCTION: fn_21968
 void CGameMode::UpdatePartyMemberInfo(
-  const char* name, int accountId, const char* mapName, int leader, unsigned char offline, std::uint16_t job, std::uint16_t level,
+  const char* name, int accountId, const char* mapName, int role, unsigned char offline, std::uint16_t job, std::uint16_t level,
   const char* value, unsigned char itemShare, unsigned char itemDistribute, int characterId
 ) {
   MessengerMember member;
@@ -18103,7 +18103,7 @@ void CGameMode::UpdatePartyMemberInfo(
   member.accountId = accountId;
   member.characterId = characterId;
   member.map = mapName;
-  member.leader = leader;
+  member.role = role;
   member.offline = offline;
   member.job = job;
   member.level = level;
@@ -18117,7 +18117,7 @@ void CGameMode::UpdatePartyMemberInfo(
   g_session.partyName = partyName;
 
   if (member.accountId == g_session.m_aid) {
-    if (member.leader == 0) {
+    if (member.role == 0) {
       g_session.partyLeader = 1;
     }
   } else if (member.offline == 1) {
@@ -23499,8 +23499,8 @@ struct PACKET_ZC_CHANGE_AGIT_OWNER {
 struct PACKET_ZC_REQ_ACK_AGIT_INVESTMENT {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ unsigned char castleId;
-  /* 0003 */ int result;
-  /* 0007 */ int money;
+  /* 0003 */ int economy;
+  /* 0007 */ int defense;
 };
 
 struct PACKET_ZC_REQ_ACK_MOVE_GUILD_AGIT {
@@ -23542,7 +23542,7 @@ struct PACKET_ZC_SE_CASHSHOP_OPEN_V2 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ int cashPoints;
   /* 0006 */ int kafraPoints;
-  /* 000A */ int bannerId;
+  /* 000A */ int tab;
 };
 
 struct PACKET_ZC_UI_OPEN_REPUTE {
@@ -23559,9 +23559,9 @@ struct PACKET_ZC_ITEM_REFORM_ACK {
 
 struct PACKET_ZC_SET_USERCONFIG_ACK {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ int configType;
-  /* 0006 */ int value;
-  /* 000A */ int result;
+  /* 0002 */ int result;
+  /* 0006 */ int configType;
+  /* 000A */ int value;
 };
 
 struct PACKET_ZC_RODEX_RETURN_ACK {
@@ -23622,7 +23622,7 @@ struct PACKET_ZC_DIALOG_WINDOW_POS2 {
 struct PACKET_ZC_REQ_LISTOFMODIFIED_ITEMNSKILL {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ char name[16];
-  /* 0012 */ int type;
+  /* 0012 */ int listId;
 };
 
 struct PACKET_ZC_ACK_MACRO_BLACKLIST_USER_HUMAN_CHECK {
@@ -23850,8 +23850,8 @@ struct PACKET_ZC_ITEMLIST_FROM_ASSISTANT_VENDING {
   /* 0002 */ std::int16_t length;
   /* 0004 */ int aid;
   /* 0008 */ int storeId;
-  /* 000C */ unsigned char type;
-  /* 000D */ std::uint32_t zeny;
+  /* 000C */ unsigned char myShop;
+  /* 000D */ std::uint32_t duration;
 };
 
 struct PACKET_ZC_ACH_UPDATE {
@@ -23883,8 +23883,8 @@ struct PACKET_ZC_ITEMLIST_FROM_ASSISTANT_BUYING {
   /* 0002 */ std::int16_t length;
   /* 0004 */ int aid;
   /* 0008 */ int storeId;
-  /* 000C */ unsigned char type;
-  /* 000D */ std::uint32_t zeny;
+  /* 000C */ unsigned char myShop;
+  /* 000D */ std::uint32_t duration;
   /* 0011 */ int limit;
   /* 0015 */ int remaining;
 };
@@ -23963,7 +23963,7 @@ struct PACKET_ZC_STORE_ASSISTANT_ENTRY {
   /* 0006 */ int job;
   /* 000A */ std::uint16_t x;
   /* 000C */ std::uint16_t y;
-  /* 000E */ unsigned char direction;
+  /* 000E */ unsigned char sex;
   /* 000F */ std::uint16_t head;
   /* 0011 */ std::int64_t weaponLook;
   /* 0019 */ std::uint16_t accessory;
@@ -23971,7 +23971,7 @@ struct PACKET_ZC_STORE_ASSISTANT_ENTRY {
   /* 001D */ std::uint16_t accessory3;
   /* 001F */ std::uint16_t headPalette;
   /* 0021 */ std::uint16_t bodyPalette;
-  /* 0023 */ std::uint16_t sex;
+  /* 0023 */ std::uint16_t robe;
   /* 0025 */ char name[24];
 };
 
@@ -23981,7 +23981,7 @@ struct PACKET_ZC_STORE_ASSISTANT_ENTRY_V2 {
   /* 0006 */ int job;
   /* 000A */ std::uint16_t x;
   /* 000C */ std::uint16_t y;
-  /* 000E */ unsigned char direction;
+  /* 000E */ unsigned char sex;
   /* 000F */ std::uint16_t head;
   /* 0011 */ std::int64_t weaponLook;
   /* 0019 */ std::uint16_t accessory;
@@ -23989,7 +23989,7 @@ struct PACKET_ZC_STORE_ASSISTANT_ENTRY_V2 {
   /* 001D */ std::uint16_t accessory3;
   /* 001F */ std::uint16_t headPalette;
   /* 0021 */ std::uint16_t bodyPalette;
-  /* 0023 */ std::uint16_t sex;
+  /* 0023 */ std::uint16_t robe;
   /* 0025 */ char name[24];
   /* 003D */ std::uint16_t bodyStyle;
 };
@@ -24613,9 +24613,9 @@ void CGameMode::ReceiveBattlefieldCampInfo(const unsigned char* data) {
   actor->render.battleTeam = team;
   if (team != g_session.playerTeam) {
     OpenWordDisplay(actor);
-  } else if (actor->actorTitleWindow) {
-    g_windowMgr.RetireWindow(actor->actorTitleWindow);
-    actor->actorTitleWindow = nullptr;
+  } else if (actor->wordDisplayWindow) {
+    g_windowMgr.RetireWindow(actor->wordDisplayWindow);
+    actor->wordDisplayWindow = nullptr;
   }
 }
 
@@ -24918,11 +24918,11 @@ void CGameMode::ReceiveUpdateGuildId(const unsigned char* data) {
 // FUNCTION: fn_48575
 void CGameMode::ReceiveCloseDialog2(const unsigned char* data) {
   this->ReceiveNpcDialogEnd(data);
-  this->miniMapIllustration.id = ILLUSTRATION_CLEAR;
-  this->miniMapIllustration.text.assign("", 0);
+  this->npcIllustration.id = ILLUSTRATION_CLEAR;
+  this->npcIllustration.text.assign("", 0);
   g_windowMgr.CloseWindow(WID_ILLUSTWND);
   g_windowMgr.RestoreHiddenWindows();
-  this->miniMapTooltipWindows.clear();
+  this->multiIllustrationWindows.clear();
 }
 
 // OFFSET: 0x00D21480
@@ -25040,7 +25040,7 @@ void CGameMode::ReceiveExecExchangeItem(const unsigned char* data) {
     break;
   case EXITEM_EXCHANGE_FAILED:
     this->isWaitingCancelExchangeItem = 0;
-    g_session.ResetSlots();
+    g_session.ClearExchangeItems();
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DEAL_FAILED)), 0xFF, 0, 0, 0);
     break;
   }
@@ -25579,7 +25579,7 @@ void CGameMode::ReceiveInventoryNormalListOld3(const unsigned char* data) {
 // FUNCTION: fn_51146
 void CGameMode::ReceiveMapProperty2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MAPPROPERTY2*>(data);
-  g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_serviceOption229 != 0);
+  g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_minEffectOption != 0);
   g_session.mapPropertyId = packet->type;
   if (packet->type == MAPTYPE_PENALTY_FREEPKZONE || packet->type == MAPTYPE_NOPENALTY_FREEPKZONE) {
     this->scene->isPKZone = 1;
@@ -29484,11 +29484,11 @@ void CGameMode::ProcessIncomingPackets() {
       this->SpawnStoreAssistant(
           packet->aid, packet->job,
           packet->x, packet->y,
-          packet->direction, packet->head,
+          packet->sex, packet->head,
           packet->weaponLook,
           packet->accessory, packet->accessory2,
           packet->accessory3, packet->headPalette,
-          packet->bodyPalette, packet->sex,
+          packet->bodyPalette, packet->robe,
           packet->name);
       break;
     }
@@ -29497,11 +29497,11 @@ void CGameMode::ProcessIncomingPackets() {
       this->SpawnStoreAssistantV2(
           packet->aid, packet->job,
           packet->x, packet->y,
-          packet->direction, packet->head,
+          packet->sex, packet->head,
           packet->weaponLook,
           packet->accessory, packet->accessory2,
           packet->accessory3, packet->headPalette,
-          packet->bodyPalette, packet->sex,
+          packet->bodyPalette, packet->robe,
           packet->name, packet->bodyStyle);
       break;
     }
@@ -29513,9 +29513,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_ITEMLIST_FROM_ASSISTANT_VENDING: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ITEMLIST_FROM_ASSISTANT_VENDING*>(&g_gameModePacketBuffer[0]);
       this->ReceiveAssistantVendingItemList(packet->aid, packet->storeId,
-                                    packet->type,
+                                    packet->myShop,
                                     static_cast<unsigned int>(packet->length - 0x11) / 63,
-                                    packet->zeny, reinterpret_cast<const unsigned char*>(packet + 1));
+                                    packet->duration, reinterpret_cast<const unsigned char*>(packet + 1));
       break;
     }
     case ID_ZC_ITEMLIST_FROM_ASSISTANT_VENDING4:
@@ -29529,9 +29529,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_ITEMLIST_FROM_ASSISTANT_BUYING: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ITEMLIST_FROM_ASSISTANT_BUYING*>(&g_gameModePacketBuffer[0]);
       this->ReceiveAssistantBuyingStoreItemList(
-          packet->aid, packet->storeId, packet->type,
+          packet->aid, packet->storeId, packet->myShop,
           static_cast<unsigned int>(packet->length - 0x19) / 11,
-          packet->zeny, reinterpret_cast<const unsigned char*>(packet + 1),
+          packet->duration, reinterpret_cast<const unsigned char*>(packet + 1),
           packet->limit, packet->remaining);
       break;
     }
@@ -29834,8 +29834,8 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_REQ_ACK_AGIT_INVESTMENT: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_ACK_AGIT_INVESTMENT*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveGuildAgitInvestmentInfo(packet->castleId, packet->result,
-                              packet->money);
+      this->ReceiveGuildAgitInvestmentInfo(packet->castleId, packet->economy,
+                              packet->defense);
       break;
     }
     case ID_ZC_REQ_ACK_MOVE_GUILD_AGIT: {
@@ -29920,7 +29920,7 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_SE_CASHSHOP_OPEN_V2: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_SE_CASHSHOP_OPEN_V2*>(&g_gameModePacketBuffer[0]);
       this->ReceiveCashShopOpenV2(packet->cashPoints, packet->kafraPoints,
-                                  packet->bannerId);
+                                  packet->tab);
       break;
     }
     case ID_ZC_SOULENERGY:
@@ -29951,8 +29951,8 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_SET_USERCONFIG_ACK: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_SET_USERCONFIG_ACK*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveGameOptionResult(packet->configType, packet->value,
-                                    packet->result);
+      this->ReceiveGameOptionResult(packet->result, packet->configType,
+                                    packet->value);
       break;
     }
     case ID_ZC_GET_USERCONFIG_LIST: {
@@ -30030,7 +30030,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_REQ_LISTOFMODIFIED_ITEMNSKILL: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_LISTOFMODIFIED_ITEMNSKILL*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveModifiedItemSkillListId(packet->name, packet->type);
+      this->ReceiveModifiedItemSkillListId(packet->name, packet->listId);
       break;
     }
     case ID_ZC_NOTIFY_LISTOFMODIFIED_ITEMNSKILL:
@@ -30452,7 +30452,7 @@ void CGameMode::ReceiveItemThrowAck(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_ITEM_THROW_ACK*>(data);
   if (this->isWaitingCancelExchangeItem) {
     this->isWaitingCancelExchangeItem = 0;
-    g_session.ResetSlots();
+    g_session.ClearExchangeItems();
   }
 
   ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
@@ -30474,7 +30474,7 @@ void CGameMode::ReceiveExchangeCancel(const unsigned char* data) {
   g_windowMgr.CloseWindow(WID_EXCHANGEUI);
   g_windowMgr.CloseWindow(WID_EXCHANGEACCEPTWND);
   this->isWaitingCancelExchangeItem = 0;
-  g_session.ResetSlots();
+  g_session.ClearExchangeItems();
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DEAL_IS_CANCELED)), 0xFF, 0, 0, 0);
 }
@@ -30713,7 +30713,7 @@ void CGameMode::ReceivePartyMemberHp(const unsigned char* data) {
 // FUNCTION: fn_51418
 void CGameMode::ReceiveMapPropertyNotice(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MAPPROPERTY*>(data);
-  g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_serviceOption229 != 0);
+  g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_minEffectOption != 0);
   if (packet->property == MAPPROPERTY_FREEPVPZONE) {
     this->scene->isPKZone = 1;
   } else if (packet->property == MAPPROPERTY_EVENTPVPZONE) {
@@ -30779,7 +30779,7 @@ void CGameMode::ReceiveStorageClosed(const unsigned char*) {
 // FUNCTION: fn_51513
 void CGameMode::ReceiveExchangeItemUndo(const unsigned char*) {
   this->isWaitingCancelExchangeItem = 0;
-  g_session.ResetSlots();
+  g_session.ClearExchangeItems();
 }
 
 #pragma pack(push, 1)

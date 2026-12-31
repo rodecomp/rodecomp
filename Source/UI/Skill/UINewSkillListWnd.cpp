@@ -145,7 +145,7 @@ void UINewSkillListWnd::DrawCharacter() {
   const int job = g_session.m_job;
   const int sex = g_session.GetCurrentSex();
   int head = g_session.m_head;
-  const int bodyPalette = g_session.m_bodyStyle;
+  const int bodyPalette = g_session.m_bodyPalette;
   const int headPalette = g_session.m_headPalette;
 
   actions[0].assign(static_cast<const std::string&>(g_session.GetBodyActionResourceName(job, sex, g_session.m_bodyCostume, 0)));

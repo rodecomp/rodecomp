@@ -13,14 +13,14 @@
 class CSkillAction_WH_GALESTORM : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
 class CSkillAction_WH_CALAMITYGALE : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -39,14 +39,14 @@ public:
   int GetSkillCastMotion() override;
   bool SuppressSupportSkillArrow() override;
   bool SuppressAttackSkillArrow() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
 class CSkillAction_WH_WILD_WALK : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -59,12 +59,12 @@ int CSkillAction_WH_GALESTORM::GetSkillAttackMotion() {
 
 // OFFSET: 0x007A5A80
 // FUNCTION: fn_09023
-void CSkillAction_WH_GALESTORM::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_WH_GALESTORM::OnSkillCast(int castDelay, CGameActor* source) {
   CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("galestorm_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -87,13 +87,13 @@ void CSkillAction_WH_GALESTORM::OnSkillDamage(CGameActor* source, CGameActor* ta
 
 // OFFSET: 0x007A5DB0
 // FUNCTION: fn_09026
-void CSkillAction_WH_CALAMITYGALE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_WH_CALAMITYGALE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("calumitygale_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -169,14 +169,14 @@ bool CSkillAction_WH_CRESCIVE_BOLT::SuppressAttackSkillArrow() {
 
 // OFFSET: 0x007A6410
 // FUNCTION: fn_09037
-void CSkillAction_WH_CRESCIVE_BOLT::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_WH_CRESCIVE_BOLT::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (
       CEffect* effect =
         effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("crescivebolt_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
     ) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -208,21 +208,21 @@ void CSkillAction_WH_CRESCIVE_BOLT::OnSkillDamage(CGameActor* source, CGameActor
 
 // OFFSET: 0x007A68F0
 // FUNCTION: fn_09039
-void CSkillAction_WH_WILD_WALK::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_WH_WILD_WALK::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (
       CEffect* effect =
         effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_walk_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
     ) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (
       CEffect* effect =
         effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_walk_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
     ) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }

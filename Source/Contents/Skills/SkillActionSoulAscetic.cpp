@@ -10,26 +10,26 @@
 class CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS : public CSkillAction {
 public:
   bool IsSupport() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_SOA_EXORCISM_OF_MALICIOUS_SOUL : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SOA_TALISMAN_OF_BLUE_DRAGON : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -42,7 +42,7 @@ public:
 
 class CSkillAction_SOA_TALISMAN_OF_WHITE_TIGER : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -55,7 +55,7 @@ public:
 
 class CSkillAction_SOA_TALISMAN_OF_RED_PHOENIX : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -68,7 +68,7 @@ public:
 
 class CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnGroundSkillEffect(vector3d position, int argument2, int argument3) override;
   int GetSkillScopeSize() override;
 };
@@ -82,13 +82,13 @@ public:
 
 class CSkillAction_SOA_TALISMAN_OF_FOUR_BEARING_GOD : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -102,7 +102,7 @@ public:
 class CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH : public CSkillAction {
 public:
   bool IsSupport() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -116,33 +116,33 @@ public:
 class CSkillAction_SOA_TALISMAN_OF_PROTECTION : public CSkillAction {
 public:
   bool IsSupport() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SOA_TALISMAN_OF_WARRIOR : public CSkillAction {
 public:
   bool IsSupport() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SOA_TALISMAN_OF_MAGICIAN : public CSkillAction {
 public:
   bool IsSupport() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SOA_SOUL_GATHERING : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SOA_TOTEM_OF_TUTELARY : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   int GetSkillScopeSize() override;
 };
 
@@ -167,9 +167,9 @@ bool CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS::IsSupport() {
 
 // OFFSET: 0x0079B9B0
 // FUNCTION: fn_08875
-void CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N1, castDelay / 16);
   }
 }
 
@@ -186,9 +186,9 @@ void CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS::OnSkillEffect(int level, CGameA
 
 // OFFSET: 0x0079BB70
 // FUNCTION: fn_08877
-void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BLUECASTING, level / 16);
+    source->LaunchEffect(EF_BLUECASTING, castDelay / 16);
   }
 }
 
@@ -216,9 +216,9 @@ void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnNotifySkill(CGameActor* sourc
 
 // OFFSET: 0x0079BEC0
 // FUNCTION: fn_08880
-void CSkillAction_SOA_EXORCISM_OF_MALICIOUS_SOUL::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_EXORCISM_OF_MALICIOUS_SOUL::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, castDelay / 16);
   }
 }
 
@@ -233,9 +233,9 @@ void CSkillAction_SOA_EXORCISM_OF_MALICIOUS_SOUL::OnSkillEffect(int level, CGame
 
 // OFFSET: 0x0079C080
 // FUNCTION: fn_08882
-void CSkillAction_SOA_TALISMAN_OF_BLUE_DRAGON::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_BLUE_DRAGON::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N8, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N8, castDelay / 16);
   }
 }
 
@@ -275,9 +275,9 @@ void CEfstAction_T_FIRST_GOD::OnEfstReapply(int efstId, int value, int argument3
 
 // OFFSET: 0x0079C2F0
 // FUNCTION: fn_08887
-void CSkillAction_SOA_TALISMAN_OF_WHITE_TIGER::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_WHITE_TIGER::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N6, castDelay / 16);
   }
 }
 
@@ -317,9 +317,9 @@ void CEfstAction_T_SECOND_GOD::OnEfstReapply(int efstId, int value, int argument
 
 // OFFSET: 0x0079C560
 // FUNCTION: fn_08892
-void CSkillAction_SOA_TALISMAN_OF_RED_PHOENIX::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_RED_PHOENIX::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N3, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N3, castDelay / 16);
   }
 }
 
@@ -363,9 +363,9 @@ void CEfstAction_T_THIRD_GOD::OnEfstReapply(int efstId, int value, int argument3
 
 // OFFSET: 0x0079C8F0
 // FUNCTION: fn_08897
-void CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_SWIRL, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_SWIRL, castDelay / 16);
   }
 }
 
@@ -421,9 +421,9 @@ void CEfstAction_T_FOURTH_GOD::OnEfstReapply(int efstId, int value, int argument
 
 // OFFSET: 0x0079CC20
 // FUNCTION: fn_08903
-void CSkillAction_SOA_TALISMAN_OF_FOUR_BEARING_GOD::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_FOUR_BEARING_GOD::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_RING_WHITE, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_RING_WHITE, castDelay / 16);
   }
 }
 
@@ -440,9 +440,9 @@ void CSkillAction_SOA_TALISMAN_OF_FOUR_BEARING_GOD::OnSkillEffect(int level, CGa
 
 // OFFSET: 0x0079CDD0
 // FUNCTION: fn_08905
-void CSkillAction_SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_NEW_HEAL_YELLOW, level / 16);
+    source->LaunchEffect(EF_NEW_HEAL_YELLOW, castDelay / 16);
   }
 }
 
@@ -489,9 +489,9 @@ bool CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH::IsSupport() {
 
 // OFFSET: 0x0079D2B0
 // FUNCTION: fn_08911
-void CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_NEW_HEAL_BLUE, level / 16);
+    source->LaunchEffect(EF_NEW_HEAL_BLUE, castDelay / 16);
   }
 }
 
@@ -538,9 +538,9 @@ bool CSkillAction_SOA_TALISMAN_OF_PROTECTION::IsSupport() {
 
 // OFFSET: 0x0079D770
 // FUNCTION: fn_08917
-void CSkillAction_SOA_TALISMAN_OF_PROTECTION::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_PROTECTION::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N1, castDelay / 16);
   }
 }
 
@@ -561,9 +561,9 @@ bool CSkillAction_SOA_TALISMAN_OF_WARRIOR::IsSupport() {
 
 // OFFSET: 0x0079D930
 // FUNCTION: fn_08920
-void CSkillAction_SOA_TALISMAN_OF_WARRIOR::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_WARRIOR::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N1, castDelay / 16);
   }
 }
 
@@ -584,9 +584,9 @@ bool CSkillAction_SOA_TALISMAN_OF_MAGICIAN::IsSupport() {
 
 // OFFSET: 0x0079DAF0
 // FUNCTION: fn_08923
-void CSkillAction_SOA_TALISMAN_OF_MAGICIAN::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TALISMAN_OF_MAGICIAN::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N1, castDelay / 16);
   }
 }
 
@@ -603,9 +603,9 @@ void CSkillAction_SOA_TALISMAN_OF_MAGICIAN::OnSkillEffect(int level, CGameActor*
 
 // OFFSET: 0x0079DDB0
 // FUNCTION: fn_08925
-void CSkillAction_SOA_SOUL_GATHERING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_SOUL_GATHERING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_DARKCASTING, level / 16);
+    source->LaunchEffect(EF_DARKCASTING, castDelay / 16);
   }
 }
 
@@ -620,9 +620,9 @@ void CSkillAction_SOA_SOUL_GATHERING::OnSkillEffect(int level, CGameActor* sourc
 
 // OFFSET: 0x0079DF50
 // FUNCTION: fn_08927
-void CSkillAction_SOA_TOTEM_OF_TUTELARY::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SOA_TOTEM_OF_TUTELARY::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_GREENCASTING, level / 16);
+    source->LaunchEffect(EF_GREENCASTING, castDelay / 16);
   }
 }
 

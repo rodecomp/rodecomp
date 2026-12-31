@@ -39,9 +39,9 @@ int InsertIntro(lua_State* state) {
   const double id = lua_tonumber(state, -4);
   const char* name = lua_tostring(state, -3);
   const std::size_t nameLength = std::strlen(name);
-  const std::string_view title = lua_tostring(state, -2);
+  const std::string_view imageName = lua_tostring(state, -2);
   const std::string_view text = lua_tostring(state, -1);
-  g_adventureGuideMgr->SetIntroImage(title);
+  g_adventureGuideMgr->SetIntroImage(imageName);
   const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertGuideMenu(0, static_cast<int>(id), std::string_view(name, nameLength), text);
 
   if (!result.first) {
@@ -1214,8 +1214,8 @@ bool AdventureGuideEpisodeInfo::IsAvailable() const {
 void CAdventureGuideMgr::GetMonsterList(std::list<AdventureGuideEpisode>& out) {
   out.clear();
 
-  const auto end = m_episodes.end();
-  auto it = m_episodes.begin();
+  const auto end = m_monsters.end();
+  auto it = m_monsters.begin();
   if (it == end) {
     return;
   }
@@ -1495,7 +1495,7 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterContents(std::stri
   AdventureGuideEpisodeInfo info;
   info.minLevel = minLevel;
   info.maxLevel = maxLevel;
-  m_episodes.emplace_back(std::make_pair(name.data(), info));
+  m_monsters.emplace_back(std::make_pair(name.data(), info));
   return std::make_pair(true, "good");
 }
 
@@ -1640,7 +1640,7 @@ bool CAdventureGuideMgr::Load() {
     return false;
   }
 
-  m_episodes.sort([](const AdventureGuideEpisode& lhs, const AdventureGuideEpisode& rhs) {
+  m_monsters.sort([](const AdventureGuideEpisode& lhs, const AdventureGuideEpisode& rhs) {
     return lhs.info.minLevel < rhs.info.minLevel;
   });
   return true;

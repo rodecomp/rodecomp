@@ -12,7 +12,7 @@
 #include "Resource/MSGSTRINGID.h"
 class CSkillAction_TR_ROSEBLOSSOM : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
@@ -25,7 +25,7 @@ public:
 
 class CSkillAction_TR_KVASIR_SONATA : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -37,7 +37,7 @@ public:
 
 class CSkillAction_TR_PRON_MARCH : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -50,7 +50,7 @@ public:
 
 class CSkillAction_TR_JAWAII_SERENADE : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -63,7 +63,7 @@ public:
 
 class CSkillAction_TR_AIN_RHAPSODY : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -76,7 +76,7 @@ public:
 
 class CSkillAction_TR_GEF_NOCTURN : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -89,7 +89,7 @@ public:
 
 class CSkillAction_TR_RHYTHMICAL_WAVE : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -102,7 +102,7 @@ public:
 
 class CSkillAction_TR_MYSTIC_SYMPHONY : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -118,14 +118,14 @@ public:
 class CSkillAction_TR_RHYTHMSHOOTING : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
 
 class CSkillAction_TR_ROKI_CAPRICCIO : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -157,19 +157,19 @@ void CSkillAction_TR_ROSEBLOSSOM_ATK::OnSkillDamage(CGameActor* source, CGameAct
 
 // OFFSET: 0x007A2400
 // FUNCTION: fn_08978
-void CSkillAction_TR_KVASIR_SONATA::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_KVASIR_SONATA::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("kvasirsonata_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("kvasirsonata_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -198,19 +198,19 @@ EfstActionMessage CEfstAction_KVASIR_SONATA::GetEfstEndMessage() {
 
 // OFFSET: 0x007A2880
 // FUNCTION: fn_08982
-void CSkillAction_TR_PRON_MARCH::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_PRON_MARCH::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("pronmarch_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("pronmarch_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -247,19 +247,19 @@ EfstActionMessage CEfstAction_PRON_MARCH::GetEfstEndMessage() {
 
 // OFFSET: 0x007A2D50
 // FUNCTION: fn_08987
-void CSkillAction_TR_JAWAII_SERENADE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_JAWAII_SERENADE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("jawaii_serenade_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("jawaii_serenade_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -296,13 +296,13 @@ EfstActionMessage CEfstAction_JAWAII_SERENADE::GetEfstEndMessage() {
 
 // OFFSET: 0x007A3240
 // FUNCTION: fn_08992
-void CSkillAction_TR_AIN_RHAPSODY::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_AIN_RHAPSODY::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ain_rhapsody_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -339,19 +339,19 @@ EfstActionMessage CEfstAction_AIN_RHAPSODY::GetEfstEndMessage() {
 
 // OFFSET: 0x007A3600
 // FUNCTION: fn_08997
-void CSkillAction_TR_GEF_NOCTURN::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_GEF_NOCTURN::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("gef_nocturn_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("gef_nocturn_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -388,19 +388,19 @@ EfstActionMessage CEfstAction_GEF_NOCTURN::GetEfstEndMessage() {
 
 // OFFSET: 0x007A3AE0
 // FUNCTION: fn_09002
-void CSkillAction_TR_RHYTHMICAL_WAVE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_RHYTHMICAL_WAVE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("rhythmical_wave_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("rhythmical_wave_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -442,13 +442,13 @@ void CSkillAction_TR_METALIC_FURY::OnSkillEffect(int level, CGameActor* source, 
 
 // OFFSET: 0x007A4300
 // FUNCTION: fn_09007
-void CSkillAction_TR_MYSTIC_SYMPHONY::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_MYSTIC_SYMPHONY::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("mysticsymphony_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -507,19 +507,19 @@ int CSkillAction_TR_RHYTHMSHOOTING::GetSkillAttackMotion() {
 
 // OFFSET: 0x007A4970
 // FUNCTION: fn_09015
-void CSkillAction_TR_RHYTHMSHOOTING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_RHYTHMSHOOTING::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("rhythmshooting_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("rhythmshooting_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -551,19 +551,19 @@ void CSkillAction_TR_RHYTHMSHOOTING::OnNotifySkill(CGameActor*, CGameActor* targ
 
 // OFFSET: 0x007A4F80
 // FUNCTION: fn_09018
-void CSkillAction_TR_ROKI_CAPRICCIO::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_ROKI_CAPRICCIO::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("roki_capriccio_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("roki_capriccio_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -580,19 +580,19 @@ void CSkillAction_TR_ROKI_CAPRICCIO::OnSkillEffect(int level, CGameActor* source
 
 // OFFSET: 0x007A53C0
 // FUNCTION: fn_09020
-void CSkillAction_TR_ROSEBLOSSOM::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_TR_ROSEBLOSSOM::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("roseblossom_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
           source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("roseblossom_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         )) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }

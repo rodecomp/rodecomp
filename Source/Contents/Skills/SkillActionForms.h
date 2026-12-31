@@ -38,7 +38,7 @@ class CSkillAction_Earthing : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
@@ -46,7 +46,7 @@ class CSkillAction_Icing : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
   void SpawnIcing(CGameActor* target);
 };
@@ -55,7 +55,7 @@ class CSkillAction_Thundering : public CSkillAction {
 public:
   int GetSkillCastMotion() override;
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
   virtual void PlayThunderEffect(CGameActor* source) = 0;
 };

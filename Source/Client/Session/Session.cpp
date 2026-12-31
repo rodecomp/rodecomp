@@ -130,10 +130,10 @@ void CSession::SetPartyJobLevel(std::uint32_t accountId, std::uint16_t job, std:
 
 // OFFSET: 0x00DD8070
 // FUNCTION: fn_23303
-void CSession::SetPartyRole(std::uint32_t accountId, int leader) {
+void CSession::SetPartyRole(std::uint32_t accountId, int role) {
   for (MessengerMember& member : this->m_partyMembers) {
     if (member.accountId == accountId) {
-      member.leader = leader;
+      member.role = role;
       return;
     }
   }
@@ -213,7 +213,7 @@ void CSession::RemoveEquipment() {
 
 // OFFSET: 0x00DD8750
 // FUNCTION: fn_23311
-void CSession::ResetSlots() {
+void CSession::ClearExchangeItems() {
   this->exchangeMoney = 0;
   for (int i = 0; i < 10; ++i) {
     this->m_exchangeItems[i].quantity = 0;
@@ -465,7 +465,7 @@ void CSession::LoadOptionInfo() {
 
   Singleton<CGameSettingsMgr>::GetInstance();
   ::SetOption(LookupMessage(MSI_EXPAND_SIGHT), this->GetOptionInteger(LookupMessage(MSI_EXPAND_SIGHT), 0) != 0);
-  g_serviceOptionJitterScale = g_serviceOptions.Get(TT_EXPAND_SIGHT_ON_OFF) ? 480.0f : 400.0f;
+  g_outdoorCameraMaxDistance = g_serviceOptions.Get(TT_EXPAND_SIGHT_ON_OFF) ? 480.0f : 400.0f;
 
   if (g_outdoorCameraPitch < -65.0f) {
     g_outdoorCameraPitch = -65.0f;
@@ -477,12 +477,12 @@ void CSession::LoadOptionInfo() {
     g_outdoorCameraDistance = g_cameraMinDistance;
   }
 
-  if (g_outdoorCameraDistance > g_serviceOptionJitterScale) {
-    g_outdoorCameraDistance = g_serviceOptionJitterScale;
+  if (g_outdoorCameraDistance > g_outdoorCameraMaxDistance) {
+    g_outdoorCameraDistance = g_outdoorCameraMaxDistance;
   }
 
   g_skinInfo.m_name = this->GetOptionString("SkinName", "<Basic Skin>");
-  this->monsterInfoEnabled = g_serviceOptions.Get(TT_ATTACK_SNAP_ON_OFF);
+  this->monsterSnapEnabled = g_serviceOptions.Get(TT_ATTACK_SNAP_ON_OFF);
   g_session.m_showBattleFieldIcon = this->GetOptionInteger("ShowBattleFieldIcon", 1) != 0;
   Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(ConfineCursor, "MouseExclusive");
 
@@ -556,7 +556,7 @@ void CSession::LoadOptionInfo() {
 
   this->m_lockItemDrop = this->GetOptionInteger("bLockItemDropFromItemWnd", 0) != 0;
   this->m_skipPriceWarning = this->GetOptionInteger("bWarningPriceCheck", 0) == 0;
-  this->m_muteSellSound = this->GetOptionInteger("bSoundEffectInItemSellWnd", 0) == 0;
+  this->m_playSellSound = this->GetOptionInteger("bSoundEffectInItemSellWnd", 0) == 0;
   this->m_guildMemberListSort = this->GetOptionInteger("bGuildMemberListSort", 1) != 0;
   this->m_blockPrivateTab = this->GetOptionInteger("bBlockPrivateTab", 0) != 0;
   this->m_itemDefaultSort = this->GetOptionInteger("bItemDefaultSort", 0) != 0;
@@ -610,8 +610,8 @@ int CSession::IsExchangeItemListFull() {
 // FUNCTION: fn_23633
 void CSession::ClearNewItemMarks() {
   for (auto it = this->m_inventoryItems.begin(); it != this->m_inventoryItems.end(); ++it) {
-    if (it->selected == 1) {
-      it->selected = 0;
+    if (it->isNew == 1) {
+      it->isNew = 0;
     }
   }
 }
@@ -729,8 +729,8 @@ bool CSession::IsPlayerPerformerJob(int) const {
 
 // OFFSET: 0x00E3D240
 // FUNCTION: fn_24183
-bool CSession::IsHeadReplacingHeadgear(int job) const {
-  switch (job) {
+bool CSession::IsHeadReplacingHeadgear(int viewId) const {
+  switch (viewId) {
   case JT_IMPERIAL_GUARD_CHICKEN_SPRITE:
   case JT_WISH_MAIDEN:
   case JT_I_G_RAKE_SCARABA:
@@ -1359,7 +1359,7 @@ const char* CSession::GetAttrWaveName(int element) {
 // OFFSET: 0x00DDC240
 // FUNCTION: fn_50889
 std::string CSession::GetBodyPalName() {
-  return g_equipmentResourceMgr->GetBodyPalName(this->m_job, this->cachedSex, this->m_bodyStyle, 0, 0, 0);
+  return g_equipmentResourceMgr->GetBodyPalName(this->m_job, this->cachedSex, this->m_bodyPalette, 0, 0, 0);
 }
 
 // OFFSET: 0x00DDD200
@@ -2295,7 +2295,7 @@ std::uint16_t CSession::GetShopItemWeightByItemId(const ITEM_INFO& item) const {
   for (std::list<ITEM_INFO>::const_iterator it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
     const int itemId = std::atoi(it->itemId.c_str());
     if (itemId == std::atoi(item.itemId.c_str())) {
-      return it->priceFactor;
+      return it->weight;
     }
   }
 
@@ -2307,7 +2307,7 @@ std::uint16_t CSession::GetShopItemWeightByItemId(const ITEM_INFO& item) const {
 std::uint16_t CSession::GetShopItemWeight(const ITEM_INFO& item) const {
   for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
     if (it->itemIndex == item.itemIndex) {
-      return it->priceFactor;
+      return it->weight;
     }
   }
 
@@ -2843,7 +2843,7 @@ void CSession::RefreshMerchantMirrorItemWindow(int type) {
 // OFFSET: 0x00DFF120
 // FUNCTION: fn_23610
 void CSession::UpdateMonsterSnap(int enabled) {
-  this->monsterInfoEnabled = g_serviceOptions.Get(enabled ? 45 : 46);
+  this->monsterSnapEnabled = g_serviceOptions.Get(enabled ? 45 : 46);
 }
 
 // OFFSET: 0x00DFF150
@@ -3659,9 +3659,9 @@ std::pair<int, int> CSession::GetModifiedItemSkillEntry(unsigned int index, int 
   const unsigned int itemIndex = index;
   auto name = this->m_modifiedItemSkillListIds.find(std::string(this->m_navigationPlayerMap));
   if (name != this->m_modifiedItemSkillListIds.end()) {
-    auto shop = this->m_modifiedItemSkillLists.find(name->second);
-    if (shop != this->m_modifiedItemSkillLists.end() && shop->second.items.size() > itemIndex) {
-      std::map<int, std::pair<int, int>>* entries[1] = {&shop->second.items[itemIndex]};
+    auto list = this->m_modifiedItemSkillLists.find(name->second);
+    if (list != this->m_modifiedItemSkillLists.end() && list->second.items.size() > itemIndex) {
+      std::map<int, std::pair<int, int>>* entries[1] = {&list->second.items[itemIndex]};
       auto entry = entries[0]->find(key);
       if (entry != entries[0]->end()) {
         return entry->second;
@@ -4038,7 +4038,7 @@ void CSession::Init() {
   this->m_timeAttackCountdown = 0;
   this->m_timeAttackEnd = 0;
   this->m_timeAttackVisible = 0;
-  this->m_serviceOption229 = 0;
+  this->m_minEffectOption = 0;
   this->m_isPlayerCombatMap = 0;
   this->m_isPvpZone = 0;
   this->partyBlocked = 0;
@@ -4167,15 +4167,15 @@ void CSession::Init() {
   this->m_mileageWndPoint = 0;
   this->m_mileageWndElapsed = 0;
   this->m_mileageWndBonus = 1;
-  this->m_muteSellSound = true;
+  this->m_playSellSound = true;
   this->achievements.clear();
   this->achievementScore = 0;
   this->achievementLevel = 0;
   this->achievementCompleted = 0;
   this->achievementTotal = 0;
-  this->jobTitles.clear();
+  this->titleIds.clear();
   this->newTitleIds.clear();
-  this->jobTitle = 0;
+  this->titleId = 0;
   this->trackedAchievements.clear();
   this->dressUpState = 0;
   this->m_bodyCostume = 0;
@@ -4277,7 +4277,7 @@ void CSession::InitVariables() {
   this->partyExpShare = 0;
   this->partyItemCollect = PARTY_ITEM_PICKUP_INDIVIDUAL;
   this->partyItemDistribute = PARTY_ITEM_SHARE_INDIVIDUAL;
-  this->monsterInfoEnabled = 1;
+  this->monsterSnapEnabled = 1;
   this->battleMode = 0;
   this->battleChat = 0;
   this->battleModeDisabled = 0;
@@ -7468,12 +7468,12 @@ void CSession::InitResourceNameTables() {
   this->m_palJobNames[JT_HANBOK] = "HANBOK";
   this->m_palJobNames[JT_OKTOBERFEST] = "OKTOBERFEST";
   this->m_palJobNames[JT_SUMMER2] = "SUMMER2";
-  this->m_robeNames.resize(5, "");
-  this->m_robeNames[0] = "";
-  this->m_robeNames[1] = "_가드";
-  this->m_robeNames[3] = "_쉴드";
-  this->m_robeNames[4] = "_미러쉴드";
-  this->m_robeNames[2] = "_버클러";
+  this->m_shieldNames.resize(5, "");
+  this->m_shieldNames[0] = "";
+  this->m_shieldNames[1] = "_가드";
+  this->m_shieldNames[3] = "_쉴드";
+  this->m_shieldNames[4] = "_미러쉴드";
+  this->m_shieldNames[2] = "_버클러";
   this->m_palJobNames[JT_DANCER_B - JOB_SPRITE_INDEX_OFFSET] = "무희바지";
   this->m_palJobNames[JT_LION_CRUSADER_B - JOB_SPRITE_INDEX_OFFSET] = "사자크루세이더";
   this->m_palJobNames[JT_OSTRICH_DANCER_B - JOB_SPRITE_INDEX_OFFSET] = "dancer_b_riding";

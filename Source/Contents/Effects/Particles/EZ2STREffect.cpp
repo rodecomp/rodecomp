@@ -19,7 +19,7 @@
 // OFFSET: 0x00B51810
 // FUNCTION: fn_19030
 CEZ2STREffect::CEZ2STREffect()
-    : CEffect(EF_NONE), particle(nullptr), name("빨간포션.str"), fadePulse(0), overlayColor(0), followCamera(0), cameraAngle(0.0), jobScaled(0) {
+    : CEffect(EF_NONE), particle(nullptr), name("빨간포션.str"), adjustPositionWhenShrunk(0), overlayColor(0), followCamera(0), cameraAngle(0.0), jobScaled(0) {
 }
 
 // OFFSET: 0x00B51950
@@ -1606,7 +1606,7 @@ bool CEZ2STREffect::ApplyHeadOffset(CEZ2STRParticle* particle) {
     }
 
     float factor = g_session.GetBabyScale(actor->GetEffectiveJob(-1));
-    if (static_cast<bool>((actor->render.flags >> 4) & 1) && this->fadePulse == 1) {
+    if (static_cast<bool>((actor->render.flags >> 4) & 1) && this->adjustPositionWhenShrunk == 1) {
       float scale = 1.0f;
       actor->ScaleByShrink(scale);
       factor = scale * factor;
@@ -5472,12 +5472,12 @@ void CEZ2STREffect::OnProcess() {
 
   if (this->jobScaled == 1 && actor->GetMonsterTransformJob() <= 0) {
     float factor = g_session.GetBabyScale(actor->GetEffectiveJob(-1));
-    if (this->fadePulse == 1) {
+    if (this->adjustPositionWhenShrunk == 1) {
       actor->ScaleByShrink(factor);
     }
     CEZ2STRParticle* particle = this->particle;
-    float extent[2];
-    const float* shift = actor->GetHeadDisplacement(extent);
+    float displacement[2];
+    const float* shift = actor->GetHeadDisplacement(displacement);
     const float scaled[2] = {factor * shift[0], factor * shift[1]};
     particle->m_shiftX = scaled[0];
     particle->m_shiftY = scaled[1];
@@ -5684,7 +5684,7 @@ void CEZ2STREffect::Open() {
     particle->m_followActor = adjustSize;
     bool adjustPosition = false;
     g_session.m_hotkeyScript->Call("IsAdjustPositionWhenShrinkState", "d>b", this->id - EF_HAT_EFFECT_BASE, &adjustPosition);
-    this->fadePulse = adjustPosition;
+    this->adjustPositionWhenShrunk = adjustPosition;
   }
 
   switch (this->id) {

@@ -13,12 +13,12 @@ class TextureCache {
 public:
   TextureCache();
   ~TextureCache();
-  CTexture* Load(const char* name, int option, bool fullSize, bool dynamic, bool renderTarget);
+  CTexture* Load(const char* name, int option, bool fullSize, bool allowMipmaps, bool renderTarget);
   CTexture* Default();
-  CTexture* Create(const char* name, int option, bool fullSize, bool dynamic, bool renderTarget);
-  CTexture* CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool dynamic, bool renderTarget);
+  CTexture* Create(const char* name, int option, bool fullSize, bool allowMipmaps, bool renderTarget);
+  CTexture* CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool allowMipmaps, bool renderTarget);
   CTexture*
-  CreateFromPixels(int width, int height, const std::uint32_t* pixels, int format, int option, bool fullSize, bool dynamic, bool renderTarget);
+  CreateFromPixels(int width, int height, const std::uint32_t* pixels, int format, int option, bool fullSize, bool allowMipmaps, bool renderTarget);
   void Remove(CTexture* texture);
   void Clear();
   void ClearUnused();

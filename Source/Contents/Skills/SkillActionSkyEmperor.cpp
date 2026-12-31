@@ -13,13 +13,13 @@ public:
 class CSkillAction_SKE_ALL_IN_THE_SKY : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnTargetSkillCast(CGameActor* source, CGameActor* target, int delay) override;
 };
 
 class CSkillAction_SKE_ENCHANTING_SKY : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
 };
 
 class CEfstAction_SKY_ENCHANT : public CEfstAction {
@@ -39,7 +39,7 @@ public:
 class CSkillAction_SKE_SKY_MOON : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -117,14 +117,14 @@ public:
 class CSkillAction_SKE_MIDNIGHT_KICK : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_SKE_DAWN_BREAK : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -132,7 +132,7 @@ class CSkillAction_SKE_TWINKLING_GALAXY : public CSkillAction {
 public:
   bool KeepSkillAttackMotion(int argument) override;
   bool KeepSkillAttackSpeed() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
 };
 
 class CSkillObjectAction_SKE_TWINKLING_GALAXY : public CSkillObjectAction {
@@ -143,7 +143,7 @@ public:
 class CSkillAction_SKE_STAR_BURST : public CSkillAction {
 public:
   bool KeepSkillAttackMotion(int argument) override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
 };
 
 class CEfstAction_STAR_BURST : public CEfstAction {
@@ -157,7 +157,7 @@ class CSkillAction_SKE_STAR_CANNON : public CSkillAction {
 public:
   bool KeepSkillAttackMotion(int argument) override;
   bool KeepSkillAttackSpeed() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
 };
 
 // OFFSET: 0x007975A0
@@ -176,9 +176,9 @@ int CSkillAction_SKE_ALL_IN_THE_SKY::GetSkillAttackMotion() {
 
 // OFFSET: 0x00797600
 // FUNCTION: fn_08817
-void CSkillAction_SKE_ALL_IN_THE_SKY::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SKE_ALL_IN_THE_SKY::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N8, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N8, castDelay / 16);
   }
 }
 
@@ -193,9 +193,9 @@ void CSkillAction_SKE_ALL_IN_THE_SKY::OnTargetSkillCast(CGameActor* source, CGam
 
 // OFFSET: 0x007977B0
 // FUNCTION: fn_08819
-void CSkillAction_SKE_ENCHANTING_SKY::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SKE_ENCHANTING_SKY::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL_N2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N2, castDelay / 16);
   }
 }
 
@@ -277,17 +277,17 @@ int CSkillAction_SKE_SKY_MOON::GetSkillAttackMotion() {
 
 // OFFSET: 0x00798240
 // FUNCTION: fn_08827
-void CSkillAction_SKE_SKY_MOON::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SKE_SKY_MOON::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("sky_moon_cast"),
                                              vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("sky_moon_cast_bottom"),
                                              vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
-      effect->SetLifeTime(level);
+      effect->SetLifeTime(castDelay);
     }
   }
 }
@@ -586,9 +586,9 @@ int CSkillAction_SKE_MIDNIGHT_KICK::GetSkillAttackMotion() {
 
 // OFFSET: 0x0079B170
 // FUNCTION: fn_08857
-void CSkillAction_SKE_MIDNIGHT_KICK::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SKE_MIDNIGHT_KICK::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, castDelay / 16);
   }
 }
 
@@ -609,9 +609,9 @@ int CSkillAction_SKE_DAWN_BREAK::GetSkillAttackMotion() {
 
 // OFFSET: 0x0079B330
 // FUNCTION: fn_08860
-void CSkillAction_SKE_DAWN_BREAK::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SKE_DAWN_BREAK::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, castDelay / 16);
   }
 }
 
@@ -638,9 +638,9 @@ bool CSkillAction_SKE_TWINKLING_GALAXY::KeepSkillAttackSpeed() {
 
 // OFFSET: 0x0079B4F0
 // FUNCTION: fn_08864
-void CSkillAction_SKE_TWINKLING_GALAXY::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SKE_TWINKLING_GALAXY::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BLUECASTING, level / 16);
+    source->LaunchEffect(EF_BLUECASTING, castDelay / 16);
   }
 }
 
@@ -660,9 +660,9 @@ bool CSkillAction_SKE_STAR_BURST::KeepSkillAttackMotion(int argument) {
 
 // OFFSET: 0x0079B580
 // FUNCTION: fn_08867
-void CSkillAction_SKE_STAR_BURST::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SKE_STAR_BURST::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BLUECASTING, level / 16);
+    source->LaunchEffect(EF_BLUECASTING, castDelay / 16);
   }
 }
 
@@ -702,9 +702,9 @@ bool CSkillAction_SKE_STAR_CANNON::KeepSkillAttackSpeed() {
 
 // OFFSET: 0x0079B670
 // FUNCTION: fn_08873
-void CSkillAction_SKE_STAR_CANNON::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_SKE_STAR_CANNON::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BLUECASTING, level / 16);
+    source->LaunchEffect(EF_BLUECASTING, castDelay / 16);
   }
 }
 

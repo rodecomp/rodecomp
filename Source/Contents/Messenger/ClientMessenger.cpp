@@ -104,7 +104,7 @@ bool EquipmentPropertyDefinition::IsValid() const {
 // OFFSET: 0x006A1AA0
 // FUNCTION: fn_06013
 EquipmentProperties::CEquipmentPropertiesMgr::CEquipmentPropertiesMgr()
-    : loadValid(1), unknown_0010(-1), shopId(-1), store(new EquipmentPropertyStore), currentEquipment(0), notifyWindow(0) {
+    : loadValid(1), unknown_0010(-1), modifiedItemSkillListId(-1), store(new EquipmentPropertyStore), currentEquipment(0), notifyWindow(0) {
 }
 
 // OFFSET: 0x006ABE90
@@ -155,8 +155,8 @@ EquipmentProperties::CEquipmentPropertiesMgr::~CEquipmentPropertiesMgr() {
 
 // OFFSET: 0x00DDE720
 // FUNCTION: fn_23398
-SessionShop* CSession::FindModifiedItemSkillList(const int& shopId) {
-  const auto found = this->m_modifiedItemSkillLists.find(shopId);
+SessionShop* CSession::FindModifiedItemSkillList(const int& listId) {
+  const auto found = this->m_modifiedItemSkillLists.find(listId);
   if (found == this->m_modifiedItemSkillLists.end()) {
     return nullptr;
   }
@@ -166,8 +166,8 @@ SessionShop* CSession::FindModifiedItemSkillList(const int& shopId) {
 // OFFSET: 0x006AC2A0
 // FUNCTION: fn_06172
 const unsigned int& EquipmentProperties::CEquipmentPropertiesMgr::GetAddDamageSkillId(const unsigned int& key) {
-  auto found = this->constantValues.find(key);
-  if (this->constantValues.end() == found) {
+  auto found = this->addDamageSkillIds.find(key);
+  if (this->addDamageSkillIds.end() == found) {
     return key;
   }
   return found->second;
@@ -976,7 +976,7 @@ std::unordered_map<int, EquipmentValueC>& EquipmentProperties::CEquipmentPropert
 // OFFSET: 0x006B0120
 // FUNCTION: fn_06190
 bool EquipmentProperties::CEquipmentPropertiesMgr::IsIgnoredProperty(const std::uint64_t& key) {
-  return this->functionPairs.contains(key);
+  return this->ignoredPropertyHashes.contains(key);
 }
 
 // OFFSET: 0x006B0170
@@ -1018,7 +1018,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadADSkill() {
           ShowErrorDialog(fmt::format("{0} table has invalid value({1})", name, static_cast<int>(result)), 0);
         }
         if (this->loadValid) {
-          this->constantValues.emplace(key, value);
+          this->addDamageSkillIds.emplace(key, value);
         }
       }
       lua_settop(state, -2);
@@ -1254,7 +1254,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadIgnoreEquipmentProperties
         for (auto condition = conditions.cbegin(); condition != conditions.cend(); ++condition) {
           text = fmt::format("{0} arg{1}:{2}", text, condition->first, condition->second);
         }
-        this->functionPairs.insert(HashName(text.c_str()));
+        this->ignoredPropertyHashes.insert(HashName(text.c_str()));
       }
 
       this->loadValid &= valid;
@@ -1888,8 +1888,8 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshExpansion(const int& k
 // OFFSET: 0x006B7390
 // FUNCTION: fn_06206
 void EquipmentProperties::CEquipmentPropertiesMgr::RefreshActiveWearables() {
-  const int shopId = g_session.FindModifiedItemSkillListId("");
-  if (this->shopId != shopId) {
+  const int listId = g_session.FindModifiedItemSkillListId("");
+  if (this->modifiedItemSkillListId != listId) {
     for (auto& entry : this->wearables) {
       const bool previous = entry.second->IsActive();
       this->m_dirty |= entry.second->UpdateActive();
@@ -1908,7 +1908,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshActiveWearables() {
       }
     }
   }
-  this->shopId = shopId;
+  this->modifiedItemSkillListId = listId;
   this->NotifyWindow();
 }
 
@@ -3523,35 +3523,35 @@ int GetEquipRefine(lua_State* state) {
 }
 
 #pragma pack(push, 1)
-struct ShopItemPacketEntry {
+struct ModifiedItemSkillPacketEntry {
   /* 0000 */ std::uint8_t index;
   /* 0001 */ int itemId;
   /* 0005 */ int first;
   /* 0009 */ int second;
 };
 
-struct ShopItemListPacket {
+struct ModifiedItemSkillListPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::int16_t length;
   /* 0004 */ std::uint8_t flag;
-  /* 0005 */ ShopItemPacketEntry entries[1];
+  /* 0005 */ ModifiedItemSkillPacketEntry entries[1];
 };
 #pragma pack(pop)
 
-static_assert(sizeof(ShopItemPacketEntry) == 13);
-static_assert(offsetof(ShopItemListPacket, entries) == 5);
+static_assert(sizeof(ModifiedItemSkillPacketEntry) == 13);
+static_assert(offsetof(ModifiedItemSkillListPacket, entries) == 5);
 
 // OFFSET: 0x00D75840
 // FUNCTION: fn_22148
 void CGameMode::ReceiveModifiedItemSkillList(const unsigned char* data) {
-  const ShopItemListPacket* packet = reinterpret_cast<const ShopItemListPacket*>(data);
-  const int count = (packet->length - offsetof(ShopItemListPacket, entries)) / sizeof(ShopItemPacketEntry);
-  const int shopId = g_session.FindModifiedItemSkillListId("");
-  if (shopId != -1) {
-    g_session.SetModifiedItemSkillListFlag(shopId, packet->flag != 0);
+  const ModifiedItemSkillListPacket* packet = reinterpret_cast<const ModifiedItemSkillListPacket*>(data);
+  const int count = (packet->length - offsetof(ModifiedItemSkillListPacket, entries)) / sizeof(ModifiedItemSkillPacketEntry);
+  const int listId = g_session.FindModifiedItemSkillListId("");
+  if (listId != -1) {
+    g_session.SetModifiedItemSkillListFlag(listId, packet->flag != 0);
     for (int i = 0; i < count; ++i) {
-      const ShopItemPacketEntry& entry = packet->entries[i];
-      g_session.AddModifiedItemSkillEntry(shopId, entry.index, entry.itemId, entry.first, entry.second);
+      const ModifiedItemSkillPacketEntry& entry = packet->entries[i];
+      g_session.AddModifiedItemSkillEntry(listId, entry.index, entry.itemId, entry.first, entry.second);
     }
     EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshActiveWearables();
   }

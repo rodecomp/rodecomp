@@ -13,7 +13,7 @@ const char* CLanguage::LocalizedFileName(const char* name) {
     // STATIC: 0x016D3860
     // GLOBAL: gl_24372
     static char path[260];
-    std::strcpy(path, this->servicePrefix.c_str());
+    std::strcpy(path, this->languageFolder.c_str());
     std::strcat(path, name);
     const bool exists = std::strstr(name, ".txt") || std::strstr(name, ".xml") ? ResourceExists(path, 0) : ResourceMgr::Instance().Exists(path);
 

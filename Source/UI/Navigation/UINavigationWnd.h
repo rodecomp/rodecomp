@@ -22,7 +22,7 @@ class UINavigationWnd : public UIFrameWnd {
 public:
   UINavigationWnd();
   ~UINavigationWnd() override;
-  void SetRouteLineMark(int line, std::uint32_t color);
+  void SetRouteLineMark(int line, std::uint32_t mark);
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -66,8 +66,8 @@ protected:
     };
   };
   /* 0114 */ UICheckBox* m_allowGates;
-  /* 0118 */ UICheckBox* m_includeObjects;
-  /* 011C */ UICheckBox* m_allowWarps;
+  /* 0118 */ UICheckBox* m_includeScrolls;
+  /* 011C */ UICheckBox* m_allowAirships;
   /* 0120 */ UIBitmapButton* m_helpButton;
   /* 0124 */ NavigationWindowInfo* m_saved;
   /* 0128 */ UIResizer* m_resizer;

@@ -31,10 +31,10 @@ int CGameActor::GetGdid() {
 
 // OFFSET: 0x005A12C0
 // FUNCTION: fn_03046
-float* CGameActor::GetHeadDisplacement(float* extent) const {
-  extent[0] = 0.0f;
-  extent[1] = 0.0f;
-  return extent;
+float* CGameActor::GetHeadDisplacement(float* displacement) const {
+  displacement[0] = 0.0f;
+  displacement[1] = 0.0f;
+  return displacement;
 }
 
 // OFFSET: 0x005A12E0

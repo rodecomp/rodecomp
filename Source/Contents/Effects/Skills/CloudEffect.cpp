@@ -33,7 +33,7 @@ namespace {
 CCloud::CCloud()
     : CEffect(EF_NONE), driftX(0), driftTargetX(0), driftZ(0), driftTargetZ(0), phase(0), baseScale(0), alpha(0), fadeInEnd(0), fadeOutStart(0),
       red(255), green(255), blue(255), scaleBase(0), scaleRange(0), scaleAmplitude(0), fadeInStep(0), fadeOutStep(0), fadeInBase(0),
-      fadeInRange(0), fadeOutBase(0), fadeOutRange(0), offsetRangeY(0), offsetRangeX(0), offsetRangeZ(0), renderFlag(1) {
+      fadeInRange(0), fadeOutBase(0), fadeOutRange(0), offsetRangeY(0), offsetRangeX(0), offsetRangeZ(0), depthWrite(1) {
 }
 
 // OFFSET: 0x006FBAE0
@@ -98,7 +98,7 @@ void CCloud::ResetParticles() {
   int index = Random(4);
   ++index;
   cloud->SetTexture(FormatOwnedString("effect\\cloud%d.tga", index).c_str());
-  this->particle->SetDepthTest(this->renderFlag);
+  this->particle->SetDepthWrite(this->depthWrite);
 }
 
 // OFFSET: 0x006FBEC0

@@ -1566,7 +1566,7 @@ void UICashEmotionMiniWnd::EnableNext(int enabled) {
 // OFFSET: 0x007C9C40
 // FUNCTION: fn_09438
 UICashEmotionPack::UICashEmotionPack()
-    : UIWindow(0), packTitleText(nullptr), m_titleText(nullptr), packId(-1), m_limited(false) {
+    : UIWindow(0), packTitleText(nullptr), m_expiryText(nullptr), packId(-1), m_limited(false) {
 }
 
 // OFFSET: 0x007C9D60
@@ -1578,7 +1578,7 @@ UICashEmotionPack::~UICashEmotionPack() {
 // OFFSET: 0x007C9EB0
 // FUNCTION: fn_09441
 void UICashEmotionPack::ShowExpiry(__time32_t value) {
-  if (!this->m_titleText || this->m_title.empty()) {
+  if (!this->m_expiryText || this->m_expiryFormat.empty()) {
     return;
   }
 
@@ -1588,14 +1588,14 @@ void UICashEmotionPack::ShowExpiry(__time32_t value) {
   int day = expiry.Day();
   int month = expiry.Month();
   int year = expiry.Year();
-  std::string text = fmt::format(this->m_title, year, month, day, hour, minute);
-  this->m_titleText->SetTextFitted(text.c_str());
+  std::string text = fmt::format(this->m_expiryFormat, year, month, day, hour, minute);
+  this->m_expiryText->SetTextFitted(text.c_str());
 }
 
 // OFFSET: 0x007C9FE0
 // FUNCTION: fn_09442
 void UICashEmotionPack::UpdateExpiry(Timestamp* expiry) {
-  if (!expiry || !this->m_titleText || this->m_title.empty()) {
+  if (!expiry || !this->m_expiryText || this->m_expiryFormat.empty()) {
     return;
   }
 
@@ -1604,8 +1604,8 @@ void UICashEmotionPack::UpdateExpiry(Timestamp* expiry) {
   int day = expiry->Day();
   int month = expiry->Month();
   int year = expiry->Year();
-  std::string text = fmt::format(this->m_title, year, month, day, hour, minute);
-  this->m_titleText->SetTextFitted(text.c_str());
+  std::string text = fmt::format(this->m_expiryFormat, year, month, day, hour, minute);
+  this->m_expiryText->SetTextFitted(text.c_str());
 }
 
 
@@ -1672,12 +1672,12 @@ void UICashEmotionPack::OnCreate(int, int) {
     this->AddChild(this->packTitleText);
   }
 
-  this->m_titleText = new UIStaticText();
-  this->m_titleText->CreateWithSize(145, 14);
-  this->m_titleText->Move(10, 42);
-  this->m_titleText->SetColor(214, 24, 16);
-  this->m_titleText->SetFont(0, 11, 0, 0);
-  this->AddChild(this->m_titleText);
+  this->m_expiryText = new UIStaticText();
+  this->m_expiryText->CreateWithSize(145, 14);
+  this->m_expiryText->Move(10, 42);
+  this->m_expiryText->SetColor(214, 24, 16);
+  this->m_expiryText->SetFont(0, 11, 0, 0);
+  this->AddChild(this->m_expiryText);
 }
 
 // OFFSET: 0x007CA690
@@ -1801,7 +1801,7 @@ UICashEmotionPack_Purchase::~UICashEmotionPack_Purchase() {
 // OFFSET: 0x007CACE0
 // FUNCTION: fn_09459
 void UICashEmotionPack_Purchase::ShowExpiry(__time32_t expiry) {
-  if (!this->m_titleText || this->m_title.empty()) {
+  if (!this->m_expiryText || this->m_expiryFormat.empty()) {
     return;
   }
 
@@ -1812,11 +1812,11 @@ void UICashEmotionPack_Purchase::ShowExpiry(__time32_t expiry) {
     unsigned int hours = remaining / 3600;
     remaining -= hours * 3600;
     unsigned int minutes = remaining / 60;
-    std::string text = fmt::format(this->m_title, days, hours, minutes);
-    this->m_titleText->SetTextFitted(text.c_str());
+    std::string text = fmt::format(this->m_expiryFormat, days, hours, minutes);
+    this->m_expiryText->SetTextFitted(text.c_str());
   } else {
     const char* text = g_simpleStringMgr->GetString("EMSG_PERIOD_OF_LAST_TIME");
-    this->m_titleText->SetTextFitted(text);
+    this->m_expiryText->SetTextFitted(text);
   }
 
   this->SendMsg(this, UM_REFRESH, 0, 0, 0, 0);
@@ -1825,7 +1825,7 @@ void UICashEmotionPack_Purchase::ShowExpiry(__time32_t expiry) {
 // OFFSET: 0x007CAE70
 // FUNCTION: fn_09460
 void UICashEmotionPack_Purchase::UpdateExpiry(Timestamp* expiry) {
-  if (expiry && this->m_titleText && !this->m_title.empty()) {
+  if (expiry && this->m_expiryText && !this->m_expiryFormat.empty()) {
     this->ShowExpiry(expiry->seconds);
   }
 }

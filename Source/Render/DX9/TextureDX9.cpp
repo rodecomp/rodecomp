@@ -61,7 +61,7 @@ namespace {
 // OFFSET: 0x00572500
 // FUNCTION: fn_02474
 CTextureDX9::CTextureDX9(DeviceOwnerDX9& owner)
-    : m_owner(&owner), m_renderTargetUsage(false), m_dynamic(false), m_allowDynamic(false), m_renderTarget(false), m_texture(nullptr), m_surface(nullptr),
+    : m_owner(&owner), m_renderTargetUsage(false), m_autoGenerateMipmaps(false), m_allowMipmaps(false), m_renderTarget(false), m_texture(nullptr), m_surface(nullptr),
       m_description{} {
   constexpr std::uint32_t defaultTextureExtent = 1;
   this->m_textureWidth = this->m_width = defaultTextureExtent;
@@ -71,8 +71,8 @@ CTextureDX9::CTextureDX9(DeviceOwnerDX9& owner)
 
 // OFFSET: 0x005725C0
 // FUNCTION: fn_02475
-CTextureDX9::CTextureDX9(DeviceOwnerDX9& owner, int width, int height, int format, bool dynamic, bool renderTarget) : CTextureDX9(owner) {
-  this->m_allowDynamic = dynamic;
+CTextureDX9::CTextureDX9(DeviceOwnerDX9& owner, int width, int height, int format, bool allowMipmaps, bool renderTarget) : CTextureDX9(owner) {
+  this->m_allowMipmaps = allowMipmaps;
   this->m_renderTarget = renderTarget;
   this->Create(width, height, format);
   this->SetImageSize(width, height);
@@ -84,7 +84,7 @@ CTextureDX9::CTextureDX9(DeviceOwnerDX9& owner, IDirect3DTexture9* texture) : CT
   this->m_texture = texture;
   if (SUCCEEDED(texture->GetSurfaceLevel(0, &this->m_surface)) && SUCCEEDED(this->m_surface->GetDesc(&this->m_description))) {
     this->m_renderTargetUsage = (this->m_description.Usage & D3DUSAGE_RENDERTARGET) != 0;
-    this->m_dynamic = (this->m_description.Usage & D3DUSAGE_AUTOGENMIPMAP) != 0;
+    this->m_autoGenerateMipmaps = (this->m_description.Usage & D3DUSAGE_AUTOGENMIPMAP) != 0;
     this->m_textureWidth = this->m_description.Width;
     this->m_textureHeight = this->m_description.Height;
 
@@ -185,15 +185,15 @@ bool CTextureDX9::Create(int width, int height, int format) {
   DWORD usage = renderTarget ? 0 : D3DUSAGE_DYNAMIC;
   std::tie(this->m_textureWidth, this->m_textureHeight) = this->m_owner->AdjustTextureDimensions(width, height);
   this->m_format = format;
-  const bool mipmapped = this->m_allowDynamic && this->m_owner->dynamicTextures;
+  const bool mipmapped = this->m_allowMipmaps && this->m_owner->mipmapsEnabled;
 
   if (mipmapped) {
-    this->m_dynamic = this->m_owner->CanAutoGenerateMipmaps(nativeFormat);
+    this->m_autoGenerateMipmaps = this->m_owner->CanAutoGenerateMipmaps(nativeFormat);
   } else {
-    this->m_dynamic = false;
+    this->m_autoGenerateMipmaps = false;
   }
 
-  if (this->m_dynamic) {
+  if (this->m_autoGenerateMipmaps) {
     usage = renderTarget ? D3DUSAGE_AUTOGENMIPMAP : (D3DUSAGE_DYNAMIC | D3DUSAGE_AUTOGENMIPMAP);
   }
 
@@ -233,7 +233,7 @@ SurfaceLock CTextureDX9::Lock() {
 // OFFSET: 0x00572D50
 // FUNCTION: fn_02482
 void CTextureDX9::GenerateMipmaps() {
-  if (!this->m_dynamic && !this->m_renderTarget && this->m_texture && static_cast<int>(this->m_texture->GetLevelCount()) > 1) {
+  if (!this->m_autoGenerateMipmaps && !this->m_renderTarget && this->m_texture && static_cast<int>(this->m_texture->GetLevelCount()) > 1) {
     constexpr UINT defaultSourceLevel = UINT(-1);
     constexpr DWORD defaultMipFilter = DWORD(-1);
     D3DXFilterTexture(this->m_texture, nullptr, defaultSourceLevel, defaultMipFilter);
@@ -464,7 +464,7 @@ void CTextureDX9::Upload(int x, int y, int width, int height, const std::uint32_
   CComPtr<IDirect3DSurface9> surface;
 
   if (this->m_renderTarget) {
-    const UINT levels = !this->m_owner->dynamicTextures;
+    const UINT levels = !this->m_owner->mipmapsEnabled;
     if (FAILED(
           device->CreateTexture(this->m_textureWidth, this->m_textureHeight, levels, 0, this->m_description.Format, D3DPOOL_SYSTEMMEM, &temporary, nullptr)
         )) {

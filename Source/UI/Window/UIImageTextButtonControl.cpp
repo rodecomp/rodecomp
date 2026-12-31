@@ -81,7 +81,7 @@ void CUIImageButton::Paint() {
   }
 
   if (image) {
-    if (this->transparent) {
+    if (this->grayscale) {
       this->DrawTintedBitmap(1, 0, 0, image, true, false);
       return;
     }

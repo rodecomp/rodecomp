@@ -727,8 +727,8 @@ int UITabControl::TabAt(int x, int y) {
 // OFFSET: 0x00880BB0
 // FUNCTION: fn_11285
 const char* UIChatHisBox::LineSpeaker(unsigned int index) {
-  if (index < this->history.size() && this->history[index].size() > 0) {
-    return this->history[index].c_str();
+  if (index < this->lineSpeakers.size() && this->lineSpeakers[index].size() > 0) {
+    return this->lineSpeakers[index].c_str();
   }
   return nullptr;
 }
@@ -744,7 +744,7 @@ bool UIChatHisBox::IsTransmitMouseInput() {
 void UIChatHisBox::Clear() {
   UIListBox::Clear();
   this->lineColors.erase(this->lineColors.begin(), this->lineColors.end());
-  this->history.erase(this->history.begin(), this->history.end());
+  this->lineSpeakers.erase(this->lineSpeakers.begin(), this->lineSpeakers.end());
 }
 
 // OFFSET: 0x0087F520
@@ -1452,11 +1452,11 @@ void UIChatHisBox::DropOldestLines() {
   }
   this->lineColors.resize(half);
 
-  half = this->history.size() / 2;
+  half = this->lineSpeakers.size() / 2;
   for (unsigned int index = 0; index < half; ++index) {
-    this->history[index] = this->history[index + half];
+    this->lineSpeakers[index] = this->lineSpeakers[index + half];
   }
-  this->history.resize(half);
+  this->lineSpeakers.resize(half);
 
   this->UpdateScrollBar();
 }
@@ -1508,7 +1508,7 @@ void UIChatHisBox::ClearItemTags() {
 void UIChatHisBox::ResetContents() {
   this->historyTexts.clear();
   this->historyColors.clear();
-  this->historyItemIds.clear();
+  this->historySpeakers.clear();
   this->Clear();
   this->ClearItemTags();
   this->ShiftNaviLinks();
@@ -1529,11 +1529,11 @@ void UIChatHisBox::DropOldestRecords() {
   }
   this->historyColors.resize(half);
 
-  half = this->historyItemIds.size() / 2;
+  half = this->historySpeakers.size() / 2;
   for (unsigned int index = 0; index < half; ++index) {
-    this->historyItemIds[index] = this->historyItemIds[index + half];
+    this->historySpeakers[index] = this->historySpeakers[index + half];
   }
-  this->historyItemIds.resize(half);
+  this->historySpeakers.resize(half);
 
   this->RebuildLines();
 }
@@ -2552,7 +2552,7 @@ void UIChatHisBox::AddItemLinkLine(const char* text, unsigned long& color, int m
     wrapped[line] = this->CreateItemLinkButtons(wrapped[line].c_str(), source);
     if (line > 0) {
       this->lineColors.push_back(color);
-      this->history.push_back("");
+      this->lineSpeakers.push_back("");
     }
     this->UIListBox::AddLine(wrapped[line].c_str());
   }

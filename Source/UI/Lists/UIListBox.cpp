@@ -27,7 +27,7 @@ UIListBox::~UIListBox() = default;
 // OFFSET: 0x008711A0
 // FUNCTION: fn_51362
 UIListBoxNavi::~UIListBoxNavi() {
-  this->lineColors.clear();
+  this->lineMarks.clear();
 }
 
 // OFFSET: 0x00871480
@@ -148,12 +148,12 @@ void UIListBox::Resize(int width, int height) {
 
 // OFFSET: 0x008750D0
 // FUNCTION: fn_11197
-void UIChatHisBox::AddTextWrapped(const char* text, unsigned long color, const char* style) {
+void UIChatHisBox::AddTextWrapped(const char* text, unsigned long color, const char* speaker) {
   std::vector<std::string> lines;
   const int width = this->verticalBar ? (this->geometry.width - 16) : this->geometry.width;
 
   if (GetNavigationLinkParser()->HasLink(std::string(text))) {
-    this->AddText(text, color, style);
+    this->AddText(text, color, speaker);
     return;
   }
 
@@ -164,7 +164,7 @@ void UIChatHisBox::AddTextWrapped(const char* text, unsigned long color, const c
     char* copy = new char[length + 1];
     std::strcpy(copy, lines[index].c_str());
     copy[length] = 0;
-    this->AddText(copy, color, style);
+    this->AddText(copy, color, speaker);
     delete[] copy;
   }
 }
@@ -212,7 +212,7 @@ void UIChatHisBox3::AddText(const char* text, unsigned long color) {
 
 // OFFSET: 0x00875520
 // FUNCTION: fn_11199
-void UIChatHisBox::AddText(const char* text, unsigned long color, const char* style) {
+void UIChatHisBox::AddText(const char* text, unsigned long color, const char* speaker) {
   bool atBottom;
   if (this->verticalOverflow != 0) {
     atBottom = this->topLine == ((static_cast<int>(this->lines.size()) - this->geometry.height / this->lineHeight) + this->bottomMargin);
@@ -226,10 +226,10 @@ void UIChatHisBox::AddText(const char* text, unsigned long color, const char* st
     this->DropOldestLines();
   }
 
-  if (style) {
-    this->history.push_back(std::string(style));
+  if (speaker) {
+    this->lineSpeakers.push_back(std::string(speaker));
   } else {
-    this->history.push_back("");
+    this->lineSpeakers.push_back("");
   }
   this->lineColors.push_back(color);
 
@@ -533,7 +533,7 @@ int UIListBox::TextLength() {
 void UIChatHisBox::CopyHistory(const UIChatHisBox& other) {
   this->historyTexts = other.historyTexts;
   this->historyColors = other.historyColors;
-  this->historyItemIds = other.historyItemIds;
+  this->historySpeakers = other.historySpeakers;
   this->RebuildLines();
 }
 

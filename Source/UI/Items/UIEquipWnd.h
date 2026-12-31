@@ -33,8 +33,8 @@ public:
   /* 00B8 */ int m_highlight[3];
   /* 00C4 */ int m_restoreHeight;
   /* 00C8 */ EquipWndInfo* m_placement;
-  /* 00CC */ UIBitmapButton* m_viewButton;
-  /* 00D0 */ UIBitmapButton* m_otherButton;
+  /* 00CC */ UIBitmapButton* m_optionOffButton;
+  /* 00D0 */ UIBitmapButton* m_cartButton;
   /* 00D4 */ std::uint32_t m_updateTick;
   /* 00D8 */ int contentOffset;
   /* 00DC */ UICheckBox* allowViewCheck;
@@ -49,7 +49,7 @@ public:
   /* 0104 */ int lowerHeadgear;
   /* 0108 */ int upperHeadgear;
   /* 010C */ int middleHeadgear;
-  /* 0110 */ int bodyStyle;
+  /* 0110 */ int bodyPalette;
   /* 0114 */ int headPalette;
   /* 0118 */ int robeId;
   /* 011C */ int costumeJob;

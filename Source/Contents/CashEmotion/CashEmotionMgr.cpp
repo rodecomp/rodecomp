@@ -114,7 +114,7 @@ template <> template <> constexpr decltype(auto) std::_Ref_fn<CashEmotionPackOrd
 // OFFSET: 0x00596430
 // FUNCTION: fn_02915
 CCashEmotionMgr::CCashEmotionMgr()
-    : m_enabled(true), m_action(nullptr), basePackId(0), packs{}, m_emotionsByPack{}, emotionOrder{}, m_packNames{}, actIds{},
+    : m_enabled(true), m_action(nullptr), basePackId(0), packs{}, m_emotionsByPack{}, emotionOrder{}, m_actNames{}, actIds{},
       m_commands{}, packOrder{} {
 }
 
@@ -138,7 +138,7 @@ void CCashEmotionMgr::Reset() {
   this->m_emotionsByPack.clear();
   this->emotionOrder.clear();
   this->m_searchIndex.clear();
-  this->m_packNames.clear();
+  this->m_actNames.clear();
   this->actIds.clear();
   this->m_lastActId = 0;
   this->m_sprNames.clear();
@@ -284,7 +284,7 @@ void CCashEmotionMgr::UpdateChatSuggestions(const char* command) {
 // OFFSET: 0x00599840
 // FUNCTION: fn_45457
 int CCashEmotionMgr::GetActFilePath(const char* name, bool add) {
-  return this->RegisterFileName(this->actIds, this->m_packNames, [this]() { return ++this->m_lastActId; }, name, add);
+  return this->RegisterFileName(this->actIds, this->m_actNames, [this]() { return ++this->m_lastActId; }, name, add);
 }
 
 // OFFSET: 0x0059A560
@@ -300,8 +300,8 @@ const char* CCashEmotionMgr::FindFileName(CashEmotionFileNames& names, int id) {
 
 // OFFSET: 0x005998C0
 // FUNCTION: fn_02943
-const char* CCashEmotionMgr::GetActFileName(int packId) {
-  return this->FindFileName(this->m_packNames, packId);
+const char* CCashEmotionMgr::GetActFileName(int actId) {
+  return this->FindFileName(this->m_actNames, actId);
 }
 
 // OFFSET: 0x00599930
@@ -1494,15 +1494,15 @@ int CCashEmotionMgr::InsertPackInfo(lua_State* state) {
 
 // OFFSET: 0x007CA8F0
 // FUNCTION: fn_09454
-void UICashEmotionPack::SetExpiryFormat(const char* title) {
-  if (title) {
-    this->m_title = title;
+void UICashEmotionPack::SetExpiryFormat(const char* format) {
+  if (format) {
+    this->m_expiryFormat = format;
   } else {
-    this->m_title.clear();
+    this->m_expiryFormat.clear();
   }
 
-  if (this->m_titleText) {
-    this->m_titleText->Show(!this->m_title.empty());
+  if (this->m_expiryText) {
+    this->m_expiryText->Show(!this->m_expiryFormat.empty());
   }
 }
 
@@ -1712,7 +1712,7 @@ CBarterMarketItemMgr::~CBarterMarketItemMgr()
 void CBarterMarketItemMgr::RefreshRequiredItems()
 {
   this->totals.clear();
-  for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
+  for (std::list<BarterMarketItem>::iterator it = this->purchaseItems.begin(); it != this->purchaseItems.end(); ++it) {
     std::map<int, int>::iterator found = this->totals.find(it->currencyItemId);
     int total = it->currencyAmount * it->value;
     if (found != this->totals.end()) {
@@ -1727,7 +1727,7 @@ void CBarterMarketItemMgr::RefreshRequiredItems()
 // FUNCTION: fn_03724
 void CBarterMarketItemMgr::Clear()
 {
-  this->allItems.clear();
+  this->purchaseItems.clear();
   this->items.clear();
   this->totals.clear();
 }
@@ -1764,13 +1764,13 @@ void CBarterMarketItemMgr::DestroyInstance()
 // FUNCTION: fn_46622
 void CBarterMarketItemMgr::AddPurchaseQuantity(const BarterMarketItem& item)
 {
-  std::list<BarterMarketItem>::iterator found = std::find_if(this->allItems.begin(), this->allItems.end(), [item](const BarterMarketItem& entry) {
+  std::list<BarterMarketItem>::iterator found = std::find_if(this->purchaseItems.begin(), this->purchaseItems.end(), [item](const BarterMarketItem& entry) {
     return entry.id == item.id;
   });
-  if (found != this->allItems.end()) {
+  if (found != this->purchaseItems.end()) {
     found->value += item.value;
   } else {
-    this->allItems.push_back(item);
+    this->purchaseItems.push_back(item);
   }
 }
 
@@ -1798,11 +1798,11 @@ void CBarterMarketItemMgr::TakeStockQuantity(const BarterMarketItem& item)
 // FUNCTION: fn_46624
 void CBarterMarketItemMgr::RemovePurchaseQuantity(const BarterMarketItem& item)
 {
-  for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
+  for (std::list<BarterMarketItem>::iterator it = this->purchaseItems.begin(); it != this->purchaseItems.end(); ++it) {
     if (it->id == item.id) {
       it->value -= item.value;
       if (it->value <= 0) {
-        this->allItems.erase(it);
+        this->purchaseItems.erase(it);
         UIWindow* window = g_windowMgr.LookupWindow(WID_BARTERITEMPURCHASEWND);
         if (window != NULL) {
           window->SendMsg(NULL, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -1851,10 +1851,10 @@ void CBarterMarketItemMgr::RemovePurchaseItem(const BarterMarketItem& item)
 // FUNCTION: fn_03729
 bool CBarterMarketItemMgr::HasPurchaseItemByName(std::string name)
 {
-  std::list<BarterMarketItem>::iterator found = std::find_if(this->allItems.begin(), this->allItems.end(), [name](const BarterMarketItem& item) {
+  std::list<BarterMarketItem>::iterator found = std::find_if(this->purchaseItems.begin(), this->purchaseItems.end(), [name](const BarterMarketItem& item) {
     return item.name == name;
   });
-  if (found != this->allItems.end()) {
+  if (found != this->purchaseItems.end()) {
     return true;
   }
   return false;
@@ -1895,7 +1895,7 @@ std::pair<bool, BarterMarketItem> CBarterMarketItemMgr::FindItem(int id)
 // FUNCTION: fn_03733
 std::pair<bool, BarterMarketItem> CBarterMarketItemMgr::FindPurchaseItem(int id)
 {
-  for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
+  for (std::list<BarterMarketItem>::iterator it = this->purchaseItems.begin(); it != this->purchaseItems.end(); ++it) {
     if (it->id == id) {
       return std::make_pair(true, *it);
     }
@@ -1907,21 +1907,21 @@ std::pair<bool, BarterMarketItem> CBarterMarketItemMgr::FindPurchaseItem(int id)
 // FUNCTION: fn_03734
 std::list<BarterMarketItem>* CBarterMarketItemMgr::GetPurchaseItems()
 {
-  return &this->allItems;
+  return &this->purchaseItems;
 }
 
 // OFFSET: 0x005D8160
 // FUNCTION: fn_03735
 int CBarterMarketItemMgr::GetPurchaseItemCount()
 {
-  return (int)this->allItems.size();
+  return (int)this->purchaseItems.size();
 }
 
 // OFFSET: 0x005D8170
 // FUNCTION: fn_03736
 int CBarterMarketItemMgr::GetPurchaseQuantity(int id)
 {
-  for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
+  for (std::list<BarterMarketItem>::iterator it = this->purchaseItems.begin(); it != this->purchaseItems.end(); ++it) {
     if (it->id == id) {
       return it->value;
     }
@@ -1939,7 +1939,7 @@ int CBarterMarketItemMgr::GetPurchaseQuantityByName(std::string name)
       total += item.value;
     }
   };
-  for (const BarterMarketItem& item : this->allItems) {
+  for (const BarterMarketItem& item : this->purchaseItems) {
     addValue(item);
   }
   return total;
@@ -1969,7 +1969,7 @@ std::map<int, int>* CBarterMarketItemMgr::GetRequiredItems()
 float CBarterMarketItemMgr::GetTotalWeight()
 {
   float total = 0.0f;
-  for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
+  for (std::list<BarterMarketItem>::iterator it = this->purchaseItems.begin(); it != this->purchaseItems.end(); ++it) {
     total += (float)(it->weight * it->value);
   }
   return total;

@@ -594,8 +594,8 @@ UIWindow* UIWindowMgr::LookupWindow(WindowId id) {
   case WID_CAPTCHAPREVIEWWND:
     return this->captchaPreviewWnd;
   case WID_MINIPARTYWND:
-    if (!this->snapExcluded.empty()) {
-      return this->snapExcluded.front();
+    if (!this->miniPartyWindows.empty()) {
+      return this->miniPartyWindows.front();
     }
     [[fallthrough]];
   case WID_CASHSHOP_WND:
@@ -752,7 +752,7 @@ void UIWindowMgr::ResetWindows() {
   this->buyingShopItemsWnd = 0;
   this->buyingShopPurchaseWnd = 0;
   this->monsterDisplayWnd = 0;
-  this->retainedWindows.clear();
+  this->subChatWindows.clear();
   this->seekPartyWnd = 0;
   this->seekPartyMessageWnd = 0;
   this->jobListWnd = 0;
@@ -878,7 +878,7 @@ UIWindowMgr::UIWindowMgr()
   this->gradeImageY = 0;
   this->windowHistory.clear();
   this->lastWindowId = -1;
-  this->inputSuggestionsEnabled = 0;
+  this->chatInputOpen = 0;
   this->chatModeChanged = 1;
   this->windowVisibilityState = WINDOW_VISIBILITY_UNINITIALIZED;
   this->replayControlWnd = nullptr;
@@ -998,12 +998,12 @@ void UIWindowMgr::DestroyAllWindows() {
   this->messageBoxes.erase(this->messageBoxes.begin(), this->messageBoxes.end());
   this->ResetWindows();
 
-  std::list<UIWindow*>& excluded = this->snapExcluded;
-  for (std::list<UIWindow*>::iterator it = excluded.begin(); it != excluded.end(); ++it) {
+  std::list<UIWindow*>& miniPartyWindows = this->miniPartyWindows;
+  for (std::list<UIWindow*>::iterator it = miniPartyWindows.begin(); it != miniPartyWindows.end(); ++it) {
     this->Destroy(*it);
     *it = nullptr;
   }
-  excluded.clear();
+  miniPartyWindows.clear();
 }
 
 bool ContainsValue(const std::deque<UIWindow*>& values, UIWindow* const& value);
@@ -1024,8 +1024,8 @@ void UIWindowMgr::ClearMapWindows() {
 
     for (auto entry = this->rendered.begin(); entry != this->rendered.end();) {
       bool unregistered = true;
-      for (int index = 0; index < this->retainedWindows.size(); ++index) {
-        if (*entry == this->retainedWindows[index]) {
+      for (int index = 0; index < this->subChatWindows.size(); ++index) {
+        if (*entry == this->subChatWindows[index]) {
           unregistered = false;
         }
       }
@@ -1066,10 +1066,10 @@ void UIWindowMgr::ClearMapWindows() {
 
     for (auto entry = this->retired.begin(); entry != this->retired.end();) {
       bool unregistered = true;
-      for (int index = 0; index < this->retainedWindows.size();) {
-        UIWindow* const retained = this->retainedWindows[index];
+      for (int index = 0; index < this->subChatWindows.size();) {
+        UIWindow* const subChatWindow = this->subChatWindows[index];
         ++index;
-        if (*entry == retained) {
+        if (*entry == subChatWindow) {
           unregistered = false;
         }
       }
@@ -1106,19 +1106,19 @@ void UIWindowMgr::ClearMapWindows() {
       savedChatWnd = this->chatWnd;
     }
 
-    std::map<int, UIWindow*> savedWindows(this->retainedWindows);
+    std::map<int, UIWindow*> savedWindows(this->subChatWindows);
     this->ResetWindows();
     this->chatWnd = savedChatWnd;
     this->subChatHistoryWnd = savedSubChatHistoryWnd;
     this->subChatMiniWnd = savedSubChatMiniWnd;
     this->secondSubChatHistoryWnd = savedSecondSubChatHistoryWnd;
-    this->retainedWindows = savedWindows;
+    this->subChatWindows = savedWindows;
 
-    for (auto entry = this->snapExcluded.begin(); entry != this->snapExcluded.end(); ++entry) {
+    for (auto entry = this->miniPartyWindows.begin(); entry != this->miniPartyWindows.end(); ++entry) {
       this->Destroy(*entry);
       *entry = nullptr;
     }
-    this->snapExcluded.clear();
+    this->miniPartyWindows.clear();
   } else {
     this->DestroyAllWindows();
   }
@@ -1461,15 +1461,15 @@ bool UIWindowMgr::EndFocusedChatTabRename() {
     return false;
   }
 
-  const auto isRetained = [this](const UIWindow* window) {
-    for (auto it = this->retainedWindows.begin(); it != this->retainedWindows.end(); ++it) {
+  const auto isSubChatWindow = [this](const UIWindow* window) {
+    for (auto it = this->subChatWindows.begin(); it != this->subChatWindows.end(); ++it) {
       if (it->second == window) {
         return true;
       }
     }
     return false;
   };
-  if (parent == this->chatWnd->m_tabControl || isRetained(parent)) {
+  if (parent == this->chatWnd->m_tabControl || isSubChatWindow(parent)) {
     parent->SendMsg(this->focusWindow, UM_DEFPUSH, 1, 0, 0, 0);
     return true;
   }
@@ -1506,9 +1506,9 @@ void UIWindowMgr::RemoveSnapRectangle(UIWindow* window) {
 // OFFSET: 0x00A8CDE0
 // FUNCTION: fn_17141
 void UIWindowMgr::CloseSubChatWindow(int id) {
-  if (const auto entry = this->retainedWindows.find(id); entry != this->retainedWindows.end()) {
+  if (const auto entry = this->subChatWindows.find(id); entry != this->subChatWindows.end()) {
     this->RetireWindow(entry->second);
-    this->retainedWindows.erase(entry);
+    this->subChatWindows.erase(entry);
   }
 }
 
@@ -1639,7 +1639,7 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
   if (g_modeMgr.GetGameMode() != nullptr) {
     if (this->LookupWindow(WID_HOTKEYWND) != nullptr) {
       this->imeInputActive = 0;
-    } else if (!this->inputSuggestionsEnabled) {
+    } else if (!this->chatInputOpen) {
       UIWindow* hover = this->focusWindow;
       UIWindow* parent = hover ? hover->parent : nullptr;
       if (!hover || !parent || parent == this->chatWnd || !parent->geometry.visible) {
@@ -1654,7 +1654,7 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
     }
 
     bool hoverOnButton = false;
-    if (this->inputSuggestionsEnabled) {
+    if (this->chatInputOpen) {
       const UIWindow* window = this->chatWnd;
       if (window) {
         const UINewChatWnd* const chat = static_cast<const UINewChatWnd*>(window);
@@ -2276,7 +2276,7 @@ bool UIWindowMgr::ProcessEnterKey() {
     }
   } else if (this->newSelectCharWnd != nullptr) {
     this->newSelectCharWnd->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
-  } else if (this->chatWnd != nullptr && g_windowMgr.inputSuggestionsEnabled == 1) {
+  } else if (this->chatWnd != nullptr && g_windowMgr.chatInputOpen == 1) {
     handled = false;
     this->chatWnd->RecordEditTexts();
     this->chatWnd->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);
@@ -2311,7 +2311,7 @@ UIWindow* UIWindowMgr::OpenSubChatWindow(int id, int x, int y, int width, int he
   const int posX = x > g_renderer->viewport.width ? g_renderer->viewport.width - width : x;
   const int posY = y > g_renderer->viewport.height ? 100 : y;
 
-  UIWindow* window = this->retainedWindows[id];
+  UIWindow* window = this->subChatWindows[id];
   if (window == nullptr) {
     UISubChatHisWnd* created = new UISubChatHisWnd();
     created->m_index = id;
@@ -2319,7 +2319,7 @@ UIWindow* UIWindowMgr::OpenSubChatWindow(int id, int x, int y, int width, int he
     created->Move(posX, posY);
     UIWindow* added = created;
     this->rendered.push_back(added);
-    this->retainedWindows[id] = created;
+    this->subChatWindows[id] = created;
     window = created;
   }
   window->Show(WINDOW_VISIBLE);
@@ -2495,8 +2495,8 @@ void UIWindowMgr::DrawLoginBackground() {
 
 // OFFSET: 0x00AA2DB0
 // FUNCTION: fn_17220
-bool UIWindowMgr::ProcessFixedKey(int action, int pressed) {
-  switch (action) {
+bool UIWindowMgr::ProcessFixedKey(int key, int pressed) {
+  switch (key) {
   case VK_MENU:
     if (this->modifierKey == 0) {
       if (UIWindow* window = this->LookupWindow(WID_ROMAPWND)) {
@@ -2519,7 +2519,7 @@ bool UIWindowMgr::ProcessFixedKey(int action, int pressed) {
       const auto it = this->windowHistory.begin();
       return it != this->windowHistory.end() && *it == 1;
     };
-    if ((this->IsFocusOnChatEdit() || hoverHistoryCheck()) && this->inputSuggestionsEnabled != 0 &&
+    if ((this->IsFocusOnChatEdit() || hoverHistoryCheck()) && this->chatInputOpen != 0 &&
         this->chatModeChanged != 0) {
       UINewChatWnd* suggestions = this->chatWnd;
       if (suggestions && suggestions->SuggestionsVisible()) {
@@ -2527,7 +2527,7 @@ bool UIWindowMgr::ProcessFixedKey(int action, int pressed) {
         break;
       }
 
-      this->inputSuggestionsEnabled = 0;
+      this->chatInputOpen = 0;
       this->chatWnd->ApplyInputLayout();
       break;
     }
@@ -2535,15 +2535,15 @@ bool UIWindowMgr::ProcessFixedKey(int action, int pressed) {
     if (this->chatWnd && this->focusWindow) {
       UIWindow* parent = this->focusWindow->parent;
       if (parent && this->focusWindow->geometry.x != -100) {
-        const auto isRetained = [this](const UIWindow* window) {
-          for (auto it = this->retainedWindows.begin(); it != this->retainedWindows.end(); ++it) {
+        const auto isSubChatWindow = [this](const UIWindow* window) {
+          for (auto it = this->subChatWindows.begin(); it != this->subChatWindows.end(); ++it) {
             if (it->second == window) {
               return true;
             }
           }
           return false;
         };
-        if (parent == this->chatWnd->m_tabControl || isRetained(parent)) {
+        if (parent == this->chatWnd->m_tabControl || isSubChatWindow(parent)) {
           parent->SendMsg(this->focusWindow, UM_DEFPUSH, 1, 0, 0, 0);
           break;
         }
@@ -2605,7 +2605,7 @@ bool UIWindowMgr::ProcessFixedKey(int action, int pressed) {
       if (g_navigationManager.viewMode == NAVIGATION_VIEW_ROUTE) {
         if (g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
-          g_navigationManager.expandedMap = false;
+          g_navigationManager.minimized = false;
           g_navigationManager.Reset(true);
           g_worldViewMgr.ClearMarks();
           g_worldViewMgr.ClearSearchResults();
@@ -8133,7 +8133,7 @@ int UIWindowMgr::GetHotkeyBehavior() {
     return behavior;
   }
 
-  if (this->modifierKey == VK_SHIFT && !g_windowMgr.inputSuggestionsEnabled) {
+  if (this->modifierKey == VK_SHIFT && !g_windowMgr.chatInputOpen) {
     UIWindow* parent = this->focusWindow ? this->focusWindow->parent : nullptr;
     if (!parent || parent == this->chatWnd || parent->geometry.visible == 0) {
       const int count = g_session.HotkeyCount(0);

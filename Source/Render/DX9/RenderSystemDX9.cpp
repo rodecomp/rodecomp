@@ -101,8 +101,8 @@ CSurface* CRenderSystemDX9::CreateSurface(std::uint32_t width, std::uint32_t hei
 
 // OFFSET: 0x0056D510
 // FUNCTION: fn_02361
-CTexture* CRenderSystemDX9::CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool dynamic, bool renderTarget) {
-  return new (std::nothrow) CTextureDX9(*this->m_device, width, height, format, dynamic, renderTarget);
+CTexture* CRenderSystemDX9::CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool allowMipmaps, bool renderTarget) {
+  return new (std::nothrow) CTextureDX9(*this->m_device, width, height, format, allowMipmaps, renderTarget);
 }
 
 // OFFSET: 0x0056D5B0

@@ -17,11 +17,11 @@ enum SPUI_IDS : int {
 class PopupData {
 public:
   // INLINED
-  PopupData() : m_messageId(SPU_CHAT), m_color(0xFFFFFFFF) {
+  PopupData() : m_displayStyle(SPU_CHAT), m_color(0xFFFFFFFF) {
   }
   virtual ~PopupData();
 
-  /* 0004 */ int m_messageId;
+  /* 0004 */ int m_displayStyle;
   /* 0008 */ unsigned int m_color;
   /* 000C */ std::vector<std::string> m_descriptions;
 };
@@ -40,7 +40,7 @@ public:
   static int LuaAddMsg(lua_State* state);
 
   void AddDescription(int id, std::string description);
-  void SetDisplayStyle(int id, int messageId, unsigned int color);
+  void SetDisplayStyle(int id, int displayStyle, unsigned int color);
 
   /* 0004 */ bool m_initialized;
   /* 0008 */ std::map<int, PopupData> m_popups;

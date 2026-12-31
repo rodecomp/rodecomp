@@ -23,7 +23,7 @@ struct RandomCombineMaterial {
 struct RandomCombineItemPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::int16_t length;
-  /* 0004 */ std::int32_t ingredientId;
+  /* 0004 */ std::int32_t boxItemId;
 };
 
 static_assert(sizeof(RandomCombineMaterial) == 4);
@@ -34,7 +34,7 @@ static_assert(sizeof(RandomCombineItemPacket) == 8);
 // FUNCTION: fn_04140
 UILapineBoxWnd::UILapineBoxWnd()
     : UIFrameWnd(0), cancelButton(nullptr), makeButton(nullptr),
-      moveButton(nullptr), ingredientList(nullptr), ingredientId(0), noticeTick(0), noticeDuration(3000), waiting(0) {
+      moveButton(nullptr), ingredientList(nullptr), boxItemId(0), noticeTick(0), noticeDuration(3000), waiting(0) {
 }
 
 // OFFSET: 0x00602580
@@ -332,7 +332,7 @@ int UILapineBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       packet->id = ID_CZ_REQ_RANDOM_COMBINE_ITEM;
       const std::size_t materialsLength = this->items.size() * 4;
       packet->length = static_cast<std::int16_t>(materialsLength + 8);
-      packet->ingredientId = this->ingredientId;
+      packet->boxItemId = this->boxItemId;
 
       char* payload = new (std::nothrow) char[static_cast<std::int16_t>(materialsLength) + 8];
       memcpy_s(payload, packet->length, packet, 8);
@@ -507,7 +507,7 @@ int UILapineBox_IngredientListWnd::SendMsg(UIWindow* sender, int message, std::i
 // OFFSET: 0x006016C0
 // FUNCTION: fn_04174
 void UILapineBoxWnd::SetBoxItem(int id) {
-  this->ingredientId = id;
+  this->boxItemId = id;
 
   {
     ITEM_INFO item;

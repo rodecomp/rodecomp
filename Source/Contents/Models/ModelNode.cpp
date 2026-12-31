@@ -226,7 +226,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   const vector3d lightColor = g_weatherEffect.lightColor;
   const vector3d ambient = g_weatherEffect.fog;
 
-  if (g_weatherEffect.enabled) {
+  if (g_weatherEffect.lightMapDisabled) {
     g_modeMgr.GetGameMode();
   }
 
@@ -289,7 +289,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
               color.alpha = 0x80;
               output[corner].diffuseChannels = color;
             }
-          } else if (g_weatherEffect.enabled) {
+          } else if (g_weatherEffect.lightMapDisabled) {
             const int faceIndex = static_cast<int>(state - (faceState.empty() ? nullptr : &faceState[0]));
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];

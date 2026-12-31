@@ -108,7 +108,7 @@ CBitmapRes* CUIControl::LoadBitmapResource(const std::string& name, bool resolve
 
 // OFFSET: 0x009BDF40
 // FUNCTION: fn_13944
-CUIImageButton::CUIImageButton() : CUIButton(), images(), disabledImage(), transparent(0), imageNames(), disabledName() {
+CUIImageButton::CUIImageButton() : CUIButton(), images(), disabledImage(), grayscale(0), imageNames(), disabledName() {
 }
 
 // OFFSET: 0x009D5490
@@ -289,7 +289,7 @@ void CUIHThumb::Paint() {
     int x = 0;
     const int end = this->geometry.width - (this->bottom ? this->bottom->image.width : 0);
     if (this->top) {
-      if (this->transparent) {
+      if (this->grayscale) {
         this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, 0, this->top, true, false);
       } else {
         this->DrawBitmap(0, 0, this->top, false);
@@ -299,7 +299,7 @@ void CUIHThumb::Paint() {
 
     if (this->middle) {
       while (x < end) {
-        if (this->transparent) {
+        if (this->grayscale) {
           this->DrawTintedBitmap(grayscaleAuxiliaryMode, x, 0, this->middle, true, false);
         } else {
           this->DrawBitmap(x, 0, this->middle, false);
@@ -309,14 +309,14 @@ void CUIHThumb::Paint() {
     }
 
     if (this->bottom) {
-      if (this->transparent) {
+      if (this->grayscale) {
         this->DrawTintedBitmap(grayscaleAuxiliaryMode, this->geometry.width - this->bottom->image.width, 0, this->bottom, true, false);
       } else {
         this->DrawBitmap(this->geometry.width - this->bottom->image.width, 0, this->bottom, false);
       }
     }
   } else if (this->middle) {
-    if (this->transparent) {
+    if (this->grayscale) {
       this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, 0, this->middle, true, false);
     } else {
       this->DrawBitmap(0, 0, this->middle, false);
@@ -404,7 +404,7 @@ void CUIVScrollBar::Paint() {
     return;
   }
 
-  if (this->transparent) {
+  if (this->grayscale) {
     for (int y = 0; y < this->trackLength - this->background->image.height; y += this->background->image.height) {
       this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, this->upButton->geometry.height + y, this->background, true, false);
     }
@@ -436,11 +436,11 @@ void CUIVScrollBar::Resize(int width, int height) {
 
 // OFFSET: 0x009F2A50
 // FUNCTION: fn_14723
-void CUIVScrollBar::SetGrayscale(bool transparent) {
-  this->transparent = transparent;
-  this->upButton->transparent = transparent;
-  this->downButton->transparent = transparent;
-  this->thumb->transparent = transparent;
+void CUIVScrollBar::SetGrayscale(bool grayscale) {
+  this->grayscale = grayscale;
+  this->upButton->grayscale = grayscale;
+  this->downButton->grayscale = grayscale;
+  this->thumb->grayscale = grayscale;
 }
 
 // OFFSET: 0x009F2E10
@@ -458,7 +458,7 @@ void CUIVThumb::Paint() {
     int y = 0;
     const int end = this->geometry.height - (this->bottom ? this->bottom->image.height : 0);
     if (this->top) {
-      if (this->transparent) {
+      if (this->grayscale) {
         this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, 0, this->top, true, false);
       } else {
         this->DrawBitmap(0, 0, this->top, false);
@@ -468,7 +468,7 @@ void CUIVThumb::Paint() {
 
     if (this->middle) {
       while (y < end) {
-        if (this->transparent) {
+        if (this->grayscale) {
           this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, y, this->middle, true, false);
         } else {
           this->DrawBitmap(0, y, this->middle, false);
@@ -478,14 +478,14 @@ void CUIVThumb::Paint() {
     }
 
     if (this->bottom) {
-      if (this->transparent) {
+      if (this->grayscale) {
         this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, this->geometry.height - this->bottom->image.height, this->bottom, true, false);
       } else {
         this->DrawBitmap(0, this->geometry.height - this->bottom->image.height, this->bottom, false);
       }
     }
   } else if (this->middle) {
-    if (this->transparent) {
+    if (this->grayscale) {
       this->DrawTintedBitmap(grayscaleAuxiliaryMode, 0, 0, this->middle, true, false);
     } else {
       this->DrawBitmap(0, 0, this->middle, false);
@@ -655,7 +655,7 @@ void CUIStaticImage::Paint() {
   }
 
   if (100 != this->scale) {
-    if (this->transparent) {
+    if (this->grayscale) {
       this->DrawTintedBitmapScaled(
         1, 0, 0, static_cast<int>(this->image->image.width * (this->scale / 100.0f)),
         static_cast<int>(this->image->image.height * (this->scale / 100.0f)), this->image, 1, false
@@ -667,7 +667,7 @@ void CUIStaticImage::Paint() {
       );
     }
   } else {
-    if (this->transparent) {
+    if (this->grayscale) {
       this->DrawTintedBitmap(1, 0, 0, this->image, true, false);
     } else {
       this->DrawBitmap(0, 0, this->image, false);
@@ -949,7 +949,7 @@ void CUIHScrollBar::Paint() {
     return;
   }
 
-  if (this->transparent) {
+  if (this->grayscale) {
     for (int x = 0; x < this->trackLength - this->background->image.width; x += this->background->image.width) {
       this->DrawTintedBitmap(grayscaleAuxiliaryMode, this->upButton->geometry.width + x, 0, this->background, true, false);
     }
@@ -1207,9 +1207,9 @@ int CUITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 
 // OFFSET: 0x009EA7A0
 // FUNCTION: fn_14521
-void CUITextViewer::SetAlign(int x, int y) {
-  this->textX = x;
-  this->textY = y;
+void CUITextViewer::SetAlign(int horizontal, int vertical) {
+  this->horizontalAlign = horizontal;
+  this->verticalAlign = vertical;
 }
 
 // OFFSET: 0x009EA7C0
@@ -1376,9 +1376,9 @@ void CUITextViewer::ScrollTo(int position) {
   const CUIVScrollBar* bar = this->scrollBar;
   if (bar->dragging || bar->total <= bar->visible) {
     const int space = this->geometry.height - this->paddingBottom - y;
-    if (this->textY == 6) {
+    if (this->verticalAlign == 6) {
       y += (space - this->contentHeight) / 2;
-    } else if (this->textY == 8) {
+    } else if (this->verticalAlign == 8) {
       y += space - this->contentHeight;
     }
   }
@@ -1867,9 +1867,9 @@ void CUITextViewer::OnCreate(int width, int height) {
     const CUIVScrollBar* bar = this->scrollBar;
     if (bar->dragging || bar->total <= bar->visible) {
       const int space = this->geometry.height - this->paddingBottom - this->paddingTop;
-      if (this->textY == 6) {
+      if (this->verticalAlign == 6) {
         y += (space - this->contentHeight) / 2;
-      } else if (this->textY == 8) {
+      } else if (this->verticalAlign == 8) {
         y += space - this->contentHeight;
       }
     }
@@ -1885,7 +1885,7 @@ void CUITextViewer::OnCreate(int width, int height) {
 
 // INLINED
 __forceinline CUIThumb::CUIThumb()
-    : CUIControl(), top(), middle(), bottom(), dragOrigin(0), transparent(0), resizable(1), tooltip(), topName(), middleName(), bottomName(), onDrag() {
+    : CUIControl(), top(), middle(), bottom(), dragOrigin(0), grayscale(0), resizable(1), tooltip(), topName(), middleName(), bottomName(), onDrag() {
 }
 
 // INLINED
@@ -2005,10 +2005,10 @@ void CUITextViewer::AddLine(const std::string& text) {
   const int usedWidth = this->paddingLeft + this->paddingRight + scrollWidth;
   const int availableWidth = std::max(0, this->geometry.width - usedWidth);
   int align;
-  if (this->textX == 6) {
+  if (this->horizontalAlign == 6) {
     align = 2;
   } else {
-    align = this->textX == 2;
+    align = this->horizontalAlign == 2;
   }
   CCreateLineInfo lineInfo(
     this, text.c_str(), availableWidth, this->lineSpacing, LineTextStyle{this->textColor, this->fontHeight, this->bold, false},

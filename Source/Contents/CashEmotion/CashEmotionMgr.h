@@ -147,7 +147,7 @@ public:
   std::pair<int, int>* FindSearchEntry(const std::string& name);
   void AddSearchKey(int packId, int emotionId, const char* key);
   void UpdateChatSuggestions(const char* command);
-  const char* GetActFileName(int packId);
+  const char* GetActFileName(int actId);
   std::vector<int> FindBaseEmotions(const char* filter);
   CashEmotionTable* GetBasePackEmotions();
   int GetSpecialEmotion(CashEmotionSpecial type);
@@ -231,7 +231,7 @@ protected:
   /* 0030 */ std::unordered_map<int, CashEmotionTable, CashEmotionKeyHash> m_emotionsByPack;
   /* 0050 */ std::unordered_map<int, std::vector<int>, CashEmotionKeyHash> emotionOrder;
   /* 0070 */ std::unordered_map<std::string, std::pair<int, int>> m_searchIndex;
-  /* 0090 */ CashEmotionFileNames m_packNames;
+  /* 0090 */ CashEmotionFileNames m_actNames;
   /* 00B0 */ std::unordered_map<std::string, int> actIds;
   /* 00D0 */ int m_lastActId = 0;
   /* 00D4 */ CashEmotionFileNames m_sprNames;

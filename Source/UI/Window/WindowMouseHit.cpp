@@ -92,13 +92,13 @@ int UIWindowMgr::ProcessMouse() {
   this->DeleteDeferredWindows();
 
   for (auto account = this->closedMiniPartyIds.begin(); account != this->closedMiniPartyIds.end(); ++account) {
-    for (auto entry = this->snapExcluded.begin(); entry != this->snapExcluded.end();) {
+    for (auto entry = this->miniPartyWindows.begin(); entry != this->miniPartyWindows.end();) {
       const int accountId = PartyMember(static_cast<UIMiniPartyWnd*>(*entry)).accountId;
       if (*account != accountId) {
         ++entry;
       } else {
         this->Destroy(*entry);
-        entry = this->snapExcluded.erase(entry);
+        entry = this->miniPartyWindows.erase(entry);
       }
     }
   }
@@ -440,7 +440,7 @@ int UIWindowMgr::ProcessMouse() {
 // OFFSET: 0x00AA2510
 // FUNCTION: fn_17214
 void UIWindowMgr::ArrangeMiniPartyWindows() {
-  for (UIWindow* window : this->snapExcluded) {
+  for (UIWindow* window : this->miniPartyWindows) {
     const MiniPartyGridPoint position = CMiniPartyWndAreaMgr::GetInstance()
       ->GetCellPosition(static_cast<UIMiniPartyWnd*>(window)->m_cell);
     window->Move(position.x, position.y);
@@ -453,7 +453,7 @@ void UIWindowMgr::ArrangeMiniPartyWindows() {
 void UIWindowMgr::AddMiniPartyWindow(UIWindow* window) {
   UIWindow* added = window;
   this->rendered.push_back(added);
-  this->snapExcluded.emplace_back(window);
+  this->miniPartyWindows.emplace_back(window);
   this->ArrangeMiniPartyWindows();
 }
 

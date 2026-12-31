@@ -2818,7 +2818,7 @@ void CRagEffect::Chemical_V(char flag, const char* name) {
     return;
   }
 
-  this->lastPrim = this->LaunchEffectPrim(PP_BLADE_FINS, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim = this->LaunchEffectPrim(PP_V_BEAMS, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->lastPrim->duration = this->duration;
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
@@ -5977,7 +5977,7 @@ void CRagEffect::FrostMistySnow(const char*, char kind) {
 
 // OFFSET: 0x00C74750
 // FUNCTION: fn_20333
-void CRagEffect::InfraredScan(const char*, std::int16_t fade) {
+void CRagEffect::InfraredScan(const char*, std::int16_t direction) {
   CopyVector(this->placement.position, this->parent->placement.position);
 
   if (this->stateCnt != 0) {
@@ -6027,7 +6027,7 @@ void CRagEffect::InfraredScan(const char*, std::int16_t fade) {
     }
 
     this->lastPrim->slots[index].flag1[0] = 0;
-    this->lastPrim->slots[index].alphaT = fade;
+    this->lastPrim->slots[index].alphaT = direction;
     this->lastPrim->slots[index].fullDisplayAngle = 0;
   }
 }
@@ -6148,7 +6148,7 @@ void CRagEffect::TetraVortexBeams(const char* name, char kind) {
 
 // OFFSET: 0x00C75D20
 // FUNCTION: fn_20340
-void CRagEffect::GroundRipples(char size) {
+void CRagEffect::GroundRipples(char colorMode) {
   if (this->stateCnt % 100 != 0) {
     return;
   }
@@ -6159,9 +6159,9 @@ void CRagEffect::GroundRipples(char size) {
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
   this->lastPrim->textures[0] = g_texMgr.Load("effect\\ring_white.tga", 0, false, true, false);
 
-  if (size == 1) {
+  if (colorMode == 1) {
     this->lastPrim->size = TEI_RECT_PALE_YELLOW;
-  } else if (size == 2) {
+  } else if (colorMode == 2) {
     this->lastPrim->size = TEI_RECT_SOFT_RED;
   } else {
     this->lastPrim->size = TEI_RECT_SOFT_BLUE;
@@ -6224,7 +6224,7 @@ void CRagEffect::GroundRipples(char size) {
 
 // OFFSET: 0x00C762A0
 // FUNCTION: fn_20341
-void CRagEffect::GroundRipplesTinted(char size) {
+void CRagEffect::GroundRipplesTinted(char color) {
   if (this->stateCnt % 100 != 0) {
     return;
   }
@@ -6235,7 +6235,7 @@ void CRagEffect::GroundRipplesTinted(char size) {
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
   this->lastPrim->textures[0] = g_texMgr.Load("effect\\ring_white.tga", 0, false, true, false);
 
-  this->lastPrim->size = static_cast<float>(size);
+  this->lastPrim->size = static_cast<float>(color);
   this->lastPrim->slots[0].life = 1;
   this->lastPrim->slots[0].process = 0;
   this->lastPrim->slots[0].fullDisplayAngle = 360;
@@ -6287,7 +6287,7 @@ void CRagEffect::GroundRipplesTinted(char size) {
 
   this->lastPrim->slots[3].life = 0;
   this->lastPrim->slots[3].process = 0;
-  if (size != 29) {
+  if (color != 29) {
     this->lastPrim->slots[3].alphaT = 1;
   } else {
     this->lastPrim->slots[3].alphaT = 5;
@@ -10326,7 +10326,7 @@ void CRagEffect::TripleAttack2() {
 
 // OFFSET: 0x00C6B3E0
 // FUNCTION: fn_20293
-void CRagEffect::Waterfall(const char* name, char flag, char tall, char variant) {
+void CRagEffect::Waterfall(const char* name, char flag, char narrow, char variant) {
   if (this->stateCnt == 0) {
     this->placement.position = this->parent->placement.position;
     this->lastPrim = this->LaunchEffectPrim(PP_WATERFALL, vector3d{0.0f, 0.0f, 0.0f});
@@ -10352,9 +10352,9 @@ void CRagEffect::Waterfall(const char* name, char flag, char tall, char variant)
       this->lastPrim->slots[index].alphaB = 80;
       this->lastPrim->slots[index].flag1[0] = flag;
 
-      if (tall == 0) {
+      if (narrow == 0) {
         this->lastPrim->slots[index].distance = static_cast<float>(36 + index);
-      } else if (tall == 1) {
+      } else if (narrow == 1) {
         this->lastPrim->slots[index].distance = static_cast<float>(18 + index);
       }
 
@@ -12848,7 +12848,7 @@ void CRagEffect::GlassWallRipples() {
 }
 // OFFSET: 0x00C59FD0
 // FUNCTION: fn_20217
-void CRagEffect::Level99(const char* name, char large) {
+void CRagEffect::Level99(const char* name, char green) {
   const CRenderObject& parent = *this->parent;
   this->placement.position.x = parent.placement.position.x;
   this->placement.position.y = parent.placement.position.y;
@@ -12869,7 +12869,7 @@ void CRagEffect::Level99(const char* name, char large) {
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
   this->lastPrim->textures[0] = g_texMgr.Load(name, 0, false, true, false);
 
-  if (large == 1) {
+  if (green == 1) {
     this->lastPrim->size = TEI_RECT_SOFT_GREEN;
     this->lastPrim->slots[0].life = 1;
   } else {

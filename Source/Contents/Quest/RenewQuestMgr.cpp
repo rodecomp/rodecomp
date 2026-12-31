@@ -114,7 +114,7 @@ RenewQuestInfo::RenewQuestInfo()
 CRenewQuestMgr::CRenewQuestMgr() {
   this->m_initialized = false;
   this->m_initialized = this->Clear();
-  this->m_parameter = 24;
+  this->m_replayHuntNameLength = 24;
 }
 
 // OFFSET: 0x00677C00
@@ -519,7 +519,7 @@ void CRenewQuestMgr::LoadQuestInfo() {
 // OFFSET: 0x0067A500
 // FUNCTION: fn_05450
 void CRenewQuestMgr::AddCompletedQuest(unsigned long id) {
-  this->m_newQuests.insert(id);
+  this->m_completedQuests.insert(id);
   const auto found = this->m_statusRequests.find(id);
   if (found != this->m_statusRequests.end()) {
     this->m_statusRequests.erase(found);
@@ -582,7 +582,7 @@ void CRenewQuestMgr::AddRecommendedQuest(unsigned long id, const RenewQuestRecom
 // OFFSET: 0x0067AEB0
 // FUNCTION: fn_05453
 bool CRenewQuestMgr::IsQuestCompleted(unsigned long id) {
-  return this->m_newQuests.find(id) != this->m_newQuests.end();
+  return this->m_completedQuests.find(id) != this->m_completedQuests.end();
 }
 
 // OFFSET: 0x0067AF00
@@ -757,7 +757,7 @@ void CRenewQuestMgr::ReadOngoingQuests(const char* buffer, unsigned int) {
       info.m_minute = record.minute;
       info.m_huntCount = static_cast<char>(record.huntCount);
       for (int hunt = 0; hunt < record.huntCount; ++hunt) {
-        if (this->m_parameter == 0x33) {
+        if (this->m_replayHuntNameLength == 0x33) {
           RenewQuestHuntRecord huntRecord;
           memcpy_s(&huntRecord, sizeof(huntRecord), buffer + offset, sizeof(huntRecord));
           info.m_huntId[hunt] = huntRecord.huntId;
@@ -801,7 +801,7 @@ void CRenewQuestMgr::ReadOngoingQuests(const char* buffer, unsigned int) {
 // FUNCTION: fn_05466
 void CRenewQuestMgr::SetReplayHuntNameLength(int key, int value) {
   if (key == 3502) {
-    this->m_parameter = value;
+    this->m_replayHuntNameLength = value;
   }
 }
 
@@ -963,17 +963,17 @@ static std::pair<bool, std::string> FailedResult(const std::string& message) {
 // OFFSET: 0x00666A50
 // FUNCTION: fn_05252
 std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterReward(std::string_view name, std::string_view text) {
-  if (m_episodes.empty()) {
+  if (m_monsters.empty()) {
     return std::make_pair(false, "Contents Empty");
   }
 
-  AdventureGuideEpisode& episode = m_episodes.back();
-  const std::string_view episodeName = m_episodes.back().name;
-  if (name != episodeName) {
+  AdventureGuideEpisode& monster = m_monsters.back();
+  const std::string_view monsterName = m_monsters.back().name;
+  if (name != monsterName) {
     return FailedResult(FormatOwnedString("[%s] cannot be find", name));
   }
 
-  auto& values = episode.info.values;
+  auto& values = monster.info.values;
   values.emplace_back(text.data());
   return std::make_pair(true, "good");
 }

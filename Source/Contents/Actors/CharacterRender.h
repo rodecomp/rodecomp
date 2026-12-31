@@ -110,7 +110,7 @@ public:
   }
 
   // INLINED
-  int GetBodyStyle() const {
+  int GetBodyPalette() const {
     return this->appearance[2];
   }
 

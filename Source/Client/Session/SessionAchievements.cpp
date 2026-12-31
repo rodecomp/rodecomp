@@ -66,12 +66,12 @@ int CSession::AddAchievementTitle(int id) {
     return -1;
   }
 
-  if (std::find(this->jobTitles.begin(), this->jobTitles.end(), value) != this->jobTitles.end()) {
+  if (std::find(this->titleIds.begin(), this->titleIds.end(), value) != this->titleIds.end()) {
     return -1;
   }
 
-  this->jobTitles.push_back(value);
-  std::sort(this->jobTitles.begin(), this->jobTitles.end(), JobTitleLess());
+  this->titleIds.push_back(value);
+  std::sort(this->titleIds.begin(), this->titleIds.end(), JobTitleLess());
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_EQUIPWND)) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }

@@ -12,7 +12,7 @@ class DeviceOwnerDX9;
 class CTextureDX9 : public CTexture {
 public:
   explicit CTextureDX9(DeviceOwnerDX9& owner);
-  CTextureDX9(DeviceOwnerDX9& owner, int width, int height, int format, bool dynamic, bool renderTarget);
+  CTextureDX9(DeviceOwnerDX9& owner, int width, int height, int format, bool allowMipmaps, bool renderTarget);
 
   CTextureDX9(DeviceOwnerDX9& owner, IDirect3DTexture9* texture);
   ~CTextureDX9() override;
@@ -35,8 +35,8 @@ public:
 protected:
   /* 0124 */ DeviceOwnerDX9* m_owner;
   /* 0128 */ bool m_renderTargetUsage;
-  /* 0129 */ bool m_dynamic;
-  /* 012A */ bool m_allowDynamic;
+  /* 0129 */ bool m_autoGenerateMipmaps;
+  /* 012A */ bool m_allowMipmaps;
   /* 012B */ bool m_renderTarget;
   /* 012C */ IDirect3DTexture9* m_texture;
   /* 0130 */ IDirect3DSurface9* m_surface;

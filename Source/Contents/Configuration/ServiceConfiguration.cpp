@@ -29,10 +29,10 @@ CLanguage* g_serverLanguage;
 signed char g_startupSecondPhase;
 
 // GLOBAL: gl_24760
-bool g_serviceFlag05;
+bool g_nameBalloonHidesPartyAndGuild;
 
 // GLOBAL: gl_24761
-bool g_serviceFlag06;
+bool g_nameBalloonBold;
 
 // GLOBAL: gl_24529
 int g_serviceType = ServiceKorea;
@@ -65,7 +65,7 @@ const char* g_serviceOverrideKey = "";
 std::vector<int> g_adminAccountIds;
 
 // GLOBAL: gl_24759
-std::vector<int> g_monsterJobs;
+std::vector<int> g_yellowNameAccountIds;
 
 // GLOBAL: gl_25024
 std::vector<std::string> g_loadingScreens;
@@ -98,7 +98,7 @@ int s_adminIds[45] = {
 };
 
 // GLOBAL: gl_25367
-int s_monsterJobIds[48] = {
+int s_yellowNameIds[48] = {
   100118, 3304363, 3304378, 3304372, 4663634, 4663643, 4663644, 4663633, 4663642, 4663649,
   4663632, 4663638, 4663645, 9100774, 9100775, 9100776, 9100777, 9100720, 9100721, 9100722,
   9100723, 9100778, 9100724, 9100725, 9100726, 9100727, 9100728, 9100729, 9100730, 9100731,
@@ -174,13 +174,13 @@ void InitializeServiceStrings(char* protection) {
   InitializeService();
 
   if (g_serviceType == ServiceKorea || g_serviceType == ServiceIndonesia) {
-    g_serviceFlag05 = true;
+    g_nameBalloonHidesPartyAndGuild = true;
     g_nameBalloonFontHeight = 13;
   } else {
-    g_serviceFlag05 = false;
+    g_nameBalloonHidesPartyAndGuild = false;
     g_nameBalloonFontHeight = 12;
   }
-  g_serviceFlag06 = g_serviceFlag05;
+  g_nameBalloonBold = g_nameBalloonHidesPartyAndGuild;
 
   SYSTEMTIME time;
   GetLocalTime(&time);
@@ -436,7 +436,7 @@ void InitializeServiceConfiguration() {
   g_extendedSlot = true;
   g_serviceOverrideKey = "";
   g_adminAccountIds.clear();
-  g_monsterJobs.clear();
+  g_yellowNameAccountIds.clear();
 
   switch (g_serviceMode) {
   case ServerPrimary: {
@@ -449,7 +449,7 @@ void InitializeServiceConfiguration() {
       StringFormat(g_serviceAddress, sizeof(g_serviceAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s:%d", 0x5D6B3B1DEB2397B1ULL), OBFUSCATE_TEXT("kro-agency.ragnarok.co.kr", 0x07112F85A39F4FABULL), rand() % 3 + 6951);
     }
     g_adminAccountIds.assign(std::begin(s_adminIds), std::end(s_adminIds));
-    g_monsterJobs.assign(std::begin(s_monsterJobIds), std::end(s_monsterJobIds));
+    g_yellowNameAccountIds.assign(std::begin(s_yellowNameIds), std::end(s_yellowNameIds));
     break;
   }
   case ServerSakray: {
@@ -462,14 +462,14 @@ void InitializeServiceConfiguration() {
       StringFormat(g_serviceAddress, sizeof(g_serviceAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x2F2701A7E56D3D89ULL), OBFUSCATE_TEXT("kro-agency-s.ragnarok.co.kr:6954", 0xC39FB559A17D3963ULL));
     }
     g_adminAccountIds.assign(std::begin(s_adminIds), std::end(s_adminIds));
-    g_monsterJobs.assign(std::begin(s_monsterJobIds), std::end(s_monsterJobIds));
+    g_yellowNameAccountIds.assign(std::begin(s_yellowNameIds), std::end(s_yellowNameIds));
     break;
   }
   case ServerLocal: {
     g_serviceFlag07 = 14;
     g_serviceHost = OBFUSCATE_BYTES_TEXT("192.168.5.52", 0x71B7691737C5A1AFULL);
     g_adminAccountIds.clear();
-    g_monsterJobs.clear();
+    g_yellowNameAccountIds.clear();
     break;
   }
   case ServerInstantEvent: {
@@ -477,7 +477,7 @@ void InitializeServiceConfiguration() {
     g_serviceFlag07 = 29;
     g_servicePort = OBFUSCATE_BYTES_TEXT("6900", 0x2B8725D7E95325F5ULL);
     g_adminAccountIds.assign(std::begin(s_adminIds), std::end(s_adminIds));
-    g_monsterJobs.assign(std::begin(s_monsterJobIds), std::end(s_monsterJobIds));
+    g_yellowNameAccountIds.assign(std::begin(s_yellowNameIds), std::end(s_yellowNameIds));
     break;
   }
   default:

@@ -95,7 +95,7 @@ void UIDragMiniPartyWnd::Paint() {
       dead = 1;
     }
   }
-  if (this->member.leader == 0) {
+  if (this->member.role == 0) {
     yOffset = 2;
   }
   char path[256];
@@ -111,7 +111,7 @@ void UIDragMiniPartyWnd::Paint() {
     true
   );
 
-  if (this->member.leader == 0) {
+  if (this->member.role == 0) {
     sprintf(path, "%sico_partyCrown.bmp", prefix.c_str());
     CBitmapRes* crownBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(path)));
     this->DrawBitmap(this->iconPositions[this->sizeMode].x + 2, 0, crownBmp, true);

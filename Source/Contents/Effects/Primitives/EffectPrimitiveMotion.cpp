@@ -5910,7 +5910,7 @@ namespace {
   ) {
     const char kind = slot.flag1[0];
 
-    if (kind == GROUND_FOG_RISING_WHITE) {
+    if (kind == FLOATING_MOTE_FALLING_WHITE) {
       float height = point.y;
 
       if (height > -40.0f) {
@@ -5933,7 +5933,7 @@ namespace {
       }
 
       point.y = height + slot.maxHeight;
-    } else if (kind == GROUND_FOG_RISING_SCATTERED) {
+    } else if (kind == FLOATING_MOTE_FALLING_SCATTERED) {
       float height = point.y;
 
       if (height > 0.0f) {
@@ -5943,7 +5943,7 @@ namespace {
       }
 
       point.y = height + slot.maxHeight;
-    } else if (kind == GROUND_FOG_HORIZONTAL_DRIFT) {
+    } else if (kind == FLOATING_MOTE_HORIZONTAL_DRIFT) {
       if (subtractX) {
         point.x -= g_sinTable[static_cast<int>(slot.height[angleX])] * 0.1f;
       } else {
@@ -5991,7 +5991,7 @@ namespace {
         }
 
         if (point.y < -30.0f) {
-          if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
+          if (kind == FLOATING_MOTE_GRAY_WANDERING_GHOST) {
             point.x = static_cast<float>(ClampedRandom(15) - 8);
             point.z = static_cast<float>(ClampedRandom(15) - 8);
           } else {
@@ -6025,7 +6025,7 @@ bool CEffectPrim::PrimFloatingMotes() {
     {
       const char kind = slots[index].flag1[0];
 
-      if (kind == GROUND_FOG_RISING_WHITE) {
+      if (kind == FLOATING_MOTE_FALLING_WHITE) {
         float height = slots[index].vecBPre.y;
 
         if (height > -40.0f) {
@@ -6040,7 +6040,7 @@ bool CEffectPrim::PrimFloatingMotes() {
         }
 
         slots[index].vecBPre.y = height + slots[index].maxHeight;
-      } else if (kind == GROUND_FOG_RISING_SCATTERED) {
+      } else if (kind == FLOATING_MOTE_FALLING_SCATTERED) {
         float height = slots[index].vecBPre.y;
 
         if (height > 0.0f) {
@@ -6050,7 +6050,7 @@ bool CEffectPrim::PrimFloatingMotes() {
         }
 
         slots[index].vecBPre.y = height + slots[index].maxHeight;
-      } else if (kind == GROUND_FOG_HORIZONTAL_DRIFT) {
+      } else if (kind == FLOATING_MOTE_HORIZONTAL_DRIFT) {
         slots[index].vecBPre.x = g_sinTable[static_cast<int>(slots[index].height[0])] * 0.1f + slots[index].vecBPre.x;
         slots[index].vecBPre.z = g_sinTable[static_cast<int>(slots[index].height[2])] * 0.1f + slots[index].vecBPre.z;
         std::int16_t distance = static_cast<std::int16_t>(slots[index].vecBPre.x);
@@ -6078,7 +6078,7 @@ bool CEffectPrim::PrimFloatingMotes() {
         }
       } else {
         if (slots[index].vecBPre.y < 0.0f) {
-          if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
+          if (kind == FLOATING_MOTE_GRAY_WANDERING_GHOST) {
             slots[index].vecBPre.x = g_sinTable[static_cast<int>(slots[index].height[0])] * 0.15f + slots[index].vecBPre.x;
             slots[index].vecBPre.z = g_sinTable[static_cast<int>(slots[index].height[2])] * 0.15f + slots[index].vecBPre.z;
           } else {
@@ -6086,7 +6086,7 @@ bool CEffectPrim::PrimFloatingMotes() {
             slots[index].vecBPre.z = g_sinTable[static_cast<int>(slots[index].height[2])] * 0.15f + slots[index].vecBPre.z;
           }
 
-          if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
+          if (kind == FLOATING_MOTE_GRAY_WANDERING_GHOST) {
             if (slots[index].vecBPre.y < -50.0f) {
               slots[index].vecBPre.x = static_cast<float>(ClampedRandom(15) - 8);
               slots[index].vecBPre.z = static_cast<float>(ClampedRandom(15) - 8);
@@ -8013,7 +8013,7 @@ bool CEffectPrim::OnProcess() {
     case PP_WAVE_HEIGHTS:
     case PP_SPIRAL_FADE:
     case PP_BEGINSPELL_150:
-    case PP_TWIN_SPIN:
+    case PP_TWIN_PULSE:
     case PP_GLOW_DISC:
     case PP_WAVE_HEIGHTS_SLOW: {
       FollowMaster(*this);
@@ -8217,7 +8217,7 @@ bool CEffectPrim::OnProcess() {
     case PP_3DAURA:
       this->Prim3DAura();
       break;
-    case PP_TWIN_SPIN:
+    case PP_TWIN_PULSE:
       this->PrimTwinPulse();
       break;
     case PP_MAPMAGICZONE:
@@ -8538,7 +8538,7 @@ bool CEffectPrim::OnProcess() {
     case PP_CHEMICAL3:
       this->PrimChemical3();
       break;
-    case PP_BLADE_FINS:
+    case PP_V_BEAMS:
       this->PrimFlashFade();
       break;
     case PP_GROUNDSAMPLE:

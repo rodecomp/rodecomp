@@ -71,7 +71,7 @@ public:
   void SetSex(int value) override;
 
   float CalcMotionSpeedScale(int speed);
-  void UpdateBodyExtent();
+  void UpdateBaseHeadOffset();
   void AddMsgEffect(CGameObject* effect);
   void RenderBodyOutline(int layer, const float* position, float x, float y, float distanceScale, float scale, float depth, std::uint32_t color);
   bool IsDrawOnTop();
@@ -112,7 +112,7 @@ public:
   void UpdateGaugeWindow();
   void DrawLayers(const float* matrix, int blendMode, char blendVariant);
 
-  float* GetHeadDisplacement(float* extent) const override;
+  float* GetHeadDisplacement(float* displacement) const override;
 
   /* 0410 */ unsigned char padding_0410[4];
   /* 0414 */ CMsgEffect* msgEffect;
@@ -158,10 +158,10 @@ public:
   /* 04DC */ int madogearType;
   /* 04E0 */ bool arrowEffectSuppressed;
   /* 04E1 */ unsigned char padding_04E1[0x03];
-  /* 04E4 */ float extentLeft;
-  /* 04E8 */ float extentTop;
-  /* 04EC */ float extentRight;
-  /* 04F0 */ float extentBottom;
+  /* 04E4 */ float baseHeadOffsetX;
+  /* 04E8 */ float baseHeadOffsetY;
+  /* 04EC */ float headOffsetX;
+  /* 04F0 */ float headOffsetY;
   /* 04F4 */ std::uint32_t outlineColor;
 };
 
@@ -406,8 +406,8 @@ static_assert(sizeof(CHalluPC) == 0x518);
 static_assert(sizeof(CHalluPC2) == 0x518);
 static_assert(offsetof(CPc, msgEffect) == 0x414);
 static_assert(offsetof(CPc, imfName) == 0x418);
-static_assert(offsetof(CPc, extentLeft) == 0x4E4);
-static_assert(offsetof(CPc, extentBottom) == 0x4F0);
+static_assert(offsetof(CPc, baseHeadOffsetX) == 0x4E4);
+static_assert(offsetof(CPc, headOffsetY) == 0x4F0);
 static_assert(sizeof(CPc) == 0x4F8);
 static_assert(offsetof(CPlayer, destCellX) == 0x4F8);
 static_assert(offsetof(CPlayer, destCellZ) == 0x4FC);

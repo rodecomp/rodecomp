@@ -77,7 +77,7 @@ void CMapSkyMgr::ApplyBackgroundColor(const std::string& mapName) {
 // FUNCTION: fn_20362
 CWeatherEffect::CWeatherEffect() {
   this->darken = 0;
-  this->enabled = 1;
+  this->lightMapDisabled = 1;
   this->lightning = 0;
   this->effect = nullptr;
   this->actor = nullptr;
@@ -406,7 +406,7 @@ void CMapSkyMgr::CreateClouds(const std::string& mapName) {
       SetCloudScriptParameters(cloud, param0, static_cast<float>(param2), param1, param3, static_cast<float>(param5), param4);
       cloud->offsetRangeY = static_cast<float>(param7);
       SetCloudSpan(cloud, spanX, spanZ);
-      cloud->renderFlag = flag;
+      cloud->depthWrite = flag;
       cloud->ResetParticles();
     }
   }

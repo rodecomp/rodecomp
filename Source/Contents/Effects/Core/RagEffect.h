@@ -301,12 +301,12 @@ struct CRagEffect : CRenderObject {
   void NewSonicWave(const char* name, char wide);
   void RisingSparkles(char colorMode);
   void LightBeams(const char* name, char kind);
-  void GroundRipplesTinted(char size);
+  void GroundRipplesTinted(char color);
   void Portal2(char type);
-  void GroundRipples(char size);
+  void GroundRipples(char colorMode);
   void TetraVortexBeams(const char* name, char kind);
   void LinkParticle(const char* name, char flag);
-  void InfraredScan(const char* name, std::int16_t fade);
+  void InfraredScan(const char* name, std::int16_t direction);
   void FrostMistySnow(const char* name, char kind);
   void SelfScroll(const char* name, int unused1, int unused2);
   void BubbleFanSweep(const char* name, char rising);
@@ -364,7 +364,7 @@ struct CRagEffect : CRenderObject {
   void Electric(char kind, std::int16_t angle);
   void HitLine(char kind);
   void TripleAttack2();
-  void Waterfall(const char* name, char flag, char tall, char variant);
+  void Waterfall(const char* name, char flag, char narrow, char variant);
   void YufitelHit(char kind);
   void TexturedPulseKind(const char* name, char kind);
   void EarthSpike(char type);
@@ -478,7 +478,7 @@ struct CRagEffect : CRenderObject {
   bool GlassWallRising(const char* name);
   void GuardWall(const char* name);
   void QuadRingStackSized(const char* name, char kind);
-  void Level99(const char* name, char large);
+  void Level99(const char* name, char green);
   void Map_MagicZoneRings(const char* name);
   void SoulLinkWords(int);
   void HitLine3(char kind);

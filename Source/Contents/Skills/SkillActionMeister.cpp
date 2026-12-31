@@ -14,14 +14,14 @@
 class CSkillAction_MT_SPARK_BLASTER : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
 class CSkillAction_MT_TRIPLE_LASER : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
 };
@@ -36,7 +36,7 @@ public:
 class CSkillAction_MT_ENERGY_CANNONADE : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
@@ -71,9 +71,9 @@ int CSkillAction_MT_SPARK_BLASTER::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078CC50
 // FUNCTION: fn_08652
-void CSkillAction_MT_SPARK_BLASTER::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_MT_SPARK_BLASTER::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_NEW_BATTLE_W_ENTITY, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_NEW_BATTLE_W_ENTITY, castDelay / 16);
   }
 }
 
@@ -96,9 +96,9 @@ int CSkillAction_MT_TRIPLE_LASER::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078CF00
 // FUNCTION: fn_08655
-void CSkillAction_MT_TRIPLE_LASER::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_MT_TRIPLE_LASER::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_NEW_BATTLE_W_ENTITY, level / 16);
+    source->LaunchEffect(EF_NEW_BATTLE_W_ENTITY, castDelay / 16);
   }
 }
 
@@ -145,7 +145,7 @@ int CSkillAction_MT_ENERGY_CANNONADE::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078D230
 // FUNCTION: fn_08662
-void CSkillAction_MT_ENERGY_CANNONADE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_MT_ENERGY_CANNONADE::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -155,13 +155,13 @@ void CSkillAction_MT_ENERGY_CANNONADE::OnSkillCast(int level, CGameActor* source
     source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("energy_cannonade_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
   );
   if (effect) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
   effects = g_effectMgr;
   effect =
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("energy_cannonade_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   if (effect) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 

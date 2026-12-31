@@ -26,7 +26,7 @@ unsigned CLanguage::CodePage(unsigned fallback) const {
 // OFFSET: 0x00D9CE80
 // FUNCTION: fn_22314
 void CLanguage::SetLanguageFolder(std::string prefix) {
-  this->servicePrefix = prefix;
+  this->languageFolder = prefix;
 }
 
 namespace {

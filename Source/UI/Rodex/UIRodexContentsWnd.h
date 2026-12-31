@@ -20,7 +20,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
   void SetContentsText(const char* text);
-  void SetMailContents(std::string title, std::string sender, std::string body, unsigned char hasItem, std::int64_t zeny, unsigned char flags);
+  void SetMailContents(std::string sender, std::string title, std::string body, unsigned char hasItem, std::int64_t zeny, unsigned char flags);
   ITEM_INFO GetItemAtPoint(int x, int y);
   void CreateReturnButton();
   void HideItemButton();
@@ -29,16 +29,16 @@ public:
   void SetZenyButtonDisabled(unsigned char disabled);
 
   /* 00B4 */ UIRodexEditCtrl3* m_contents;
-  /* 00B8 */ std::string m_title;
-  /* 00D0 */ std::string m_sender;
+  /* 00B8 */ std::string m_sender;
+  /* 00D0 */ std::string m_title;
   /* 00E8 */ std::int64_t m_zeny;
   /* 00F0 */ std::list<ITEM_INFO> m_items;
   /* 00F8 */ int m_itemIndex;
   /* 00FC */ UIBitmapButton* m_itemButton;
   /* 0100 */ UIBitmapButton* m_zenyButton;
-  /* 0104 */ UIBasicButton* m_confirmButton;
+  /* 0104 */ UIBasicButton* m_deleteButton;
   /* 0108 */ UIBasicButton* m_replyButton;
-  /* 010C */ bool m_hasLineBreak;
+  /* 010C */ bool m_hasNoReplyTag;
 };
 
 #endif

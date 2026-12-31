@@ -68,7 +68,7 @@ void EquipmentProperties::CEquipmentWearable::Load(bool force) {
         this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", entry.first), "AddExtParam", -1, entry.second, -1);
       }
 
-      if (!g_session.IsCostumeLocation(this->m_type) && this->m_info != nullptr) {
+      if (!g_session.IsCostumeLocation(this->m_wearLocation) && this->m_info != nullptr) {
         const ITEM_INFO equipped = g_session.GetEquippedItemAt(this->inventoryIndex);
         if (equipped.itemIndex > 0) {
           const int key = this->GetValue(2);

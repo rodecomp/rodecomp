@@ -575,10 +575,10 @@ ITEM_INFO& ITEM_INFO::operator=(const ITEM_INFO& other) {
   this->bindOnEquip = other.bindOnEquip;
   this->durationInHours = other.durationInHours;
   this->expireTime = other.expireTime;
-  this->priceFactor = other.priceFactor;
+  this->weight = other.weight;
   this->sprite = other.sprite;
   this->placeEtcTab = other.placeEtcTab;
-  this->selected = other.selected;
+  this->isNew = other.isNew;
   this->flagged = other.flagged;
   this->optionCount = other.optionCount;
   memcpy_s(this->options, sizeof(this->options), other.options, sizeof(other.options));
@@ -642,10 +642,10 @@ void ITEM_INFO::Reset() {
   this->bindOnEquip = 0;
   this->durationInHours = 0;
   this->expireTime = 0;
-  this->priceFactor = 0;
+  this->weight = 0;
   this->sprite = 0;
   this->placeEtcTab = 0;
-  this->selected = 0;
+  this->isNew = 0;
   this->flagged = 0;
   this->optionCount = 0;
   SecureZeroMemory(this->options, sizeof(this->options));

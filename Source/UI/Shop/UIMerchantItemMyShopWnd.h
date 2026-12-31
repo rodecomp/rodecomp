@@ -31,9 +31,9 @@ public:
   /* 00FC */ UIStaticText* notice;
   /* 0100 */ int buyingShop;
   /* 0104 */ UICheckBox* saleAlarm;
-  /* 0108 */ unsigned char shopOpen;
+  /* 0108 */ unsigned char offlineShop;
   /* 0109 */ unsigned char padding_0109[0x03];
-  /* 010C */ int offlineStoreId;
+  /* 010C */ int ownerAid;
   /* 0110 */ std::uint32_t startTick;
   /* 0114 */ std::uint32_t duration;
   /* 0118 */ UIBasicButton* actionButton;

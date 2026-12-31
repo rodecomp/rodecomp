@@ -58,7 +58,7 @@ struct PACKET_CZ_RODEX_RETURN {
 // FUNCTION: fn_10038
 UIRodexInboxWnd::UIRodexInboxWnd()
     : UIItemWnd(), mailTab(0), accountTab(0), returnTab(0), refreshButton(nullptr), writeButton(nullptr),
-      receiveButton(nullptr), deleteButton(nullptr), previousPageButton(nullptr), nextPageButton(nullptr), page(0), pageCount(0),
+      deleteButton(nullptr), receiveButton(nullptr), previousPageButton(nullptr), nextPageButton(nullptr), page(0), pageCount(0),
       expired(0), searchEdit(nullptr), searchButton(0), searchTab(0), searchActive(0), searchResults(), normalMails(), accountMails(), returnedMails() {
   SecureZeroMemory(this->senderButtons, sizeof(this->senderButtons));
   SecureZeroMemory(this->subjectButtons, sizeof(this->subjectButtons));
@@ -293,18 +293,18 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   }
 
   UIBasicButton* button = new UIBasicButton();
-  this->receiveButton = button;
+  this->deleteButton = button;
   button->Configure(0x46, LookupMessage(MSI_RODEX_BUTTON_DELETE_ALL));
-  this->receiveButton->SetId(RODEX_BUTTON_RECEIVE_ALL);
-  this->receiveButton->Move(4, 376);
-  this->AddChild(this->receiveButton);
+  this->deleteButton->SetId(RODEX_BUTTON_DELETE_ALL);
+  this->deleteButton->Move(4, 376);
+  this->AddChild(this->deleteButton);
 
   button = new UIBasicButton();
-  this->deleteButton = button;
+  this->receiveButton = button;
   button->Configure(0x46, LookupMessage(MSI_RODEX_BUTTON_RECEIVE_ALL));
-  this->deleteButton->Move(84, 392);
-  this->deleteButton->SetId(RODEX_BUTTON_DELETE_ALL);
-  this->AddChild(this->deleteButton);
+  this->receiveButton->Move(84, 392);
+  this->receiveButton->SetId(RODEX_BUTTON_RECEIVE_ALL);
+  this->AddChild(this->receiveButton);
 
   this->previousPageButton = new UIBitmapButton();
   this->previousPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_prev_out.bmp", BUTTON_STATE_NORMAL, 0);
@@ -391,7 +391,7 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
     this->subjectButtons[row]->Move(69, y);
     this->senderButtons[row]->Move(71, y + 20);
   }
-  this->receiveButton->Move(4, 392);
+  this->deleteButton->Move(4, 392);
   this->previousPageButton->Move(255, 390);
   this->nextPageButton->Move(279, 390);
   this->RefreshMailLists();
@@ -433,7 +433,7 @@ void UIRodexInboxWnd::Paint() {
               mails->erase(it);
             } else {
               this->SetMailRow(row, this->searchResults[index].second, it->second.sender, it->second.title, it->second.isRead,
-                               it->second.isReturned, it->second.isKnownSender);
+                               it->second.isDeleted, it->second.isKnownSender);
             }
           }
         }
@@ -465,7 +465,7 @@ void UIRodexInboxWnd::Paint() {
                 this->checks[row]->Show(WINDOW_VISIBLE);
                 this->senderButtons[row]->Enable(1);
                 this->subjectButtons[row]->Enable(1);
-                this->SetMailRow(row, it->first, it->second.sender, it->second.title, it->second.isRead, it->second.isReturned, -1);
+                this->SetMailRow(row, it->first, it->second.sender, it->second.title, it->second.isRead, it->second.isDeleted, -1);
               }
             }
           }
@@ -483,7 +483,7 @@ void UIRodexInboxWnd::Paint() {
                 this->checks[row]->Show(WINDOW_VISIBLE);
                 this->senderButtons[row]->Enable(1);
                 this->subjectButtons[row]->Enable(1);
-                this->SetMailRow(row, it->first, it->second.sender, it->second.title, it->second.isRead, it->second.isReturned, -1);
+                this->SetMailRow(row, it->first, it->second.sender, it->second.title, it->second.isRead, it->second.isDeleted, -1);
               }
             }
           }
@@ -500,7 +500,7 @@ void UIRodexInboxWnd::Paint() {
                 this->expired = 0;
                 g_rodexMailStore->m_normalMails.erase(it);
               } else {
-                this->SetMailRow(row, it->first, it->second.sender, it->second.title, it->second.isRead, it->second.isReturned,
+                this->SetMailRow(row, it->first, it->second.sender, it->second.title, it->second.isRead, it->second.isDeleted,
                                  it->second.isKnownSender);
               }
             }
@@ -531,20 +531,20 @@ void UIRodexInboxWnd::SetButtonsDisabled(unsigned char disabled) {
   button->Invalidate();
   this->refreshButton->Invalidate();
 
-  button = this->receiveButton;
+  button = this->deleteButton;
   button->SetDisabled(disabled);
   button->Invalidate();
-  this->receiveButton->Invalidate();
+  this->deleteButton->Invalidate();
 
   button = this->writeButton;
   button->SetDisabled(disabled);
   button->Invalidate();
   this->writeButton->Invalidate();
 
-  button = this->deleteButton;
+  button = this->receiveButton;
   button->SetDisabled(disabled);
   button->Invalidate();
-  this->deleteButton->Invalidate();
+  this->receiveButton->Invalidate();
 
   this->Invalidate();
 }
@@ -552,7 +552,7 @@ void UIRodexInboxWnd::SetButtonsDisabled(unsigned char disabled) {
 // OFFSET: 0x008090C0
 // FUNCTION: fn_10057
 void UIRodexInboxWnd::SetMailRow(
-  int row, std::int64_t mailId, std::string name, std::string subject, unsigned char read, unsigned char returned, int noAttachment
+  int row, std::int64_t mailId, std::string name, std::string subject, unsigned char read, unsigned char deleted, int isKnownSender
 ) {
   std::string nameText = name;
   std::string subjectText = subject;
@@ -574,7 +574,7 @@ void UIRodexInboxWnd::SetMailRow(
   this->senderButtons[row]->Enable(1);
 
   std::uint32_t color = 0;
-  if (noAttachment == 0) {
+  if (isKnownSender == 0) {
     this->returnButtons[row]->Enable(1);
     this->returnButtons[row]->m_argument = static_cast<int>(mailId);
     color = read != 1 ? 0xFF : 0xC8C8E6;
@@ -588,7 +588,7 @@ void UIRodexInboxWnd::SetMailRow(
   this->subjectButtons[row]->m_value = static_cast<int>(mailId);
   this->subjectButtons[row]->Enable(1);
 
-  if (returned == 1) {
+  if (deleted == 1) {
     this->checks[row]->m_message = -1;
     this->senderButtons[row]->Enable(0);
     this->subjectButtons[row]->m_color = 0xC8C8C8;
@@ -803,10 +803,10 @@ void UIRodexInboxWnd::ResetToFirstPage() {
     this->checks[i]->m_message = 0;
   }
 
-  this->receiveButton->SetText(LookupMessage(MSI_RODEX_BUTTON_DELETE_ALL));
-  this->receiveButton->SetId(RODEX_BUTTON_RECEIVE_ALL);
-  this->deleteButton->SetText(LookupMessage(MSI_RODEX_BUTTON_RECEIVE_ALL));
+  this->deleteButton->SetText(LookupMessage(MSI_RODEX_BUTTON_DELETE_ALL));
   this->deleteButton->SetId(RODEX_BUTTON_DELETE_ALL);
+  this->receiveButton->SetText(LookupMessage(MSI_RODEX_BUTTON_RECEIVE_ALL));
+  this->receiveButton->SetId(RODEX_BUTTON_RECEIVE_ALL);
   this->Invalidate();
 }
 
@@ -1120,15 +1120,15 @@ int UIRodexInboxWnd::SendMsg(
       }
 
       if (checked != 0) {
-        this->receiveButton->SetText(LookupMessage(MSI_RODEX_BUTTON_DELETE_SELECTED));
-        this->receiveButton->SetId(ID_DELETE);
-        this->deleteButton->SetText(LookupMessage(MSI_RODEX_BUTTON_RECEIVE_SELECTED));
-        this->deleteButton->SetId(RODEX_BUTTON_DELETE_SELECTED);
+        this->deleteButton->SetText(LookupMessage(MSI_RODEX_BUTTON_DELETE_SELECTED));
+        this->deleteButton->SetId(ID_DELETE);
+        this->receiveButton->SetText(LookupMessage(MSI_RODEX_BUTTON_RECEIVE_SELECTED));
+        this->receiveButton->SetId(RODEX_BUTTON_RECEIVE_SELECTED);
       } else {
-        this->receiveButton->SetText(LookupMessage(MSI_RODEX_BUTTON_DELETE_ALL));
-        this->receiveButton->SetId(RODEX_BUTTON_RECEIVE_ALL);
-        this->deleteButton->SetText(LookupMessage(MSI_RODEX_BUTTON_RECEIVE_ALL));
+        this->deleteButton->SetText(LookupMessage(MSI_RODEX_BUTTON_DELETE_ALL));
         this->deleteButton->SetId(RODEX_BUTTON_DELETE_ALL);
+        this->receiveButton->SetText(LookupMessage(MSI_RODEX_BUTTON_RECEIVE_ALL));
+        this->receiveButton->SetId(RODEX_BUTTON_RECEIVE_ALL);
       }
       break;
     }
@@ -1145,7 +1145,7 @@ int UIRodexInboxWnd::SendMsg(
       }
       break;
 
-    case RODEX_BUTTON_RECEIVE_ALL: {
+    case RODEX_BUTTON_DELETE_ALL: {
       std::string type;
       if (this->searchActive == 1) {
         type = LookupMessage(MSI_RODEX_TAB_SEARCH);
@@ -1170,7 +1170,7 @@ int UIRodexInboxWnd::SendMsg(
       break;
     }
 
-    case RODEX_BUTTON_DELETE_SELECTED: {
+    case RODEX_BUTTON_RECEIVE_SELECTED: {
       if (this->searchActive == 1) {
         std::vector<RodexMailEntry> selected;
         const int firstRow = this->page * 6;
@@ -1218,7 +1218,7 @@ int UIRodexInboxWnd::SendMsg(
       break;
     }
 
-    case RODEX_BUTTON_DELETE_ALL: {
+    case RODEX_BUTTON_RECEIVE_ALL: {
       std::string type;
       if (this->searchActive == 1) {
         type = LookupMessage(MSI_RODEX_TAB_SEARCH);

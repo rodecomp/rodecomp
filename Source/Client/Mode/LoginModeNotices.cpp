@@ -87,7 +87,7 @@ void CLoginMode::ReceiveBillingInfo(const unsigned char* data) {
     sprintf(text, format);
   }
 
-  this->otpStarted = timeGetTime() + 90000;
+  this->timeoutStart = timeGetTime() + 90000;
   g_windowMgr.Confirm(text, MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0);
 }
 
@@ -215,7 +215,7 @@ void CLoginMode::ReceiveNotifyBan(const unsigned char* data) {
   }
 
   if (g_session.m_loginModeFlag == true) {
-    this->pendingCursorType = LOGIN_STATE_LOGIN;
+    this->pendingState = LOGIN_STATE_LOGIN;
   } else {
     g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
   }

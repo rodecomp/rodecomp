@@ -467,7 +467,7 @@ void CEffectPrim::Render(int argument) {
     case PP_LANDPROTECTOR:
     case PP_FOOT:
     case PP_GROUNDSHAKE:
-    case PP_TWIN_SPIN:
+    case PP_TWIN_PULSE:
       this->RenderSizedSquare(wtm);
       break;
     case PP_TEXTURE_SPIN:
@@ -690,7 +690,7 @@ void CEffectPrim::Render(int argument) {
     case PP_CHEMICAL3:
       this->RenderGroundBar(wtm);
       break;
-    case PP_BLADE_FINS:
+    case PP_V_BEAMS:
       this->RenderVBeams(wtm);
       break;
     case PP_GROUNDSAMPLE:
@@ -7853,24 +7853,24 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
     vec3 = this->slots[ec].vecBPre + vec7;
     vec4 = this->slots[ec].vecBPre + vec8;
 
-    if (this->slots[ec].flag1[0] <= GROUND_FOG_DOUBLE_BLUE) {
+    if (this->slots[ec].flag1[0] <= FLOATING_MOTE_DOUBLE_BLUE) {
       alpha = 250;
       if (vec1.y < -20.0f) {
         alpha = static_cast<int>((vec1.y + 20.0f) * 25.0f + 250.0f);
       }
-    } else if (this->slots[ec].flag1[0] == GROUND_FOG_RISING_WHITE || this->slots[ec].flag1[0] == GROUND_FOG_RISING_SCATTERED) {
+    } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_SCATTERED) {
       alpha = 100;
       if (vec1.y > -10.0f) {
         alpha = static_cast<int>(150.0f - (vec1.y + 10.0f) * 15.0f);
       } else if (vec1.y < -40.0f) {
         alpha = 0;
       }
-    } else if (this->slots[ec].flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
+    } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_GRAY_WANDERING_GHOST) {
       alpha = 250;
       if (vec1.y < -40.0f) {
         alpha = static_cast<int>((vec1.y + 40.0f) * 25.0f + 250.0f);
       }
-    } else if (this->slots[ec].flag1[0] == GROUND_FOG_HORIZONTAL_DRIFT) {
+    } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_HORIZONTAL_DRIFT) {
       alpha = 255 - 2 * this->slots[ec].flag1[1];
     } else {
       alpha = 50;
@@ -7886,7 +7886,7 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
       alpha = 0;
     }
 
-    if (this->slots[ec].flag1[0] == GROUND_FOG_HORIZONTAL_DRIFT) {
+    if (this->slots[ec].flag1[0] == FLOATING_MOTE_HORIZONTAL_DRIFT) {
       if (this->slots[ec].flag1[5] == FACING_QUAD_PINK_RED) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->slots[ec].flag1[5] == FACING_QUAD_YELLOW) {
@@ -7895,17 +7895,17 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
     } else if (vec1.y <= 0.0f) {
-      if (this->slots[ec].flag1[0] == GROUND_FOG_DOUBLE_WHITE) {
+      if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_DOUBLE_BLUE) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_BLUE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_YELLOW_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW_GHOST) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 55, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_WHITE || this->slots[ec].flag1[0] == GROUND_FOG_RISING_WHITE) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_GRAY_WANDERING_GHOST) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 155, 155, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -7917,19 +7917,19 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
     vec3 = this->slots[ec].vecBNow + vec7;
     vec4 = this->slots[ec].vecBNow + vec8;
 
-    if (this->slots[ec].flag1[0] <= GROUND_FOG_DOUBLE_BLUE || this->slots[ec].flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
+    if (this->slots[ec].flag1[0] <= FLOATING_MOTE_DOUBLE_BLUE || this->slots[ec].flag1[0] == FLOATING_MOTE_GRAY_WANDERING_GHOST) {
       alpha = 250;
       if (vec1.y < -20.0f) {
         alpha = static_cast<int>((vec1.y + 20.0f) * 25.0f + 250.0f);
       }
-    } else if (this->slots[ec].flag1[0] == GROUND_FOG_RISING_WHITE || this->slots[ec].flag1[0] == GROUND_FOG_RISING_SCATTERED) {
+    } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_SCATTERED) {
       alpha = 100;
       if (vec1.y > -10.0f) {
         alpha = static_cast<int>(150.0f - (vec1.y + 10.0f) * 15.0f);
       } else if (vec1.y < -40.0f) {
         alpha = 0;
       }
-    } else if (this->slots[ec].flag1[0] == GROUND_FOG_HORIZONTAL_DRIFT) {
+    } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_HORIZONTAL_DRIFT) {
       alpha = 255 - 2 * this->slots[ec].flag1[2];
     } else {
       alpha = 50;
@@ -7945,7 +7945,7 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
       alpha = 0;
     }
 
-    if (this->slots[ec].flag1[0] == GROUND_FOG_HORIZONTAL_DRIFT) {
+    if (this->slots[ec].flag1[0] == FLOATING_MOTE_HORIZONTAL_DRIFT) {
       if (this->slots[ec].flag1[5] == FACING_QUAD_PINK_RED) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->slots[ec].flag1[5] == FACING_QUAD_YELLOW) {
@@ -7954,17 +7954,17 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
     } else if (vec1.y <= 0.0f) {
-      if (this->slots[ec].flag1[0] == GROUND_FOG_DOUBLE_WHITE) {
+      if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_DOUBLE_BLUE) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_BLUE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_YELLOW_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW_GHOST) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 55, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_WHITE || this->slots[ec].flag1[0] == GROUND_FOG_RISING_WHITE) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] != GROUND_FOG_GRAY_WANDERING_GHOST) {
+      } else if (this->slots[ec].flag1[0] != FLOATING_MOTE_GRAY_WANDERING_GHOST) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
     }
@@ -7974,19 +7974,19 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
     vec3 = this->slots[ec].vecTPre + vec7;
     vec4 = this->slots[ec].vecTPre + vec8;
 
-    if (this->slots[ec].flag1[0] <= GROUND_FOG_DOUBLE_BLUE || this->slots[ec].flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
+    if (this->slots[ec].flag1[0] <= FLOATING_MOTE_DOUBLE_BLUE || this->slots[ec].flag1[0] == FLOATING_MOTE_GRAY_WANDERING_GHOST) {
       alpha = 250;
       if (vec1.y < -20.0f) {
         alpha = static_cast<int>((vec1.y + 20.0f) * 25.0f + 250.0f);
       }
-    } else if (this->slots[ec].flag1[0] == GROUND_FOG_RISING_WHITE || this->slots[ec].flag1[0] == GROUND_FOG_RISING_SCATTERED) {
+    } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_SCATTERED) {
       alpha = 100;
       if (vec1.y > -10.0f) {
         alpha = static_cast<int>(150.0f - (vec1.y + 10.0f) * 15.0f);
       } else if (vec1.y < -40.0f) {
         alpha = 0;
       }
-    } else if (this->slots[ec].flag1[0] == GROUND_FOG_HORIZONTAL_DRIFT) {
+    } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_HORIZONTAL_DRIFT) {
       alpha = 255 - 2 * this->slots[ec].flag1[3];
     } else {
       alpha = 50;
@@ -8002,7 +8002,7 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
       alpha = 0;
     }
 
-    if (this->slots[ec].flag1[0] == GROUND_FOG_HORIZONTAL_DRIFT) {
+    if (this->slots[ec].flag1[0] == FLOATING_MOTE_HORIZONTAL_DRIFT) {
       if (this->slots[ec].flag1[5] == FACING_QUAD_PINK_RED) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->slots[ec].flag1[5] == FACING_QUAD_YELLOW) {
@@ -8011,17 +8011,17 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
     } else if (vec1.y <= 0.0f) {
-      if (this->slots[ec].flag1[0] == GROUND_FOG_DOUBLE_WHITE) {
+      if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_DOUBLE_BLUE) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_BLUE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_YELLOW_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW_GHOST) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 55, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_WHITE || this->slots[ec].flag1[0] == GROUND_FOG_RISING_WHITE) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_GRAY_WANDERING_GHOST) {
       } else {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
@@ -8032,19 +8032,19 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
     vec3 = this->slots[ec].vecTNow + vec7;
     vec4 = this->slots[ec].vecTNow + vec8;
 
-    if (this->slots[ec].flag1[0] <= GROUND_FOG_DOUBLE_BLUE || this->slots[ec].flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
+    if (this->slots[ec].flag1[0] <= FLOATING_MOTE_DOUBLE_BLUE || this->slots[ec].flag1[0] == FLOATING_MOTE_GRAY_WANDERING_GHOST) {
       alpha = 250;
       if (vec1.y < -20.0f) {
         alpha = static_cast<int>((vec1.y + 20.0f) * 25.0f + 250.0f);
       }
-    } else if (this->slots[ec].flag1[0] == GROUND_FOG_RISING_WHITE || this->slots[ec].flag1[0] == GROUND_FOG_RISING_SCATTERED) {
+    } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_SCATTERED) {
       alpha = 100;
       if (vec1.y > -10.0f) {
         alpha = static_cast<int>(150.0f - (vec1.y + 10.0f) * 15.0f);
       } else if (vec1.y < -40.0f) {
         alpha = 0;
       }
-    } else if (this->slots[ec].flag1[0] == GROUND_FOG_HORIZONTAL_DRIFT) {
+    } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_HORIZONTAL_DRIFT) {
       alpha = 255 - 2 * this->slots[ec].flag1[4];
     } else {
       alpha = 50;
@@ -8060,7 +8060,7 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
       alpha = 0;
     }
 
-    if (this->slots[ec].flag1[0] == GROUND_FOG_HORIZONTAL_DRIFT) {
+    if (this->slots[ec].flag1[0] == FLOATING_MOTE_HORIZONTAL_DRIFT) {
       if (this->slots[ec].flag1[5] == FACING_QUAD_PINK_RED) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->slots[ec].flag1[5] == FACING_QUAD_YELLOW) {
@@ -8069,17 +8069,17 @@ void CEffectPrim::RenderFloatingMotes(matrix& wtm) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
     } else if (vec1.y <= 0.0f) {
-      if (this->slots[ec].flag1[0] == GROUND_FOG_DOUBLE_WHITE) {
+      if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_DOUBLE_BLUE) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_DOUBLE_BLUE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_YELLOW_GHOST) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_YELLOW_GHOST) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 55, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] == GROUND_FOG_WHITE || this->slots[ec].flag1[0] == GROUND_FOG_RISING_WHITE) {
+      } else if (this->slots[ec].flag1[0] == FLOATING_MOTE_WHITE || this->slots[ec].flag1[0] == FLOATING_MOTE_FALLING_WHITE) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->slots[ec].flag1[0] != GROUND_FOG_GRAY_WANDERING_GHOST) {
+      } else if (this->slots[ec].flag1[0] != FLOATING_MOTE_GRAY_WANDERING_GHOST) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
     }

@@ -1755,14 +1755,14 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     break;
   case MM_SHOW_IMAGE: {
     const std::string text(reinterpret_cast<const char*>(argument1));
-    this->miniMapIllustration.id = argument2;
-    this->miniMapIllustration.text = text;
+    this->npcIllustration.id = argument2;
+    this->npcIllustration.text = text;
     if (text.empty() && argument2 == ILLUSTRATION_CLEAR && argument3 == 0) {
-      this->miniMapIllustration.id = ILLUSTRATION_MULTI_RESTORE;
+      this->npcIllustration.id = ILLUSTRATION_MULTI_RESTORE;
     }
-    LowercaseText(this->miniMapIllustration.text);
-    if (this->miniMapIllustration.text.find(".bmp") == std::string::npos && this->miniMapIllustration.text.find(".png") == std::string::npos) {
-      this->miniMapIllustration.text.append(".bmp", 4);
+    LowercaseText(this->npcIllustration.text);
+    if (this->npcIllustration.text.find(".bmp") == std::string::npos && this->npcIllustration.text.find(".png") == std::string::npos) {
+      this->npcIllustration.text.append(".bmp", 4);
     }
     this->UpdateIllustration();
     break;
@@ -5667,9 +5667,9 @@ CGameMode::CGameMode()
 // OFFSET: 0x00CEFE70
 // FUNCTION: fn_21408
 void CGameMode::RemoveGuildEmblemWindow(UIWindow* target) {
-  for (std::list<UIWindow*>::iterator it = this->notificationWindows.begin(); it != this->notificationWindows.end(); ++it) {
+  for (std::list<UIWindow*>::iterator it = this->guildEmblemWindows.begin(); it != this->guildEmblemWindows.end(); ++it) {
     if (*it == target) {
-      this->notificationWindows.erase(it);
+      this->guildEmblemWindows.erase(it);
       return;
     }
   }
@@ -5677,14 +5677,14 @@ void CGameMode::RemoveGuildEmblemWindow(UIWindow* target) {
 
 
 #pragma pack(push, 1)
-struct AdminStatusRequestPacket {
+struct MannerPointRequestPacket {
   /* 0000 */ std::uint16_t id;
   /* 0002 */ std::uint32_t accountId;
   /* 0006 */ unsigned char requestType;
   /* 0007 */ std::uint16_t requestValue;
 };
 #pragma pack(pop)
-static_assert(sizeof(AdminStatusRequestPacket) == 9);
+static_assert(sizeof(MannerPointRequestPacket) == 9);
 // OFFSET: 0x00CEFCA0
 // FUNCTION: fn_21405
 void CGameMode::ReportSelfForFlooding() {
@@ -5692,7 +5692,7 @@ void CGameMode::ReportSelfForFlooding() {
     return;
   }
 
-  AdminStatusRequestPacket packet = {};
+  MannerPointRequestPacket packet = {};
   packet.id = ID_CZ_REQ_GIVE_MANNER_POINT;
   packet.accountId = g_session.m_aid;
   packet.requestType = MP_SELF;
@@ -5865,11 +5865,11 @@ void CGameMode::WriteChatLog(const char* text) {
   char* contents = new char[size];
   previous.Read(contents, size);
   previous.Close();
-  g_whisperFile.Open(g_chatLogPath, 0x1001, true, false);
-  g_whisperFile.Write(contents, size);
-  g_whisperFile.Write(text, static_cast<std::uint32_t>(std::strlen(text) + 1));
-  g_whisperFile.Write("\r\n", 2);
-  g_whisperFile.Close();
+  g_chatLogFile.Open(g_chatLogPath, 0x1001, true, false);
+  g_chatLogFile.Write(contents, size);
+  g_chatLogFile.Write(text, static_cast<std::uint32_t>(std::strlen(text) + 1));
+  g_chatLogFile.Write("\r\n", 2);
+  g_chatLogFile.Close();
   delete[] contents;
 }
 
@@ -6021,7 +6021,7 @@ static_assert(offsetof(GameModeTextRecord, buffer) == 0x1E);
 // OFFSET: 0x00CFE4D0
 // FUNCTION: fn_21433
 void CGameMode::RefreshGuildEmblemWindows(int value) {
-  for (std::list<UIWindow*>::iterator it = this->notificationWindows.begin(); it != this->notificationWindows.end(); ++it) {
+  for (std::list<UIWindow*>::iterator it = this->guildEmblemWindows.begin(); it != this->guildEmblemWindows.end(); ++it) {
     (*it)->SendMsg(nullptr, UM_REFRESH, value, 0, 0, 0);
   }
 }
@@ -6440,7 +6440,7 @@ void CGameMode::InitializeCamera() {
   float distance;
   if (!indoor) {
     pitchRange = 20.0f;
-    maxDistance = g_serviceOptionJitterScale;
+    maxDistance = g_outdoorCameraMaxDistance;
     pitch = g_outdoorCameraPitch;
     distance = g_outdoorCameraDistance;
   } else {
@@ -6554,11 +6554,11 @@ int CGameMode::Run() {
         g_windowMgr.persistentWindows.clear();
       }
 
-      if (this->pendingCursorType != -1) {
-        this->cursorType = this->pendingCursorType;
-        this->cursorFrame = 0;
-        this->pendingCursorType = -1;
-        this->OnChangeState(this->cursorType);
+      if (this->pendingState != -1) {
+        this->state = this->pendingState;
+        this->stateFrame = 0;
+        this->pendingState = -1;
+        this->OnChangeState(this->state);
       }
     }
 
@@ -7403,7 +7403,7 @@ void CGameMode::EnsureNameBalloon(UINameBalloonText*& balloon) {
 // OFFSET: 0x00CDD240
 // FUNCTION: fn_21315
 void CGameMode::OpenWordDisplay(CGameActor* actor) {
-  if (actor->actorTitleWindow || IsAdminAccount(actor->render.accountId)) {
+  if (actor->wordDisplayWindow || IsAdminAccount(actor->render.accountId)) {
     return;
   }
 
@@ -7414,7 +7414,7 @@ void CGameMode::OpenWordDisplay(CGameActor* actor) {
   UIWordDisplayWnd* window = new UIWordDisplayWnd();
   window->SendMsg(nullptr, AM_UPDATEGAGE, actor->render.accountId, 0, 0, 0);
   g_windowMgr.AddRendered(window);
-  actor->actorTitleWindow = window;
+  actor->wordDisplayWindow = window;
 }
 
 // OFFSET: 0x00CF0250
@@ -8146,7 +8146,7 @@ void CGameMode::InitializeState() {
   this->skillId = SKILLID_NONE;
   g_pickInvert = 0;
   this->cardItemIndex = 0;
-  this->miniMapIllustration.id = ILLUSTRATION_CLEAR;
+  this->npcIllustration.id = ILLUSTRATION_CLEAR;
   this->shownSkillId = -1;
 
   this->InitNameBalloonPosFromReg();
@@ -8351,7 +8351,7 @@ void CGameMode::ProcessRightButton() {
         }
 
         float limit;
-        if (HIBYTE(GetAsyncKeyState(VK_CONTROL)) && this->camera->camera.desiredDistance <= g_serviceOptionJitterScale) {
+        if (HIBYTE(GetAsyncKeyState(VK_CONTROL)) && this->camera->camera.desiredDistance <= g_outdoorCameraMaxDistance) {
           limit = range - 45.0f;
         } else {
           limit = range - 70.0f;
@@ -8368,7 +8368,7 @@ void CGameMode::ProcessRightButton() {
       g_cameraDistance = this->camera->camera.desiredDistance - static_cast<float>((g_mouse.y - this->oldMouseY) / 2);
       float maxDistance = g_cameraBaseDistance;
       if (this->canRotateView) {
-        maxDistance = g_serviceOptionJitterScale;
+        maxDistance = g_outdoorCameraMaxDistance;
       }
       if (this->hasViewParameters) {
         if (g_cameraDistance < static_cast<float>(this->viewParameters[0])) {
@@ -8448,7 +8448,7 @@ void CGameMode::ProcessMouseWheel(int requireControl) {
       }
 
       float limit;
-      if (HIBYTE(GetAsyncKeyState(VK_CONTROL)) && this->camera->camera.desiredDistance <= g_serviceOptionJitterScale) {
+      if (HIBYTE(GetAsyncKeyState(VK_CONTROL)) && this->camera->camera.desiredDistance <= g_outdoorCameraMaxDistance) {
         limit = range - 45.0f;
       } else {
         limit = range - 70.0f;
@@ -8506,7 +8506,7 @@ void CGameMode::ProcessMouseWheel(int requireControl) {
   g_cameraDistance = this->camera->camera.desiredDistance - step;
   float maxDistance = g_cameraBaseDistance;
   if (this->canRotateView) {
-    maxDistance = g_serviceOptionJitterScale;
+    maxDistance = g_outdoorCameraMaxDistance;
   }
   CSkillInfo zoomSkill = g_session.m_skillBundle.Lookup(0x1B9);
   if (this->hasViewParameters) {
@@ -8668,7 +8668,7 @@ void CGameMode::Initialize(const char* name) {
   this->scene->objects.push_back(this->mousePointer);
   CSoundMgr* soundMgr = g_soundMgr;
   soundMgr->PlayMapMusic(g_session.GetBgmFileName(MapFileName(this->mapName).c_str()));
-  g_weatherEffect.enabled = g_serviceOptions.Get(TT_LIGHTMAP_ON_OFF) == 0;
+  g_weatherEffect.lightMapDisabled = g_serviceOptions.Get(TT_LIGHTMAP_ON_OFF) == 0;
   if (g_serviceOptions.Get(TT_FOG_ON_OFF)) {
     int found;
     const std::vector<std::string>* fog = g_session.GetFogParameters(this->mapName, &found);
@@ -8877,7 +8877,7 @@ CGameActor* CGameMode::NewActor(int job) {
 }
 
 // GLOBAL: gl_25393
-int g_hoverActorGid;
+int g_followActorGid;
 
 // INLINED
 static std::string NameFromCard(CActorNameCardHolder& cards, std::uint32_t id) {
@@ -9369,7 +9369,7 @@ void CGameMode::DrawDragCursor() {
 
   if (this->drag.source == DRAG_MESSENGER_MEMBER) {
     if (g_windowMgr.IsDraggingPartyMember() == 1) {
-      g_windowMgr.MoveTransient(g_mouse.x, g_mouse.y);
+      g_windowMgr.MoveDraggedPartyMember(g_mouse.x, g_mouse.y);
     }
   } else if (this->drag.resource.empty()) {
     this->ClearDrag();
@@ -9517,24 +9517,24 @@ void CGameMode::Update() {
 // OFFSET: 0x00CE0070
 // FUNCTION: fn_48765
 void CGameMode::FollowTargetActor() {
-  if (g_hoverActorGid == 0) {
+  if (g_followActorGid == 0) {
     return;
   }
 
   if (g_mouse.buttons[0] != MOUSE_BUTTON_IDLE) {
-    g_hoverActorGid = 0;
+    g_followActorGid = 0;
     g_followLostTick = 0;
     g_followUpdateTick = 0;
     return;
   }
 
-  CGameActor* actor = static_cast<CGameActor*>(this->scene->GetActorByGID(g_hoverActorGid));
+  CGameActor* actor = static_cast<CGameActor*>(this->scene->GetActorByGID(g_followActorGid));
   if (actor == nullptr) {
     if (g_followLostTick == 0) {
       g_followLostTick = timeGetTime();
     }
     if (timeGetTime() - g_followLostTick > 10000) {
-      g_hoverActorGid = 0;
+      g_followActorGid = 0;
       g_followUpdateTick = 0;
       g_followLostTick = 0;
     }
@@ -9588,7 +9588,7 @@ void CGameMode::UpdateCursorOffset(ActorPickInfo* pick, int handled) {
     if (this->skillId == AM_POTIONPITCHER) {
       offset = g_session.IsCompanionJob(pick->job) && pick->kind == ACTOR_PICK_COMPANION;
     } else {
-      if (g_session.monsterInfoEnabled && g_session.IsMonsterClass(pick->job)) {
+      if (g_session.monsterSnapEnabled && g_session.IsMonsterClass(pick->job)) {
         eligible = 1;
       } else if (g_serviceOptions.Get(TT_ITEM_SNAP_ON_OFF) && pick->kind == ACTOR_PICK_ITEM) {
         eligible = 1;
@@ -9718,8 +9718,8 @@ void CGameMode::ProcessInput() {
 // FUNCTION: fn_21331
 void CGameMode::UpdateTargetPointer() {
   CGameActor* actor;
-  if (g_hoverActorGid) {
-    actor = static_cast<CGameActor*>(this->scene->GetActorByGID(g_hoverActorGid));
+  if (g_followActorGid) {
+    actor = static_cast<CGameActor*>(this->scene->GetActorByGID(g_followActorGid));
     if (!actor) {
       return;
     }
@@ -10105,7 +10105,7 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
     if (g_windowMgr.chatModeChanged) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BATTLE_ON)), 0x64FFFF, 0, 0, 0);
     } else {
-      if (!g_windowMgr.inputSuggestionsEnabled) {
+      if (!g_windowMgr.chatInputOpen) {
         ChatWindow()->ToggleInput();
       }
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BATTLE_OFF)), 0x64FFFF, 0, 0, 0);

@@ -26,7 +26,7 @@ namespace {
   };
   struct LapineUpgradeStartPacket {
     /* 0000 */ std::int16_t id;
-    /* 0002 */ std::int32_t ingredientId;
+    /* 0002 */ std::int32_t boxItemId;
     /* 0006 */ std::int16_t itemIndex;
   };
 #pragma pack(pop)
@@ -37,7 +37,7 @@ namespace {
 // OFFSET: 0x00602D30
 // FUNCTION: fn_04187
 UILapineUpgradeBoxWnd::UILapineUpgradeBoxWnd()
-    : UIFrameWnd(0), closeButton(nullptr), upgradeButton(nullptr), selectButton(nullptr), ingredientList(nullptr), ingredientId(0),
+    : UIFrameWnd(0), closeButton(nullptr), upgradeButton(nullptr), selectButton(nullptr), ingredientList(nullptr), boxItemId(0),
       noticeTick(0), noticeDuration(3000), waiting(0) {
 }
 
@@ -283,7 +283,7 @@ void UILapineUpgradeBoxWnd::SetWaiting(unsigned char value) {
 // OFFSET: 0x006049B0
 // FUNCTION: fn_04217
 void UILapineUpgradeBoxWnd::SetBoxItem(int id) {
-  this->ingredientId = id;
+  this->boxItemId = id;
 
   {
     std::vector<const char*> breaks;
@@ -676,7 +676,7 @@ int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       if (this->item.itemIndex != 0) {
         LapineUpgradeStartPacket packet;
         packet.id = ID_CZ_REQ_RANDOM_UPGRADE_ITEM;
-        packet.ingredientId = this->ingredientId;
+        packet.boxItemId = this->boxItemId;
         packet.itemIndex = static_cast<std::int16_t>(this->item.itemIndex);
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
         this->SetWaiting(1);

@@ -288,7 +288,7 @@ class CUIImageButton : public CUIButton {
 public:
   enum InlineInitTag { InlineInit };
   // INLINED
-  CUIImageButton(InlineInitTag) : CUIButton(), images(), disabledImage(), transparent(0), imageNames(), disabledName() {}
+  CUIImageButton(InlineInitTag) : CUIButton(), images(), disabledImage(), grayscale(0), imageNames(), disabledName() {}
   CUIImageButton();
   ~CUIImageButton() override;
   void Paint() override;
@@ -298,7 +298,7 @@ public:
 
   /* 00F0 */ std::map<int, CResPtr<CBitmapRes>> images;
   /* 00F8 */ CResPtr<CBitmapRes> disabledImage;
-  /* 00FC */ unsigned char transparent;
+  /* 00FC */ unsigned char grayscale;
   /* 0100 */ std::map<int, std::string> imageNames;
   /* 0108 */ std::string disabledName;
 };
@@ -308,7 +308,7 @@ public:
   ~CUIStaticImage() override;
   // OFFSET: 0x009BE0C0
   // FUNCTION: fn_13945
-  explicit CUIStaticImage() : CUIControl(), image(), tooltip(), transparent(0), scale(100), imageName() {
+  explicit CUIStaticImage() : CUIControl(), image(), tooltip(), grayscale(0), scale(100), imageName() {
   }
 
   void Paint() override;
@@ -323,7 +323,7 @@ public:
 
   /* 0080 */ CResPtr<CBitmapRes> image;
   /* 0084 */ std::string tooltip;
-  /* 009C */ unsigned char transparent;
+  /* 009C */ unsigned char grayscale;
   /* 009E */ unsigned short scale;
   /* 00A0 */ std::string imageName;
 };

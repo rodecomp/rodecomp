@@ -28,8 +28,8 @@ void UIWindowMgr::RearrangeMiniPartyWindows() {
   const std::list<int> cells = area.GetCells();
 
   auto cell = cells.begin();
-  auto entry = this->snapExcluded.begin();
-  for (; cell != cells.end() && entry != this->snapExcluded.end(); ++cell, ++entry) {
+  auto entry = this->miniPartyWindows.begin();
+  for (; cell != cells.end() && entry != this->miniPartyWindows.end(); ++cell, ++entry) {
     const MiniPartyGridPoint position = area.GetWindowPosition(*cell);
     (*entry)->Move(position.x, position.y);
     UIMiniPartyWnd* window = static_cast<UIMiniPartyWnd*>(*entry);

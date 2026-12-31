@@ -1261,13 +1261,13 @@ void CSession::LoadProhibitionLog() {
 // FUNCTION: fn_23845
 void CSession::ClearTransformJobs(unsigned char clearThird, unsigned char clearSecond, unsigned char clearFirst) {
   if (clearFirst == 1) {
-    this->m_pairValues[0] = -1;
+    this->m_transformJobs[0] = -1;
   }
   if (clearSecond == 1) {
-    this->m_pairValues[1] = -1;
+    this->m_transformJobs[1] = -1;
   }
   if (clearThird == 1) {
-    this->m_pairValues[2] = -1;
+    this->m_transformJobs[2] = -1;
   }
 }
 

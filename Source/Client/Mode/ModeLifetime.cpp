@@ -11,8 +11,8 @@ int CSession::SetNameBalloonStyle(int first, int second) {
     serviceType == ServiceKorea || serviceType == ServiceIndonesia || serviceType == ServiceGermany || serviceType == ServiceBrazil ||
     serviceType == ServiceJapan
   ) {
-    g_serviceFlag05 = first != 0;
-    g_serviceFlag06 = second != 0;
+    g_nameBalloonHidesPartyAndGuild = first != 0;
+    g_nameBalloonBold = second != 0;
   }
   return serviceType;
 }

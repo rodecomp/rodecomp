@@ -131,7 +131,7 @@ void C3dGround15::DrawWaterCell(
   RenderPrimitive* primitive = FillWaterPrimitive<0>(*this, ambient, vertices);
   SetWaterTextureCoordinates(*primitive, column, row, 1.0f);
 
-  primitive->depthTest = 1;
+  primitive->depthWrite = 1;
   primitive->texture = this->waterSurfaces[partition].texture;
   g_renderer->Submit(primitive, RSF_ALPHA);
 }

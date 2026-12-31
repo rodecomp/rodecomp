@@ -5,8 +5,8 @@
 #include <vector>
 
 extern signed char g_language;
-extern bool g_serviceFlag05;
-extern bool g_serviceFlag06;
+extern bool g_nameBalloonHidesPartyAndGuild;
+extern bool g_nameBalloonBold;
 extern int g_serviceType;
 
 extern int g_serviceMode;
@@ -22,7 +22,7 @@ extern const char* g_serviceOverrideKey;
 extern int g_serviceFlag07;
 extern char g_serviceAddress[129];
 extern int s_adminIds[45];
-extern int s_monsterJobIds[48];
+extern int s_yellowNameIds[48];
 extern std::vector<std::string> g_loadingScreens;
 
 const char* GetLicenceText();

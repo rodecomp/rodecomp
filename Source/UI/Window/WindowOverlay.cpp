@@ -61,7 +61,7 @@ void UIEquipWnd::DrawCharacter() {
     this->robeId,
     0,
     g_session.madogearType,
-    this->bodyStyle,
+    this->bodyPalette,
     this->headPalette,
     0,
     0,

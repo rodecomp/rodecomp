@@ -25,7 +25,7 @@ struct TipBoxEntry {
   /* 0000 */ std::string title;
   /* 0018 */ unsigned char randomEligible;
   /* 001C */ std::string bitmapName;
-  /* 0034 */ unsigned char searchable;
+  /* 0034 */ unsigned char isTag;
   /* 0038 */ std::vector<std::string> paragraphs;
   /* 0044 */ int imageCell;
   /* 0048 */ int imageScalePercent;
@@ -82,8 +82,8 @@ public:
   }
   // OFFSET: 0x007AC6F0
   // FUNCTION: fn_46459
-  void SetIsTag(int id, int searchable) {
-    this->m_entries[id].searchable = searchable != 0;
+  void SetIsTag(int id, int isTag) {
+    this->m_entries[id].isTag = isTag != 0;
   }
   // OFFSET: 0x007AC620
   // FUNCTION: fn_46457
@@ -111,7 +111,7 @@ extern CTipBoxMgr* g_itemTagOwner;
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(TipBoxImage) == 28);
 static_assert(sizeof(TipBoxEntry) == 88);
-static_assert(offsetof(TipBoxEntry, searchable) == 0x34);
+static_assert(offsetof(TipBoxEntry, isTag) == 0x34);
 static_assert(offsetof(TipBoxEntry, images) == 0x4C);
 static_assert(sizeof(CTipBoxMgr) == 284);
 static_assert(offsetof(CTipBoxMgr, m_randomList) == 0x18);

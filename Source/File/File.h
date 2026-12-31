@@ -59,7 +59,7 @@ protected:
 static_assert(sizeof(CFile) == 44);
 #endif
 
-extern CFile g_whisperFile;
+extern CFile g_chatLogFile;
 
 // OFFSET: 0x00755710
 // FUNCTION: fn_07986

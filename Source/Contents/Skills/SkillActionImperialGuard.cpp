@@ -17,7 +17,7 @@
 class CSkillAction_IG_GUARDIAN_SHIELD : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -32,7 +32,7 @@ public:
 
 class CSkillAction_IG_HOLY_SHIELD : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -48,7 +48,7 @@ public:
 class CSkillAction_IG_JUDGEMENT_CROSS : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnNotifySkill(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
@@ -57,14 +57,14 @@ public:
 class CSkillAction_IG_OVERSLASH : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
 class CSkillAction_IG_REBOUND_SHIELD : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -76,7 +76,7 @@ public:
 
 class CSkillAction_IG_ULTIMATE_SACRIFICE : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -97,14 +97,14 @@ public:
 class CSkillAction_IG_RADIANT_SPEAR : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
 class CSkillAction_IG_IMPERIAL_PRESSURE : public CSkillAction {
 public:
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -112,7 +112,7 @@ public:
 class CSkillAction_IG_SHIELD_SHOOTING : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
@@ -120,7 +120,7 @@ public:
 class CSkillAction_IG_ATTACK_STANCE : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -136,7 +136,7 @@ public:
 class CSkillAction_IG_GUARD_STANCE : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -208,19 +208,19 @@ EfstActionMessage CEfstAction_IG_GUARDIAN_SHIELD::GetEfstEndMessage() {
 
 // OFFSET: 0x00788120
 // FUNCTION: fn_08596
-void CSkillAction_IG_HOLY_SHIELD::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_HOLY_SHIELD::OnSkillCast(int castDelay, CGameActor* source) {
   CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_holy_shield_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 
   effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_holy_shield_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -283,7 +283,7 @@ int CSkillAction_IG_JUDGEMENT_CROSS::GetSkillAttackMotion() {
 
 // OFFSET: 0x00788B90
 // FUNCTION: fn_08604
-void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -292,14 +292,14 @@ void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillCast(int level, CGameActor* source)
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 
   effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -342,7 +342,7 @@ int CSkillAction_IG_OVERSLASH::GetSkillAttackMotion() {
 
 // OFFSET: 0x00789400
 // FUNCTION: fn_08609
-void CSkillAction_IG_OVERSLASH::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_OVERSLASH::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -351,7 +351,7 @@ void CSkillAction_IG_OVERSLASH::OnSkillCast(int level, CGameActor* source) {
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_overslash_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -377,7 +377,7 @@ void CSkillAction_IG_OVERSLASH::OnSkillDamage(CGameActor* source, CGameActor* ta
 
 // OFFSET: 0x00789980
 // FUNCTION: fn_08612
-void CSkillAction_IG_REBOUND_SHIELD::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_REBOUND_SHIELD::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -386,14 +386,14 @@ void CSkillAction_IG_REBOUND_SHIELD::OnSkillCast(int level, CGameActor* source) 
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_rebound_shield_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 
   effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_rebound_shield_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -422,9 +422,9 @@ EfstActionMessage CEfstAction_REBOUND_S::GetEfstEndMessage() {
 
 // OFFSET: 0x00789F40
 // FUNCTION: fn_08616
-void CSkillAction_IG_ULTIMATE_SACRIFICE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_ULTIMATE_SACRIFICE::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, castDelay / 16);
     g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
 }
@@ -496,7 +496,7 @@ int CSkillAction_IG_RADIANT_SPEAR::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078A830
 // FUNCTION: fn_08625
-void CSkillAction_IG_RADIANT_SPEAR::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_RADIANT_SPEAR::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -505,7 +505,7 @@ void CSkillAction_IG_RADIANT_SPEAR::OnSkillCast(int level, CGameActor* source) {
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("radiant_spear_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -535,7 +535,7 @@ void CSkillAction_IG_RADIANT_SPEAR::OnSkillDamage(CGameActor* source, CGameActor
 
 // OFFSET: 0x0078AE00
 // FUNCTION: fn_08628
-void CSkillAction_IG_IMPERIAL_PRESSURE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_IMPERIAL_PRESSURE::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -544,7 +544,7 @@ void CSkillAction_IG_IMPERIAL_PRESSURE::OnSkillCast(int level, CGameActor* sourc
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("imperal_pressure_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -576,12 +576,12 @@ int CSkillAction_IG_SHIELD_SHOOTING::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078B3A0
 // FUNCTION: fn_08632
-void CSkillAction_IG_SHIELD_SHOOTING::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_SHIELD_SHOOTING::OnSkillCast(int castDelay, CGameActor* source) {
   CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("shield_shooting_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -617,7 +617,7 @@ int CSkillAction_IG_ATTACK_STANCE::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078B770
 // FUNCTION: fn_08636
-void CSkillAction_IG_ATTACK_STANCE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_ATTACK_STANCE::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -629,14 +629,14 @@ void CSkillAction_IG_ATTACK_STANCE::OnSkillCast(int level, CGameActor* source) {
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_attack_stance_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level - 100);
+    effect->SetLifeTime(castDelay - 100);
   }
 
   effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_attack_stance_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level - 100);
+    effect->SetLifeTime(castDelay - 100);
   }
 }
 
@@ -695,7 +695,7 @@ int CSkillAction_IG_GUARD_STANCE::GetSkillAttackMotion() {
 
 // OFFSET: 0x0078C030
 // FUNCTION: fn_08644
-void CSkillAction_IG_GUARD_STANCE::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_GUARD_STANCE::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -707,14 +707,14 @@ void CSkillAction_IG_GUARD_STANCE::OnSkillCast(int level, CGameActor* source) {
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_guard_stance_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level - 100);
+    effect->SetLifeTime(castDelay - 100);
   }
 
   effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_guard_stance_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level - 100);
+    effect->SetLifeTime(castDelay - 100);
   }
 }
 
@@ -739,7 +739,7 @@ void CEfstAction_IG_GUARD_STANCE::OnEfstBegin(int efstId, int value, int argumen
 class CSkillAction_IG_CROSS_RAIN : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   int GetSkillScopeSize() override;
 };
 
@@ -758,7 +758,7 @@ CSkillObjectAction* NewAction<CSkillObjectAction_IG_CROSS_RAIN, CSkillObjectActi
 class CSkillAction_IG_GRAND_JUDGEMENT : public CSkillAction {
 public:
   int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
+  void OnSkillCast(int castDelay, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
@@ -930,7 +930,7 @@ int CSkillAction_IG_CROSS_RAIN::GetSkillAttackMotion() {
 
 // OFFSET: 0x00786AA0
 // FUNCTION: fn_08579
-void CSkillAction_IG_CROSS_RAIN::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_CROSS_RAIN::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -939,13 +939,13 @@ void CSkillAction_IG_CROSS_RAIN::OnSkillCast(int level, CGameActor* source) {
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_cross_rain_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
   effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_cross_rain_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -967,7 +967,7 @@ void CSkillObjectAction_IG_CROSS_RAIN::OnSkillObjectCreate(int argument, CRender
 
 // OFFSET: 0x00786F30
 // FUNCTION: fn_08583
-void CSkillAction_IG_GRAND_JUDGEMENT::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_GRAND_JUDGEMENT::OnSkillCast(int castDelay, CGameActor* source) {
   if (!source) {
     return;
   }
@@ -976,13 +976,13 @@ void CSkillAction_IG_GRAND_JUDGEMENT::OnSkillCast(int level, CGameActor* source)
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_grand_judgement_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
   effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(
         source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_grand_judgement_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       )) {
-    effect->SetLifeTime(level);
+    effect->SetLifeTime(castDelay);
   }
 }
 
@@ -1059,9 +1059,9 @@ void CEfstAction_IG_GRAND_JUDGEMENT::OnEfstReapply(int efstId, int value, int ar
 
 // OFFSET: 0x007879D0
 // FUNCTION: fn_08589
-void CSkillAction_IG_GUARDIAN_SHIELD::OnSkillCast(int level, CGameActor* source) {
+void CSkillAction_IG_GUARDIAN_SHIELD::OnSkillCast(int castDelay, CGameActor* source) {
   if (source) {
-    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, castDelay / 16);
     g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
 }

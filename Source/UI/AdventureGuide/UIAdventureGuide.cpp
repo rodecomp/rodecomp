@@ -643,8 +643,8 @@ void CUIQuest::BindQuestInfo(CUIQuestInfo* owner, const CQuestInfo& data) {
     owner->SetStatusLine(data.contents.second);
     owner->questId = data.contents.questId;
     {
-      const bool isNew = g_renewQuestMgr->IsQuestCompleted(data.contents.questId);
-      owner->stampImage->Show(isNew);
+      const bool isCompleted = g_renewQuestMgr->IsQuestCompleted(data.contents.questId);
+      owner->stampImage->Show(isCompleted);
     }
     break;
   case ADVENTURE_GUIDE_QUEST:
@@ -701,7 +701,7 @@ void CUIIntro::OnInit() {
   }
 
   this->contents->UpdateScrollBar();
-  this->image->SetImage(intro.title);
+  this->image->SetImage(intro.imageName);
   this->contents->scrollBar->SetHidden(1);
 }
 
@@ -760,12 +760,12 @@ void CUIItemInfo::SetDescription(int type, const std::vector<const char*>& descr
 // OFFSET: 0x009DD210
 // FUNCTION: fn_14335
 void CUIMonster::OnInit() {
-  std::list<AdventureGuideEpisode> episodes;
-  g_adventureGuideMgr->GetMonsterList(episodes);
-  for (const AdventureGuideEpisode& episode : episodes) {
+  std::list<AdventureGuideEpisode> monsters;
+  g_adventureGuideMgr->GetMonsterList(monsters);
+  for (const AdventureGuideEpisode& monster : monsters) {
     CMonsterData data;
-    data.name = episode.name;
-    data.values = episode.info.values;
+    data.name = monster.name;
+    data.values = monster.info.values;
     this->monsterList->AddData(data, false);
   }
   this->monsterList->UpdateScrollBar();
@@ -1118,9 +1118,9 @@ void CUIAdventureGuide::OnInit() {
         subTab->id = id;
         subTab->questId = detail.questId;
         if (tab->type == ADVENTURE_GUIDE_EPISODE) {
-          const bool isNew = g_renewQuestMgr->IsQuestCompleted(detail.questId);
-          subTab->stampImage->Show(isNew);
-          if (!isNew) {
+          const bool isCompleted = g_renewQuestMgr->IsQuestCompleted(detail.questId);
+          subTab->stampImage->Show(isCompleted);
+          if (!isCompleted) {
             g_renewQuestMgr->AddStatusRequest(detail.questId);
           }
         }
@@ -1971,8 +1971,8 @@ void CUIItem::RequestPrivateAirplane() {
   std::string name = this->navigationTarget.substr(0, comma);
   g_navigationManager.searchText = name;
   g_navigationManager.UpdateSearchResults();
-  g_navigationManager.selectedPath = 0;
-  g_navigationManager.selectedPathNode = 0;
+  g_navigationManager.selectedResultGroup = 0;
+  g_navigationManager.selectedGroupEntry = 0;
   g_navigationManager.SelectGroupResult();
 
   UIWindow* window = g_windowMgr.LookupWindow(WID_NAVIGATIONV4WND);
@@ -1993,8 +1993,8 @@ void CUIQuest::RequestPrivateAirplane() {
   std::string name = this->navigationTarget.substr(0, comma);
   g_navigationManager.searchText = name;
   g_navigationManager.UpdateSearchResults();
-  g_navigationManager.selectedPath = 0;
-  g_navigationManager.selectedPathNode = 0;
+  g_navigationManager.selectedResultGroup = 0;
+  g_navigationManager.selectedGroupEntry = 0;
   if (!g_navigationManager.SelectGroupResult()) {
     this->RequestNavigation();
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_MOVE_INDOOR_MAP)), 0, 0, 0, 0);
@@ -2382,8 +2382,8 @@ void CUIMonster::OnCreate(int width, int height) {
 void CUIMonster::SearchNavigation() {
   g_navigationManager.searchText = this->navigationTarget;
   g_navigationManager.UpdateSearchResults();
-  g_navigationManager.selectedPath = 0;
-  g_navigationManager.selectedPathNode = 0;
+  g_navigationManager.selectedResultGroup = 0;
+  g_navigationManager.selectedGroupEntry = 0;
   g_navigationManager.SelectGroupResult();
   if (g_windowMgr.LookupWindow(WID_NAVIGATIONV4WND)) {
     g_navigationManager.SetViewMode(NAVIGATION_VIEW_SEARCH);

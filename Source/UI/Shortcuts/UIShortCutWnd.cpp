@@ -550,8 +550,8 @@ void UINewChatWnd::Show(int visible) {
     (*it)->Show(this->geometry.visible);
   }
 
-  for (int i = 0; i < g_windowMgr.retainedWindows.size(); ++i) {
-    g_windowMgr.retainedWindows[i]->Show(this->geometry.visible);
+  for (int i = 0; i < g_windowMgr.subChatWindows.size(); ++i) {
+    g_windowMgr.subChatWindows[i]->Show(this->geometry.visible);
   }
 }
 
@@ -629,9 +629,9 @@ void UINewChatWnd::OnLBtnDown(int x, int y) {
     if (y < 14 && x > this->m_lockButtonX && x < this->m_lockButtonX + 9) {
       g_session.m_canDragWnd = g_session.m_canDragWnd == 0;
       this->ApplyHeaderLayout();
-      for (int i = 0; i < g_windowMgr.retainedWindows.size(); ++i) {
-        static_cast<UISubChatHisWnd*>(g_windowMgr.retainedWindows[i])->ApplyButtonLayout();
-        g_windowMgr.retainedWindows[i]->Invalidate();
+      for (int i = 0; i < g_windowMgr.subChatWindows.size(); ++i) {
+        static_cast<UISubChatHisWnd*>(g_windowMgr.subChatWindows[i])->ApplyButtonLayout();
+        g_windowMgr.subChatWindows[i]->Invalidate();
       }
 
       RECT rectangle;
@@ -644,7 +644,7 @@ void UINewChatWnd::OnLBtnDown(int x, int y) {
     }
 
     if (g_windowMgr.chatModeChanged && y < 14 && x > this->m_chatModeX && x < this->m_chatModeX + 14) {
-      g_windowMgr.inputSuggestionsEnabled = g_windowMgr.inputSuggestionsEnabled == 0;
+      g_windowMgr.chatInputOpen = g_windowMgr.chatInputOpen == 0;
       if (ChatWindow()) {
         ChatWindow()->ApplyInputLayout();
       }
@@ -671,7 +671,7 @@ void UINewChatWnd::Paint() {
     this->FillRegion(this->geometry.width - 4, this->m_inputOffsetY + 2, 1, this->geometry.height - this->m_inputOffsetY - 2, 0x8E8E8E);
   }
 
-  if (g_windowMgr.inputSuggestionsEnabled) {
+  if (g_windowMgr.chatInputOpen) {
     auto* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\dialog_bg.bmp")));
     this->DrawBitmap(0, this->geometry.height - background->image.height, background, false);
   }
@@ -679,7 +679,7 @@ void UINewChatWnd::Paint() {
   if (this->geometry.state > 0) {
     if (g_windowMgr.chatModeChanged) {
       const char* chatModeName =
-        g_windowMgr.inputSuggestionsEnabled ? "유저인터페이스\\basic_interface\\chatmode_on.bmp" : "유저인터페이스\\basic_interface\\chatmode_off.bmp";
+        g_windowMgr.chatInputOpen ? "유저인터페이스\\basic_interface\\chatmode_on.bmp" : "유저인터페이스\\basic_interface\\chatmode_off.bmp";
       auto* chatMode = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName(chatModeName)));
       if (chatMode) {
         this->m_chatModeX = this->m_chatModeButton->geometry.x - chatMode->image.width - 2;
@@ -751,11 +751,11 @@ void UIRoMapWnd::OnLBtnUp(int x, int y) {
       name.resize(name.size() - 4);
     }
 
-    g_navigationManager.expandedMap = false;
+    g_navigationManager.minimized = false;
     g_navigationManager.SearchNavigation(name, NAVIGATION_SEARCH_ALL, false);
     if (g_windowMgr.navigationWnd) {
       g_windowMgr.navigationWnd->SelectResultGroup(0);
-      g_windowMgr.navigationWnd->SelectRouteNode(0);
+      g_windowMgr.navigationWnd->SelectGroupEntry(0);
     }
     this->UpdateNavigationButtons();
   }
@@ -1021,7 +1021,7 @@ void UINewChatWnd::SaveChatLogs() {
     }
   }
 
-  for (auto it = g_windowMgr.retainedWindows.cbegin(); it != g_windowMgr.retainedWindows.cend(); ++it) {
+  for (auto it = g_windowMgr.subChatWindows.cbegin(); it != g_windowMgr.subChatWindows.cend(); ++it) {
     name = static_cast<UISubChatHisWnd*>(it->second)->Name();
     int number = 0;
     sprintf(path, "%s\\Chat\\Chat_%s.txt", g_applicationDirectory, name.c_str());
@@ -1408,7 +1408,7 @@ void UINewChatWnd::OnCreate(int width, int height) {
   g_windowMgr.OnChatWndCreated();
 
   if (!g_windowMgr.chatModeChanged) {
-    g_windowMgr.inputSuggestionsEnabled = 1;
+    g_windowMgr.chatInputOpen = 1;
     this->ApplyInputLayout();
     g_windowMgr.SetFocus(this->m_inputEdit);
   }

@@ -27,7 +27,7 @@ protected:
 public:
   /* 00F4 */ ItemSellWndInfo* saved;
   /* 00F8 */ int hovered;
-  /* 00FC */ int shopId;
+  /* 00FC */ int filterType;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

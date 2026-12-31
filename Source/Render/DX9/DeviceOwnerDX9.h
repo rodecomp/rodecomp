@@ -68,7 +68,7 @@ public:
   /* 0550 */ D3DCAPS9 caps;
   /* 0680 */ IDirect3DSurface9* backBuffer;
   /* 0684 */ IDirect3DSurface9* capturedBackBuffer;
-  /* 0688 */ bool dynamicTextures;
+  /* 0688 */ bool mipmapsEnabled;
   /* 0689 */ unsigned char padding_0689[3];
   /* 068C */ HRESULT lastPresent;
 };
@@ -76,7 +76,7 @@ public:
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(DeviceOwnerDX9) == 0x690);
 static_assert(offsetof(DeviceOwnerDX9, state) == 0x000C);
-static_assert(offsetof(DeviceOwnerDX9, dynamicTextures) == 0x0688);
+static_assert(offsetof(DeviceOwnerDX9, mipmapsEnabled) == 0x0688);
 static_assert(offsetof(DeviceOwnerDX9, padding_0689) == 0x0689);
 static_assert(offsetof(DeviceOwnerDX9, lastPresent) == 0x068C);
 #endif

@@ -5,7 +5,7 @@
 namespace {
   // INLINED
   bool WritesDepth(const RenderCommand& command) {
-    return command.depthTest != 0 && command.commandMode != 0;
+    return command.depthWrite != 0 && command.commandMode != 0;
   }
 }
 

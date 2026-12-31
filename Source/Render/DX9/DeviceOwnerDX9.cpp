@@ -35,7 +35,7 @@ DeviceOwnerDX9::DeviceOwnerDX9() {
   std::memset(&this->presentation, 0, sizeof(this->presentation) + sizeof(this->displayMode) + sizeof(this->backBufferDescription) + sizeof(this->caps));
   this->backBuffer = nullptr;
   this->capturedBackBuffer = nullptr;
-  this->dynamicTextures = false;
+  this->mipmapsEnabled = false;
   this->lastPresent = 0;
 }
 
@@ -333,9 +333,9 @@ HRESULT DeviceOwnerDX9::Close() {
 // FUNCTION: fn_45500
 void DeviceOwnerDX9::UpdateMipmapFiltering() {
   if (!(this->caps.TextureFilterCaps & D3DPTFILTERCAPS_MIPFLINEAR)) {
-    this->dynamicTextures = false;
+    this->mipmapsEnabled = false;
   } else {
-    this->dynamicTextures = g_textureFiltering != 0;
+    this->mipmapsEnabled = g_textureFiltering != 0;
   }
 }
 

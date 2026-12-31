@@ -44,13 +44,13 @@ CTexture* TextureCache::Default() {
 
 // OFFSET: 0x00571660
 // FUNCTION: fn_02450
-CTexture* TextureCache::CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool dynamic, bool renderTarget) {
-  return GetRenderSystemHolder()->CreateTexture(width, height, format, dynamic, renderTarget);
+CTexture* TextureCache::CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool allowMipmaps, bool renderTarget) {
+  return GetRenderSystemHolder()->CreateTexture(width, height, format, allowMipmaps, renderTarget);
 }
 
 // OFFSET: 0x00571930
 // FUNCTION: fn_02455
-CTexture* TextureCache::Create(const char* name, int option, bool fullSize, bool dynamic, bool renderTarget) {
+CTexture* TextureCache::Create(const char* name, int option, bool fullSize, bool allowMipmaps, bool renderTarget) {
   CTexture* texture;
   std::uint32_t transparent;
 
@@ -82,7 +82,7 @@ CTexture* TextureCache::Create(const char* name, int option, bool fullSize, bool
     if (bitmap) {
       const auto& image = bitmap->image;
       const auto format = image.alpha != 0 ? TextureFormat::A4R4G4B4 : TextureFormat::A1R5G5B5;
-      texture = this->CreateFromPixels(image.width, image.height, image.pixels, format, option, fullSize, dynamic, renderTarget);
+      texture = this->CreateFromPixels(image.width, image.height, image.pixels, format, option, fullSize, allowMipmaps, renderTarget);
       ResourceMgr::Instance().Remove(bitmap);
       return texture;
     }
@@ -117,14 +117,14 @@ CTexture* TextureCache::Find(const char* name) {
 
 // OFFSET: 0x005717A0
 // FUNCTION: fn_02454
-CTexture* TextureCache::Load(const char* name, int option, bool fullSize, bool dynamic, bool renderTarget) {
+CTexture* TextureCache::Load(const char* name, int option, bool fullSize, bool allowMipmaps, bool renderTarget) {
   CTexture* texture = this->Find(name);
   if (texture) {
     texture->Touch();
     return texture;
   }
 
-  texture = this->Create(name, option, fullSize, dynamic, renderTarget);
+  texture = this->Create(name, option, fullSize, allowMipmaps, renderTarget);
   if (!texture) {
     return this->Default();
   }

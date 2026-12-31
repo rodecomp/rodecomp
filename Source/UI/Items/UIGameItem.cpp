@@ -41,12 +41,12 @@ void CUIGameItem::Paint() {
   }
 
   if (nativeScalePercent != this->scale) {
-    if (this->transparent) {
+    if (this->grayscale) {
       this->DrawTintedBitmapScaled(1, 0, 0, this->geometry.width, this->geometry.height, this->image, 1, false);
     } else {
       this->DrawBitmapScaled(0, 0, this->geometry.width, this->geometry.height, this->image, 0);
     }
-  } else if (this->transparent) {
+  } else if (this->grayscale) {
     this->DrawTintedBitmap(1, 0, 0, this->image, true, false);
   } else {
     this->DrawBitmap(0, 0, this->image, false);

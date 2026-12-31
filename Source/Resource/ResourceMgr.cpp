@@ -755,7 +755,7 @@ int UINavigationroadiconWnd::SlotY(int slot) {
 // OFFSET: 0x005C4690
 // FUNCTION: fn_03575
 void UINavigationV4Wnd::LayoutMapPage() {
-  this->expandedCloseButton->Move(-1000, -1000);
+  this->minimizedCloseButton->Move(-1000, -1000);
   this->maximizeButton->Move(-1000, -1000);
   this->helpButton->Move((this->geometry.width - 42), 3);
   this->closeButton->Move((this->geometry.width - 14), 3);
@@ -781,7 +781,7 @@ void UINavigationV4Wnd::LayoutMapPage() {
 // OFFSET: 0x005C4AE0
 // FUNCTION: fn_03577
 void UINavigationV4Wnd::LayoutSearchPage() {
-  this->expandedCloseButton->Move(-1000, -1000);
+  this->minimizedCloseButton->Move(-1000, -1000);
   this->maximizeButton->Move(-1000, -1000);
   this->helpButton->Move((this->geometry.width - 42), 3);
   this->closeButton->Move((this->geometry.width - 14), 3);
@@ -1012,14 +1012,14 @@ void UIListBox_NaviSearch::Paint() {
 // OFFSET: 0x005C4EA0
 // FUNCTION: fn_03581
 void UINavigationV4Wnd::OnCreate(int, int) {
-  this->expandedCloseButton = new UIBitmapButton();
-  this->expandedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_normal.bmp", BUTTON_STATE_NORMAL, 0);
-  this->expandedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_over.bmp", BUTTON_STATE_HOVER, 0);
-  this->expandedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_press.bmp", BUTTON_STATE_PRESSED, 0);
-  this->expandedCloseButton->CreateWithSize(this->expandedCloseButton->BitmapWidth(), this->expandedCloseButton->BitmapHeight());
-  this->expandedCloseButton->SetId(ID_CLOSE);
-  this->expandedCloseButton->SetTooltip(LookupMessage(MSI_CLOSE));
-  this->AddChild(this->expandedCloseButton);
+  this->minimizedCloseButton = new UIBitmapButton();
+  this->minimizedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->minimizedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->minimizedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->minimizedCloseButton->CreateWithSize(this->minimizedCloseButton->BitmapWidth(), this->minimizedCloseButton->BitmapHeight());
+  this->minimizedCloseButton->SetId(ID_CLOSE);
+  this->minimizedCloseButton->SetTooltip(LookupMessage(MSI_CLOSE));
+  this->AddChild(this->minimizedCloseButton);
 
   this->maximizeButton = new UIBitmapButton();
   this->maximizeButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_maximize_normal.bmp", BUTTON_STATE_NORMAL, 0);
@@ -1372,7 +1372,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
 // OFFSET: 0x005C62F0
 // FUNCTION: fn_03588
 void UINavigationV4Wnd::Paint() {
-  if (g_navigationManager.expandedMap == true) {
+  if (g_navigationManager.minimized == true) {
     this->DrawFilledRoundedOutline(0, 0, 134, 61, 0xffffff);
     this->DrawFilledRoundedOutline(1, 17, 132, 43, 0);
     this->DrawTextAt(3, 3, LookupMessage(MSI_NAVIGATION_NAVI), 0, 0, 12, 0, 0, 0);
@@ -1510,10 +1510,10 @@ void UINavigationV4Wnd::DrawPreviewTexts(int kind) {
       const int labelX = g_navigationManager.previewLines[index].position.first;
       const int labelY = g_navigationManager.previewLines[index].position.second;
       this->DrawTextAt(labelX + 1, labelY + 1, g_navigationManager.previewLines[index].text.c_str(), 0, 0, 12,
-        g_navigationManager.previewLines[index].color, 0, 0
+        g_navigationManager.previewLines[index].shadowColor, 0, 0
       );
       this->DrawTextAt(labelX, labelY, g_navigationManager.previewLines[index].text.c_str(), 0, 0, 12,
-        g_navigationManager.previewLines[index].shadowColor, 0, 0
+        g_navigationManager.previewLines[index].color, 0, 0
       );
     }
     ++index;
@@ -1576,7 +1576,7 @@ int UINavigationV4Wnd::SendMsg(
       break;
     }
     case ID_SEARCH:
-      if (this->searchEdit->Length() != 0 && !g_navigationManager.expandedMap) {
+      if (this->searchEdit->Length() != 0 && !g_navigationManager.minimized) {
         g_navigationManager.searchText = this->searchEdit->Text();
         g_navigationManager.UpdateSearchResults();
         this->searchList->Clear();
@@ -1593,12 +1593,12 @@ int UINavigationV4Wnd::SendMsg(
       }
       break;
     case ID_CHECK:
-      g_navigationManager.includeObjects = false;
-      g_navigationManager.allowWarps = argument2 != 0;
-      g_navigationManager.allowGates = g_navigationManager.allowWarps;
+      g_navigationManager.includeScrolls = false;
+      g_navigationManager.allowAirships = argument2 != 0;
+      g_navigationManager.allowGates = g_navigationManager.allowAirships;
       break;
     case ID_MINI:
-      g_navigationManager.expandedMap = true;
+      g_navigationManager.minimized = true;
       this->geometry.targetAlpha = 0xAA;
       this->geometry.alphaStart = timeGetTime();
       if (g_windowMgr.roMapWnd) {
@@ -1607,7 +1607,7 @@ int UINavigationV4Wnd::SendMsg(
       this->RefreshLayout();
       break;
     case ID_BASE:
-      g_navigationManager.expandedMap = false;
+      g_navigationManager.minimized = false;
       this->geometry.targetAlpha = 0xFF;
       this->geometry.alphaStart = timeGetTime();
       g_navigationManager.hideWindow = false;
@@ -1662,13 +1662,13 @@ int UINavigationV4Wnd::SendMsg(
         this->Invalidate();
         break;
       }
-      g_navigationManager.selectedPathNode = 0;
+      g_navigationManager.selectedGroupEntry = 0;
       if (!g_navigationManager.SelectGroupResult()) {
-        g_navigationManager.selectedPathNode = 0;
+        g_navigationManager.selectedGroupEntry = 0;
         g_navigationManager.SelectGroupResult();
       }
       UIListBox_NaviSearch* list = this->searchList;
-      list->selected = g_navigationManager.selectedPathNode;
+      list->selected = g_navigationManager.selectedGroupEntry;
       list->Invalidate();
       if (g_windowMgr.roMapWnd) {
         g_windowMgr.roMapWnd->RefreshWorldMapSelection();
@@ -1683,7 +1683,7 @@ int UINavigationV4Wnd::SendMsg(
         argument2 = this->searchList->selected;
       }
       if (argument2 != -1) {
-        this->SelectRouteNode(argument2);
+        this->SelectGroupEntry(argument2);
         this->RecordResponse(argument1, argument2, argument3, argument4);
       }
       this->Invalidate();
@@ -1756,7 +1756,7 @@ int UINavigationV4Wnd::SendMsg(
           this->SendMsg(nullptr, UM_COMMAND, ID_MINI, 0, 0, 0);
         }
         g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
-        g_navigationManager.expandedMap = false;
+        g_navigationManager.minimized = false;
         g_navigationManager.Reset(true);
         g_worldViewMgr.ClearMarks();
         g_worldViewMgr.ClearSearchResults();
@@ -2082,23 +2082,23 @@ std::string UINavigationV4Wnd::ObjectLabel(int type, void* object) {
 
 // OFFSET: 0x005C9640
 // FUNCTION: fn_03633
-void UINavigationV4Wnd::SelectResultGroup(int route) {
+void UINavigationV4Wnd::SelectResultGroup(int group) {
   this->searchList->Invalidate();
   this->searchList->Clear();
   if (g_navigationManager.resultGroups.empty()) {
     return;
   }
 
-  g_navigationManager.selectedPath = route;
-  if (route == -1) {
+  g_navigationManager.selectedResultGroup = group;
+  if (group == -1) {
     return;
   }
 
-  const int count = static_cast<int>(g_navigationManager.resultGroups[route].size());
+  const int count = static_cast<int>(g_navigationManager.resultGroups[group].size());
   std::string text;
   for (int index = 0; index < count; ++index) {
-    const int node = g_navigationManager.resultGroups[route][index];
-    NavigationTarget target = g_navigationManager.GetSearchResult(node);
+    const int resultIndex = g_navigationManager.resultGroups[group][index];
+    NavigationTarget target = g_navigationManager.GetSearchResult(resultIndex);
     const bool cellUnset = target.cell.first == -1000 && target.cell.second == -1000;
     if (cellUnset) {
       text = this->MobLabel(static_cast<CNavi_Object*>(target.object));
@@ -2200,7 +2200,7 @@ void UINavigationV4Wnd::FillResultGroups() {
 void UINavigationV4Wnd::OnLBtnUp(int x, int y) {
   UIFrameWnd::OnLBtnUp(x, y);
 
-  if (!g_navigationManager.expandedMap) {
+  if (!g_navigationManager.minimized) {
     const int mapY = y - 46;
     if (mapY >= 0 && mapY <= 266) {
       const int mapX = x - 3;
@@ -2260,10 +2260,10 @@ void UINavigationV4Wnd::InsertNavigationLink(std::string name, int x, int y) {
   if (g_windowMgr.GetFocusWindow() && g_windowMgr.GetFocusWindow()->geometry.id != NAVI_SEARCH_EDIT) {
     UIWindow* const hover = g_windowMgr.GetFocusWindow();
     UINewChatWnd* const chat = ChatWindow();
-    if (chat->m_chatEdit == hover && !g_windowMgr.inputSuggestionsEnabled) {
+    if (chat->m_chatEdit == hover && !g_windowMgr.chatInputOpen) {
       chat->ToggleInput();
     }
-  } else if (!g_windowMgr.inputSuggestionsEnabled) {
+  } else if (!g_windowMgr.chatInputOpen) {
     ChatWindow()->ToggleInput();
   } else {
     g_windowMgr.SetFocus(ChatWindow()->m_chatEdit);
@@ -2275,9 +2275,9 @@ void UINavigationV4Wnd::InsertNavigationLink(std::string name, int x, int y) {
 // OFFSET: 0x005C4830
 // FUNCTION: fn_03576
 void UINavigationV4Wnd::RefreshLayout() {
-  if (g_navigationManager.expandedMap == true) {
+  if (g_navigationManager.minimized == true) {
     this->Resize(134, 61);
-    this->expandedCloseButton->Move((this->geometry.width - 15), 2);
+    this->minimizedCloseButton->Move((this->geometry.width - 15), 2);
     this->maximizeButton->Move((this->geometry.width - 32), 2);
     this->helpButton->Move(-1000, -1000);
     this->closeButton->Move(-1000, -1000);
@@ -2308,7 +2308,7 @@ void UINavigationV4Wnd::RefreshLayout() {
 
   this->Show(!g_navigationManager.hideWindow);
   this->FillResultGroups();
-  this->SelectResultGroup(g_navigationManager.selectedPath);
+  this->SelectResultGroup(g_navigationManager.selectedResultGroup);
   g_navigationManager.LoadTargetPreview();
   g_navigationManager.NextStopMapTitle();
   g_navigationManager.NextStopText();

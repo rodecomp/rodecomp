@@ -49,7 +49,7 @@ void CRodexSystemMgr::Clear() {
 // FUNCTION: fn_09988
 void CRodexSystemMgr::RemoveDeletedMails() {
   for (auto mail = this->m_normalMails.begin(); mail != this->m_normalMails.end();) {
-    if (mail->second.isReturned == 1) {
+    if (mail->second.isDeleted == 1) {
       mail = this->m_normalMails.erase(mail);
     } else {
       ++mail;
@@ -57,7 +57,7 @@ void CRodexSystemMgr::RemoveDeletedMails() {
   }
 
   for (auto mail = this->m_accountMails.begin(); mail != this->m_accountMails.end();) {
-    if (mail->second.isReturned == 1) {
+    if (mail->second.isDeleted == 1) {
       mail = this->m_accountMails.erase(mail);
     } else {
       ++mail;
@@ -65,7 +65,7 @@ void CRodexSystemMgr::RemoveDeletedMails() {
   }
 
   for (auto mail = this->m_returnedMails.begin(); mail != this->m_returnedMails.end();) {
-    if (mail->second.isReturned == 1) {
+    if (mail->second.isDeleted == 1) {
       mail = this->m_returnedMails.erase(mail);
     } else {
       ++mail;

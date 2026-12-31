@@ -276,7 +276,7 @@ UIEquipWnd::UIEquipWnd() : UIFrameWnd(0), swapWindow(nullptr), swapState(0), swa
   this->lowerHeadgear = 0;
   this->upperHeadgear = 0;
   this->middleHeadgear = 0;
-  this->bodyStyle = 0;
+  this->bodyPalette = 0;
   this->headPalette = 0;
   this->costumeJob = 0;
   this->swapButton = 0;
@@ -574,8 +574,8 @@ void UIEquipWnd::Paint() {
   if (this->m_page == EQUIPMENT_PAGE_TITLE) {
     this->FillRegion(1, this->m_contentTop + 15, this->geometry.width - 2, 131, 0xFFFFFF);
     this->DrawRectOutline(2, this->m_contentTop + 38, this->geometry.width - 4, 107, 0x646464);
-    const std::string jobTitle = g_session.GetTitleString(g_session.jobTitle);
-    this->DrawCenteredText(1, this->m_contentTop + 20, jobTitle.c_str(), this->geometry.width - 2, 0, 13, 0, 1);
+    const std::string title = g_session.GetTitleString(g_session.titleId);
+    this->DrawCenteredText(1, this->m_contentTop + 20, title.c_str(), this->geometry.width - 2, 0, 13, 0, 1);
   }
   if (this->m_page == EQUIPMENT_PAGE_DAMAGE_SKIN) {
     this->DrawDamageSkinPage();
@@ -612,7 +612,7 @@ void UIEquipWnd::Paint() {
       this->robeId,
       0,
       g_session.madogearType,
-      this->bodyStyle,
+      this->bodyPalette,
       this->headPalette,
       0,
       0,
@@ -626,11 +626,11 @@ void UIEquipWnd::Paint() {
           this->DrawItemIcon(this->geometry.width / 2 - 25, this->m_contentTop + 44, dragItem, 0);
           this->DrawItemName(this->geometry.width / 2 - 25, this->m_contentTop + 68, 40, &dragItem, 0, 0, 12);
         }
-        this->m_otherButton->Enable(1);
-        this->m_viewButton->Enable(1);
+        this->m_cartButton->Enable(1);
+        this->m_optionOffButton->Enable(1);
       } else {
-        this->m_otherButton->Enable(0);
-        this->m_viewButton->Enable(0);
+        this->m_cartButton->Enable(0);
+        this->m_optionOffButton->Enable(0);
       }
     }
   }
@@ -2497,7 +2497,7 @@ void UITipboxWnd::UpdatePageText() {
 // FUNCTION: fn_12083
 void UIExchangeWnd::DragAndDrop(int x, int y, std::intptr_t value) {
   CGameMode* mode = g_modeMgr.GetGameMode();
-  if (this->isLocalTrader != 0) {
+  if (this->localConcluded != 0) {
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
     return;
   }
@@ -2624,8 +2624,8 @@ bool UIWhisperWnd::GetCustomTransBoxInfo(void*) {
 void UIExchangeWnd::LayoutButtons() {
   const int x[3] = {3, 260, 510};
   int y[3];
-  y[0] = this->isLocalTrader * 120;
-  y[1] = this->isLocalTrader != 0 && this->localConfirmed != 0 && this->localAccepted == 0 ? 0 : 120;
+  y[0] = this->localConcluded * 120;
+  y[1] = this->localConcluded != 0 && this->partnerConcluded != 0 && this->localAccepted == 0 ? 0 : 120;
   y[2] = 0;
 
   constexpr int buttonCount = sizeof(this->m_buttons) / sizeof(this->m_buttons[0]);
@@ -2957,7 +2957,7 @@ void UIBookWnd::SaveBookmark(const char* name, std::uint32_t page) {
 // OFFSET: 0x008F6640
 // FUNCTION: fn_12319
 void UIExchangeWnd::CloseZenyInput() {
-  if (this->isLocalTrader == 0) {
+  if (this->localConcluded == 0) {
     return;
   }
 
@@ -3296,8 +3296,8 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         }
         this->allowViewCheck->Show(WINDOW_HIDDEN);
         this->unequipButton->Enable(0);
-        this->m_viewButton->Enable(0);
-        this->m_otherButton->Enable(0);
+        this->m_optionOffButton->Enable(0);
+        this->m_cartButton->Enable(0);
       } else {
         this->damageSkinButtons[0]->Enable(0);
         this->damageSkinButtons[1]->Enable(0);
@@ -3415,12 +3415,12 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     }
 
     const int height = this->contentOffset + 167;
-    const int viewButtonY = height - this->contentOffset - 40;
+    const int optionOffButtonY = height - this->contentOffset - 40;
     const int width = this->geometry.width;
-    this->m_viewButton->Move(width / 2 - 18, this->IsOptionOffButtonHidden() * 230 + viewButtonY);
-    const int& otherX = this->geometry.width / 2 - 14;
+    this->m_optionOffButton->Move(width / 2 - 18, this->IsOptionOffButtonHidden() * 230 + optionOffButtonY);
+    const int& cartButtonX = this->geometry.width / 2 - 14;
     const int bottom = height - this->contentOffset;
-    this->m_otherButton->Move(otherX, g_session.cartType > 0 ? bottom - 60 : bottom + 170);
+    this->m_cartButton->Move(cartButtonX, g_session.cartType > 0 ? bottom - 60 : bottom + 170);
     this->Invalidate();
     break;
   }
@@ -3500,9 +3500,9 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 
       const int half = this->geometry.width / 2;
       const int bottom = this->geometry.height - this->contentOffset;
-      const int otherX = half - 14;
-      this->m_viewButton->Move(half - 18, this->IsOptionOffButtonHidden() * 230 + bottom - 40);
-      this->m_otherButton->Move(otherX, bottom + (g_session.cartType > 0 ? -60 : 170));
+      const int cartButtonX = half - 14;
+      this->m_optionOffButton->Move(half - 18, this->IsOptionOffButtonHidden() * 230 + bottom - 40);
+      this->m_cartButton->Move(cartButtonX, bottom + (g_session.cartType > 0 ? -60 : 170));
       this->Invalidate();
       break;
     }
@@ -3704,32 +3704,32 @@ void UIEquipWnd::OnCreate(int width, int height) {
     std::string prefix("유저인터페이스\\basic_interface\\");
     const int x = this->geometry.width / 2 - 18;
     const int bottom = this->geometry.height - this->contentOffset;
-    this->m_viewButton = new UIBitmapButton();
-    this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-    this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
-    this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_viewButton->CreateWithSize(this->m_viewButton->BitmapWidth(), this->m_viewButton->BitmapHeight());
-    this->m_viewButton->Move(x, this->IsOptionOffButtonHidden() * 230 + bottom - 40);
-    this->m_viewButton->SetId(ID_EQUIP_OPTION_OFF);
+    this->m_optionOffButton = new UIBitmapButton();
+    this->m_optionOffButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_optionOffButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_optionOffButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
+    this->m_optionOffButton->CreateWithSize(this->m_optionOffButton->BitmapWidth(), this->m_optionOffButton->BitmapHeight());
+    this->m_optionOffButton->Move(x, this->IsOptionOffButtonHidden() * 230 + bottom - 40);
+    this->m_optionOffButton->SetId(ID_EQUIP_OPTION_OFF);
 
-    UIBitmapButton* const viewButton = this->m_viewButton;
-    viewButton->SetTooltip(this->OptionOffTooltip());
-    this->AddChild(this->m_viewButton);
+    UIBitmapButton* const optionOffButton = this->m_optionOffButton;
+    optionOffButton->SetTooltip(this->OptionOffTooltip());
+    this->AddChild(this->m_optionOffButton);
   }
 
   if (this->m_viewOther == 0) {
     std::string prefix("유저인터페이스\\basic_interface\\");
     const int x = this->geometry.width / 2 - 14;
     const int bottom = this->geometry.height - this->contentOffset;
-    this->m_otherButton = new UIBitmapButton();
-    this->m_otherButton->SetBitmap((prefix + "btn_items_off" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-    this->m_otherButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
-    this->m_otherButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_otherButton->CreateWithSize(this->m_otherButton->BitmapWidth(), this->m_otherButton->BitmapHeight());
-    this->m_otherButton->Move(x, g_session.cartType > 0 ? bottom - 60 : bottom + 170);
-    this->m_otherButton->SetId(ID_EQUIP_OPTION_OPEN);
-    this->m_otherButton->SetTooltip(this->CartTooltip());
-    this->AddChild(this->m_otherButton);
+    this->m_cartButton = new UIBitmapButton();
+    this->m_cartButton->SetBitmap((prefix + "btn_items_off" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_cartButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_cartButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
+    this->m_cartButton->CreateWithSize(this->m_cartButton->BitmapWidth(), this->m_cartButton->BitmapHeight());
+    this->m_cartButton->Move(x, g_session.cartType > 0 ? bottom - 60 : bottom + 170);
+    this->m_cartButton->SetId(ID_EQUIP_OPTION_OPEN);
+    this->m_cartButton->SetTooltip(this->CartTooltip());
+    this->AddChild(this->m_cartButton);
   }
 
   this->m_restoreHeight = this->geometry.height;
@@ -4062,7 +4062,7 @@ int UIBookWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
 
     char path[260];
     if (g_serviceType == ServiceGermany) {
-      std::sprintf(path, "%sbook\\%s.txt", g_serverLanguage->servicePrefix.c_str(), name);
+      std::sprintf(path, "%sbook\\%s.txt", g_serverLanguage->languageFolder.c_str(), name);
     } else {
       std::sprintf(path, "book\\%s.txt", name);
     }
@@ -5589,12 +5589,12 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     this->partnerLevel = static_cast<short>(c);
     break;
   case UM_MYDRAGCLOSED:
-    this->isLocalTrader = 1;
+    this->localConcluded = 1;
     this->CloseZenyInput();
     this->LayoutButtons();
     break;
   case UM_OTHERDRAGCLOSED:
-    this->localConfirmed = 1;
+    this->partnerConcluded = 1;
     this->CloseZenyInput();
     this->LayoutButtons();
     break;
@@ -5605,7 +5605,7 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       this->takeScreenshot = b != 0;
       break;
     case ID_OK:
-      if (this->remoteConfirmed != 0) {
+      if (this->concludeRequested != 0) {
         break;
       }
       if (this->zenyEdit) {
@@ -5630,7 +5630,7 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         this->CloseZenyInput();
       }
       mode->SendMsg(MM_CONCLUDE_EXCHANGE_ITEM, 0, 0, 0, 0);
-      this->remoteConfirmed = 1;
+      this->concludeRequested = 1;
       break;
     case ID_EXCHANGE:
       if (this->localAccepted != 0) {
@@ -5645,11 +5645,11 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       this->LayoutButtons();
       break;
     case ID_CANCEL:
-      if (this->remoteAccepted != 0) {
+      if (this->cancelRequested != 0) {
         break;
       }
       mode->SendMsg(MM_CANCEL_EXCHANGE_ITEM, 0, 0, 0, 0);
-      this->remoteAccepted = 1;
+      this->cancelRequested = 1;
       break;
     case ID_RIGHT: {
       if (!this->zenyEdit) {
@@ -5722,23 +5722,23 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         break;
       }
       case REPLAY_CHUNK_EXCHANGE_IS_LOCAL_TRADER:
-        std::memcpy(&this->isLocalTrader, records + position, header.bytes);
+        std::memcpy(&this->localConcluded, records + position, header.bytes);
         position += header.bytes;
-        if (this->isLocalTrader != 0) {
+        if (this->localConcluded != 0) {
           this->SendMsg(nullptr, UM_MYDRAGCLOSED, 0, 0, 0, 0);
         }
         break;
       case REPLAY_CHUNK_EXCHANGE_LOCAL_CONFIRMED:
-        std::memcpy(&this->localConfirmed, records + position, header.bytes);
+        std::memcpy(&this->partnerConcluded, records + position, header.bytes);
         position += header.bytes;
-        if (this->localConfirmed != 0) {
+        if (this->partnerConcluded != 0) {
           this->SendMsg(nullptr, UM_OTHERDRAGCLOSED, 0, 0, 0, 0);
         }
         break;
       case REPLAY_CHUNK_EXCHANGE_REMOTE_CONFIRMED:
-        std::memcpy(&this->remoteConfirmed, records + position, header.bytes);
+        std::memcpy(&this->concludeRequested, records + position, header.bytes);
         position += header.bytes;
-        if (this->remoteConfirmed != 0) {
+        if (this->concludeRequested != 0) {
           this->SendMsg(nullptr, UM_COMMAND, ID_OK, 0, 0, 0);
         }
         break;
@@ -5750,9 +5750,9 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         }
         break;
       case REPLAY_CHUNK_EXCHANGE_REMOTE_ACCEPTED:
-        std::memcpy(&this->remoteAccepted, records + position, header.bytes);
+        std::memcpy(&this->cancelRequested, records + position, header.bytes);
         position += header.bytes;
-        if (this->remoteAccepted != 0) {
+        if (this->cancelRequested != 0) {
           this->SendMsg(nullptr, UM_COMMAND, ID_CANCEL, 0, 0, 0);
         }
         break;
@@ -5999,19 +5999,19 @@ int UINotifyJobLevelUpWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
 // FUNCTION: fn_12173
 void UIExchangeWnd::OnCreate(int, int) {
   this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-  this->isLocalTrader = 0;
-  this->localConfirmed = 0;
-  this->remoteConfirmed = 0;
+  this->localConcluded = 0;
+  this->partnerConcluded = 0;
+  this->concludeRequested = 0;
   this->localAccepted = 0;
-  this->remoteAccepted = 0;
+  this->cancelRequested = 0;
 
   const int ids[3] = {ID_OK, ID_EXCHANGE, ID_CANCEL};
   const char* const names[3] = {"ok", "exchange", "cancel"};
   const std::string path("유저인터페이스\\btn_");
   int x[3] = {3, 260, 510};
   int y[3];
-  y[0] = this->isLocalTrader * 120;
-  y[1] = this->isLocalTrader != 0 && this->localConfirmed != 0 && this->localAccepted == 0 ? 0 : 120;
+  y[0] = this->localConcluded * 120;
+  y[1] = this->localConcluded != 0 && this->partnerConcluded != 0 && this->localAccepted == 0 ? 0 : 120;
   y[2] = 0;
 
   constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
@@ -9423,7 +9423,7 @@ int UIStorePasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     switch (a) {
     case ID_CANCEL:
       g_windowMgr.CloseWindow(WID_STOREPASSWORDINPUTWND);
-      if (mode->cursorType == LOGIN_STATE_REQUEST_SELECT_CHARACTER) {
+      if (mode->state == LOGIN_STATE_REQUEST_SELECT_CHARACTER) {
         g_windowMgr.EnsureWindow(WID_NEWSELECTCHARWND);
       }
       break;
@@ -10559,11 +10559,11 @@ std::vector<unsigned char> UIExchangeWnd::GetReplayData() {
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_PARTNER_ID, &this->partnerId, sizeof(this->partnerId)));
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_PARTNER_LEVEL, &this->partnerLevel, sizeof(this->partnerLevel)));
   AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_PARTNER_NAME, this->partnerName.c_str(), this->partnerName.size()));
-  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_IS_LOCAL_TRADER, &this->isLocalTrader, sizeof(this->isLocalTrader)));
-  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_LOCAL_CONFIRMED, &this->localConfirmed, sizeof(this->localConfirmed)));
-  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_REMOTE_CONFIRMED, &this->remoteConfirmed, sizeof(this->remoteConfirmed)));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_IS_LOCAL_TRADER, &this->localConcluded, sizeof(this->localConcluded)));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_LOCAL_CONFIRMED, &this->partnerConcluded, sizeof(this->partnerConcluded)));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_REMOTE_CONFIRMED, &this->concludeRequested, sizeof(this->concludeRequested)));
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_LOCAL_ACCEPTED, &this->localAccepted, sizeof(this->localAccepted)));
-  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_REMOTE_ACCEPTED, &this->remoteAccepted, sizeof(this->remoteAccepted)));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_REMOTE_ACCEPTED, &this->cancelRequested, sizeof(this->cancelRequested)));
   AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_END, nullptr, 0));
   return records;
 }
@@ -10642,9 +10642,9 @@ void UIEquipWnd::DrawEquipSlots() {
   int iconX[2] = {6, 251};
   int nameX[2] = {28, 167};
   const int rowOffsets[4] = {0, 26, 52, 78};
-  int shopId = g_session.FindModifiedItemSkillListId("");
-  if (g_session.GetModifiedItemSkillListFlag(shopId)) {
-    shopId = -1;
+  int listId = g_session.FindModifiedItemSkillListId("");
+  if (g_session.GetModifiedItemSkillListFlag(listId)) {
+    listId = -1;
   }
 
   for (int slot = 0; slot < 10; ++slot) {
@@ -10689,7 +10689,7 @@ void UIEquipWnd::DrawEquipSlots() {
         }
       }
 
-      if (shopId != -1 && g_session.GetModifiedItemSkillEntry(0, std::atoi(item.itemId.c_str())).first == 0) {
+      if (listId != -1 && g_session.GetModifiedItemSkillEntry(0, std::atoi(item.itemId.c_str())).first == 0) {
         const int row = slot % 4;
         const int column = slot < 8 ? slot / 4 : row;
         auto* banned = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(ResolveUiFileName("유저인터페이스\\basic_interface\\ban.bmp")));
@@ -10708,7 +10708,7 @@ void UIEquipWnd::DrawEquipSlots() {
 void UIEquipWnd::RefreshTitleList() {
   this->m_titleList->Clear();
   this->m_titleList->AddLine(LookupMessage(MSI_TAKEOFF_TITLE), 0);
-  for (std::vector<int>::iterator it = g_session.jobTitles.begin(); it != g_session.jobTitles.end(); ++it) {
+  for (std::vector<int>::iterator it = g_session.titleIds.begin(); it != g_session.titleIds.end(); ++it) {
     const std::string title = g_session.GetTitleString(*it);
     this->m_titleList->AddLine(title.c_str(), *it);
   }
@@ -12218,7 +12218,7 @@ void UIEquipWnd::RefreshLook()
     displayJob = g_session.GetDisplayJob();
     displaySex = g_session.GetCurrentSex();
     displayHead = g_session.m_head;
-    bodyStyle = g_session.m_bodyStyle;
+    bodyPalette = g_session.m_bodyPalette;
     headPalette = g_session.m_headPalette;
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode->scene && mode->scene->player)
@@ -12227,7 +12227,7 @@ void UIEquipWnd::RefreshLook()
     displayJob = g_session.m_equipViewLook[0];
     displaySex = g_session.m_equipViewLook[1];
     displayHead = g_session.m_equipViewLook[2];
-    bodyStyle = g_session.m_equipViewLook[6];
+    bodyPalette = g_session.m_equipViewLook[6];
     headPalette = g_session.m_equipViewLook[7];
     costumeJob = g_session.m_equipViewLook[9];
   }
@@ -12753,8 +12753,8 @@ void UITipboxWnd::Search(std::string& keyword) {
 }
 
 // INLINED
-static unsigned char IsCurrentTipSearchable() {
-  return g_itemTagOwner->m_currentEntry.searchable;
+static unsigned char IsCurrentTipTaggable() {
+  return g_itemTagOwner->m_currentEntry.isTag;
 }
 
 // OFFSET: 0x008D9FE0
@@ -12766,7 +12766,7 @@ void UITipboxWnd::RefreshTip() {
 
   std::string title = g_itemTagOwner->m_currentEntry.title;
   this->TrimAt(title, "#");
-  this->tagButton->Enable(IsCurrentTipSearchable());
+  this->tagButton->Enable(IsCurrentTipTaggable());
 
   std::vector<std::string> lines;
   WrapPlainText(title.c_str(), lines, 30);
@@ -13144,14 +13144,14 @@ void UIExchangeWnd::Paint() {
     this->DrawItemSlotFrame(12, this->m_rowHeight * row + 20);
     this->DrawItemSlotFrame(291, this->m_rowHeight * row + 20);
   }
-  if (this->isLocalTrader != 0) {
+  if (this->localConcluded != 0) {
     unsigned red;
     unsigned green;
     unsigned blue;
     g_skinInfo.PaletteChannels(10, 6, red, green, blue);
     this->FillRegion(4, 21, 272, 310, RGB(red, green, blue));
   }
-  if (this->localConfirmed != 0) {
+  if (this->partnerConcluded != 0) {
     unsigned red;
     unsigned green;
     unsigned blue;
@@ -13275,7 +13275,7 @@ int UIItemCollectionWnd::SendMsg(
     case ID_AUTOBOOKITEM: {
       char path[260];
       if (g_serviceType == ServiceGermany) {
-        std::sprintf(path, "%sbook\\%s.txt", g_serverLanguage->servicePrefix.c_str(), this->m_item.itemId.c_str());
+        std::sprintf(path, "%sbook\\%s.txt", g_serverLanguage->languageFolder.c_str(), this->m_item.itemId.c_str());
       } else {
         std::sprintf(path, "book\\%s.txt", this->m_item.itemId.c_str());
       }

@@ -65,7 +65,7 @@ void UIPreviewEquipWnd::DrawCharacter() {
     static_cast<short>(this->m_render->GetJob()), this->m_render->GetHeadJob(), static_cast<short>(this->m_render->GetBodyCostume()),
     static_cast<short>(this->m_render->GetHead()), static_cast<short>(this->m_render->GetLowerHeadgear()),
     static_cast<short>(this->m_render->GetUpperHeadgear()), static_cast<short>(this->m_render->GetMiddleHeadgear()), this->m_render->GetRobe(),
-    this->m_render->GetRiding(), this->m_render->GetMadogearType(), this->m_render->GetBodyStyle(), this->m_render->GetHeadPalette(),
+    this->m_render->GetRiding(), this->m_render->GetMadogearType(), this->m_render->GetBodyPalette(), this->m_render->GetHeadPalette(),
     this->m_render->GetActionIndex(), this->m_render->GetFrameIndex(), 0
   )
     .Draw(1);

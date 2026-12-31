@@ -42,7 +42,7 @@ public:
   /* 011C */ float offsetRangeY;
   /* 0120 */ float offsetRangeX;
   /* 0124 */ float offsetRangeZ;
-  /* 0128 */ unsigned char renderFlag;
+  /* 0128 */ unsigned char depthWrite;
 
 private:
   void UpdateAlpha();
@@ -53,7 +53,7 @@ private:
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(CCloud, particle) == 0xCC);
 static_assert(offsetof(CCloud, red) == 0xF4);
-static_assert(offsetof(CCloud, renderFlag) == 0x128);
+static_assert(offsetof(CCloud, depthWrite) == 0x128);
 #endif
 
 #endif

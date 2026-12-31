@@ -15,11 +15,11 @@ public:
   /* 00C0 */ UIEditCtrl* zenyEdit;
   /* 00C4 */ UIWindow* m_scrollBar;
   /* 00C8 */ unsigned char padding_00C8[0x04];
-  /* 00CC */ int isLocalTrader;
-  /* 00D0 */ int localConfirmed;
-  /* 00D4 */ int remoteConfirmed;
+  /* 00CC */ int localConcluded;
+  /* 00D0 */ int partnerConcluded;
+  /* 00D4 */ int concludeRequested;
   /* 00D8 */ int localAccepted;
-  /* 00DC */ int remoteAccepted;
+  /* 00DC */ int cancelRequested;
   /* 00E0 */ std::list<ITEM_INFO> m_myItems;
   /* 00E8 */ std::list<ITEM_INFO> m_otherItems;
   /* 00F0 */ std::string partnerName;

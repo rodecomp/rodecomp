@@ -57,7 +57,7 @@ public:
   /* 00B8 */ UIBitmapButton* upgradeButton;
   /* 00BC */ UIBitmapButton* selectButton;
   /* 00C0 */ UILapineUpgradeBox_IngredientListWnd* ingredientList;
-  /* 00C4 */ int ingredientId;
+  /* 00C4 */ int boxItemId;
   /* 00C8 */ std::string title;
   /* 00E0 */ ITEM_INFO item;
   /* 01D8 */ int minOptionCount;

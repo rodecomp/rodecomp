@@ -555,7 +555,7 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
   case MAIL_INBOX_NORMAL: {
     RodexMailMap::iterator mail = g_rodexMailStore->m_normalMails.find(deleted->mailId);
     if (mail != g_rodexMailStore->m_normalMails.end()) {
-      mail->second.isReturned = 1;
+      mail->second.isDeleted = 1;
       if (!mail->second.isRead) {
         --g_rodexMailStore->unreadCount;
         if (g_rodexMailStore->unreadCount == 0) {
@@ -571,7 +571,7 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
   case MAIL_INBOX_ACCOUNT: {
     RodexMailMap::iterator mail = g_rodexMailStore->m_accountMails.find(deleted->mailId);
     if (mail != g_rodexMailStore->m_accountMails.end()) {
-      mail->second.isReturned = 1;
+      mail->second.isDeleted = 1;
       if (!mail->second.isRead) {
         --g_rodexMailStore->unreadCount;
         if (g_rodexMailStore->unreadCount == 0) {
@@ -587,7 +587,7 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
   case MAIL_INBOX_RETURNED: {
     RodexMailMap::iterator mail = g_rodexMailStore->m_returnedMails.find(deleted->mailId);
     if (mail != g_rodexMailStore->m_returnedMails.end()) {
-      mail->second.isReturned = 1;
+      mail->second.isDeleted = 1;
       if (!mail->second.isRead) {
         --g_rodexMailStore->unreadCount;
         if (g_rodexMailStore->unreadCount == 0) {
@@ -1423,13 +1423,13 @@ void CGameMode::ResendQuestMarks() {
 
 // OFFSET: 0x00D69260
 // FUNCTION: fn_22046
-void CGameMode::ReceiveTitleChange(unsigned char result, int job) {
+void CGameMode::ReceiveTitleChange(unsigned char result, int titleId) {
   if (result != 0) {
     return;
   }
 
-  g_session.jobTitle = job;
-  std::string title = g_session.GetTitleString(job);
+  g_session.titleId = titleId;
+  std::string title = g_session.GetTitleString(titleId);
   CActorNameCard card = this->LookupNameCard(g_session.m_aid);
   this->nameCard.SetTitle(g_session.m_aid, title);
   UIWindow* window = g_windowMgr.LookupWindow(WID_EQUIPWND);
@@ -2513,7 +2513,7 @@ struct TypedNoticePacket {
   /* 0008 */ int second;
 };
 
-struct RodexMailReturnPacket {
+struct RodexClaimResultPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::int64_t mailId;
   /* 000A */ unsigned char type;
@@ -2527,7 +2527,7 @@ struct ActorStatusValuePacket {
   /* 000A */ int value;
 };
 
-struct PartyMemberEffectPacket {
+struct NotifyEffectPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::uint32_t aid;
   /* 0006 */ int type;
@@ -2579,7 +2579,7 @@ void CGameMode::ReceiveRodexZenyResult(const unsigned char* data) {
     g_windowMgr.rodexContentsWnd->SetZenyButtonDisabled(0);
   }
 
-  const auto* packet = reinterpret_cast<const RodexMailReturnPacket*>(data);
+  const auto* packet = reinterpret_cast<const RodexClaimResultPacket*>(data);
   switch (packet->result) {
   case MAIL_ZENY_CLAIM_SUCCESS: {
     g_windowMgr.SendNotice(
@@ -2637,7 +2637,7 @@ void CGameMode::ReceiveNotifyEffect3(const unsigned char* data) {
 // OFFSET: 0x00D73E20
 // FUNCTION: fn_22145
 void CGameMode::ReceiveActorEventEffect(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PartyMemberEffectPacket*>(data);
+  const auto* packet = reinterpret_cast<const NotifyEffectPacket*>(data);
   CAbleToMakeEffect* actor = this->scene->GetGameActorByAID(packet->aid);
   if (!actor) {
     return;
@@ -2810,7 +2810,7 @@ void CGameMode::ReceiveRodexItemResult(const unsigned char* data) {
     g_windowMgr.rodexContentsWnd->SetItemButtonDisabled(0);
   }
 
-  const auto* packet = reinterpret_cast<const RodexMailReturnPacket*>(data);
+  const auto* packet = reinterpret_cast<const RodexClaimResultPacket*>(data);
   switch (packet->result) {
   case MAIL_ITEM_CLAIM_SUCCESS: {
     g_windowMgr.SendNotice(
@@ -3197,7 +3197,7 @@ void CGameMode::ReceiveExchangeRequestAck2(const unsigned char* data) {
   case TRADE_ACK_ACCEPT: {
     this->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
     this->isWaitingCancelExchangeItem = 1;
-    g_session.ResetSlots();
+    g_session.ClearExchangeItems();
     g_session.ClearOtherExchangeItems();
     g_windowMgr.CloseWindow(WID_EXCHANGEUI);
     UIWindow* window = g_windowMgr.EnsureWindow(WID_EXCHANGEUI);
@@ -3243,7 +3243,7 @@ void CGameMode::ReceiveExchangeRequestAck(const unsigned char* data) {
   case TRADE_ACK_ACCEPT: {
     this->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
     this->isWaitingCancelExchangeItem = 1;
-    g_session.ResetSlots();
+    g_session.ClearExchangeItems();
     g_session.ClearOtherExchangeItems();
     g_windowMgr.CloseWindow(WID_EXCHANGEUI);
     UIWindow* window = g_windowMgr.EnsureWindow(WID_EXCHANGEUI);
@@ -3793,7 +3793,7 @@ void CGameMode::ReceiveLongParChange(const unsigned char* data) {
   case SP_ZENY:
     if (this->isWaitingCancelExchangeItem) {
       this->isWaitingCancelExchangeItem = 0;
-      g_session.ResetSlots();
+      g_session.ClearExchangeItems();
     }
     g_session.m_zeny = static_cast<int>(packet->value);
     g_session.RefreshHpSpWindows();
@@ -4822,7 +4822,7 @@ void CGameMode::ReceiveSpriteChange(const unsigned char* data) {
     actor = this->scene->player;
     switch (packet->type) {
     case LOOK_BASE:
-      g_session.UpdateBodyPalette(g_session.GetDisplayJob(), g_session.m_bodyStyle, g_session.m_bodyCostume);
+      g_session.UpdateBodyPalette(g_session.GetDisplayJob(), g_session.m_bodyPalette, g_session.m_bodyCostume);
       g_session.SetJob(packet->value);
       break;
     case LOOK_HAIR:
@@ -4911,7 +4911,7 @@ void CGameMode::ReceiveSpriteChange2(const unsigned char* data) {
     actor = this->scene->player;
     switch (packet->type) {
     case LOOK_BASE:
-      g_session.UpdateBodyPalette(g_session.GetDisplayJob(), g_session.m_bodyStyle, g_session.m_bodyCostume);
+      g_session.UpdateBodyPalette(g_session.GetDisplayJob(), g_session.m_bodyPalette, g_session.m_bodyCostume);
       if (g_session.m_job != packet->value) {
         g_session.SetJob(packet->valueLow);
       }
@@ -4976,7 +4976,7 @@ void CGameMode::ReceiveSpriteChange2(const unsigned char* data) {
     case LOOK_BASE:
       actor->SetActorJob(packet->valueLow);
       if (packet->aid == g_session.m_aid) {
-        actor->SetBodyPalette(g_session.m_bodyStyle);
+        actor->SetBodyPalette(g_session.m_bodyPalette);
       }
       actor->SetImfFileName();
       actor->SetHeadPaletteName();
@@ -5086,7 +5086,7 @@ void CGameMode::ReceiveMapProperty(const unsigned char* data) {
   g_mapPropertyMgr->SetValue(packet->mapPropertyId, 41, (packet->flags >> 10) & 1);
   g_session.mapPropertyId = packet->mapPropertyId;
 
-  g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_serviceOption229 != 0);
+  g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_minEffectOption != 0);
   g_session.m_isPlayerCombatMap = 0;
   g_session.m_isPvpZone = 0;
   g_session.partyBlocked = 0;
@@ -5610,7 +5610,7 @@ mailIt = g_rodexMailStore->m_returnedMails.find(mailId); if (mailIt != g_rodexMa
       item.identified = mail->second.attachments.items[i].identified;
       item.damaged = mail->second.attachments.items[i].damaged;
       item.refiningLevel = mail->second.attachments.items[i].refine;
-      item.bindOnEquip = mail->second.attachments.items[i].wearState;
+      item.bindOnEquip = mail->second.attachments.items[i].bindOnEquip;
       item.sprite = mail->second.attachments.items[i].viewSprite;
       item.optionCount = CountItemSlotOptions(mail->second.attachments.items[i].options);
       for (long long option = 0; option < item.optionCount; ++option) {
@@ -7667,7 +7667,7 @@ struct PartyRosterRecord50 {
   /* 0000 */ std::uint32_t accountId;
   /* 0004 */ char name[24];
   /* 001C */ char mapName[16];
-  /* 002C */ unsigned char leader;
+  /* 002C */ unsigned char role;
   /* 002D */ unsigned char offline;
   /* 002E */ std::int16_t job;
   /* 0030 */ std::int16_t level;
@@ -7718,12 +7718,12 @@ void CGameMode::SetPartyMemberList(const char* value, std::vector<PartyRosterEnt
     member.characterId = entry.characterId;
     member.name = name;
     member.map = map;
-    member.leader = entry.leader;
+    member.role = entry.role;
     member.offline = entry.offline;
     member.job = static_cast<std::uint16_t>(entry.job);
     member.level = static_cast<std::uint16_t>(entry.level);
     member.color = member.offline == 0 ? 0x493A37 : 0xA38A86;
-    if (member.accountId == g_session.m_aid && member.leader == 0) {
+    if (member.accountId == g_session.m_aid && member.role == 0) {
       member.color = 0x6F3007;
       g_session.partyLeader = 1;
     }
@@ -7765,7 +7765,7 @@ void CGameMode::ReceivePartyRosterWithoutCharacterId(const unsigned char* data) 
       entry.accountId = entries->accountId;
       std::memcpy(entry.name, entries->name, sizeof(entry.name));
       std::memcpy(entry.mapName, entries->mapName, sizeof(entry.mapName));
-      entry.leader = entries->leader;
+      entry.role = entries->role;
       entry.offline = entries->offline;
       entry.job = entries->job;
       entry.level = entries->level;

@@ -14,7 +14,7 @@ public:
   /* 0080 */ int mode;
   /* 0084 */ unsigned char showNameTooltip;
   /* 0085 */ unsigned char allowItemInfo;
-  /* 0086 */ unsigned char transparent;
+  /* 0086 */ unsigned char grayscale;
   /* 0088 */ unsigned short scale;
   /* 0090 */ ITEM_INFO itemInfo;
   /* 0188 */ std::string name;
@@ -39,7 +39,7 @@ public:
 // OFFSET: 0x009F71F0
 // FUNCTION: fn_14769
 inline CUIGameItem::CUIGameItem()
-    : CUIControl(), mode(0), showNameTooltip(1), allowItemInfo(1), transparent(0), scale(100), itemInfo(), name(), image(), showOverlay(0),
+    : CUIControl(), mode(0), showNameTooltip(1), allowItemInfo(1), grayscale(0), scale(100), itemInfo(), name(), image(), showOverlay(0),
       overlay(), onClick() {
 }
 

@@ -71,7 +71,7 @@ bool CCashEmotionAction_Play::Execute(int packId, int emotionId) {
 // OFFSET: 0x00591FB0
 // FUNCTION: fn_02847
 bool CCashEmotionAction_SelectedUnPurchasedPack::Execute(int packId, int) {
-  if (g_windowMgr.inputSuggestionsEnabled == 1 && ChatWindow()) {
+  if (g_windowMgr.chatInputOpen == 1 && ChatWindow()) {
     UINewChatWnd* suggestions = ChatWindow();
     suggestions->ShowSuggestions(0);
     if (suggestions->m_chatEdit) {

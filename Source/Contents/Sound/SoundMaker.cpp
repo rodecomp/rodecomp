@@ -330,10 +330,10 @@ int CPc::GetBodyCostume() {
 
 // OFFSET: 0x00DA2B00
 // FUNCTION: fn_22379
-float* CPc::GetHeadDisplacement(float* extent) const {
-  extent[0] = this->extentRight - this->extentLeft;
-  extent[1] = this->extentBottom - this->extentTop;
-  return extent;
+float* CPc::GetHeadDisplacement(float* displacement) const {
+  displacement[0] = this->headOffsetX - this->baseHeadOffsetX;
+  displacement[1] = this->headOffsetY - this->baseHeadOffsetY;
+  return displacement;
 }
 
 // OFFSET: 0x00DA2FA0
@@ -560,7 +560,7 @@ void CNpc::Init() {
   this->effectTick = timeGetTime();
   this->appearanceInitialized = 0;
   this->attachedEffect = nullptr;
-  this->attachedEffectId = QTYPE_NONE;
+  this->packedQuestMarker = QTYPE_NONE;
 }
 
 // OFFSET: 0x00DA2E60
@@ -1456,14 +1456,14 @@ void CNpc::UpdateQuestMarker() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   MinimapMarker* marker = mode->FindQuestMark(this->render.accountId);
   if (marker && marker->effectType != QTYPE_NONE) {
-    if (this->attachedEffect && marker->effectType == this->minimapMarkerCell[0] && marker->questIconId == this->minimapMarkerCell[1]) {
+    if (this->attachedEffect && marker->effectType == this->questMarkerTypeAndIcon[0] && marker->questIconId == this->questMarkerTypeAndIcon[1]) {
       return;
     }
     if (this->attachedEffect) {
       this->attachedEffect->SendMsg(nullptr, AM_DISAPPEAR, 0, 0, 0, 0, 0, 0);
       this->attachedEffect = nullptr;
-      this->minimapMarkerCell[0] = QTYPE_NONE;
-      this->minimapMarkerCell[1] = 0;
+      this->questMarkerTypeAndIcon[0] = QTYPE_NONE;
+      this->questMarkerTypeAndIcon[1] = 0;
     }
 
     CMsgEffect* effect = mode->SpawnMsgEffect(
@@ -1472,16 +1472,16 @@ void CNpc::UpdateQuestMarker() {
     this->msgEffectList.push_back(effect);
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->attachedEffect = effect;
-    this->minimapMarkerCell[0] = marker->effectType;
-    this->minimapMarkerCell[1] = marker->questIconId;
+    this->questMarkerTypeAndIcon[0] = marker->effectType;
+    this->questMarkerTypeAndIcon[1] = marker->questIconId;
     return;
   }
 
   if (this->attachedEffect) {
     this->attachedEffect->SendMsg(nullptr, AM_DISAPPEAR, 0, 0, 0, 0, 0, 0);
     this->attachedEffect = nullptr;
-    this->minimapMarkerCell[0] = QTYPE_NONE;
-    this->minimapMarkerCell[1] = 0;
+    this->questMarkerTypeAndIcon[0] = QTYPE_NONE;
+    this->questMarkerTypeAndIcon[1] = 0;
   }
 }
 
@@ -1787,23 +1787,23 @@ void CNpc::SetState(int state, bool) {
           this->render.trackBounds = 1;
           this->SetAction(MONSTER_SPRITE_ACTION_STAND, 4, MT_LOOP);
           if (this->pkModeOrPetPerformance != PET_PERFORMANCE_NONE) {
-            int emotion;
+            int talkNumber;
             int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
             switch (this->pkModeOrPetPerformance) {
               case PET_PERFORMANCE1:
-                emotion = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 7, hungerLevel);
+                talkNumber = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 7, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE1, 4, MT_ONETIME);
                 break;
               case PET_PERFORMANCE2:
-                emotion = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 8, hungerLevel);
+                talkNumber = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 8, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE2, 4, MT_ONETIME);
                 break;
               case PET_PERFORMANCE3:
-                emotion = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 9, hungerLevel);
+                talkNumber = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 9, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE3, 4, MT_ONETIME);
                 break;
               case PET_PERFORMANCE_S:
-                emotion = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 5, hungerLevel);
+                talkNumber = g_session.GetPetTalkNumber(this->GetEffectiveJob(-1), 5, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE_SPECIAL, 4, MT_ONETIME);
                 break;
               default:
@@ -1811,7 +1811,7 @@ void CNpc::SetState(int state, bool) {
                 break;
             }
             if (this->render.accountId == g_session.petGid) {
-              g_modeMgr.GetGameMode()->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
+              g_modeMgr.GetGameMode()->SendMsg(MM_PET_ACT, talkNumber, 0, 0, 0);
             }
             this->pkModeOrPetPerformance = PET_PERFORMANCE_NONE;
             this->render.isMotionFinished = false;

@@ -61,7 +61,7 @@ void UISecondCostumeWnd::DrawCharacterPreview(int x, int y) {
 
   const int headPalette = this->SelectedEntryValue(0);
 
-  const int bodyStyle = this->SelectedEntryValue(2);
+  const int bodyPalette = this->SelectedEntryValue(2);
 
   const int robe = g_session.m_robe;
   const unsigned short midAccessory = static_cast<unsigned short>(g_session.m_accessory3);
@@ -74,7 +74,7 @@ void UISecondCostumeWnd::DrawCharacterPreview(int x, int y) {
 
   FuncDrawWNDChar(
     this, x, y, static_cast<unsigned char>(g_session.GetCurrentSex()), static_cast<short>(g_session.GetDisplayJob()), g_session.GetDisplayJob(),
-    static_cast<short>(body), static_cast<short>(head), bottomAccessory, topAccessory, midAccessory, robe, flags, 0, bodyStyle, headPalette, action, 0,
+    static_cast<short>(body), static_cast<short>(head), bottomAccessory, topAccessory, midAccessory, robe, flags, 0, bodyPalette, headPalette, action, 0,
     static_cast<int>(time)
   ).Draw(0);
 }
@@ -139,7 +139,7 @@ void UISecondCostumeWnd::LoadLists() {
 void UISecondCostumeWnd::SelectCurrentLook() {
   this->m_selected[0] = this->FindEntryIndex(0, g_session.m_headPalette);
   this->m_selected[1] = this->FindEntryIndex(1, g_session.m_head);
-  this->m_selected[2] = this->FindEntryIndex(2, g_session.m_bodyStyle);
+  this->m_selected[2] = this->FindEntryIndex(2, g_session.m_bodyPalette);
   this->m_selected[3] = this->FindEntryIndex(3, g_session.m_bodyCostume);
 }
 

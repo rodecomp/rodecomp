@@ -612,13 +612,13 @@ void CSpriteEffect::OnProcess() {
       break;
     }
     case EF_S_BEELZEBUB_WING:
-      particle->applyActorExtentLift = {true, true};
+      particle->applyHeadDisplacementAndLift = {true, true};
       particle->screenOffsetY = -105.0f;
       particle->screenOffsetX = 0.0f;
       particle->position = this->positionVector;
       break;
     case EF_C_2025ROSFESTA:
-      particle->applyActorExtentLift = {true, true};
+      particle->applyHeadDisplacementAndLift = {true, true};
       particle->screenOffsetY = 0.0f;
       particle->screenOffsetX = 0.0f;
       particle->position = this->positionVector;

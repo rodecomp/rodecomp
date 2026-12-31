@@ -40,7 +40,7 @@ ITEM_INFO BarterMarketEntry::ToItemInfo() const {
   item.itemId = this->name;
   item.refiningLevel = this->refine;
   item.identified = 1;
-  item.priceFactor = static_cast<std::uint16_t>(this->weight);
+  item.weight = static_cast<std::uint16_t>(this->weight);
   item.location = this->location;
   item.sprite = this->viewSprite;
   return item;

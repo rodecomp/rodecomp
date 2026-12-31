@@ -293,7 +293,7 @@ void ShowHelpMessages() {
 void ApplyServiceOptionMinEffect(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
-  g_session.m_serviceOption229 = value;
+  g_session.m_minEffectOption = value;
 }
 
 // OFFSET: 0x006C5D60
@@ -435,7 +435,7 @@ void ApplyServiceOptionAndSnap(TALKTYPE id, bool value, bool notify, MSGSTRINGID
 void ApplyServiceOptionLightMap(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
-  g_weatherEffect.enabled = value ^ 1;
+  g_weatherEffect.lightMapDisabled = value ^ 1;
 }
 
 // OFFSET: 0x006C5AD0
@@ -467,9 +467,9 @@ void ApplyServiceOptionExpandSight(TALKTYPE id, bool value, bool notify, MSGSTRI
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (value) {
-    g_serviceOptionJitterScale = 480.0f;
+    g_outdoorCameraMaxDistance = 480.0f;
   } else {
-    g_serviceOptionJitterScale = 400.0f;
+    g_outdoorCameraMaxDistance = 400.0f;
   }
 }
 

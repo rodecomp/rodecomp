@@ -156,8 +156,8 @@ public:
   /* 0004 */ std::map<unsigned long, RenewQuestOngoingInfo> m_ongoingQuests;
   /* 000C */ std::map<unsigned long, RenewQuestRecommendedInfo> m_recommendedQuests;
   /* 0014 */ bool m_initialized;
-  /* 0018 */ int m_parameter;
-  /* 001C */ std::set<unsigned int> m_newQuests;
+  /* 0018 */ int m_replayHuntNameLength;
+  /* 001C */ std::set<unsigned int> m_completedQuests;
   /* 0024 */ std::set<unsigned int> m_statusRequests;
   /* 002C */ std::map<std::string, std::string> m_iconTooltips;
   /* 0034 */ std::map<int, RenewQuestFilter> m_filters;

@@ -203,9 +203,9 @@ struct HomunculusInfoPacket3 {
   /* 0053 */ std::int16_t attackRange;
 };
 
-using ItemRewardOption = ItemOptionRecord;
+using MailAttachItemOption = ItemOptionRecord;
 
-struct ItemRewardPacket {
+struct MailAttachResultPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ unsigned char result;
   /* 0003 */ std::int16_t index;
@@ -216,13 +216,13 @@ struct ItemRewardPacket {
   /* 000D */ unsigned char damaged;
   /* 000E */ unsigned char refine;
   /* 000F */ std::uint32_t cards[4];
-  /* 001F */ ItemRewardOption options[5];
+  /* 001F */ MailAttachItemOption options[5];
   /* 0038 */ std::uint16_t weight;
   /* 003A */ unsigned char placeEtcTab;
   /* 003B */ int location;
 };
 
-struct ItemRewardPacket2 {
+struct MailAttachResultPacket2 {
   /* 0000 */ std::int16_t id;
   /* 0002 */ unsigned char result;
   /* 0003 */ std::int16_t index;
@@ -232,7 +232,7 @@ struct ItemRewardPacket2 {
   /* 000C */ unsigned char identified;
   /* 000D */ unsigned char damaged;
   /* 000E */ std::uint32_t cards[4];
-  /* 001E */ ItemRewardOption options[5];
+  /* 001E */ MailAttachItemOption options[5];
   /* 0037 */ std::uint16_t weight;
   /* 0039 */ unsigned char placeEtcTab;
   /* 003A */ int location;
@@ -457,7 +457,7 @@ struct PACKET_ZC_ADD_MEMBER_TO_GROUP4 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ int accountId;
   /* 0006 */ int characterId;
-  /* 000A */ int leader;
+  /* 000A */ int role;
   /* 000E */ std::uint16_t job;
   /* 0010 */ std::uint16_t level;
   /* 0012 */ short x;
@@ -559,8 +559,8 @@ static_assert(sizeof(PcSellItemRecord) == 0x0A);
 static_assert(sizeof(HomunculusInfoPacket) == 0x49);
 static_assert(sizeof(HomunculusInfoPacket2) == 0x49);
 static_assert(sizeof(HomunculusInfoPacket3) == 0x55);
-static_assert(sizeof(ItemRewardPacket) == 0x3F);
-static_assert(sizeof(ItemRewardPacket2) == 0x40);
+static_assert(sizeof(MailAttachResultPacket) == 0x3F);
+static_assert(sizeof(MailAttachResultPacket2) == 0x40);
 static_assert(sizeof(PACKET_ZC_USESKILL_ACK3) == 0x1D);
 #endif
 
@@ -1272,7 +1272,7 @@ void CGameMode::ReceiveBookOpen(const unsigned char* packet) {
   _itoa(value->bookId, number, 10);
   char path[260];
   if (g_serviceType == ServiceGermany) {
-    std::sprintf(path, "%sbook\\%s.txt", g_serverLanguage->servicePrefix.c_str(), number);
+    std::sprintf(path, "%sbook\\%s.txt", g_serverLanguage->languageFolder.c_str(), number);
   } else {
     std::sprintf(path, "book\\%s.txt", number);
   }
@@ -2252,10 +2252,10 @@ void CGameMode::ReceiveCurrentRuneSet(int result, int tagId, int runeSetId, int 
 
 // OFFSET: 0x00D677C0
 // FUNCTION: fn_22033
-void CGameMode::ReceiveGameOptionResult(int command, int result, int enabled) {
-  switch (result) {
+void CGameMode::ReceiveGameOptionResult(int result, int configType, int enabled) {
+  switch (configType) {
   case USER_CONFIG_RODEX_SPAM_FILTER:
-    if (command == USER_CONFIG_UPDATE_FAILED) {
+    if (result == USER_CONFIG_UPDATE_FAILED) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_FAIL)), 0x64FFFF, 0, 0, 0);
     }
 
@@ -2416,11 +2416,11 @@ void CGameMode::ReceiveAchievementRewardResult(unsigned char result, int id) {
 
 // OFFSET: 0x00D5A380
 // FUNCTION: fn_49143
-void CGameMode::ApplyMailAttachResult(ITEM_INFO reward, unsigned char result, std::uint16_t weight) {
+void CGameMode::ApplyMailAttachResult(ITEM_INFO item, unsigned char result, std::uint16_t weight) {
   switch (result) {
   case MAIL_ATTACH_SUCCESS:
-    g_session.AddMailAttachment(reward);
-    g_session.RemoveInventoryItem(reward.itemIndex, reward.quantity);
+    g_session.AddMailAttachment(item);
+    g_session.RemoveInventoryItem(item.itemIndex, item.quantity);
     g_session.rodexAttachedWeight = weight;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SET_ITEMS_TO_MAIL_SUCCEED)), 0x64FFFF, 0, 0, 0);
     break;
@@ -2442,7 +2442,7 @@ void CGameMode::ApplyMailAttachResult(ITEM_INFO reward, unsigned char result, st
 // OFFSET: 0x00D68200
 // FUNCTION: fn_22040
 void CGameMode::ReceiveMailAttachResult2(const unsigned char* data) {
-  const ItemRewardPacket2* packet = reinterpret_cast<const ItemRewardPacket2*>(data);
+  const MailAttachResultPacket2* packet = reinterpret_cast<const MailAttachResultPacket2*>(data);
   ITEM_INFO item;
   if (packet->result == MAIL_ATTACH_SUCCESS) {
     item.itemIndex = packet->index;
@@ -2477,7 +2477,7 @@ void CGameMode::ReceiveMailAttachResult2(const unsigned char* data) {
 // OFFSET: 0x00D684C0
 // FUNCTION: fn_22041
 void CGameMode::ReceiveMailAttachResult(const unsigned char* data) {
-  const ItemRewardPacket* packet = reinterpret_cast<const ItemRewardPacket*>(data);
+  const MailAttachResultPacket* packet = reinterpret_cast<const MailAttachResultPacket*>(data);
   switch (packet->result) {
   case MAIL_ATTACH_SUCCESS: {
     ITEM_INFO item;
@@ -2696,7 +2696,7 @@ void CGameMode::ReceivePcBangEffect(const unsigned char* packet) {
 void CGameMode::ReceivePartyMemberInfoWithCharacterId(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_ADD_MEMBER_TO_GROUP4*>(packet);
   this->UpdatePartyMemberInfo(
-    value->memberName, value->accountId, value->mapName, value->leader, value->offline, value->job, value->level, value->partyName, value->itemPickupRule,
+    value->memberName, value->accountId, value->mapName, value->role, value->offline, value->job, value->level, value->partyName, value->itemPickupRule,
     value->itemShareRule, value->characterId
   );
 }
