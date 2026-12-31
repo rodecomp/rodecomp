@@ -196,7 +196,7 @@ static const std::string g_parserMessageCloseTag = "</MSG>";
 // STRING: st_13792
 static const std::string g_parserMessageIdPrefix = "MSI_";
 // STRING: st_13793
-static const std::string g_parserLineBreakTag = "<NR>";
+static const std::string g_parserNoReplyTag = "<NR>";
 // OFFSET: 0x0047A970
 // FUNCTION: fn_49483
 // GLOBAL: gl_25541
@@ -462,11 +462,11 @@ std::string CTagMgr::FormatNavigationLink(std::string value, bool brackets) {
 // FUNCTION: fn_10422
 std::pair<bool, std::string> CTagMgr::RemoveNoReplyTag(std::string value) {
   std::string text = value;
-  const std::size_t position = FindParserTag(text, g_parserLineBreakTag);
+  const std::size_t position = FindParserTag(text, g_parserNoReplyTag);
 
   if (position != std::string::npos) {
     std::string head = text.substr(0, position);
-    const std::string tail = text.substr(position + std::strlen(g_parserLineBreakTag.c_str()));
+    const std::string tail = text.substr(position + std::strlen(g_parserNoReplyTag.c_str()));
     head.append(tail.c_str(), tail.size());
     return std::make_pair(true, head);
   }

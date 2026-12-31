@@ -773,7 +773,7 @@ void CGameMode::DrawTimeAttackCountdown(std::uint32_t value, int mode) {
 // GLOBAL: gl_25101
 int g_lastIllustrationId = ILLUSTRATION_CLEAR;
 // STRING: st_16849
-char g_miniMapTooltipText[256];
+char g_lastIllustrationText[256];
 
 // OFFSET: 0x00CD1690
 // FUNCTION: fn_21257
@@ -803,12 +803,12 @@ void CGameMode::UpdateMultiIllustrationWindows() {
   }
 
   int id = this->npcIllustration.id;
-  if (id == g_lastIllustrationId && std::strcmp(g_miniMapTooltipText, this->npcIllustration.text.c_str()) == 0) {
+  if (id == g_lastIllustrationId && std::strcmp(g_lastIllustrationText, this->npcIllustration.text.c_str()) == 0) {
     return;
   }
 
   g_lastIllustrationId = id;
-  std::sprintf(g_miniMapTooltipText, this->npcIllustration.text.c_str());
+  std::sprintf(g_lastIllustrationText, this->npcIllustration.text.c_str());
   if (this->npcIllustration.text.size() == 0) {
     return;
   }
@@ -817,7 +817,7 @@ void CGameMode::UpdateMultiIllustrationWindows() {
   for (int windowId = WID_MULTIILLUSTWND_SLOT_0; windowId < WID_MULTIILLUSTWND_SLOT_9; ++windowId) {
     if (this->multiIllustrationWindows.find(static_cast<int>(windowId)) == this->multiIllustrationWindows.end()) {
       window = g_windowMgr.EnsureWindow(windowId);
-      MiniMapTooltip illustration;
+      MultiIllustrationWindow illustration;
       illustration.text = this->npcIllustration.text;
       illustration.windowId = windowId;
       this->multiIllustrationWindows.insert(std::make_pair(windowId, illustration));
@@ -882,13 +882,13 @@ void CGameMode::UpdateIllustration() {
     if (window == nullptr) {
       window = g_windowMgr.EnsureWindow(WID_ILLUSTWND);
       g_lastIllustrationId = this->npcIllustration.id;
-      std::sprintf(g_miniMapTooltipText, this->npcIllustration.text.c_str());
+      std::sprintf(g_lastIllustrationText, this->npcIllustration.text.c_str());
     } else {
-      if (this->npcIllustration.id == g_lastIllustrationId && std::strcmp(g_miniMapTooltipText, this->npcIllustration.text.c_str()) == 0) {
+      if (this->npcIllustration.id == g_lastIllustrationId && std::strcmp(g_lastIllustrationText, this->npcIllustration.text.c_str()) == 0) {
         return;
       }
       g_lastIllustrationId = this->npcIllustration.id;
-      std::sprintf(g_miniMapTooltipText, this->npcIllustration.text.c_str());
+      std::sprintf(g_lastIllustrationText, this->npcIllustration.text.c_str());
     }
 
     int x = 160;

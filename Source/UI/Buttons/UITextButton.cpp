@@ -3781,7 +3781,7 @@ bool EquipmentProperties::CEquipment::ReloadIfPretend() {
 // OFFSET: 0x0068BDB0
 // FUNCTION: fn_05621
 bool EquipmentProperties::CEquipmentWearable::UpdateActive() {
-  SessionShop* list = g_session.FindModifiedItemSkillList(g_session.FindModifiedItemSkillListId(""));
+  ModifiedItemSkillList* list = g_session.FindModifiedItemSkillList(g_session.FindModifiedItemSkillListId(""));
   if (list == nullptr) {
     return this->SetActive(true);
   }

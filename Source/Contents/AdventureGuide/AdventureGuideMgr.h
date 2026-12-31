@@ -75,16 +75,16 @@ struct AdventureGuideIntroPage {
   ~AdventureGuideIntroPage() = default;
 };
 
-struct AdventureGuideEpisodeInfo {
-  AdventureGuideEpisodeInfo() = default;
-  AdventureGuideEpisodeInfo(const AdventureGuideEpisodeInfo&) = default;
-  AdventureGuideEpisodeInfo(AdventureGuideEpisodeInfo&&) = default;
-  AdventureGuideEpisodeInfo& operator=(const AdventureGuideEpisodeInfo&) = default;
-  AdventureGuideEpisodeInfo& operator=(AdventureGuideEpisodeInfo&&) = default;
+struct AdventureGuideMonsterInfo {
+  AdventureGuideMonsterInfo() = default;
+  AdventureGuideMonsterInfo(const AdventureGuideMonsterInfo&) = default;
+  AdventureGuideMonsterInfo(AdventureGuideMonsterInfo&&) = default;
+  AdventureGuideMonsterInfo& operator=(const AdventureGuideMonsterInfo&) = default;
+  AdventureGuideMonsterInfo& operator=(AdventureGuideMonsterInfo&&) = default;
 
   // OFFSET: 0x00662CD0
   // FUNCTION: fn_48492
-  ~AdventureGuideEpisodeInfo() = default;
+  ~AdventureGuideMonsterInfo() = default;
 
   bool IsAvailable() const;
 
@@ -93,13 +93,13 @@ struct AdventureGuideEpisodeInfo {
   /* 0008 */ std::vector<std::string> values;
 };
 
-using AdventureGuideEpisodeSource = std::pair<const char*, AdventureGuideEpisodeInfo>;
+using AdventureGuideMonsterSource = std::pair<const char*, AdventureGuideMonsterInfo>;
 
-struct AdventureGuideEpisode {
-  AdventureGuideEpisode(AdventureGuideEpisodeSource&& source);
+struct AdventureGuideMonster {
+  AdventureGuideMonster(AdventureGuideMonsterSource&& source);
 
   /* 0000 */ std::string name;
-  /* 0018 */ AdventureGuideEpisodeInfo info;
+  /* 0018 */ AdventureGuideMonsterInfo info;
 };
 
 struct AdventureGuideContents {
@@ -144,17 +144,17 @@ struct AdventureGuideEntry {
   /* 0024 */ std::vector<std::string> values;
 };
 
-class AdventureGuideEpisodeList : public std::list<AdventureGuideEpisode> {
+class AdventureGuideMonsterList : public std::list<AdventureGuideMonster> {
 public:
-  AdventureGuideEpisodeList() = default;
-  AdventureGuideEpisodeList(const AdventureGuideEpisodeList&) = default;
-  AdventureGuideEpisodeList(AdventureGuideEpisodeList&&) = default;
-  AdventureGuideEpisodeList& operator=(const AdventureGuideEpisodeList&) = default;
-  AdventureGuideEpisodeList& operator=(AdventureGuideEpisodeList&&) = default;
+  AdventureGuideMonsterList() = default;
+  AdventureGuideMonsterList(const AdventureGuideMonsterList&) = default;
+  AdventureGuideMonsterList(AdventureGuideMonsterList&&) = default;
+  AdventureGuideMonsterList& operator=(const AdventureGuideMonsterList&) = default;
+  AdventureGuideMonsterList& operator=(AdventureGuideMonsterList&&) = default;
 
   // OFFSET: 0x00662F60
   // FUNCTION: fn_46573
-  ~AdventureGuideEpisodeList() = default;
+  ~AdventureGuideMonsterList() = default;
 };
 
 template <class T>
@@ -171,7 +171,7 @@ public:
   /* 0004 */ CLuaInstance m_lua;
   /* 000C */ std::map<int, AdventureGuideIntro> m_intros;
   /* 0014 */ AdventureGuideIntroPage introPage;
-  /* 0034 */ AdventureGuideEpisodeList m_monsters;
+  /* 0034 */ AdventureGuideMonsterList m_monsters;
   /* 003C */ std::map<int, AdventureGuideMenu<AdventureGuideContents>> episodeContents;
   /* 0044 */ std::map<int, AdventureGuideMenu<AdventureGuideContents>> questContents;
   /* 004C */ std::map<int, AdventureGuideMenu<AdventureGuideContents>> dungeonContents;
@@ -184,7 +184,7 @@ public:
   bool IsAvailable(int type, int id);
   void Init();
   bool Load();
-  void GetMonsterList(std::list<AdventureGuideEpisode>& out);
+  void GetMonsterList(std::list<AdventureGuideMonster>& out);
   void GetContentsList(std::list<std::pair<int, AdventureGuideContents>>& out, int type, int id);
   void GetGearList(std::list<std::pair<int, AdventureGuideEntry>>& out, int type, int id);
 
@@ -227,11 +227,11 @@ static_assert(sizeof(AdventureGuideDetail) == 0x24);
 static_assert(sizeof(AdventureGuideIntro) == 0x3C);
 static_assert(offsetof(AdventureGuideIntro, details) == 0x34);
 static_assert(sizeof(Guide_Intro::Contents) == 0x30);
-static_assert(sizeof(AdventureGuideEpisodeSource) == 0x18);
-static_assert(sizeof(AdventureGuideEpisode) == 0x2C);
+static_assert(sizeof(AdventureGuideMonsterSource) == 0x18);
+static_assert(sizeof(AdventureGuideMonster) == 0x2C);
 static_assert(sizeof(std::pair<bool, std::string>) == 0x1C);
-static_assert(offsetof(AdventureGuideEpisode, info) == 0x18);
-static_assert(offsetof(AdventureGuideEpisode, info) + offsetof(AdventureGuideEpisodeInfo, values) == 0x20);
+static_assert(offsetof(AdventureGuideMonster, info) == 0x18);
+static_assert(offsetof(AdventureGuideMonster, info) + offsetof(AdventureGuideMonsterInfo, values) == 0x20);
 static_assert(sizeof(AdventureGuideContents) == 0x4C);
 static_assert(offsetof(AdventureGuideContents, values) == 0x40);
 static_assert(sizeof(AdventureGuideEntry) == 0x30);

@@ -15,7 +15,7 @@ inline AdventureGuideContents & std::map<int,AdventureGuideContents,std::less<in
 template <>
 // OFFSET: 0x00662140
 // FUNCTION: fn_48405
-inline std::list<AdventureGuideEpisode>::~list() noexcept {
+inline std::list<AdventureGuideMonster>::~list() noexcept {
   this->_Tidy();
 }
 
@@ -386,7 +386,7 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,Adventur
 // FUNCTION: fn_05208
 template <>
 template <>
-inline void std::_List_node<AdventureGuideEpisode,void *>::_Free_non_head<std::allocator<std::_List_node<AdventureGuideEpisode,void *> > >(std::allocator<std::_List_node<AdventureGuideEpisode,void *> > & _Al, _Nodeptr _Head) noexcept {
+inline void std::_List_node<AdventureGuideMonster,void *>::_Free_non_head<std::allocator<std::_List_node<AdventureGuideMonster,void *> > >(std::allocator<std::_List_node<AdventureGuideMonster,void *> > & _Al, _Nodeptr _Head) noexcept {
   _Head->_Prev->_Next = nullptr;
 
   auto _Pnode = _Head->_Next;

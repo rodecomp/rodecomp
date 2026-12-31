@@ -36,7 +36,7 @@ template __declspec(noinline) std::vector<char>::vector(const std::size_t, const
 template __declspec(noinline) std::string& std::string::operator=(std::string&&) noexcept;
 template void std::_Tree<std::_Tmap_traits<std::uint32_t, std::pair<int, int>, std::less<std::uint32_t>, std::allocator<std::pair<const std::uint32_t, std::pair<int, int>>>, false>>::clear() noexcept;
 template __forceinline void std::_Tree<std::_Tmap_traits<std::uint32_t, MiniMapMember, std::less<std::uint32_t>, std::allocator<std::pair<const std::uint32_t, MiniMapMember>>, false>>::clear() noexcept;
-template __declspec(noinline) std::_Tree_node<std::pair<const int, MiniMapTooltip>, void*>* std::allocator<std::_Tree_node<std::pair<const int, MiniMapTooltip>, void*>>::allocate(const std::size_t);
+template __declspec(noinline) std::_Tree_node<std::pair<const int, MultiIllustrationWindow>, void*>* std::allocator<std::_Tree_node<std::pair<const int, MultiIllustrationWindow>, void*>>::allocate(const std::size_t);
 template std::_List_node<UIWindow*, void*>* std::allocator<std::_List_node<UIWindow*, void*>>::allocate(const std::size_t);
 
 template <>
@@ -496,18 +496,18 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const 
 template <>
 // OFFSET: 0x00CEF280
 // FUNCTION: fn_21390
-constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *>>::allocate(const size_t _Count) {
-  return static_cast<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,MultiIllustrationWindow>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,MultiIllustrationWindow>,void *>>::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<std::pair<int const ,MultiIllustrationWindow>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
 
 template <>
 template <>
 // OFFSET: 0x00CCD120
 // FUNCTION: fn_21209
-inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MiniMapTooltip> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MultiIllustrationWindow> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,MultiIllustrationWindow>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,MultiIllustrationWindow>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
   while (!_Rootnode->_Isnil) {
     _Erase_tree(_Al, _Rootnode->_Right);
-    std::allocator<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+    std::allocator<std::_Tree_node<std::pair<int const ,MultiIllustrationWindow>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
 

@@ -760,9 +760,9 @@ void CUIItemInfo::SetDescription(int type, const std::vector<const char*>& descr
 // OFFSET: 0x009DD210
 // FUNCTION: fn_14335
 void CUIMonster::OnInit() {
-  std::list<AdventureGuideEpisode> monsters;
+  std::list<AdventureGuideMonster> monsters;
   g_adventureGuideMgr->GetMonsterList(monsters);
-  for (const AdventureGuideEpisode& monster : monsters) {
+  for (const AdventureGuideMonster& monster : monsters) {
     CMonsterData data;
     data.name = monster.name;
     data.values = monster.info.values;

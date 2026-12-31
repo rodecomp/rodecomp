@@ -6,10 +6,10 @@
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 
 template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
-using SessionShopTree = std::_Tree<std::_Tmap_traits<
-  int, SessionShop, std::less<int>, std::allocator<std::pair<const int, SessionShop>>, false>>;
-extern template std::_Tree_find_result<std::_Tree_node<std::pair<const int, SessionShop>, void*>*>
-SessionShopTree::_Find_lower_bound<int>(const int&) const;
+using ModifiedItemSkillListTree = std::_Tree<std::_Tmap_traits<
+  int, ModifiedItemSkillList, std::less<int>, std::allocator<std::pair<const int, ModifiedItemSkillList>>, false>>;
+extern template std::_Tree_find_result<std::_Tree_node<std::pair<const int, ModifiedItemSkillList>, void*>*>
+ModifiedItemSkillListTree::_Find_lower_bound<int>(const int&) const;
 using NameToIdTree = std::_Tree<std::_Tmap_traits<
   std::string, int, std::less<std::string>, std::allocator<std::pair<const std::string, int>>, false>>;
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const std::string, int>, void*>*>
@@ -41,8 +41,8 @@ extern template std::_Tree_node<std::pair<const int, RobeAlpha>, void*>*
 std::allocator<std::_Tree_node<std::pair<const int, RobeAlpha>, void*>>::allocate(const std::size_t);
 extern template std::_Tree_node<std::pair<const std::string, int>, void*>*
 std::allocator<std::_Tree_node<std::pair<const std::string, int>, void*>>::allocate(const std::size_t);
-extern template std::_Tree_node<std::pair<const int, SessionShop>, void*>*
-std::allocator<std::_Tree_node<std::pair<const int, SessionShop>, void*>>::allocate(const std::size_t);
+extern template std::_Tree_node<std::pair<const int, ModifiedItemSkillList>, void*>*
+std::allocator<std::_Tree_node<std::pair<const int, ModifiedItemSkillList>, void*>>::allocate(const std::size_t);
 extern template std::_List_node<int, void*>*
 std::allocator<std::_List_node<int, void*>>::allocate(const std::size_t);
 template <>
@@ -660,7 +660,7 @@ inline std::list<ITEM_INFO,std::allocator<ITEM_INFO> >::list() : _Mypair(std::_Z
 // FUNCTION: fn_22696
 template <>
 template <>
-inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SessionShop>>>::_Erase_tree<>(std::allocator<std::remove_pointer_t<_Nodeptr>>& _Al, _Nodeptr _Rootnode) noexcept {
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, ModifiedItemSkillList>>>::_Erase_tree<>(std::allocator<std::remove_pointer_t<_Nodeptr>>& _Al, _Nodeptr _Rootnode) noexcept {
   while (!_Rootnode->_Isnil) {
     _Erase_tree(_Al, _Rootnode->_Right);
     std::remove_pointer_t<_Nodeptr>::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
@@ -675,6 +675,6 @@ extern template EquipmentProperties::CEquipmentPropertiesMgr* Singleton<Equipmen
 
 // OFFSET: 0x00DC5750
 // FUNCTION: fn_48403
-template std::map<int, SessionShop>::~map() noexcept;
+template std::map<int, ModifiedItemSkillList>::~map() noexcept;
 
 template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::pair<int, int>>>>::_Erase_head<std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>>(std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>&) noexcept;

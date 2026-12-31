@@ -297,13 +297,13 @@ template <>
 template <>
 // OFFSET: 0x00CCD220
 // FUNCTION: fn_21211
-inline auto std::_Tree<std::_Tmap_traits<int,MiniMapTooltip,std::less<int>,std::allocator<std::pair<int const ,MiniMapTooltip> >,0> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+inline auto std::_Tree<std::_Tmap_traits<int,MultiIllustrationWindow,std::less<int>,std::allocator<std::pair<int const ,MultiIllustrationWindow> >,0> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
   const auto _Scary = _Get_scary();
   std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
   _Nodeptr _Trynode = _Result._Location._Parent;
   while (!_Trynode->_Isnil) {
     _Result._Location._Parent = _Trynode;
-    if (_Getcomp()(std::_Tmap_traits<int,MiniMapTooltip,std::less<int>,std::allocator<std::pair<int const ,MiniMapTooltip> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+    if (_Getcomp()(std::_Tmap_traits<int,MultiIllustrationWindow,std::less<int>,std::allocator<std::pair<int const ,MultiIllustrationWindow> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
       _Result._Location._Child = std::_Tree_child::_Right;
       _Trynode = _Trynode->_Right;
     } else {
@@ -319,7 +319,7 @@ inline auto std::_Tree<std::_Tmap_traits<int,MiniMapTooltip,std::less<int>,std::
 template <>
 // OFFSET: 0x00CCF260
 // FUNCTION: fn_21236
-inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MiniMapTooltip> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MiniMapTooltip> > >,std::_Iterator_base0>::operator++() noexcept {
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MultiIllustrationWindow> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MultiIllustrationWindow> > >,std::_Iterator_base0>::operator++() noexcept {
   if (_Ptr->_Right->_Isnil) {
     _Nodeptr _Pnode;
     while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
@@ -328,7 +328,7 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
     _Ptr = _Pnode;
   } else {
-    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MiniMapTooltip> > >::_Min(_Ptr->_Right);
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MultiIllustrationWindow> > >::_Min(_Ptr->_Right);
   }
 
   return *this;
@@ -337,7 +337,7 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 template <>
 // OFFSET: 0x00CEE460
 // FUNCTION: fn_21374
-inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MiniMapTooltip> > >::_Extract(_Unchecked_const_iterator _Where) noexcept -> _Nodeptr {
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MultiIllustrationWindow> > >::_Extract(_Unchecked_const_iterator _Where) noexcept -> _Nodeptr {
     _Nodeptr _Erasednode = _Where._Ptr;
     ++_Where;
 
@@ -482,7 +482,7 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MiniMapT
 // OFFSET: 0x00CEEAE0
 // FUNCTION: fn_21377
 template <>
-inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MiniMapTooltip> > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MultiIllustrationWindow> > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

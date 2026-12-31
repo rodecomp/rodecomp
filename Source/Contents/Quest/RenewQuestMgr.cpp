@@ -967,7 +967,7 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterReward(std::string
     return std::make_pair(false, "Contents Empty");
   }
 
-  AdventureGuideEpisode& monster = m_monsters.back();
+  AdventureGuideMonster& monster = m_monsters.back();
   const std::string_view monsterName = m_monsters.back().name;
   if (name != monsterName) {
     return FailedResult(FormatOwnedString("[%s] cannot be find", name));

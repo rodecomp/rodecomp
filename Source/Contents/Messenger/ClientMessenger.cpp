@@ -155,7 +155,7 @@ EquipmentProperties::CEquipmentPropertiesMgr::~CEquipmentPropertiesMgr() {
 
 // OFFSET: 0x00DDE720
 // FUNCTION: fn_23398
-SessionShop* CSession::FindModifiedItemSkillList(const int& listId) {
+ModifiedItemSkillList* CSession::FindModifiedItemSkillList(const int& listId) {
   const auto found = this->m_modifiedItemSkillLists.find(listId);
   if (found == this->m_modifiedItemSkillLists.end()) {
     return nullptr;

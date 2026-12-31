@@ -177,9 +177,9 @@ struct MiniPartyRecord {
   /* 0008 */ std::uint32_t cell;
 };
 
-struct SessionShop {
+struct ModifiedItemSkillList {
   // INLINED
-  SessionShop() : flag(0) {}
+  ModifiedItemSkillList() : flag(0) {}
 
   /* 0000 */ unsigned char flag;
   /* 0004 */ std::vector<std::map<int, std::pair<int, int>>> items;
@@ -832,7 +832,7 @@ public:
   /* 809C */ std::vector<std::string> characterNames;
   /* 80A8 */ std::vector<std::string> skyMapNames;
   /* 80B4 */ std::map<std::string, int> m_modifiedItemSkillListIds;
-  /* 80BC */ std::map<int, SessionShop> m_modifiedItemSkillLists;
+  /* 80BC */ std::map<int, ModifiedItemSkillList> m_modifiedItemSkillLists;
   /* 80C4 */ int m_damageSkinIndex;
   /* 80C8 */ int damageSkinCount;
   /* 80CC */ int m_damageSkinMode;
@@ -865,7 +865,7 @@ public:
   void SetHotkeySkillLevel(std::uint32_t skillLevel, int index);
   void UppercaseAndPrint(std::string& text);
   std::int32_t MemberColor(int index);
-  SessionShop* FindModifiedItemSkillList(const int& listId);
+  ModifiedItemSkillList* FindModifiedItemSkillList(const int& listId);
   int FindModifiedItemSkillListId(std::string name);
   CSkillInfo* FindGroupedSkill(std::uint32_t id);
   SkillTreePosition* FindSkillTreePosition(std::string jobName, int skillId);
@@ -893,7 +893,7 @@ public:
   bool IsPetAccessory(int itemId);
   void SetExchangeItem(ITEM_INFO item);
   void AddOtherExchangeItem(ITEM_INFO item);
-  SessionShop* GetModifiedItemSkillList(int listId);
+  ModifiedItemSkillList* GetModifiedItemSkillList(int listId);
   void SetModifiedItemSkillListFlag(int listId, char flag);
   void AddModifiedItemSkillEntry(int listId, unsigned int index, int itemId, int first, int second);
   bool AddModifiedItemSkillListMap(std::string name, int listId);

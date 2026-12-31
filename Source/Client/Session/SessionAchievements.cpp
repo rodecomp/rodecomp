@@ -10,13 +10,13 @@
 #include <algorithm>
 #include <sstream>
 
-struct JobTitleLess {
+struct TitleNameLess {
   bool operator()(int left, int right) const;
 };
 
 // OFFSET: 0x00E063F0
 // FUNCTION: fn_23735
-bool JobTitleLess::operator()(int left, int right) const {
+bool TitleNameLess::operator()(int left, int right) const {
   const int& leftId = left;
   const int& rightId = right;
   std::string leftTitle = g_session.GetTitleString(leftId);
@@ -24,15 +24,15 @@ bool JobTitleLess::operator()(int left, int right) const {
   return leftTitle < rightTitle;
 }
 
-template std::pair<int*, int*> std::_Partition_by_median_guess_unchecked<int*, JobTitleLess>(int*, int*, JobTitleLess);
-template __declspec(noinline) int* std::_Insertion_sort_unchecked<int*, JobTitleLess>(int* const, int* const, JobTitleLess);
-template __declspec(noinline) void std::_Make_heap_unchecked<int*, JobTitleLess>(int*, int*, JobTitleLess);
-template void std::_Pop_heap_hole_by_index<int*, int, JobTitleLess>(int*, int, const int, int&&, JobTitleLess);
+template std::pair<int*, int*> std::_Partition_by_median_guess_unchecked<int*, TitleNameLess>(int*, int*, TitleNameLess);
+template __declspec(noinline) int* std::_Insertion_sort_unchecked<int*, TitleNameLess>(int* const, int* const, TitleNameLess);
+template __declspec(noinline) void std::_Make_heap_unchecked<int*, TitleNameLess>(int*, int*, TitleNameLess);
+template void std::_Pop_heap_hole_by_index<int*, int, TitleNameLess>(int*, int, const int, int&&, TitleNameLess);
 
 // OFFSET: 0x00E05C10
 // FUNCTION: fn_23726
 template <>
-constexpr void std::_Sort_unchecked<int *, JobTitleLess>(int * _First, int * _Last, std::_Iter_diff_t<int *> _Ideal, JobTitleLess _Pred) {
+constexpr void std::_Sort_unchecked<int *, TitleNameLess>(int * _First, int * _Last, std::_Iter_diff_t<int *> _Ideal, TitleNameLess _Pred) {
   for (;;) {
     if (_Last - _First <= _ISORT_MAX) {
       _Insertion_sort_unchecked(_First, _Last, _Pred);
@@ -71,7 +71,7 @@ int CSession::AddAchievementTitle(int id) {
   }
 
   this->titleIds.push_back(value);
-  std::sort(this->titleIds.begin(), this->titleIds.end(), JobTitleLess());
+  std::sort(this->titleIds.begin(), this->titleIds.end(), TitleNameLess());
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_EQUIPWND)) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }

@@ -172,20 +172,20 @@ void CSession::AddOtherExchangeItem(ITEM_INFO item) {
 
 // OFFSET: 0x00E003D0
 // FUNCTION: fn_23640
-SessionShop* CSession::GetModifiedItemSkillList(int listId) {
+ModifiedItemSkillList* CSession::GetModifiedItemSkillList(int listId) {
   const auto found = this->m_modifiedItemSkillLists.find(listId);
   if (found != this->m_modifiedItemSkillLists.end()) {
     return &found->second;
   }
 
-  this->m_modifiedItemSkillLists[listId] = SessionShop();
+  this->m_modifiedItemSkillLists[listId] = ModifiedItemSkillList();
   return &this->m_modifiedItemSkillLists[listId];
 }
 
 // OFFSET: 0x00E004D0
 // FUNCTION: fn_23641
 void CSession::SetModifiedItemSkillListFlag(int listId, char flag) {
-  if (SessionShop* list = this->GetModifiedItemSkillList(listId)) {
+  if (ModifiedItemSkillList* list = this->GetModifiedItemSkillList(listId)) {
     list->flag = static_cast<unsigned char>(flag);
   }
 }
@@ -193,7 +193,7 @@ void CSession::SetModifiedItemSkillListFlag(int listId, char flag) {
 // OFFSET: 0x00E004F0
 // FUNCTION: fn_23642
 void CSession::AddModifiedItemSkillEntry(int listId, unsigned int index, int itemId, int first, int second) {
-  SessionShop* list = this->GetModifiedItemSkillList(listId);
+  ModifiedItemSkillList* list = this->GetModifiedItemSkillList(listId);
   if (list == nullptr) {
     return;
   }

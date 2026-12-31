@@ -1120,7 +1120,7 @@ using AdventureGuideContentsTable = std::map<int, AdventureGuideMenu<AdventureGu
 
 // OFFSET: 0x0065F5C0
 // FUNCTION: fn_05188
-AdventureGuideEpisode::AdventureGuideEpisode(AdventureGuideEpisodeSource&& source)
+AdventureGuideMonster::AdventureGuideMonster(AdventureGuideMonsterSource&& source)
     : name(source.first), info(std::move(source.second)) {
 }
 
@@ -1205,13 +1205,13 @@ void CAdventureGuideMgr::Destroy() {
 
 // OFFSET: 0x00667690
 // FUNCTION: fn_46610
-bool AdventureGuideEpisodeInfo::IsAvailable() const {
+bool AdventureGuideMonsterInfo::IsAvailable() const {
   return minLevel <= g_session.m_level && g_session.m_level <= maxLevel;
 }
 
 // OFFSET: 0x00663890
 // FUNCTION: fn_05237
-void CAdventureGuideMgr::GetMonsterList(std::list<AdventureGuideEpisode>& out) {
+void CAdventureGuideMgr::GetMonsterList(std::list<AdventureGuideMonster>& out) {
   out.clear();
 
   const auto end = m_monsters.end();
@@ -1492,7 +1492,7 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertGuideMenu(int type, int i
 // OFFSET: 0x00666860
 // FUNCTION: fn_05251
 std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterContents(std::string_view name, int minLevel, int maxLevel) {
-  AdventureGuideEpisodeInfo info;
+  AdventureGuideMonsterInfo info;
   info.minLevel = minLevel;
   info.maxLevel = maxLevel;
   m_monsters.emplace_back(std::make_pair(name.data(), info));
@@ -1640,7 +1640,7 @@ bool CAdventureGuideMgr::Load() {
     return false;
   }
 
-  m_monsters.sort([](const AdventureGuideEpisode& lhs, const AdventureGuideEpisode& rhs) {
+  m_monsters.sort([](const AdventureGuideMonster& lhs, const AdventureGuideMonster& rhs) {
     return lhs.info.minLevel < rhs.info.minLevel;
   });
   return true;
