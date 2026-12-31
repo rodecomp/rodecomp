@@ -330,7 +330,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.001f;
     particle->frameDelay = 4.0f;
-    particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     break;
   case EF_VIOLEN_HIT:
     particle->SetSprite("몬스터\\violen_hit.spr");
@@ -366,7 +366,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.001f;
     particle->frameDelay = 4.0f;
-    particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     break;
   case EF_PERM_FROST_OBLIVION:
     particle->SetSprite("이팩트\\Perm_Frost_Oblivion\\Perm_Frost_Oblivion.spr");

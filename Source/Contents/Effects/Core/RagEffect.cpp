@@ -3104,7 +3104,7 @@ void CRagEffect::Level99GroundGlow(const char* name, char level) {
 
   this->lastPrim = this->LaunchEffectPrim(PP_3DAURA, vector3d{0.0f, 0.0f, 0.0f});
   this->lastPrim->renderFlag = 0;
-  this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+  this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
   this->lastPrim->duration = this->duration;
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
   this->lastPrim->textures[0] = g_texMgr.Load(name, 0, false, true, false);
@@ -18130,70 +18130,70 @@ void CRagEffect::PlaySprite(char kind) {
     break;
   case PSK_ANGEL_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Angel_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Angel_Magic_Circle.act");
     break;
   case PSK_ANIMAL_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Animal_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Animal_Magic_Circle.act");
     break;
   case PSK_DEVIL_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Devil_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Devil_Magic_Circle.act");
     break;
   case PSK_DRAGON_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Dragon_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Dragon_Magic_Circle.act");
     break;
   case PSK_FISH_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Fish_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Fish_Magic_Circle.act");
     break;
   case PSK_HUMAN_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Human_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Human_Magic_Circle.act");
     break;
   case PSK_INSECT_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Insect_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Insect_Magic_Circle.act");
     break;
   case PSK_NOTHING_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Nothing_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Nothing_Magic_Circle.act");
     break;
   case PSK_PLANT_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Plant_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Plant_Magic_Circle.act");
     break;
   case PSK_UNDEAD_MAGIC_CIRCLE:
     this->lastPrim->repeatAnim = 1;
-    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     this->lastPrim->animSpeed = 4;
     this->lastPrim->SetSpriteName("이팩트\\Barmund_Magic_Circle\\Undead_Magic_Circle.spr");
     this->lastPrim->SetActionName("이팩트\\Barmund_Magic_Circle\\Undead_Magic_Circle.act");

@@ -803,7 +803,7 @@ void UIStylingShopWnd::Paint() {
 
 // OFFSET: 0x00825910
 // FUNCTION: fn_10320
-void UIShowInfoWnd::ClearOutdatedChanges(bool* coloring) {
+void UIShowInfoWnd::ClearChangesIfOutdated(bool* coloring) {
   if (g_session.IsDoramJob(g_session.GetDisplayJob()) == true) {
     g_session.m_hotkeyScript->Call("StylingShop_GetIsColoring_by_goods", "d>b", this->m_display->head, coloring);
   }
@@ -1149,7 +1149,7 @@ void UIShowInfoWnd::GetPayment(const int& type, int* zeny, int* itemId, int* cos
 // FUNCTION: fn_10365
 void UIShowInfoWnd::UpdateChangedStyles() {
   bool coloring = true;
-  this->ClearOutdatedChanges(&coloring);
+  this->ClearChangesIfOutdated(&coloring);
   if (!this->m_changed[0] && this->m_display->headPalette != g_session.m_headPalette && coloring == true) {
     this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(1);

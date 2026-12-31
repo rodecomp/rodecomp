@@ -2,7 +2,7 @@
 
 // OFFSET: 0x00AB5CE0
 // FUNCTION: fn_17464
-C3dNode::C3dNode() : model(nullptr), parent(nullptr), mesh(nullptr), alpha(1.0f), overrideColors(0) {
+C3dNode::C3dNode() : model(nullptr), parent(nullptr), mesh(nullptr), alpha(1.0f), halfTransparent(0) {
 }
 
 // OFFSET: 0x00AB66A0
@@ -283,7 +283,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
               color.blue = static_cast<std::uint8_t>(color.blue * ambient.z);
               output[corner].diffuseChannels = color;
             }
-          } else if (this->overrideColors) {
+          } else if (this->halfTransparent) {
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];
               color.alpha = 0x80;
@@ -337,7 +337,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
     }
   }
 
-  this->overrideColors = 0;
+  this->halfTransparent = 0;
 
   for (std::list<C3dNode*>::iterator it = this->children.begin(); it != this->children.end(); ++it) {
     (*it)->Draw(combined.values, reversed, clip, commandMode);

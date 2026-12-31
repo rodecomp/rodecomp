@@ -97,7 +97,7 @@ static inline void FillCellVertices(RenderVertex* vertices, const SpriteAtlasRec
 // OFFSET: 0x00AD5480
 // FUNCTION: fn_52118
 void CMode::DrawBattleModeIcon() {
-  if (g_session.quitBlocked == 1 && g_session.quitAllowed != 1) {
+  if (g_session.battleMode == 1 && g_session.battleModeDisabled != 1) {
     const RECT rect = {113, g_renderer->viewport.height - 24, 136, g_renderer->viewport.height - 1};
     this->DrawTexture(rect, 0, 0.0999f, 0xEEFFFFFF, g_texMgr.Load("유저인터페이스\\item\\발뭉.bmp", 0, false, true, false), UnitTextureRegion());
   }

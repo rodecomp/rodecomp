@@ -1514,7 +1514,7 @@ UICashEmotionSprBtn::UICashEmotionSprBtn(UIWindow* target)
 
 // OFFSET: 0x007CCE10
 // FUNCTION: fn_09503
-void UICashEmotionSprBtn::SetLocked(bool selected) {
+void UICashEmotionSprBtn::SetGrey(bool selected) {
   if (selected != this->m_selected) {
     this->m_selected = selected;
     this->Invalidate();

@@ -2090,7 +2090,7 @@ void CItemDropEffect::InitEvents() {
   for (std::size_t i = 0; i < this->emitters.size(); ++i) {
     if (this->emitters[i]) {
       this->emitters[i]->m_loop = 1;
-      this->emitters[i]->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+      this->emitters[i]->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
     }
   }
 

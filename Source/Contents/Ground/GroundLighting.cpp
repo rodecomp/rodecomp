@@ -54,7 +54,7 @@ void C3dGround15::DrawLightmapped(const float* matrix, const GroundQuad& quad, b
       channels.blue = static_cast<std::uint8_t>(channels.blue * scales[2]);
       vertices[slot].diffuseChannels = channels;
     }
-  } else if (quad.selected != 0) {
+  } else if (quad.occluding != 0) {
     for (int corner = 0; corner < 4; ++corner) {
       vertices[corner].u = quad.vertices[corner].u;
       vertices[corner].v = quad.vertices[corner].v;

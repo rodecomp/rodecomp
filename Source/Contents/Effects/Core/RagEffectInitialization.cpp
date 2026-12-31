@@ -2253,7 +2253,7 @@ void CRagEffect::DigitalSpace(int effectId) {
       this->lastPrim->render.previousAnimation = 0;
       this->lastPrim->repeatAnim = 1;
       this->lastPrim->animSpeed = 8;
-      this->lastPrim->renderFlag = RSF_ALPHA | RSF_TOPMOST | RSF_NO_DEPTH;
+      this->lastPrim->renderFlag = RSF_ALPHA | RSF_FLOOR | RSF_NO_DEPTH;
       this->lastPrim->pattern |= 0x200;
     }
   }

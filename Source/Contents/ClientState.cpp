@@ -312,9 +312,9 @@ std::vector<unsigned char> CSession::BuildStatsReplayRecords() {
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_SP, &this->m_sp, sizeof(this->m_sp)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_MAX_SP, &this->m_maxSp, sizeof(this->m_maxSp)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_PROHIBITION_TARGET, &this->m_prohibitionTarget, sizeof(this->m_prohibitionTarget)));
-  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_QUIT_BLOCKED, &this->quitBlocked, sizeof(this->quitBlocked)));
+  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_BATTLE_MODE, &this->battleMode, sizeof(this->battleMode)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_BATTLE_CHAT, &this->battleChat, sizeof(this->battleChat)));
-  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_QUIT_ALLOWED, &this->quitAllowed, sizeof(this->quitAllowed)));
+  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_BATTLE_MODE_DISABLED, &this->battleModeDisabled, sizeof(this->battleModeDisabled)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_SESSION_FLAG, &this->sessionFlag, sizeof(this->sessionFlag)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_WORLD_NAME, this->m_worldName.c_str(), this->m_worldName.size()));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_MADOGEAR_TYPE, &this->madogearType, sizeof(this->madogearType)));
@@ -718,16 +718,16 @@ std::uint32_t CSession::ReadReplayStats(const std::vector<unsigned char>& data) 
       std::memcpy(&this->m_prohibitionTarget, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_STATS_QUIT_BLOCKED:
-      std::memcpy(&this->quitBlocked, data.data() + offset, header.bytes);
+    case REPLAY_CHUNK_STATS_BATTLE_MODE:
+      std::memcpy(&this->battleMode, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case REPLAY_CHUNK_STATS_BATTLE_CHAT:
       std::memcpy(&this->battleChat, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_STATS_QUIT_ALLOWED:
-      std::memcpy(&this->quitAllowed, data.data() + offset, header.bytes);
+    case REPLAY_CHUNK_STATS_BATTLE_MODE_DISABLED:
+      std::memcpy(&this->battleModeDisabled, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case REPLAY_CHUNK_STATS_SESSION_FLAG:

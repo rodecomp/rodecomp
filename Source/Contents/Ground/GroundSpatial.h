@@ -28,7 +28,7 @@ struct GroundQuad {
   /* 0088 */ CTexture* lightmapTexture;
   /* 008C */ GroundLightmap* lightmap;
   /* 0090 */ std::uint32_t color;
-  /* 0094 */ std::uint32_t selected;
+  /* 0094 */ std::uint32_t occluding;
   /* 0098 */ std::uint32_t materialId;
 };
 
@@ -51,7 +51,7 @@ static_assert(offsetof(GroundVertex, colorChannels) == 0x0C);
 static_assert(sizeof(GroundQuad) == 156);
 static_assert(offsetof(GroundQuad, texture) == 0x84);
 static_assert(offsetof(GroundQuad, lightmap) == 0x8C);
-static_assert(offsetof(GroundQuad, selected) == 0x94);
+static_assert(offsetof(GroundQuad, occluding) == 0x94);
 static_assert(sizeof(GroundCell) == 84);
 #endif
 

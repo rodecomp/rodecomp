@@ -12,7 +12,7 @@ GroundQuad::GroundQuad() {
     ++vertex;
   } while (--remaining);
   this->texture = nullptr;
-  this->selected = 0;
+  this->occluding = 0;
 }
 
 // OFFSET: 0x00ABD8A0

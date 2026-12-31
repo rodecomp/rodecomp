@@ -17,7 +17,7 @@ public:
   void Paint() override;
   void OnMouseHover(int x, int y) override;
 
-  void SetLocked(bool selected);
+  void SetGrey(bool selected);
 
 protected:
   void PaintGrey();

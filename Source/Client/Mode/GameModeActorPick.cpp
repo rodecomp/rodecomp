@@ -375,7 +375,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
                   }
                 }
               }
-            } else if (pick->pkMode != 0 || this->scene->isPKZone != 0 || this->scene->isEventPVPMode != 0 || g_session.m_isSiegeZone != 0) {
+            } else if (pick->pkMode != 0 || this->scene->isPKZone != 0 || this->scene->isEventPVPMode != 0 || g_session.m_isPlayerCombatMap != 0) {
               if (!g_session.IsPartyMember(aid, true)) {
                 attack = 1;
               }
@@ -558,7 +558,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           }
         } else {
           CWorld* scene = this->scene;
-          if (scene->isPKZone == 1 || g_session.m_isSiegeZone == 1 || scene->isSiegeMode == 1) {
+          if (scene->isPKZone == 1 || g_session.m_isPlayerCombatMap == 1 || scene->isSiegeMode == 1) {
             if (scene->isSiegeMode == 1) {
               CGameActor* owner = scene->GetGameActorByAID(actor->ownerAid);
               if (owner == nullptr || g_session.IsMyGuildId(owner->GetGdid()) == 1 || g_guildInfo.IsAlliedGuild(owner->GetGdid()) == true) {
@@ -750,7 +750,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     if (support) {
       attack = shift == 0;
     }
-    if (pick->pkMode != 0 || this->scene->isPKZone != 0 || g_session.m_isSiegeZone != 0) {
+    if (pick->pkMode != 0 || this->scene->isPKZone != 0 || g_session.m_isPlayerCombatMap != 0) {
       attack = 1;
     }
     if (selfTargetOption != 0) {
@@ -846,10 +846,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     if (g_session.IsHomunculusJob(pick->job)) {
       CWorld* scene = this->scene;
       if (
-        this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) && !g_session.IsHomunAid(aid))
+        this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || g_session.m_isPlayerCombatMap != 0) && !g_session.IsHomunAid(aid))
       ) {
         result = MOUSE_INPUT_UNHANDLED;
-        if ((this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) && !g_session.IsHomunAid(aid)) {
+        if ((this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || g_session.m_isPlayerCombatMap != 0) && !g_session.IsHomunAid(aid)) {
           this->SetCursorAction(CURSOR_ACTION_ATTACK);
         }
         requestAction(1);
@@ -868,7 +868,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     if (support) {
       attack = shift == 0;
     }
-    if (pick->pkMode != 0 || this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) {
+    if (pick->pkMode != 0 || this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || g_session.m_isPlayerCombatMap != 0) {
       attack = 1;
     }
 
@@ -975,7 +975,7 @@ void CGameMode::ProcessHoveredPlayer(int& handled, ActorPickInfo* pick, CGameAct
             break;
           }
         }
-      } else if (pick->pkMode != 0 || scene->isPKZone != 0 || scene->isEventPVPMode != 0 || g_session.m_isSiegeZone != 0) {
+      } else if (pick->pkMode != 0 || scene->isPKZone != 0 || scene->isEventPVPMode != 0 || g_session.m_isPlayerCombatMap != 0) {
         if (!g_session.IsPartyMember(actor->render.accountId, true)) {
           attack = 1;
         }

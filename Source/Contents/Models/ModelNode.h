@@ -50,7 +50,7 @@ public:
   /* 006C */ float alpha;
   /* 0070 */ std::vector<ModelFaceState> faceState;
   /* 007C */ std::vector<int> faceValues;
-  /* 0088 */ unsigned char overrideColors;
+  /* 0088 */ unsigned char halfTransparent;
 };
 
 class C3dNodeV1 : public C3dNode {

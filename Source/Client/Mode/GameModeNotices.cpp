@@ -5087,14 +5087,14 @@ void CGameMode::ReceiveMapProperty(const unsigned char* data) {
   g_session.mapPropertyId = packet->mapPropertyId;
 
   g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_serviceOption229 != 0);
-  g_session.m_isSiegeZone = 0;
+  g_session.m_isPlayerCombatMap = 0;
   g_session.m_isPvpZone = 0;
   g_session.partyBlocked = 0;
   if (g_session.IsMinEffectForced()) {
     g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, 1);
   }
   if (g_session.IsPlayerCombatMap()) {
-    g_session.m_isSiegeZone = 1;
+    g_session.m_isPlayerCombatMap = 1;
   }
   if (g_session.IsPvpRankingShown()) {
     g_session.m_isPvpZone = 1;

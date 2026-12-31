@@ -185,7 +185,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     if (!g_windowMgr.GetFocusWindow() || g_windowMgr.GetFocusWindow()->SendMsg(nullptr, WM_KEYDOWN, wParam, lParam, 0, 0) != 3) {
       g_serverLanguage->KeyDown(wParam, lParam);
     }
-    if (g_session.quitBlocked && !g_session.quitAllowed) {
+    if (g_session.battleMode && !g_session.battleModeDisabled) {
       g_windowMgr.ResetFocusedChatEdit();
     }
     return 0;

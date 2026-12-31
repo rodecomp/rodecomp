@@ -137,11 +137,11 @@ void C3dGround15::MarkOccludingSurfaces(const float* ray, int column, int row, f
     const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
 
     if (IntersectRayTriangle(line, vertices[0], vertices[1], vertices[2], u, v, distance) && limit > distance) {
-      (cell.top)->selected = 1;
+      (cell.top)->occluding = 1;
     }
 
-    if ((cell.top)->selected == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
-      (cell.top)->selected = 1;
+    if ((cell.top)->occluding == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
+      (cell.top)->occluding = 1;
     }
   }
   if (cell.side2) {
@@ -156,11 +156,11 @@ void C3dGround15::MarkOccludingSurfaces(const float* ray, int column, int row, f
     const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
 
     if (IntersectRayTriangle(line, vertices[0], vertices[1], vertices[2], u, v, distance) && limit > distance) {
-      (cell.side2)->selected = 1;
+      (cell.side2)->occluding = 1;
     }
 
-    if ((cell.side2)->selected == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
-      (cell.side2)->selected = 1;
+    if ((cell.side2)->occluding == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
+      (cell.side2)->occluding = 1;
     }
   }
   if (cell.side1) {
@@ -175,11 +175,11 @@ void C3dGround15::MarkOccludingSurfaces(const float* ray, int column, int row, f
     const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
 
     if (IntersectRayTriangle(line, vertices[0], vertices[1], vertices[2], u, v, distance) && limit > distance) {
-      (cell.side1)->selected = 1;
+      (cell.side1)->occluding = 1;
     }
 
-    if ((cell.side1)->selected == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
-      (cell.side1)->selected = 1;
+    if ((cell.side1)->occluding == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
+      (cell.side1)->occluding = 1;
     }
   }
 }

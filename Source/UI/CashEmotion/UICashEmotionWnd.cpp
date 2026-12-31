@@ -2083,7 +2083,7 @@ void UICashEmotionPiece::Set(int packId, int emotionId, bool showTooltip, bool h
       this->m_button->m_tooltip.clear();
     }
     this->m_button->Enable(1);
-    this->m_button->SetLocked(locked);
+    this->m_button->SetGrey(locked);
     this->m_button->Invalidate();
   }
 
@@ -2183,7 +2183,7 @@ int UICashEmotionPiece::SendMsg(
 // FUNCTION: fn_52372
 void UICashEmotionPiece::SetGrey(bool selected) {
   if (this->m_button) {
-    this->m_button->SetLocked(selected);
+    this->m_button->SetGrey(selected);
   }
 }
 

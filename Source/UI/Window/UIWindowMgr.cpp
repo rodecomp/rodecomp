@@ -8844,7 +8844,7 @@ void UINewSkillListWnd::OnLBtnDblClk(int x, int y) {
 // OFFSET: 0x00A90950
 // FUNCTION: fn_17154
 bool UIWindowMgr::UseShortcutByScanCode(int, int key) {
-  if (g_session.quitBlocked == 0 || g_session.quitAllowed != 0 || !this->shortCutWnd) {
+  if (g_session.battleMode == 0 || g_session.battleModeDisabled != 0 || !this->shortCutWnd) {
     return false;
   }
 
@@ -8938,7 +8938,7 @@ bool UIWindowMgr::UseShortcutByScanCode(int, int key) {
 // OFFSET: 0x00A90D50
 // FUNCTION: fn_52160
 bool UIWindowMgr::UseShortcutByCharacter(int character, int) {
-  if (g_session.quitBlocked == 0 || g_session.quitAllowed != 0 || !this->shortCutWnd) {
+  if (g_session.battleMode == 0 || g_session.battleModeDisabled != 0 || !this->shortCutWnd) {
     return false;
   }
 

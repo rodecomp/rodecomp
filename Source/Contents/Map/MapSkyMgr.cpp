@@ -669,7 +669,7 @@ MapInfo* CMapInfoMgr::FindMapInfo(std::string map) {
 
 // OFFSET: 0x006CEF60
 // FUNCTION: fn_06491
-const char* CMapInfoMgr::GetSignMainTitle(std::string map) {
+const char* CMapInfoMgr::GetSignSubName(std::string map) {
   const MapInfo* info = this->FindMapInfo(map);
   if (info != nullptr) {
     return info->m_sign.second.c_str();

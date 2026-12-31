@@ -14,7 +14,7 @@ void CRenderer::Submit(RenderCommand* primitive, int flags) {
       return (first() - second) * 0.5f + second;
     };
     if (flags & RSF_CUSTOM_BLEND) {
-      if (flags & RSF_TOPMOST) {
+      if (flags & RSF_FLOOR) {
         this->floorCustomBlendQueue.push_back(primitive);
       } else if (flags & RSF_NO_DEPTH) {
         this->noDepthCustomBlendQueue.push_back({average(), primitive});
@@ -34,7 +34,7 @@ void CRenderer::Submit(RenderCommand* primitive, int flags) {
     } else if (flags & RSF_DEPTH_SORTED) {
       this->depthSortedAlphaQueue.push_back({average(), primitive});
     } else if (flags & RSF_NO_DEPTH) {
-      if (flags & RSF_TOPMOST) {
+      if (flags & RSF_FLOOR) {
         this->floorAlphaQueue.push_back({average(), primitive});
       } else {
         this->noDepthAlphaQueue.push_back({average(), primitive});

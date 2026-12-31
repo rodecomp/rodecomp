@@ -302,7 +302,7 @@ void CEZ2STREffectEx::Open() {
   }
 
   if (info->flags & 2) {
-    particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
+    particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_FLOOR;
   }
 
   if (info->flags & 4) {

@@ -3596,7 +3596,7 @@ void CLoginMode::OnChangeState(int value) {
   this->otpStarted = timeGetTime();
   g_windowMgr.DestroyAllWindows();
   this->tooltip = nullptr;
-  g_session.quitBlocked = 0;
+  g_session.battleMode = 0;
   this->connectionReady = 1;
 
   switch (value) {

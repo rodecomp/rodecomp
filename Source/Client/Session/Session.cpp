@@ -1771,7 +1771,7 @@ const char* CSession::GetPlayerMapSubName() {
   std::string map(this->m_navigationPlayerMap);
   map += ".rsw";
   CMapInfoMgr* manager = g_mapInfoMgr;
-  return manager->GetSignMainTitle(map.c_str());
+  return manager->GetSignSubName(map.c_str());
 }
 
 // OFFSET: 0x00DDF7B0
@@ -4039,7 +4039,7 @@ void CSession::Init() {
   this->m_timeAttackEnd = 0;
   this->m_timeAttackVisible = 0;
   this->m_serviceOption229 = 0;
-  this->m_isSiegeZone = 0;
+  this->m_isPlayerCombatMap = 0;
   this->m_isPvpZone = 0;
   this->partyBlocked = 0;
   this->m_timeAttackMode = TIME_ATTACK_STATIC;
@@ -4278,9 +4278,9 @@ void CSession::InitVariables() {
   this->partyItemCollect = PARTY_ITEM_PICKUP_INDIVIDUAL;
   this->partyItemDistribute = PARTY_ITEM_SHARE_INDIVIDUAL;
   this->monsterInfoEnabled = 1;
-  this->quitBlocked = 0;
+  this->battleMode = 0;
   this->battleChat = 0;
-  this->quitAllowed = 0;
+  this->battleModeDisabled = 0;
   this->sessionFlag = 0;
   g_session.m_mapTransitionFlag = 0;
   this->adoptionSkillAvailable = 0;

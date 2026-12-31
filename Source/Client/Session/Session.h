@@ -529,7 +529,7 @@ public:
   /* 544C */ int m_mapTransitionFlag;
   /* 5450 */ int guildLeader;
   /* 5454 */ int m_serviceOption229;
-  /* 5458 */ int m_isSiegeZone;
+  /* 5458 */ int m_isPlayerCombatMap;
   /* 545C */ int m_isPvpZone;
   /* 5460 */ int partyBlocked;
   /* 5464 */ int partyLeader;
@@ -541,9 +541,9 @@ public:
   /* 5479 */ bool m_launchFromPc;
   /* 547A */ unsigned char padding_547A[2];
   /* 547C */ int m_selectedAccount;
-  /* 5480 */ int quitBlocked;
+  /* 5480 */ int battleMode;
   /* 5484 */ int battleChat;
-  /* 5488 */ int quitAllowed;
+  /* 5488 */ int battleModeDisabled;
   /* 548C */ int sessionFlag;
   /* 5490 */ unsigned char unknown_5490[4];
   /* 5494 */ DWORD m_itemSendTick;

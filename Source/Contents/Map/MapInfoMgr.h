@@ -69,7 +69,7 @@ public:
   void ShowMapName(std::string map);
   MapInfo* FindMapInfo(std::string map);
   const char* GetDisplayName(std::string map);
-  const char* GetSignMainTitle(std::string map);
+  const char* GetSignSubName(std::string map);
   bool LoadScript();
   void DrawMapName();
 };

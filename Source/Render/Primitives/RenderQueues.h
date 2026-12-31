@@ -7,7 +7,7 @@ enum RenderSubmitFlags : std::uint16_t {
   RSF_ALPHA = 0x1,
   RSF_ADDITIVE = 0x2,
   RSF_CUSTOM_BLEND = 0x4,
-  RSF_TOPMOST = 0x8,
+  RSF_FLOOR = 0x8,
   RSF_ALPHA_REF_HIGH = 0x10,
   RSF_SECONDARY = 0x20,
   RSF_DEPTH_SORTED = 0x100,
