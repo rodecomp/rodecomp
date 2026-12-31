@@ -4034,7 +4034,7 @@ void CSession::ResetEquipment() {
   }
   this->RefreshTakeOffAllButton();
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->Clear();
-  g_windowMgr.InvalidateStatusWindows();
+  g_windowMgr.InvalidateFrameRefreshWindows();
 }
 
 #include "Security/SecondPwdRandom.h"

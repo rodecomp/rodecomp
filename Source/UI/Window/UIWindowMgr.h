@@ -650,7 +650,7 @@ public:
   bool RaiseAirplaneAndPayConfirmWindows();
   void RaiseComparisonWindow(UIWindow* window);
   void NotifyAcceptWindow(int id);
-  void InvalidateStatusWindows();
+  void InvalidateFrameRefreshWindows();
   UIWindow* FindRenderedUid(std::uint32_t uid);
   UIWindow* HitTestWindows(int x, int y);
   void ShowDropDown(UIWindow* owner, UIWindow* child, int x, int y);

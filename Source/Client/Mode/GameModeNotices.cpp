@@ -237,7 +237,7 @@ struct RodexOpenPacket {
   /* 001A */ unsigned char result;
 };
 
-struct StackedItemReturnPacket {
+struct MailDetachResultPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ unsigned char result;
   /* 0003 */ std::int16_t index;
@@ -2138,7 +2138,7 @@ void CGameMode::ReceiveCaptchaPreview(int result, unsigned short size, const cha
 // OFFSET: 0x00D6B8F0
 // FUNCTION: fn_22070
 void CGameMode::ReceiveMailDetachResult(const unsigned char* packet) {
-  const auto* result = reinterpret_cast<const StackedItemReturnPacket*>(packet);
+  const auto* result = reinterpret_cast<const MailDetachResultPacket*>(packet);
   if (result->result == 1) {
     g_session.ReturnMailAttachment(result->index, result->count);
     g_session.rodexAttachedWeight = result->weight;

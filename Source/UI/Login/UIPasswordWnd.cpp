@@ -26,7 +26,7 @@ void UISecondPasswordInputWnd::SetInputMode(int value) {
 
 // OFFSET: 0x0090C9B0
 // FUNCTION: fn_12452
-void UIPasswordWnd::IgnoreValue(int) {}
+void UISecondPasswordInputWnd::IgnoreValue(int) {}
 
 // OFFSET: 0x0090DE10
 // FUNCTION: fn_12454

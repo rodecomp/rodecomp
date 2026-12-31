@@ -399,7 +399,7 @@ void UIWindowMgr::RaiseComparisonWindow(UIWindow* window) {
 
 // OFFSET: 0x00A969D0
 // FUNCTION: fn_17190
-void UIWindowMgr::InvalidateStatusWindows() {
+void UIWindowMgr::InvalidateFrameRefreshWindows() {
   if (this->framesInvalidated != 0) {
     return;
   }

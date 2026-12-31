@@ -487,7 +487,7 @@ bool CSession::EquipInventoryItem(const ITEM_INFO& item, const char* name) {
 
   this->RefreshTakeOffAllButton();
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->EquipWearable(&item, *name == '\0');
-  g_windowMgr.InvalidateStatusWindows();
+  g_windowMgr.InvalidateFrameRefreshWindows();
   return true;
 }
 
@@ -520,7 +520,7 @@ bool CSession::OnItemEquipped(ITEM_INFO& item) {
 
     this->RefreshTakeOffAllButton();
     EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->EquipWearable(&item, true);
-    g_windowMgr.InvalidateStatusWindows();
+    g_windowMgr.InvalidateFrameRefreshWindows();
   }
 
   if (item.wearLocation != EQP_AMMO) {
@@ -546,7 +546,7 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
       );
     }
     this->equippedArrowIndex = 0;
-    g_windowMgr.InvalidateStatusWindows();
+    g_windowMgr.InvalidateFrameRefreshWindows();
 
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode != nullptr) {
@@ -604,7 +604,7 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
   }
 
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->UnequipWearable(location);
-  g_windowMgr.InvalidateStatusWindows();
+  g_windowMgr.InvalidateFrameRefreshWindows();
   if (UIWindow* window = g_windowMgr.itemParamChangeDisplayWnd) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }

@@ -40,7 +40,6 @@ public:
   void Show(int visible) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
-  void IgnoreValue(int);
   void OnCreate(int width, int height) override;
 };
 
@@ -80,6 +79,7 @@ public:
   int FindKeypadDigit(unsigned int target);
   void DisableButtons();
   void SetInputMode(int value);
+  void IgnoreValue(int);
   void CreateKeypad(unsigned int seed);
   void EnableButtons();
 

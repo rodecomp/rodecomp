@@ -3627,7 +3627,7 @@ void CSession::RefreshSkillTree() {
 // OFFSET: 0x00DF9500
 // FUNCTION: fn_23518
 void CSession::InvalidateWindowFrames() {
-  g_windowMgr.InvalidateStatusWindows();
+  g_windowMgr.InvalidateFrameRefreshWindows();
 }
 
 // OFFSET: 0x00DF9510
